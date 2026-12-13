@@ -107,6 +107,12 @@ server also works. To play a specific world, use `?seed=anything`.
   medicine. Cured animals calm down and leave an essence. You can fall ill too: **poisoned** by venomous animals,
   a **rash** from stinging plants, **fever** from contagious animals, **chilled** after long swims. A medical career
   (First Aider → Doctor) grows with every cure, and notice boards post **outbreak** adventures.
+- Every market has a **pharmacy**: ready-made medicines for you and for sick animals (one on offer each
+  season), and a CONSULT that treats all your illnesses on the spot.
+- **Farms and reserves** (menu > FARMS): publish every behaviour of a species and you know enough to keep it.
+  Tame species can be **farmed** (plants in a **garden**; this also needs their sequenced DNA) and give their part
+  and essence every 90 steps. Wild-only species (venomous, shy, migratory...) can only be protected in a
+  **reserve**: rangers send what they shed every 150 steps, plus a small stipend. Up to 3 of each.
 - Every building has its **name on the facade**. The market also buys your spare supplies.
 - **Testing Stations** (purple roofs) show your skills profile on 7 inquiry constructs, coaching
   tips, an evidence log, a short diagnostic test, and the assessment's validity argument.

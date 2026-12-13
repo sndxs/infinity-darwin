@@ -5,6 +5,9 @@ import { evidence } from '../ecd/model.js';
 import { speciesById, regionSpecies, dominantIndex, HABITATS, HAB_LIST } from '../species.js';
 import { newIssue, getIssue } from '../gen/literature.js';
 import { marketDemand, salePrice, productName, lineOf, familyName } from '../gen/gadgets.js';
+import { RECIPES } from '../gen/techdata.js';
+import { activeStatuses, cureStatus, STATUSES, DISEASES } from '../gen/medicine.js';
+import { ListScene, wrapTo } from './biotech.js';
 
 export const CURRENCY = 'cr';
 export const START_MONEY = 60;
@@ -37,13 +40,14 @@ export function openMarket(game, town) {
   const st = game.state;
   const menu = () => game.push(new ChoiceScene(game, {
     x: 84, y: 4, w: 88, size: 7, lineH: 13,
-    options: ['BUY', 'SELL PRODUCTS', 'SELL SPARES', 'SELL SUPPLIES', 'BYE'],
+    options: ['BUY', 'PHARMACY', 'SELL PRODUCTS', 'SELL SPARES', 'SELL SUPPLIES', 'BYE'],
     drawExtra: (ui) => moneyBox(ui, st),
     onSelect: (i) => {
       if (i === 0) buy();
-      else if (i === 1) sellProducts();
-      else if (i === 2) sell();
-      else if (i === 3) sellSupplies();
+      else if (i === 1) openPharmacy(game, town, menu);
+      else if (i === 2) sellProducts();
+      else if (i === 3) sell();
+      else if (i === 4) sellSupplies();
     },
   }));
   const buy = (cursor = 0) => {
@@ -146,6 +150,75 @@ export function openMarket(game, town) {
     });
   };
   game.say(['Welcome to the market! Field supplies for every researcher.'], menu);
+}
+
+// ---------------------------------------------------------------- pharmacy
+// Ready-made medicines, for you and for sick animals, so you don't have to mix
+// every one yourself. Each pharmacy has one medicine on offer this season.
+export const MED_PRICES = { antidote: 18, feverTea: 18, balm: 15, broth: 12, fungicide: 22, dewormer: 22, splint: 20, fluTonic: 25, panacea: 90 };
+export const CONSULT_PRICE = 15;
+const MEDS = RECIPES.filter((r) => MED_PRICES[r.id]);
+
+export function pharmacyOffer(st, town) {
+  let h = Math.floor((st.steps || 0) / 500) * 17 + 5;
+  for (const ch of town?.name || '') h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return MEDS[h % (MEDS.length - 1)].id; // never the panacea
+}
+export const medPrice = (st, town, id) => (id === pharmacyOffer(st, town) ? Math.round(MED_PRICES[id] * 0.6) : MED_PRICES[id]);
+
+export function openPharmacy(game, town, back) {
+  const st = game.state;
+  const items = [...MEDS, 'consult', 'back'];
+  const GOOD = '#3a8a3a', BLUE = '#2a6e9a', MUTED = '#9a9488';
+  const forWho = (r) => (r.heals === '*' ? 'FOR YOU AND ANIMALS' : r.heals ? 'FOR SICK ANIMALS' : 'FOR YOU');
+  const open = (cursor = 0) => game.push(new ListScene(game, {
+    title: 'PHARMACY', items, cursor,
+    row: (it) => {
+      if (it === 'consult') return { name: 'CONSULT', sub: `${CONSULT_PRICE} cr per illness` };
+      if (it === 'back') return { name: 'BACK', sub: '' };
+      const off = it.id === pharmacyOffer(st, town);
+      return { name: it.name, sub: `${medPrice(st, town, it.id)} cr${off ? ' OFFER' : ''} · have ${st.items?.[it.id] || 0}`, subColor: off ? GOOD : MUTED };
+    },
+    detail: (ui, it) => {
+      if (it === 'back') { wrapTo(ui, 'Back to the market.', 9, 4.5); return; }
+      if (it === 'consult') {
+        let y = wrapTo(ui, 'CONSULT', 9, 5, BLUE);
+        y = wrapTo(ui, 'The pharmacist examines you and treats every illness you have, on the spot.', y + 2, 4.5);
+        const ill = activeStatuses(st);
+        wrapTo(ui, ill.length ? `You have: ${ill.map((k) => STATUSES[k].name).join(', ')}.` : 'You look healthy.', y + 2, 4.5, ill.length ? '#b04030' : GOOD);
+        return;
+      }
+      let y = wrapTo(ui, it.name, 9, 5);
+      y = wrapTo(ui, forWho(it), y + 1, 4.5, BLUE);
+      y = wrapTo(ui, it.desc, y + 2, 4.5);
+      if (it.heals && it.heals !== '*') y = wrapTo(ui, `${DISEASES[it.heals].name} shows: ${DISEASES[it.heals].symptoms.join(', ')}.`, y + 2, 4.5, MUTED);
+      if (it.heals) y = wrapTo(ui, 'Use it in an encounter: BAG > TREAT.', y + 2, 4.5, MUTED);
+      else y = wrapTo(ui, 'Take it from BAG > ITEMS.', y + 2, 4.5, MUTED);
+      if (it.id === pharmacyOffer(st, town)) wrapTo(ui, 'On offer this season: 40% off!', y + 2, 4.5, GOOD);
+    },
+    onBack: back,
+    onSelect: (it, j) => {
+      if (it === 'back') return back();
+      if (it === 'consult') {
+        const ill = activeStatuses(st);
+        if (!ill.length) return game.say('The pharmacist checks you over. "You are perfectly healthy! Come back if you feel unwell."', () => open(j));
+        const cost = CONSULT_PRICE * ill.length;
+        if (money(st) < cost) return game.say(`Treating ${ill.length > 1 ? 'all that' : 'that'} costs ${cost} ${CURRENCY}. You can't afford it.`, () => open(j));
+        addMoney(st, -cost);
+        for (const k of ill) cureStatus(st, k);
+        audio.sfx('item');
+        return game.say([`The pharmacist treats your ${ill.map((k) => STATUSES[k].name.toLowerCase()).join(' and ')}. -${cost} ${CURRENCY}.`, 'You feel much better!'], () => open(j));
+      }
+      const p = medPrice(st, town, it.id);
+      if (money(st) < p) return game.say("You can't afford that. Tip: medicines can also be MIXED from essences at a BIOTECH LAB.", () => open(j));
+      addMoney(st, -p);
+      st.items ||= {};
+      st.items[it.id] = (st.items[it.id] || 0) + 1;
+      audio.sfx('item');
+      open(j);
+    },
+  }));
+  game.say(['The pharmacist smiles. "Medicines for you, and for any creature you find unwell."'], () => open(0));
 }
 
 export function remnantNames(st, id) { return [...new Set((st.remnants || {})[id] || [])]; }

@@ -18,10 +18,12 @@ import { LibraryScene } from './library.js';
 import { QuestLogScene } from './quests.js';
 import { newIssue, judgeClaims, getIssue } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
+import { openFarms } from './farms.js';
+import { stewardNews } from '../gen/farming.js';
 
 export function openStartMenu(game) {
   const beacon = techFx(game.state).beacon && game.state.lastStation;
-  const keys = ['journal', 'library', 'quests', 'career', 'bag', 'map', ...(beacon ? ['return'] : []), 'save'];
+  const keys = ['journal', 'library', 'quests', 'career', 'bag', 'farms', 'map', ...(beacon ? ['return'] : []), 'save'];
   game.push(new ChoiceScene(game, {
     x: 100, y: 4, w: 72, size: 7, lineH: 12,
     options: [...keys.map((k) => k.toUpperCase()), 'EXIT'],
@@ -34,6 +36,7 @@ export function openStartMenu(game) {
       else if (opt === 'quests') game.push(new QuestLogScene(game));
       else if (opt === 'career') game.push(new CareerScene(game));
       else if (opt === 'bag') openBag(game);
+      else if (opt === 'farms') openFarms(game);
       else if (opt === 'map') game.push(new MapScene(game));
       else if (opt === 'save') game.say(saveGame(game.state) ? 'Your journey has been saved.' : 'Saving failed!');
     },
@@ -171,6 +174,7 @@ export function publishNotes(game, town) {
       add('Biology', pts);
       lines.push(`+${pts} Biology (genetics) points.`);
       checkMonograph(st, sp, e, lines, add);
+      lines.push(...stewardNews(st, sp));
     }
     st.samples = [];
   }
@@ -223,6 +227,7 @@ export function publishNotes(game, town) {
           lines.push(`NEW SPECIES DESCRIBED: ${sp.name} (${sp.sci})! +20 points.`);
         }
         checkMonograph(st, sp, e, lines, add);
+        lines.push(...stewardNews(st, sp));
         lines.push(...judgeClaims(st, sp, key, rec));
         questEvent(st, 'paper', { sp, key });
       } else {

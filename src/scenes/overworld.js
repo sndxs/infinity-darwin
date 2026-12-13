@@ -8,6 +8,7 @@ import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, plantAt, speciesById, HABITATS } from '../species.js';
 import { ChoiceScene } from './dialog.js';
 import { fx as techFx, stepTech } from '../gen/gadgets.js';
+import { stepFarms } from '../gen/farming.js';
 import { hasStatus, activeStatuses, catchStatus, STATUSES } from '../gen/medicine.js';
 import { makeIndividual } from '../behaviours.js';
 import { npcLines } from '../gen/dialogue.js';
@@ -147,6 +148,8 @@ export class OverworldScene {
     // technology that works while you walk, and illnesses that wear off
     const gains = stepTech(st);
     if (gains.length) this.showBanner(`Your tech: ${gains.join(', ')}`);
+    const crops = stepFarms(st);
+    if (crops.length) this.showBanner(`Farms: ${crops.join(', ')}`);
     for (const k of Object.keys(st.status || {})) if (!hasStatus(st, k)) { delete st.status[k]; this.showBanner(`${STATUSES[k].name} wore off`); }
     this.swimSteps = p.swimming ? (this.swimSteps || 0) + 1 : 0;
     if (this.swimSteps === 45) { const ill = catchStatus(st, 'chill', 0.7); if (ill) this.say(['The water is cold...', ill]); }

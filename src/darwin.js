@@ -41,7 +41,8 @@ function tip(st) {
     [!papers, 'Tip: a hypothesis confirmed on several different individuals can go to peer review at a FIELD STATION (teal roofs).'],
     [!(Object.values(st.journal || {}).some((e) => e.dna)), 'Tip: SAMPLE a creature with a DNA swab and have it sequenced at a FIELD STATION. Relatives share more DNA.'],
     [!techs, 'Tip: creatures leave PARTS behind. Bring them to a BIOTECH LAB (red roofs) together with what you know about the family to build its technology.'],
-    [!cures, 'Tip: some animals are sick. EXAMINE them until only one disease fits the symptoms, then TREAT them. Medicines come from mixing ESSENCES.'],
+    [!cures, 'Tip: some animals are sick. EXAMINE them until only one disease fits the symptoms, then TREAT them. Mix medicines from ESSENCES, or buy them at a market PHARMACY.'],
+    [!(st.farms || []).length, 'Tip: publish EVERY behaviour of a species and you know enough to keep it. Tame ones can be FARMED; wild ones protected in a RESERVE. Both send you their remnants as you walk.'],
     [!st.lure, 'Tip: once you know what a species eats, a BIOTECH LAB can mix a scent lure that draws it out of its habitat.'],
     [true, 'Tip: each species lives in its own habitat: tall grass, forest ferns, desert scrub or open water. Swim to find the water ones.'],
   ];

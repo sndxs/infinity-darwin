@@ -4,6 +4,7 @@ import { BEHAVIOURS, speciesBehaviours, ruleOf } from './behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName } from './genetics.js';
 import { lineOf, RECIPE, fxText } from './gen/gadgets.js';
 import { specimenSprite } from './sprites.js';
+import { farmability, kindName } from './gen/farming.js';
 import { loadGame } from './save.js';
 
 const $ = (id) => document.getElementById(id);
@@ -61,6 +62,7 @@ function card(sp, st) {
     <h3>BEHAVIOUR PUZZLES</h3>${behs}
     <h3>REMNANTS · DNA</h3><div>part: ${esc(line.part)} · essence: ${esc(line.essence.name)} <span class="answer">(${line.essence.tags.join(' + ')})</span><br>
       <span class="small">${chromosomeCount(g)} chromosomes · ${esc(ploidyName(g))}${line.venomous ? ' · venomous' : ''}${line.toxic ? ' · stinging' : ''}</span></div>
+    <h3>KEEPING · ${farmability(sp).farm ? kindName(sp, 'farm') : 'RESERVE only'}</h3><div class="small">${esc(farmability(sp).reason)} Needs every behaviour published${farmability(sp).farm ? ' and its DNA sequenced' : ''}.</div>
     <h3>TECH LINE · ${esc(line.name)}</h3><div class="small">Machine product: ${esc(line.product)}. <a href="techs.html#${line.id}">In the catalogue</a></div>
     <table>${levels}</table>
   </article>`;

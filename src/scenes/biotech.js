@@ -24,7 +24,7 @@ function familyFace(st, family) {
 }
 
 // A scrolling list with a detail panel on the right.
-class ListScene {
+export class ListScene {
   constructor(game, o) {
     Object.assign(this, { cursor: 0, selected: new Set(), multi: false }, o, { game });
     this.opaque = false;
@@ -61,7 +61,7 @@ class ListScene {
 }
 
 // Wraps text in the detail panel; returns the next y.
-const wrapTo = (ui, text, y, size = 4.5, color) => {
+export const wrapTo = (ui, text, y, size = 4.5, color) => {
   for (const l of ui.wrap(text, 64, size)) { if (y > 114) return y; ui.text(l, 102, y, { size, color }); y += 6; }
   return y;
 };
