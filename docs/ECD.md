@@ -1,0 +1,154 @@
+# Infinity Darwin: Evidence-Centered Design
+
+The game includes a stealth assessment built with **Evidence-Centered Design** (ECD; Mislevy,
+Steinberg & Almond). Normal play produces the evidence. Testing Stations (purple roofs) show the
+resulting estimates and give feedback.
+
+Code: `src/ecd/model.js` (student and evidence models), `src/ecd/items.js` (diagnostic task
+model), `src/scenes/assessment.js` (presentation), with evidence rules wired into
+`scenes/encounter.js`, `scenes/menu.js`, `scenes/overworld.js` and `scenes/journal.js`.
+
+## 1. Student model (constructs)
+
+Each construct is a discrete latent variable with four levels: Novice, Developing, Proficient
+and Expert, at θ = -1.5, -0.5, 0.5 and 1.5. The prior is (.35, .35, .20, .10).
+
+| ID | Construct | Claim we want to make |
+|---|---|---|
+| HYP | Hypothesis forming | Proposes explanations that fit all data, after enough observations, and commits to them |
+| EXP | Experimental design | Designs informative tests: new cases, control of variables, discriminating tests |
+| EVI | Evidence & falsification | Tests ideas where they could fail; claims survive peer review |
+| SAMP | Sampling & replication | Gathers cases across individuals and encounters; builds DNA samples |
+| REV | Belief revision | Revises ideas after refutation, using the counterexample |
+| EVO | Evolution & genetics | Explores generations, sequences and compares relatives |
+| GAME | Game understanding | Understands the game's tools, items, stations and research loop |
+
+## 2. Evidence model
+
+### Evidence rules (work product → observable)
+
+| Observable | Situation (task) | Scored good when… | Constructs (weight) |
+|---|---|---|---|
+| hyp_consistent | Proposing a hypothesis | it fits every note | HYP 1, EVI .5 |
+| hyp_timing | Proposing a hypothesis | ≥ 3 observations of that behaviour exist | HYP 1, SAMP .4 |
+| hyp_commit | Leaving an encounter | (bad only) ≥ 4 obs, no hypothesis, none proposed | HYP 1 |
+| test_novel | TEST | input not already in notes (repeat on same individual = bad) | EXP 1 |
+| test_discrim | TEST without a hypothesis, ≥ 2 live candidates | live candidates predict different outcomes | EXP 1, EVI .3 |
+| test_cov | Consecutive TESTs (feeding, courtship) | exactly one variable changed | EXP 1 |
+| test_risky | TEST with a working hypothesis | some live rival predicts differently (a severe test) | EVI 1 |
+| peer_review | Field Station | claim accepted (rejected = bad) | EVI 1, SAMP .5 |
+| revise | First proposal after a refutation | consistent with notes | REV 1, HYP .3 |
+| revise_speed | Encounter with a refutation | revised idea proposed before leaving | REV 1 |
+| multi_session | Hypothesis reaches claim | confirmations span ≥ 2 encounters | SAMP 1 |
+| sample_dna | Encounter, unsequenced species, swabs available | sampled (not sampling = bad) | SAMP 1, EVO .4 |
+| pop_sample | SAMPLE on already-sampled species | (good only) | SAMP 1, EVO .5 |
+| seq_relative | Sequencing a new species | a known relative is also sequenced | EVO 1 |
+| lineage_view | Journal genome page | viewed a sequenced ancestor comparison (once per species) | EVO 1 |
+| explore_tier | Encounter | first time reaching a higher generation | EVO 1, GAME .3 |
+| bait_timing / lens_use | Item use | bait at patience ≤ 2 / lens with ≥ 2 wrong candidates left | GAME 1 |
+| encounter_use | Leaving an encounter | ≥ 2 actions (0 actions = bad) | GAME 1 |
+| explore, forage, use_tools, station_use | Overworld, menus, stations | (good only, rate-limited) | GAME (+SAMP .2) |
+| replication | Field Station | (good only) follow-up paper with a bigger sample (n=4..32) | SAMP 1, EVI .3 |
+| prop_question / prop_method / prop_sample / prop_fit / prop_honest | Grant interview (scripted officer by default; optional LLM officer) | officer's rubric score ≥ 2/3 (question; method; sample; fit + feasibility; honest record) | HYP / EXP / SAMP / GAME .6 + HYP .4 / EVI |
+| lit_read | Library | read a paper by another researcher (once per paper) | GAME .6, EVI .3 |
+| lit_critical | Encounter / Field Station | your own data refutes, or your published paper replicates, a journal claim | EVI 1, REV .3 |
+| quest_done | Any | completed an adventure from a notice board | GAME .5, EXP .3 |
+| diag_* | Testing Station item | correct answer | the item's construct, a = 1.6 |
+
+### Measurement model
+
+For an observable with discrimination *a*, difficulty *b* and construct weight *w*:
+
+P(good | level ℓ) = 1 / (1 + exp(-a·w·(θℓ - b)))
+
+Each construct keeps a log-likelihood vector over its four levels. Every scored observation adds
+log P(outcome | ℓ). Before each update the existing vector is multiplied by a **decay of 0.985**,
+which makes the estimate a recency-weighted posterior (roughly the last 65 observations). Recent
+practice counts more, so the profile can show learning.
+
+The posterior is softmax(log prior + log-likelihood). The report shows the full distribution, the
+most likely level and the evidence count. A level is only shown after 3 pieces of evidence.
+
+**Simplification:** this is a set of naive-Bayes updates, one per construct. An observable that
+loads on several constructs updates each one independently, with its weight. A full Bayes net
+would model the dependencies between constructs.
+
+## 3. Task model
+
+- **Field tasks.** Encounters with four behaviour puzzles: classification, comparison, function
+  and interval. Task features are discipline, generation (difficulty), group size and patience.
+  Field Stations (peer review, sequencing) and exploration are also tasks.
+- **Diagnostic tasks.** Testing Station items are generated procedurally, one per construct, in
+  random order:
+  - EXP: control of variables (change only X)
+  - EVI: pick the test that separates two hypotheses
+  - HYP: which function fits three data points
+  - REV: which idea fits all notes after a refutation
+  - SAMP: whose claim is best supported, or the risk of a single individual
+  - EVO: closest relative from DNA similarity, chromosome fusion, or where descendants live
+  - GAME: mechanics questions
+
+  Each item gives immediate formative feedback with an explanation.
+
+## 4. Assembly and delivery (four-process architecture)
+
+1. **Activity selection:** the player chooses freely; the encounter picks a behaviour, favouring
+   ones with an open hypothesis.
+2. **Presentation:** encounters and Testing Station items.
+3. **Evidence identification:** the evidence rules above (`evidence()` calls).
+4. **Evidence accumulation:** `model.js`, which updates the posteriors.
+
+The Testing Station has three screens:
+- **SKILLS:** posterior bars per construct; press A for detail (belief per level, per-observable
+  evidence, focused feedback).
+- **COACH:** strengths, things to improve with concrete tips, constructs with too little
+  evidence, and a next step.
+- **LOG:** the scored activity log.
+
+## 5. Data stored (`state.ecd`, saved with the game)
+
+| Field | Content |
+|---|---|
+| `ll[C]` | Decayed log-likelihood over the 4 levels: the sufficient statistic for the posterior |
+| `n[C]` | Number of evidence pieces per construct |
+| `stats[obs]` | `{ n, g, r }`: totals and the last 12 outcomes as a string, used by feedback |
+| `log` | The last 250 entries `{ s: steps, o: observable, g: 0/1, d: detail }` plus unscored context events |
+| `flags`, `maxTier` | Rate limits and once-only keys (towns visited, lineage views, tool use) |
+
+This is enough to rebuild the posteriors, explain each estimate from its evidence, and export the
+raw log for offline psychometric analysis, such as calibrating *a* and *b* from real play data.
+
+Grant interviews are the only open-ended task. By default a **scripted officer** (`src/gen/officer.js`)
+reads the player's messages for standard research terms (species and behaviour names, hypotheses,
+controls, falsification, sample sizes, needs) in English or Spanish, checks claims against the
+record, asks for what is missing, and scores the same six-criterion rubric. Optionally
+(`OFFICER_MODE = 'llm'`), an LLM (Claude) plays the officer instead: it
+interviews the player over several turns, sees a summary of the player's own research record (never
+the hidden rules) and ends by calling a `submit_decision` tool with a strict schema. That tool
+returns a score from 0 to 3 for each of six criteria, plus strengths and advice. The game, not the
+model, turns those scores into ECD observables and the award. Results go to `state.grants.history`
+(funder, step, scores, total, first message, number of turns).
+
+## 6. Feedback generation
+
+For each observable with ≥ 3 outcomes (the recent window if it has ≥ 4):
+- **Strengths:** success rate ≥ 75%.
+- **To improve:** success rate < 60%, ranked by (1 − rate) · log(n + 1) · a. Each one comes with
+  its tip.
+- **Next step:** the top improvement tip. If there is none, the tip of the strongest observable
+  of the weakest construct.
+- Constructs with fewer than 3 pieces of evidence get a "how to show this skill" hint.
+
+## 7. Known limitations and next steps
+
+- The *a* and *b* parameters are expert guesses and have not been calibrated with data.
+- Constructs are assumed independent. A Bayes net with a general "scientific reasoning" parent
+  would let evidence spread between related skills.
+- `test_discrim` and `test_risky` judge informativeness against the candidate set shown in the
+  encounter, not against the full space of hypotheses.
+
+
+## Validity
+
+The interpretation and use argument for these scores is in
+[whitepaper-assessment.md](whitepaper-assessment.md). A summary can be read in the game: **IS IT VALID?** at any Testing Station.

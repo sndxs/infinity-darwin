@@ -1,0 +1,12 @@
+{
+  "name": "Infinity Darwin",
+  "short_name": "Infinity Darwin",
+  "description": "A Game Boy style science RPG: explore an endless world, discover species, and learn how science works.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#10140f",
+  "theme_color": "#10140f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

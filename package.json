@@ -1,0 +1,13 @@
+{
+  "name": "infinity-darwin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Game Boy style exploration RPG with an infinite, procedurally generated world.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  }
+}

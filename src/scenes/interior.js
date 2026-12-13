@@ -1,0 +1,172 @@
+// Inside a building: walk around a small room, talk to people, read books,
+// and (in a Field Station) hand your work to the station scientist.
+import { TILE, STEP_TIME, RUN_TIME } from '../config.js';
+import { T, isSolid } from '../tiles.js';
+import { Mover, DIRS, OPPOSITE } from '../entities.js';
+import { characterSprite } from '../sprites.js';
+import { buildInterior } from '../gen/interiors.js';
+import { npcLines } from '../gen/dialogue.js';
+import { openStartMenu, publishNotes } from './menu.js';
+import { audio } from '../audio.js';
+import { openAssessment, ProfileScene } from './assessment.js';
+import { ChoiceScene } from './dialog.js';
+import { openMarket } from './market.js';
+import { openFunding } from './grants.js';
+import { openTrain } from './train.js';
+import { openCreator } from './creator.js';
+
+const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
+
+export class InteriorScene {
+  constructor(game, outside, town, building, playerPal) {
+    this.game = game;
+    this.opaque = true;
+    this.outside = outside;
+    this.town = town;
+    this.building = building;
+    this.pal = playerPal;
+    this.room = buildInterior(game.world.seed, town, building);
+    this.music = building.lab || building.test ? 'lab' : building.train ? 'field' : 'home';
+    this.player = new Mover(this.room.mat.x, this.room.mat.y - 1, 'up');
+    this.npcs = this.room.npcs.map((d) => Object.assign(new Mover(d.x, d.y, d.dir || 'down'), d, { homeX: d.x, homeY: d.y, wait: 1 + Math.random() * 2 }));
+    this.time = 0;
+    this.turnHold = 0;
+    this.justMoved = false;
+    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} TESTING STATION` : `A house in ${town.name}`, t: 2 };
+  }
+
+  blocked(x, y, self) {
+    if (isSolid(this.room.tile(x, y))) return true;
+    if (self !== this.player && this.player.x === x && this.player.y === y) return true;
+    if (self !== this.player && this.room.tile(x, y) === T.MAT) return true;
+    for (const n of this.npcs) if (n !== self && n.x === x && n.y === y) return true;
+    return false;
+  }
+
+  update(dt) {
+    this.time += dt;
+    if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
+    for (const n of this.npcs) this.updateNPC(n, dt);
+    const p = this.player, inp = this.game.input;
+    if (p.moving) {
+      if (!p.advance(dt)) return;
+      if (this.room.tile(p.x, p.y) === T.MAT) { this.exit(); return; }
+    }
+    if (inp.pressed('start')) { openStartMenu(this.game); return; }
+    if (inp.pressed('a')) { this.interact(); return; }
+    const d = inp.dirHeld();
+    if (!d) { this.justMoved = false; this.turnHold = 0; return; }
+    if (d !== p.dir) {
+      p.dir = d;
+      if (!this.justMoved) { this.turnHold = 0.09; return; }
+    }
+    if (this.turnHold > 0) { this.turnHold -= dt; return; }
+    const [dx, dy] = DIRS[d];
+    if (!this.blocked(p.x + dx, p.y + dy, p)) {
+      p.start(dx, dy, inp.down('run') ? RUN_TIME : STEP_TIME);
+      this.justMoved = true;
+    } else this.justMoved = false;
+  }
+
+  updateNPC(n, dt) {
+    if (n.moving) { n.advance(dt); return; }
+    if (n.fixed) return;
+    n.wait -= dt;
+    if (n.wait > 0) return;
+    n.wait = 1.5 + Math.random() * 2.5;
+    const dirs = Object.keys(DIRS);
+    n.dir = dirs[Math.floor(Math.random() * 4)];
+    if (Math.random() < 0.4) return;
+    const [dx, dy] = DIRS[n.dir];
+    const tx = n.x + dx, ty = n.y + dy;
+    if (Math.abs(tx - n.homeX) > 2 || Math.abs(ty - n.homeY) > 2) return;
+    if (!this.blocked(tx, ty, n)) n.start(dx, dy, STEP_TIME * 1.5);
+  }
+
+  exit() {
+    audio.sfx('blip');
+    this.game.fade(() => {
+      this.game.pop();
+      this.outside.player.dir = 'down';
+    });
+  }
+
+  npcAt(x, y) { return this.npcs.find((n) => n.x === x && n.y === y); }
+
+  interact() {
+    const p = this.player, st = this.game.state;
+    const [dx, dy] = DIRS[p.dir];
+    let fx = p.x + dx, fy = p.y + dy;
+    // talk across a counter, like at a reception desk
+    if (this.room.tile(fx, fy) === T.COUNTER) { fx += dx; fy += dy; }
+    const npc = this.npcAt(fx, fy);
+    if (npc) {
+      npc.dir = OPPOSITE[p.dir];
+      npc.wait = 2.5;
+      if (npc.role === 'scientist') {
+        const g = this.game;
+        const menu = () => g.push(new ChoiceScene(g, {
+          x: 60, y: 4, w: 112, size: 7, lineH: 13,
+          options: ['PUBLISH', 'APPLY FOR FUNDS', 'BYE'],
+          onSelect: (i) => {
+            if (i === 0) g.say(['Let me run your DNA samples and send your hypotheses to peer review.'], () => publishNotes(g, this.town));
+            if (i === 1) g.say(['Funders support good research plans. Pick a funder and talk to their officer about your proposal.'], () => openFunding(g));
+          },
+        }));
+        g.say(['Hello, researcher! How can the station help you today?'], menu);
+        return;
+      }
+      if (npc.role === 'assessor') { openAssessment(this.game); return; }
+      if (npc.role === 'creator') { openCreator(this.game); return; }
+      if (npc.role === 'clerk') { openMarket(this.game); return; }
+      if (npc.role === 'ticket') { openTrain(this.game, this); return; }
+      if (npc.role === 'resident') {
+        const giftKey = `gift:${this.room.key}`;
+        st.gifts = st.gifts || {};
+        if (this.room.gift && !st.gifts[giftKey]) {
+          st.gifts[giftKey] = true;
+          st.bag[this.room.gift] = (st.bag[this.room.gift] || 0) + 1;
+          audio.sfx('item');
+          this.game.say([...npc.lines, `"Here, take this for your research." You received 1 ${ITEM_NAMES[this.room.gift]}!`]);
+          return;
+        }
+        const lines = Math.random() < 0.5 ? npc.lines : npcLines(this.game.world, { ...npc, town: this.town });
+        this.game.say(lines);
+        return;
+      }
+      this.game.say(npc.lines);
+      return;
+    }
+    const text = this.room.thing(p.x + dx, p.y + dy) || this.room.thing(fx, fy);
+    if (text === 'TERMINAL') { this.game.push(new ProfileScene(this.game)); return; }
+    if (text) this.game.say(text);
+  }
+
+  // ---------------------------------------------------------- drawing
+  draw(g) {
+    const room = this.room, ts = this.game.tileset;
+    const ox = Math.floor((176 - room.W * TILE) / 2), oy = Math.floor((144 - room.H * TILE) / 2);
+    const frame = Math.floor(this.time * 1.5) % 2;
+    g.fillStyle = '#000';
+    g.fillRect(0, 0, 176, 144);
+    const floorT = room.lab ? T.FLOOR_LAB : T.FLOOR, wallT = room.lab ? T.IWALL_LAB : T.IWALL;
+    const put = (t, x, y) => g.drawImage(ts, t * TILE, frame * TILE, TILE, TILE, ox + x * TILE, oy + y * TILE, TILE, TILE);
+    for (let y = 0; y < room.H; y++) for (let x = 0; x < room.W; x++) {
+      const t = room.tile(x, y);
+      if (t !== floorT && t !== wallT) put(y === 0 ? wallT : floorT, x, y);
+      put(t, x, y);
+    }
+    const ents = this.npcs.map((n) => ({ m: n, pal: n.pal }));
+    ents.push({ m: this.player, pal: this.pal });
+    ents.sort((a, b) => a.m.py() - b.m.py());
+    for (const e of ents) g.drawImage(characterSprite(e.pal, e.m.dir, e.m.frame()), Math.round(ox + e.m.px()), Math.round(oy + e.m.py()) - 2);
+  }
+
+  drawUI(ui) {
+    if (this.banner) {
+      const w = ui.measure(this.banner.text, 7) + 14;
+      ui.box(4, 4, w, 18);
+      ui.text(this.banner.text, 11, 9, { size: 7 });
+    }
+  }
+}

@@ -1,0 +1,648 @@
+import { rollRemnant } from '../remnants.js';
+import { openClaims, judgeClaims, citeOf } from '../gen/literature.js';
+import { questEvent } from '../gen/quests.js';
+// The core mechanic. A specimen (or a small group) is busy with one of its
+// behaviours. You collect observations, propose a hypothesis, and then test
+// its predictions. A hypothesis needs several confirmed predictions from at
+// least two individuals before it can go to peer review at a field station.
+import { RNG } from '../rng.js';
+import { COLOR_HEX, DISC_INFO, degreeIndex } from '../species.js';
+import {
+  BEHAVIOURS, INDIVIDUALS_NEEDED, behaviourRecord, buildCandidates, evidenceNeeded, consistent, nextSample, paperTier, SAMPLE_TIERS,
+  makeIndividual, individualFromTraits, ruleOf, sameRule, speciesBehaviours, HABITAT_MAX,
+} from '../behaviours.js';
+import { individualSprite, sizeScale, drawStimulus, drawForm } from '../sprites.js';
+import { ChoiceScene } from './dialog.js';
+import { INK, MUTED } from '../ui.js';
+import { audio } from '../audio.js';
+import { evidence, logEvent, ensureEcd } from '../ecd/model.js';
+
+const MENU = ['OBSERVE', 'TEST', 'SAMPLE', 'HYPOTHESIS', 'BAG', 'LEAVE'];
+const YES = '#2e9a46', NO = '#d04040';
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const MAX_OBS = 40;
+
+export class EncounterScene {
+  constructor(game, sp, where, onEnd, opts = {}) {
+    this.game = game;
+    this.opaque = true;
+    this.music = 'encounter';
+    this.sp = sp;
+    this.info = DISC_INFO[sp.disc];
+    this.where = where;
+    this.onEnd = onEnd;
+    const r = (this.r = new RNG((Math.random() * 4294967296) >>> 0));
+    const st = game.state;
+    this.degree = degreeIndex(st.published[sp.disc] || 0);
+    this.patience = 6 + this.degree;
+    this.autoStrike = this.degree >= 1;
+    this.entry = st.journal[sp.id] || (st.journal[sp.id] = { seen: 0, documented: false, inds: 0 });
+    this.entry.seen++;
+
+    // a lone specimen or a small group of individuals that all look a little different
+    this.plant = sp.kind === 'plant';
+    const x = r.next();
+    const n = opts.group ? opts.group.length : x < 0.55 ? 1 : x < 0.87 ? 2 : 3;
+    this.group = opts.group || Array.from({ length: n }, () => makeIndividual(r));
+    this.entry.inds = (this.entry.inds || 0) + n;
+    questEvent(st, 'seen', { sp, inds: this.group });
+    this.focus = 0;
+    this.sampled = new Set();
+
+    // ECD bookkeeping for this encounter (a task in the task model)
+    const ecd = ensureEcd(st);
+    if (sp.tier > ecd.maxTier) { ecd.maxTier = sp.tier; evidence(st, 'explore_tier', true, `gen ${sp.tier}`); }
+    this.encId = Math.floor(Math.random() * 1e9);
+    this.acts = 0;
+    this.proposedHere = false;
+    this.refutedHere = false;
+    this.sampledAny = false;
+    this.lastTest = null;
+    this.swabsAtStart = st.bag.swab || 0;
+    this.hadDna = !!this.entry.dna?.inds?.length || (st.samples || []).some((x) => x.sp === sp.id);
+
+    this.key = this.pickBehaviour();
+    this.B = BEHAVIOURS[this.key];
+    this.truth = ruleOf(sp, this.key);
+    this.rec = behaviourRecord(this.entry, this.key);
+    this.need = evidenceNeeded(sp, this.degree);
+    this.label = this.B.label(sp);
+    logEvent(st, `Met ${n > 1 ? `${n} ` : 'a '}${sp.name} (${this.label.toLowerCase()})`);
+
+    const intro = this.plant
+      ? [`You kneel by a wild ${sp.name}, a rare plant.`, this.entry.seen === 1 ? 'Each plant is one individual: study several plants of this species to build a sample.' : `It is ${this.B.verb(sp)}...`]
+      : [n > 1 ? `A group of ${n} wild ${sp.name}! Each one looks a little different.` : `You found a wild ${sp.name}!`, `It is ${this.B.verb(sp)}...`];
+    const first = this.observe(this.naturalInput(), 'natural');
+    this.seedObs = [this.shown];
+    intro.push(...first);
+    if (this.degree >= 3) {
+      intro.push('Your expert eye catches one more detail:', ...this.observe(this.B.randomInput(r, sp, this.truth), 'natural'));
+      this.seedObs.push(this.shown);
+    }
+    if (this.rec.status === 'done') {
+      intro.push(`You already established this ${this.label.toLowerCase()} behaviour: "${this.B.ruleText(sp, this.truth)}".`);
+      const goal = nextSample(this.rec);
+      if (goal && this.rec.inds.length >= goal) intro.push(`Your n=${goal} follow-up paper is ready: take it to a FIELD STATION.`);
+      else if (goal) intro.push(`Observe more individuals to grow your sample for a follow-up paper (${this.rec.inds.length}/${goal}).`);
+    }
+    else if (this.rec.hyp) intro.push(`Your working hypothesis: "${this.B.ruleText(sp, this.rec.hyp)}". Test it!`);
+    this.candidates = buildCandidates(this.B, sp, this.truth, this.seedObs, r, 4, this.rec.hyp);
+    // published claims from journals you own appear among the hypotheses
+    this.litTags = new Map();
+    if (this.rec.status !== 'done') {
+      for (const p of openClaims(st, sp.id, this.key).slice(0, 2)) {
+        let k = this.candidates.findIndex((c) => sameRule(this.B, c, p.claim));
+        if (k < 0) {
+          k = this.candidates.findIndex((c) => !sameRule(this.B, c, this.truth) && !(this.rec.hyp && sameRule(this.B, c, this.rec.hyp)) && !this.litTags.has(this.candidates.indexOf(c)));
+          if (k < 0) { this.candidates.push(p.claim); k = this.candidates.length - 1; } else this.candidates[k] = p.claim;
+        }
+        this.litTags.set(k, `${citeOf(p)} n=${p.n}`);
+        intro.push(`${citeOf(p)} (${p.journal}, n=${p.n}) claims: "${this.B.ruleText(sp, p.claim)}". Does it hold?`);
+      }
+    }
+    this.lensStruck = new Set();
+
+    this.testInput = this.B.initInput(r);
+    this.row = 0;
+    this.menuIdx = 0;
+    this.theoryIdx = 0;
+    this.time = 0;
+    this.introT = 0.7;
+    this.mode = 'intro';
+    this.react = null;
+    this.pending = intro;
+  }
+
+  // Prefer behaviours you are working on; established ones show up less.
+  pickBehaviour() {
+    const keys = speciesBehaviours(this.sp);
+    const w = keys.map((k) => {
+      const rec = this.entry.beh?.[k];
+      if (!rec) return 2;
+      if (rec.status === 'done') return nextSample(rec) ? 1.2 : 0.3;
+      if (rec.status === 'claim') return 1;
+      return rec.hyp ? 3 : 2;
+    });
+    let x = this.r.next() * w.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x <= 0) return keys[i]; }
+    return keys[0];
+  }
+
+  naturalInput() {
+    const i = this.B.randomInput(this.r, this.sp, this.truth);
+    return i;
+  }
+
+  get ind() { return this.group[this.focus]; }
+
+  // ---------------------------------------------------------- messages
+  // Messages are wrapped and split into pages of up to 3 lines, all the same size.
+  say(lines, then) {
+    this.msgQueue = [];
+    for (const m of [].concat(lines)) {
+      const w = this.game.ui.wrap(m, 158);
+      for (let i = 0; i < w.length; i += 3) this.msgQueue.push(w.slice(i, i + 3));
+    }
+    this.after = then || (() => { this.mode = 'menu'; });
+    this.nextMsg();
+  }
+  nextMsg() {
+    if (!this.msgQueue.length) { const f = this.after; this.after = null; f(); return; }
+    this.lines = this.msgQueue.shift();
+    this.msg = this.lines.join(' ');
+    this.chars = 0;
+    this.mode = 'msg';
+  }
+  end(result) {
+    // evidence rules that look at the encounter as a whole
+    const st = this.game.state, rec = this.rec;
+    if (this.acts === 0 && rec.status !== 'done') evidence(st, 'encounter_use', false);
+    else if (this.acts >= 2) evidence(st, 'encounter_use', true);
+    if (this.swabsAtStart > 0 && !this.hadDna && !this.sampledAny) evidence(st, 'sample_dna', false, this.sp.name);
+    if (!rec.hyp && rec.status === 'open' && rec.obs.length >= 4 && !this.proposedHere) evidence(st, 'hyp_commit', false, `${rec.obs.length} obs`);
+    if (this.refutedHere && rec.justRefuted) evidence(st, 'revise_speed', false);
+    if (this.ended) return;
+    this.ended = true;
+    const finish = () => { this.game.pop(); this.onEnd?.(result); };
+    // sometimes the creature leaves something behind
+    const found = rollRemnant(st, this.sp, this.group);
+    if (found) {
+      audio.sfx('item');
+      logEvent(st, `Found a remnant of ${this.sp.name}`);
+      this.say(found, finish);
+    } else finish();
+  }
+
+  // ---------------------------------------------------------- science
+  // Records one observation on the focused individual and checks it against
+  // the working hypothesis. Returns the lines to show.
+  observe(input, kind) {
+    const { B, sp } = this;
+    const ind = this.ind;
+    const o = { i: clone(input), o: B.outcome(this.truth, input) };
+    this.rec.obs.push(o);
+    if (this.rec.obs.length > MAX_OBS) this.rec.obs.shift();
+    this.shown = o;
+    const lines = [kind === 'test' ? B.testNarrate(sp, o, this.r) : B.narrate(sp, o, this.r)];
+    lines.push(...this.evidence(o, ind));
+    const lit = judgeClaims(this.game.state, sp, this.key, this.rec);
+    if (lit.length) { lines.push(...lit); evidence(this.game.state, 'lit_critical', true, sp.name); questEvent(this.game.state, 'verdict', {}); }
+    if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
+    return lines;
+  }
+
+  evidence(o, ind) {
+    const rec = this.rec, B = this.B, sp = this.sp;
+    if (rec.status === 'done') {
+      // growing the sample for a follow-up paper: every new individual counts
+      const goal = nextSample(rec);
+      if (!goal || rec.inds.includes(ind.id)) return [];
+      rec.inds.push(ind.id);
+      if (rec.inds.length === goal) {
+        this.sfxLater = 'confirm';
+        return [`Sample size n=${goal} reached! A follow-up paper is ready for a FIELD STATION.`];
+      }
+      if (rec.inds.length > goal) {
+        const later = SAMPLE_TIERS.find((t) => t > rec.inds.length);
+        return [`New individual added: n=${rec.inds.length}. (n=${goal} paper ready${later ? `; next milestone n=${later}` : ''}.)`];
+      }
+      return [`New individual added to your sample: ${rec.inds.length}/${goal}.`];
+    }
+    if (!rec.hyp) return [];
+    const predicted = B.outcome(rec.hyp, o.i);
+    if (predicted === o.o) {
+      rec.conf++;
+      if (!rec.inds.includes(ind.id)) rec.inds.push(ind.id);
+      rec.encs = rec.encs || [];
+      if (!rec.encs.includes(this.encId)) rec.encs.push(this.encId);
+      if (rec.status === 'open' && rec.conf >= this.need && rec.inds.length >= INDIVIDUALS_NEEDED) {
+        rec.status = 'claim';
+        evidence(this.game.state, 'multi_session', rec.encs.length >= 2, `${rec.encs.length} encounter${rec.encs.length > 1 ? 's' : ''}`);
+        logEvent(this.game.state, `Hypothesis ready for review: ${sp.name} ${this.label.toLowerCase()}`);
+        this.sfxLater = 'confirm';
+        return [`Prediction confirmed! That makes ${rec.conf} confirmations from ${rec.inds.length} individuals.`,
+          'That is enough evidence! Take your hypothesis to a FIELD STATION for peer review.'];
+      }
+      if (rec.status === 'claim') return ['As predicted. (Ready for peer review.)'];
+      const more = [];
+      if (rec.conf < this.need) more.push(`${this.need - rec.conf} more`);
+      if (rec.inds.length < INDIVIDUALS_NEEDED) more.push('another individual');
+      return [`Prediction confirmed! Evidence ${Math.min(rec.conf, this.need)}/${this.need}, individuals ${rec.inds.length}/${INDIVIDUALS_NEEDED}. Still needed: ${more.join(' and ')}.`];
+    }
+    const hypText = B.ruleText(sp, rec.hyp);
+    rec.hyp = null; rec.conf = 0; rec.inds = []; rec.status = 'open';
+    rec.justRefuted = true;
+    this.refutedHere = true;
+    const st = this.game.state;
+    logEvent(st, `Refuted: "${hypText}"`);
+    st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 2;
+    this.sfxLater = 'refute';
+    return [`Your hypothesis predicted "${B.outText(sp, { i: o.i, o: predicted })}", but that is not what happened!`,
+      `REFUTED: "${hypText}". A refutation is still knowledge. (+2 notes)`];
+  }
+
+  struck(i) {
+    if (this.lensStruck.has(i)) return true;
+    if (!this.autoStrike) return false;
+    return this.rec.obs.some((o) => this.B.outcome(this.candidates[i], o.i) !== o.o);
+  }
+
+  tired() {
+    if (this.patience > 0) return false;
+    this.say(this.plant ? 'The sun is setting: no more tests today. You can still choose a HYPOTHESIS, or LEAVE.' : `${this.sp.name} won't sit still any longer. You can still choose a HYPOTHESIS, or LEAVE.`);
+    return true;
+  }
+
+  lowPatience(lines) {
+    if (this.patience === 1) lines.push(this.plant ? 'The light is fading...' : `${this.sp.name} is getting restless...`);
+    if (this.patience === 0) lines.push(this.plant ? 'The sun is going down!' : `${this.sp.name} is losing interest!`);
+    return lines;
+  }
+
+  showReaction(o, lines) {
+    const good = this.B.obsText(this.sp, o)[2];
+    this.react = { yes: !!good, t: 0.9 };
+    audio.sfx(good ? 'yes' : 'no');
+    this.mode = 'react';
+    this.afterReact = () => {
+      if (this.sfxLater) { audio.sfx(this.sfxLater); this.sfxLater = null; }
+      this.say(this.lowPatience(lines));
+    };
+  }
+
+  // Evidence rules for a designed experiment (scored before the result is known).
+  scoreTest(input) {
+    const { B, rec } = this, st = this.game.state;
+    if (rec.status === 'done') return;
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const seenBefore = rec.obs.some((o) => same(o.i, input));
+    const sameInd = (this.testedHere || []).some((t) => same(t.i, input) && t.ind === this.ind.id);
+    if (sameInd || (seenBefore && !rec.hyp)) evidence(st, 'test_novel', false, 'repeated test');
+    else if (!seenBefore) evidence(st, 'test_novel', true);
+    (this.testedHere = this.testedHere || []).push({ i: clone(input), ind: this.ind.id });
+
+    const live = this.candidates.filter((c) => consistent(B, c, rec.obs));
+    if (!rec.hyp) {
+      if (live.length >= 2) evidence(st, 'test_discrim', new Set(live.map((c) => B.outcome(c, input))).size > 1);
+    } else {
+      const alts = live.filter((c) => !sameRule(B, c, rec.hyp));
+      if (alts.length) evidence(st, 'test_risky', alts.some((c) => B.outcome(c, input) !== B.outcome(rec.hyp, input)));
+    }
+    // control of variables: compare with the previous experiment in this encounter
+    const dims = this.key === 'feed' ? ['n', 'c', 'f'].map((k) => (x) => x[k]) : this.key === 'court' ? [0, 1, 2].map((k) => (x) => x.b[k]) : null;
+    if (dims && this.lastTest) {
+      const changed = dims.filter((f) => f(this.lastTest) !== f(input)).length;
+      if (changed >= 1) evidence(st, 'test_cov', changed === 1, `${changed} change${changed > 1 ? 's' : ''}`);
+    }
+    this.lastTest = clone(input);
+  }
+
+  runTest() {
+    if (this.tired()) return;
+    this.patience--;
+    this.acts++;
+    this.scoreTest(this.testInput);
+    const lines = this.observe(this.testInput, 'test');
+    const o = this.shown;
+    if (this.key === 'court') this.testInput.a = this.B.randomInput(this.r).a; // a new rival turns up
+    this.showReaction(o, lines);
+  }
+
+  watch() {
+    if (this.tired()) return;
+    this.patience--;
+    this.acts++;
+    const lines = ['You watch quietly from behind a bush...'];
+    for (let i = 0; i < 2; i++) lines.push(...this.observe(this.naturalInput(), 'natural'));
+    if (this.sfxLater) { audio.sfx(this.sfxLater); this.sfxLater = null; }
+    this.say(this.lowPatience(lines));
+  }
+
+  sample() {
+    const st = this.game.state, bag = st.bag;
+    if ((bag.swab || 0) <= 0) return this.say('You have no DNA swabs left. Look for supply crates.');
+    if (this.tired()) return;
+    const ind = this.ind;
+    if (this.sampled.has(ind.id)) {
+      if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
+      return this.say('You already sampled this one.');
+    }
+    this.patience--;
+    this.acts++;
+    if (this.hadDna || this.sampledAny) evidence(st, 'pop_sample', true, this.sp.name);
+    else evidence(st, 'sample_dna', true, this.sp.name);
+    this.sampledAny = true;
+    bag.swab--;
+    this.sampled.add(ind.id);
+    st.samples = st.samples || [];
+    st.samples.push({ sp: this.sp.id, ind: ind.id });
+    if (st.samples.length > 60) st.samples.shift();
+    if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
+    audio.sfx('item');
+    this.say(this.lowPatience([(this.plant ? `You snip a tiny leaf from the ${ind.sex === 'F' ? 'female' : 'male'}-flowered ${this.sp.name}.` : `You gently swab a few cells from the ${ind.sex === 'F' ? 'female' : 'male'} ${this.sp.name}.`),
+      `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`]));
+  }
+
+  theorize(i) {
+    const { B, sp, rec } = this;
+    const c = this.candidates[i];
+    if (rec.hyp && sameRule(B, c, rec.hyp)) return this.say('That is already your working hypothesis. Go test it!');
+    const bad = rec.obs.find((o) => B.outcome(c, o.i) !== o.o);
+    const st = this.game.state;
+    this.acts++;
+    if (bad) {
+      evidence(st, 'hyp_consistent', false);
+      if (rec.justRefuted) evidence(st, 'revise', false);
+      const [left, right] = B.obsText(sp, bad);
+      audio.sfx('no');
+      return this.say([`Wait... your own notes contradict that: ${left} -> ${right}.`, 'A good hypothesis must fit ALL of your observations.']);
+    }
+    const had = !!rec.hyp;
+    evidence(st, 'hyp_consistent', true);
+    evidence(st, 'hyp_timing', rec.obs.length >= 3, `${rec.obs.length} obs`);
+    if (rec.justRefuted) {
+      evidence(st, 'revise', true);
+      if (this.refutedHere) evidence(st, 'revise_speed', true);
+      rec.justRefuted = false;
+    }
+    this.proposedHere = true;
+    logEvent(st, `Proposed: "${B.ruleText(sp, c)}"`);
+    rec.hyp = c; rec.conf = 0; rec.inds = []; rec.status = 'open'; rec.encs = [];
+    audio.sfx('confirm');
+    this.say([
+      `${had ? 'You drop your old idea. ' : ''}New working hypothesis: "${B.ruleText(sp, c)}".`,
+      `To establish it you need ${this.need} confirmed predictions from at least ${INDIVIDUALS_NEEDED} individuals.`,
+      'Only observations made AFTER proposing it count as evidence. Use TEST and OBSERVE!',
+    ]);
+  }
+
+  openBag() {
+    const bag = this.game.state.bag;
+    this.game.push(new ChoiceScene(this.game, {
+      x: 64, y: 32, w: 112, size: 7, lineH: 12,
+      options: [`BAIT  x${bag.bait}`, `LENS  x${bag.lens}`, `SWAB  x${bag.swab || 0}`, 'BACK'],
+      onSelect: (i) => {
+        if (i === 0) {
+          if (bag.bait <= 0) return this.say("You don't have any bait.");
+          evidence(this.game.state, 'bait_timing', this.patience <= 2, `patience ${this.patience}`);
+          bag.bait--;
+          this.patience += 3;
+          this.say([`You toss some bait. ${this.sp.name} settles down.`, 'Patience +3!']);
+        } else if (i === 1) {
+          if (bag.lens <= 0) return this.say("You don't have a lens.");
+          const wrong = this.candidates.map((c, k) => k).filter((k) => !sameRule(this.B, this.candidates[k], this.truth) && !this.struck(k));
+          if (!wrong.length) return this.say('Your lens shows nothing new.');
+          evidence(this.game.state, 'lens_use', wrong.length >= 2);
+          bag.lens--;
+          const k = this.r.pick(wrong);
+          this.lensStruck.add(k);
+          this.say(['You study it through the lens...', `Ruled out: "${this.B.ruleText(this.sp, this.candidates[k])}"`]);
+        } else if (i === 2) this.say('Choose SAMPLE to swab the specimen in front of you.');
+      },
+    }));
+  }
+
+  // ---------------------------------------------------------- update
+  update(dt) {
+    this.time += dt;
+    const inp = this.game.input;
+    if (this.mode === 'intro') {
+      this.introT -= dt;
+      if (this.introT <= 0) {
+        if (this.sfxLater) { audio.sfx(this.sfxLater); this.sfxLater = null; }
+        this.say(this.pending);
+      }
+      return;
+    }
+    if (this.mode === 'react') {
+      this.react.t -= dt;
+      if (this.react.t <= 0) { const f = this.afterReact; this.react = null; f(); }
+      return;
+    }
+    if (this.mode === 'msg') {
+      const total = this.lines.join('').length;
+      if (this.chars < total) {
+        this.chars += dt * 55;
+        if (inp.pressed('a') || inp.pressed('b')) this.chars = total;
+      } else if (inp.pressed('a') || inp.pressed('b')) { audio.sfx('blip'); this.nextMsg(); }
+      return;
+    }
+    if (this.mode === 'menu') {
+      const i = this.menuIdx;
+      if (inp.pressed('left') || inp.pressed('right')) this.menuIdx = i ^ 1;
+      if (inp.pressed('up')) this.menuIdx = (i + 4) % 6;
+      if (inp.pressed('down')) this.menuIdx = (i + 2) % 6;
+      if (this.menuIdx !== i) audio.sfx('blip');
+      if (inp.pressed('a')) this.choose(MENU[this.menuIdx]);
+      return;
+    }
+    if (this.mode === 'test') {
+      const rows = this.B.rows(this.sp);
+      if (inp.pressed('up')) this.row = (this.row + rows.length - 1) % rows.length;
+      if (inp.pressed('down')) this.row = (this.row + 1) % rows.length;
+      const d = inp.pressed('left') ? -1 : inp.pressed('right') ? 1 : 0;
+      if (d) { rows[this.row].step(this.testInput, d); audio.sfx('blip'); }
+      this.shown = { i: this.testInput };
+      if (inp.pressed('a')) this.runTest();
+      else if (inp.pressed('b')) this.mode = 'menu';
+      return;
+    }
+    if (this.mode === 'theory') {
+      const n = this.candidates.length;
+      if (inp.pressed('up')) this.theoryIdx = (this.theoryIdx + n - 1) % n;
+      if (inp.pressed('down')) this.theoryIdx = (this.theoryIdx + 1) % n;
+      if (inp.pressed('a')) this.theorize(this.theoryIdx);
+      else if (inp.pressed('b')) this.mode = 'menu';
+    }
+  }
+
+  choose(opt) {
+    audio.sfx('blip');
+    if (opt === 'TEST') {
+      if (this.tired()) return;
+      this.mode = 'test'; this.row = 0;
+    } else if (opt === 'OBSERVE') this.watch();
+    else if (opt === 'SAMPLE') this.sample();
+    else if (opt === 'HYPOTHESIS') {
+      if (this.rec.status === 'done') this.say(`You already established this: "${this.B.ruleText(this.sp, this.truth)}".`);
+      else { this.mode = 'theory'; this.theoryIdx = 0; }
+    } else if (opt === 'BAG') this.openBag();
+    else if (opt === 'LEAVE') this.say('You quietly step away.', () => this.end('left'));
+  }
+
+  // ---------------------------------------------------------- drawing
+  draw(g) {
+    if (this.mode === 'intro') {
+      const on = Math.floor(this.introT * 10) % 2 === 0;
+      g.fillStyle = on ? INK : '#f8f4e8';
+      g.fillRect(0, 0, 176, 144);
+      return;
+    }
+    g.fillStyle = '#eef3dc';
+    g.fillRect(0, 0, 176, 144);
+    g.fillStyle = '#c8dca0';
+    for (let y = -5; y <= 5; y++) {
+      const w = Math.round(30 * Math.sqrt(1 - (y * y) / 25));
+      g.fillRect(146 - w, 56 + y, w * 2, 1);
+    }
+    if (this.mode === 'theory' || !this.shown) return;
+    const sp = this.sp, i = this.shown.i;
+    if (this.key === 'feed') drawStimulus(g, sp.disc, i, COLOR_HEX[i.c], 131, 68);
+    else if (this.key === 'hunt') {
+      for (let k = 0; k < i.n; k++) drawForm(g, sp.disc, this.B.prey(sp), INK, 131 + (k % 3) * 9, 64 + Math.floor(k / 3) * 9);
+    } else if (this.key === 'habitat') {
+      for (let k = 0; k < HABITAT_MAX; k++) {
+        const t = k / (HABITAT_MAX - 1);
+        g.fillStyle = k < i.v ? `hsl(${220 - t * 220},70%,55%)` : '#d8d0c0';
+        g.fillRect(122 + k * 4, 72, 3, 8);
+      }
+      g.fillStyle = INK;
+      const mx = 122 + (i.v - 1) * 4 + 1;
+      g.fillRect(mx - 1, 68, 3, 1); g.fillRect(mx, 69, 1, 2);
+    }
+  }
+
+  drawUI(ui) {
+    if (this.mode === 'intro') return;
+    const sp = this.sp;
+    const theory = this.mode === 'theory';
+
+    if (!theory) this.drawCreatures(ui);
+
+    // header
+    if (!theory) {
+      ui.text(sp.name, 4, 3);
+      ui.text(`${sp.disc.toUpperCase()}  GEN ${sp.tier}`, 4, 13, { size: 5, color: this.info.color });
+      const ind = this.ind;
+      const who = `${ind.sex === 'F' ? 'F' : 'M'} size${ind.size} shade${ind.shade} marks${ind.marks}`;
+      ui.text(this.group.length > 1 ? `#${this.focus + 1}/${this.group.length} ${who}` : who, 4, 20, { size: 5, color: MUTED });
+      ui.text(this.plant ? 'DAYLIGHT' : 'PATIENCE', 4, 27, { size: 5 });
+      for (let k = 0; k < Math.max(this.patience, 1); k++) ui.rect(32 + k * 5, 27, 4, 4, k < this.patience ? '#e0a030' : '#d8d0c0');
+      this.drawNotes(ui);
+    }
+
+    if (this.react) {
+      ui.box(158, 0, 16, 16);
+      ui.text(this.react.yes ? '!' : '?', 166, 4, { align: 'center', color: this.react.yes ? YES : NO });
+    }
+
+    if (this.mode === 'msg') {
+      ui.box(0, 96, 176, 48);
+      let rem = Math.floor(this.chars);
+      this.lines.forEach((l, k) => { ui.text(l.slice(0, Math.max(0, rem)), 8, 101 + k * 12); rem -= l.length; });
+    } else if (this.mode === 'menu' || this.mode === 'react') {
+      ui.box(0, 96, 176, 48);
+      ui.text('What will', 8, 104, { size: 7 });
+      ui.text('you do?', 8, 116, { size: 7 });
+      ui.box(66, 96, 110, 48);
+      MENU.forEach((m, i) => {
+        const x = 80 + (i & 1) * 46, y = 103 + (i >> 1) * 12;
+        const dim = (m === 'TEST' || m === 'OBSERVE' || m === 'SAMPLE') && this.patience <= 0;
+        ui.text(m, x, y, { size: 7, color: dim ? MUTED : INK });
+        if (i === this.menuIdx && this.mode === 'menu') ui.cursor(x - 8, y + 1);
+      });
+    } else if (this.mode === 'test') {
+      ui.box(0, 96, 176, 48);
+      const rows = this.B.rows(sp);
+      rows.forEach((row, i) => {
+        const y = 102 + i * 12;
+        ui.text(row.label, 14, y, { size: 6 });
+        ui.text(`< ${row.get(this.testInput)} >`, 76, y, { size: 7, color: row.color ? COLOR_HEX[row.color(this.testInput)] : INK });
+        if (i === this.row) ui.cursor(6, y);
+      });
+      if (this.key === 'court') ui.text(`rival: ${this.testInput.a.join('/')}`, 14, 102 + rows.length * 12, { size: 5, color: MUTED });
+      ui.text(this.B.testHint(this.sp), 168, 104, { size: 6, align: 'right' });
+      ui.text('B: back', 168, 116, { size: 6, align: 'right' });
+      ui.text('costs 1 patience', 168, 128, { size: 5, align: 'right', color: MUTED });
+    } else if (theory) this.drawTheory(ui);
+  }
+
+  drawCreatures(ui) {
+    const sp = this.sp;
+    let ox = 0, oy = 0;
+    if (this.react) {
+      if (this.react.yes) oy = -Math.round(Math.abs(Math.sin(this.time * 14)) * 5);
+      else ox = Math.floor(this.time * 30) % 2 ? 2 : -2;
+    }
+    // other members of the group, behind
+    const others = this.group.map((ind, k) => k).filter((k) => k !== this.focus);
+    others.forEach((k, n) => ui.sprite(individualSprite(sp, this.group[k]), 124, n ? 58 : 36, 22 * sizeScale(this.group[k])));
+    const bob = this.react ? 0 : Math.round(Math.sin(this.time * 2.2));
+    ui.sprite(individualSprite(sp, this.ind), 148 + ox, 58 + oy + bob, 44 * sizeScale(this.ind), this.ind.id % 2 === 0);
+
+    if (!this.shown) return;
+    if (this.key === 'court') {
+      const i = this.shown.i;
+      [i.a, i.b].forEach((t, k) => {
+        const x = 128 + k * 32;
+        ui.sprite(individualSprite(sp, individualFromTraits(t, 1000 + k)), x, 88, 26 * sizeScale(individualFromTraits(t)), k === 0);
+        ui.text(t.join('/'), x, 89, { size: 5, align: 'center', color: this.shown.o === k ? YES : INK });
+      });
+      if (this.mode === 'test') ui.text('DECOY', 160, 63, { size: 5, align: 'center', color: MUTED });
+    }
+    if (this.shown.o !== undefined && this.mode !== 'test') {
+      const t = this.B.outText(sp, this.shown);
+      ui.text(t, 146, 60, { size: 5, align: 'center', color: this.B.obsText(sp, this.shown)[2] ? YES : NO });
+    }
+    if (this.key === 'habitat' && this.mode === 'test') ui.text(`${this.B.rows(sp)[0].label} ${this.shown.i.v}`, 146, 83, { size: 5, align: 'center' });
+  }
+
+  drawNotes(ui) {
+    const { sp, B, rec } = this;
+    ui.box(0, 33, 114, 63);
+    ui.text(`${this.label} NOTES`, 6, 37, { size: 5, color: MUTED });
+    ui.text(`${rec.obs.length} obs`, 108, 37, { size: 5, align: 'right', color: MUTED });
+    if (this.key === 'court') ui.text('size/shade/marks', 6, 43, { size: 4, color: MUTED });
+    rec.obs.slice(-3).forEach((o, k) => {
+      const y = 48 + k * 8;
+      const [l, r, good] = B.obsText(sp, o);
+      ui.text(l, 6, y, { size: 5 });
+      ui.text(r, 108, y, { size: 5, align: 'right', color: good ? YES : NO });
+    });
+    ui.rect(6, 73, 102, 0.5, MUTED);
+    let status, color = INK, detail = '';
+    if (rec.status === 'done') {
+      const goal = nextSample(rec), have = SAMPLE_TIERS[paperTier(rec)];
+      status = goal ? (rec.inds.length >= goal ? `n=${have} PAPER · n=${goal} READY!` : `n=${have} PAPER · next n=${goal}: ${rec.inds.length}/${goal}`) : `ESTABLISHED · n=${have}`;
+      color = YES; detail = B.ruleText(sp, this.truth);
+    }
+    else if (rec.status === 'claim') { status = 'READY FOR PEER REVIEW'; color = YES; detail = B.ruleText(sp, rec.hyp); }
+    else if (rec.hyp) {
+      status = `HYP  evid ${Math.min(rec.conf, this.need)}/${this.need}  inds ${rec.inds.length}/${INDIVIDUALS_NEEDED}`;
+      detail = B.ruleText(sp, rec.hyp);
+    } else { status = 'NO HYPOTHESIS YET'; color = MUTED; detail = 'Collect data, then pick one under HYPOTHESIS.'; }
+    ui.text(status, 6, 76, { size: 5, color });
+    ui.wrap(detail, 102, 5).slice(0, 2).forEach((l, k) => ui.text(l, 6, 83 + k * 6, { size: 5 }));
+  }
+
+  drawTheory(ui) {
+    const { sp, B, rec } = this;
+    ui.box(0, 0, 176, 48);
+    ui.text(`${this.label} NOTES (${rec.obs.length})`, 6, 4, { size: 5, color: MUTED });
+    if (this.key === 'court') ui.text('size/shade/marks', 170, 4, { size: 5, align: 'right', color: MUTED });
+    const recent = rec.obs.slice(-10);
+    recent.forEach((o, k) => {
+      const col = k % 2, y = 11 + Math.floor(k / 2) * 7, x = 6 + col * 84;
+      const [l, r, good] = B.obsText(sp, o);
+      ui.text(l, x, y, { size: 5 });
+      ui.text(r, x + 78, y, { size: 5, align: 'right', color: good ? YES : NO });
+    });
+    ui.box(0, 48, 176, 96);
+    ui.text('PICK A HYPOTHESIS  (A = propose, B = back)', 88, 53, { size: 5, align: 'center', color: MUTED });
+    let y = 62;
+    this.candidates.forEach((c, i) => {
+      const lines = ui.wrap(B.ruleText(sp, c), 148, 6);
+      const struck = this.struck(i);
+      const mine = rec.hyp && sameRule(B, c, rec.hyp);
+      lines.forEach((l, k) => {
+        ui.text(l, 16, y + k * 8, { size: 6, color: struck ? MUTED : mine ? '#3d7fd6' : INK });
+        if (struck) ui.rect(16, y + k * 8 + 3, ui.measure(l, 6), 0.5, MUTED);
+      });
+      if (mine) ui.text('*', 170, y, { size: 6, align: 'right', color: '#3d7fd6' });
+      if (this.litTags.has(i)) ui.text(`[${this.litTags.get(i)}]`, 170, y + lines.length * 8 - 2, { size: 4, align: 'right', color: '#a06a10' });
+      if (i === this.theoryIdx) ui.cursor(7, y);
+      y += lines.length * 8 + 4;
+    });
+  }
+}
+

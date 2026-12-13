@@ -1,0 +1,42 @@
+// Keyboard input with Game Boy style buttons.
+const MAP = {
+  ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
+  ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
+  KeyZ: 'a', Space: 'a', KeyJ: 'a',
+  KeyX: 'b', Escape: 'b', Backspace: 'b', KeyK: 'b',
+  Enter: 'start', ShiftLeft: 'run', ShiftRight: 'run',
+  KeyM: 'map', KeyN: 'mute', F3: 'debug', Backquote: 'debug',
+};
+const DIRS = ['up', 'down', 'left', 'right'];
+
+export class Input {
+  constructor() {
+    this.codes = new Set();
+    this.just = new Set();
+    this.dirStack = [];
+    addEventListener('keydown', (e) => {
+      if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
+      const k = MAP[e.code];
+      if (!k) return;
+      e.preventDefault();
+      if (e.repeat) return;
+      this.codes.add(e.code);
+      this.just.add(k);
+      if (DIRS.includes(k)) {
+        this.dirStack = this.dirStack.filter((d) => d !== k);
+        this.dirStack.push(k);
+      }
+    });
+    addEventListener('keyup', (e) => {
+      const k = MAP[e.code];
+      if (!k) return;
+      this.codes.delete(e.code);
+      if (!this.down(k)) this.dirStack = this.dirStack.filter((d) => d !== k);
+    });
+    addEventListener('blur', () => { this.codes.clear(); this.dirStack = []; });
+  }
+  down(k) { for (const c of this.codes) if (MAP[c] === k) return true; return false; }
+  pressed(k) { return this.just.has(k); }
+  dirHeld() { return this.dirStack[this.dirStack.length - 1] || null; }
+  endFrame() { this.just.clear(); }
+}

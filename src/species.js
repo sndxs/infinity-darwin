@@ -1,0 +1,402 @@
+// Species, genomes, lineages and hidden behavioural rules.
+//
+// A species is identified by (family, tier). Tier 0 is the ancestral form found
+// near the starting station; tier t is a mutated descendant of tier t-1 and lives
+// farther away. Every species also has a hidden rule: a predicate over stimuli
+// (amount, colour, form). Encounters are about discovering that rule.
+import { RNG, hash32 } from './rng.js';
+
+export const DISCIPLINES = ['Biology', 'Math', 'Physics', 'Chemistry'];
+export const FAMILIES_PER_DISC = 6;
+
+export const DISC_INFO = {
+  Biology: {
+    hue: 110, color: '#3f9f4a', tool: 'food',
+    forms: ['berry', 'leaf', 'beetle'], plural: ['berries', 'leaves', 'beetles'],
+    yes: ['eagerly eats', 'happily nibbles'], no: ['sniffs and ignores', 'turns away from'],
+  },
+  Math: {
+    hue: 215, color: '#3d7fd6', tool: 'tokens',
+    forms: ['circle', 'square', 'triangle'], plural: ['circles', 'squares', 'triangles'],
+    yes: ['neatly arranges', 'hums along with'], no: ['scatters', 'frowns at'],
+  },
+  Physics: {
+    hue: 42, color: '#c98a10', tool: 'pulses',
+    forms: ['wave', 'beam', 'spark'], plural: ['waves', 'beams', 'sparks'],
+    yes: ['resonates with', 'glows brighter from'], no: ['deflects', 'shrugs off'],
+  },
+  Chemistry: {
+    hue: 300, color: '#b84fb8', tool: 'reagents',
+    forms: ['crystal', 'droplet', 'vapor'], plural: ['crystals', 'droplets', 'vapors'],
+    yes: ['absorbs', 'bubbles happily at'], no: ['hisses at', 'recoils from'],
+  },
+};
+
+export const COLORS = ['red', 'green', 'blue'];
+export const COLOR_HEX = ['#e04848', '#3fae48', '#4070e0'];
+export const MAX_N = 6;
+
+export const ALL_STIMULI = [];
+for (let n = 1; n <= MAX_N; n++) for (let c = 0; c < 3; c++) for (let f = 0; f < 3; f++) ALL_STIMULI.push({ n, c, f });
+
+export function describeStimulus(disc, s) {
+  const info = DISC_INFO[disc];
+  return `${s.n} ${COLORS[s.c]} ${s.n === 1 ? info.forms[s.f] : info.plural[s.f]}`;
+}
+
+// ---------------------------------------------------------------- rules
+
+export function testRule(r, s) {
+  switch (r.k) {
+    case 'color': return s.c === r.v;
+    case 'notColor': return s.c !== r.v;
+    case 'form': return s.f === r.v;
+    case 'notForm': return s.f !== r.v;
+    case 'even': return s.n % 2 === 0;
+    case 'odd': return s.n % 2 === 1;
+    case 'atLeast': return s.n >= r.v;
+    case 'atMost': return s.n <= r.v;
+    case 'prime': return s.n === 2 || s.n === 3 || s.n === 5;
+    case 'mult3': return s.n % 3 === 0;
+    case 'exactly': return s.n === r.v;
+    case 'and': return testRule(r.a, s) && testRule(r.b, s);
+    case 'or': return testRule(r.a, s) || testRule(r.b, s);
+    default: return false;
+  }
+}
+
+function shortAtom(disc, r) {
+  const info = DISC_INFO[disc];
+  switch (r.k) {
+    case 'color': return COLORS[r.v];
+    case 'notColor': return `not ${COLORS[r.v]}`;
+    case 'form': return info.plural[r.v];
+    case 'notForm': return `no ${info.plural[r.v]}`;
+    case 'even': return 'even amount';
+    case 'odd': return 'odd amount';
+    case 'atLeast': return `${r.v} or more`;
+    case 'atMost': return `${r.v} or fewer`;
+    case 'prime': return 'prime amount';
+    case 'mult3': return '3 or 6';
+    case 'exactly': return `exactly ${r.v}`;
+    default: return '?';
+  }
+}
+
+export function ruleText(disc, r) {
+  const info = DISC_INFO[disc];
+  switch (r.k) {
+    case 'and': return `Likes ${shortAtom(disc, r.a)} AND ${shortAtom(disc, r.b)}`;
+    case 'or': return `Likes ${shortAtom(disc, r.a)} OR ${shortAtom(disc, r.b)}`;
+    case 'color': return `Likes anything ${COLORS[r.v]}`;
+    case 'notColor': return `Dislikes anything ${COLORS[r.v]}`;
+    case 'form': return `Likes only ${info.plural[r.v]}`;
+    case 'notForm': return `Dislikes ${info.plural[r.v]}`;
+    case 'even': return 'Likes even amounts';
+    case 'odd': return 'Likes odd amounts';
+    case 'atLeast': return `Likes ${r.v} or more`;
+    case 'atMost': return `Likes ${r.v} or fewer`;
+    case 'prime': return 'Likes prime amounts (2,3,5)';
+    case 'mult3': return 'Likes amounts of 3 or 6';
+    case 'exactly': return `Likes exactly ${r.v}`;
+    default: return '?';
+  }
+}
+
+const ATOMS = {
+  color: (r) => ({ k: 'color', v: r.int(0, 2) }),
+  notColor: (r) => ({ k: 'notColor', v: r.int(0, 2) }),
+  form: (r) => ({ k: 'form', v: r.int(0, 2) }),
+  notForm: (r) => ({ k: 'notForm', v: r.int(0, 2) }),
+  even: () => ({ k: 'even' }),
+  odd: () => ({ k: 'odd' }),
+  atLeast: (r) => ({ k: 'atLeast', v: r.int(3, 5) }),
+  atMost: (r) => ({ k: 'atMost', v: r.int(2, 4) }),
+  prime: () => ({ k: 'prime' }),
+  mult3: () => ({ k: 'mult3' }),
+  exactly: (r) => ({ k: 'exactly', v: r.int(1, 6) }),
+};
+
+// Each discipline "thinks" differently: maths beasts care about numbers,
+// biology beasts about what the food looks like, and so on.
+const WEIGHTS = {
+  Biology: { color: 4, form: 4, notColor: 2, notForm: 2, atLeast: 1, atMost: 1, even: 1 },
+  Math: { even: 3, odd: 3, prime: 3, mult3: 3, exactly: 1, atLeast: 1, color: 1, form: 1 },
+  Physics: { atLeast: 4, atMost: 4, color: 2, form: 2, even: 1 },
+  Chemistry: { color: 3, form: 3, notColor: 2, notForm: 2, atLeast: 1, odd: 1 },
+};
+
+const attrOf = (a) => (a.k === 'color' || a.k === 'notColor' ? 'c' : a.k === 'form' || a.k === 'notForm' ? 'f' : 'n');
+
+function pickAtom(r, disc) {
+  const w = WEIGHTS[disc];
+  const keys = Object.keys(w);
+  let total = 0;
+  for (const k of keys) total += w[k];
+  let x = r.next() * total;
+  for (const k of keys) { x -= w[k]; if (x <= 0) return ATOMS[k](r); }
+  return ATOMS[keys[0]](r);
+}
+
+const positives = (rule) => ALL_STIMULI.reduce((n, s) => n + (testRule(rule, s) ? 1 : 0), 0);
+export const signature = (rule) => ALL_STIMULI.map((s) => (testRule(rule, s) ? '1' : '0')).join('');
+
+export function makeRule(r, disc, tier) {
+  const pCompound = Math.min(0.75, tier * 0.25 + (disc === 'Chemistry' ? 0.1 : 0));
+  for (let i = 0; i < 50; i++) {
+    let rule;
+    if (tier > 0 && r.next() < pCompound) {
+      const a = pickAtom(r, disc);
+      let b = pickAtom(r, disc);
+      for (let j = 0; j < 20 && attrOf(b) === attrOf(a); j++) b = pickAtom(r, disc);
+      if (attrOf(b) === attrOf(a)) continue;
+      rule = { k: r.next() < 0.6 ? 'and' : 'or', a, b };
+    } else {
+      rule = pickAtom(r, disc);
+    }
+    const p = positives(rule);
+    if (p >= 6 && p <= 48) return rule;
+  }
+  return { k: 'color', v: 0 };
+}
+
+// The correct rule plus distractors that all agree with what is already known.
+export function buildCandidates(r, sp, known, count = 4) {
+  const seen = new Set([signature(sp.rule)]);
+  const out = [sp.rule];
+  for (let i = 0; i < 400 && out.length < count; i++) {
+    const tier = Math.max(0, sp.tier - 1 + r.int(0, 2));
+    const d = makeRule(r, sp.disc, tier);
+    const sig = signature(d);
+    if (seen.has(sig)) continue;
+    if (!known.every((o) => testRule(d, o.s) === o.yes)) continue;
+    seen.add(sig);
+    out.push(d);
+  }
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(r.next() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- genomes & lineage
+
+const genomeCache = new Map();
+
+// A body plan made of parts, so families look clearly different and
+// descendants keep a family resemblance while drifting a little each tier.
+const DISC_PARTS = {
+  Biology: { ears: [1, 1, 2, 5, 0], arms: [0, 1, 1, 2], eyes: [0, 0, 0, 1], mouth: [1, 2, 3], pattern: [1, 3, 3, 0] },
+  Math: { ears: [3, 5, 0, 4], arms: [0, 1, 3], eyes: [1, 2, 0], mouth: [0, 1], pattern: [2, 2, 1, 4] },
+  Physics: { ears: [3, 3, 4, 1], arms: [2, 2, 1, 0], eyes: [0, 1, 2], mouth: [0, 3, 1], pattern: [2, 4, 1, 0] },
+  Chemistry: { ears: [0, 3, 2, 5], arms: [4, 4, 3, 0], eyes: [0, 2, 1], mouth: [2, 1, 0], pattern: [1, 1, 3, 4] },
+};
+
+function baseGenome(seed, family) {
+  const r = new RNG(hash32(seed, family, 101));
+  const disc = DISCIPLINES[family % DISCIPLINES.length];
+  const P = DISC_PARTS[disc];
+  const legs = r.pick([0, 2, 2, 4, 4]);
+  return {
+    rx: r.int(6, 11), ry: r.int(5, 8),
+    headR: r.int(4, 7), headMode: r.int(0, 2) === 0 ? 0 : 1, // 0 = merged into the body
+    legs, legLen: legs ? r.int(2, 5) : 0, legW: r.int(2, 3),
+    ears: r.pick(P.ears), arms: r.pick(P.arms), eyes: r.pick(P.eyes), eyeSize: r.int(1, 2), eyeSep: r.int(2, 4),
+    mouth: r.pick(P.mouth), pattern: r.pick(P.pattern), back: r.pick([0, 0, 1, 2]),
+    noise: r.int(0, 0x7fffffff),
+    hue: (DISC_INFO[disc].hue + r.int(-35, 35) + 360) % 360,
+    sat: r.int(40, 75),
+    lit: r.int(45, 58),
+    accent: r.int(0, 359),
+  };
+}
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function mutate(g, r) {
+  const m = { ...g };
+  const n = r.int(1, 2);
+  for (let i = 0; i < n; i++) {
+    switch (r.int(0, 9)) {
+      case 0: m.rx = clamp(m.rx + r.pick([-1, 1]), 6, 12); break;
+      case 1: m.ry = clamp(m.ry + r.pick([-1, 1]), 4, 9); break;
+      case 2: m.headR = clamp(m.headR + r.pick([-1, 1]), 3, 7); break;
+      case 3: m.legLen = m.legs ? clamp(m.legLen + r.pick([-1, 1]), 1, 6) : 0; break;
+      case 4: m.ears = r.int(0, 5); break;
+      case 5: m.arms = r.int(0, 4); break;
+      case 6: m.pattern = r.int(0, 4); break;
+      case 7: m.mouth = r.int(0, 3); break;
+      case 8: m.back = r.int(0, 2); break;
+      default: m.eyeSep = clamp(m.eyeSep + r.pick([-1, 1]), 1, 5);
+    }
+  }
+  m.hue = (m.hue + r.int(-18, 18) + 360) % 360;
+  m.accent = (m.accent + r.int(-40, 40) + 360) % 360;
+  m.noise = hash32(m.noise, 7) & 0x7fffffff;
+  return m;
+}
+
+export function genomeOf(seed, family, tier) {
+  const key = `${seed}:${family}:${tier}`;
+  let g = genomeCache.get(key);
+  if (g) return g;
+  g = tier <= 0 ? baseGenome(seed, family) : mutate(genomeOf(seed, family, tier - 1), new RNG(hash32(seed, family, tier, 202)));
+  genomeCache.set(key, g);
+  return g;
+}
+
+// ---------------------------------------------------------------- names
+
+const ROOT_A = ['ka', 'lo', 'mi', 'ze', 'ru', 'ta', 'vo', 'shi', 'pa', 'no', 'gri', 'fla', 'bru', 'qui', 'sel', 'dra', 'mor', 'tin', 'wa', 'yu', 'be', 'cha', 'fen', 'ho', 'ju', 'xe', 'ori', 'ula'];
+const ROOT_B = ['ra', 'li', 'mo', 'ne', 'ka', 'zu', 'ri', 'po', 'la', 've', 'to', 'sa', 'bi', 'du'];
+const ENDS = ['ix', 'on', 'ar', 'el', 'um', 'ox', 'ith', 'a', 'o', 'ee', 'ling', 'pip', 'fin', 'wick', 'dor', 'nut', 'opod', 'ite', 'yx', 'us', 'is', 'ora', 'ant', 'id'];
+const EPITHETS = ['velox', 'minor', 'major', 'borealis', 'australis', 'montanus', 'aquaticus', 'lucidus', 'obscurus', 'spiralis', 'rapidus', 'silvestris', 'primus', 'novus', 'vetus', 'rubens', 'caeruleus', 'viridis', 'luminosus', 'magnus', 'parvus', 'ferox', 'placidus', 'curiosus', 'geometricus', 'quanticus', 'volatilis', 'mirabilis', 'errans', 'infinitus'];
+const VOWELS = 'aeiouy';
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+function familyRoot(seed, family) {
+  const r = new RNG(hash32(seed, family, 303));
+  return r.pick(ROOT_A) + r.pick(ROOT_B);
+}
+
+function commonName(seed, family, tier) {
+  let root = familyRoot(seed, family);
+  const end = ENDS[hash32(seed, family, tier, 304) % ENDS.length];
+  if (VOWELS.includes(root[root.length - 1]) && VOWELS.includes(end[0])) root = root.slice(0, -1);
+  return cap(root + end);
+}
+
+// ---------------------------------------------------------------- species
+
+const speciesCache = new Map();
+
+// ---------------------------------------------------------------- plants
+//
+// Plant families start at PLANT_BASE, so a species id stays "family.tier" and
+// every lookup by id works for plants too.
+export const PLANT_BASE = 1000;
+export const PLANT_FAMILIES_PER_DISC = 4;
+const PLANT_ENDS = ['wort', 'bloom', 'fern', 'leaf', 'thorn', 'cap', 'vine', 'moss', 'bell', 'reed', 'root', 'petal'];
+
+function basePlantGenome(seed, family) {
+  const r = new RNG(hash32(seed, family, 111));
+  const disc = DISCIPLINES[family % DISCIPLINES.length];
+  return {
+    stem: r.int(8, 18), leaves: r.int(1, 4), leafShape: r.int(0, 2), petals: r.pick([3, 4, 5, 6, 8]),
+    petalShape: r.int(0, 2), bloomR: r.int(3, 6), heads: r.pick([1, 1, 1, 2, 3]), thorns: r.next() < 0.3,
+    hue: (DISC_INFO[disc].hue + 120 + r.int(-60, 60) + 360) % 360, leafHue: r.int(80, 150),
+    sat: r.int(55, 80), lit: r.int(50, 62), accent: r.int(0, 359), noise: r.int(0, 0x7fffffff),
+    // a few fields shared with animal genomes (used by remnants and genetics)
+    ears: 0, back: r.int(0, 2), legs: 0, pattern: r.int(0, 4),
+  };
+}
+
+function plantGenome(seed, family, tier) {
+  const key = `${seed}:${family}:${tier}`;
+  let g = genomeCache.get(key);
+  if (g) return g;
+  if (tier <= 0) g = basePlantGenome(seed, family);
+  else {
+    const p = plantGenome(seed, family, tier - 1);
+    const r = new RNG(hash32(seed, family, tier, 212));
+    g = { ...p };
+    switch (r.int(0, 5)) {
+      case 0: g.petals = r.pick([3, 4, 5, 6, 8]); break;
+      case 1: g.stem = clamp(g.stem + r.pick([-3, 3]), 6, 20); break;
+      case 2: g.leaves = clamp(g.leaves + r.pick([-1, 1]), 1, 5); break;
+      case 3: g.petalShape = r.int(0, 2); break;
+      case 4: g.heads = clamp(g.heads + r.pick([-1, 1]), 1, 3); break;
+      default: g.thorns = !g.thorns;
+    }
+    g.hue = (g.hue + r.int(-25, 25) + 360) % 360;
+    g.noise = hash32(g.noise, 9) & 0x7fffffff;
+  }
+  genomeCache.set(key, g);
+  return g;
+}
+
+function plantName(seed, family, tier) {
+  const root = familyRoot(seed, family);
+  const end = PLANT_ENDS[hash32(seed, family, tier, 314) % PLANT_ENDS.length];
+  const pre = tier > 0 ? ['', 'Tall ', 'Star', 'Ghost', 'Sun', 'Moon', 'Iron'][hash32(seed, family, tier, 315) % 7] : '';
+  return pre.endsWith(' ') ? pre + cap(root + end) : cap(pre + root + end);
+}
+
+export function plantAt(seed, x, y, biome, origin) {
+  const dist = Math.hypot(x - origin.x, y - origin.y);
+  const tier = Math.floor(dist / TIER_DISTANCE);
+  const rx = Math.floor(x / 64), ry = Math.floor(y / 64);
+  const disc = (BIOME_DISC[biome] || BIOME_DISC.meadow)[hash32(seed, rx, ry, 61) % (BIOME_DISC[biome] || BIOME_DISC.meadow).length];
+  const di = DISCIPLINES.indexOf(disc);
+  const famIdx = hash32(seed, rx, ry, di, 62) % PLANT_FAMILIES_PER_DISC;
+  return getSpecies(seed, PLANT_BASE + di + DISCIPLINES.length * famIdx, tier);
+}
+
+export function getSpecies(seed, family, tier) {
+  const key = `${seed}:${family}:${tier}`;
+  let sp = speciesCache.get(key);
+  if (sp) return sp;
+  const disc = DISCIPLINES[family % DISCIPLINES.length];
+  const plant = family >= PLANT_BASE;
+  const g = plant ? plantGenome(seed, family, tier) : genomeOf(seed, family, tier);
+  sp = {
+    id: `${family}.${tier}`,
+    seed, family, tier, disc,
+    kind: plant ? 'plant' : 'animal',
+    name: plant ? plantName(seed, family, tier) : commonName(seed, family, tier),
+    sci: `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
+    genome: g,
+    rule: makeRule(new RNG(hash32(seed, family, tier, 404)), disc, tier),
+    color: `hsl(${g.hue},${g.sat}%,${g.lit}%)`,
+    sciPlant: plant,
+    light: `hsl(${g.hue},${g.sat}%,${Math.min(88, g.lit + 24)}%)`,
+    dark: `hsl(${g.hue},${g.sat}%,${Math.max(18, g.lit - 24)}%)`,
+    accent: `hsl(${g.accent},65%,62%)`,
+  };
+  speciesCache.set(key, sp);
+  return sp;
+}
+
+export function speciesById(seed, id) {
+  const [family, tier] = id.split('.').map(Number);
+  return getSpecies(seed, family, tier);
+}
+
+const BIOME_DISC = {
+  meadow: ['Biology', 'Math', 'Biology', 'Physics'],
+  forest: ['Biology', 'Chemistry', 'Biology', 'Math'],
+  shore: ['Physics', 'Chemistry', 'Biology'],
+  highland: ['Math', 'Physics', 'Chemistry', 'Physics'],
+};
+
+export const TIER_DISTANCE = 140; // tiles from the origin per evolutionary step
+
+// Which species lives here? Depends on biome, region (each region hosts a few
+// families) and distance from the origin (which sets the lineage tier).
+export function wildSpecies(seed, x, y, biome, origin, r) {
+  const dist = Math.hypot(x - origin.x, y - origin.y);
+  const tier = Math.floor(dist / TIER_DISTANCE);
+  const disc = r.pick(BIOME_DISC[biome] || BIOME_DISC.meadow);
+  const di = DISCIPLINES.indexOf(disc);
+  const rx = Math.floor(x / 64), ry = Math.floor(y / 64);
+  const famIdx = hash32(seed, rx, ry, di, r.int(0, 2)) % FAMILIES_PER_DISC;
+  return getSpecies(seed, di + DISCIPLINES.length * famIdx, tier);
+}
+
+// ---------------------------------------------------------------- career
+
+export const DEGREES = [
+  { name: 'Novice', at: 0 },
+  { name: 'B.Sc.', at: 60 },
+  { name: 'M.Sc.', at: 200 },
+  { name: 'Ph.D.', at: 500 },
+  { name: 'Professor', at: 1200 },
+  { name: 'Laureate', at: 3000 },
+];
+
+export function degreeIndex(points) {
+  let i = 0;
+  while (i + 1 < DEGREES.length && points >= DEGREES[i + 1].at) i++;
+  return i;
+}

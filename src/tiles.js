@@ -1,0 +1,363 @@
+// Tile types and their procedurally painted 16x16 pixel art.
+import { TILE } from './config.js';
+import { rand01 } from './rng.js';
+
+export const T = {
+  GRASS: 0, TALL: 1, TREE: 2, WATER: 3, SAND: 4, PATH: 5, ROCK: 6, DIRT: 7,
+  FLOWER: 8, BRIDGE: 9, ROOF: 10, ROOF_LAB: 11, WALL: 12, DOOR: 13, WINDOW: 14, SIGN: 15,
+  // interiors
+  FLOOR: 16, FLOOR_LAB: 17, IWALL: 18, IWINDOW: 19, SHELF: 20, BED: 21, TABLE: 22, CHAIR: 23,
+  PLANT: 24, STOVE: 25, RUG: 26, MAT: 27, COUNTER: 28, SEQUENCER: 29, TANK: 30, MICROSCOPE: 31,
+  BOARD: 32, VOID: 33, IWALL_LAB: 34, ROOF_TEST: 35, TERMINAL: 36,
+  ROOF_SHOP: 37, ROOF_TRAIN: 38, GOODS: 39, BENCH: 40, RAILMAP: 41, FLORA: 42, BOARD_Q: 43, TOWER: 44,
+};
+export const TILE_COUNT = 45;
+
+const SOLID = new Set([T.TREE, T.WATER, T.ROCK, T.ROOF, T.ROOF_LAB, T.WALL, T.DOOR, T.WINDOW, T.SIGN,
+  T.IWALL, T.IWINDOW, T.SHELF, T.BED, T.TABLE, T.PLANT, T.STOVE, T.COUNTER, T.SEQUENCER, T.TANK,
+  T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER]);
+export const isSolid = (t) => SOLID.has(t);
+
+export const C = {
+  ink: '#1d2b26',
+  grass: '#8ccf6a', grassL: '#b4e48c', grassD: '#68b052',
+  tall: '#5fae4a', tallL: '#8fd06c', tallD: '#2f6f34',
+  tree: '#3c8f45', treeL: '#6cbc5c', treeD: '#22603a', trunk: '#7a5230',
+  water: '#4f8fdc', waterL: '#b6dcff', waterD: '#3a6fb8',
+  sand: '#ecdca4', sandD: '#cdb67a',
+  path: '#dcc796', pathL: '#efe0b8', pathD: '#b89f6e',
+  dirt: '#c2a477', dirtD: '#9c7f55',
+  rock: '#a59c92', rockL: '#d0c8be', rockD: '#6e665e',
+  wood: '#b9824e', woodD: '#7a5230', woodL: '#d9a874',
+  roof: '#5874c4', roofD: '#3a4f94', roofL: '#7c96dc',
+  lab: '#2fa39a', labD: '#1d6e68', labL: '#6fd0c4',
+  test: '#8a5cc8', testD: '#5e3a94', testL: '#b494e4',
+  shop: '#e07a30', shopD: '#a85018', shopL: '#f4a860',
+  train: '#6a6a74', trainD: '#44444c', trainL: '#9a9aa4',
+  wall: '#f2ead8', wallD: '#c4b898',
+  door: '#8a5a34', doorK: '#f0d070',
+  glass: '#9fd0f0', glassL: '#e0f4ff',
+  flowerY: '#f8d838', flowerR: '#e85060', flowerW: '#ffffff',
+  floor: '#d8a868', floorD: '#a87840', floorL: '#e8c088',
+  lab1: '#f2f4f0', lab2: '#d6ece6', labG: '#b8ccc6',
+  paper: '#e8d8b8', paperD: '#d4c094', base: '#8a6040',
+  paperLab: '#e4eef0', paperLabD: '#c8dce0',
+  metal: '#b8c0c8', metalD: '#7a848e', metalL: '#e4e8ec',
+  bedR: '#d05050', bedRD: '#a03838', white: '#ffffff', pot: '#c8643c', potD: '#90442a',
+  leaf: '#3f9f4a', leafL: '#7ccc64', leafD: '#246a32', rug: '#b84848', rugL: '#e08860',
+  screen: '#103830', screenL: '#40e0a0',
+};
+
+// Colours used on the world map (one pixel per tile).
+export const MAP_COLORS = {
+  [T.GRASS]: '#8ccf6a', [T.TALL]: '#4f9e3c', [T.TREE]: '#2a6e36', [T.WATER]: '#4f8fdc',
+  [T.SAND]: '#ecdca4', [T.PATH]: '#e8d6a4', [T.ROCK]: '#7d756c', [T.DIRT]: '#c2a477',
+  [T.FLOWER]: '#a8dc80', [T.BRIDGE]: '#b9824e', [T.ROOF]: '#5874c4', [T.ROOF_LAB]: '#2fa39a',
+  [T.WALL]: '#f2ead8', [T.DOOR]: '#8a5a34', [T.WINDOW]: '#9fd0f0', [T.SIGN]: '#b9824e', [T.ROOF_TEST]: '#8a5cc8', [T.FLORA]: '#d860c0', [T.TOWER]: '#5a7a9a', [T.BOARD_Q]: '#9a6a3a', [T.ROOF_SHOP]: '#e07a30', [T.ROOF_TRAIN]: '#6a6a74',
+};
+
+const grass = (x, y) => { const h = rand01(11, x, y); return h < 0.06 ? C.grassD : h < 0.11 ? C.grassL : C.grass; };
+const dirt = (x, y) => (rand01(15, x, y) < 0.09 ? C.dirtD : C.dirt);
+
+const TUFT = [
+  '........',
+  '..d...d.',
+  '.dLd.dLd',
+  '.dLd.dLd',
+  'dLLLdLLL',
+  'dLLLdLLL',
+  'dddddddd',
+  '........',
+];
+
+function roof(base, dark, light) {
+  return (x, y) => {
+    if (y % 4 === 3) return dark;
+    if ((x + (Math.floor(y / 4) % 2) * 2) % 4 === 0) return dark;
+    return y % 4 === 0 ? light : base;
+  };
+}
+
+const wall = (x, y) => (y === 0 || x % 8 === 0 ? C.wallD : C.wall);
+
+const DRAW = {
+  [T.GRASS]: grass,
+  [T.TALL]: (x, y) => {
+    const row = Math.floor(y / 8);
+    const ch = TUFT[y % 8][(x + row * 4) % 8];
+    return ch === 'd' ? C.tallD : ch === 'L' ? C.tallL : C.tall;
+  },
+  [T.TREE]: (x, y) => {
+    const dx = x - 7.5, dy = y - 6.5, d = Math.sqrt(dx * dx + dy * dy);
+    if (d <= 7) {
+      if (d > 6.1) return C.ink;
+      if ((x - 5) ** 2 + (y - 4) ** 2 < 5) return C.treeL;
+      if (dx + dy > 4) return C.treeD;
+      return rand01(12, x, y) < 0.12 ? C.treeD : C.tree;
+    }
+    if (y >= 13 && x >= 6 && x <= 9) return x === 6 || x === 9 || y === 15 ? C.ink : C.trunk;
+    return grass(x, y);
+  },
+  [T.WATER]: (x, y, f) => {
+    if (y % 8 === 3 && (x + f * 4 + Math.floor(y / 8) * 3) % 8 < 3) return C.waterL;
+    return rand01(13, x, y) < 0.04 ? C.waterD : C.water;
+  },
+  [T.SAND]: (x, y) => (rand01(14, x, y) < 0.1 ? C.sandD : C.sand),
+  [T.PATH]: (x, y) => { const h = rand01(16, x, y); return h < 0.08 ? C.pathD : h < 0.13 ? C.pathL : C.path; },
+  [T.DIRT]: dirt,
+  [T.ROCK]: (x, y) => {
+    const dx = (x - 7.5) / 7.5, dy = (y - 8.5) / 6.8, d = dx * dx + dy * dy;
+    if (d <= 1) {
+      if (d > 0.76) return C.ink;
+      if (dx + dy < -0.6) return C.rockL;
+      if (dx + dy > 0.5) return C.rockD;
+      return rand01(17, x, y) < 0.08 ? C.rockD : C.rock;
+    }
+    return dirt(x, y);
+  },
+  [T.FLOWER]: (x, y, f) => {
+    const spots = [[3, 3, C.flowerR], [11, 5, C.flowerW], [5, 11, C.flowerW], [12, 12, C.flowerR]];
+    for (const [sx, sy, col] of spots) {
+      const dx = x - sx - (f && col === C.flowerR ? 1 : 0), dy = y - sy;
+      if (dx === 0 && dy === 0) return C.flowerY;
+      if (Math.abs(dx) + Math.abs(dy) === 1) return col;
+    }
+    return grass(x, y);
+  },
+  // a rare plant worth studying: a leafy bush with a big bloom
+  [T.FLORA]: (x, y, f) => {
+    const dx = x - 7.5, dy = y - 9;
+    const sway = f ? 1 : 0;
+    const fx = x - 7.5 - sway * 0.5, fy = y - 4;
+    if (fx * fx + fy * fy <= 4) return fx * fx + fy * fy <= 1 ? '#f8e058' : '#e050b8';
+    if (Math.abs(x - 7.5) < 1 && y >= 6 && y <= 13) return '#2a7a34';
+    if (dx * dx / 30 + (y - 11) * (y - 11) / 9 <= 1) return (x + y) % 3 ? '#3fae48' : '#2a8a38';
+    if (dx * dx / 34 + (y - 11) * (y - 11) / 11 <= 1) return C.ink;
+    return grass(x, y);
+  },
+  // the Darwin Tower: a glass and steel high-rise (drawn as a facade of windows)
+  [T.TOWER]: (x, y) => {
+    if (x === 0 || x === 15) return '#3a4a5a';
+    if (y % 8 === 0) return '#3a4a5a';
+    if (x % 5 === 0) return '#6a7a8a';
+    return (y % 8) < 3 ? '#bfe0f8' : (x + y) % 7 === 0 ? '#ffffff' : '#7fb0d8';
+  },
+  // a town notice board for adventures
+  [T.BOARD_Q]: (x, y) => {
+    if (y >= 11 && (x === 3 || x === 12)) return C.woodD;
+    if (y >= 2 && y <= 10 && x >= 1 && x <= 14) {
+      if (y === 2 || y === 10 || x === 1 || x === 14) return C.woodD;
+      if ((x >= 3 && x <= 6 && y >= 4 && y <= 8) || (x >= 9 && x <= 12 && y >= 4 && y <= 7)) return (y === 5 || y === 7) && x % 2 ? '#a0a0a0' : '#f4f0e0';
+      return C.wood;
+    }
+    return grass(x, y);
+  },
+  [T.BRIDGE]: (x, y) => {
+    if (y === 0 || y === 15) return C.ink;
+    if (y === 1 || y === 14) return C.woodD;
+    if (x % 4 === 0) return C.woodD;
+    return y % 5 === 2 ? C.woodL : C.wood;
+  },
+  [T.ROOF]: roof(C.roof, C.roofD, C.roofL),
+  [T.ROOF_LAB]: roof(C.lab, C.labD, C.labL),
+  [T.ROOF_TEST]: roof(C.test, C.testD, C.testL),
+  [T.ROOF_SHOP]: roof(C.shop, C.shopD, C.shopL),
+  [T.ROOF_TRAIN]: roof(C.train, C.trainD, C.trainL),
+  [T.WALL]: wall,
+  [T.DOOR]: (x, y) => {
+    if (x >= 4 && x <= 11 && y >= 4) {
+      if (x === 4 || x === 11 || y === 4) return C.ink;
+      if (x === 9 && y === 10) return C.doorK;
+      return C.door;
+    }
+    return wall(x, y);
+  },
+  [T.WINDOW]: (x, y) => {
+    if (x >= 3 && x <= 12 && y >= 3 && y <= 11) {
+      if (x === 3 || x === 12 || y === 3 || y === 11 || y === 7) return C.ink;
+      return x + y < 12 ? C.glassL : C.glass;
+    }
+    return wall(x, y);
+  },
+  [T.SIGN]: (x, y) => {
+    if (x >= 2 && x <= 13 && y >= 2 && y <= 9) {
+      if (x === 2 || x === 13 || y === 2 || y === 9) return C.ink;
+      if ((y === 5 || y === 7) && x >= 4 && x <= 11) return C.woodD;
+      return C.woodL;
+    }
+    if (x >= 7 && x <= 8 && y >= 10) return x === 7 ? C.woodD : C.wood;
+    return grass(x, y);
+  },
+};
+
+// ---------------------------------------------------------------- interiors
+const floor = (x, y) => {
+  if (y % 4 === 3) return C.floorD;
+  if ((x + (Math.floor(y / 4) % 2) * 8) % 16 === 0) return C.floorD;
+  return rand01(21, x, y) < 0.06 ? C.floorL : C.floor;
+};
+const labFloor = (x, y) => (x % 8 === 0 || y % 8 === 0 ? C.labG : (Math.floor(x / 8) + Math.floor(y / 8)) % 2 ? C.lab2 : C.lab1);
+const iwall = (x, y) => (y >= 13 ? (y === 13 ? C.ink : C.base) : x % 4 === 0 ? C.paperD : C.paper);
+const iwallLab = (x, y) => (y >= 13 ? (y === 13 ? C.ink : C.metalD) : y % 8 === 0 ? C.paperLabD : C.paperLab);
+// Draws `fn` over a background; fn returns null for "transparent".
+// Furniture is drawn with a transparent background; the room draws its floor or wall underneath.
+const over = (bg, fn) => (x, y, f) => fn(x, y, f) ?? null;
+const box = (x, y, x0, y0, x1, y1) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+const edge = (x, y, x0, y0, x1, y1) => box(x, y, x0, y0, x1, y1) && (x === x0 || x === x1 || y === y0 || y === y1);
+const BOOKS = ['#c04040', '#4060c0', '#40a050', '#e0b030', '#9050b0', '#e07030'];
+
+Object.assign(DRAW, {
+  [T.FLOOR]: floor,
+  [T.FLOOR_LAB]: labFloor,
+  [T.IWALL]: iwall,
+  [T.IWALL_LAB]: iwallLab,
+  [T.VOID]: () => '#000000',
+  [T.IWINDOW]: over(iwall, (x, y) => {
+    if (!box(x, y, 2, 2, 13, 11)) return null;
+    if (edge(x, y, 2, 2, 13, 11) || x === 7 || x === 8) return x === 8 && !edge(x, y, 2, 2, 13, 11) ? C.woodL : C.woodD;
+    return x + y < 12 ? C.glassL : C.glass;
+  }),
+  [T.BOARD]: over(iwallLab, (x, y) => {
+    if (!box(x, y, 1, 2, 14, 11)) return null;
+    if (edge(x, y, 1, 2, 14, 11)) return C.metalD;
+    if (y === 5 && x > 3 && x < 12) return '#3d7fd6';
+    if (y === 8 && x > 2 && x < 9) return '#d04040';
+    if ((y === 6 || y === 7) && x === 11) return '#2e9a46';
+    return C.white;
+  }),
+  [T.SHELF]: over(floor, (x, y) => {
+    if (!box(x, y, 1, 0, 14, 15)) return null;
+    if (x === 1 || x === 14 || y === 0 || y === 5 || y === 10 || y === 15) return C.woodD;
+    if (y === 1 || y === 6 || y === 11) return C.ink;
+    const col = BOOKS[(Math.floor(x / 2) + Math.floor(y / 5) * 3) % BOOKS.length];
+    return x % 2 === 0 ? col : (rand01(22, x, Math.floor(y / 5)) < 0.2 ? C.ink : col);
+  }),
+  [T.BED]: over(floor, (x, y) => {
+    if (!box(x, y, 1, 0, 14, 15)) return null;
+    if (edge(x, y, 1, 0, 14, 15)) return C.ink;
+    if (y <= 4) return x === 2 || x === 13 || y === 1 ? C.woodD : C.white;
+    if (y === 5) return C.bedRD;
+    return (x + y) % 6 === 0 ? C.bedRD : C.bedR;
+  }),
+  [T.TABLE]: over(floor, (x, y) => {
+    if (box(x, y, 0, 2, 15, 10)) return y === 2 || y === 10 ? C.ink : y === 3 ? C.woodL : y === 9 ? C.woodD : C.wood;
+    if (y >= 11 && y <= 14 && (x === 2 || x === 13)) return C.woodD;
+    return null;
+  }),
+  [T.CHAIR]: over(floor, (x, y) => {
+    if (edge(x, y, 4, 6, 11, 11)) return C.ink;
+    if (box(x, y, 4, 6, 11, 11)) return y === 7 ? C.woodL : C.wood;
+    if (y >= 12 && y <= 14 && (x === 5 || x === 10)) return C.woodD;
+    return null;
+  }),
+  [T.PLANT]: over(floor, (x, y, f) => {
+    if (box(x, y, 4, 10, 11, 15)) return edge(x, y, 4, 10, 11, 15) ? C.ink : y === 11 ? C.pot : C.potD;
+    const dx = x - 7.5 - (f ? 0.5 : 0), dy = y - 5.5;
+    const d = dx * dx / 36 + dy * dy / 25;
+    if (d <= 1) return d > 0.75 ? C.ink : (x + y) % 5 === 0 ? C.leafL : dx > 1 ? C.leafD : C.leaf;
+    return null;
+  }),
+  [T.STOVE]: over(floor, (x, y, f) => {
+    if (!box(x, y, 1, 1, 14, 15)) return null;
+    if (edge(x, y, 1, 1, 14, 15) || y === 7) return C.ink;
+    if (y < 7) {
+      for (const cx of [4.5, 10.5]) { const d = (x - cx) ** 2 + (y - 4) ** 2; if (d < 5) return d < 2 && f ? '#e86030' : C.ink; }
+      return C.metalL;
+    }
+    return box(x, y, 3, 9, 12, 13) ? (y === 9 ? C.metalD : '#404850') : C.metal;
+  }),
+  [T.RUG]: (x, y) => (x === 0 || y === 0 || x === 15 || y === 15 ? C.rugL : (Math.abs(x - 7.5) + Math.abs(y - 7.5)) % 6 < 1.5 ? C.rugL : C.rug),
+  [T.MAT]: over(floor, (x, y) => (box(x, y, 1, 4, 14, 13) ? (y % 3 === 0 ? '#3f6a3a' : '#5a8a50') : null)),
+  [T.COUNTER]: (x, y) => {
+    if (y <= 5) return y === 5 ? C.ink : y === 0 ? C.metalL : C.lab1;
+    return x % 8 === 0 ? C.labD : y === 6 ? C.labL : C.lab;
+  },
+  [T.SEQUENCER]: over(labFloor, (x, y, f) => {
+    if (!box(x, y, 1, 0, 14, 15)) return null;
+    if (edge(x, y, 1, 0, 14, 15)) return C.ink;
+    if (box(x, y, 3, 2, 12, 8)) {
+      if (edge(x, y, 3, 2, 12, 8)) return C.metalD;
+      return (x + f * 2 + (y % 2) * 3) % 4 === 0 ? C.screenL : C.screen;
+    }
+    if (y === 11 && x === 4) return f ? '#ff5040' : '#602020';
+    if (y === 11 && x === 6) return f ? '#602020' : '#40e060';
+    return y > 12 ? C.metalD : C.metal;
+  }),
+  [T.TANK]: over(labFloor, (x, y, f) => {
+    if (!box(x, y, 0, 1, 15, 15)) return null;
+    if (edge(x, y, 0, 1, 15, 15) || y === 13) return y >= 13 ? C.metalD : C.ink;
+    if (y > 13) return C.metalD;
+    if (y === 2) return C.waterL;
+    if ((x === 4 || x === 10) && (y + f * 2 + x) % 5 === 0) return C.white;
+    if (box(x, y, 6, 8, 10, 11)) return (x === 9 && y === 9) ? C.ink : '#e09040';
+    return y < 5 ? '#6aa8e8' : C.water;
+  }),
+  [T.GOODS]: over(floor, (x, y) => {
+    if (!box(x, y, 1, 0, 14, 15)) return null;
+    if (x === 1 || x === 14 || y === 0 || y === 7 || y === 15) return C.woodD;
+    const row = y < 7 ? 0 : 1, lx = x - 2, ly = y - (row ? 8 : 1);
+    // jars, crates and swab boxes
+    const k = Math.floor(lx / 4), ix = lx % 4;
+    if (ix === 3 || ly < 1) return C.wood;
+    const col = [['#f0d070', '#e05050', '#4080e0'], ['#60c060', '#f4f4ee', '#c080e0']][row][k % 3];
+    if (ly === 1) return C.ink;
+    return ix === 0 && ly === 2 ? C.white : col;
+  }),
+  [T.BENCH]: over(floor, (x, y) => {
+    if (box(x, y, 0, 5, 15, 9)) return y === 5 || y === 9 ? C.ink : y === 6 ? C.woodL : C.wood;
+    if (y >= 10 && y <= 13 && (x === 2 || x === 13)) return C.ink;
+    if (box(x, y, 0, 1, 15, 3)) return y === 1 ? C.ink : C.woodD;
+    return null;
+  }),
+  [T.RAILMAP]: over(iwall, (x, y) => {
+    if (!box(x, y, 1, 1, 14, 11)) return null;
+    if (edge(x, y, 1, 1, 14, 11)) return C.woodD;
+    if (y === 6 && x > 1 && x < 14) return C.ink;
+    if (x === 7 && y > 2 && y < 10) return C.ink;
+    if ((x === 3 || x === 12 || x === 7) && (y === 6) || (x === 7 && (y === 3 || y === 9))) return '#e04838';
+    return '#e8f0d8';
+  }),
+  [T.TERMINAL]: over(labFloor, (x, y, f) => {
+    if (box(x, y, 0, 10, 15, 12)) return y === 10 || y === 12 ? C.ink : C.metalL;
+    if (y >= 13 && (x === 1 || x === 14)) return C.metalD;
+    if (box(x, y, 2, 0, 13, 8)) {
+      if (edge(x, y, 2, 0, 13, 8)) return C.ink;
+      if (y === 2 && x > 3 && x < 10) return C.testL;
+      if ((y === 4 || y === 6) && x > 3 && x < 4 + ((x * 3 + y + f * 3) % 8)) return y === 4 ? '#40e0a0' : '#e0c040';
+      return '#20183a';
+    }
+    if (y === 9 && x >= 6 && x <= 9) return C.metalD;
+    return null;
+  }),
+  [T.MICROSCOPE]: over(labFloor, (x, y) => {
+    if (box(x, y, 0, 9, 15, 12)) return y === 9 || y === 12 ? C.ink : C.metalL;
+    if (y >= 13 && (x === 1 || x === 14)) return C.metalD;
+    if (box(x, y, 5, 7, 10, 8)) return C.ink;
+    if (box(x, y, 8, 1, 9, 6)) return C.ink;
+    if (box(x, y, 6, 3, 7, 4)) return C.metalD;
+    if (box(x, y, 7, 0, 10, 1)) return C.ink;
+    return null;
+  }),
+});
+
+// Tileset canvas: column = tile id, row = animation frame (0 or 1).
+export function buildTileset() {
+  const c = document.createElement('canvas');
+  c.width = TILE_COUNT * TILE;
+  c.height = TILE * 2;
+  const g = c.getContext('2d');
+  for (let t = 0; t < TILE_COUNT; t++) {
+    for (let f = 0; f < 2; f++) {
+      const fn = DRAW[t];
+      for (let y = 0; y < TILE; y++) {
+        for (let x = 0; x < TILE; x++) {
+          const col = fn(x, y, f);
+          if (col == null) continue;
+          g.fillStyle = col;
+          g.fillRect(t * TILE + x, f * TILE + y, 1, 1);
+        }
+      }
+    }
+  }
+  return c;
+}

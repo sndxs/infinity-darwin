@@ -1,0 +1,165 @@
+// Building interiors: one small room per building, generated from its door
+// position, so every house in the infinite world has its own furniture.
+import { RNG, hash32 } from '../rng.js';
+import { T, isSolid } from '../tiles.js';
+import { randomPal } from './towns.js';
+
+export const ROOM_W = 10, ROOM_H = 8;
+
+export const CLERK_PAL = { hair: '#8a5a2a', skin: '#f0c098', shirt: '#e07a30', pants: '#404858' };
+export const TICKET_PAL = { hair: '#303030', skin: '#e0a878', shirt: '#2a4a8a', pants: '#303030' };
+const SHOPPER_LINES = [
+  ['Swabs are cheaper than a trip back home.', 'I always carry a few spares.'],
+  ['I heard the funders love proposals that mention their sample size.'],
+  ['Collectors buy the things creatures leave behind. Feathers, horns, even droppings!'],
+];
+const TRAVELLER_LINES = [
+  ['The express line goes really far.', 'They say the species there look nothing like ours.'],
+  ['Trains are the fastest way to reach evolved generations.'],
+  ['I fell asleep on the train once and woke up three regions away.'],
+];
+export const ASSESSOR_PAL = { hair: '#2a2030', skin: '#e0a878', shirt: '#8a5cc8', pants: '#303030', coat: '#5e3a94' };
+export const SCIENTIST_PAL = { hair: '#d0d0d0', skin: '#f0c098', shirt: '#f4f4ee', pants: '#405a40', coat: '#c8c8c0' };
+
+const BOOKS = [
+  '"On the Origin of Infinite Species". The margins are full of notes.',
+  '"One Case Is Not a Law: Sample Size for Field Researchers".',
+  '"Karyotypes for Beginners". A chapter on chromosome fusions is bookmarked.',
+  '"The Falsifiable Beast". It says: a good hypothesis makes risky predictions.',
+  '"Counting Pebbles: Creatures that Do Arithmetic".',
+  '"Courtship Displays of the Northern Roads". Lots of pictures of marks and crests.',
+  '"Peer Review and How to Survive It".',
+  '"Atlas of the Roads". It ends with a blank page labelled: ...and so on.',
+  'A cookbook. Someone crossed out every recipe with beetles.',
+  '"Habitats: Warmth, Light and Acidity". The tolerance tables are dog-eared.',
+];
+
+const HOUSE_THINGS = {
+  [T.BED]: ['A cozy bed. It is still warm.', 'A neatly made bed with a specimen-shaped pillow.'],
+  [T.STOVE]: ['Something is simmering. It smells like berries and burnt sugar.', 'The kettle is just about to whistle.'],
+  [T.TABLE]: ['A half-finished field journal lies open on the table.', 'Teacups, a magnifying glass and a pile of maps.'],
+  [T.PLANT]: ['A potted plant. A tiny beetle is living in it.', 'The plant has been labelled in Latin.'],
+  [T.IWINDOW]: ['Outside, the road goes on and on.', 'You can see tall grass swaying in the distance.'],
+};
+const LAB_THINGS = {
+  [T.SEQUENCER]: ['The DNA SEQUENCER hums. The scientist runs your samples through it.'],
+  [T.TANK]: ['A specimen tank. Something orange and very calm floats inside.'],
+  [T.MICROSCOPE]: ['A microscope. On the slide: cells with three strands of DNA!', 'A microscope. Someone left a slide of crystal-lattice shell.'],
+  [T.BOARD]: ['A whiteboard: "HYPOTHESIS -> PREDICTION -> TEST -> REPEAT".', 'A chart of degrees: B.Sc., M.Sc., Ph.D., Professor, Laureate.'],
+  [T.PLANT]: ['A lab plant. Its label reads: "Do not feed to specimens".'],
+};
+
+const HOUSE_LINES = [
+  ['I used to be a field researcher, like you.', 'My knees retired before I did.'],
+  ['My grandmother swore the beasts near the first outpost were the ancestors of all the others.', 'Funny how they look a bit alike.'],
+  ['When I was little I thought one sighting was enough to know a creature.', 'Then I met its cousin. Completely different habits!'],
+  ['I collect DNA swabs in case a researcher passes by.', 'Science should be shared.'],
+  ['Make yourself at home. Just do not touch the specimen jars.'],
+  ['Did you know some creatures choose mates by their marks?', 'I counted them once. It took all afternoon.'],
+  ['The Field Station scientist is very strict.', 'If your idea only worked by luck, the reviewers will catch it!'],
+];
+const VISITOR_LINES = [
+  ['I am waiting for my peer review results...', 'Three confirmations, two individuals. I hope it is enough!'],
+  ['Sequence relatives! Their DNA tells you how they evolved.', 'Fusions, fissions, gained traits... it is all in there.'],
+  ['A refuted hypothesis is not a failure.', 'It just tells you where NOT to look.'],
+  ['Groups are great: you can test several individuals in one go.'],
+];
+
+function freeTile(room, r, xs, ys) {
+  for (let i = 0; i < 80; i++) {
+    const x = r.int(xs[0], xs[1]), y = r.int(ys[0], ys[1]);
+    if (!isSolid(room.tile(x, y)) && room.tile(x, y) !== T.MAT && !room.npcs.some((n) => n.x === x && n.y === y)
+      && !(x === room.mat.x && y === room.mat.y - 1)) return { x, y };
+  }
+  return null;
+}
+
+const CREATOR_PAL = { hair: '#2a2a2a', skin: '#d8a878', shirt: '#2a3a5a', pants: '#303038', coat: '#e8e8e8', hairStyle: 'short', outfit: 'field' };
+
+export function buildInterior(seed, town, b) {
+  const r = new RNG(hash32(seed, b.door.x, b.door.y, 555));
+  const W = ROOM_W, H = ROOM_H;
+  const lab = b.lab || b.test;
+  const t = new Array(W * H).fill(lab ? T.FLOOR_LAB : T.FLOOR);
+  const set = (x, y, v) => { t[y * W + x] = v; };
+  const room = {
+    W, H, lab, tiles: t, npcs: [], gift: null,
+    mat: { x: 4, y: H - 1 },
+    tile(x, y) { return x < 0 || y < 0 || x >= W || y >= H ? T.VOID : t[y * W + x]; },
+    key: `${b.door.x},${b.door.y}`,
+  };
+  for (let x = 0; x < W; x++) set(x, 0, lab ? T.IWALL_LAB : T.IWALL);
+  set(room.mat.x, room.mat.y, T.MAT);
+
+  if (b.tower) {
+    // the penthouse at the top of the Darwin Tower: a wall of windows over the city
+    for (let x = 0; x < W; x++) set(x, 0, T.IWINDOW);
+    set(0, 1, T.PLANT); set(9, 1, T.PLANT); set(1, 1, T.SHELF); set(2, 1, T.SHELF); set(7, 1, T.BOARD); set(8, 1, T.TERMINAL);
+    set(4, 3, T.TABLE); set(5, 3, T.TABLE);
+    set(0, 6, T.PLANT); set(9, 6, T.PLANT); set(1, 5, T.SHELF); set(8, 5, T.SHELF);
+    room.penthouse = true;
+    room.npcs.push({ x: 5, y: 2, pal: CREATOR_PAL, role: 'creator', fixed: true, dir: 'down' });
+  } else if (b.shop) {
+    set(1, 0, T.IWINDOW); set(8, 0, T.IWINDOW);
+    for (const x of [0, 1, 2, 7, 8, 9]) set(x, 1, T.GOODS);
+    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+    set(0, 5, T.GOODS); set(9, 5, T.GOODS); set(0, 6, T.PLANT); set(9, 6, T.PLANT);
+    room.npcs.push({ x: 4, y: 2, pal: CLERK_PAL, role: 'clerk', fixed: true, dir: 'down' });
+    const v = freeTile(room, r, [2, 7], [4, 6]);
+    if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(SHOPPER_LINES) });
+  } else if (b.train) {
+    set(2, 0, T.RAILMAP); set(7, 0, T.RAILMAP); set(4, 0, T.IWINDOW);
+    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+    for (const x of [1, 2, 7, 8]) set(x, 5, T.BENCH);
+    set(0, 1, T.PLANT); set(9, 1, T.PLANT);
+    room.npcs.push({ x: 4, y: 2, pal: TICKET_PAL, role: 'ticket', fixed: true, dir: 'down' });
+    const v = freeTile(room, r, [1, 8], [4, 6]);
+    if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(TRAVELLER_LINES) });
+  } else if (b.test) {
+    set(2, 0, T.BOARD); set(7, 0, T.BOARD); set(4, 0, T.IWINDOW);
+    set(0, 1, T.SHELF); set(9, 1, T.SHELF); set(2, 1, T.TERMINAL); set(7, 1, T.TERMINAL);
+    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+    for (const x of [1, 2, 7, 8]) set(x, 5, T.TERMINAL);
+    set(0, 6, T.PLANT); set(9, 6, T.PLANT);
+    room.npcs.push({ x: 4, y: 2, pal: ASSESSOR_PAL, role: 'assessor', fixed: true, dir: 'down' });
+  } else if (lab) {
+    set(1, 0, T.BOARD); set(5, 0, T.BOARD); set(8, 0, T.IWINDOW);
+    set(0, 1, T.TANK); set(1, 1, T.TANK); set(7, 1, T.SEQUENCER); set(8, 1, T.SEQUENCER); set(9, 1, T.SHELF);
+    set(3, 1, T.PLANT);
+    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+    set(1, 5, T.MICROSCOPE); set(8, 5, T.MICROSCOPE);
+    set(0, 6, T.PLANT); set(9, 6, T.PLANT);
+    room.npcs.push({ x: 4, y: 2, pal: SCIENTIST_PAL, role: 'scientist', fixed: true, dir: 'down' });
+    const v = freeTile(room, r, [2, 7], [4, 6]);
+    if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(VISITOR_LINES) });
+  } else {
+    const xs = [1, 3, 6, 8];
+    set(r.pick(xs), 0, T.IWINDOW);
+    set(r.pick(xs.filter((x) => t[x] === T.IWALL)), 0, T.IWINDOW);
+    const left = r.next() < 0.5;
+    set(left ? 0 : 9, 1, T.BED);
+    set(left ? 9 : 0, 1, T.STOVE);
+    const shelves = r.int(1, 2);
+    for (let i = 0; i < shelves; i++) set(left ? 2 + i : 7 - i, 1, T.SHELF);
+    const tx = r.int(3, 5);
+    set(tx, 4, T.TABLE); set(tx + 1, 4, T.TABLE);
+    set(tx - 1, 4, T.CHAIR); set(tx + 2, 4, T.CHAIR);
+    if (r.next() < 0.7) { set(tx, 5, T.RUG); set(tx + 1, 5, T.RUG); }
+    for (const [px, py] of [[0, 6], [9, 6], [0, 3], [9, 3]]) if (r.next() < 0.45) set(px, py, T.PLANT);
+    const spot = freeTile(room, r, [1, 8], [2, 6]);
+    if (spot) room.npcs.push({ ...spot, pal: randomPal(r), role: 'resident', lines: r.pick(HOUSE_LINES), lineSeed: r.int(0, 1e9) });
+    if (r.next() < 0.5) room.gift = r.pick(['bait', 'swab', 'swab', 'lens']);
+  }
+  room.thing = (x, y) => {
+    const tile = room.tile(x, y);
+    if (tile === T.TERMINAL) return 'TERMINAL';
+    if (tile === T.GOODS) return 'Shelves of jars, swab kits, bait tins and lenses. Prices are on little tags.';
+    if (tile === T.BENCH) return 'A wooden bench, worn smooth by many travellers.';
+    if (tile === T.RAILMAP) return 'A railway map. The lines run off the edges of the paper.';
+    const table = lab ? LAB_THINGS : HOUSE_THINGS;
+    if (tile === T.SHELF) return BOOKS[hash32(seed, b.door.x, x, y) % BOOKS.length];
+    const opts = table[tile] || (lab ? null : null);
+    return opts ? opts[hash32(seed, b.door.y, x, y) % opts.length] : null;
+  };
+  return room;
+}
