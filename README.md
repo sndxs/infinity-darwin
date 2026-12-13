@@ -2,6 +2,9 @@
 
 **Play it in your browser: https://sndxs.github.io/infinity-darwin/** (installable as an app, works offline)
 
+**Species Atlas: https://sndxs.github.io/infinity-darwin/atlas.html**: a god's-eye view of every species in a world
+(lineages, habitats, behaviour puzzles with blurred answers, remnants, DNA and the technology each species inspires).
+
 A Game Boy-style exploration RPG about **how science works**. You are a field researcher in a
 world that never ends. You document species and plants by finding the hidden rules behind their
 behaviour: you propose hypotheses, design experiments, collect samples, publish papers and earn degrees.
@@ -80,11 +83,15 @@ server also works. To play a specific world, use `?seed=anything`.
   collaborations with other scientists, replications of published claims, botanical surveys and expeditions.
 - **Markets** (orange roofs), **railway stations** (grey roofs), **remnants** that creatures leave behind
   (free DNA, diet clues), and an **evolving world**: the farther you travel, the more evolved the species.
-- **Biotech Labs** (red roofs): an engineer turns science into technology. Bring **remnants**
-  (feathers, scales, crystal shards) *and* the science behind them (established rules, then sequenced DNA)
-  to build bio-inspired instruments in three levels: DNA BRUSH (Biology), PATTERN SCANNER (Math),
-  HYDRO FINS (Physics), CALM DIFFUSER (Chemistry). If you know what a species eats, the lab mixes a
-  **scent lure** that only works in that species' habitat.
+- **Biotech Labs** (red roofs): every species can inspire **its own instrument** (for example a KAVO DIFFUSER),
+  built from that species' **remnants** plus the science about it, in three levels: level 1 needs an
+  established rule, level 2 its sequenced DNA, level 3 all its rules and a remnant from a **relative**
+  (same family, another generation). Each discipline's instruments share an effect (Biology brushes save
+  swabs, Math scanners rule out hypotheses, Physics fins help you swim, Chemistry diffusers add patience),
+  and every instrument calms its own species. Each instrument is also a **machine**: it turns more
+  remnants of its species into **products** (pigment, felt, armour tiles...) that markets buy; better
+  instruments and more evolved species make pricier products, and each market pays 1.5x for one product.
+  If you know what a species eats, the lab mixes a **scent lure** that only works in its habitat.
 - Every building has its **name on the facade**. The market also buys your spare supplies.
 - **Testing Stations** (purple roofs) show your skills profile on 7 inquiry constructs, coaching
   tips, an evidence log, a short diagnostic test, and the assessment's validity argument.

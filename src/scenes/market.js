@@ -4,6 +4,7 @@ import { audio } from '../audio.js';
 import { evidence } from '../ecd/model.js';
 import { speciesById, regionSpecies, dominantIndex, HABITATS, HAB_LIST } from '../species.js';
 import { newIssue, getIssue } from '../gen/literature.js';
+import { PRODUCTS, marketDemand, salePrice, productName } from '../gen/gadgets.js';
 
 export const CURRENCY = 'cr';
 export const START_MONEY = 60;
@@ -36,12 +37,13 @@ export function openMarket(game, town) {
   const st = game.state;
   const menu = () => game.push(new ChoiceScene(game, {
     x: 84, y: 4, w: 88, size: 7, lineH: 13,
-    options: ['BUY', 'SELL SPARES', 'SELL SUPPLIES', 'BYE'],
+    options: ['BUY', 'SELL PRODUCTS', 'SELL SPARES', 'SELL SUPPLIES', 'BYE'],
     drawExtra: (ui) => moneyBox(ui, st),
     onSelect: (i) => {
       if (i === 0) buy();
-      else if (i === 1) sell();
-      else if (i === 2) sellSupplies();
+      else if (i === 1) sellProducts();
+      else if (i === 2) sell();
+      else if (i === 3) sellSupplies();
     },
   }));
   const buy = (cursor = 0) => {
@@ -78,6 +80,35 @@ export function openMarket(game, town) {
         }
         st.bag[k] = (st.bag[k] || 0) + 1;
         buy(j);
+      },
+    }));
+  };
+  const sellProducts = () => {
+    const items = st.products || [];
+    const want = marketDemand(town, st.steps);
+    if (!items.length) { game.say([`This season the ${town?.name || 'local'} market pays extra for ${PRODUCTS[want]}.`, 'You have no products. Machines at a BIOTECH LAB turn remnants into products.'], menu); return; }
+    let total = 0, bonus = 0;
+    for (const it of items) { const p = salePrice(it, want); total += p; if (it.kind === want) bonus++; }
+    game.push(new ChoiceScene(game, {
+      x: 100, y: 4, w: 72, size: 7, lineH: 13, options: ['SELL ALL', 'KEEP'],
+      drawExtra: (ui) => {
+        moneyBox(ui, st);
+        ui.box(4, 40, 168, 100);
+        ui.text(`Wanted here: ${PRODUCTS[want]} (x1.5)`, 10, 46, { size: 6, color: '#a06a10' });
+        items.slice(-8).forEach((it, k) => {
+          const sp = speciesById(st.seed, it.sp);
+          ui.text(productName(sp, it.kind), 10, 58 + k * 9, { size: 5, color: it.kind === want ? '#a06a10' : '#1d2b26' });
+          ui.text(`${salePrice(it, want)} ${CURRENCY}`, 166, 58 + k * 9, { size: 5, align: 'right' });
+        });
+        if (items.length > 8) ui.text(`...and ${items.length - 8} more`, 10, 132, { size: 5, color: '#9a9488' });
+      },
+      onCancel: menu,
+      onSelect: (i) => {
+        if (i !== 0) return menu();
+        st.products = [];
+        addMoney(st, total);
+        audio.sfx('fanfare');
+        game.say([`Sold ${items.length} product${items.length > 1 ? 's' : ''} for ${total} ${CURRENCY}!`, bonus ? `${bonus} of them were in demand here and fetched a better price.` : 'Tip: each market pays more for one kind of product. Shop around!'], menu);
       },
     }));
   };

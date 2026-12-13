@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity Darwin · Species Atlas</title>
+  <meta name="description" content="A god's-eye view of every species in an Infinity Darwin world: lineages, habitats, behaviour puzzles and their answers, remnants, DNA and the technology each species inspires.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { --paper: #f8f4e8; --card: #fffdf6; --ink: #1d2b26; --muted: #7a766c; --line: #e2dccb; --accent: #a06a10; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    header { padding: 28px 32px 12px; max-width: 1400px; margin: 0 auto; }
+    h1 { margin: 0; font-size: 26px; letter-spacing: .02em; }
+    header p { margin: 6px 0 0; color: var(--muted); max-width: 80ch; }
+    header a { color: var(--accent); }
+    .controls { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line); }
+    .controls .in { max-width: 1400px; margin: 0 auto; padding: 10px 32px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    label { color: var(--muted); font-size: 12px; display: flex; gap: 6px; align-items: center; }
+    input, select { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 4px; }
+    input[type=number] { width: 7.5em; }
+    .stats { max-width: 1400px; margin: 0 auto; padding: 14px 32px 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+    .stat b { font-size: 18px; display: block; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .family { max-width: 1400px; margin: 0 auto; padding: 18px 32px 4px; }
+    .family h2 { font-size: 15px; margin: 0 0 8px; display: flex; gap: 10px; align-items: baseline; }
+    .family h2 small { color: var(--muted); font-weight: normal; font-size: 12px; }
+    .lineage { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--disc); border-radius: 6px; padding: 12px 14px; }
+    .card.mine { box-shadow: 0 0 0 2px color-mix(in srgb, var(--disc) 35%, transparent); }
+    .top { display: flex; gap: 12px; align-items: center; }
+    .top canvas { width: 72px; height: 72px; image-rendering: pixelated; background: color-mix(in srgb, var(--disc) 8%, var(--card)); border-radius: 6px; flex: none; }
+    .name { font-weight: bold; font-size: 16px; }
+    .sci { color: var(--muted); font-style: italic; font-size: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .tag { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #efe9d8; }
+    .tag.disc { background: var(--disc); color: white; }
+    .tag.you { background: #dff0dc; color: #2e7a3a; }
+    h3 { font-size: 11px; letter-spacing: .08em; color: var(--muted); margin: 12px 0 4px; font-weight: normal; }
+    .beh { margin: 3px 0; }
+    .beh b { font-size: 12px; }
+    .answer { display: block; padding-left: 10px; }
+    body.hide .answer { filter: blur(5px); cursor: pointer; }
+    body.hide .answer:hover { filter: none; }
+    .done { color: #2e7a3a; }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; }
+    td, th { text-align: left; padding: 2px 6px 2px 0; vertical-align: top; }
+    th { color: var(--muted); font-weight: normal; }
+    .small { font-size: 12px; color: var(--muted); }
+    footer { max-width: 1400px; margin: 30px auto; padding: 0 32px; color: var(--muted); font-size: 12px; }
+    .empty { max-width: 1400px; margin: 40px auto; padding: 0 32px; color: var(--muted); }
+  </style>
+</head>
+<body class="hide">
+  <header>
+    <h1>Species Atlas</h1>
+    <p>A god's-eye view of one <a href="./">Infinity Darwin</a> world: every family, how it evolves generation by generation, where it lives,
+      the behaviour puzzles it poses (and their answers), what it leaves behind, its DNA, and the technology it can inspire.
+      Worlds are generated from a seed, so each world has its own species. The answers are blurred: hover to peek, or untick "hide answers".</p>
+  </header>
+  <div class="controls"><div class="in">
+    <label>World seed <input id="seed" type="number"></label>
+    <label>Generations <select id="gens"><option value="1">0</option><option value="2">0-1</option><option value="3" selected>0-2</option><option value="4">0-3</option><option value="6">0-5</option></select></label>
+    <label>Science <select id="disc"><option value="">all</option><option>Biology</option><option>Math</option><option>Physics</option><option>Chemistry</option></select></label>
+    <label>Lives in <select id="hab"><option value="">anywhere</option><option value="grass">tall grass</option><option value="forest">forest ferns</option><option value="desert">desert scrub</option><option value="water">open water</option><option value="plant">plants only</option></select></label>
+    <label>Search <input id="q" placeholder="name..."></label>
+    <label><input id="mine" type="checkbox"> only in my journal</label>
+    <label><input id="hideAns" type="checkbox" checked> hide answers</label>
+  </div></div>
+  <div class="stats" id="stats"></div>
+  <main id="out"></main>
+  <footer>Generated live from the game's own code (src/), so the atlas always matches the game. Your journal is read from this browser's save, if any.</footer>
+  <script type="module" src="src/atlas.js"></script>
+</body>
+</html>

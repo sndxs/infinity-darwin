@@ -1,120 +1,184 @@
-// The BIOTECH LAB: an engineer turns remnants + established science into
-// instruments, and mixes scent lures from bait and known diets.
+// The BIOTECH LAB: an engineer turns what you know about a species (rules,
+// DNA) and what it left behind (remnants) into that species' own instrument.
+// Instruments double as machines that turn remnants into products to sell.
 import { ChoiceScene } from './dialog.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent, once } from '../ecd/model.js';
 import { moneyBox, money } from './market.js';
-import { GADGETS, GADGET_KEYS, RECIPE, gadgetLevel, missing, build, discKnowledge, lureCandidates, makeLure, LURE_COST } from '../gen/gadgets.js';
-import { HABITATS } from '../species.js';
+import { GADGETS, keyOfDisc, techLevel, techName, recipe, speciesKnowledge, missing, build, MAX_LEVEL,
+  workableSpecies, runMachine, productName, productValue, lureCandidates, makeLure, LURE_COST } from '../gen/gadgets.js';
+import { HABITATS, DISC_INFO } from '../species.js';
+import { specimenSprite } from '../sprites.js';
 import { saveGame } from '../save.js';
 
-const MUTED = '#9a9488';
+const MUTED = '#9a9488', GOOD = '#3a8a3a', BAD = '#b04030', BLUE = '#2a6e9a';
+const ROWS = 7;
+
+// A scrolling list of species with a detail panel.
+class SpeciesList {
+  constructor(game, { title, items, detail, onSelect, onBack, cursor = 0 }) {
+    Object.assign(this, { game, title, items, detail, onSelect, onBack, cursor });
+    this.opaque = false;
+  }
+  update() {
+    const inp = this.game.input, n = this.items.length;
+    if (inp.pressed('up')) this.cursor = (this.cursor + n - 1) % n;
+    if (inp.pressed('down')) this.cursor = (this.cursor + 1) % n;
+    if (inp.pressed('a')) { this.game.pop(); this.onSelect(this.items[this.cursor], this.cursor); }
+    else if (inp.pressed('b')) { this.game.pop(); this.onBack?.(); }
+  }
+  drawUI(ui) {
+    const st = this.game.state;
+    ui.box(4, 4, 92, 136);
+    ui.text(this.title, 10, 9, { size: 5, color: MUTED });
+    const start = Math.max(0, Math.min(this.cursor - 3, this.items.length - ROWS));
+    this.items.slice(start, start + ROWS).forEach((sp, k) => {
+      const y = 20 + k * 16, lv = techLevel(st, sp.id);
+      ui.sprite(specimenSprite(sp), 16, y + 11, 13);
+      ui.text(sp.name, 26, y, { size: 6 });
+      ui.text(lv ? `Lv${lv}` : sp.disc.slice(0, 4), 26, y + 7, { size: 4.5, color: lv ? GOOD : DISC_INFO[sp.disc].color });
+      if (start + k === this.cursor) ui.cursor(5, y + 2);
+    });
+    if (this.items.length > ROWS) ui.text(`${this.cursor + 1}/${this.items.length}`, 90, 131, { size: 4.5, align: 'right', color: MUTED });
+    ui.box(98, 4, 74, 136);
+    this.detail(ui, this.items[this.cursor]);
+    moneyBox(ui, st, 100, 120);
+  }
+}
 
 export function openBiotech(game) {
   const st = game.state;
-  const first = once(st, 'biotech:hello');
+  const HOW = [
+    'Nature has already solved most engineering problems. We copy the solutions, one species at a time.',
+    'Every species can inspire its own instrument. Bring me its REMNANTS and the SCIENCE: established rules first, then its sequenced DNA.',
+    'Level 3 also needs a remnant from a RELATIVE: the same family in another generation, farther away or closer to home.',
+    'Each instrument is also a MACHINE: feed it more remnants of its species and it makes products the markets buy.',
+    'If you know what a species eats, I can mix a scent LURE for it.',
+  ];
   const menu = (cursor = 0) => game.push(new ChoiceScene(game, {
     x: 84, y: 4, w: 88, size: 7, lineH: 13, cursor,
-    options: ['BUILD', 'MIX A LURE', 'HOW?', 'BYE'],
+    options: ['BUILD', 'MACHINES', 'MIX A LURE', 'HOW?', 'BYE'],
     drawExtra: (ui) => moneyBox(ui, st),
     onSelect: (i) => {
-      if (i === 0) gadgets();
-      else if (i === 1) lures();
-      else if (i === 2) game.say(HOW, () => menu(2));
-    },
-  }));
-  const HOW = [
-    'Nature has already solved most engineering problems. We copy the solutions.',
-    'Bring me REMNANTS (feathers, scales, crystal shards...) and the SCIENCE behind them.',
-    'Each discipline inspires one instrument. Better versions need more parts, rarer parts from evolved lineages, more established rules and sequenced DNA.',
-    'If you know what a species eats (an established FEEDING rule), I can mix a scent LURE. It only works where that species lives.',
-  ];
-
-  const gadgets = (cursor = 0) => game.push(new ChoiceScene(game, {
-    x: 4, y: 4, w: 120, size: 6, lineH: 11, cursor,
-    options: [...GADGET_KEYS.map((k) => GADGETS[k].name), 'BACK'],
-    drawExtra: (ui, cur) => {
-      moneyBox(ui, st, 128, 4);
-      GADGET_KEYS.forEach((k, i) => ui.text(`Lv${gadgetLevel(st, k)}`, 118, 10 + i * 11, { size: 5, align: 'right', color: gadgetLevel(st, k) ? '#3a8a3a' : MUTED }));
-      ui.box(4, 66, 168, 74);
-      const key = GADGET_KEYS[cur];
-      if (!key) return;
-      const G = GADGETS[key], lv = gadgetLevel(st, key);
-      const k = discKnowledge(st, G.disc);
-      let y = 71;
-      for (const l of ui.wrap(G.idea, 156, 5)) { ui.text(l, 10, y, { size: 5 }); y += 7; }
-      if (lv < RECIPE.length) {
-        const R = RECIPE[lv];
-        ui.text(`LEVEL ${lv + 1}: ${G.levels[lv]}`, 10, y + 1, { size: 5, color: '#2a6e9a' }); y += 9;
-        const row = (label, have, need) => { ui.text(`${label} ${have}/${need}`, 10, y, { size: 5, color: have >= need ? '#3a8a3a' : '#b04030' }); y += 7; };
-        row(`${G.disc} remnants`, k.parts.length, R.parts);
-        row('established rules', k.rules, R.rules);
-        if (R.dna) row('sequenced species', k.dna, R.dna);
-        if (R.rare) row('rare remnant (gen 1+)', k.parts.some((p) => p.tier >= 1) ? 1 : 0, 1);
-        row('credits', money(st), R.cost);
-      } else ui.text('Fully upgraded!', 10, y + 1, { size: 5, color: '#3a8a3a' });
-    },
-    onCancel: () => menu(0),
-    onSelect: (j) => {
-      const key = GADGET_KEYS[j];
-      if (!key) return menu(0);
-      const miss = missing(st, key);
-      if (miss.length) {
-        evidence(st, 'tech_build', false, `${key}: ${miss[0]}`);
-        game.say([`Not yet. You still need: ${miss.join(', ')}.`, missHint(miss)], () => gadgets(j));
-        return;
-      }
-      const used = build(st, key);
-      const G = GADGETS[key], lv = gadgetLevel(st, key);
-      audio.sfx('fanfare');
-      evidence(st, 'tech_build', true, `${G.name} L${lv}`);
-      logEvent(st, `Built ${G.name} level ${lv}`);
-      saveGame(st);
-      game.say([
-        `The engineer works with the ${used.map((u) => u.kind).slice(0, 3).join(', ')}${used.length > 3 ? '...' : ''} and your notes.`,
-        `${G.name} level ${lv}: ${G.levels[lv - 1]}!`,
-      ], () => gadgets(j));
+      if (i === 0) instruments();
+      else if (i === 1) machines();
+      else if (i === 2) lures();
+      else if (i === 3) game.say(HOW, () => menu(3));
     },
   }));
 
-  const missHint = (miss) => {
+  const wrapTo = (ui, text, y, size = 4.5, color) => {
+    for (const l of ui.wrap(text, 64, size)) { ui.text(l, 102, y, { size, color }); y += 6; }
+    return y;
+  };
+
+  const instruments = (cursor = 0) => {
+    const items = workableSpecies(st);
+    if (!items.length) { game.say(['You have nothing to work with yet.', 'Remnants turn up after encounters. Establish rules about a species and bring me its remnants.'], () => menu(0)); return; }
+    game.push(new SpeciesList(game, {
+      title: 'INSTRUMENTS', items, cursor,
+      detail: (ui, sp) => {
+        const lv = techLevel(st, sp.id), G = GADGETS[keyOfDisc(sp.disc)];
+        let y = wrapTo(ui, techName(sp), 9, 5);
+        y = wrapTo(ui, lv ? `Level ${lv}/${MAX_LEVEL}` : 'Not built yet', y + 1, 4.5, lv ? GOOD : MUTED);
+        if (lv >= MAX_LEVEL) { wrapTo(ui, 'Fully upgraded!', y + 2, 4.5, GOOD); return; }
+        y = wrapTo(ui, `Lv${lv + 1}: ${G.levels[lv]}; +${lv + 1} patience with ${sp.name}.`, y + 2, 4.5, BLUE);
+        const R = recipe(sp, lv + 1), k = speciesKnowledge(st, sp);
+        const row = (label, have, need) => { if (need) y = wrapTo(ui, `${label} ${Math.min(have, need)}/${need}`, y, 4.5, have >= need ? GOOD : BAD); };
+        y += 2;
+        row('remnants', k.parts, R.parts);
+        row('rules', k.rules, R.rules);
+        row('DNA', k.dna, R.dna);
+        row('relative', k.kin, R.kin);
+        row('cr', money(st), R.cost);
+      },
+      onBack: () => menu(0),
+      onSelect: (sp, j) => {
+        const miss = missing(st, sp);
+        if (miss[0] === 'fully upgraded') return game.say(`${techName(sp)} is already at its best.`, () => instruments(j));
+        if (miss.length) {
+          evidence(st, 'tech_build', false, `${sp.name}: ${miss[0]}`);
+          game.say([`Not yet. For the ${techName(sp)} you still need: ${miss.join(', ')}.`, hint(miss, sp)], () => instruments(j));
+          return;
+        }
+        const used = build(st, sp);
+        const lv = techLevel(st, sp.id);
+        audio.sfx('fanfare');
+        evidence(st, 'tech_build', true, `${techName(sp)} L${lv}`);
+        logEvent(st, `Built ${techName(sp)} level ${lv}`);
+        saveGame(st);
+        game.say([
+          `The engineer works the ${used.join(', ')} of the ${sp.name} into ${GADGETS[keyOfDisc(sp.disc)].idea}.`,
+          `${techName(sp)} level ${lv}! ${GADGETS[keyOfDisc(sp.disc)].levels[lv - 1]}, and +${lv} patience with ${sp.name}.`,
+          lv === 1 ? 'It also works as a MACHINE now: bring more of its remnants to make products.' : 'Its machine now makes more valuable products.',
+        ], () => instruments(j));
+      },
+    }));
+  };
+
+  const hint = (miss, sp) => {
     const m = miss.join(' ');
-    if (m.includes('remnant')) return 'Remnants turn up after encounters. Species of this discipline live in every habitat: grass, ferns, scrub and water.';
-    if (m.includes('rule')) return 'Establish rules in encounters and publish them at a FIELD STATION.';
-    if (m.includes('sequenced')) return 'Take DNA samples and have them sequenced at a FIELD STATION.';
-    return 'Grants and papers bring credits. The market buys your spare things.';
+    if (m.includes('relative')) return 'Relatives are the same family in another generation: look nearer to or farther from the first town.';
+    if (m.includes('remnant')) return `Remnants turn up after encounters. ${sp.name} lives in ${HABITATS[sp.habitat]?.where || 'its plant patches'}.`;
+    if (m.includes('rule')) return 'Establish its behaviours in encounters and publish them at a FIELD STATION.';
+    if (m.includes('DNA')) return 'Take a DNA sample and have it sequenced at a FIELD STATION.';
+    return 'Grants, papers and selling products bring credits.';
+  };
+
+  const machines = (cursor = 0) => {
+    const items = workableSpecies(st).filter((sp) => techLevel(st, sp.id) > 0);
+    if (!items.length) { game.say('Build an instrument first: every instrument doubles as a machine for its species.', () => menu(1)); return; }
+    game.push(new SpeciesList(game, {
+      title: 'MACHINES', items, cursor,
+      detail: (ui, sp) => {
+        const lv = techLevel(st, sp.id), have = st.remnants?.[sp.id] || [];
+        let y = wrapTo(ui, `${techName(sp)} Lv${lv}`, 9, 5);
+        y = wrapTo(ui, `1 remnant in, 1 product out, worth ${productValue(sp, lv)} cr.`, y + 2, 4.5, BLUE);
+        y = wrapTo(ui, `Remnants here: ${have.length}`, y + 2, 4.5, have.length ? GOOD : BAD);
+        if (have.length) wrapTo(ui, `Next: ${productName(sp, mostCommon(have))}`, y + 2, 4.5);
+        wrapTo(ui, `Products held: ${(st.products || []).length}`, 108, 4.5, MUTED);
+      },
+      onBack: () => menu(1),
+      onSelect: (sp, j) => {
+        const item = runMachine(st, sp);
+        if (!item) return game.say(`No ${sp.name} remnants left to process.`, () => machines(j));
+        audio.sfx('item');
+        logEvent(st, `Made ${productName(sp, item.kind)}`);
+        saveGame(st);
+        game.say(`The machine whirs... ${productName(sp, item.kind)} (${item.value} cr)! Sell it at any MARKET.`, () => machines(j));
+      },
+    }));
+  };
+  const mostCommon = (list) => {
+    const c = {};
+    list.forEach((k) => { c[k] = (c[k] || 0) + 1; });
+    return Object.keys(c).sort((a, b) => c[b] - c[a])[0];
   };
 
   const lures = () => {
     const list = lureCandidates(st);
-    if (!list.length) { game.say(['A lure needs the science first: establish what a species EATS (its feeding rule).', 'Then come back with 1 BAIT.'], () => menu(1)); return; }
-    game.push(new ChoiceScene(game, {
-      x: 4, y: 4, w: 120, size: 6, lineH: 11,
-      options: [...list.slice(0, 8).map((sp) => sp.name), 'BACK'],
-      drawExtra: (ui, cur) => {
-        moneyBox(ui, st, 128, 4);
-        const sp = list[cur];
-        ui.box(4, 104, 168, 36);
-        if (!sp) return;
-        ui.text(`Lives in: ${HABITATS[sp.habitat].where}`, 10, 110, { size: 5 });
-        ui.text(`Costs 1 BAIT (you have ${st.bag.bait || 0}) + ${LURE_COST} cr`, 10, 119, { size: 5, color: MUTED });
-        if (st.lure) ui.text('(replaces your current lure)', 10, 128, { size: 5, color: MUTED });
+    if (!list.length) { game.say(['A lure needs the science first: establish what a species EATS (its feeding rule).', 'Then come back with 1 BAIT.'], () => menu(2)); return; }
+    game.push(new SpeciesList(game, {
+      title: 'LURES', items: list,
+      detail: (ui, sp) => {
+        let y = wrapTo(ui, `Lure for ${sp.name}`, 9, 5);
+        y = wrapTo(ui, `Works in ${HABITATS[sp.habitat].where}.`, y + 2, 4.5, BLUE);
+        y = wrapTo(ui, `Costs 1 BAIT (you have ${st.bag.bait || 0}) + ${LURE_COST} cr.`, y + 2, 4.5);
+        if (st.lure) wrapTo(ui, '(replaces your current lure)', y + 2, 4.5, MUTED);
       },
-      onCancel: () => menu(1),
-      onSelect: (j) => {
-        const sp = list[j];
-        if (!sp) return menu(1);
+      onBack: () => menu(2),
+      onSelect: (sp) => {
         if ((st.bag.bait || 0) < 1) return game.say('You need 1 BAIT. The market sells it.', lures);
         if (money(st) < LURE_COST) return game.say(`You need ${LURE_COST} cr.`, lures);
         audio.sfx('item');
         const msg = makeLure(st, sp);
         logEvent(st, `Mixed a lure for ${sp.name}`);
         saveGame(st);
-        game.say(msg, () => menu(1));
+        game.say(msg, () => menu(2));
       },
     }));
   };
 
-  if (first) game.say(['Welcome to the BIOTECH LAB!', ...HOW], () => menu());
+  if (once(st, 'biotech:hello2')) game.say(['Welcome to the BIOTECH LAB!', ...HOW], () => menu());
   else menu();
 }

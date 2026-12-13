@@ -255,14 +255,26 @@ const EPITHETS = ['velox', 'minor', 'major', 'borealis', 'australis', 'montanus'
 const VOWELS = 'aeiouy';
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
+const rootCache = new Map();
+// Each family gets its own root: a later family that would repeat an earlier
+// family's root (of the same kind) draws again.
 function familyRoot(seed, family) {
+  const key = `${seed}:${family}`;
+  if (rootCache.has(key)) return rootCache.get(key);
+  const first = family >= PLANT_BASE ? PLANT_BASE : 0;
+  const taken = new Set();
+  for (let f = first; f < family; f++) taken.add(familyRoot(seed, f));
   const r = new RNG(hash32(seed, family, 303));
-  return r.pick(ROOT_A) + r.pick(ROOT_B);
+  let root = r.pick(ROOT_A) + r.pick(ROOT_B);
+  for (let i = 0; i < 50 && taken.has(root); i++) root = r.pick(ROOT_A) + r.pick(ROOT_B);
+  rootCache.set(key, root);
+  return root;
 }
 
 function commonName(seed, family, tier) {
   let root = familyRoot(seed, family);
-  const end = ENDS[hash32(seed, family, tier, 304) % ENDS.length];
+  // generations of a family step through the endings, so they never repeat
+  const end = ENDS[(hash32(seed, family, 0, 304) + tier * 7) % ENDS.length];
   if (VOWELS.includes(root[root.length - 1]) && VOWELS.includes(end[0])) root = root.slice(0, -1);
   return cap(root + end);
 }
@@ -318,7 +330,7 @@ function plantGenome(seed, family, tier) {
 
 function plantName(seed, family, tier) {
   const root = familyRoot(seed, family);
-  const end = PLANT_ENDS[hash32(seed, family, tier, 314) % PLANT_ENDS.length];
+  const end = PLANT_ENDS[(hash32(seed, family, 0, 314) + tier * 5) % PLANT_ENDS.length];
   const pre = tier > 0 ? ['', 'Tall ', 'Star', 'Ghost', 'Sun', 'Moon', 'Iron'][hash32(seed, family, tier, 315) % 7] : '';
   return pre.endsWith(' ') ? pre + cap(root + end) : cap(pre + root + end);
 }

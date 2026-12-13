@@ -5,7 +5,7 @@
 import { RNG, hash32 } from './rng.js';
 import { BEHAVIOURS, behaviourRecord, ruleOf } from './behaviours.js';
 
-export const REMNANT_CHANCE = 0.22;
+export const REMNANT_CHANCE = 0.3;
 
 export const KINDS = {
   feather: { name: 'feather', dna: true },

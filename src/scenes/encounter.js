@@ -1,7 +1,7 @@
 import { rollRemnant } from '../remnants.js';
 import { openClaims, judgeClaims, citeOf } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
-import { gadgetLevel } from '../gen/gadgets.js';
+import { gadgetLevel, techLevel, techName } from '../gen/gadgets.js';
 import { HABITATS } from '../species.js';
 import { REGION } from '../config.js';
 // The core mechanic. A specimen (or a small group) is busy with one of its
@@ -38,7 +38,8 @@ export class EncounterScene {
     const st = game.state;
     this.degree = degreeIndex(st.published[sp.disc] || 0);
     this.lamp = gadgetLevel(st, 'lamp');
-    this.patience = 6 + this.degree + this.lamp;
+    this.ownTech = techLevel(st, sp.id);
+    this.patience = 6 + this.degree + this.lamp + this.ownTech;
     this.autoStrike = this.degree >= 1;
     this.entry = st.journal[sp.id] || (st.journal[sp.id] = { seen: 0, documented: false, inds: 0 });
     this.revisit = !!opts.revisit;
@@ -89,7 +90,8 @@ export class EncounterScene {
         ? [`The same ${sp.name} you tagged here before (plant #${tag}). Same individual: it does not grow your sample.`, `It is ${this.B.verb(sp)}...`]
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
       : [opts.lured ? `Your scent lure worked! A ${sp.name} comes out of the ${hab.name}.` : n > 1 ? `A group of ${n} wild ${sp.name} in the ${hab.name}! Each one looks a little different.` : `You found a wild ${sp.name} in the ${hab.name}!`, `It is ${this.B.verb(sp)}...`];
-    if (this.lamp) intro.push(`Your CALM DIFFUSER hisses softly: patience +${this.lamp}.`);
+    if (this.lamp) intro.push(`Your best Chemistry DIFFUSER hisses softly: patience +${this.lamp}.`);
+    if (this.ownTech) intro.push(`It recognises the ${techName(sp)} you built from its kind: patience +${this.ownTech}.`);
     const first = this.observe(this.naturalInput(), 'natural');
     this.seedObs = [this.shown];
     intro.push(...first);
@@ -124,7 +126,7 @@ export class EncounterScene {
     if (scan) {
       const wrong = this.candidates.map((c, k) => k).filter((k) => !sameRule(this.B, this.candidates[k], this.truth));
       for (let k = 0; k < scan && wrong.length; k++) this.lensStruck.add(wrong.splice(r.int(0, wrong.length - 1), 1)[0]);
-      intro.push(`Your PATTERN SCANNER rules out ${scan} wrong idea${scan > 1 ? 's' : ''}.`);
+      intro.push(`Your Math SCANNER rules out ${scan} wrong idea${scan > 1 ? 's' : ''}.`);
     }
 
     this.testInput = this.B.initInput(r);
@@ -366,7 +368,7 @@ export class EncounterScene {
     if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
     audio.sfx('item');
     this.say(this.lowPatience([(this.plant ? `You snip a tiny leaf from the ${ind.sex === 'F' ? 'female' : 'male'}-flowered ${this.sp.name}.` : `You gently swab a few cells from the ${ind.sex === 'F' ? 'female' : 'male'} ${this.sp.name}.`),
-      this.brushSaved ? 'Your DNA BRUSH picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`]));
+      this.brushSaved ? 'Your Biology BRUSH picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`]));
     this.brushSaved = false;
   }
 
