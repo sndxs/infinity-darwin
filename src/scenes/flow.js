@@ -6,6 +6,7 @@ import { saveGame, loadGame } from '../save.js';
 import { OverworldScene } from './overworld.js';
 import { defaultProfile } from '../avatar.js';
 import { normalizeRemnants } from '../remnants.js';
+import { placeFirstMeeting } from '../darwin.js';
 
 function freshStats() { return Object.fromEntries(DISCIPLINES.map((d) => [d, 0])); }
 
@@ -27,7 +28,9 @@ export function newGame(game, seed, profile = defaultProfile(), classCode = null
     published: freshStats(),
     lastStation: { ...town.stationFront },
     steps: 0,
+    playTime: 0,
   };
+  placeFirstMeeting(world, game.state, town);
   game.scenes = [];
   game.push(new OverworldScene(game));
   game.say([
@@ -37,7 +40,7 @@ export function newGame(game, seed, profile = defaultProfile(), classCode = null
     'Each creature has behaviours that follow hidden rules: how it feeds, courts, hunts, where it settles...',
     'Observe it, propose a HYPOTHESIS, then test its predictions. One case is not science: you need several confirmations from different individuals.',
     'Bring well-tested hypotheses and DNA samples to a FIELD STATION. Peer review there decides what gets published.',
-    'Here are 3 BAIT, 1 LENS and 5 DNA SWABS. Tall grass is just outside town. Good luck!',
+    'Here are 3 BAIT, 1 LENS and 5 DNA SWABS. Tall grass is just outside town, and someone seems to be waiting out there in the field. Good luck!',
     `Rumour has it that the creator of this world lives in the penthouse of the DARWIN TOWER, in the capital ${CAPITAL.name}, far to the east. Railway stations have a line there.`,
     'Town NOTICE BOARDS post adventures, markets sell JOURNALS by other researchers, and rare flowering PLANTS can be studied too.',
     'Controls: arrows walk, Z acts, X goes back, SHIFT runs, ENTER menu, M map, N sound on/off.',

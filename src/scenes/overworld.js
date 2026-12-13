@@ -11,6 +11,7 @@ import { fx as techFx, stepTech } from '../gen/gadgets.js';
 import { hasStatus, activeStatuses, catchStatus, STATUSES } from '../gen/medicine.js';
 import { makeIndividual } from '../behaviours.js';
 import { npcLines } from '../gen/dialogue.js';
+import { darwinTick, idleDarwin, talkToDarwin } from '../darwin.js';
 import { InteriorScene } from './interior.js';
 import { saveGame } from '../save.js';
 import { EncounterScene } from './encounter.js';
@@ -64,6 +65,7 @@ export class OverworldScene {
       const n = this.world.node(rx + i, ry + j);
       if (n.town) list.push(...this.world.townNPCs(n.town));
     }
+    if (this.darwin) list.push(this.darwin);
     return list;
   }
 
@@ -80,7 +82,9 @@ export class OverworldScene {
   update(dt) {
     this.time += dt;
     this.npcs = this.npcsNear();
-    for (const n of this.npcs) this.updateNPC(n, dt);
+    darwinTick(this);
+    if (this.game.top !== this) return;
+    for (const n of this.npcs) n.darwin ? idleDarwin(n, dt) : this.updateNPC(n, dt);
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
 
     const p = this.player, inp = this.game.input;
@@ -260,6 +264,7 @@ export class OverworldScene {
     const [dx, dy] = DIRS[p.dir];
     const fx = p.x + dx, fy = p.y + dy;
     const npc = this.npcs.find((n) => n.x === fx && n.y === fy);
+    if (npc?.darwin) { talkToDarwin(this); return; }
     if (npc) {
       npc.dir = OPPOSITE[p.dir];
       npc.wait = 2;
@@ -321,6 +326,13 @@ export class OverworldScene {
         continue;
       }
       g.drawImage(characterSprite(e.pal, e.m.dir, e.m.frame()), sx, sy);
+      if (e.m.darwin && e.m.dir !== 'up') {
+        // his famous white beard
+        g.fillStyle = '#f4f2ea';
+        const bx = e.m.dir === 'left' ? sx + 4 : e.m.dir === 'right' ? sx + 7 : sx + 5;
+        g.fillRect(bx, sy + 6, 6, 3);
+        g.fillRect(bx + 1, sy + 9, 4, 1);
+      }
       const under = this.world.tile(e.m.x, e.m.y);
       if (!e.m.moving && COVER.has(under)) {
         g.drawImage(ts, under * TILE, frame * TILE + 10, TILE, 6, sx, sy + 12, TILE, 6);
