@@ -12,6 +12,7 @@ export function biomeAt(seed, x, y) {
   if (e < 0.42) return 'shore';
   if (e > 0.6) return 'highland';
   if (m > 0.55) return 'forest';
+  if (m < 0.42) return 'desert';
   return 'meadow';
 }
 
@@ -24,7 +25,11 @@ export function terrainAt(seed, x, y) {
   const patch = fbm(seed + 404, x / 7, y / 7, 2);
   if (m > 0.56) { // forest
     if (clump > 0.47) return T.TREE;
-    return patch > 0.45 ? T.TALL : T.GRASS;
+    return patch > 0.45 ? T.FERN : T.GRASS;
+  }
+  if (m < 0.42) { // desert
+    if (clump > 0.74) return T.CACTUS;
+    return patch > 0.55 ? T.SCRUB : T.SAND;
   }
   if (patch > 0.6) return T.TALL;
   if (clump > 0.72) return T.TREE;

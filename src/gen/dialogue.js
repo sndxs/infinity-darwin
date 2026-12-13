@@ -1,7 +1,7 @@
 // What townsfolk say. Generated lazily (when you talk), so it can reference
 // neighbouring towns and local species without recursive generation.
 import { RNG, hash32 } from '../rng.js';
-import { wildSpecies, DISC_INFO } from '../species.js';
+import { wildSpecies, DISC_INFO, HABITATS, HAB_LIST } from '../species.js';
 
 const DIRS = [[1, 0, 'east'], [-1, 0, 'west'], [0, 1, 'south'], [0, -1, 'north']];
 
@@ -24,9 +24,11 @@ export function npcLines(world, npc) {
     const n = world.node(town.rx + dx, town.ry + dy);
     if (n.town) opts.push([`Follow the road ${name} and you will reach ${n.town.name}.`]);
   }
-  const sp = wildSpecies(world.seed, town.x + 12, town.y + 12, 'meadow', world.origin, r);
+  const sp = wildSpecies(world.seed, town.x + 12, town.y + 12, r.pick(HAB_LIST), world.origin, r);
   const info = DISC_INFO[sp.disc];
-  opts.push([`I saw a ${sp.name} near town the other day.`, `Strange creature. It seems to care a lot about ${info.tool}.`]);
+  opts.push([`I saw a ${sp.name} in ${HABITATS[sp.habitat].where} near town the other day.`, `Strange creature. It seems to care a lot about ${info.tool}.`]);
+  opts.push(['Each kind of ground has its own creatures: tall grass, forest ferns, desert scrub and open water.', 'You can swim out into lakes: face the water and press A.']);
+  opts.push(['The BIOTECH LAB engineers build instruments from remnants... but only if you bring the science too.']);
   return r.pick(opts);
 }
 

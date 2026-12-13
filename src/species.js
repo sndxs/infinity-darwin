@@ -327,8 +327,8 @@ export function plantAt(seed, x, y, biome, origin) {
   const dist = Math.hypot(x - origin.x, y - origin.y);
   const tier = Math.floor(dist / TIER_DISTANCE);
   const rx = Math.floor(x / 64), ry = Math.floor(y / 64);
-  const disc = (BIOME_DISC[biome] || BIOME_DISC.meadow)[hash32(seed, rx, ry, 61) % (BIOME_DISC[biome] || BIOME_DISC.meadow).length];
-  const di = DISCIPLINES.indexOf(disc);
+  // every biome has plants of all four disciplines: the discipline varies plant by plant
+  const di = hash32(seed, x, y, HAB_LIST.length, 61) % DISCIPLINES.length;
   const famIdx = hash32(seed, rx, ry, di, 62) % PLANT_FAMILIES_PER_DISC;
   return getSpecies(seed, PLANT_BASE + di + DISCIPLINES.length * famIdx, tier);
 }
@@ -344,6 +344,7 @@ export function getSpecies(seed, family, tier) {
     id: `${family}.${tier}`,
     seed, family, tier, disc,
     kind: plant ? 'plant' : 'animal',
+    habitat: familyHabitat(seed, family),
     name: plant ? plantName(seed, family, tier) : commonName(seed, family, tier),
     sci: `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
     genome: g,
@@ -363,25 +364,59 @@ export function speciesById(seed, id) {
   return getSpecies(seed, family, tier);
 }
 
+// ---------------------------------------------------------------- habitats
+//
+// Every animal family lives in one habitat. Each discipline has families in
+// every habitat, so every biome hosts Biology, Math, Physics and Chemistry
+// species. Encounters happen on the habitat's own tile.
+export const HABITATS = {
+  grass: { name: 'tall grass', where: 'tall grass in meadows and highlands', bg: '#eef3dc', ground: '#c8dca0' },
+  forest: { name: 'forest undergrowth', where: 'the ferns of the forests', bg: '#e2eedc', ground: '#8fbf7a' },
+  desert: { name: 'desert scrub', where: 'dry scrub in the deserts', bg: '#f8eed4', ground: '#e2c98c' },
+  water: { name: 'open water', where: 'lakes and seas (swim!)', bg: '#e0f0fa', ground: '#8cc0ec' },
+};
+export const HAB_LIST = ['grass', 'forest', 'desert', 'water'];
+
+export function familyHabitat(seed, family) {
+  if (family >= PLANT_BASE) return null;
+  return HAB_LIST[(Math.floor(family / DISCIPLINES.length) + ((seed >>> 0) % 4)) % 4];
+}
+
+// The species of each discipline living in a habitat around (x, y): one per
+// discipline, chosen per region (so a patch has a handful of species, not dozens).
+export function regionSpecies(seed, x, y, habitat, origin) {
+  const tier = Math.floor(Math.hypot(x - origin.x, y - origin.y) / TIER_DISTANCE);
+  const rx = Math.floor(x / 64), ry = Math.floor(y / 64);
+  return DISCIPLINES.map((d, di) => {
+    const fams = [];
+    for (let k = 0; k < FAMILIES_PER_DISC; k++) { const f = di + DISCIPLINES.length * k; if (familyHabitat(seed, f) === habitat) fams.push(f); }
+    return getSpecies(seed, fams[hash32(seed, rx, ry, di, HAB_LIST.indexOf(habitat), 71) % fams.length], tier);
+  });
+}
+
+// The region's most common species in that habitat (the others are rarer).
+export function dominantIndex(seed, x, y, habitat) {
+  return hash32(seed, Math.floor(x / 64), Math.floor(y / 64), HAB_LIST.indexOf(habitat), 72) % DISCIPLINES.length;
+}
+
 const BIOME_DISC = {
   meadow: ['Biology', 'Math', 'Biology', 'Physics'],
   forest: ['Biology', 'Chemistry', 'Biology', 'Math'],
   shore: ['Physics', 'Chemistry', 'Biology'],
   highland: ['Math', 'Physics', 'Chemistry', 'Physics'],
+  desert: ['Chemistry', 'Physics', 'Math', 'Biology'],
 };
 
 export const TIER_DISTANCE = 140; // tiles from the origin per evolutionary step
 
 // Which species lives here? Depends on biome, region (each region hosts a few
 // families) and distance from the origin (which sets the lineage tier).
-export function wildSpecies(seed, x, y, biome, origin, r) {
-  const dist = Math.hypot(x - origin.x, y - origin.y);
-  const tier = Math.floor(dist / TIER_DISTANCE);
-  const disc = r.pick(BIOME_DISC[biome] || BIOME_DISC.meadow);
-  const di = DISCIPLINES.indexOf(disc);
-  const rx = Math.floor(x / 64), ry = Math.floor(y / 64);
-  const famIdx = hash32(seed, rx, ry, di, r.int(0, 2)) % FAMILIES_PER_DISC;
-  return getSpecies(seed, di + DISCIPLINES.length * famIdx, tier);
+export function wildSpecies(seed, x, y, habitat, origin, r) {
+  if (!HABITATS[habitat]) habitat = 'grass';
+  const list = regionSpecies(seed, x, y, habitat, origin);
+  const dom = dominantIndex(seed, x, y, habitat);
+  const roll = r.next() * (list.length + 2);
+  return roll < 3 ? list[dom] : list[Math.floor(roll - 3) % list.length];
 }
 
 // ---------------------------------------------------------------- career

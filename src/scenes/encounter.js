@@ -1,6 +1,9 @@
 import { rollRemnant } from '../remnants.js';
 import { openClaims, judgeClaims, citeOf } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
+import { gadgetLevel } from '../gen/gadgets.js';
+import { HABITATS } from '../species.js';
+import { REGION } from '../config.js';
 // The core mechanic. A specimen (or a small group) is busy with one of its
 // behaviours. You collect observations, propose a hypothesis, and then test
 // its predictions. A hypothesis needs several confirmed predictions from at
@@ -34,18 +37,28 @@ export class EncounterScene {
     const r = (this.r = new RNG((Math.random() * 4294967296) >>> 0));
     const st = game.state;
     this.degree = degreeIndex(st.published[sp.disc] || 0);
-    this.patience = 6 + this.degree;
+    this.lamp = gadgetLevel(st, 'lamp');
+    this.patience = 6 + this.degree + this.lamp;
     this.autoStrike = this.degree >= 1;
     this.entry = st.journal[sp.id] || (st.journal[sp.id] = { seen: 0, documented: false, inds: 0 });
-    this.entry.seen++;
+    this.revisit = !!opts.revisit;
+    this.habitat = opts.habitat || sp.habitat || 'grass';
+    if (!this.revisit) this.entry.seen++;
+    // field notes on where it lives: the habitat and the nearest town
+    if (sp.kind !== 'plant' && HABITATS[this.habitat]) {
+      if (this.entry.habitats?.[this.habitat] && this.entry.seen > 1) evidence(st, 'habitat_known', true, this.habitat);
+      this.entry.habitats ||= {};
+      this.entry.habitats[this.habitat] = 1;
+      const near = game.world?.node(Math.floor(where.x / REGION), Math.floor(where.y / REGION))?.town;
+      if (near) { this.entry.places ||= []; if (!this.entry.places.includes(near.name)) { this.entry.places.push(near.name); if (this.entry.places.length > 6) this.entry.places.shift(); } }
+    }
 
     // a lone specimen or a small group of individuals that all look a little different
     this.plant = sp.kind === 'plant';
     const x = r.next();
     const n = opts.group ? opts.group.length : x < 0.55 ? 1 : x < 0.87 ? 2 : 3;
     this.group = opts.group || Array.from({ length: n }, () => makeIndividual(r));
-    this.entry.inds = (this.entry.inds || 0) + n;
-    questEvent(st, 'seen', { sp, inds: this.group });
+    if (!this.revisit) { this.entry.inds = (this.entry.inds || 0) + n; questEvent(st, 'seen', { sp, inds: this.group }); }
     this.focus = 0;
     this.sampled = new Set();
 
@@ -69,9 +82,14 @@ export class EncounterScene {
     this.label = this.B.label(sp);
     logEvent(st, `Met ${n > 1 ? `${n} ` : 'a '}${sp.name} (${this.label.toLowerCase()})`);
 
+    const hab = HABITATS[this.habitat] || HABITATS.grass;
+    const tag = String(this.group[0].id || 0).slice(-4);
     const intro = this.plant
-      ? [`You kneel by a wild ${sp.name}, a rare plant.`, this.entry.seen === 1 ? 'Each plant is one individual: study several plants of this species to build a sample.' : `It is ${this.B.verb(sp)}...`]
-      : [n > 1 ? `A group of ${n} wild ${sp.name}! Each one looks a little different.` : `You found a wild ${sp.name}!`, `It is ${this.B.verb(sp)}...`];
+      ? (this.revisit
+        ? [`The same ${sp.name} you tagged here before (plant #${tag}). Same individual: it does not grow your sample.`, `It is ${this.B.verb(sp)}...`]
+        : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
+      : [opts.lured ? `Your scent lure worked! A ${sp.name} comes out of the ${hab.name}.` : n > 1 ? `A group of ${n} wild ${sp.name} in the ${hab.name}! Each one looks a little different.` : `You found a wild ${sp.name} in the ${hab.name}!`, `It is ${this.B.verb(sp)}...`];
+    if (this.lamp) intro.push(`Your CALM DIFFUSER hisses softly: patience +${this.lamp}.`);
     const first = this.observe(this.naturalInput(), 'natural');
     this.seedObs = [this.shown];
     intro.push(...first);
@@ -101,6 +119,13 @@ export class EncounterScene {
       }
     }
     this.lensStruck = new Set();
+    // the PATTERN SCANNER rules out wrong hypotheses before you start
+    const scan = gadgetLevel(st, 'scanner');
+    if (scan) {
+      const wrong = this.candidates.map((c, k) => k).filter((k) => !sameRule(this.B, this.candidates[k], this.truth));
+      for (let k = 0; k < scan && wrong.length; k++) this.lensStruck.add(wrong.splice(r.int(0, wrong.length - 1), 1)[0]);
+      intro.push(`Your PATTERN SCANNER rules out ${scan} wrong idea${scan > 1 ? 's' : ''}.`);
+    }
 
     this.testInput = this.B.initInput(r);
     this.row = 0;
@@ -332,7 +357,8 @@ export class EncounterScene {
     if (this.hadDna || this.sampledAny) evidence(st, 'pop_sample', true, this.sp.name);
     else evidence(st, 'sample_dna', true, this.sp.name);
     this.sampledAny = true;
-    bag.swab--;
+    const brush = gadgetLevel(st, 'brush');
+    if (brush && Math.random() < [0, 0.35, 0.65, 1][brush]) this.brushSaved = true; else bag.swab--;
     this.sampled.add(ind.id);
     st.samples = st.samples || [];
     st.samples.push({ sp: this.sp.id, ind: ind.id });
@@ -340,7 +366,8 @@ export class EncounterScene {
     if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
     audio.sfx('item');
     this.say(this.lowPatience([(this.plant ? `You snip a tiny leaf from the ${ind.sex === 'F' ? 'female' : 'male'}-flowered ${this.sp.name}.` : `You gently swab a few cells from the ${ind.sex === 'F' ? 'female' : 'male'} ${this.sp.name}.`),
-      `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`]));
+      this.brushSaved ? 'Your DNA BRUSH picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`]));
+    this.brushSaved = false;
   }
 
   theorize(i) {
@@ -478,9 +505,10 @@ export class EncounterScene {
       g.fillRect(0, 0, 176, 144);
       return;
     }
-    g.fillStyle = '#eef3dc';
+    const hb = HABITATS[this.habitat] || { bg: '#eef3dc', ground: '#c8dca0' };
+    g.fillStyle = hb.bg;
     g.fillRect(0, 0, 176, 144);
-    g.fillStyle = '#c8dca0';
+    g.fillStyle = hb.ground;
     for (let y = -5; y <= 5; y++) {
       const w = Math.round(30 * Math.sqrt(1 - (y * y) / 25));
       g.fillRect(146 - w, 56 + y, w * 2, 1);

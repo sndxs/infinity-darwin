@@ -46,6 +46,9 @@ export function buildTown(seed, node, r) {
   }
   if (origin || capital || tr.next() < 0.75) town.buildings[take()].shop = true;
   if (origin || capital || tr.next() < 0.35) town.buildings[take()].train = true;
+  // BIOTECH LAB (own RNG so older towns keep their other buildings)
+  const br = new RNG(hash32(seed, node.rx, node.ry, 919));
+  if (outer.length && (origin || capital || br.next() < 0.6)) town.buildings[outer.splice(br.int(0, outer.length - 1), 1)[0]].bio = true;
   town.train = town.buildings.some((bd) => bd.train);
   const st = town.buildings[lab];
   town.stationFront = { x: st.door.x, y: st.door.y + 1 };
@@ -77,7 +80,7 @@ export function townTile(town, x, y, cur) {
     if (x >= bd.x && x < bd.x + 4 && y >= bd.y && y < bd.y + 3) {
       const ly = y - bd.y;
       if (bd.tower) return ly < 2 ? T.TOWER : x - bd.x === 1 ? T.DOOR : T.TOWER;
-      if (ly < 2) return bd.lab ? T.ROOF_LAB : bd.test ? T.ROOF_TEST : bd.shop ? T.ROOF_SHOP : bd.train ? T.ROOF_TRAIN : T.ROOF;
+      if (ly < 2) return bd.lab ? T.ROOF_LAB : bd.test ? T.ROOF_TEST : bd.shop ? T.ROOF_SHOP : bd.train ? T.ROOF_TRAIN : bd.bio ? T.ROOF_BIO : T.ROOF;
       return [T.WINDOW, T.DOOR, T.WALL, T.WINDOW][x - bd.x];
     }
   }

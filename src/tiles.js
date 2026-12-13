@@ -10,12 +10,13 @@ export const T = {
   PLANT: 24, STOVE: 25, RUG: 26, MAT: 27, COUNTER: 28, SEQUENCER: 29, TANK: 30, MICROSCOPE: 31,
   BOARD: 32, VOID: 33, IWALL_LAB: 34, ROOF_TEST: 35, TERMINAL: 36,
   ROOF_SHOP: 37, ROOF_TRAIN: 38, GOODS: 39, BENCH: 40, RAILMAP: 41, FLORA: 42, BOARD_Q: 43, TOWER: 44,
+  FERN: 45, SCRUB: 46, CACTUS: 47, ROOF_BIO: 48, WORKBENCH: 49,
 };
-export const TILE_COUNT = 45;
+export const TILE_COUNT = 50;
 
 const SOLID = new Set([T.TREE, T.WATER, T.ROCK, T.ROOF, T.ROOF_LAB, T.WALL, T.DOOR, T.WINDOW, T.SIGN,
   T.IWALL, T.IWINDOW, T.SHELF, T.BED, T.TABLE, T.PLANT, T.STOVE, T.COUNTER, T.SEQUENCER, T.TANK,
-  T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER]);
+  T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER, T.CACTUS, T.ROOF_BIO, T.WORKBENCH]);
 export const isSolid = (t) => SOLID.has(t);
 
 export const C = {
@@ -53,7 +54,7 @@ export const MAP_COLORS = {
   [T.GRASS]: '#8ccf6a', [T.TALL]: '#4f9e3c', [T.TREE]: '#2a6e36', [T.WATER]: '#4f8fdc',
   [T.SAND]: '#ecdca4', [T.PATH]: '#e8d6a4', [T.ROCK]: '#7d756c', [T.DIRT]: '#c2a477',
   [T.FLOWER]: '#a8dc80', [T.BRIDGE]: '#b9824e', [T.ROOF]: '#5874c4', [T.ROOF_LAB]: '#2fa39a',
-  [T.WALL]: '#f2ead8', [T.DOOR]: '#8a5a34', [T.WINDOW]: '#9fd0f0', [T.SIGN]: '#b9824e', [T.ROOF_TEST]: '#8a5cc8', [T.FLORA]: '#d860c0', [T.TOWER]: '#5a7a9a', [T.BOARD_Q]: '#9a6a3a', [T.ROOF_SHOP]: '#e07a30', [T.ROOF_TRAIN]: '#6a6a74',
+  [T.WALL]: '#f2ead8', [T.DOOR]: '#8a5a34', [T.WINDOW]: '#9fd0f0', [T.SIGN]: '#b9824e', [T.ROOF_TEST]: '#8a5cc8', [T.FLORA]: '#d860c0', [T.TOWER]: '#5a7a9a', [T.FERN]: '#2f7a3c', [T.SCRUB]: '#c8a85a', [T.CACTUS]: '#3f8a4a', [T.ROOF_BIO]: '#b04a4a', [T.WORKBENCH]: '#8a5a34', [T.BOARD_Q]: '#9a6a3a', [T.ROOF_SHOP]: '#e07a30', [T.ROOF_TRAIN]: '#6a6a74',
 };
 
 const grass = (x, y) => { const h = rand01(11, x, y); return h < 0.06 ? C.grassD : h < 0.11 ? C.grassL : C.grass; };
@@ -142,6 +143,34 @@ const DRAW = {
     if (x % 5 === 0) return '#6a7a8a';
     return (y % 8) < 3 ? '#bfe0f8' : (x + y) % 7 === 0 ? '#ffffff' : '#7fb0d8';
   },
+  // forest undergrowth: dense ferns (encounters with forest species)
+  [T.FERN]: (x, y) => {
+    const ch = TUFT[(y + 2) % 8][(x + Math.floor(y / 8) * 3) % 8];
+    if (ch === 'd') return '#1f5a2c';
+    if (ch === 'L') return (x + y) % 3 ? '#3f9a48' : '#6fc06a';
+    return '#2f7a3c';
+  },
+  // desert scrub: dry bushes on sand (encounters with desert species)
+  [T.SCRUB]: (x, y) => {
+    const ch = TUFT[y % 8][(x + Math.floor(y / 8) * 4) % 8];
+    if (ch === 'd') return '#7a5a22';
+    if (ch === 'L') return (x * 7 + y) % 4 ? '#a8883a' : '#c8b060';
+    return rand01(14, x, y) < 0.1 ? C.sandD : C.sand;
+  },
+  [T.CACTUS]: (x, y) => {
+    const body = x >= 6 && x <= 9 && y >= 2 && y <= 14;
+    const armL = x >= 2 && x <= 4 && y >= 5 && y <= 9, armL2 = x >= 2 && x <= 6 && y >= 9 && y <= 10;
+    const armR = x >= 11 && x <= 13 && y >= 3 && y <= 7, armR2 = x >= 9 && x <= 13 && y >= 7 && y <= 8;
+    if (body || armL || armL2 || armR || armR2) return (x === 6 || x === 2 || x === 11 || y === 2) ? '#2a6a34' : (x + y) % 4 === 0 ? '#e8f0c0' : '#3f8a4a';
+    return rand01(14, x, y) < 0.1 ? C.sandD : C.sand;
+  },
+  [T.WORKBENCH]: (x, y) => {
+    if (y >= 12) return y === 15 ? C.ink : '#6a4024';
+    if (y >= 9) return y === 9 ? C.ink : '#8a5a34';
+    if (y >= 4 && y < 9 && x >= 3 && x <= 6) return y === 4 ? C.ink : '#a0a8b0';
+    if (y >= 6 && y < 9 && x >= 9 && x <= 13) return (x + y) % 2 ? '#d8b040' : '#b08830';
+    return '#e6d6b0';
+  },
   // a town notice board for adventures
   [T.BOARD_Q]: (x, y) => {
     if (y >= 11 && (x === 3 || x === 12)) return C.woodD;
@@ -162,6 +191,7 @@ const DRAW = {
   [T.ROOF_LAB]: roof(C.lab, C.labD, C.labL),
   [T.ROOF_TEST]: roof(C.test, C.testD, C.testL),
   [T.ROOF_SHOP]: roof(C.shop, C.shopD, C.shopL),
+  [T.ROOF_BIO]: roof('#b04a4a', '#7a2a2a', '#d87a6a'),
   [T.ROOF_TRAIN]: roof(C.train, C.trainD, C.trainL),
   [T.WALL]: wall,
   [T.DOOR]: (x, y) => {

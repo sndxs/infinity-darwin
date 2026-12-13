@@ -74,12 +74,13 @@ function freeTile(room, r, xs, ys) {
   return null;
 }
 
+const ENGINEER_PAL = { hair: '#c04030', skin: '#e0a878', shirt: '#e0a030', pants: '#404858', coat: '#f4f4ee', outfit: 'field' };
 const CREATOR_PAL = { hair: '#2a2a2a', skin: '#d8a878', shirt: '#2a3a5a', pants: '#303038', coat: '#e8e8e8', hairStyle: 'short', outfit: 'field' };
 
 export function buildInterior(seed, town, b) {
   const r = new RNG(hash32(seed, b.door.x, b.door.y, 555));
   const W = ROOM_W, H = ROOM_H;
-  const lab = b.lab || b.test;
+  const lab = b.lab || b.test || b.bio;
   const t = new Array(W * H).fill(lab ? T.FLOOR_LAB : T.FLOOR);
   const set = (x, y, v) => { t[y * W + x] = v; };
   const room = {
@@ -99,6 +100,12 @@ export function buildInterior(seed, town, b) {
     set(0, 6, T.PLANT); set(9, 6, T.PLANT); set(1, 5, T.SHELF); set(8, 5, T.SHELF);
     room.penthouse = true;
     room.npcs.push({ x: 5, y: 2, pal: CREATOR_PAL, role: 'creator', fixed: true, dir: 'down' });
+  } else if (b.bio) {
+    set(1, 0, T.BOARD); set(4, 0, T.IWINDOW); set(8, 0, T.BOARD);
+    set(0, 1, T.TANK); set(9, 1, T.SHELF); set(2, 1, T.WORKBENCH); set(7, 1, T.WORKBENCH);
+    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+    set(1, 5, T.WORKBENCH); set(8, 5, T.MICROSCOPE); set(0, 6, T.PLANT); set(9, 6, T.PLANT);
+    room.npcs.push({ x: 4, y: 2, pal: ENGINEER_PAL, role: 'engineer', fixed: true, dir: 'down' });
   } else if (b.shop) {
     set(1, 0, T.IWINDOW); set(8, 0, T.IWINDOW);
     for (const x of [0, 1, 2, 7, 8, 9]) set(x, 1, T.GOODS);
@@ -155,6 +162,7 @@ export function buildInterior(seed, town, b) {
     if (tile === T.TERMINAL) return 'TERMINAL';
     if (tile === T.GOODS) return 'Shelves of jars, swab kits, bait tins and lenses. Prices are on little tags.';
     if (tile === T.BENCH) return 'A wooden bench, worn smooth by many travellers.';
+    if (tile === T.WORKBENCH) return 'A workbench: pliers, a soldering iron, jars of feathers and crystal shards. A sketch reads "FINS v2".';
     if (tile === T.RAILMAP) return 'A railway map. The lines run off the edges of the paper.';
     const table = lab ? LAB_THINGS : HOUSE_THINGS;
     if (tile === T.SHELF) return BOOKS[hash32(seed, b.door.x, x, y) % BOOKS.length];

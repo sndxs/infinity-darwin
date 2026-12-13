@@ -1,4 +1,5 @@
 // The field journal: every species seen, its behaviours, lineage and genome.
+import { HABITATS } from '../species.js';
 import { DISC_INFO, speciesById, getSpecies } from '../species.js';
 import { BEHAVIOURS, INDIVIDUALS_NEEDED, evidenceNeeded, ruleOf, speciesBehaviours, nextSample, paperTier, SAMPLE_TIERS } from '../behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName, similarity, diversityOf, BASES_4, BASES_6 } from '../genetics.js';
@@ -97,6 +98,12 @@ export class JournalScene {
     ui.text(`To: ${st.journal[desc.id] ? desc.name : '??? (look farther away)'}`, 64, 49, { size: 5, color: MUTED });
 
     ui.text('BEHAVIOURS', 8, 60, { size: 5, color: MUTED });
+    // where to find it: the habitat it lives in and towns near sightings
+    if (sp.kind !== 'plant') {
+      const hab = Object.keys(e.habitats || {})[0];
+      const where = hab ? `Lives in ${HABITATS[hab].name}${e.places?.length ? ` · near ${e.places.slice(-2).join(', ')}` : ''}` : 'Habitat: not recorded yet';
+      ui.text(where, 168, 60, { size: 5, align: 'right', color: hab ? '#2a6e9a' : MUTED });
+    }
     const degree = degreeIndex(st.published[sp.disc] || 0);
     const need = evidenceNeeded(sp, degree);
     let y = 68;

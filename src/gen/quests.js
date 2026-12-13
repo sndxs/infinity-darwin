@@ -5,7 +5,7 @@
 // queue a message that the overworld shows.
 import { RNG, hash32 } from '../rng.js';
 import { REGION } from '../config.js';
-import { wildSpecies, plantAt, DISCIPLINES, TIER_DISTANCE } from '../species.js';
+import { wildSpecies, plantAt, DISCIPLINES, TIER_DISTANCE, HABITATS, HAB_LIST } from '../species.js';
 import { biomeAt } from './terrain.js';
 import { BEHAVIOURS, speciesBehaviours } from '../behaviours.js';
 import { researcherName } from './literature.js';
@@ -24,7 +24,7 @@ const TYPES = ['census', 'gene', 'collab', 'replicate', 'botany', 'expedition'];
 
 function localSpecies(seed, town, r, origin) {
   const x = town.x + r.int(-30, 30), y = town.y + r.int(-30, 30);
-  return wildSpecies(seed, x, y, biomeAt(seed, x, y), origin, r);
+  return wildSpecies(seed, x, y, r.pick(HAB_LIST), origin, r);
 }
 
 // The adventures posted on a town's board right now.
@@ -41,9 +41,9 @@ export function boardQuests(world, town, steps) {
     const tierFar = Math.floor(Math.hypot(town.x - origin.x, town.y - origin.y) / TIER_DISTANCE);
     if (type === 'census') {
       const sp = localSpecies(world.seed, town, r, origin);
-      Object.assign(q, { sp: sp.id, spName: sp.name, goal: r.int(3, 5),
+      Object.assign(q, { sp: sp.id, spName: sp.name, goal: r.int(3, 5), hab: sp.habitat,
         title: `Census of ${sp.name}`,
-        text: `${giver.name}, ${giver.role}: "${sp.name} numbers seem to be changing around here. Can you count individuals for me?"`,
+        text: `${giver.name}, ${giver.role}: "${sp.name} numbers seem to be changing around here. They live in ${HABITATS[sp.habitat].where}. Can you count individuals for me?"`,
         task: (g) => `Observe ${g} different ${sp.name} individuals.`,
         reward: { money: 25 + 10 * sp.tier, swab: 2 } });
     } else if (type === 'gene') {
@@ -102,7 +102,7 @@ export function boardQuests(world, town, steps) {
 // Quests are saved without their functions; this rebuilds the task text.
 export function taskText(q) {
   switch (q.type) {
-    case 'census': return `Observe ${q.goal} different ${q.spName} individuals.`;
+    case 'census': return `Observe ${q.goal} different ${q.spName} individuals.${q.hab ? ` Look in ${HABITATS[q.hab].where}.` : ''}`;
     case 'gene': return `Sequence the DNA of ${q.goal} new species (at a Field Station).`;
     case 'collab': return `Publish a paper on ${q.spName} (${q.key}).`;
     case 'replicate': return `Refute or replicate the paper in vol ${q.vol}.`;

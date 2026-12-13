@@ -58,9 +58,14 @@ server also works. To play a specific world, use `?seed=anything`.
 
 - **Create your researcher**: pick a name, pronouns, skin tone, hair, and clothes inspired by many
   cultures (Andean poncho, kente, huipil, kurta, thobe, Nordic knit...).
-- **Tall grass** hides wild animals, alone or in groups. Individuals differ in size, shade, marks and sex.
+- **Four habitats**, each with its own species: **tall grass**, **forest ferns**, **desert scrub** and
+  **open water** (face the water and press A to swim). Every habitat has species of all four sciences,
+  and each area has one common species per habitat and a few rarer ones. Your JOURNAL records where
+  you saw each species; a **FIELD GUIDE** from the market lists who lives around a town.
+- Individuals differ in size, shade, marks and sex, and appear alone or in groups.
 - **Rare plants** (bushes with a big flower) can be studied too: what nourishes them, how light shapes
-  their growth, at which temperatures they bloom. Each plant is one individual.
+  their growth, at which temperatures they bloom. Each plant is one individual that stays in its spot:
+  you tag it, and coming back finds the same plant (it does not count twice in your sample).
 - Every species has **behaviours**, each a different puzzle: feeding (which offerings?), courtship
   (which suitor?), a numeric response (find the function), habitat (which range?).
 - **OBSERVE** and **TEST** (an experiment you design), then propose a **HYPOTHESIS** that fits all notes.
@@ -75,6 +80,12 @@ server also works. To play a specific world, use `?seed=anything`.
   collaborations with other scientists, replications of published claims, botanical surveys and expeditions.
 - **Markets** (orange roofs), **railway stations** (grey roofs), **remnants** that creatures leave behind
   (free DNA, diet clues), and an **evolving world**: the farther you travel, the more evolved the species.
+- **Biotech Labs** (red roofs): an engineer turns science into technology. Bring **remnants**
+  (feathers, scales, crystal shards) *and* the science behind them (established rules, then sequenced DNA)
+  to build bio-inspired instruments in three levels: DNA BRUSH (Biology), PATTERN SCANNER (Math),
+  HYDRO FINS (Physics), CALM DIFFUSER (Chemistry). If you know what a species eats, the lab mixes a
+  **scent lure** that only works in that species' habitat.
+- Every building has its **name on the facade**. The market also buys your spare supplies.
 - **Testing Stations** (purple roofs) show your skills profile on 7 inquiry constructs, coaching
   tips, an evidence log, a short diagnostic test, and the assessment's validity argument.
 
