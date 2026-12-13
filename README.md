@@ -5,6 +5,9 @@
 **Species Atlas: https://sndxs.github.io/infinity-darwin/atlas.html**: a god's-eye view of every species in a world
 (lineages, habitats, behaviour puzzles with blurred answers, remnants, DNA and the technology each species inspires).
 
+**Tech Catalogue: https://sndxs.github.io/infinity-darwin/techs.html**: every tech line and its items, essence
+mixtures, medicines, diseases and the medical career.
+
 A Game Boy-style exploration RPG about **how science works**. You are a field researcher in a
 world that never ends. You document species and plants by finding the hidden rules behind their
 behaviour: you propose hypotheses, design experiments, collect samples, publish papers and earn degrees.
@@ -81,17 +84,26 @@ server also works. To play a specific world, use `?seed=anything`.
   claims. Refuting or replicating them is part of science.
 - **Notice boards** in every town post **adventures** from locals: censuses, gene banks,
   collaborations with other scientists, replications of published claims, botanical surveys and expeditions.
-- **Markets** (orange roofs), **railway stations** (grey roofs), **remnants** that creatures leave behind
-  (free DNA, diet clues), and an **evolving world**: the farther you travel, the more evolved the species.
-- **Biotech Labs** (red roofs): every species can inspire **its own instrument** (for example a KAVO DIFFUSER),
-  built from that species' **remnants** plus the science about it, in three levels: level 1 needs an
-  established rule, level 2 its sequenced DNA, level 3 all its rules and a remnant from a **relative**
-  (same family, another generation). Each discipline's instruments share an effect (Biology brushes save
-  swabs, Math scanners rule out hypotheses, Physics fins help you swim, Chemistry diffusers add patience),
-  and every instrument calms its own species. Each instrument is also a **machine**: it turns more
-  remnants of its species into **products** (pigment, felt, armour tiles...) that markets buy; better
-  instruments and more evolved species make pricier products, and each market pays 1.5x for one product.
-  If you know what a species eats, the lab mixes a **scent lure** that only works in its habitat.
+- **Markets** (orange roofs), **railway stations** (grey roofs) and an **evolving world**: the farther you
+  travel, the more evolved the species.
+- **Remnants**: creatures and plants sometimes leave something behind. Each species has two: a **part**
+  (a digging claw, a fin ray, a petal...) and an **essence** (musk, venom, nectar...). Both carry free DNA.
+- **Biotech Labs** (red roofs): every family of species inspires its own **tech line** (48 in total, one per
+  science × habitat pair plus the plants) with **three different items**, built in order from the family's
+  parts and the science you established about it (rules, then sequenced DNA, then parts from two generations).
+  Items do very different things: bait or credits while you walk, radars for crates and rare plants, gliding
+  through cover, swimming, bigger groups, rarer species, free tests, ruled-out hypotheses, a beacon home,
+  immunity to illnesses... A built line is also a **machine** that turns more parts into **products**; each
+  market pays 1.5x for one family's products. The lab also mixes **scent lures** for species whose diet you know.
+- **Essence mixing**: each essence has two of eight properties (bitter, sweet, sour, salty, fragrant, glowing,
+  sticky, fizzy). Mix 2–3 essences from different families: a recipe forms when all its properties are in the flask
+  (medicines, super bait, smoke clouds, flares, focus drops, net glue...). Properties are hidden until you study
+  the family or mix it once.
+- **Medicine**: some wild animals are sick (many more during regional **outbreaks**). EXAMINE them to reveal
+  symptoms, narrow down the disease (blight, parasites, injury, flu share symptoms), then TREAT with the right
+  medicine. Cured animals calm down and leave an essence. You can fall ill too: **poisoned** by venomous animals,
+  a **rash** from stinging plants, **fever** from contagious animals, **chilled** after long swims. A medical career
+  (First Aider → Doctor) grows with every cure, and notice boards post **outbreak** adventures.
 - Every building has its **name on the facade**. The market also buys your spare supplies.
 - **Testing Stations** (purple roofs) show your skills profile on 7 inquiry constructs, coaching
   tips, an evidence log, a short diagnostic test, and the assessment's validity argument.

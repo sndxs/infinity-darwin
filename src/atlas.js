@@ -2,8 +2,7 @@
 import { DISCIPLINES, FAMILIES_PER_DISC, PLANT_BASE, PLANT_FAMILIES_PER_DISC, DISC_INFO, HABITATS, TIER_DISTANCE, getSpecies } from './species.js';
 import { BEHAVIOURS, speciesBehaviours, ruleOf } from './behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName } from './genetics.js';
-import { remnantKinds, KINDS } from './remnants.js';
-import { techSheet } from './gen/gadgets.js';
+import { lineOf, RECIPE, fxText } from './gen/gadgets.js';
 import { specimenSprite } from './sprites.js';
 import { loadGame } from './save.js';
 
@@ -44,13 +43,13 @@ function card(sp, st) {
       <span class="answer${solved ? ' done' : ''}">${solved ? '✓ ' : ''}${esc(B.ruleText(sp, ruleOf(sp, key)))}</span></div>`;
   }).join('');
   const g = geneticsOf(sp);
-  const tech = techSheet(sp);
-  const lv = st?.tech?.[sp.id] || 0;
+  const line = lineOf(sp.seed, sp.family);
+  const lv = st?.techs?.[sp.family] || 0;
   const where = plant ? 'rare plant patches (FLORA) in any biome' : HABITATS[sp.habitat].where;
   const anc = sp.tier > 0 ? getSpecies(sp.seed, sp.family, sp.tier - 1).name : 'ancestral root';
-  const levels = tech.levels.map((l) => {
-    const n = l.need, req = [`${n.parts} remnants`, `${n.rules} rule${n.rules > 1 ? 's' : ''}`, n.dna ? 'DNA' : '', n.kin ? 'relative remnant' : '', `${n.cost} cr`].filter(Boolean).join(', ');
-    return `<tr><th>Lv${l.L}${lv >= l.L ? ' ✓' : ''}</th><td>${esc(l.effect)}; +${l.L} patience with it<br><span class="small">needs ${esc(req)} · products ${l.value} cr</span></td></tr>`;
+  const levels = line.items.map((it, i) => {
+    const n = RECIPE[i + 1], req = [`${n.parts} ${line.part}s`, n.gens > 1 ? `from ${n.gens} generations` : '', `${n.rules} rule${n.rules > 1 ? 's' : ''}`, n.dna ? 'DNA' : '', `${n.cost} cr`].filter(Boolean).join(', ');
+    return `<tr><th>${i + 1}${lv > i ? ' ✓' : ''}</th><td><b>${esc(it.name)}</b>: ${esc(fxText(it.fx))}<br><span class="small">needs ${esc(req)}</span></td></tr>`;
   }).join('');
   return `<article class="card${e ? ' mine' : ''}" style="--disc:${info.color}">
     <div class="top"><canvas data-id="${sp.id}" width="72" height="72"></canvas><div>
@@ -60,9 +59,9 @@ function card(sp, st) {
     </div></div>
     <h3>WHERE</h3><div>${esc(where)}<br><span class="small">gen ${sp.tier} appears ${sp.tier * TIER_DISTANCE}+ tiles from the first town · descends from ${esc(anc)}</span></div>
     <h3>BEHAVIOUR PUZZLES</h3>${behs}
-    <h3>REMNANTS · DNA</h3><div>${tech.parts.map(esc).join(', ')}<br>
-      <span class="small">${chromosomeCount(g)} chromosomes · ${esc(ploidyName(g))}</span></div>
-    <h3>TECHNOLOGY · ${esc(tech.name)}</h3><div class="small">${esc(tech.idea)}. Machine products: ${tech.products.map(esc).join(', ')}.</div>
+    <h3>REMNANTS · DNA</h3><div>part: ${esc(line.part)} · essence: ${esc(line.essence.name)} <span class="answer">(${line.essence.tags.join(' + ')})</span><br>
+      <span class="small">${chromosomeCount(g)} chromosomes · ${esc(ploidyName(g))}${line.venomous ? ' · venomous' : ''}${line.toxic ? ' · stinging' : ''}</span></div>
+    <h3>TECH LINE · ${esc(line.name)}</h3><div class="small">Machine product: ${esc(line.product)}. <a href="techs.html#${line.id}">In the catalogue</a></div>
     <table>${levels}</table>
   </article>`;
 }

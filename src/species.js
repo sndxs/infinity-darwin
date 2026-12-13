@@ -423,10 +423,11 @@ export const TIER_DISTANCE = 140; // tiles from the origin per evolutionary step
 
 // Which species lives here? Depends on biome, region (each region hosts a few
 // families) and distance from the origin (which sets the lineage tier).
-export function wildSpecies(seed, x, y, habitat, origin, r) {
+export function wildSpecies(seed, x, y, habitat, origin, r, rare = 0) {
   if (!HABITATS[habitat]) habitat = 'grass';
   const list = regionSpecies(seed, x, y, habitat, origin);
   const dom = dominantIndex(seed, x, y, habitat);
+  if (rare && r.next() < rare) { const others = list.filter((_, i) => i !== dom); return others[r.int(0, others.length - 1)]; }
   const roll = r.next() * (list.length + 2);
   return roll < 3 ? list[dom] : list[Math.floor(roll - 3) % list.length];
 }

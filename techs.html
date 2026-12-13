@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity Darwin · Tech Catalogue</title>
+  <meta name="description" content="Every bio-inspired technology in Infinity Darwin: 48 tech lines with three items each, essence mixtures, medicines, illnesses and wildlife diseases.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { --paper: #f8f4e8; --card: #fffdf6; --ink: #1d2b26; --muted: #7a766c; --line: #e2dccb; --accent: #a06a10; --med: #b04030; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+    header { padding-top: 28px; }
+    h1 { margin: 0; font-size: 26px; }
+    header p, .lead { color: var(--muted); max-width: 85ch; }
+    a { color: var(--accent); }
+    nav { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 10px; padding-bottom: 10px; align-items: center; font-size: 13px; }
+    nav label { color: var(--muted); font-size: 12px; display: flex; gap: 6px; align-items: center; margin-left: auto; }
+    input { font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); background: var(--card); border-radius: 4px; width: 8em; }
+    h2 { font-size: 18px; margin: 34px 0 6px; }
+    h3 { font-size: 14px; margin: 22px 0 8px; display: flex; gap: 8px; align-items: baseline; }
+    h3 small { color: var(--muted); font-weight: normal; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--disc, var(--line)); border-radius: 6px; padding: 12px 14px; }
+    .card.here { box-shadow: 0 0 0 2px color-mix(in srgb, var(--disc) 40%, transparent); }
+    .card h4 { margin: 0; font-size: 15px; }
+    .meta { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
+    .tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 10px; background: #efe9d8; margin-right: 3px; }
+    .tag.warn { background: #f6dcd6; color: var(--med); }
+    .tag.world { background: #dff0dc; color: #2e7a3a; }
+    ol { margin: 6px 0 0; padding-left: 20px; }
+    li { margin: 5px 0; }
+    li b { display: block; }
+    .fx { color: #2a6e9a; font-size: 12px; }
+    .desc { font-size: 12px; }
+    table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+    th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: normal; font-size: 12px; }
+    td.c { text-align: center; }
+    .yes { color: var(--med); font-weight: bold; }
+    footer { margin: 40px auto; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Tech Catalogue</h1>
+    <p>Every technology in <a href="./">Infinity Darwin</a>, inspired by the species you study. Each family of species inspires one
+      <b>tech line</b> of three items, built one after another at a BIOTECH LAB from the family's <b>parts</b> and what you
+      learned about it. Every species also leaves an <b>essence</b> with two chemical properties: mixed with essences of other
+      species, they form <b>medicines</b> and <b>special items</b>. See also the <a href="atlas.html">Species Atlas</a>.</p>
+  </header>
+  <nav><div class="wrap">
+    <a href="#lines">Tech lines</a><a href="#plants">Plant lines</a><a href="#build">Building</a><a href="#mix">Mixtures</a><a href="#medicine">Medicine</a>
+    <label>Mark lines in world <input id="seed" type="number" placeholder="seed"></label>
+  </div></nav>
+  <main class="wrap" id="out"></main>
+  <footer class="wrap">Generated from the game's own data (src/gen/techdata.js), so this catalogue always matches the game.</footer>
+  <script type="module" src="src/catalogue.js"></script>
+</body>
+</html>

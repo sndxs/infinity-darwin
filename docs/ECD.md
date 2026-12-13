@@ -53,7 +53,9 @@ and Expert, at θ = -1.5, -0.5, 0.5 and 1.5. The prior is (.35, .35, .20, .10).
 | lit_read | Library | read a paper by another researcher (once per paper) | GAME .6, EVI .3 |
 | lit_critical | Encounter / Field Station | your own data refutes, or your published paper replicates, a journal claim | EVI 1, REV .3 |
 | quest_done | Any | completed an adventure from a notice board | GAME .5, EXP .3 |
-| tech_build | Biotech lab | built an instrument from remnants plus established science (or tried without the science) | GAME .6, EVI .2 |
+| tech_build | Biotech lab | built a tech-line item from the family's parts plus established science (or tried without the science) | GAME .6, EVI .2 |
+| diagnose | Encounter | treated a sick animal once its symptoms fit a single disease (or treated on a guess) | EVI .6, HYP .4 |
+| mix_plan | Biotech lab | mixed essences whose known properties predicted a reaction (or could not react) | HYP .5, EVI .3 |
 | lure_use | Overworld | a scent lure worked in the right habitat | EXP .5, GAME .3 |
 | habitat_known | Encounter | found a known species again in its recorded habitat | EXP .6, GAME .2 |
 | diag_* | Testing Station item | correct answer | the item's construct, a = 1.6 |

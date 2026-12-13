@@ -5,6 +5,7 @@ import { DISCIPLINES } from '../species.js';
 import { saveGame, loadGame } from '../save.js';
 import { OverworldScene } from './overworld.js';
 import { defaultProfile } from '../avatar.js';
+import { normalizeRemnants } from '../remnants.js';
 
 function freshStats() { return Object.fromEntries(DISCIPLINES.map((d) => [d, 0])); }
 
@@ -58,6 +59,8 @@ export function continueGame(game) {
 // Version 1 saves only knew the feeding rule.
 function migrate(st) {
   st.profile = st.profile || defaultProfile();
+  normalizeRemnants(st); // remnants are now just PARTS and ESSENCES
+  delete st.tech; delete st.gadgets; // older per-species technology
   if ((st.version || 1) >= 2) return;
   for (const e of Object.values(st.journal)) {
     e.inds = e.inds || e.seen;

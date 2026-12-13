@@ -1,7 +1,10 @@
 import { rollRemnant } from '../remnants.js';
 import { openClaims, judgeClaims, citeOf } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
-import { gadgetLevel, techLevel, techName } from '../gen/gadgets.js';
+import { fx as techFx, patienceBonus, recipeById, lineOfSp } from '../gen/gadgets.js';
+import { rollSickness, diagnoses, healsDisease, medicinesHeld, catchStatus, hasStatus, medRank, DISEASES } from '../gen/medicine.js';
+import { RECIPES } from '../gen/techdata.js';
+import { regionSpecies, dominantIndex } from '../species.js';
 import { HABITATS } from '../species.js';
 import { REGION } from '../config.js';
 // The core mechanic. A specimen (or a small group) is busy with one of its
@@ -37,13 +40,18 @@ export class EncounterScene {
     const r = (this.r = new RNG((Math.random() * 4294967296) >>> 0));
     const st = game.state;
     this.degree = degreeIndex(st.published[sp.disc] || 0);
-    this.lamp = gadgetLevel(st, 'lamp');
-    this.ownTech = techLevel(st, sp.id);
-    this.patience = 6 + this.degree + this.lamp + this.ownTech;
+    const F = (this.fx = techFx(st));
+    this.habitat = opts.habitat || sp.habitat || 'grass';
+    this.techPatience = patienceBonus(F, sp, this.habitat);
+    this.illPatience = (hasStatus(st, 'poison') ? 2 : 0) + (hasStatus(st, 'chill') ? 1 : 0);
+    this.patience = Math.max(2, 6 + this.degree + this.techPatience - this.illPatience);
+    this.next = st.next || {};
+    st.next = {}; // one-encounter boosts are used up now
+    this.freeTests = F.freeTest + (this.next.gum ? 3 : 0);
+    this.freeWatches = F.freeWatch;
     this.autoStrike = this.degree >= 1;
     this.entry = st.journal[sp.id] || (st.journal[sp.id] = { seen: 0, documented: false, inds: 0 });
     this.revisit = !!opts.revisit;
-    this.habitat = opts.habitat || sp.habitat || 'grass';
     if (!this.revisit) this.entry.seen++;
     // field notes on where it lives: the habitat and the nearest town
     if (sp.kind !== 'plant' && HABITATS[this.habitat]) {
@@ -57,8 +65,16 @@ export class EncounterScene {
     // a lone specimen or a small group of individuals that all look a little different
     this.plant = sp.kind === 'plant';
     const x = r.next();
-    const n = opts.group ? opts.group.length : x < 0.55 ? 1 : x < 0.87 ? 2 : 3;
+    let n = opts.group ? opts.group.length : x < 0.55 ? 1 : x < 0.87 ? 2 : 3;
+    if (!opts.group && (this.next.net || (n < 3 && Math.random() < F.group))) n = this.next.net ? 3 : n + 1;
     this.group = opts.group || Array.from({ length: n }, () => makeIndividual(r));
+    // some individuals are sick (more in outbreak regions)
+    for (const ind of this.group) {
+      if (opts.group && !opts.sickOk) break;
+      const d = rollSickness(st.seed, where, sp);
+      if (d) { ind.sick = d; ind.symptoms = []; }
+    }
+    if (this.group.length > 1 && this.group[0].sick) { const k = this.group.findIndex((i) => !i.sick); if (k > 0) [this.group[0], this.group[k]] = [this.group[k], this.group[0]]; }
     if (!this.revisit) { this.entry.inds = (this.entry.inds || 0) + n; questEvent(st, 'seen', { sp, inds: this.group }); }
     this.focus = 0;
     this.sampled = new Set();
@@ -90,13 +106,21 @@ export class EncounterScene {
         ? [`The same ${sp.name} you tagged here before (plant #${tag}). Same individual: it does not grow your sample.`, `It is ${this.B.verb(sp)}...`]
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
       : [opts.lured ? `Your scent lure worked! A ${sp.name} comes out of the ${hab.name}.` : n > 1 ? `A group of ${n} wild ${sp.name} in the ${hab.name}! Each one looks a little different.` : `You found a wild ${sp.name} in the ${hab.name}!`, `It is ${this.B.verb(sp)}...`];
-    if (this.lamp) intro.push(`Your best Chemistry DIFFUSER hisses softly: patience +${this.lamp}.`);
-    if (this.ownTech) intro.push(`It recognises the ${techName(sp)} you built from its kind: patience +${this.ownTech}.`);
+    if (this.techPatience) intro.push(`Your technology keeps it calm: patience +${this.techPatience}.`);
+    if (this.illPatience) intro.push(`You feel ill, and it notices: patience -${this.illPatience}.`);
+    const sick = this.group.filter((i) => i.sick).length;
+    if (sick) intro.push(`${sick === this.group.length && sick === 1 ? 'It looks' : sick > 1 ? `${sick} of them look` : 'One of them looks'} sick. Use BAG > EXAMINE to find out what it has, then TREAT it.`);
+    if (F.sense && HABITATS[this.habitat] && !this.plant) {
+      const list = regionSpecies(st.seed, where.x, where.y, this.habitat, game.world.origin);
+      const dom = list[dominantIndex(st.seed, where.x, where.y, this.habitat)];
+      intro.push(`Your sensors: here in the ${HABITATS[this.habitat].name} live ${list.map((s) => s.name).join(', ')} (mostly ${dom.name}).`);
+    }
     const first = this.observe(this.naturalInput(), 'natural');
     this.seedObs = [this.shown];
     intro.push(...first);
-    if (this.degree >= 3) {
-      intro.push('Your expert eye catches one more detail:', ...this.observe(this.B.randomInput(r, sp, this.truth), 'natural'));
+    const extra = (this.degree >= 3 ? 1 : 0) + F.extraObs + (this.next.focus ? 2 : 0);
+    for (let k = 0; k < extra; k++) {
+      intro.push(k ? 'And another:' : 'You catch more details:', ...this.observe(this.B.randomInput(r, sp, this.truth), 'natural'));
       this.seedObs.push(this.shown);
     }
     if (this.rec.status === 'done') {
@@ -121,13 +145,14 @@ export class EncounterScene {
       }
     }
     this.lensStruck = new Set();
-    // the PATTERN SCANNER rules out wrong hypotheses before you start
-    const scan = gadgetLevel(st, 'scanner');
-    if (scan) {
+    // technology that rules out wrong hypotheses before you start
+    if (F.strike && this.rec.status !== 'done') {
       const wrong = this.candidates.map((c, k) => k).filter((k) => !sameRule(this.B, this.candidates[k], this.truth));
-      for (let k = 0; k < scan && wrong.length; k++) this.lensStruck.add(wrong.splice(r.int(0, wrong.length - 1), 1)[0]);
-      intro.push(`Your Math SCANNER rules out ${scan} wrong idea${scan > 1 ? 's' : ''}.`);
+      let n = 0;
+      for (let k = 0; k < F.strike && wrong.length; k++, n++) this.lensStruck.add(wrong.splice(r.int(0, wrong.length - 1), 1)[0]);
+      if (n) intro.push(`Your technology rules out ${n} wrong idea${n > 1 ? 's' : ''}.`);
     }
+    if (this.freeTests) intro.push(`Your first ${this.freeTests} TEST${this.freeTests > 1 ? 'S' : ''} cost no patience.`);
 
     this.testInput = this.B.initInput(r);
     this.row = 0;
@@ -192,7 +217,7 @@ export class EncounterScene {
     this.ended = true;
     const finish = () => { this.game.pop(); this.onEnd?.(result); };
     // sometimes the creature leaves something behind
-    const found = rollRemnant(st, this.sp, this.group);
+    const found = rollRemnant(st, this.sp, this.group, { force: this.healedHere ? 'essence' : null });
     if (found) {
       audio.sfx('item');
       logEvent(st, `Found a remnant of ${this.sp.name}`);
@@ -274,7 +299,9 @@ export class EncounterScene {
     return this.rec.obs.some((o) => this.B.outcome(this.candidates[i], o.i) !== o.o);
   }
 
-  tired() {
+  tired(kind) {
+    if (kind === 'test' && this.freeTests > 0) return false;
+    if (kind === 'watch' && this.freeWatches > 0) return false;
     if (this.patience > 0) return false;
     this.say(this.plant ? 'The sun is setting: no more tests today. You can still choose a HYPOTHESIS, or LEAVE.' : `${this.sp.name} won't sit still any longer. You can still choose a HYPOTHESIS, or LEAVE.`);
     return true;
@@ -325,8 +352,8 @@ export class EncounterScene {
   }
 
   runTest() {
-    if (this.tired()) return;
-    this.patience--;
+    if (this.tired('test')) return;
+    if (this.freeTests > 0) this.freeTests--; else this.patience--;
     this.acts++;
     this.scoreTest(this.testInput);
     const lines = this.observe(this.testInput, 'test');
@@ -336,11 +363,19 @@ export class EncounterScene {
   }
 
   watch() {
-    if (this.tired()) return;
-    this.patience--;
+    if (this.tired('watch')) return;
+    if (this.freeWatches > 0) this.freeWatches--; else this.patience--;
     this.acts++;
     const lines = ['You watch quietly from behind a bush...'];
     for (let i = 0; i < 2; i++) lines.push(...this.observe(this.naturalInput(), 'natural'));
+    // some technology collects cells while you watch
+    const ind = this.ind;
+    if (this.fx.autoDna && !ind.sick && !this.sampled.has(ind.id) && Math.random() < this.fx.autoDna) {
+      this.sampled.add(ind.id);
+      this.sampledAny = true;
+      (this.game.state.samples ||= []).push({ sp: this.sp.id, ind: ind.id });
+      lines.push('Your technology picked up some shed cells: a free DNA sample!');
+    }
     if (this.sfxLater) { audio.sfx(this.sfxLater); this.sfxLater = null; }
     this.say(this.lowPatience(lines));
   }
@@ -350,6 +385,8 @@ export class EncounterScene {
     if ((bag.swab || 0) <= 0) return this.say('You have no DNA swabs left. Look for supply crates.');
     if (this.tired()) return;
     const ind = this.ind;
+    if (hasStatus(st, 'rash')) return this.say('Your hands itch too much with that RASH to take a sample. Cure it or wait.');
+    if (ind.sick) return this.say('It is too weak to be sampled. TREAT it first (BAG > TREAT).');
     if (this.sampled.has(ind.id)) {
       if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
       return this.say('You already sampled this one.');
@@ -359,8 +396,9 @@ export class EncounterScene {
     if (this.hadDna || this.sampledAny) evidence(st, 'pop_sample', true, this.sp.name);
     else evidence(st, 'sample_dna', true, this.sp.name);
     this.sampledAny = true;
-    const brush = gadgetLevel(st, 'brush');
-    if (brush && Math.random() < [0, 0.35, 0.65, 1][brush]) this.brushSaved = true; else bag.swab--;
+    if (Math.random() < this.fx.swabSave) this.brushSaved = true; else bag.swab--;
+    const line = lineOfSp(this.sp);
+    const ill = line.venomous ? catchStatus(st, 'poison', 0.6) : line.toxic ? catchStatus(st, 'rash', 0.6) : null;
     this.sampled.add(ind.id);
     st.samples = st.samples || [];
     st.samples.push({ sp: this.sp.id, ind: ind.id });
@@ -368,7 +406,7 @@ export class EncounterScene {
     if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
     audio.sfx('item');
     this.say(this.lowPatience([(this.plant ? `You snip a tiny leaf from the ${ind.sex === 'F' ? 'female' : 'male'}-flowered ${this.sp.name}.` : `You gently swab a few cells from the ${ind.sex === 'F' ? 'female' : 'male'} ${this.sp.name}.`),
-      this.brushSaved ? 'Your Biology BRUSH picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`]));
+      this.brushSaved ? 'Your technology picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`, ...(ill ? [line.venomous ? `Ouch! It is venomous. ${ill}` : `Ouch! It stings. ${ill}`] : [])]));
     this.brushSaved = false;
   }
 
@@ -406,29 +444,116 @@ export class EncounterScene {
   }
 
   openBag() {
-    const bag = this.game.state.bag;
+    const st = this.game.state, bag = st.bag, items = st.items || {};
+    const sick = this.group.some((i) => i.sick);
+    const opts = [
+      { label: `BAIT  x${bag.bait}`, run: () => this.useBait() },
+      { label: `LENS  x${bag.lens}`, run: () => this.useLens() },
+    ];
+    if (items.superBait) opts.push({ label: `SUPER BAIT x${items.superBait}`, run: () => this.useSuperBait() });
+    if (sick) opts.push({ label: 'EXAMINE', run: () => this.examine() }, { label: 'TREAT', run: () => this.treatMenu() });
+    opts.push({ label: 'BACK', run: () => {} });
     this.game.push(new ChoiceScene(this.game, {
-      x: 64, y: 32, w: 112, size: 7, lineH: 12,
-      options: [`BAIT  x${bag.bait}`, `LENS  x${bag.lens}`, `SWAB  x${bag.swab || 0}`, 'BACK'],
-      onSelect: (i) => {
-        if (i === 0) {
-          if (bag.bait <= 0) return this.say("You don't have any bait.");
-          evidence(this.game.state, 'bait_timing', this.patience <= 2, `patience ${this.patience}`);
-          bag.bait--;
-          this.patience += 3;
-          this.say([`You toss some bait. ${this.sp.name} settles down.`, 'Patience +3!']);
-        } else if (i === 1) {
-          if (bag.lens <= 0) return this.say("You don't have a lens.");
-          const wrong = this.candidates.map((c, k) => k).filter((k) => !sameRule(this.B, this.candidates[k], this.truth) && !this.struck(k));
-          if (!wrong.length) return this.say('Your lens shows nothing new.');
-          evidence(this.game.state, 'lens_use', wrong.length >= 2);
-          bag.lens--;
-          const k = this.r.pick(wrong);
-          this.lensStruck.add(k);
-          this.say(['You study it through the lens...', `Ruled out: "${this.B.ruleText(this.sp, this.candidates[k])}"`]);
-        } else if (i === 2) this.say('Choose SAMPLE to swab the specimen in front of you.');
-      },
+      x: 64, y: 20, w: 112, size: 7, lineH: 12,
+      options: opts.map((o) => o.label),
+      onSelect: (i) => opts[i].run(),
     }));
+  }
+
+  useBait() {
+    const bag = this.game.state.bag;
+    if (bag.bait <= 0) return this.say("You don't have any bait.");
+    evidence(this.game.state, 'bait_timing', this.patience <= 2, `patience ${this.patience}`);
+    bag.bait--;
+    this.patience += 3;
+    this.say([`You toss some bait. ${this.sp.name} settles down.`, 'Patience +3!']);
+  }
+
+  useSuperBait() {
+    const st = this.game.state;
+    st.items.superBait--;
+    this.patience += 6;
+    audio.sfx('item');
+    this.say([`You open the SUPER BAIT. ${this.sp.name} is delighted.`, 'Patience +6!']);
+  }
+
+  useLens() {
+    const bag = this.game.state.bag;
+    if (bag.lens <= 0) return this.say("You don't have a lens.");
+    const wrong = this.candidates.map((c, k) => k).filter((k) => !sameRule(this.B, this.candidates[k], this.truth) && !this.struck(k));
+    if (!wrong.length) return this.say('Your lens shows nothing new.');
+    evidence(this.game.state, 'lens_use', wrong.length >= 2);
+    bag.lens--;
+    const k = this.r.pick(wrong);
+    this.lensStruck.add(k);
+    this.say(['You study it through the lens...', `Ruled out: "${this.B.ruleText(this.sp, this.candidates[k])}"`]);
+  }
+
+  // The sick individual you are looking at (or the first sick one).
+  sickOne() {
+    if (this.ind.sick) return this.ind;
+    const k = this.group.findIndex((i) => i.sick);
+    if (k >= 0) this.focus = k;
+    return this.group[k];
+  }
+
+  // EXAMINE: reveals symptoms; the diagnosis narrows as symptoms add up.
+  examine() {
+    const st = this.game.state, ind = this.sickOne();
+    if (!ind) return this.say('Nobody here is sick any more.');
+    const rank = medRank(st);
+    if (rank < 1) { if (this.tired()) return; this.patience--; }
+    const all = DISEASES[ind.sick].symptoms.filter((s) => !ind.symptoms.includes(s));
+    const n = Math.max(this.fx.examine, rank >= 2 ? 2 : 1);
+    const found = [];
+    for (let k = 0; k < n && all.length; k++) found.push(all.splice(Math.floor(Math.random() * all.length), 1)[0]);
+    ind.symptoms.push(...found);
+    this.acts++;
+    const fits = diagnoses(ind.symptoms);
+    const lines = [found.length ? `You examine it closely: ${found.join(' and ')}.` : 'You find no new symptoms.',
+      `Symptoms so far: ${ind.symptoms.join(', ')}.`,
+      fits.length === 1 ? `Only one disease fits: ${DISEASES[fits[0]].name} (${DISEASES[fits[0]].cause}).` : `Could be: ${fits.map((k) => DISEASES[k].name).join(', ')}. Examine more to be sure.`];
+    if (DISEASES[ind.sick].contagious) { const ill = catchStatus(st, 'fever', 0.15); if (ill) lines.push(`It is contagious! ${ill}`); }
+    this.say(this.lowPatience(lines));
+  }
+
+  treatMenu() {
+    const st = this.game.state, ind = this.sickOne();
+    if (!ind) return this.say('Nobody here is sick any more.');
+    const meds = medicinesHeld(st);
+    if (!meds.length) return this.say(['You have no medicines.', 'Mix ESSENCES from different species at a BIOTECH LAB to make them.']);
+    this.game.push(new ChoiceScene(this.game, {
+      x: 52, y: 20, w: 124, size: 6, lineH: 11,
+      options: [...meds.map((m) => `${m.name} x${st.items[m.id]}`), 'BACK'],
+      onSelect: (i) => { if (meds[i]) this.treat(ind, meds[i]); },
+    }));
+  }
+
+  treat(ind, med) {
+    const st = this.game.state;
+    const fits = diagnoses(ind.symptoms);
+    const sure = fits.length === 1;
+    const saved = Math.random() < Math.max(this.fx.vet, medRank(st) >= 3 ? 0.4 : 0);
+    if (!saved) st.items[med.id]--;
+    this.acts++;
+    st.medicine ||= { cured: 0, failed: 0 };
+    if (healsDisease(med, ind.sick)) {
+      evidence(st, 'diagnose', sure || med.heals === '*', `${DISEASES[ind.sick].name}${sure ? '' : ' (guessed)'}`);
+      const name = DISEASES[ind.sick].name;
+      delete ind.sick;
+      st.medicine.cured++;
+      this.healedHere = true;
+      this.patience += 3;
+      audio.sfx('fanfare');
+      logEvent(st, `Cured ${this.sp.name} of ${name}`);
+      questEvent(st, 'cured', { sp: this.sp });
+      this.say([`You give it the ${med.name}... it works! The ${this.sp.name} is cured of ${name}.`, 'Grateful and calm: patience +3. It will leave you an ESSENCE.',
+        ...(saved ? ['Your technique saved the medicine.'] : [])]);
+    } else {
+      st.medicine.failed++;
+      evidence(st, 'diagnose', false, `gave ${med.name} for ${DISEASES[ind.sick].name}`);
+      this.say([`You give it the ${med.name}... nothing changes. That was not the right medicine.`, sure ? 'Your diagnosis pointed elsewhere.' : 'Examine it more before treating: which disease fits all the symptoms?']);
+    }
   }
 
   // ---------------------------------------------------------- update
@@ -599,6 +724,7 @@ export class EncounterScene {
     others.forEach((k, n) => ui.sprite(individualSprite(sp, this.group[k]), 124, n ? 58 : 36, 22 * sizeScale(this.group[k])));
     const bob = this.react ? 0 : Math.round(Math.sin(this.time * 2.2));
     ui.sprite(individualSprite(sp, this.ind), 148 + ox, 58 + oy + bob, 44 * sizeScale(this.ind), this.ind.id % 2 === 0);
+    if (this.ind.sick) ui.text(`SICK${this.ind.symptoms.length ? ': ' + this.ind.symptoms.slice(-1)[0] : ''}`, 148, 8, { size: 5, align: 'center', color: '#b04030' });
 
     if (!this.shown) return;
     if (this.key === 'court') {

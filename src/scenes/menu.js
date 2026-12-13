@@ -10,18 +10,24 @@ import { JournalScene } from './journal.js';
 import { MapScene } from './map.js';
 import { MUTED } from '../ui.js';
 import { addMoney, CURRENCY, money, moneyBox } from './market.js';
-import { KINDS } from '../remnants.js';
+import { remnantName } from '../remnants.js';
+import { fx as techFx, recipeById } from '../gen/gadgets.js';
+import { RECIPES } from '../gen/techdata.js';
+import { cureStatus, activeStatuses, STATUSES, MED_RANKS, medRank } from '../gen/medicine.js';
 import { LibraryScene } from './library.js';
 import { QuestLogScene } from './quests.js';
 import { newIssue, judgeClaims, getIssue } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
 
 export function openStartMenu(game) {
+  const beacon = techFx(game.state).beacon && game.state.lastStation;
+  const keys = ['journal', 'library', 'quests', 'career', 'bag', 'map', ...(beacon ? ['return'] : []), 'save'];
   game.push(new ChoiceScene(game, {
     x: 100, y: 4, w: 72, size: 7, lineH: 12,
-    options: ['JOURNAL', 'LIBRARY', 'QUESTS', 'CAREER', 'BAG', 'MAP', 'SAVE', 'EXIT'],
+    options: [...keys.map((k) => k.toUpperCase()), 'EXIT'],
     onSelect: (i) => {
-      const opt = ['journal', 'library', 'quests', 'career', 'bag', 'map', 'save'][i];
+      const opt = keys[i];
+      if (opt === 'return') { returnToStation(game); return; }
       if (opt && opt !== 'bag' && opt !== 'save') toolUsed(game.state, opt);
       if (opt === 'journal') game.push(new JournalScene(game));
       else if (opt === 'library') game.push(new LibraryScene(game));
@@ -43,22 +49,68 @@ export function toolUsed(st, tool) {
   evidence(st, 'use_tools', true, tool);
 }
 
+// Technology with a beacon takes you back to the last field station you used.
+function returnToStation(game) {
+  const st = game.state, ow = game.scenes.find((s) => s.teleport);
+  if ((st.steps || 0) - (st.beaconAt ?? -999) < 200) { game.say(`Your beacon is recharging: ${200 - ((st.steps || 0) - st.beaconAt)} more steps.`); return; }
+  st.beaconAt = st.steps || 0;
+  game.say('Your beacon hums... and carries you back to the field station.', () => game.fade(() => ow.teleport(st.lastStation.x, st.lastStation.y)));
+}
+
+function openItems(game) {
+  const st = game.state, items = st.items || {};
+  const held = RECIPES.filter((r) => (items[r.id] || 0) > 0);
+  if (!held.length) { game.say(['No special items yet.', 'Mix ESSENCES from different species at a BIOTECH LAB to make medicines and special items.']); return; }
+  game.push(new ChoiceScene(game, {
+    x: 40, y: 4, w: 132, size: 6, lineH: 11,
+    options: [...held.map((r) => `${r.name} x${items[r.id]}`), 'BACK'],
+    drawExtra: (ui, cur) => {
+      const r = held[cur];
+      if (!r) return;
+      ui.box(4, 104, 168, 36);
+      ui.wrap(r.desc, 156, 6).slice(0, 3).forEach((l, k) => ui.text(l, 10, 110 + k * 9, { size: 6 }));
+    },
+    onSelect: (i) => { const r = held[i]; if (r) useItem(game, r); },
+  }));
+}
+
+function useItem(game, r) {
+  const st = game.state, steps = st.steps || 0;
+  const use = (msg) => { st.items[r.id]--; audio.sfx('item'); game.say(msg); };
+  if (r.kind === 'medicine') {
+    if (r.cures && (r.cures === '*' ? activeStatuses(st).length : activeStatuses(st).includes(r.cures))) {
+      cureStatus(st, r.cures);
+      return use(`You take the ${r.name}. You feel much better!`);
+    }
+    return game.say(r.heals ? `${r.name} is for sick animals: use it in an encounter with BAG > TREAT.` : `You are not ${STATUSES[r.cures]?.name.toLowerCase() || 'ill'}. Keep it for when you need it.`);
+  }
+  if (r.id === 'superBait') return game.say('Use SUPER BAIT during an encounter (BAG).');
+  if (r.id === 'smoke') { st.buffs ||= {}; st.buffs.smoke = steps + 120; return use('A thick smoke surrounds you: no wild encounters for 120 steps.'); }
+  if (r.id === 'flare') { st.buffs ||= {}; st.buffs.flare = steps + 200; return use('The flare lights up the land: crates and rare plants are marked for 200 steps.'); }
+  if (r.id === 'preserve') { st.preserve = 1; return use('Your products are preserved: your next product sale pays 50% more.'); }
+  st.next ||= {};
+  st.next[r.id === 'netGlue' ? 'net' : r.id] = 1;
+  use(`${r.name} ready: it works in your next encounter.`);
+}
+
 function openBag(game) {
   const bag = game.state.bag;
+  const nItems = Object.values(game.state.items || {}).reduce((a, b) => a + b, 0);
   game.push(new ChoiceScene(game, {
     x: 76, y: 4, w: 96, size: 7, lineH: 13,
-    options: [`BAIT  x${bag.bait}`, `LENS  x${bag.lens}`, `SWAB  x${bag.swab || 0}`, `PASS  x${bag.pass || 0}`, `REMNANTS`, 'BACK'],
+    options: [`BAIT  x${bag.bait}`, `LENS  x${bag.lens}`, `SWAB  x${bag.swab || 0}`, `PASS  x${bag.pass || 0}`, `ITEMS x${nItems}`, `REMNANTS`, 'BACK'],
     drawExtra: (ui) => moneyBox(ui, game.state),
     onSelect: (i) => {
       if (i === 0) game.say('BAIT: toss it during an encounter to give a specimen +3 patience.');
       if (i === 1) game.say('LENS: use it during an encounter to rule out one wrong hypothesis.');
       if (i === 2) game.say('DNA SWAB: choose SAMPLE in an encounter to collect DNA. Field stations sequence it.');
       if (i === 3) game.say('TRAIN PASS: one free trip at any RAILWAY STATION (grey roof).');
-      if (i === 4) {
+      if (i === 4) openItems(game);
+      if (i === 5) {
         const rem = game.state.remnants || {};
         const ids = Object.keys(rem).filter((id) => rem[id].length);
         if (!ids.length) game.say('No remnants yet. Sometimes creatures leave things behind when an encounter ends.');
-        else game.say(ids.map((id) => `${speciesById(game.state.seed, id).name}: ${Object.entries(rem[id].reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {})).map(([k, n]) => `${KINDS[k].name}${n > 1 ? ` x${n}` : ''}`).join(', ')}.`));
+        else game.say(ids.map((id) => { const sp = speciesById(game.state.seed, id); return `${sp.name}: ${Object.entries(rem[id].reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {})).map(([k, n]) => `${remnantName(sp, k)}${n > 1 ? ` x${n}` : ''}`).join(', ')}.`; }));
       }
     },
   }));
@@ -240,7 +292,7 @@ export class CareerScene {
     const docs = entries.filter((e) => e.documented).length;
     ui.text(`Described: ${docs}  seen: ${entries.length}  papers: ${st.papers || 0}  ${money(st)} ${CURRENCY}`, 8, 17, { size: 6, color: MUTED });
     DISCIPLINES.forEach((disc, i) => {
-      const y = 30 + i * 26;
+      const y = 28 + i * 24;
       const pub = st.published[disc] || 0;
       const d = degreeIndex(pub);
       const next = DEGREES[d + 1];
@@ -252,6 +304,10 @@ export class CareerScene {
       const un = st.notes[disc] || 0;
       if (un) ui.text(`+${un} unpublished`, 8, y + 17, { size: 5, color: MUTED });
     });
-    ui.text('Field stations (teal roofs) sequence DNA and review.', 88, 135, { size: 5, align: 'center', color: MUTED });
+    const mr = medRank(st), med = st.medicine || { cured: 0 };
+    const nextMed = MED_RANKS[mr + 1];
+    ui.text(`MEDICINE: ${MED_RANKS[mr].name} · ${med.cured} cured${nextMed ? ` (next at ${nextMed.at})` : ''}`, 8, 129, { size: 5, color: '#b04030' });
+    const techs = Object.values(st.techs || {}).reduce((a, b) => a + b, 0);
+    ui.text(`TECHNOLOGY: ${techs} item${techs === 1 ? '' : 's'} built · ${Object.keys(st.recipes || {}).length} recipes found`, 8, 136, { size: 5, color: MUTED });
   }
 }

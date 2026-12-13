@@ -11,6 +11,7 @@ import { BEHAVIOURS, speciesBehaviours } from '../behaviours.js';
 import { researcherName } from './literature.js';
 import { getIssue, litState, citeOf, newIssue } from './literature.js';
 import { evidence, logEvent } from '../ecd/model.js';
+import { outbreakAt, DISEASES } from './medicine.js';
 
 export const MAX_ACTIVE = 3;
 const EPOCH = 400; // steps between board refreshes
@@ -20,7 +21,7 @@ const GIVERS = [
   'a travelling artist', 'a school teacher', 'a lighthouse keeper', 'a herbalist', 'a cartographer', 'a local doctor',
 ];
 
-const TYPES = ['census', 'gene', 'collab', 'replicate', 'botany', 'expedition'];
+const TYPES = ['census', 'gene', 'collab', 'replicate', 'botany', 'expedition', 'outbreak'];
 
 function localSpecies(seed, town, r, origin) {
   const x = town.x + r.int(-30, 30), y = town.y + r.int(-30, 30);
@@ -46,6 +47,13 @@ export function boardQuests(world, town, steps) {
         text: `${giver.name}, ${giver.role}: "${sp.name} numbers seem to be changing around here. They live in ${HABITATS[sp.habitat].where}. Can you count individuals for me?"`,
         task: (g) => `Observe ${g} different ${sp.name} individuals.`,
         reward: { money: 25 + 10 * sp.tier, swab: 2 } });
+    } else if (type === 'outbreak') {
+      const d = outbreakAt(world.seed, town.x, town.y) || ['blight', 'parasites', 'injury', 'flu'][r.int(0, 3)];
+      const D = DISEASES[d];
+      Object.assign(q, { goal: r.int(2, 3), disease: d, title: `Outbreak: ${D.name}`,
+        text: `${giver.name}, ${giver.role}: "Animals around here are falling ill. ${D.name} is going around: ${D.symptoms.join(', ')}. Can you help?"`,
+        task: (g) => `Cure ${g} sick animals (EXAMINE, then TREAT, in encounters).`,
+        reward: { money: 60, items: { panacea: 1 } } });
     } else if (type === 'gene') {
       Object.assign(q, { goal: 2, title: 'Gene bank',
         text: `${giver.name}, ${giver.role}: "We are building a gene bank of local life. Please sequence the DNA of new species for us."`,
@@ -107,6 +115,7 @@ export function taskText(q) {
     case 'collab': return `Publish a paper on ${q.spName} (${q.key}).`;
     case 'replicate': return `Refute or replicate the paper in vol ${q.vol}.`;
     case 'botany': return `Study ${q.goal} different rare plants.`;
+    case 'outbreak': return `Cure ${q.goal} sick animals (EXAMINE, then TREAT).`;
     default: return `Travel to ${q.destName}.`;
   }
 }
@@ -137,6 +146,7 @@ function reward(st, q) {
   if (r.money) { st.money = (st.money ?? 60) + r.money; got.push(`${r.money} cr`); }
   for (const k of ['swab', 'bait', 'lens', 'pass']) if (r[k]) { st.bag[k] = (st.bag[k] || 0) + r[k]; got.push(`${r[k]} ${k.toUpperCase()}`); }
   if (r.journal) { const v = newIssue(st); got.push(`journal vol ${v}`); }
+  for (const [id, n] of Object.entries(r.items || {})) { st.items ||= {}; st.items[id] = (st.items[id] || 0) + n; got.push(`${n} ${id.toUpperCase()}`); }
   return got.join(', ');
 }
 
@@ -150,6 +160,8 @@ export function questEvent(st, type, data) {
       for (const ind of data.inds) if (!q.counted.includes(ind.id)) { q.counted.push(ind.id); q.progress++; step = true; }
     } else if (q.type === 'botany' && type === 'seen' && data.sp.kind === 'plant') {
       for (const ind of data.inds) if (!q.counted.includes(ind.id)) { q.counted.push(ind.id); q.progress++; step = true; }
+    } else if (q.type === 'outbreak' && type === 'cured') {
+      q.progress++; step = true;
     } else if (q.type === 'gene' && type === 'sequenced') {
       q.progress++; step = true;
     } else if (q.type === 'collab' && type === 'paper' && data.sp.id === q.sp) {

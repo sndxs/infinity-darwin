@@ -7,7 +7,8 @@ import { drawTiles } from '../render.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, plantAt, speciesById, HABITATS } from '../species.js';
 import { ChoiceScene } from './dialog.js';
-import { gadgetLevel } from '../gen/gadgets.js';
+import { fx as techFx, stepTech } from '../gen/gadgets.js';
+import { hasStatus, activeStatuses, catchStatus, STATUSES } from '../gen/medicine.js';
 import { makeIndividual } from '../behaviours.js';
 import { npcLines } from '../gen/dialogue.js';
 import { InteriorScene } from './interior.js';
@@ -105,8 +106,17 @@ export class OverworldScene {
     if (this.turnHold > 0) { this.turnHold -= dt; return; }
     const [dx, dy] = DIRS[d];
     if (!this.blocked(p.x + dx, p.y + dy, p)) {
-      const swimSlow = p.swimming && gadgetLevel(this.game.state, 'fins') < 1 ? 1.6 : 1;
-      p.start(dx, dy, (inp.down('run') && (!p.swimming || gadgetLevel(this.game.state, 'fins') >= 3) ? RUN_TIME : STEP_TIME) * swimSlow);
+      const st = this.game.state, F = techFx(st);
+      const fever = hasStatus(st, 'fever'), chill = hasStatus(st, 'chill');
+      const next = this.world.tile(p.x + dx, p.y + dy);
+      const cover = HAB_TILE[next] || (next === T.SAND ? 'desert' : null);
+      let run = inp.down('run') && (!p.swimming || F.swim >= 3);
+      if (!p.swimming && cover && F.stride.has(cover)) run = true; // technology that lets you glide through cover
+      if (fever) run = false;
+      let k = 1;
+      if (p.swimming) k = (F.swim >= 1 ? 1 : 1.6) * (chill ? 1.4 : 1);
+      if (fever) k *= 1.4;
+      p.start(dx, dy, (run ? RUN_TIME : STEP_TIME) * k);
       this.justMoved = true;
     } else {
       this.justMoved = false;
@@ -130,6 +140,12 @@ export class OverworldScene {
     if (p.swimming && here !== T.WATER) { p.swimming = false; if (here !== T.BRIDGE) this.showBanner('Back on land'); }
     st.player = { x: p.x, y: p.y, dir: p.dir, swim: p.swimming };
     st.steps++;
+    // technology that works while you walk, and illnesses that wear off
+    const gains = stepTech(st);
+    if (gains.length) this.showBanner(`Your tech: ${gains.join(', ')}`);
+    for (const k of Object.keys(st.status || {})) if (!hasStatus(st, k)) { delete st.status[k]; this.showBanner(`${STATUSES[k].name} wore off`); }
+    this.swimSteps = p.swimming ? (this.swimSteps || 0) + 1 : 0;
+    if (this.swimSteps === 45) { const ill = catchStatus(st, 'chill', 0.7); if (ill) this.say(['The water is cold...', ill]); }
     const town = this.world.townAtTile(p.x, p.y);
     if (town !== this.currentTown) {
       this.currentTown = town;
@@ -143,8 +159,12 @@ export class OverworldScene {
     const hab = HAB_TILE[here];
     if (hab && (hab !== 'water' || p.swimming)) {
       const lure = activeLure(st, hab);
-      const rate = lure ? 0.3 : hab === 'water' ? ENCOUNTER_RATE * (gadgetLevel(st, 'fins') >= 2 ? 1.2 : 0.8) : ENCOUNTER_RATE;
-      if (Math.random() < rate) this.startEncounter(hab, lure);
+      const F = techFx(st);
+      let rate = hab === 'water' ? ENCOUNTER_RATE * (F.swim >= 2 ? 1.2 : 0.8) : ENCOUNTER_RATE;
+      rate *= F.attract[hab] || 1;
+      if ((st.buffs?.smoke || 0) > st.steps) rate = 0; // SMOKE CLOUD
+      if (lure) rate = 0.3;
+      if (Math.random() < rate) this.startEncounter(hab, lure, F.rare);
     }
   }
 
@@ -161,15 +181,47 @@ export class OverworldScene {
     const revisit = !!st.plantsTagged[key];
     st.plantsTagged[key] = ind.id;
     audio.sfx('blip');
-    this.game.push(new EncounterScene(this.game, sp, { x, y }, () => saveGame(st), { group: [ind], revisit, habitat: 'plant' }));
+    this.game.push(new EncounterScene(this.game, sp, { x, y }, () => saveGame(st), { group: [ind], revisit, habitat: 'plant', sickOk: !revisit }));
   }
 
-  startEncounter(habitat = 'grass', lure = null) {
+  startEncounter(habitat = 'grass', lure = null, rare = 0) {
     const p = this.player;
-    const sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0));
+    const sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare);
     if (lure) { this.game.state.lure = null; evidence(this.game.state, 'lure_use', true, lure.name); } // used up when it works
     this.justMoved = false;
     this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat, lured: !!lure }));
+  }
+
+  // Nearest supply crate or rare plant within ~30 tiles (cached a few frames).
+  nearest(_, kind) {
+    const p = this.player, key = `${kind}:${p.x},${p.y}`;
+    this.radarCache ||= {};
+    if (this.radarCache[kind]?.key === key) return this.radarCache[kind].v;
+    let best = null;
+    const R = 30;
+    if (kind === 'crate') {
+      for (let cy = Math.floor((p.y - R) / CHUNK); cy <= Math.floor((p.y + R) / CHUNK); cy++)
+        for (let cx = Math.floor((p.x - R) / CHUNK); cx <= Math.floor((p.x + R) / CHUNK); cx++)
+          for (const it of this.world.getChunk(cx, cy).items) {
+            if (this.world.picked[`${it.x},${it.y}`]) continue;
+            const d = Math.abs(it.x - p.x) + Math.abs(it.y - p.y);
+            if (!best || d < best.d) best = { x: it.x, y: it.y, d };
+          }
+    } else {
+      for (let y = p.y - R; y <= p.y + R; y++) for (let x = p.x - R; x <= p.x + R; x++) {
+        if (this.world.tile(x, y) !== T.FLORA) continue;
+        const d = Math.abs(x - p.x) + Math.abs(y - p.y);
+        if (!best || d < best.d) best = { x, y, d };
+      }
+    }
+    let v = null;
+    if (best) {
+      const dx = best.x - p.x, dy = best.y - p.y;
+      const arrow = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? '>' : '<') : (dy > 0 ? 'v' : '^');
+      v = { arrow, dist: best.d };
+    }
+    this.radarCache[kind] = { key, v };
+    return v;
   }
 
   swim(fx, fy) {
@@ -217,10 +269,11 @@ export class OverworldScene {
     const item = this.world.itemAt(fx, fy);
     if (item) {
       this.world.pickItem(item);
-      st.bag[item.kind] = (st.bag[item.kind] || 0) + 1;
+      const extra = Math.random() < techFx(st).forage;
+      st.bag[item.kind] = (st.bag[item.kind] || 0) + (extra ? 2 : 1);
       audio.sfx('item');
       evidence(st, 'forage', true, ITEM_NAMES[item.kind]);
-      this.say(`You found a supply crate. Inside: 1 ${ITEM_NAMES[item.kind]}!`);
+      this.say(`You found a supply crate. Inside: ${extra ? 2 : 1} ${ITEM_NAMES[item.kind]}!${extra ? ' (Your tech opened it carefully.)' : ''}`);
       return;
     }
     const t = this.world.tile(fx, fy);
@@ -290,6 +343,22 @@ export class OverworldScene {
         ui.text(label, x, y, { size: 4.5, align: 'center', color: '#f8f4e8' });
       }
     }
+    // illnesses and radars
+    const st = this.game.state;
+    activeStatuses(st).forEach((k, i) => {
+      const t = STATUSES[k].name, w = ui.measure(t, 5) + 6;
+      ui.rect(172 - w, 4 + i * 9, w, 8, '#b04030');
+      ui.text(t, 169, 5 + i * 9, { size: 5, align: 'right', color: '#ffffff' });
+    });
+    const F = techFx(st);
+    const radar = [];
+    if (F.crateRadar) radar.push(['CRATE', this.nearest((it) => it, 'crate')]);
+    if (F.floraRadar) radar.push(['PLANT', this.nearest(null, 'flora')]);
+    radar.filter(([, d]) => d).forEach(([label, d], i) => {
+      const t = `${label} ${d.arrow} ${d.dist}`, w = ui.measure(t, 5) + 6;
+      ui.rect(4, 130 - i * 9, w, 8, '#1d2b26');
+      ui.text(t, 7, 131 - i * 9, { size: 5, color: '#f8f4e8' });
+    });
     if (this.banner) {
       const w = ui.measure(this.banner.text) + 16;
       ui.box(4, 4, w, 20);

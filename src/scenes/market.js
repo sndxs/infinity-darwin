@@ -4,7 +4,7 @@ import { audio } from '../audio.js';
 import { evidence } from '../ecd/model.js';
 import { speciesById, regionSpecies, dominantIndex, HABITATS, HAB_LIST } from '../species.js';
 import { newIssue, getIssue } from '../gen/literature.js';
-import { PRODUCTS, marketDemand, salePrice, productName } from '../gen/gadgets.js';
+import { marketDemand, salePrice, productName, lineOf, familyName } from '../gen/gadgets.js';
 
 export const CURRENCY = 'cr';
 export const START_MONEY = 60;
@@ -85,20 +85,23 @@ export function openMarket(game, town) {
   };
   const sellProducts = () => {
     const items = st.products || [];
-    const want = marketDemand(town, st.steps);
-    if (!items.length) { game.say([`This season the ${town?.name || 'local'} market pays extra for ${PRODUCTS[want]}.`, 'You have no products. Machines at a BIOTECH LAB turn remnants into products.'], menu); return; }
+    const want = marketDemand(st, town);
+    const wantText = want == null ? 'anything made with technology' : `${familyName(st.seed, want)}-family ${lineOf(st.seed, want).product}`;
+    if (!items.length) { game.say([`This season the ${town?.name || 'local'} market pays extra for ${wantText}.`, 'You have no products. Machines at a BIOTECH LAB turn PARTS into products.'], menu); return; }
+    const pres = st.preserve ? 1.5 : 1;
     let total = 0, bonus = 0;
-    for (const it of items) { const p = salePrice(it, want); total += p; if (it.kind === want) bonus++; }
+    for (const it of items) { const p = Math.round(salePrice(st, it, want) * pres); total += p; if (speciesById(st.seed, it.sp).family === want) bonus++; }
     game.push(new ChoiceScene(game, {
       x: 100, y: 4, w: 72, size: 7, lineH: 13, options: ['SELL ALL', 'KEEP'],
       drawExtra: (ui) => {
         moneyBox(ui, st);
         ui.box(4, 40, 168, 100);
-        ui.text(`Wanted here: ${PRODUCTS[want]} (x1.5)`, 10, 46, { size: 6, color: '#a06a10' });
+        ui.text(`Wanted here (x1.5): ${wantText}`, 10, 46, { size: 5, color: '#a06a10' });
+        if (pres > 1) ui.text('PRESERVATIVE: +50% on this sale', 10, 53, { size: 5, color: '#3a8a3a' });
         items.slice(-8).forEach((it, k) => {
           const sp = speciesById(st.seed, it.sp);
-          ui.text(productName(sp, it.kind), 10, 58 + k * 9, { size: 5, color: it.kind === want ? '#a06a10' : '#1d2b26' });
-          ui.text(`${salePrice(it, want)} ${CURRENCY}`, 166, 58 + k * 9, { size: 5, align: 'right' });
+          ui.text(productName(sp), 10, 60 + k * 9, { size: 5, color: sp.family === want ? '#a06a10' : '#1d2b26' });
+          ui.text(`${Math.round(salePrice(st, it, want) * pres)} ${CURRENCY}`, 166, 60 + k * 9, { size: 5, align: 'right' });
         });
         if (items.length > 8) ui.text(`...and ${items.length - 8} more`, 10, 132, { size: 5, color: '#9a9488' });
       },
@@ -106,9 +109,10 @@ export function openMarket(game, town) {
       onSelect: (i) => {
         if (i !== 0) return menu();
         st.products = [];
+        st.preserve = 0;
         addMoney(st, total);
         audio.sfx('fanfare');
-        game.say([`Sold ${items.length} product${items.length > 1 ? 's' : ''} for ${total} ${CURRENCY}!`, bonus ? `${bonus} of them were in demand here and fetched a better price.` : 'Tip: each market pays more for one kind of product. Shop around!'], menu);
+        game.say([`Sold ${items.length} product${items.length > 1 ? 's' : ''} for ${total} ${CURRENCY}!`, bonus ? `${bonus} of them were in demand here and fetched a better price.` : 'Tip: each market pays more for one family\'s products. Shop around!'], menu);
       },
     }));
   };
