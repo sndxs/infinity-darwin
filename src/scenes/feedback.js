@@ -74,7 +74,7 @@ export class FeedbackScene {
       this.ta.value = '';
     } catch {
       this.sent = false;
-      this.status = 'Could not send (offline?). It is saved here; try again later.';
+      this.status = 'Could not send from here. Saved on this device; send it from sndxs.github.io/infinity-darwin';
     }
     this.busy = false;
   }
