@@ -18,7 +18,9 @@ Darwin Tower, in the capital city of Meridian.
 
 ## Feedback
 
-Use **FEEDBACK** on the title screen, or [open an issue](https://github.com/sndxs/infinity-darwin/issues/new?labels=feedback).
+Use **FEEDBACK** on the title screen (or in the creator's penthouse). Messages go privately to the
+creator, with no account needed. Press Ctrl+G there to post it publicly as a GitHub issue instead,
+or [open an issue](https://github.com/sndxs/infinity-darwin/issues/new?labels=feedback) directly.
 Ideas, bugs, classroom experiences and science corrections are all welcome, in English or Spanish.
 
 ## For teachers

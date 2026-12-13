@@ -24,7 +24,12 @@ export const ENCOUNTER_RATE = 0.09; // chance per step in tall grass
 // station and the Darwin Tower, where the game's creator lives in the penthouse.
 export const CAPITAL = { rx: 3, ry: -1, name: 'Meridian' };
 
-// Feedback from the title screen opens a pre-filled GitHub issue (stored and
-// public) and, if FEEDBACK_EMAIL is set, an e-mail draft too.
+// Feedback goes privately to the creator's Google Form (answers land in a
+// private Google Sheet; no e-mail address appears in this code). Players can
+// also open a public GitHub issue instead.
+export const FEEDBACK_FORM = {
+  action: 'https://docs.google.com/forms/d/e/1FAIpQLSfmuhL3x-xCCT-eDCIBRn2wkwHgGBnRfO39O4RhNqgo4r5ljQ/formResponse',
+  type: 'entry.1375343886',
+  message: 'entry.1736615236',
+};
 export const FEEDBACK_REPO = 'sndxs/infinity-darwin';
-export const FEEDBACK_EMAIL = '';

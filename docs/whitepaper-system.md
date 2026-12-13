@@ -143,7 +143,7 @@ Treating the classroom as part of the system turns its constraints into requirem
 | Diverse students | Avatar choices across skin tones, genders, cultures; bilingual grant officer | ✔ partly (UI is English only) |
 | Teachers' time to prepare | Teacher guide, debrief questions, curriculum mapping | ✘ to do |
 | Accessibility | Keyboard-only play; screen-reader and colour-blind support | ✘ partly |
-| Continuous improvement | In-game FEEDBACK button that files public GitHub issues | ✔ implemented |
+| Continuous improvement | In-game FEEDBACK button: private messages to the creator (no account), or public GitHub issues | ✔ implemented |
 
 ### Use plans by role
 
