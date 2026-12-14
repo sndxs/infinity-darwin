@@ -157,3 +157,9 @@ For each observable with ≥ 3 outcomes (the recent window if it has ≥ 4):
 
 The interpretation and use argument for these scores is in
 [whitepaper-assessment.md](whitepaper-assessment.md). A summary can be read in the game: **IS IT VALID?** at any Testing Station.
+
+## Construct map
+
+How each construct develops from a complete beginner to an expert, the disciplinary content of the
+puzzles, links to standards (NGSS, PISA 2025, Common Core, Chilean curriculum) and the gaps found are in
+[mapa-constructos.md](mapa-constructos.md) (in Spanish).
