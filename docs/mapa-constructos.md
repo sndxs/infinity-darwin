@@ -400,3 +400,5 @@ Krajcik, 2006).
 - Duncan, R. G., Rogat, A. D., & Yarden, A. (2009). A learning progression for deepening students' understandings of modern genetics across the 5th–10th grades. *Journal of Research in Science Teaching, 46*(6), 655–674.
 - Elstein, A. S., Shulman, L. S., & Sprafka, S. A. (1978). *Medical Problem Solving: An Analysis of Clinical Reasoning*. Harvard University Press.
 - Smith, C. L., Wiser, M., Anderson, C. W., & Krajcik, J. (2006). Implications of research on children's learning for standards and assessment: A proposed learning progression for matter and the atomic-molecular theory. *Measurement: Interdisciplinary Research and Perspectives, 4*(1–2), 1–98.
+
+Para la progresión del juego (juego libre y desafíos periódicos de Darwin) y las mecánicas que cierran sus brechas, ver [desafios-darwin.md](desafios-darwin.md).
