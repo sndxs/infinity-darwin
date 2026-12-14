@@ -95,6 +95,9 @@ server also works. To play a specific world, use `?seed=anything`.
   worth more. Sequencing pays off: LINEAGE LINKS between relatives earn prizes, three or more generations in a
   row make an EVOLUTION PAPER (longer lineages, bigger papers), and 6, 12, 24... sequenced individuals of a
   variable species make POPULATION GENETICS PAPERS. The career screen tracks all of it.
+- **Every town has every service**: field station, testing station, market, railway station and biotech lab.
+- **People in the wild**: field researchers, farmers, rangers, travellers and students live out in the countryside.
+  They share local news, directions and tips, and many give you a small gift (bait, a lens or a DNA swab) the first time you meet.
 - **The tree of life**: at any field station, ask the scientist for the TREE OF LIFE: every family you have met,
   generation by generation, with DNA-confirmed links between sequenced relatives.
 - **Feedback from anywhere**: FEEDBACK is on the title screen and in the in-game START menu.

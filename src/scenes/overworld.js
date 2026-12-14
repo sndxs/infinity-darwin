@@ -12,6 +12,7 @@ import { stepFarms } from '../gen/farming.js';
 import { hasStatus, activeStatuses, catchStatus, STATUSES } from '../gen/medicine.js';
 import { makeIndividual } from '../behaviours.js';
 import { npcLines } from '../gen/dialogue.js';
+import { wanderersOf, wandererTalk } from '../gen/wanderers.js';
 import { darwinTick, idleDarwin, talkToDarwin } from '../darwin.js';
 import { InteriorScene } from './interior.js';
 import { saveGame } from '../save.js';
@@ -65,6 +66,7 @@ export class OverworldScene {
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
       const n = this.world.node(rx + i, ry + j);
       if (n.town) list.push(...this.world.townNPCs(n.town));
+      list.push(...wanderersOf(this.world, n));
     }
     if (this.darwin) list.push(this.darwin);
     return list;
@@ -256,9 +258,13 @@ export class OverworldScene {
     n.dir = d;
     if (Math.random() < 0.35) return; // just look around
     const [dx, dy] = DIRS[d];
-    const tx = n.x + dx, ty = n.y + dy, b = n.town.bounds;
-    if (tx <= b.x0 || tx >= b.x1 || ty <= b.y0 || ty >= b.y1) return;
-    if (Math.abs(tx - n.homeX) > 3 || Math.abs(ty - n.homeY) > 3) return;
+    const tx = n.x + dx, ty = n.y + dy;
+    if (n.town) {
+      const b = n.town.bounds;
+      if (tx <= b.x0 || tx >= b.x1 || ty <= b.y0 || ty >= b.y1) return;
+    } else if (this.world.townAtTile(tx, ty)) return; // wanderers stay out in the wild
+    const R = n.wanderer ? 4 : 3;
+    if (Math.abs(tx - n.homeX) > R || Math.abs(ty - n.homeY) > R) return;
     if (!this.blocked(tx, ty, n)) n.start(dx, dy, STEP_TIME * 1.4);
   }
 
@@ -271,6 +277,12 @@ export class OverworldScene {
     if (npc) {
       npc.dir = OPPOSITE[p.dir];
       npc.wait = 2;
+      if (npc.wanderer) {
+        const { pages, gift } = wandererTalk(this.world, st, npc);
+        if (gift) audio.sfx('item');
+        this.say(pages);
+        return;
+      }
       this.say(npcLines(this.world, npc));
       return;
     }

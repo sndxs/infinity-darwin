@@ -27,10 +27,11 @@ export function buildTown(seed, node, r) {
   town.buildings = slots.map(([dx, dy], i) => ({
     x: x + dx, y: y + dy, lab: i === lab, door: { x: x + dx + 1, y: y + dy + 2 },
   }));
-  // Some towns have a TESTING STATION (always the first outpost). Separate RNG
-  // so existing towns keep their layout.
+  // Every town has every service: field station, TESTING STATION, market,
+  // railway station and BIOTECH LAB. The rolls that once decided whether a
+  // town had them are still drawn, so the layout of older towns is kept.
   const tr = new RNG(hash32(seed, node.rx, node.ry, 313));
-  if ((node.rx === 0 && node.ry === 0) || tr.next() < 0.5) {
+  if ((node.rx === 0 && node.ry === 0) || tr.next() < 2) {
     const options = [0, 1, 2, 3].filter((i) => i !== lab);
     town.buildings[options[tr.int(0, options.length - 1)]].test = true;
   }
@@ -44,11 +45,11 @@ export function buildTown(seed, node, r) {
     town.tagline = 'The capital: home of the Darwin Tower.';
     town.buildings[take()].tower = true;
   }
-  if (origin || capital || tr.next() < 0.75) town.buildings[take()].shop = true;
-  if (origin || capital || tr.next() < 0.35) town.buildings[take()].train = true;
+  if (origin || capital || tr.next() < 2) town.buildings[take()].shop = true;
+  if (origin || capital || tr.next() < 2) town.buildings[take()].train = true;
   // BIOTECH LAB (own RNG so older towns keep their other buildings)
   const br = new RNG(hash32(seed, node.rx, node.ry, 919));
-  if (outer.length && (origin || capital || br.next() < 0.6)) town.buildings[outer.splice(br.int(0, outer.length - 1), 1)[0]].bio = true;
+  if (outer.length && (origin || capital || br.next() < 2)) town.buildings[outer.splice(br.int(0, outer.length - 1), 1)[0]].bio = true;
   town.train = town.buildings.some((bd) => bd.train);
   const st = town.buildings[lab];
   town.stationFront = { x: st.door.x, y: st.door.y + 1 };
