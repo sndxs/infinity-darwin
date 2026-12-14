@@ -1,34 +1,16 @@
 // Charles Darwin, your first friend in the field. You meet him just outside
 // the first town; he shares tips about the game and stories from his own work
-// as a naturalist, then wanders off. Every 10 hours of play he turns up again
-// somewhere near you, with a new story, a new tip and a small gift.
+// as a naturalist, then wanders off. After a stretch of free play he turns up
+// again every 25-35 minutes with a challenge from his notebooks, aimed at the
+// part of your research skills that most needs it (see gen/challenges.js).
 import { T, isSolid } from './tiles.js';
 import { Mover } from './entities.js';
+import { ChoiceScene } from './scenes/dialog.js';
+import { runChallenge } from './scenes/challenge.js';
+import { challengeDue, pickChallenge, finishChallenge, postponeChallenge, challengeState } from './gen/challenges.js';
+import { saveGame } from './save.js';
 
-export const DARWIN_EVERY = 10 * 3600; // seconds of play between meetings
 export const DARWIN_PAL = { hair: '#e8e4da', skin: '#e8b898', shirt: '#f4f0e4', pants: '#3a3228', coat: '#5a4030', hairStyle: 'short', outfit: 'field', acc: '#5a4030' };
-
-// Stories from Darwin's own life (one per meeting, in order, then they repeat).
-const STORIES = [
-  ['When I was 22 I joined a ship, the Beagle, for a voyage around the world. It lasted almost five years, and I was seasick for most of it!',
-    'I filled notebook after notebook. Write everything down, and above all WHERE you found each creature: it may matter more than you think.'],
-  ['On the Galapagos islands the mockingbirds looked a little different on each island. Only back home did I see how much that mattered.',
-    'I had not labelled all my finches by island. A shipmate had, luckily. Record your places: your journal keeps the habitats and towns for you.'],
-  ['I spent eight years studying barnacles. Eight years! Friends joked that I was the man who would never finish.',
-    'But knowing a group in deep detail taught me how species vary. Do not be afraid to study one family thoroughly.'],
-  ['I waited more than twenty years before publishing my big idea, collecting evidence the whole time.',
-    'Then a letter arrived from Alfred Russel Wallace, who had reached the same idea! We presented our work together. Gather evidence, yes... but do not wait forever.'],
-  ['I kept fancy pigeons in my garden and joined pigeon clubs in London. Breeders change their birds a little every generation.',
-    'If breeders can do that in a few years, imagine what nature can do over ages. Here, too, species change the farther you travel.'],
-  ['I once soaked seeds in salt water for weeks to see whether they could still grow. Many did!',
-    'So seeds can float across seas to new islands. When you wonder about something, design a little experiment: that is what TEST is for.'],
-  ['An orchid from Madagascar keeps its nectar at the bottom of a tube 30 centimetres long. I predicted a moth with a tongue just as long must exist.',
-    'People laughed. The moth was found after my death! A good hypothesis makes predictions that could fail. Test them.'],
-  ['My last book was about earthworms. I even played the piano and the bassoon to them, to test whether they could hear. They could not!',
-    'A negative result is still a result. Write it down, and let it rule out wrong ideas.'],
-  ['I wrote thousands of letters to breeders, gardeners and naturalists all over the world, asking for their observations.',
-    'Science is never done alone. Read other researchers\' journals, check their claims, and help the locals on the notice boards.'],
-];
 
 // Tips that fit where the player is right now (the first that applies wins).
 function tip(st) {
@@ -57,7 +39,10 @@ const GIFTS = [
 ];
 
 export function darwinState(st) {
-  return (st.darwin ||= { met: false, visits: 0, at: null, nextAt: 0 });
+  const D = (st.darwin ||= { met: false, visits: 0, at: null, nextAt: 0 });
+  // saves from before the challenges: start the free-play clock 20 minutes back
+  if (D.met && D.metAt == null) D.metAt = Math.max(0, (st.playTime || 0) - 20 * 60);
+  return D;
 }
 
 // A free spot outside towns, preferably in tall grass, between rMin and rMax tiles away.
@@ -85,7 +70,7 @@ export function placeFirstMeeting(world, st, town) {
 export function darwinTick(ow) {
   const st = ow.game.state, D = darwinState(st), p = ow.player;
   if (!D.met && !D.at) D.at = findSpot(ow.world, p.x, p.y, 8, 14); // older saves: meet him now
-  if (D.met && !D.at && (st.playTime || 0) >= D.nextAt) {
+  if (ow.game.top === ow && challengeDue(st, D)) {
     D.at = findSpot(ow.world, p.x, p.y, 10, 20);
     ow.showBanner('You hear a familiar whistle nearby...');
   }
@@ -118,12 +103,13 @@ export function talkToDarwin(ow) {
     D.at = null;
     ow.npcs = (ow.npcs || []).filter((n) => !n.darwin);
     ow.darwin = null;
-    D.nextAt = (st.playTime || 0) + DARWIN_EVERY;
     if (gift) st.bag[gift[0]] = (st.bag[gift[0]] || 0) + gift[1];
   };
   let pages;
   if (!D.met) {
     D.met = true;
+    D.metAt = st.playTime || 0;
+    challengeState(D);
     pages = [
       'Ah, hello there! Careful, you nearly stepped on a beetle.',
       `${name}, you say? A pleasure. My name is Charles. Charles Darwin. I am a naturalist: I study living things.`,
@@ -136,20 +122,41 @@ export function talkToDarwin(ow) {
       'And keep whatever creatures leave behind. Their parts and essences inspire clever technology at the BIOTECH LABS... and medicines for sick animals.',
       'Oh! Look over there, what a magnificent beetle!',
       'You turn to look. When you look back, Charles is gone. Only his old hand lens remains on the grass. (+1 LENS)',
-      'Something tells you that you will meet him again, somewhere out in the field.',
+      'Something tells you that you will meet him again, somewhere out in the field. Until then, the world is yours to explore.',
     ];
     ow.game.say(pages, () => { leave(['lens', 1]); });
     return;
   }
-  const story = STORIES[D.visits % STORIES.length];
   const gift = GIFTS[D.visits % GIFTS.length];
   D.visits++;
-  pages = [
-    [`${name}! What a surprise to find you here.`, `My dear ${name}! I was just watching the wildlife around here.`, `Ah, ${name}, my friend! Sit down a moment, the creatures here are fascinating.`][D.visits % 3],
-    ...story,
-    tip(st),
-    `Here, take ${gift[2]}. I must be going... there is so much to see!`,
-    'Charles waves his hat and wanders off into the field. You will surely meet him again.',
-  ];
-  ow.game.say(pages, () => leave(gift));
+  const { id, lvl } = pickChallenge(st, D);
+  const C = challengeState(D);
+  const hello = [`${name}! What a surprise to find you here.`, `My dear ${name}! I was just watching the wildlife around here.`, `Ah, ${name}, my friend! Sit down a moment.`][D.visits % 3];
+  const done = (ok) => {
+    finishChallenge(st, D, id, lvl, !!ok);
+    saveGame(st);
+    ow.game.say([
+      ok ? 'Splendid work! You have a naturalist\'s eye.' : 'Never mind: that one was tricky. We will try something like it again before long.',
+      tip(st),
+      `Here, take ${gift[2]}. I must be going... there is so much to see!`,
+      'Charles waves his hat and wanders off into the field. You will meet him again.',
+    ], () => { leave(gift); saveGame(st); });
+  };
+  const start = () => runChallenge(ow.game, id, lvl).then((ok) => {
+    if (ok !== null) { done(ok); return; }
+    D.nextAt = (st.playTime || 0) + 60; // the puzzle could not be set up: he comes back in a minute
+    ow.game.say(['Hmm, my notes are in a terrible muddle. Give me a minute to sort them out!'], () => leave(null));
+  });
+  const later = () => {
+    const how = postponeChallenge(st, D);
+    ow.game.say(how === 'later'
+      ? ['Of course, finish what you are doing. I will be around: look for me in a little while.']
+      : ['Another time, then! I will write it down for our next meeting.'], () => { leave(null); saveGame(st); });
+  };
+  pages = [hello, C.count ? 'I have another puzzle from my notebooks. Will you help me? It will not take long.'
+    : 'I have been puzzling over something in my notebooks, and I could use a fresh pair of eyes. Will you help me? It will not take long.'];
+  ow.game.say(pages, () => ow.game.push(new ChoiceScene(ow.game, {
+    x: 100, y: 4, w: 72, size: 7, lineH: 13, options: ["LET'S GO", 'LATER'],
+    onSelect: (i) => (i === 0 ? start() : later()), onCancel: later,
+  })));
 }

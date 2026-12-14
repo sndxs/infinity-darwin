@@ -149,6 +149,39 @@ for (const c of CONSTRUCTS) {
     tip: `Take the test again after practising ${c.name.toLowerCase()} in the field.` };
 }
 
+// Darwin's challenges: controlled tasks of known difficulty, so they weigh more
+// (high discrimination). Each exists at levels 1-3 (ch_x@1 ... ch_x@3); the
+// level shifts the difficulty b.
+const CHALLENGE_OBS = {
+  ch_rev_detect: { c: { REV: 1, HYP: 0.3 }, b: -0.6,
+    good: 'noticed when a new case refuted an idea', bad: 'kept an idea that a new case had just refuted',
+    tip: 'Check every new case against your idea: one case it predicts wrongly is enough to refute it.' },
+  ch_rev_fix: { c: { REV: 1 }, b: 0,
+    good: 'replaced a refuted idea with one that fits all the notes', bad: 'replaced a refuted idea with one that still contradicts a note',
+    tip: 'A revised idea must explain the old notes AND the case that broke the old idea.' },
+  ch_rev_test: { c: { EXP: 0.6, REV: 0.4 }, b: 0.4,
+    good: 'chose the test that separates two ideas that both fit', bad: 'chose a test where both remaining ideas predict the same',
+    tip: 'When two ideas fit, test a case where they predict DIFFERENT results.' },
+  ch_samp_stop: { c: { SAMP: 1, HYP: 0.3 }, b: 0,
+    good: 'gathered just enough individuals before claiming', bad: 'claimed while the notes still fitted several ideas',
+    tip: 'Before claiming, check whether more than one idea still fits every note. If so, look at one more individual.' },
+  ch_samp_claim: { c: { HYP: 1, SAMP: 0.3 }, b: -0.4,
+    good: 'claimed the one idea that fitted every note', bad: 'claimed an idea that one of the notes contradicts',
+    tip: 'Read the notes one by one against your idea before claiming it.' },
+  ch_exp_control: { c: { EXP: 1, EVI: 0.4 }, b: 0,
+    good: 'asked for a control group before drawing a conclusion', bad: 'drew a conclusion without a group to compare with',
+    tip: 'To know what a treatment does, compare with a group that did not get it (a control).' },
+  ch_exp_discrim: { c: { EXP: 1 }, b: 0.2,
+    good: 'chose tests where rival ideas disagree', bad: 'chose tests where rival ideas agree',
+    tip: 'A useful test is one where your rival ideas predict different results.' },
+  ch_diag: { c: { EVI: 0.6, HYP: 0.4 }, b: 0,
+    good: 'diagnosed only once a single disease fitted all the symptoms', bad: 'diagnosed while several diseases still fitted the symptoms',
+    tip: 'Keep examining until exactly one disease fits ALL the symptoms.' },
+};
+for (const [id, o] of Object.entries(CHALLENGE_OBS)) {
+  for (let lvl = 1; lvl <= 3; lvl++) OBSERVABLES[`${id}@${lvl}`] = { ...o, a: 1.8, b: o.b + (lvl - 2) * 0.8, challenge: true };
+}
+
 // ---------------------------------------------------------------- state
 
 export function ensureEcd(st) {
@@ -260,7 +293,7 @@ export function buildFeedback(st, focus = null) {
   if (improve.length) next = OBSERVABLES[improve[0].id].tip;
   else if (ranked.length) {
     const weakest = ranked[0].c;
-    const ob = Object.entries(OBSERVABLES).filter(([k, o]) => o.c[weakest.id] && !o.diag).sort((a, b) => b[1].c[weakest.id] - a[1].c[weakest.id])[0];
+    const ob = Object.entries(OBSERVABLES).filter(([k, o]) => o.c[weakest.id] && !o.diag && !o.challenge).sort((a, b) => b[1].c[weakest.id] - a[1].c[weakest.id])[0];
     next = `Work on ${weakest.name.toLowerCase()}: ${ob[1].tip}`;
   } else next = 'Go into the tall grass, observe a specimen and propose your first hypothesis!';
   return { strengths: strengths.slice(0, 4).map((x) => x.text), improve: improve.slice(0, 4).map((x) => x.text), unknown, next };

@@ -85,8 +85,11 @@ server also works. To play a specific world, use `?seed=anything`.
 - **Notice boards** in every town post **adventures** from locals: censuses, gene banks,
   collaborations with other scientists, replications of published claims, botanical surveys and expeditions.
 - **Charles Darwin** is your first friend: you meet him in the field just outside the first town, where he
-  shares tips and stories from his own work as a naturalist before wandering off. Every 10 hours of play he
-  turns up again somewhere near you with a new story, a tip that fits your progress and a small gift.
+  shares tips and stories from his own work as a naturalist before wandering off. After a stretch of free
+  play (30-60 minutes) he turns up every 25-35 minutes with a **challenge** from his notebooks: revising a
+  refuted idea, knowing when a sample is big enough, designing a fair experiment, or diagnosing a patient.
+  He picks the skill your evidence profile knows least about or shows as weakest, one level above your
+  estimate, and brings back the ones you miss. You can put him off once. See `docs/desafios-darwin.md`.
 - **Markets** (orange roofs), **railway stations** (grey roofs) and an **evolving world**: the farther you
   travel, the more evolved the species.
 - **Remnants**: creatures and plants sometimes leave something behind. Each species has two: a **part**

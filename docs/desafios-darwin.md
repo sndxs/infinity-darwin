@@ -2,7 +2,7 @@
 
 Diseño de la progresión del juego y de las mecánicas que cierran las brechas
 del [mapa de constructos](mapa-constructos.md) (sección 6). Es un documento de
-diseño: nada de esto está implementado todavía. Los códigos de constructo y los
+diseño; el estado de implementación está en la sección 8. Los códigos de constructo y los
 niveles N0–N4 son los del mapa.
 
 ## 1. La idea en una página
@@ -358,6 +358,37 @@ copia dev.
 7. **Bancos de pruebas y dosificar** (Física y Química). Es lo más caro, porque
    cada tecnología necesita su experimento.
 8. **Cartas a Darwin** y la **fase de expediciones**.
+
+## 8. Estado de implementación
+
+**Paso 1: hecho** (`src/gen/challenges.js`, `src/scenes/challenge.js`, `src/darwin.js`).
+
+- Fases: juego libre desde el primer encuentro (30 min con datos en 3
+  constructos, o 60 min); después, un desafío cada 25–35 min. Se puede posponer
+  una vez (10 min); la segunda vez se salta. Las partidas guardadas de antes
+  empiezan con el reloj de juego libre 20 minutos atrasado.
+- Selección con la regla de necesidad de la sección 3, sin repetir el último
+  desafío; cada cuarto desafío es de repaso (pesa el olvido); los fallidos
+  vuelven dos desafíos después. Nivel = estimado + 1, y sube tras dos aciertos.
+- Cuatro desafíos, cada uno en niveles 1–3, en una página del cuaderno de Darwin:
+
+| Desafío | Constructo | Qué pide | Niveles |
+|---|---|---|---|
+| Las lombrices y el piano | REV | Notar que un caso nuevo refuta la idea de Darwin y elegir la que explica todas las notas | N2: más distractores; N3: dos ideas sobreviven y hay que elegir la prueba que las separa |
+| Ocho años de percebes | SAMP | Ver individuos uno por uno y afirmar cuando queda una sola idea en pie | N1 tacha las ideas refutadas (andamiaje); N2–N3 sin tachar, 4 ideas, reglas compuestas |
+| Semillas en agua salada | EXP | Pedir un grupo control; elegir la prueba donde dos ideas rivales difieren | Más pruebas posibles y reglas más complejas |
+| El paciente misterioso | EVI (diagnóstico) | Examinar hasta que una sola enfermedad calce con todos los síntomas | N1 tacha las enfermedades descartadas |
+
+  El desafío de semillas (EXP) se adelantó desde el paso 4 en una versión sin
+  banco de pruebas, porque reusa las mismas piezas. El diagnóstico apunta a EVI
+  porque el modelo aún no tiene el constructo DIAG.
+- Observables nuevos `ch_*@nivel` (discriminación 1,8; dificultad según nivel).
+  No se usan en la sugerencia de "próximo paso" del perfil, porque solo Darwin
+  los activa.
+
+**Pendiente:** pasos 2–8 de la sección 7, el nivel N0 en el modelo y los
+constructos nuevos (OBS, COM, MOD, MAT). HYP, EVO y GAME todavía no tienen
+desafío propio.
 
 ## Referencias adicionales
 
