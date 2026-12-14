@@ -316,6 +316,53 @@ Ordenado por lo que más sube el techo por unidad de trabajo:
    generador y conviene hacerlo con lo anterior ya probado.
 8. **Laboratorio, metaanálisis, anomalías, ecosistemas** (4.10–4.14).
 
+## 8. Estado de implementación
+
+**Hecho (primer paso):**
+
+- **Escala abierta** (`src/ecd/model.js`). Ocho niveles por constructo: los
+  cuatro de antes más Researcher, Doctor, Luminary y Frontier (θ 2,5 a 5,5).
+  Además, un *rating* tipo Elo sobre la misma escala θ y sin techo. Frontier se
+  muestra con ese número ("Frontier 6.4").
+  - Los niveles de investigación exigen 12 o más evidencias y haber resuelto
+    bien tareas de dificultad cercana: nadie queda más de un nivel por encima de
+    la tarea más difícil que resolvió bien. Esto evita que unas pocas respuestas
+    perfectas disparen la estimación.
+  - Los logros que no pueden salir mal (tomar ADN, vincular parientes) quedan
+    en el registro, pero no mueven el nivel: no informan nada sobre la
+    competencia.
+  - `evidence()` acepta una dificultad por evento, para tareas cuya dificultad
+    depende del caso (la generación).
+- **Constructo STAT** (razonar con variación), con ítems en la estación de
+  evaluación.
+- **Variantes genéticas** (`src/noise.js`), versión de 4.1 y 4.2 con causa
+  genética:
+  - Desde la generación 5, una fracción de individuos porta una variante y hace
+    lo contrario de la regla. La fracción sube con la distancia sin tope (4 % en
+    la generación 5, 24 % en la 12, 37 % en la 20, casi 50 % muy lejos).
+  - Un fallo ya no refuta: el juego compara los fallos con los que las
+    variantes pueden explicar (cota binomial del 95 %). HYPOTHESIS muestra
+    cuántas notas calza cada idea.
+  - Tomar ADN de un individuo revela si es variante. Sus notas quedan aparte, y
+    si es típico y contradice la idea, la refuta de inmediato. El ADN pasa a ser
+    la herramienta clave del mundo ruidoso.
+  - Hacen falta más confirmaciones y 3 individuos. Los artículos valen hasta
+    2,5 veces más.
+  - Observables `stat_bestfit` (solo cuando hay rivales vivas; dificultad según
+    la generación), `stat_n`, `stat_replicate` y `stat_genotype`.
+- **Recompensas de evolución** (en la estación de campo):
+  - Vínculo de linaje (premio en dinero).
+  - Artículo de evolución por 3 o más generaciones seguidas secuenciadas, que
+    crece con el largo del linaje.
+  - Artículo de genética de poblaciones con n = 6, 12, 24, 48 o 96 individuos
+    secuenciados de una especie con variantes.
+  - El primer hallazgo de una variante en cada especie da una recompensa.
+  - La pantalla de carrera muestra todo esto, y Darwin da consejos al respecto.
+
+**Pendiente:** confusores y covariables (4.3), presupuesto y potencia (4.4),
+leyes del mundo y tablero de teoría (4.5–4.6), herencia en el genoma (4.7),
+tesis (4.8) y la capa N7 completa.
+
 ## Referencias
 
 - Bologna Working Group (2005). *A Framework for Qualifications of the European

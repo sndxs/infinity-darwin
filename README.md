@@ -84,6 +84,16 @@ server also works. To play a specific world, use `?seed=anything`.
   claims. Refuting or replicating them is part of science.
 - **Notice boards** in every town post **adventures** from locals: censuses, gene banks,
   collaborations with other scientists, replications of published claims, botanical surveys and expeditions.
+- **Genetic variants and evolution rewards**: from generation 5 on, some individuals carry a VARIANT and
+  break their species' rule, more of them the farther you go (up to almost half). One odd case no longer refutes
+  an idea: HYPOTHESIS shows how many notes each idea fits, and a DNA sample tells variants from typical
+  individuals (a typical one that breaks your idea refutes it for good). Rules found through the variants are
+  worth more. Sequencing pays off: LINEAGE LINKS between relatives earn prizes, three or more generations in a
+  row make an EVOLUTION PAPER (longer lineages, bigger papers), and 6, 12, 24... sequenced individuals of a
+  variable species make POPULATION GENETICS PAPERS. The career screen tracks all of it.
+- **An open-ended skills profile**: eight levels per skill (Novice to Expert, then Researcher, Doctor, Luminary
+  and Frontier) plus a rating with no upper limit. Research levels need 12+ pieces of evidence and success in
+  hard contexts (far lineages); achievements that cannot fail are logged but do not raise the level.
 - **Charles Darwin** is your first friend: you meet him in the field just outside the first town, where he
   shares tips and stories from his own work as a naturalist before wandering off. After a stretch of free
   play (30-60 minutes) he turns up every 25-35 minutes with a **challenge** from his notebooks: revising a

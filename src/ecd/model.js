@@ -16,9 +16,14 @@
 //   log            the activity log of scored evidence and key events
 // See docs/ECD.md for the full design.
 
-export const LEVELS = ['Novice', 'Developing', 'Proficient', 'Expert'];
-const THETA = [-1.5, -0.5, 0.5, 1.5];
-const PRIOR = [0.35, 0.35, 0.2, 0.1];
+// Levels N1-N4 (school to undergraduate) and, above them, the research levels:
+// Researcher (master's), Doctor (PhD), Luminary (leading scientist) and
+// Frontier, an open band. Alongside the levels, every construct keeps a RATING
+// on the same theta scale that has no upper limit (see ratingOf).
+export const LEVELS = ['Novice', 'Developing', 'Proficient', 'Expert', 'Researcher', 'Doctor', 'Luminary', 'Frontier'];
+const THETA = [-1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5];
+const PRIOR = [0.33, 0.33, 0.18, 0.09, 0.04, 0.02, 0.007, 0.003];
+const NL = LEVELS.length;
 const DECAY = 0.985; // older evidence slowly weighs less, so the profile can show growth
 const LOG_MAX = 250;
 
@@ -38,6 +43,9 @@ export const CONSTRUCTS = [
   { id: 'REV', name: 'Belief revision', short: 'REVISION',
     desc: 'Updating ideas when evidence contradicts them, and using the failed case to find a better idea.',
     how: 'when a hypothesis is refuted, propose a revised one.' },
+  { id: 'STAT', name: 'Reasoning with variation', short: 'STATISTICS',
+    desc: 'Working with variable data: judging ideas by how well they fit most cases, gathering bigger samples, and using DNA to explain why individuals differ.',
+    how: 'study far lineages (generation 5+), where some individuals carry a variant.' },
   { id: 'EVO', name: 'Evolution & genetics', short: 'EVOLUTION',
     desc: 'Relating species through lineage and DNA: exploring generations, sequencing and comparing relatives.',
     how: 'travel farther, and sequence species together with their relatives.' },
@@ -149,6 +157,34 @@ for (const c of CONSTRUCTS) {
     tip: `Take the test again after practising ${c.name.toLowerCase()} in the field.` };
 }
 
+// Reasoning with variation (far lineages with variants). Their difficulty is
+// passed per event (it grows with the generation, without limit). Achievements
+// that can only go well (oneSided) are logged but do not move the estimate:
+// only real decisions, which can go either way, lift someone into the research levels.
+Object.assign(OBSERVABLES, {
+  stat_bestfit: { c: { STAT: 1, HYP: 0.4 }, a: 1.0, b: 1.5,
+    good: 'chose the idea that fits the most notes when individuals vary', bad: 'chose an idea that fits fewer notes than a rival',
+    tip: 'When some individuals are variants, no idea fits every note. Pick the one that fits the MOST, as HYPOTHESIS shows.' },
+  stat_n: { c: { STAT: 1, SAMP: 0.4 }, a: 0.9, b: 1.0,
+    good: 'gathered 6+ notes before proposing in a variable species', bad: 'proposed after only a few notes in a variable species',
+    tip: 'With variants around, a few notes can mislead. Gather at least 6 before choosing an idea.' },
+  stat_replicate: { c: { STAT: 1, EXP: 0.4 }, a: 0.5, oneSided: true, b: 0.5,
+    good: 'repeated a test on other individuals to see how much they vary', bad: '',
+    tip: 'In a variable species, the same test on several individuals shows how often they disagree.' },
+  stat_genotype: { c: { STAT: 0.6, EVO: 0.8 }, a: 0.5, oneSided: true, b: 0.2,
+    good: 'used DNA to tell variant individuals from typical ones', bad: '',
+    tip: 'SAMPLE individuals of far lineages: their DNA shows who carries the variant.' },
+  evo_link: { c: { EVO: 1 }, a: 0.5, oneSided: true, b: 0.3,
+    good: 'linked relatives through their DNA', bad: '',
+    tip: 'Sequence a species and its ancestor or descendant to link them in the tree of life.' },
+  evo_chain: { c: { EVO: 1, SAMP: 0.3 }, a: 0.6, oneSided: true, b: 0.8,
+    good: 'traced a lineage across several generations with DNA', bad: '',
+    tip: 'Sequence three or more generations of one family in a row to document a whole lineage.' },
+  evo_popgen: { c: { EVO: 0.8, STAT: 0.8 }, a: 0.6, oneSided: true, b: 1.0,
+    good: 'estimated how common a variant is from a DNA sample', bad: '',
+    tip: 'Sample 6 or more individuals of a variable species and sequence them: the station estimates the variant frequency.' },
+});
+
 // Darwin's challenges: controlled tasks of known difficulty, so they weigh more
 // (high discrimination). Each exists at levels 1-3 (ch_x@1 ... ch_x@3); the
 // level shifts the difficulty b.
@@ -188,7 +224,8 @@ export function ensureEcd(st) {
   if (!st.ecd) {
     st.ecd = {
       v: 1,
-      ll: Object.fromEntries(CONSTRUCTS.map((c) => [c.id, [0, 0, 0, 0]])),
+      ll: Object.fromEntries(CONSTRUCTS.map((c) => [c.id, new Array(NL).fill(0)])),
+      rating: {},
       n: Object.fromEntries(CONSTRUCTS.map((c) => [c.id, 0])),
       stats: {},
       log: [],
@@ -197,23 +234,45 @@ export function ensureEcd(st) {
       flags: {},
     };
   }
-  return st.ecd;
+  const e = st.ecd;
+  // older saves: new constructs, new levels (no evidence about them yet) and ratings
+  e.rating ||= {};
+  e.maxB ||= {};
+  for (const c of CONSTRUCTS) {
+    const ll = (e.ll[c.id] ||= []);
+    if (ll.length < NL) {
+      const pad = ll.length ? ll[ll.length - 1] : 0; // new higher levels start where the old top level was (the prior keeps them rarer)
+      while (ll.length < NL) ll.push(pad);
+    }
+    e.n[c.id] ??= 0;
+  }
+  return e;
 }
 
 const pGood = (o, w, l) => 1 / (1 + Math.exp(-o.a * w * (THETA[l] - o.b)));
 
 // Evidence rule output -> measurement model update. `good` is true/false.
-export function evidence(st, id, good, detail = '') {
-  const o = OBSERVABLES[id];
-  if (!o || !st) return;
+// opts.b overrides the observable's difficulty (for tasks whose difficulty
+// depends on the case, such as far generations).
+export function evidence(st, id, good, detail = '', opts = {}) {
+  const base = OBSERVABLES[id];
+  if (!base || !st) return;
+  const o = opts.b == null || base.oneSided ? base : { ...base, b: opts.b };
   const e = ensureEcd(st);
-  for (const [cid, w] of Object.entries(o.c)) {
+  // achievements that cannot go wrong carry no information about the level:
+  // they are logged (feedback, activity) but do not move the estimate
+  if (!base.oneSided) for (const [cid, w] of Object.entries(o.c)) {
     const ll = e.ll[cid];
-    for (let l = 0; l < 4; l++) {
+    for (let l = 0; l < NL; l++) {
       const p = pGood(o, w, l);
       ll[l] = ll[l] * DECAY + Math.log(good ? p : 1 - p);
     }
     e.n[cid] = (e.n[cid] || 0) + 1;
+    // open-ended rating: moves toward the difficulty of what you can do
+    if (good && w >= 0.5 && !o.oneSided) e.maxB[cid] = Math.max(e.maxB[cid] ?? -Infinity, o.b);
+    const r = e.rating[cid] ?? 0;
+    const pr = 1 / (1 + Math.exp(-o.a * w * (r - o.b)));
+    e.rating[cid] = Math.min(r + 0.35 * w * ((good ? 1 : 0) - pr), Math.max(r, (e.maxB[cid] ?? 0) + 1));
   }
   const s = e.stats[id] || (e.stats[id] = { n: 0, g: 0, r: '' });
   s.n++;
@@ -249,13 +308,21 @@ export function posterior(st, cid) {
   return p.map((v) => v / z);
 }
 
+// Open-ended skill rating on the theta scale (Expert is about 1.5, Doctor 3.5).
+export const ratingOf = (st, cid) => ensureEcd(st).rating[cid] ?? 0;
+
 export function summary(st, cid) {
   const p = posterior(st, cid);
   const eap = p.reduce((s, v, l) => s + v * THETA[l], 0);
   let level = 0;
-  for (let l = 1; l < 4; l++) if (p[l] > p[level]) level = l;
-  const n = ensureEcd(st).n[cid] || 0;
-  return { p, eap, level, conf: p[level], n, label: n < 3 ? 'Not enough data' : LEVELS[level] };
+  const e = ensureEcd(st), n = e.n[cid] || 0;
+  // research levels need a body of evidence (12+), and nobody is placed in
+  // them more than one level above the hardest task they have done well
+  const top = n < 12 ? 3 : Math.max(3, THETA.findLastIndex((t) => t <= (e.maxB[cid] ?? -Infinity) + 1));
+  for (let l = 1; l <= top; l++) if (p[l] > p[level]) level = l;
+  const rating = ratingOf(st, cid);
+  const label = n < 3 ? 'Not enough data' : level === NL - 1 ? `Frontier ${rating.toFixed(1)}` : LEVELS[level];
+  return { p, eap, level, conf: p[level], n, label, rating };
 }
 
 function rateOf(s) {

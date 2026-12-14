@@ -10,7 +10,7 @@ import { ReaderScene } from './reader.js';
 import { ASSESSMENT_ARGUMENT } from '../validity.js';
 import { playerName } from '../avatar.js';
 
-const LEVEL_COLORS = ['#d04040', '#e0a030', '#3d7fd6', '#2e9a46'];
+const LEVEL_COLORS = ['#d04040', '#e0a030', '#3d7fd6', '#2e9a46', '#1f7a7a', '#7a48b8', '#b0308a', '#1d2b26'];
 const GREEN = '#2e9a46', RED = '#d04040', BLUE = '#3d7fd6';
 
 export function openAssessment(game) {
@@ -111,21 +111,18 @@ export class ProfileScene {
   drawSkills(ui) {
     const st = this.game.state;
     CONSTRUCTS.forEach((c, i) => {
-      const y = 19 + i * 16;
+      const y = 18 + i * 13;
       const s = summary(st, c.id);
       ui.text(c.short, 12, y, { size: 6 });
-      ui.text(s.label, 12, y + 8, { size: 5, color: s.n < 3 ? MUTED : LEVEL_COLORS[s.level] });
+      ui.text(s.label, 12, y + 6.5, { size: 4.5, color: s.n < 3 ? MUTED : LEVEL_COLORS[s.level] });
       // posterior over levels as a stacked bar
       let x = 86;
       s.p.forEach((p, l) => { const w = Math.round(p * 70); if (w > 0) ui.rect(x, y + 1, w, 6, LEVEL_COLORS[l]); x += w; });
-      ui.rect(86, y + 8, 70, 0.5, MUTED);
-      ui.text(`${s.n} ev.`, 168, y + 9, { size: 4, align: 'right', color: MUTED });
+      ui.rect(86, y + 7.5, 70, 0.5, MUTED);
+      ui.text(`${s.n} ev.  r ${s.rating.toFixed(1)}`, 168, y + 8, { size: 4, align: 'right', color: MUTED });
       if (i === this.cursor) ui.cursor(4, y);
     });
-    ui.text('N', 86, 130, { size: 4, color: LEVEL_COLORS[0] });
-    ui.text('D', 104, 130, { size: 4, color: LEVEL_COLORS[1] });
-    ui.text('P', 122, 130, { size: 4, color: LEVEL_COLORS[2] });
-    ui.text('E', 140, 130, { size: 4, color: LEVEL_COLORS[3] });
+    'NDPERDLF'.split('').forEach((ch, l) => ui.text(ch, 86 + l * 9, 124, { size: 4, color: LEVEL_COLORS[l] }));
   }
 
   // Wrapped, scrollable lines: [{ t, color, size }]
@@ -186,6 +183,7 @@ export class ProfileScene {
     out.push({ t: 'BELIEF ABOUT YOUR LEVEL', color: BLUE, size: 6 });
     s.p.forEach((p, l) => out.push({ t: `${LEVELS[l].padEnd(11)} ${'#'.repeat(Math.round(p * 20)).padEnd(20, '.')} ${Math.round(p * 100)}%`, color: LEVEL_COLORS[l], indent: 2 }));
     out.push({ t: `based on ${s.n} pieces of evidence`, color: MUTED, indent: 2 });
+    out.push({ t: `Open rating: ${s.rating.toFixed(2)}  (Expert ~1.5, Doctor ~3.5, no upper limit)`, color: MUTED, indent: 2 });
     out.push({ t: '' });
     out.push({ t: 'EVIDENCE', color: BLUE, size: 6 });
     const e = ensureEcd(st);

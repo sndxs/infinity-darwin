@@ -5,6 +5,7 @@
 import { RNG, hash32 } from '../rng.js';
 import { getSpecies, DISCIPLINES, FAMILIES_PER_DISC, PLANT_BASE, PLANT_FAMILIES_PER_DISC } from '../species.js';
 import { BEHAVIOURS, speciesBehaviours, ruleOf, consistent, equivalent } from '../behaviours.js';
+import { variantFreq, isVariant, fitOf } from '../noise.js';
 
 export const JOURNALS = [
   'Annals of Endless Zoology',
@@ -112,8 +113,10 @@ export function judgeClaims(st, sp, key, rec) {
   const B = BEHAVIOURS[key];
   const own = rec.obs.filter((o) => !o.src);
   const lines = [];
+  const v = variantFreq(sp), dna = new Set(st.journal[sp.id]?.dna?.inds || []);
+  const known = (o) => (o.ind != null && dna.has(o.ind) ? isVariant(sp, o.ind) : null);
   for (const p of openClaims(st, sp.id, key)) {
-    if (!consistent(B, p.claim, own)) {
+    if (v > 0 ? !fitOf(B, p.claim, own, v, known).ok : !consistent(B, p.claim, own)) {
       L.verdict[p.id] = 'refuted';
       lines.push(`Your data contradicts ${citeOf(p)} (${p.journal}, vol ${p.vol}, n=${p.n})! Their conclusion does not hold.`);
     } else if (rec.status === 'done' && equivalent(B, p.claim, ruleOf(sp, key))) {

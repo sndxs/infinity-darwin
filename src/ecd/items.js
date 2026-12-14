@@ -167,14 +167,30 @@ const GAME_Q = [
   ['When is a hypothesis ready for peer review?', 'After enough confirmed predictions from 2+ individuals', ['As soon as you propose it', 'After one confirmation', 'When the specimen falls asleep'], 'You need several confirmations, from at least two individuals.'],
   ['Which observations count as evidence for your hypothesis?', 'Only those made AFTER you proposed it', ['All your notes, old and new', 'Only the first one', 'Only DNA samples'], 'Evidence must be a prediction that could have failed.'],
   ['How do you collect DNA?', 'Choose SAMPLE in an encounter (needs a swab)', ['Talk to a resident', 'Read a book', 'Use BAIT twice'], 'Swab during an encounter, then sequence at a field station.'],
-  ['What happens when one prediction fails?', 'The hypothesis is refuted and you need a new one', ['Nothing, if most predictions worked', 'The specimen evolves', 'You lose all your notes'], 'One clear counterexample is enough to reject a hypothesis.'],
+  ['Near the first outpost, what happens when one prediction fails?', 'The hypothesis is refuted and you need a new one', ['Nothing, if most predictions worked', 'The specimen evolves', 'You lose all your notes'], 'One clear counterexample is enough to reject a hypothesis.'],
 ];
 function itemGAME(r) {
   const [q, a, w, ex] = r.pick(GAME_Q);
   return shuffleItem(r, q, a, w, 'GAME', ex);
 }
 
-const MAKERS = { EXP: itemEXP, EVI: itemEVI, HYP: itemHYP, REV: itemREV, SAMP: itemSAMP, EVO: itemEVO, GAME: itemGAME };
+// Reasoning with variation.
+function itemSTAT(r) {
+  const a = r.int(15, 19), n = 20, b = r.int(9, a - 4);
+  const Q = [
+    [`In a far lineage some individuals carry a variant. Your idea fits ${a} of ${n} notes; a rival fits ${b} of ${n}. What do you do?`,
+      `Keep the idea that fits ${a} of ${n} and keep testing it`, ['Drop both: each one has misses', 'Keep the rival', 'Stop: no idea can be tested here'],
+      'With variants, no idea fits every note. The best idea is the one that fits the most, and more data will tell.'],
+    ['How can you tell whether one individual of a far lineage carries the variant?', 'Take a DNA sample of it', ['Watch it once more', 'Offer it bait', 'Ask a resident'],
+      'Its DNA shows whether it carries the variant; its notes can then be set apart.'],
+    ['A typical individual (checked by DNA) does the opposite of what your idea predicts. What does that mean?', 'The idea is refuted: a variant cannot explain it', ['Nothing: it is just noise', 'The individual must be a variant', 'You need a bigger bait'],
+      'Variants explain misses only in variant individuals. A typical one that breaks the idea refutes it.'],
+  ];
+  const [q, ans, w, ex] = r.pick(Q);
+  return shuffleItem(r, q, ans, w, 'STAT', ex);
+}
+
+const MAKERS = { STAT: itemSTAT, EXP: itemEXP, EVI: itemEVI, HYP: itemHYP, REV: itemREV, SAMP: itemSAMP, EVO: itemEVO, GAME: itemGAME };
 
 // One item per construct, in random order.
 export function buildTest(seed) {

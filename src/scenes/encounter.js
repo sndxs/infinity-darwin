@@ -21,7 +21,8 @@ import { individualSprite, sizeScale, drawStimulus, drawForm } from '../sprites.
 import { ChoiceScene } from './dialog.js';
 import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
-import { evidence, logEvent, ensureEcd } from '../ecd/model.js';
+import { evidence, logEvent, ensureEcd, once } from '../ecd/model.js';
+import { variantFreq, isVariant, outcomeFor, allowedMiss, fitOf, noiseWord } from '../noise.js';
 
 const MENU = ['OBSERVE', 'TEST', 'SAMPLE', 'HYPOTHESIS', 'BAG', 'LEAVE'];
 const YES = '#2e9a46', NO = '#d04040';
@@ -96,6 +97,11 @@ export class EncounterScene {
     this.truth = ruleOf(sp, this.key);
     this.rec = behaviourRecord(this.entry, this.key);
     this.need = evidenceNeeded(sp, this.degree);
+    // individual variation: far lineages carry a variant; DNA tells who has it
+    this.v = variantFreq(sp);
+    this.indsNeeded = this.v > 0 ? 3 : INDIVIDUALS_NEEDED;
+    if (this.v > 0) this.need += Math.ceil(this.need * this.v * 3);
+    this.knownIds = new Set([...(this.entry.dna?.inds || []), ...(st.samples || []).filter((x) => x.sp === sp.id).map((x) => x.ind)]);
     this.label = this.B.label(sp);
     logEvent(st, `Met ${n > 1 ? `${n} ` : 'a '}${sp.name} (${this.label.toLowerCase()})`);
 
@@ -106,6 +112,10 @@ export class EncounterScene {
         ? [`The same ${sp.name} you tagged here before (plant #${tag}). Same individual: it does not grow your sample.`, `It is ${this.B.verb(sp)}...`]
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
       : [opts.lured ? `Your scent lure worked! A ${sp.name} comes out of the ${hab.name}.` : n > 1 ? `A group of ${n} wild ${sp.name} in the ${hab.name}! Each one looks a little different.` : `You found a wild ${sp.name} in the ${hab.name}!`, `It is ${this.B.verb(sp)}...`];
+    if (this.v > 0) {
+      intro.push(`In this far lineage ${noiseWord(this.v)} individuals carry a genetic VARIANT and do not follow the species' rule. One odd case proves little here: look at the proportions, and SAMPLE their DNA to tell variants from typical ones.`);
+      if (once(st, 'variants:first')) intro.push('(A DNA sample of an individual shows whether it carries the variant. Its notes are then set apart, and a typical individual that breaks your idea refutes it for good.)');
+    }
     if (this.techPatience) intro.push(`Your technology keeps it calm: patience +${this.techPatience}.`);
     if (this.illPatience) intro.push(`You feel ill, and it notices: patience -${this.illPatience}.`);
     const sick = this.group.filter((i) => i.sick).length;
@@ -231,7 +241,7 @@ export class EncounterScene {
   observe(input, kind) {
     const { B, sp } = this;
     const ind = this.ind;
-    const o = { i: clone(input), o: B.outcome(this.truth, input) };
+    const o = { i: clone(input), o: outcomeFor(B, this.truth, input, isVariant(sp, ind.id)), ind: ind.id };
     this.rec.obs.push(o);
     if (this.rec.obs.length > MAX_OBS) this.rec.obs.shift();
     this.shown = o;
@@ -261,13 +271,15 @@ export class EncounterScene {
       return [`New individual added to your sample: ${rec.inds.length}/${goal}.`];
     }
     if (!rec.hyp) return [];
+    const kv = this.known(o);
+    if (this.v > 0 && kv === true) return ['This individual carries the variant (you have its DNA), so this note is set apart from your evidence.'];
     const predicted = B.outcome(rec.hyp, o.i);
     if (predicted === o.o) {
       rec.conf++;
       if (!rec.inds.includes(ind.id)) rec.inds.push(ind.id);
       rec.encs = rec.encs || [];
       if (!rec.encs.includes(this.encId)) rec.encs.push(this.encId);
-      if (rec.status === 'open' && rec.conf >= this.need && rec.inds.length >= INDIVIDUALS_NEEDED) {
+      if (rec.status === 'open' && rec.conf >= this.need && rec.inds.length >= this.indsNeeded) {
         rec.status = 'claim';
         evidence(this.game.state, 'multi_session', rec.encs.length >= 2, `${rec.encs.length} encounter${rec.encs.length > 1 ? 's' : ''}`);
         logEvent(this.game.state, `Hypothesis ready for review: ${sp.name} ${this.label.toLowerCase()}`);
@@ -278,26 +290,45 @@ export class EncounterScene {
       if (rec.status === 'claim') return ['As predicted. (Ready for peer review.)'];
       const more = [];
       if (rec.conf < this.need) more.push(`${this.need - rec.conf} more`);
-      if (rec.inds.length < INDIVIDUALS_NEEDED) more.push('another individual');
-      return [`Prediction confirmed! Evidence ${Math.min(rec.conf, this.need)}/${this.need}, individuals ${rec.inds.length}/${INDIVIDUALS_NEEDED}. Still needed: ${more.join(' and ')}.`];
+      if (rec.inds.length < this.indsNeeded) more.push('another individual');
+      return [`Prediction confirmed! Evidence ${Math.min(rec.conf, this.need)}/${this.need}, individuals ${rec.inds.length}/${this.indsNeeded}. Still needed: ${more.join(' and ')}.`];
+    }
+    let why = null;
+    if (this.v > 0) {
+      rec.miss = (rec.miss || 0) + 1;
+      const n = rec.conf + rec.miss;
+      const said = `Your hypothesis predicted "${B.outText(sp, { i: o.i, o: predicted })}", but it did otherwise.`;
+      if (kv === false) why = [said, 'Its DNA shows this individual is TYPICAL, not a variant: the miss counts in full.'];
+      else if (rec.miss <= allowedMiss(n, this.v)) {
+        return [said, `In this lineage ${noiseWord(this.v)} individuals are variants, so one miss is not a refutation. Hits so far: ${rec.conf} of ${n}. A DNA sample would tell whether this one is a variant.`];
+      } else why = [said, `${rec.miss} misses in ${n} predictions: more than the variants can explain.`];
     }
     const hypText = B.ruleText(sp, rec.hyp);
-    rec.hyp = null; rec.conf = 0; rec.inds = []; rec.status = 'open';
+    rec.hyp = null; rec.conf = 0; rec.miss = 0; rec.inds = []; rec.status = 'open';
     rec.justRefuted = true;
     this.refutedHere = true;
     const st = this.game.state;
     logEvent(st, `Refuted: "${hypText}"`);
     st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 2;
     this.sfxLater = 'refute';
-    return [`Your hypothesis predicted "${B.outText(sp, { i: o.i, o: predicted })}", but that is not what happened!`,
+    return [...(why || [`Your hypothesis predicted "${B.outText(sp, { i: o.i, o: predicted })}", but that is not what happened!`]),
       `REFUTED: "${hypText}". A refutation is still knowledge. (+2 notes)`];
   }
 
   struck(i) {
     if (this.lensStruck.has(i)) return true;
     if (!this.autoStrike) return false;
-    return this.rec.obs.some((o) => this.B.outcome(this.candidates[i], o.i) !== o.o);
+    return !this.fit(this.candidates[i]).ok;
   }
+
+  // Variant status of a note's individual, if its DNA is known (true = variant).
+  known(o) {
+    if (this.v <= 0 || o.ind == null || !this.knownIds.has(o.ind)) return null;
+    return isVariant(this.sp, o.ind);
+  }
+  fit(rule) { return fitOf(this.B, rule, this.rec.obs, this.v, (o) => this.known(o)); }
+  // difficulty of statistical evidence grows with the variant frequency, without limit
+  statB() { return { b: 0.6 + 0.12 * (this.sp.tier - 5) }; }
 
   tired(kind) {
     if (kind === 'test' && this.freeTests > 0) return false;
@@ -331,11 +362,12 @@ export class EncounterScene {
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const seenBefore = rec.obs.some((o) => same(o.i, input));
     const sameInd = (this.testedHere || []).some((t) => same(t.i, input) && t.ind === this.ind.id);
-    if (sameInd || (seenBefore && !rec.hyp)) evidence(st, 'test_novel', false, 'repeated test');
+    if (this.v > 0 && seenBefore && !sameInd) evidence(st, 'stat_replicate', true, this.sp.name, this.statB());
+    else if (sameInd || (seenBefore && !rec.hyp)) evidence(st, 'test_novel', false, 'repeated test');
     else if (!seenBefore) evidence(st, 'test_novel', true);
     (this.testedHere = this.testedHere || []).push({ i: clone(input), ind: this.ind.id });
 
-    const live = this.candidates.filter((c) => consistent(B, c, rec.obs));
+    const live = this.candidates.filter((c) => this.fit(c).ok);
     if (!rec.hyp) {
       if (live.length >= 2) evidence(st, 'test_discrim', new Set(live.map((c) => B.outcome(c, input))).size > 1);
     } else {
@@ -403,10 +435,25 @@ export class EncounterScene {
     st.samples = st.samples || [];
     st.samples.push({ sp: this.sp.id, ind: ind.id });
     if (st.samples.length > 60) st.samples.shift();
+    const geno = [];
+    if (this.v > 0) {
+      this.knownIds.add(ind.id);
+      const variant = isVariant(this.sp, ind.id);
+      evidence(st, 'stat_genotype', true, this.sp.name, this.statB());
+      geno.push(variant ? 'Your field kit reads the key gene: this one carries the VARIANT. Its notes are set apart.' : 'Your field kit reads the key gene: this one is TYPICAL. Its notes count in full.');
+      if (variant && !this.entry.variantFound) {
+        this.entry.variantFound = true;
+        const evo = (st.evo ||= {});
+        evo.variants = (evo.variants || 0) + 1;
+        st.notes.Biology = (st.notes.Biology || 0) + 6 + this.sp.tier;
+        logEvent(st, `Discovered a genetic variant in ${this.sp.name}`);
+        geno.push(`DISCOVERY! A genetic variant in ${this.sp.name} explains why some individuals break the rule. (+${6 + this.sp.tier} Biology notes)`);
+      }
+    }
     if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
     audio.sfx('item');
     this.say(this.lowPatience([(this.plant ? `You snip a tiny leaf from the ${ind.sex === 'F' ? 'female' : 'male'}-flowered ${this.sp.name}.` : `You gently swab a few cells from the ${ind.sex === 'F' ? 'female' : 'male'} ${this.sp.name}.`),
-      this.brushSaved ? 'Your technology picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`, ...(ill ? [line.venomous ? `Ouch! It is venomous. ${ill}` : `Ouch! It stings. ${ill}`] : [])]));
+      this.brushSaved ? 'Your technology picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`, ...geno, ...(ill ? [line.venomous ? `Ouch! It is venomous. ${ill}` : `Ouch! It stings. ${ill}`] : [])]));
     this.brushSaved = false;
   }
 
@@ -414,15 +461,28 @@ export class EncounterScene {
     const { B, sp, rec } = this;
     const c = this.candidates[i];
     if (rec.hyp && sameRule(B, c, rec.hyp)) return this.say('That is already your working hypothesis. Go test it!');
-    const bad = rec.obs.find((o) => B.outcome(c, o.i) !== o.o);
+    const f = this.fit(c);
+    const bad = !f.ok && rec.obs.find((o) => this.known(o) !== true && B.outcome(c, o.i) !== o.o);
     const st = this.game.state;
     this.acts++;
     if (bad) {
       evidence(st, 'hyp_consistent', false);
       if (rec.justRefuted) evidence(st, 'revise', false);
+      if (this.v > 0) evidence(st, 'stat_bestfit', false, sp.name, this.statB());
       const [left, right] = B.obsText(sp, bad);
       audio.sfx('no');
+      if (this.v > 0) return this.say([`Wait... that idea misses ${f.miss} of your ${f.n} notes, for example ${left} -> ${right}.`, 'Variants explain a few misses, not that many.']);
       return this.say([`Wait... your own notes contradict that: ${left} -> ${right}.`, 'A good hypothesis must fit ALL of your observations.']);
+    }
+    if (this.v > 0) {
+      // with variants around, the best idea is the one that fits the most notes
+      // only a real choice counts: two or more ideas still compatible with the notes
+      const live = this.candidates.map((x) => this.fit(x)).filter((g) => g.ok);
+      if (live.length >= 2) {
+        const best = Math.max(...live.map((g) => (g.n ? g.hit / g.n : 1)));
+        evidence(st, 'stat_bestfit', (f.n ? f.hit / f.n : 1) >= best - 0.02, `${f.hit}/${f.n}`, this.statB());
+      }
+      evidence(st, 'stat_n', f.n >= 6, `${f.n} notes`);
     }
     const had = !!rec.hyp;
     evidence(st, 'hyp_consistent', true);
@@ -434,11 +494,11 @@ export class EncounterScene {
     }
     this.proposedHere = true;
     logEvent(st, `Proposed: "${B.ruleText(sp, c)}"`);
-    rec.hyp = c; rec.conf = 0; rec.inds = []; rec.status = 'open'; rec.encs = [];
+    rec.hyp = c; rec.conf = 0; rec.miss = 0; rec.inds = []; rec.status = 'open'; rec.encs = [];
     audio.sfx('confirm');
     this.say([
       `${had ? 'You drop your old idea. ' : ''}New working hypothesis: "${B.ruleText(sp, c)}".`,
-      `To establish it you need ${this.need} confirmed predictions from at least ${INDIVIDUALS_NEEDED} individuals.`,
+      `To establish it you need ${this.need} confirmed predictions from at least ${this.indsNeeded} individuals.`,
       'Only observations made AFTER proposing it count as evidence. Use TEST and OBSERVE!',
     ]);
   }
@@ -752,7 +812,8 @@ export class EncounterScene {
     rec.obs.slice(-3).forEach((o, k) => {
       const y = 48 + k * 8;
       const [l, r, good] = B.obsText(sp, o);
-      ui.text(l, 6, y, { size: 5 });
+      const kv = this.known(o);
+      ui.text(kv === true ? `${l} (VAR)` : l, 6, y, { size: 5, color: kv === true ? MUTED : INK });
       ui.text(r, 108, y, { size: 5, align: 'right', color: good ? YES : NO });
     });
     ui.rect(6, 73, 102, 0.5, MUTED);
@@ -764,7 +825,7 @@ export class EncounterScene {
     }
     else if (rec.status === 'claim') { status = 'READY FOR PEER REVIEW'; color = YES; detail = B.ruleText(sp, rec.hyp); }
     else if (rec.hyp) {
-      status = `HYP  evid ${Math.min(rec.conf, this.need)}/${this.need}  inds ${rec.inds.length}/${INDIVIDUALS_NEEDED}`;
+      status = `HYP  evid ${Math.min(rec.conf, this.need)}/${this.need}  inds ${rec.inds.length}/${this.indsNeeded}${this.v > 0 && rec.miss ? `  miss ${rec.miss}` : ''}`;
       detail = B.ruleText(sp, rec.hyp);
     } else { status = 'NO HYPOTHESIS YET'; color = MUTED; detail = 'Collect data, then pick one under HYPOTHESIS.'; }
     ui.text(status, 6, 76, { size: 5, color });
@@ -780,14 +841,15 @@ export class EncounterScene {
     recent.forEach((o, k) => {
       const col = k % 2, y = 11 + Math.floor(k / 2) * 7, x = 6 + col * 84;
       const [l, r, good] = B.obsText(sp, o);
-      ui.text(l, x, y, { size: 5 });
+      const kv = this.known(o);
+      ui.text(kv === true ? `${l} (VAR)` : l, x, y, { size: 5, color: kv === true ? MUTED : INK });
       ui.text(r, x + 78, y, { size: 5, align: 'right', color: good ? YES : NO });
     });
     ui.box(0, 48, 176, 96);
     ui.text('PICK A HYPOTHESIS  (A = propose, B = back)', 88, 53, { size: 5, align: 'center', color: MUTED });
     let y = 62;
     this.candidates.forEach((c, i) => {
-      const lines = ui.wrap(B.ruleText(sp, c), 148, 6);
+      const lines = ui.wrap(B.ruleText(sp, c), this.v > 0 ? 126 : 148, 6);
       const struck = this.struck(i);
       const mine = rec.hyp && sameRule(B, c, rec.hyp);
       lines.forEach((l, k) => {
@@ -795,6 +857,7 @@ export class EncounterScene {
         if (struck) ui.rect(16, y + k * 8 + 3, ui.measure(l, 6), 0.5, MUTED);
       });
       if (mine) ui.text('*', 170, y, { size: 6, align: 'right', color: '#3d7fd6' });
+      if (this.v > 0) { const f = this.fit(c); ui.text(`fits ${f.hit}/${f.n}`, 170, y + 7, { size: 4, align: 'right', color: MUTED }); }
       if (this.litTags.has(i)) ui.text(`[${this.litTags.get(i)}]`, 170, y + lines.length * 8 - 2, { size: 4, align: 'right', color: '#a06a10' });
       if (i === this.theoryIdx) ui.cursor(7, y);
       y += lines.length * 8 + 4;

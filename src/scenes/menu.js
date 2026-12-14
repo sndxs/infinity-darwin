@@ -18,6 +18,7 @@ import { LibraryScene } from './library.js';
 import { QuestLogScene } from './quests.js';
 import { newIssue, judgeClaims, getIssue } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
+import { variantFreq, isVariant } from '../noise.js';
 import { openFarms } from './farms.js';
 import { stewardNews } from '../gen/farming.js';
 
@@ -173,6 +174,7 @@ export function publishNotes(game, town) {
       } else lines.push(`${sp.name}: ${plural(fresh.length, 'more sample')} for the population study.`);
       add('Biology', pts);
       lines.push(`+${pts} Biology (genetics) points.`);
+      evolutionRewards(st, sp, e, first, bySp, lines, add);
       checkMonograph(st, sp, e, lines, add);
       lines.push(...stewardNews(st, sp));
     }
@@ -212,12 +214,14 @@ export function publishNotes(game, town) {
         rec.status = 'done';
         rec.hyp = truth;
         rec.paper = Math.max(0, tierFor(rec.inds.length));
-        const pts = paperPoints(sp, rec.paper);
+        const vf = variantFreq(sp);
+        const pts = Math.round(paperPoints(sp, rec.paper) * (1 + 3 * vf)); // a rule found through the noise is worth more
         add(sp.disc, pts);
         st.papers = (st.papers || 0) + 1;
         const prize = 15 + 5 * sp.tier;
         addMoney(st, prize);
         lines.push(`ACCEPTED! Paper published with a sample of n=${SAMPLE_TIERS[rec.paper]} individuals. +${pts} ${sp.disc} points and a ${prize} ${CURRENCY} prize.`);
+        if (vf > 0) lines.push(`You found the rule despite the variants (about ${Math.round(vf * 100)}% of individuals): a hard-won result, worth ${Math.round(3 * vf * 100)}% more.`);
         if (nextSample(rec)) lines.push(`Bigger samples make stronger papers: reach n=${nextSample(rec)} individuals for a follow-up paper.`);
         fanfare = true;
         if (!e.documented) {
@@ -273,6 +277,58 @@ export function publishNotes(game, town) {
   game.say(lines);
 }
 
+// Evolution discoveries when DNA is sequenced: links between relatives, whole
+// lineages across generations, and how common a variant is in a population.
+// The rewards grow with the generation and the length of the lineage, without limit.
+const POPGEN_N = [6, 12, 24, 48, 96];
+function evolutionRewards(st, sp, e, first, bySp, lines, add) {
+  const evo = (st.evo ||= {});
+  const seqd = (id) => !!st.journal[id]?.dna?.inds?.length || bySp.has(id);
+  if (first) {
+    const rel = [sp.tier > 0 ? getSpecies(st.seed, sp.family, sp.tier - 1) : null, getSpecies(st.seed, sp.family, sp.tier + 1)].filter((x) => x && seqd(x.id));
+    if (rel.length) {
+      evo.links = (evo.links || 0) + rel.length;
+      const prize = 15 + 5 * sp.tier;
+      addMoney(st, prize);
+      evidence(st, 'evo_link', true, sp.name, { b: 0.6 + 0.1 * sp.tier });
+      lines.push(`LINEAGE LINK! ${sp.name} and ${rel.map((x) => x.name).join(' and ')} are now joined in your tree of life. The Royal Society sends ${prize} ${CURRENCY}.`);
+    }
+    // the longest run of sequenced generations through this species
+    let lo = sp.tier, hi = sp.tier;
+    while (lo > 0 && seqd(getSpecies(st.seed, sp.family, lo - 1).id)) lo--;
+    while (seqd(getSpecies(st.seed, sp.family, hi + 1).id)) hi++;
+    const len = hi - lo + 1;
+    evo.chains ||= {};
+    if (len >= 3 && len > (evo.chains[sp.family] || 0)) {
+      evo.chains[sp.family] = len;
+      evo.longest = Math.max(evo.longest || 0, len);
+      const pts = 15 * len + 5 * hi, prize = 10 * len;
+      add('Biology', pts);
+      addMoney(st, prize);
+      st.papers = (st.papers || 0) + 1;
+      evidence(st, 'evo_chain', true, `${len} generations`, { b: 0.8 + 0.3 * len });
+      lines.push(`EVOLUTION PAPER: you traced the lineage of ${sp.name} across ${len} generations (gen ${lo} to ${hi}) with DNA! +${pts} Biology points and ${prize} ${CURRENCY}.`);
+      lines.push(`Sequence gen ${hi + 1}${lo > 0 ? ` or gen ${lo - 1}` : ''} to extend it: longer lineages make bigger papers.`);
+    }
+  }
+  // population genetics: how common is the variant here?
+  const v = variantFreq(sp), n = e.dna.inds.length;
+  const step = e.popgen ?? -1;
+  if (v > 0 && step + 1 < POPGEN_N.length && n >= POPGEN_N[step + 1]) {
+    let i = step;
+    while (i + 1 < POPGEN_N.length && n >= POPGEN_N[i + 1]) i++;
+    e.popgen = i;
+    const carriers = e.dna.inds.filter((id) => isVariant(sp, id)).length;
+    const pts = Math.round((20 + 6 * sp.tier) * (1 + 0.5 * i));
+    add('Biology', pts);
+    st.papers = (st.papers || 0) + 1;
+    evo.popgen = (evo.popgen || 0) + 1;
+    evidence(st, 'evo_popgen', true, `${sp.name} n=${n}`, { b: 1.2 + 0.15 * (sp.tier - 5) + 0.3 * i });
+    lines.push(`POPULATION GENETICS PAPER: ${carriers} of ${n} ${sp.name} carry the variant (about ${Math.round((100 * carriers) / n)}%). +${pts} Biology points.`);
+    if (i + 1 < POPGEN_N.length) lines.push(`With n=${POPGEN_N[i + 1]} sequenced individuals the estimate would be sharper, and the paper bigger.`);
+  }
+}
+
 // Every behaviour established and DNA sequenced: a complete monograph.
 function checkMonograph(st, sp, e, lines, add) {
   if (e.mono || !e.dna?.inds?.length) return;
@@ -309,6 +365,8 @@ export class CareerScene {
       const un = st.notes[disc] || 0;
       if (un) ui.text(`+${un} unpublished`, 8, y + 17, { size: 5, color: MUTED });
     });
+    const evo = st.evo || {};
+    ui.text(`EVOLUTION: ${evo.links || 0} links · lineage ${evo.longest || 0} gen · ${evo.variants || 0} variants · ${evo.popgen || 0} pop.gen`, 8, 122, { size: 5, color: '#2e7a4a' });
     const mr = medRank(st), med = st.medicine || { cured: 0 };
     const nextMed = MED_RANKS[mr + 1];
     ui.text(`MEDICINE: ${MED_RANKS[mr].name} · ${med.cured} cured${nextMed ? ` (next at ${nextMed.at})` : ''}`, 8, 129, { size: 5, color: '#b04030' });
