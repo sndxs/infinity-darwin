@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity Darwin · Learning Paths</title>
+  <meta name="description" content="The learning paths of Infinity Darwin: eight skills, eight levels from Novice to an open Frontier, and the game actions that count as evidence at each level.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { --paper: #f8f4e8; --card: #fffdf6; --ink: #1d2b26; --muted: #7a766c; --line: #e2dccb; --accent: #a06a10; --warn: #b04030; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+    header { padding-top: 28px; }
+    h1 { margin: 0; font-size: 26px; }
+    header p, .lead { color: var(--muted); max-width: 90ch; }
+    a { color: var(--accent); }
+    nav { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; flex-wrap: wrap; gap: 6px 14px; padding-top: 10px; padding-bottom: 10px; align-items: center; font-size: 13px; }
+    nav .you { margin-left: auto; color: var(--muted); font-size: 12px; }
+    h2 { font-size: 18px; margin: 38px 0 6px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+    h2 small { color: var(--muted); font-weight: normal; font-size: 12px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin-top: 10px; }
+    svg { display: block; width: 100%; height: auto; font-family: inherit; }
+    svg text { fill: var(--ink); }
+    svg .muted { fill: var(--muted); }
+    .marker { cursor: help; }
+    .marker:hover { stroke: var(--ink); stroke-width: 1.5; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: normal; font-size: 12px; }
+    td.lvl { white-space: nowrap; font-weight: bold; }
+    tr.here td { background: #eef6e8; }
+    tr.beyond td { color: var(--muted); }
+    .pill { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 10px; background: #efe9d8; }
+    .pill.open { background: #dff0dc; color: #2e7a3a; }
+    .pill.cap { background: #f6dcd6; color: var(--warn); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .legend span { display: inline-flex; gap: 6px; align-items: center; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 900px) { .cols { grid-template-columns: 1fr; } }
+    details summary { cursor: pointer; color: var(--muted); font-size: 12px; margin-top: 8px; }
+    footer { margin: 40px auto; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Learning Paths</h1>
+    <p>How <a href="./">Infinity Darwin</a> follows a player's growth as a scientist. Eight skills, each with eight levels: four from
+      school to university (Novice to Expert), three research levels (Researcher, Doctor, Luminary) and an open <b>Frontier</b> whose
+      rating has no upper limit. Every action in the game that counts as evidence sits on the path at its <b>difficulty</b>: doing it
+      well is what a player at that level does. See also the <a href="atlas.html">Species Atlas</a> and the <a href="techs.html">Tech Catalogue</a>.</p>
+  </header>
+  <nav><div class="wrap" id="nav"></div></nav>
+  <main class="wrap" id="out"></main>
+  <footer class="wrap">Generated from the game's own assessment model (src/ecd/model.js and src/ecd/paths.js), so this page always matches the game.
+    If you have a saved game in this browser, your own position is drawn on every path.</footer>
+  <script type="module" src="src/pathspage.js"></script>
+</body>
+</html>

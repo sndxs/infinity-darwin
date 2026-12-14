@@ -8,6 +8,10 @@
 **Tech Catalogue: https://sndxs.github.io/infinity-darwin/techs.html**: every tech line and its items, essence
 mixtures, medicines, diseases and the medical career.
 
+**Learning Paths: https://sndxs.github.io/infinity-darwin/paths.html**: the eight skills the game assesses, their
+eight levels (Novice to an open Frontier), and every game action placed on the path at its difficulty. With a saved
+game in the same browser, it also shows where you are on each path.
+
 A Game Boy-style exploration RPG about **how science works**. You are a field researcher in a
 world that never ends. You document species and plants by finding the hidden rules behind their
 behaviour: you propose hypotheses, design experiments, collect samples, publish papers and earn degrees.
@@ -91,6 +95,9 @@ server also works. To play a specific world, use `?seed=anything`.
   worth more. Sequencing pays off: LINEAGE LINKS between relatives earn prizes, three or more generations in a
   row make an EVOLUTION PAPER (longer lineages, bigger papers), and 6, 12, 24... sequenced individuals of a
   variable species make POPULATION GENETICS PAPERS. The career screen tracks all of it.
+- **The tree of life**: at any field station, ask the scientist for the TREE OF LIFE: every family you have met,
+  generation by generation, with DNA-confirmed links between sequenced relatives.
+- **Feedback from anywhere**: FEEDBACK is on the title screen and in the in-game START menu.
 - **An open-ended skills profile**: eight levels per skill (Novice to Expert, then Researcher, Doctor, Luminary
   and Frontier) plus a rating with no upper limit. Research levels need 12+ pieces of evidence and success in
   hard contexts (far lineages); achievements that cannot fail are logged but do not raise the level.

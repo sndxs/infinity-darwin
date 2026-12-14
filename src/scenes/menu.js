@@ -15,6 +15,7 @@ import { fx as techFx, recipeById } from '../gen/gadgets.js';
 import { RECIPES } from '../gen/techdata.js';
 import { cureStatus, activeStatuses, STATUSES, MED_RANKS, medRank } from '../gen/medicine.js';
 import { LibraryScene } from './library.js';
+import { FeedbackScene } from './feedback.js';
 import { QuestLogScene } from './quests.js';
 import { newIssue, judgeClaims, getIssue } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
@@ -24,14 +25,14 @@ import { stewardNews } from '../gen/farming.js';
 
 export function openStartMenu(game) {
   const beacon = techFx(game.state).beacon && game.state.lastStation;
-  const keys = ['journal', 'library', 'quests', 'career', 'bag', 'farms', 'map', ...(beacon ? ['return'] : []), 'save'];
+  const keys = ['journal', 'library', 'quests', 'career', 'bag', 'farms', 'map', ...(beacon ? ['return'] : []), 'save', 'feedback'];
   game.push(new ChoiceScene(game, {
-    x: 100, y: 4, w: 72, size: 7, lineH: 12,
+    x: 100, y: 4, w: 72, size: 7, lineH: keys.length > 9 ? 11 : 12,
     options: [...keys.map((k) => k.toUpperCase()), 'EXIT'],
     onSelect: (i) => {
       const opt = keys[i];
       if (opt === 'return') { returnToStation(game); return; }
-      if (opt && opt !== 'bag' && opt !== 'save') toolUsed(game.state, opt);
+      if (opt && opt !== 'bag' && opt !== 'save' && opt !== 'feedback') toolUsed(game.state, opt);
       if (opt === 'journal') game.push(new JournalScene(game));
       else if (opt === 'library') game.push(new LibraryScene(game));
       else if (opt === 'quests') game.push(new QuestLogScene(game));
@@ -39,6 +40,7 @@ export function openStartMenu(game) {
       else if (opt === 'bag') openBag(game);
       else if (opt === 'farms') openFarms(game);
       else if (opt === 'map') game.push(new MapScene(game));
+      else if (opt === 'feedback') { const p = game.state.player; game.push(new FeedbackScene(game, { where: `In game (${p.x}, ${p.y})` })); }
       else if (opt === 'save') game.say(saveGame(game.state) ? 'Your journey has been saved.' : 'Saving failed!');
     },
   }));

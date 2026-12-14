@@ -21,8 +21,8 @@
 // Frontier, an open band. Alongside the levels, every construct keeps a RATING
 // on the same theta scale that has no upper limit (see ratingOf).
 export const LEVELS = ['Novice', 'Developing', 'Proficient', 'Expert', 'Researcher', 'Doctor', 'Luminary', 'Frontier'];
-const THETA = [-1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5];
-const PRIOR = [0.33, 0.33, 0.18, 0.09, 0.04, 0.02, 0.007, 0.003];
+export const THETA = [-1.5, -0.5, 0.5, 1.5, 2.5, 3.5, 4.5, 5.5];
+export const PRIOR = [0.33, 0.33, 0.18, 0.09, 0.04, 0.02, 0.007, 0.003];
 const NL = LEVELS.length;
 const DECAY = 0.985; // older evidence slowly weighs less, so the profile can show growth
 const LOG_MAX = 250;

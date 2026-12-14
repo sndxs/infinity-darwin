@@ -8,6 +8,7 @@ import { characterSprite } from '../sprites.js';
 import { buildInterior } from '../gen/interiors.js';
 import { npcLines } from '../gen/dialogue.js';
 import { openStartMenu, publishNotes } from './menu.js';
+import { TreeScene } from './tree.js';
 import { audio } from '../audio.js';
 import { openAssessment, ProfileScene } from './assessment.js';
 import { ChoiceScene } from './dialog.js';
@@ -108,10 +109,11 @@ export class InteriorScene {
         const g = this.game;
         const menu = () => g.push(new ChoiceScene(g, {
           x: 60, y: 4, w: 112, size: 7, lineH: 13,
-          options: ['PUBLISH', 'APPLY FOR FUNDS', 'BYE'],
+          options: ['PUBLISH', 'TREE OF LIFE', 'APPLY FOR FUNDS', 'BYE'],
           onSelect: (i) => {
             if (i === 0) g.say(['Let me run your DNA samples and send your hypotheses to peer review.'], () => publishNotes(g, this.town));
-            if (i === 1) g.say(['Funders support good research plans. Pick a funder and talk to their officer about your proposal.'], () => openFunding(g));
+            if (i === 1) g.push(new TreeScene(g));
+            if (i === 2) g.say(['Funders support good research plans. Pick a funder and talk to their officer about your proposal.'], () => openFunding(g));
           },
         }));
         g.say(['Hello, researcher! How can the station help you today?'], menu);
