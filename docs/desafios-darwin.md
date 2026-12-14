@@ -416,3 +416,5 @@ Además de las del [mapa de constructos](mapa-constructos.md):
 
 Como en el mapa, las referencias se citaron de memoria: conviene verificar
 códigos y años antes de usarlas en un documento formal.
+
+Para lo que viene después de N4 (niveles de magíster, doctorado y una escala sin techo), ver [techo-doctorado.md](techo-doctorado.md).

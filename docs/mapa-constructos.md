@@ -402,3 +402,5 @@ Krajcik, 2006).
 - Smith, C. L., Wiser, M., Anderson, C. W., & Krajcik, J. (2006). Implications of research on children's learning for standards and assessment: A proposed learning progression for matter and the atomic-molecular theory. *Measurement: Interdisciplinary Research and Perspectives, 4*(1–2), 1–98.
 
 Para la progresión del juego (juego libre y desafíos periódicos de Darwin) y las mecánicas que cierran sus brechas, ver [desafios-darwin.md](desafios-darwin.md).
+
+Para lo que viene después de N4 (niveles de magíster, doctorado y una escala sin techo), ver [techo-doctorado.md](techo-doctorado.md).
