@@ -1,4 +1,4 @@
-import { GAME_TITLE } from '../config.js';
+import { GAME_TITLE, GAME_VERSION } from '../config.js';
 import { World } from '../world.js';
 import { drawTiles } from '../render.js';
 import { hasSave } from '../save.js';
@@ -61,6 +61,7 @@ export class TitleScene {
     ui.box(12, 14, 152, 46);
     ui.text(GAME_TITLE, 88, 22, { size: 13, align: 'center' });
     ui.text('a field guide to an endless world', 88, 42, { size: 6, align: 'center', color: MUTED });
+    ui.text(GAME_VERSION, 88, 50, { size: 5, align: 'center', color: '#2a6e9a' });
     const h = this.options.length * 11 + 8;
     ui.box(48, 140 - h - 2, 80, h);
     this.options.forEach((o, i) => ui.text(o, 62, 140 - h + 4 + i * 11, { size: 7 }));

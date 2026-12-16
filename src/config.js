@@ -1,5 +1,8 @@
 // Global constants. Change GAME_TITLE freely — it is only a working title.
 export const GAME_TITLE = 'INFINITY DARWIN';
+// Branch v3-oceana: seas, ports, ship voyages and islands. It keeps its own
+// saves, so players of the current version are not affected.
+export const GAME_VERSION = 'v3 OCEANA';
 
 export const TILE = 16;            // pixels per tile
 export const VIEW_W = 11;          // tiles visible horizontally
@@ -14,7 +17,7 @@ export const REGION = 64;  // tiles per region side (each region has one road no
 // server (needs API credentials, see README).
 export const OFFICER_MODE = 'scripted';
 
-export const SAVE_KEY = 'infinity-darwin-save-v1';
+export const SAVE_KEY = 'infinity-darwin-save-v3-oceana';
 
 export const STEP_TIME = 0.22; // seconds per tile when walking
 export const RUN_TIME = 0.12;  // seconds per tile when running (hold Shift)

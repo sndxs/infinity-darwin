@@ -2,7 +2,7 @@
 // Ctrl+Enter sends it privately to the creator's Google Form (no account
 // needed). Ctrl+G opens a pre-filled public GitHub issue instead.
 // A copy is also kept on this device.
-import { FEEDBACK_REPO, FEEDBACK_FORM, GAME_TITLE } from '../config.js';
+import { FEEDBACK_REPO, FEEDBACK_FORM, GAME_TITLE, GAME_VERSION } from '../config.js';
 import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
 
@@ -53,7 +53,7 @@ export class FeedbackScene {
       all.push({ at: new Date().toISOString(), kind, text });
       localStorage.setItem(LOCAL_KEY, JSON.stringify(all.slice(-50)));
     } catch { /* storage full or blocked */ }
-    const meta = `\n\n---\nGame: ${GAME_TITLE}${this.context.where ? ` | Where: ${this.context.where}` : ''}`;
+    const meta = `\n\n---\nGame: ${GAME_TITLE} ${GAME_VERSION}${this.context.where ? ` | Where: ${this.context.where}` : ''}`;
     return { kind, text, meta };
   }
 
