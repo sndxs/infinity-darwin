@@ -455,8 +455,11 @@ export function wildSpecies(seed, x, y, habitat, origin, r, rare = 0) {
   const list = regionSpecies(seed, x, y, habitat, origin);
   const dom = dominantIndex(seed, x, y, habitat);
   if (rare && r.next() < rare) { const others = list.filter((_, i) => i !== dom); return others[r.int(0, others.length - 1)]; }
-  const roll = r.next() * (list.length + 2);
-  return roll < 3 ? list[dom] : list[Math.floor(roll - 3) % list.length];
+  // the region's dominant species turns up 40% of the time; the rest share
+  // the other 60% equally (each discipline averages 25% across regions)
+  if (r.next() < 0.4) return list[dom];
+  const others = list.filter((_, i) => i !== dom);
+  return others[r.int(0, others.length - 1)];
 }
 
 // FOCUS: species you chose in the journal. When some are set, only they
