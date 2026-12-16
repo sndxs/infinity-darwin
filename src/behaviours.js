@@ -9,6 +9,7 @@
 // predictions on at least two individuals, and then passes peer review.
 import { RNG, hash32 } from './rng.js';
 import { CHEMISTRY } from './disciplines/chemistry.js';
+import { PHYSICS } from './disciplines/physics.js';
 import {
   ALL_STIMULI, COLORS, DISC_INFO, MAX_N, describeStimulus,
   makeRule as makeFeedRule, ruleText as feedRuleText, signature as feedSig, testRule,
@@ -293,7 +294,7 @@ const EXTRA = ['court', 'hunt', 'habitat'];
 
 // Each discipline can have its own puzzle for a behaviour (see
 // docs/puzles-por-disciplina.md). Plants keep the plant puzzles.
-const BY_DISC = { Chemistry: CHEMISTRY };
+const BY_DISC = { Chemistry: CHEMISTRY, Physics: PHYSICS };
 export function behaviourFor(sp, key) {
   return (sp.kind !== 'plant' && BY_DISC[sp.disc]?.[key]) || BEHAVIOURS[key];
 }
@@ -355,7 +356,10 @@ export function buildCandidates(B, sp, truth, known, r, count = 4, include = nul
   if (include && !seen.has(B.sig(include))) { out.push(include); seen.add(B.sig(include)); }
   for (let i = 0; i < 500 && out.length < count; i++) {
     const tier = Math.max(0, sp.tier - 1 + r.int(0, 2) + (i > 250 ? 2 : 0));
-    const d = B.makeRule(r, sp, tier);
+    // some disciplines add rivals that fit the notes but break what the
+    // science knows (a bounce higher than the drop): knowledge rules them out
+    const d = B.wrongRule && i % 4 === 0 && !out.some((c) => c.wrong) ? B.wrongRule(r, sp, known) : B.makeRule(r, sp, tier);
+    if (!d) continue;
     const s = B.sig(d);
     if (seen.has(s) || !consistent(B, d, known)) continue;
     seen.add(s);

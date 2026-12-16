@@ -116,5 +116,23 @@ refutó "Absorbs acids" con NH3 y MgSO4 y estableció dos reglas
 publicaron en la estación. Las revistas generan artículos de Química con los
 datos nuevos. No hubo errores.
 
+**Física: hecha** (`src/disciplines/physics.js`).
+
+- **Absorber luz:** color (frecuencia, de rojo a ultravioleta) y brillo. Las reglas son el umbral fotoeléctrico (la frecuencia importa, el brillo no), una banda de resonancia, o umbral más brillo mínimo.
+- **Rebotar:** altura de caída → altura de rebote: una fracción fija (coeficiente de restitución), una pérdida fija de energía o un choque perfectamente elástico.
+- **Flotar:** densidad del agua salada (1.00–1.22 g/mL); flota si el líquido es al menos tan denso como su cuerpo.
+- **Cortejo:** llamadas con frecuencia, amplitud y tempo; la regla típica es la resonancia con su propia frecuencia.
+
+Además, Física trae **hipótesis rivales que violan una ley** y que encajan con
+las notas: "cualquier luz lo bastante brillante sirve" (la idea clásica), "la luz
+más roja tiene más energía", un rebote que supera la altura de caída, o "el
+líquido denso lo hunde". Quien sabe física las descarta sin gastar pruebas
+(`wrongRule` en cada comportamiento; `buildCandidates` agrega como máximo una).
+
+**Probado (Física):** con FOCUS en Papis, el autopiloto estableció
+"Chooses the call closest to its own frequency, f2 (resonance)" y
+"Absorbs light from yellow up" y las publicó. No hubo errores. En 768 listas de
+hipótesis, 289 incluían una rival que viola una ley.
+
 **Pendiente:** los desafíos de Darwin y la prueba corta de la estación de
 evaluación siguen con la alimentación genérica (paso 5 del orden propuesto).
