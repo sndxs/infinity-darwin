@@ -257,6 +257,10 @@ export function publishNotes(game, town) {
     lines.push(`You published ${n} points of ${disc} field notes.`);
   }
   if (lines.length === 1) lines.push('Nothing to analyse or review yet. Bring DNA samples and well-tested hypotheses!');
+  // little left to discover among the species you know: point outward
+  const met = Object.keys(st.journal).map((id) => [speciesById(st.seed, id), st.journal[id]]);
+  const left = met.reduce((n, [sp, e]) => n + speciesBehaviours(sp).filter((k) => e.beh?.[k]?.status !== 'done').length, 0);
+  if (met.length >= 2 && left <= 1) lines.push('You know the species you have met almost completely. New species, with bigger papers and prizes, live in other habitats and near other towns (M opens the map).');
 
   for (const disc of DISCIPLINES) {
     const after = degreeIndex(st.published[disc] || 0);

@@ -134,10 +134,11 @@ export class EncounterScene {
       this.seedObs.push(this.shown);
     }
     if (this.rec.status === 'done') {
-      intro.push(`You already established this ${this.label.toLowerCase()} behaviour: "${this.B.ruleText(sp, this.truth)}".`);
-      const goal = nextSample(this.rec);
-      if (goal && this.rec.inds.length >= goal) intro.push(`Your n=${goal} follow-up paper is ready: take it to a FIELD STATION.`);
-      else if (goal) intro.push(`Observe more individuals to grow your sample for a follow-up paper (${this.rec.inds.length}/${goal}).`);
+      // one message: the rule you know, and (unless the observation just said it) the sample size
+      const goal = nextSample(this.rec), told = intro.some((m) => /New individual|Sample size/.test(m));
+      const known = `Already established: "${this.B.ruleText(sp, this.truth)}".`;
+      if (goal && this.rec.inds.length >= goal) intro.push(told ? known : `${known} Your n=${goal} follow-up paper is ready for ${this.stationHint()}.`);
+      else intro.push(goal && !told ? `${known} Every new individual grows your sample (${this.rec.inds.length}/${goal}).` : known);
     }
     else if (this.rec.status === 'claim') intro.push(`Your hypothesis "${this.B.ruleText(sp, this.rec.hyp)}" is ready: take it to ${this.stationHint()}.`);
     else if (this.rec.hyp) intro.push(`Your working hypothesis: "${this.B.ruleText(sp, this.rec.hyp)}". Test it!`);

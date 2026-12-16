@@ -164,3 +164,53 @@ Todo el ciclo funciona de punta a punta.
 alcanzan para el primer título (B.Sc., 60 puntos). Con la estrategia ideal se
 avanza muy rápido. Puede estar bien para el inicio, pero conviene mirarlo con
 datos de jugadores reales.
+
+## Cuarta prueba: todos los edificios y una estrategia de dinero
+
+El autopiloto ahora es un archivo del proyecto: `tools/autopilot.js` (una
+herramienta de desarrollo; el juego no la carga). Se usa desde la consola con
+el servidor local:
+
+```js
+const A = await import('/tools/autopilot.js');
+await A.newGame(4242);
+A.run({ cycles: 4 });   // campo → recorrido por el pueblo, repetido
+A.report();
+```
+
+**Cada ciclo:** campo (hasta 2 reglas listas u 8 encuentros) y después un
+recorrido por el pueblo más cercano:
+
+- **Estación de campo:** secuenciar ADN y publicar. Aquí se gana casi todo el dinero.
+- **Mercado:** vende lo que sobra y compra hisopos.
+- **Laboratorio de biotecnología:** construye si una familia está lista; si no, pregunta qué falta.
+- **Solo la primera vez:** estación de evaluación (perfil), estación de tren, tablón de anuncios (toma una aventura) y dos casas (regalos).
+
+**Estrategia de dinero:** el dinero sale sobre todo de publicar en la
+estación: 15 a 20 cr por artículo y por réplica, más premios por linajes. Al
+principio el autopiloto compraba hisopos hasta tener 8, y se gastó todo. Ahora
+compra solo los que hacen falta (especies vistas sin ADN + 2 de reserva) y
+guarda 25 cr para construir.
+
+**Resultado (4 ciclos, 9,5 min, 32 encuentros):**
+
+- 8 artículos, 2 tecnologías construidas y 7 hisopos comprados.
+- Ingresos por visita a la estación: 105, 30, 35 y 15 cr. Bajan porque cerca de Rookport solo hay 3 especies.
+- Los hisopos siguen siendo el cuello de botella: en 18 de 32 encuentros no quedaba ninguno.
+- Visitas a edificios sin errores. La estación de tren, la de evaluación y el tablón respondieron bien. Una casa dio un regalo.
+
+**Fricciones nuevas y arreglos:**
+
+| Fricción | Arreglo |
+|---|---|
+| El mercado ("SELL SPARES") compraba las PIEZAS repetidas, justo las que el laboratorio pide (2 por familia), sin avisar. Después no se podía construir nada | Las piezas se quedan contigo hasta completar la línea tecnológica de esa familia; el coleccionista solo compra esencias repetidas y piezas que ya no sirven. Lo explica si no hay nada que vender. Con esto el autopiloto pudo construir |
+| Volver a encontrar una especie ya estudiada mostraba 3 mensajes casi iguales ("New individual... 6/8", "You already established...", "Observe more individuals... 6/8") | Un solo mensaje: `Already established: "..."` y el tamaño de la muestra solo si no se acaba de decir |
+| El laboratorio decía "pattern feathers from 1 generations of the family" aunque eso solo importa en el nivel 3 | Solo se pide más de una generación cuando hace falta |
+| Cerca del pueblo inicial hay 3 especies. Al agotarlas, las ganancias caen y nada invita a explorar | Cuando casi no queda nada por descubrir de las especies conocidas, la estación lo dice y sugiere otros hábitats y pueblos (mapa con M) |
+
+**Para pensar (no cambiado):** los hisopos casi no se pagan solos: comprar uno
+cuesta 15 cr y una muestra extra da pocos puntos y nada de dinero. Sirven para
+la primera secuenciación de cada especie (puntos grandes, evidencia de
+evolución, monografías). Es coherente con el aprendizaje: muestrear con un
+propósito. Pero conviene que el jugador lo entienda, por ejemplo con una pista
+en el mercado o en la estación.

@@ -4,7 +4,7 @@ import { audio } from '../audio.js';
 import { evidence } from '../ecd/model.js';
 import { speciesById, regionSpecies, dominantIndex, HABITATS, HAB_LIST } from '../species.js';
 import { newIssue, getIssue } from '../gen/literature.js';
-import { marketDemand, salePrice, productName, lineOf, familyName } from '../gen/gadgets.js';
+import { marketDemand, salePrice, productName, lineOf, familyName, techLevel, MAX_LEVEL } from '../gen/gadgets.js';
 import { RECIPES } from '../gen/techdata.js';
 import { activeStatuses, cureStatus, STATUSES, DISEASES } from '../gen/medicine.js';
 import { ListScene, wrapTo } from './biotech.js';
@@ -26,12 +26,14 @@ export function moneyBox(ui, st, x = 4, y = 4) {
   ui.text(t, x + 7, y + 5, { size: 7, color: '#a06a10' });
 }
 
-// Remnants you hold more than once can be sold to collectors.
+// Remnants you hold more than once can be sold to collectors. PARTS of a
+// family whose tech line is not finished stay: the BIOTECH LAB needs them.
 function spareRemnants(st) {
   const out = [];
   for (const [id, list] of Object.entries(st.remnants || {})) {
+    const fam = speciesById(st.seed, id).family, keepParts = techLevel(st, fam) < MAX_LEVEL;
     const seen = new Set();
-    list.forEach((k, i) => { if (seen.has(k)) out.push({ id, i, kind: k }); else seen.add(k); });
+    list.forEach((k, i) => { if (seen.has(k) && !(k === 'part' && keepParts)) out.push({ id, i, kind: k }); else seen.add(k); });
   }
   return out;
 }
@@ -140,7 +142,7 @@ export function openMarket(game, town) {
   };
   const sell = () => {
     const spare = spareRemnants(st);
-    if (!spare.length) { game.say('The collector only buys duplicates: remnants you already have from that species.', menu); return; }
+    if (!spare.length) { game.say(['The collector only buys duplicates: remnants you already have from that species.', 'PARTS stay with you until that family\'s tech line is complete: the BIOTECH LAB needs them.'], menu); return; }
     const total = spare.length * REMNANT_PRICE;
     game.say([`A collector offers ${REMNANT_PRICE} ${CURRENCY} each for your ${spare.length} spare remnant${spare.length > 1 ? 's' : ''}.`, `Sold! +${total} ${CURRENCY}. (You keep one of each for your collection.)`], () => {
       for (const s of spare.sort((a, b) => b.i - a.i)) st.remnants[s.id].splice(s.i, 1);
