@@ -18,11 +18,12 @@ export function buildTown(seed, node, r) {
   const town = {
     rx: node.rx, ry: node.ry, x, y,
     name: townName(r), tagline: r.pick(TAGLINES),
-    bounds: { x0: x - 13, y0: y - 7, x1: x + 13, y1: y + 6 },
   };
   // The four inner slots are the original layout; the outer four were added
   // later for markets and railway stations (and more houses).
-  const slots = [[-7, -5], [3, -5], [-7, 2], [3, 2], [-12, -5], [8, -5], [-12, 2], [8, 2]];
+  const slots = townSlots(seed, node);
+  const { W, H0, H1 } = node.townBox;
+  town.bounds = { x0: x - W, y0: y - H0, x1: x + W, y1: y + H1 };
   const lab = r.int(0, 3);
   town.buildings = slots.map(([dx, dy], i) => ({
     x: x + dx, y: y + dy, lab: i === lab, door: { x: x + dx + 1, y: y + dy + 2 },
@@ -59,6 +60,7 @@ export function buildTown(seed, node, r) {
   for (let i = 0; i < 8; i++) town.flowers.add(`${r.int(x - 8, x + 8)},${r.int(y - 6, y + 5)}`);
   for (let i = 0; i < 6; i++) town.flowers.add(`${tr.int(x - 12, x + 12)},${tr.int(y - 6, y + 5)}`);
 
+  town.style = townStyle(seed, node);
   town.npcDefs = [];
   const want = r.int(2, 4);
   for (let tries = 0; tries < 60 && town.npcDefs.length < want; tries++) {
@@ -70,6 +72,28 @@ export function buildTown(seed, node, r) {
     town.npcDefs.push({ x: nx, y: ny, pal: randomPal(r), lineSeed: r.int(0, 1e9) });
   }
   return town;
+}
+
+// v3: every town has its own layout. Each building keeps to a column (inner or
+// outer, left or right) and a row (above or below the main street), but its
+// exact place shifts, so no two towns look alike. Constraints keep every door
+// reachable: an outer building never sits higher than its inner neighbour.
+function townSlots(seed, node) {
+  const r = new RNG(hash32(seed, node.rx, node.ry, 5151));
+  const W = r.int(13, 16), H0 = r.int(7, 9), H1 = r.int(6, 8); // the town's size varies too
+  node.townBox = { W, H0, H1 };
+  const top = () => r.int(-(H0 - 1), -5), bot = () => r.int(1, H1 - 4); // row y-1 stays free for the sign and board
+  const oL = r.int(-(W - 1), -(W - 1) + 2), iL = r.int(Math.max(oL + 5, -9), -5);
+  const oR = r.int(W - 6, W - 4), iR = r.int(2, Math.min(6, oR - 5));
+  const tL = top(), tR = top(), bL = bot(), bR = bot();
+  return [[iL, tL], [iR, tR], [iL, bL], [iR, bR],
+    [oL, r.int(tL, -5)], [oR, r.int(tR, -5)], [oL, r.int(bL, H1 - 4)], [oR, r.int(bR, H1 - 4)]];
+}
+
+// Decoration: a plaza, a park or an orchard in the empty ground of the town.
+function townStyle(seed, node) {
+  const r = new RNG(hash32(seed, node.rx, node.ry, 5252));
+  return { kind: r.pick(['plaza', 'park', 'orchard', 'plain']), salt: r.int(0, 1e6) };
 }
 
 export function townTile(town, x, y, cur) {
@@ -92,6 +116,16 @@ export function townTile(town, x, y, cur) {
     if (y === bd.door.y + 1 && x >= Math.min(bd.door.x, town.x) && x <= Math.max(bd.door.x, town.x)) return T.PATH;
   }
   if (town.flowers.has(`${x},${y}`)) return T.FLOWER;
+  const st = town.style || (town.style = townStyle(0, town));
+  const dx = x - town.x, dy = y - town.y;
+  // keep a free ring around buildings and doors so nothing gets walled in
+  const nearB = town.buildings.some((bd) => x >= bd.x - 1 && x <= bd.x + 4 && y >= bd.y - 1 && y <= bd.y + 4);
+  if (st.kind === 'plaza' && !nearB && Math.abs(dx) <= 4 && Math.abs(dy) <= 3) return (dx + dy) % 2 ? T.PATH : T.DIRT;
+  if (!nearB && Math.abs(dx) > 1 && Math.abs(dy) > 1) {
+    const h = hash32(st.salt, x, y) % 100;
+    if (st.kind === 'park' && h < 14) return T.TREE;
+    if (st.kind === 'orchard' && (x + y) % 3 === 0 && x % 2 === 0) return T.TREE;
+  }
   return T.GRASS;
 }
 

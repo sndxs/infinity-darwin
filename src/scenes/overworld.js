@@ -21,13 +21,17 @@ import { audio } from '../audio.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 import { openStartMenu, toolUsed } from './menu.js';
 import { MapScene } from './map.js';
+import { UnderwaterScene } from './underwater.js';
+import { isOcean, continentAt } from '../gen/geo.js';
+import { surpriseTick, surpriseMod } from '../gen/surprises.js';
 
 import { playerPal } from '../avatar.js';
 import { openBoard } from './quests.js';
 import { questEvent, questState } from '../gen/quests.js';
 const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
 // Encounter tiles: each habitat has its own.
-export const HAB_TILE = { [T.TALL]: 'grass', [T.FERN]: 'forest', [T.SCRUB]: 'desert', [T.WATER]: 'water' };
+export const HAB_TILE = { [T.TALL]: 'grass', [T.FERN]: 'forest', [T.SCRUB]: 'desert', [T.WATER]: 'water',
+  [T.SNOWBUSH]: 'snow', [T.REEDS]: 'swamp', [T.JUNGLE]: 'jungle', [T.DRYGRASS]: 'grass', [T.KELP]: 'reef' };
 const COVER = new Set([T.TALL, T.FERN, T.SCRUB]);
 const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'TESTING' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : '');
 
@@ -86,6 +90,7 @@ export class OverworldScene {
     this.time += dt;
     this.npcs = this.npcsNear();
     darwinTick(this);
+    surpriseTick(this);
     if (this.game.top !== this) return;
     for (const n of this.npcs) n.darwin ? idleDarwin(n, dt) : this.updateNPC(n, dt);
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
@@ -155,6 +160,23 @@ export class OverworldScene {
     for (const k of Object.keys(st.status || {})) if (!hasStatus(st, k)) { delete st.status[k]; this.showBanner(`${STATUSES[k].name} wore off`); }
     this.swimSteps = p.swimming ? (this.swimSteps || 0) + 1 : 0;
     if (this.swimSteps === 45) { const ill = catchStatus(st, 'chill', 0.7); if (ill) this.say(['The water is cold...', ill]); }
+    // crossing into another continent, or out onto the open sea
+    const cont = continentAt(this.world.seed, p.x, p.y);
+    if (cont !== this.continent) {
+      const first = this.continent !== undefined;
+      this.continent = cont;
+      if (first) {
+        this.showBanner(cont.home ? 'Home Continent' : `${cont.name} (${cont.climate})`);
+        if (!cont.home && once(st, `continent:${cont.i},${cont.j}`)) {
+          logEvent(st, `Reached the continent of ${cont.name}`);
+          evidence(st, 'explore', true, cont.name);
+          this.say([`LAND HO! You reach ${cont.name}, a ${cont.climate} continent.`, 'Its plants and animals are not the ones from home: a whole new tree of life to map.']);
+        }
+      }
+    }
+    const sea = p.swimming && isOcean(this.world.seed, p.x, p.y);
+    if (sea && !this.atSea) { this.showBanner('Open sea - A: snorkel'); if (once(st, 'sea:first')) this.say(['The open sea! The water is deep and clear.', 'Press A while swimming to SNORKEL: there is a whole world down there.']); }
+    this.atSea = sea;
     const town = this.world.townAtTile(p.x, p.y);
     if (town !== this.currentTown) {
       this.currentTown = town;
@@ -172,8 +194,10 @@ export class OverworldScene {
       let rate = hab === 'water' ? ENCOUNTER_RATE * (F.swim >= 2 ? 1.2 : 0.8) : ENCOUNTER_RATE;
       rate *= F.attract[hab] || 1;
       if ((st.buffs?.smoke || 0) > st.steps) rate = 0; // SMOKE CLOUD
+      const M = surpriseMod(st);
+      if (M?.rate) rate *= M.rate;
       if (lure) rate = 0.3;
-      if (Math.random() < rate) this.startEncounter(hab, lure, F.rare);
+      if (Math.random() < rate) this.startEncounter(hab, lure, Math.min(0.9, (F.rare || 0) + (M?.rare || 0)));
     }
   }
 
@@ -231,6 +255,14 @@ export class OverworldScene {
     }
     this.radarCache[kind] = { key, v };
     return v;
+  }
+
+  snorkel() {
+    this.game.push(new ChoiceScene(this.game, {
+      x: 100, y: 60, w: 72, size: 7, lineH: 13, options: ['SNORKEL', 'STAY'],
+      drawExtra: (ui) => { ui.box(4, 100, 168, 40); ui.wrap('The sea floor glints far below. Take a breath and dive?', 154, 6).forEach((l, k) => ui.text(l, 12, 107 + k * 9, { size: 6 })); },
+      onSelect: (i) => { if (i === 0) { audio.sfx('blip'); this.game.fade(() => this.game.push(new UnderwaterScene(this.game, this))); } },
+    }));
   }
 
   swim(fx, fy) {
@@ -306,6 +338,7 @@ export class OverworldScene {
     }
     if (t === T.DOOR) { this.enter(fx, fy); return; }
     if (t === T.WATER && !p.swimming) this.swim(fx, fy);
+    else if (p.swimming && isOcean(this.world.seed, p.x, p.y)) this.snorkel();
   }
 
   // ---------------------------------------------------------- drawing

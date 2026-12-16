@@ -24,6 +24,7 @@ export function destinations(world, town) {
       const t = world.node(rx, ry).town;
       if (!t || !t.train) continue;
       if (t === town) continue;
+      if (world.node(rx, ry).continent !== world.node(rx0, ry0).continent) continue; // no railway across the sea
       const d = Math.hypot(rx - rx0, ry - ry0);
       found.push({ town: t, d, dir: COMPASS(rx - rx0, ry - ry0) });
     }

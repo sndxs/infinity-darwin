@@ -12,10 +12,14 @@ export const MAX_LEVEL = 3;
 export function lineOf(seed, family) {
   if (family >= PLANT_BASE) {
     const f = family - PLANT_BASE;
-    return PLANT_LINES[DISCIPLINES[f % 4]][Math.floor(f / 4) % 4];
+    return PLANT_LINES[DISCIPLINES[f % 4]][Math.floor((f % 16) / 4) % 4];
   }
-  const k = Math.floor(family / 4);
-  return ANIMAL_LINES[DISCIPLINES[family % 4]][familyHabitat(seed, family)][k >= 4 ? 1 : 0];
+  const k = Math.floor((family % 32) / 4);
+  const h = familyHabitat(seed, family);
+  const lines = ANIMAL_LINES[DISCIPLINES[family % 4]];
+  // v3 habitats borrow the tech lines of their kin habitat
+  const hab = lines[h] ? h : { snow: 'grass', swamp: 'water', jungle: 'forest', reef: 'water' }[h] || 'grass';
+  return lines[hab][(k >= 4) !== (h !== hab) ? 1 : 0];
 }
 export const lineOfSp = (sp) => lineOf(sp.seed, sp.family);
 export const techLevel = (st, family) => st.techs?.[family] || 0;

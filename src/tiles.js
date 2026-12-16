@@ -11,12 +11,16 @@ export const T = {
   BOARD: 32, VOID: 33, IWALL_LAB: 34, ROOF_TEST: 35, TERMINAL: 36,
   ROOF_SHOP: 37, ROOF_TRAIN: 38, GOODS: 39, BENCH: 40, RAILMAP: 41, FLORA: 42, BOARD_Q: 43, TOWER: 44,
   FERN: 45, SCRUB: 46, CACTUS: 47, ROOF_BIO: 48, WORKBENCH: 49,
+  // v3 Oceana biomes: tundra, swamp, jungle, savanna, volcanic, and the sea floor
+  SNOW: 50, PINE: 51, SNOWBUSH: 52, ICE: 53, MUD: 54, REEDS: 55, PALM: 56, JUNGLE: 57,
+  ASH: 58, BASALT: 59, DRYGRASS: 60, SEAFLOOR: 61, KELP: 62, CORAL: 63, REEFROCK: 64, DOCK: 65,
 };
-export const TILE_COUNT = 50;
+export const TILE_COUNT = 66;
 
 const SOLID = new Set([T.TREE, T.WATER, T.ROCK, T.ROOF, T.ROOF_LAB, T.WALL, T.DOOR, T.WINDOW, T.SIGN,
   T.IWALL, T.IWINDOW, T.SHELF, T.BED, T.TABLE, T.PLANT, T.STOVE, T.COUNTER, T.SEQUENCER, T.TANK,
-  T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER, T.CACTUS, T.ROOF_BIO, T.WORKBENCH]);
+  T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER, T.CACTUS, T.ROOF_BIO, T.WORKBENCH,
+  T.PINE, T.PALM, T.BASALT, T.CORAL, T.REEFROCK]);
 export const isSolid = (t) => SOLID.has(t);
 
 export const C = {
@@ -55,6 +59,9 @@ export const MAP_COLORS = {
   [T.SAND]: '#ecdca4', [T.PATH]: '#e8d6a4', [T.ROCK]: '#7d756c', [T.DIRT]: '#c2a477',
   [T.FLOWER]: '#a8dc80', [T.BRIDGE]: '#b9824e', [T.ROOF]: '#5874c4', [T.ROOF_LAB]: '#2fa39a',
   [T.WALL]: '#f2ead8', [T.DOOR]: '#8a5a34', [T.WINDOW]: '#9fd0f0', [T.SIGN]: '#b9824e', [T.ROOF_TEST]: '#8a5cc8', [T.FLORA]: '#d860c0', [T.TOWER]: '#5a7a9a', [T.FERN]: '#2f7a3c', [T.SCRUB]: '#c8a85a', [T.CACTUS]: '#3f8a4a', [T.ROOF_BIO]: '#b04a4a', [T.WORKBENCH]: '#8a5a34', [T.BOARD_Q]: '#9a6a3a', [T.ROOF_SHOP]: '#e07a30', [T.ROOF_TRAIN]: '#6a6a74',
+  [T.SNOW]: '#eef4f8', [T.PINE]: '#2f5a4a', [T.SNOWBUSH]: '#b8ccd4', [T.ICE]: '#bfe0f0', [T.MUD]: '#7a6a48', [T.REEDS]: '#8a9a48',
+  [T.PALM]: '#1f7a3a', [T.JUNGLE]: '#2a8a40', [T.ASH]: '#5a5458', [T.BASALT]: '#2e2a2e', [T.DRYGRASS]: '#d8c070',
+  [T.SEAFLOOR]: '#d8c890', [T.KELP]: '#3a8a5a', [T.CORAL]: '#e8708a', [T.REEFROCK]: '#6a7a8a', [T.DOCK]: '#a8784a',
 };
 
 const grass = (x, y) => { const h = rand01(11, x, y); return h < 0.06 ? C.grassD : h < 0.11 ? C.grassL : C.grass; };
@@ -163,6 +170,78 @@ const DRAW = {
     const armR = x >= 11 && x <= 13 && y >= 3 && y <= 7, armR2 = x >= 9 && x <= 13 && y >= 7 && y <= 8;
     if (body || armL || armL2 || armR || armR2) return (x === 6 || x === 2 || x === 11 || y === 2) ? '#2a6a34' : (x + y) % 4 === 0 ? '#e8f0c0' : '#3f8a4a';
     return rand01(14, x, y) < 0.1 ? C.sandD : C.sand;
+  },
+  // ---- v3 Oceana biomes
+  [T.SNOW]: (x, y) => { const h = rand01(81, x, y); return h < 0.05 ? '#c8d8e4' : h < 0.09 ? '#ffffff' : '#eef4f8'; },
+  [T.PINE]: (x, y) => {
+    const w = Math.max(0, (y - 1) * 0.55);
+    if (y <= 12 && Math.abs(x - 7.5) <= w && y >= 1) {
+      if (Math.abs(x - 7.5) > w - 1) return C.ink;
+      if (y % 4 === 0 && x % 3 !== 1) return '#f4f8fc';
+      return x < 7 ? '#3a6e5a' : '#244a3e';
+    }
+    if (y >= 13 && x >= 6 && x <= 9) return x === 6 || x === 9 || y === 15 ? C.ink : C.trunk;
+    return rand01(81, x, y) < 0.06 ? '#c8d8e4' : '#eef4f8';
+  },
+  [T.SNOWBUSH]: (x, y) => {
+    const ch = TUFT[y % 8][(x + Math.floor(y / 8) * 4) % 8];
+    if (ch === 'd') return '#5a7a84';
+    if (ch === 'L') return (x + y) % 3 ? '#9ab8c0' : '#ffffff';
+    return '#eef4f8';
+  },
+  [T.ICE]: (x, y) => ((x + 2 * y) % 11 === 0 ? '#ffffff' : rand01(82, x, y) < 0.05 ? '#9ccce4' : '#bfe0f0'),
+  [T.MUD]: (x, y) => { const h = rand01(83, x, y); return h < 0.08 ? '#5e5034' : h < 0.12 ? '#948258' : '#7a6a48'; },
+  [T.REEDS]: (x, y, f) => {
+    const stalk = (x + (f && y < 6 ? 1 : 0)) % 4 === 1 && y >= 2;
+    if (stalk) return y < 5 ? '#7a4a2a' : '#6a8a30';
+    if (x % 4 === 2 && y >= 6) return '#4e6a24';
+    return rand01(83, x, y) < 0.1 ? '#5e5034' : '#7a6a48';
+  },
+  [T.PALM]: (x, y) => {
+    const fr = [[7.5, 4, 7, 2.2], [4, 5.5, 3.5, 2], [11, 5.5, 3.5, 2]];
+    for (const [cx, cy, rx, ry] of fr) { const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2; if (d <= 1) return d > 0.7 ? '#145a28' : (x + y) % 3 ? '#2a9a44' : '#5cc860'; }
+    if (x >= 7 && x <= 8 && y >= 6) return y % 2 ? '#8a6234' : '#6a4824';
+    return '#3a9a40';
+  },
+  [T.JUNGLE]: (x, y) => {
+    const ch = TUFT[(y + 4) % 8][(x * 2 + Math.floor(y / 8)) % 8];
+    if (ch === 'd') return '#14502a';
+    if (ch === 'L') return (x * 3 + y) % 5 ? '#3aaa48' : '#e0d040';
+    return '#2a8a40';
+  },
+  [T.ASH]: (x, y) => { const h = rand01(84, x, y); return h < 0.05 ? '#d86a30' : h < 0.12 ? '#423e42' : '#5a5458'; },
+  [T.BASALT]: (x, y) => {
+    const dx = (x - 7.5) / 7.5, dy = (y - 8.5) / 6.8, d = dx * dx + dy * dy;
+    if (d <= 1) { if (d > 0.76) return C.ink; if (dx + dy < -0.6) return '#4a444a'; return rand01(85, x, y) < 0.06 ? '#e86a28' : '#2e2a2e'; }
+    return rand01(84, x, y) < 0.1 ? '#423e42' : '#5a5458';
+  },
+  [T.DRYGRASS]: (x, y) => {
+    const ch = TUFT[y % 8][(x + Math.floor(y / 8) * 4) % 8];
+    return ch === 'd' ? '#8a6a28' : ch === 'L' ? '#f0d888' : '#d8c070';
+  },
+  [T.SEAFLOOR]: (x, y, f) => {
+    if ((x + y * 3 + f * 5) % 23 === 0) return '#f4ecc8';
+    return rand01(86, x, y) < 0.08 ? '#b8a870' : '#d8c890';
+  },
+  [T.KELP]: (x, y, f) => {
+    const sway = f ? Math.round(Math.sin(y / 3)) : -Math.round(Math.sin(y / 3));
+    if ((x + sway) % 5 === 1 || (x + sway) % 5 === 2) return (y + x) % 4 ? '#2e7a4a' : '#5cb070';
+    return rand01(86, x, y) < 0.08 ? '#b8a870' : '#d8c890';
+  },
+  [T.CORAL]: (x, y) => {
+    const blobs = [[5, 6, 4, '#e8708a'], [11, 9, 3.5, '#f0a040'], [6, 12, 3, '#a060d0']];
+    for (const [cx, cy, r, col] of blobs) { const d = Math.hypot(x - cx, y - cy); if (d <= r) return d > r - 1 ? C.ink : (x * y) % 5 === 0 ? '#ffffff' : col; }
+    return rand01(86, x, y) < 0.08 ? '#b8a870' : '#d8c890';
+  },
+  [T.REEFROCK]: (x, y) => {
+    const dx = (x - 7.5) / 7.5, dy = (y - 8.5) / 6.8, d = dx * dx + dy * dy;
+    if (d <= 1) { if (d > 0.76) return C.ink; if (dx + dy < -0.6) return '#9aaaba'; return rand01(87, x, y) < 0.1 ? '#4a8a6a' : '#6a7a8a'; }
+    return '#d8c890';
+  },
+  [T.DOCK]: (x, y) => {
+    if (y % 4 === 3) return C.woodD;
+    if (x === 0 || x === 15) return C.ink;
+    return (x + Math.floor(y / 4) * 5) % 9 === 0 ? C.woodD : C.wood;
   },
   [T.WORKBENCH]: (x, y) => {
     if (y >= 12) return y === 15 ? C.ink : '#6a4024';

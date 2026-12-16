@@ -5,9 +5,16 @@
 // farther away. Every species also has a hidden rule: a predicate over stimuli
 // (amount, colour, form). Encounters are about discovering that rule.
 import { RNG, hash32 } from './rng.js';
+import { continentAt } from './gen/geo.js';
 
 export const DISCIPLINES = ['Biology', 'Math', 'Physics', 'Chemistry'];
-export const FAMILIES_PER_DISC = 6;
+export const FAMILIES_PER_DISC = 8;
+// v3 Oceana: every continent has its own fauna. Animal families of continent
+// kind c are c*FAUNA_STRIDE + discipline + 4*k (k < FAMILIES_PER_DISC); plant
+// families are PLANT_BASE + c*PLANT_STRIDE + ...  Kind 0 is the home continent.
+export const FAUNA_STRIDE = 32;
+export const PLANT_STRIDE = 16;
+export const faunaOf = (family) => (family >= PLANT_BASE ? Math.floor((family - PLANT_BASE) / PLANT_STRIDE) : Math.floor(family / FAUNA_STRIDE));
 
 export const DISC_INFO = {
   Biology: {
@@ -342,7 +349,8 @@ export function plantAt(seed, x, y, biome, origin) {
   // every biome has plants of all four disciplines: the discipline varies plant by plant
   const di = hash32(seed, x, y, HAB_LIST.length, 61) % DISCIPLINES.length;
   const famIdx = hash32(seed, rx, ry, di, 62) % PLANT_FAMILIES_PER_DISC;
-  return getSpecies(seed, PLANT_BASE + di + DISCIPLINES.length * famIdx, tier);
+  const kind = continentAt(seed, x, y).kind;
+  return getSpecies(seed, PLANT_BASE + kind * PLANT_STRIDE + di + DISCIPLINES.length * famIdx, tier);
 }
 
 export function getSpecies(seed, family, tier) {
@@ -387,11 +395,26 @@ export const HABITATS = {
   desert: { name: 'desert scrub', where: 'dry scrub in the deserts', bg: '#f8eed4', ground: '#e2c98c' },
   water: { name: 'open water', where: 'lakes and seas (swim!)', bg: '#e0f0fa', ground: '#8cc0ec' },
 };
+// v3 habitats: snowfields, swamp reeds, jungle undergrowth and the reefs under the sea
+Object.assign(HABITATS, {
+  snow: { name: 'snowy brush', where: 'the snowy brush of the tundra', bg: '#eef4f8', ground: '#d4e2ea' },
+  swamp: { name: 'swamp reeds', where: 'the reeds of the swamps', bg: '#eaeadc', ground: '#a89a68' },
+  jungle: { name: 'jungle undergrowth', where: 'the undergrowth of hot jungles', bg: '#e0f0d8', ground: '#6aaa5a' },
+  reef: { name: 'kelp and reefs', where: 'the kelp forests under the sea (snorkel!)', bg: '#d8ecf4', ground: '#7ab8c8' },
+});
 export const HAB_LIST = ['grass', 'forest', 'desert', 'water'];
+export const HAB_ALL = ['grass', 'forest', 'desert', 'water', 'snow', 'swamp', 'jungle', 'reef'];
+// When a place has no family of a discipline for its habitat, the nearest kin habitat stands in.
+const HAB_FALLBACK = { snow: 'grass', swamp: 'water', jungle: 'forest', reef: 'water', grass: 'forest', forest: 'grass', desert: 'grass', water: 'grass' };
 
 export function familyHabitat(seed, family) {
   if (family >= PLANT_BASE) return null;
-  return HAB_LIST[(Math.floor(family / DISCIPLINES.length) + ((seed >>> 0) % 4)) % 4];
+  const kind = Math.floor(family / FAUNA_STRIDE), k = Math.floor((family % FAUNA_STRIDE) / DISCIPLINES.length);
+  if (kind === 0) {
+    if (k < 6) return HAB_LIST[(k + ((seed >>> 0) % 4)) % 4]; // the original home families
+    return k === 6 ? 'reef' : 'swamp';
+  }
+  return HAB_ALL[(k + hash32(seed, kind, 6161)) % HAB_ALL.length];
 }
 
 // The species of each discipline living in a habitat around (x, y): one per
@@ -399,16 +422,20 @@ export function familyHabitat(seed, family) {
 export function regionSpecies(seed, x, y, habitat, origin) {
   const tier = Math.floor(Math.hypot(x - origin.x, y - origin.y) / TIER_DISTANCE);
   const rx = Math.floor(x / 64), ry = Math.floor(y / 64);
+  const kind = continentAt(seed, x, y).kind;
   return DISCIPLINES.map((d, di) => {
-    const fams = [];
-    for (let k = 0; k < FAMILIES_PER_DISC; k++) { const f = di + DISCIPLINES.length * k; if (familyHabitat(seed, f) === habitat) fams.push(f); }
-    return getSpecies(seed, fams[hash32(seed, rx, ry, di, HAB_LIST.indexOf(habitat), 71) % fams.length], tier);
+    let fams = [], h = habitat;
+    for (let guard = 0; !fams.length && guard < 4; guard++, h = HAB_FALLBACK[h] || 'grass') {
+      for (let k = 0; k < FAMILIES_PER_DISC; k++) { const f = kind * FAUNA_STRIDE + di + DISCIPLINES.length * k; if (familyHabitat(seed, f) === h) fams.push(f); }
+    }
+    if (!fams.length) fams = [kind * FAUNA_STRIDE + di];
+    return getSpecies(seed, fams[hash32(seed, rx, ry, di, HAB_ALL.indexOf(habitat), 71) % fams.length], tier);
   });
 }
 
 // The region's most common species in that habitat (the others are rarer).
 export function dominantIndex(seed, x, y, habitat) {
-  return hash32(seed, Math.floor(x / 64), Math.floor(y / 64), HAB_LIST.indexOf(habitat), 72) % DISCIPLINES.length;
+  return hash32(seed, Math.floor(x / 64), Math.floor(y / 64), HAB_ALL.indexOf(habitat), 72) % DISCIPLINES.length;
 }
 
 const BIOME_DISC = {

@@ -185,6 +185,19 @@ Object.assign(OBSERVABLES, {
     tip: 'Sample 6 or more individuals of a variable species and sequence them: the station estimates the variant frequency.' },
 });
 
+// Surprises (v3): choices a good scientist would make when the unexpected happens.
+Object.assign(OBSERVABLES, {
+  sur_evidence: { c: { EVI: 1 }, a: 1.2, b: 0.2,
+    good: 'answered doubts and offers with evidence (notes, DNA, sources)', bad: 'answered with authority or took claims without checking the source',
+    tip: 'When someone doubts you or sells you something, ask: what is the evidence, and where does it come from?' },
+  sur_stat: { c: { STAT: 1, SAMP: 0.4 }, a: 1.2, b: 1.0,
+    good: 'judged surprising data with variation in mind (small samples, too-perfect results, one odd individual)', bad: 'took a surprising number at face value',
+    tip: 'Real samples vary. Be wary of tiny samples, results that are too perfect, and one odd individual.' },
+  sur_cause: { c: { EVI: 0.6, EXP: 0.6 }, a: 1.2, b: 1.2,
+    good: 'noticed a confounder behind a correlation', bad: 'took a correlation as proof of a cause',
+    tip: 'Two things that happen together may share a hidden cause. Compare cases that differ only in the one thing you suspect.' },
+});
+
 // Darwin's challenges: controlled tasks of known difficulty, so they weigh more
 // (high discrimination). Each exists at levels 1-3 (ch_x@1 ... ch_x@3); the
 // level shifts the difficulty b.
