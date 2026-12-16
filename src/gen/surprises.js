@@ -4,10 +4,12 @@
 // in disguise: a choice that a good scientist would make (and that counts as
 // evidence for the assessment), so the fun keeps the learning on track.
 import { continentAt, isOcean } from './geo.js';
+import { randomPal } from './towns.js';
 import { wildSpecies, HABITATS, HAB_LIST, DISCIPLINES } from '../species.js';
 import { RNG } from '../rng.js';
 import { evidence, logEvent } from '../ecd/model.js';
-import { ChoiceScene } from '../scenes/dialog.js';
+import { StageScene } from '../scenes/stage.js';
+import { storyContext, startSaga, chapterReady, nextChapter } from './story.js';
 
 export const SURPRISE_EVERY = 600; // seconds of play, on average
 const JITTER = 180;
@@ -43,7 +45,7 @@ export const STORIES = [
   { id: 'old_naturalist', title: 'The old naturalist', when: (c) => c.st.playTime > 900,
     run: (c) => { give(c.st, 'lens', 1); give(c.st, 'swab', 2); const sp = c.species(); return [`An old naturalist sits by the road. "Fifty years I've studied this land."`, `"Look for ${sp.name} in ${HABITATS[sp.habitat].where}. I never cracked its rule. Maybe you will."`, 'She gives you a LENS and 2 DNA SWABS.']; } },
   { id: 'kid', title: 'The curious kid', when: (c) => described(c.st) >= 1,
-    run: (c) => ({ pages: ['A kid runs up to you. "Why do the creatures do what they do?"'], choice: { q: 'What do you answer?', options: [
+    run: (c) => ({ pages: [`A kid runs up to you. "Why does the ${c.species().name} do what it does?"`], choice: { q: 'What do you answer?', options: [
       { text: '"I watched many of them and tested ideas."', good: true, obs: 'sur_evidence', then: ['"Whoa. So you can KNOW, not just guess?" The kid runs off to watch a beetle.'], reward: (st) => pts(st, 'Biology', 4) },
       { text: '"Because that is how they are."', good: false, obs: 'sur_evidence', then: ['"Oh." The kid looks disappointed. A scientist would say how she knows.'] },
       { text: '"Nobody can ever know."', good: false, obs: 'sur_evidence', then: ['"Really?" The kid frowns. But you DO know some rules: you tested them.'] },
@@ -100,41 +102,57 @@ export function surpriseTick(scene) {
   const g = scene.game, st = g.state;
   if (g.top !== scene || scene.player.moving) return;
   const S = surpriseState(st), t = st.playTime || 0;
+  const saga = st.story?.saga;
+  // a saga in progress: every 2 s, check whether the place and moment fit its next chapter
+  const check = saga && t - (S.checkAt || 0) >= 2;
+  if (check) S.checkAt = t;
+  const sc = (check || t >= S.nextAt) ? storyContext(scene) : null;
+  if (check && t - (S.lastShow || 0) >= 75 && chapterReady(saga, sc)) {
+    S.lastShow = t;
+    const ch = nextChapter(saga, sc);
+    g.push(new StageScene(g, { ...ch, ow: scene }));
+    return;
+  }
   if (t < S.nextAt) return;
   const p = scene.player, world = scene.world;
   const ctx = {
     st, world, town: world.townAtTile(p.x, p.y),
     coastNear: isOcean(world.seed, p.x + 40, p.y) || isOcean(world.seed, p.x - 40, p.y) || isOcean(world.seed, p.x, p.y + 40) || isOcean(world.seed, p.x, p.y - 40),
     mod: (m, secs) => { S.mod = { ...m, until: t + secs }; },
-    species: () => wildSpecies(world.seed, p.x, p.y, new RNG(t | 0).pick(HAB_LIST), world.origin, new RNG((t * 7) | 0)),
+    species: () => sc.studied[0]?.sp || wildSpecies(world.seed, p.x, p.y, new RNG(t | 0).pick(HAB_LIST), world.origin, new RNG((t * 7) | 0)),
   };
-  const pool = STORIES.filter((s) => !S.seen[s.id] && s.when(ctx));
   S.nextAt = t + SURPRISE_EVERY - JITTER + Math.random() * 2 * JITTER;
+  // no saga yet and something in your notes to build one on: a new saga
+  // (sagas and one-off interludes alternate)
+  if (!saga && sc.studied.length && (S.lastKind !== 'saga' || Math.random() < 0.3)) {
+    const s = startSaga(sc);
+    if (s) { S.lastKind = 'saga'; S.lastShow = t; g.push(new StageScene(g, { ...nextChapter(s, sc), ow: scene })); return; }
+  }
+  if (saga) return; // a saga is running: keep the stage for it
+  const pool = STORIES.filter((s) => !S.seen[s.id] && s.when(ctx));
   if (!pool.length) { S.nextAt = t + 60; return; }
   const story = pool[Math.floor(Math.random() * pool.length)];
   S.seen[story.id] = t;
   logEvent(st, `Surprise: ${story.title}`);
   const out = story.run(ctx);
   const res = Array.isArray(out) ? { pages: out } : out;
-  scene.showBanner?.('SURPRISE!');
-  g.say(res.pages, () => { if (res.choice) askChoice(g, res.choice); });
+  S.lastKind = 'interlude';
+  S.lastShow = t;
+  g.push(new StageScene(g, { ...interlude(story, res, ctx, sc), ow: scene }));
 }
 
-function askChoice(g, choice) {
-  // shuffled, so the good answer is not always in the same place
-  const opts = choice.options.slice();
-  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
-  choice = { ...choice, options: opts };
-  g.push(new ChoiceScene(g, {
-    x: 4, y: 70, w: 168, size: 5.5, lineH: 11, cancelable: false,
-    options: choice.options.map((o) => o.text),
-    drawExtra: (ui) => { ui.box(4, 4, 168, 22); ui.text(choice.q, 12, 11, { size: 6 }); },
-    onSelect: (i) => {
-      const o = choice.options[i], st = g.state;
-      if (o.obs) evidence(st, o.obs, !!o.good, choice.q);
-      o.reward?.(st);
-      g.say(o.then);
-    },
-  }));
+// A one-off story, staged: quoted lines are spoken by the story's character,
+// the rest is narration; a choice is played out on stage.
+const WEATHER = { eclipse: 'night', storm: 'storm' };
+const MOODS = { eclipse: 'dark', storm: 'tense', skeptic: 'tense', smuggler: 'tense', too_good: 'tense', fair: 'bright', bloom: 'bright', migration: 'warm', darwin_letter: 'warm' };
+function interlude(story, res, ctx, sc) {
+  const r = new RNG(story.id.length * 131 + (ctx.st.playTime | 0));
+  const npc = story.title.replace(/^(The|A) /, '').replace(/^./, (c) => c.toUpperCase());
+  const line = (text) => ({ who: /^["“]/.test(text.trim()) || /^[^.]*: "/.test(text) ? 'npc' : 'narrator', text, emote: /!/.test(text) ? '!' : undefined });
+  const script = res.pages.map(line);
+  if (WEATHER[story.id] && script[0]) script[0].act = WEATHER[story.id];
+  if (res.choice) script.push({ choice: { q: res.choice.q, options: res.choice.options.map((o) => ({ ...o, then: (o.then || []).map(line) })) } });
+  const cast = [{ id: 'player', kind: 'person', name: sc?.name || 'You' }];
+  if (script.some((l) => l.who === 'npc' || l.choice)) cast.push({ id: 'npc', kind: 'person', pal: randomPal(r), name: npc });
+  return { title: story.title, chapter: ctx.town ? `In ${ctx.town.name}` : (sc?.continent?.name ? `Somewhere in ${sc.continent.name}` : 'On the road'), mood: MOODS[story.id] || 'light', habitat: ctx.town ? 'town' : sc?.habitatHere || 'grass', cast, script };
 }
-

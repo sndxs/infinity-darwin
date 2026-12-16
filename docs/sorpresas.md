@@ -367,3 +367,12 @@ Cada una se llena con el mundo y puede ocurrir muchas veces, nunca igual.
 4. Las historias con `encounter`, `marker` y `quest`, y los misterios largos.
 5. Las historias de ciencia que dan evidencia (`retraction`, `bad_lens`,
    `too_good`, `spurious`).
+
+## v3: sagas (camino del héroe) y escenas sobre el mapa
+
+- `src/gen/story.js`: lee el contexto (dónde estás, qué especie estás estudiando y cuál es tu habilidad más débil) y arma sagas de 6 capítulos: Llamada, Mentor, Umbral, Prueba, Ordalía y Regreso. Hay tres plantillas: Lost Field Notes, Race, Festival.
+  - El Umbral espera a que llegues al hábitat de la especie.
+  - La Prueba usa tus propias notas: dos ideas que encajan con todas y la prueba que las separa. El resultado se añade como observación real.
+  - El filtro `validate` comprueba que nadie aparezca sin presentarse, que el objetivo siga sin resolver, que los nombres no choquen, que no se repitan variantes y que el contexto encaje.
+- `src/scenes/stage.js`: la historia se representa sobre el mismo mapa. Los personajes caminan hasta ti, giras hacia quien habla, aparecen globos de emoción (! ? ♪ ♥), el clima cambia (lluvia y rayos, niebla, noche) y el tono del capítulo tiñe la luz. Ya no aparece el cartel "SURPRISE".
+- Las historias sueltas de antes alternan con las sagas y ahora usan la especie que estudias y el pueblo donde estás.
