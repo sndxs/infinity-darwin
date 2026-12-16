@@ -7,7 +7,7 @@ import { RNG, hash32 } from '../rng.js';
 import { REGION } from '../config.js';
 import { wildSpecies, plantAt, DISCIPLINES, TIER_DISTANCE, HABITATS, HAB_LIST } from '../species.js';
 import { biomeAt } from './terrain.js';
-import { BEHAVIOURS, speciesBehaviours } from '../behaviours.js';
+import { behaviourFor, speciesBehaviours } from '../behaviours.js';
 import { researcherName } from './literature.js';
 import { getIssue, litState, citeOf, newIssue } from './literature.js';
 import { evidence, logEvent } from '../ecd/model.js';
@@ -64,8 +64,8 @@ export function boardQuests(world, town, steps) {
       const key = r.pick(speciesBehaviours(sp));
       Object.assign(q, { sp: sp.id, spName: sp.name, key, goal: 1,
         title: `Co-author: ${sp.name}`,
-        text: `Dr. ${giver.name}: "I have been studying ${sp.name} for years. Shall we write a paper together on its ${BEHAVIOURS[key].label(sp).toLowerCase()}?"`,
-        task: () => `Publish a paper on the ${BEHAVIOURS[key].label(sp).toLowerCase()} of ${sp.name} (peer review at a Field Station).`,
+        text: `Dr. ${giver.name}: "I have been studying ${sp.name} for years. Shall we write a paper together on its ${behaviourFor(sp, key).label(sp).toLowerCase()}?"`,
+        task: () => `Publish a paper on the ${behaviourFor(sp, key).label(sp).toLowerCase()} of ${sp.name} (peer review at a Field Station).`,
         reward: { money: 60 + 15 * sp.tier, journal: 1 } });
     } else if (type === 'replicate') {
       const vol = 1 + r.int(0, Math.max(1, epoch + 1));

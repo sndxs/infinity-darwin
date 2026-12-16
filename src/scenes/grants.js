@@ -6,7 +6,7 @@ import { ChoiceScene } from './dialog.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent } from '../ecd/model.js';
 import { speciesById, DISCIPLINES, DEGREES, degreeIndex } from '../species.js';
-import { BEHAVIOURS, SAMPLE_TIERS, paperTier } from '../behaviours.js';
+import { behaviourFor, SAMPLE_TIERS, paperTier } from '../behaviours.js';
 import { addMoney, moneyBox, money, CURRENCY } from './market.js';
 import { saveGame } from '../save.js';
 import { INK, MUTED } from '../ui.js';
@@ -52,7 +52,7 @@ export function researchContext(st) {
     const sp = speciesById(st.seed, id), e = st.journal[id];
     const parts = [`${sp.name} (${sp.disc}, GEN ${sp.tier})${e.documented ? ' described' : ''}${e.dna?.inds?.length ? `, DNA sequenced from ${e.dna.inds.length}` : ''}`];
     for (const [k, rec] of Object.entries(e.beh || {})) {
-      const B = BEHAVIOURS[k];
+      const B = behaviourFor(sp, k);
       const label = B.label(sp).toLowerCase();
       if (rec.status === 'done') parts.push(`${label}: published "${B.ruleText(sp, rec.hyp)}" with n=${SAMPLE_TIERS[paperTier(rec)]}`);
       else if (rec.hyp) parts.push(`${label}: working hypothesis "${B.ruleText(sp, rec.hyp)}" (${rec.conf} confirmations, ${rec.inds.length} individuals)`);

@@ -94,3 +94,27 @@ vegetal. Se puede ajustar el lenguaje a la fotosíntesis (horas de luz → hojas
 4. **Matemática:** sucesiones y divisibilidad.
 5. Desafíos de Darwin y pestaña de evaluación.
 6. Pruebas con el autopiloto, que juega como alguien con y sin conocimiento del área.
+
+## Estado
+
+**Química: hecha** (`src/disciplines/chemistry.js`). Los comportamientos se
+eligen con `behaviourFor(sp, key)` en `src/behaviours.js`: una disciplina con
+puzles propios los usa, y las demás siguen con los genéricos hasta que les
+toque.
+
+- **Alimentación:** 16 compuestos reales; solo se ve la fórmula (HCl, NaHCO3, C6H12O6...).
+- **Elaborar:** gotas de ácido → burbujas, con coeficientes, reactivo limitante, proporción 2:1 o 3:1 y neutralización.
+- **Remojo:** pH 1–14, con una tira de indicador universal.
+- **Cortejo:** moléculas de olor con largo de cadena, grupo funcional (-OH, -CHO, -COOH, -COO-, -CO-) e intensidad.
+
+En las partidas guardadas, las notas y las hipótesis abiertas de especies de
+Química se reinician al cargar (`migratePuzzles`); lo publicado se conserva.
+
+**Probado:** con FOCUS en Bezuling (Química), el autopiloto jugó 8 encuentros,
+refutó "Absorbs acids" con NH3 y MgSO4 y estableció dos reglas
+("Absorbs organic compounds" y "Soaks only in acidic water (pH 3-6)"), que se
+publicaron en la estación. Las revistas generan artículos de Química con los
+datos nuevos. No hubo errores.
+
+**Pendiente:** los desafíos de Darwin y la prueba corta de la estación de
+evaluación siguen con la alimentación genérica (paso 5 del orden propuesto).

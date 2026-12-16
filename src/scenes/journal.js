@@ -1,7 +1,7 @@
 // The field journal: every species seen, its behaviours, lineage and genome.
 import { HABITATS } from '../species.js';
 import { DISC_INFO, speciesById, getSpecies } from '../species.js';
-import { BEHAVIOURS, INDIVIDUALS_NEEDED, evidenceNeeded, ruleOf, speciesBehaviours, nextSample, paperTier, SAMPLE_TIERS } from '../behaviours.js';
+import { behaviourFor, INDIVIDUALS_NEEDED, evidenceNeeded, ruleOf, speciesBehaviours, nextSample, paperTier, SAMPLE_TIERS } from '../behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName, similarity, diversityOf, BASES_4, BASES_6 } from '../genetics.js';
 import { specimenSprite, silhouette } from '../sprites.js';
 import { degreeIndex } from '../species.js';
@@ -119,7 +119,7 @@ export class JournalScene {
     const need = evidenceNeeded(sp, degree);
     let y = 68;
     for (const key of speciesBehaviours(sp)) {
-      const B = BEHAVIOURS[key], rec = e.beh?.[key];
+      const B = behaviourFor(sp, key), rec = e.beh?.[key];
       let status, text = '', color = MUTED;
       if (!rec || !rec.obs?.length && rec.status !== 'done') { status = '???'; text = 'Not observed yet.'; }
       else if (rec.status === 'done') {

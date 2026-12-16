@@ -3,7 +3,7 @@
 // whether its conclusion really holds.
 import { getIssue, litState, citeOf } from '../gen/literature.js';
 import { speciesById } from '../species.js';
-import { BEHAVIOURS, behaviourRecord } from '../behaviours.js';
+import { behaviourFor, behaviourRecord } from '../behaviours.js';
 import { evidence, once } from '../ecd/model.js';
 import { audio } from '../audio.js';
 import { INK, MUTED } from '../ui.js';
@@ -108,7 +108,7 @@ export class LibraryScene {
   drawPaper(ui) {
     const st = this.game.state, p = this.paper;
     const sp = speciesById(st.seed, p.sp);
-    const B = BEHAVIOURS[p.key];
+    const B = behaviourFor(sp, p.key);
     const rows = [];
     const W = (t, color = INK, size = 5) => ui.wrap(t, 160, size).forEach((l) => rows.push({ t: l, color, size }));
     W(p.title, INK, 6);

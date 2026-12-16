@@ -8,6 +8,7 @@
 // A behaviour is only established after a hypothesis survives several
 // predictions on at least two individuals, and then passes peer review.
 import { RNG, hash32 } from './rng.js';
+import { CHEMISTRY } from './disciplines/chemistry.js';
 import {
   ALL_STIMULI, COLORS, DISC_INFO, MAX_N, describeStimulus,
   makeRule as makeFeedRule, ruleText as feedRuleText, signature as feedSig, testRule,
@@ -290,6 +291,29 @@ const habitat = {
 export const BEHAVIOURS = { feed, court, hunt, habitat };
 const EXTRA = ['court', 'hunt', 'habitat'];
 
+// Each discipline can have its own puzzle for a behaviour (see
+// docs/puzles-por-disciplina.md). Plants keep the plant puzzles.
+const BY_DISC = { Chemistry: CHEMISTRY };
+export function behaviourFor(sp, key) {
+  return (sp.kind !== 'plant' && BY_DISC[sp.disc]?.[key]) || BEHAVIOURS[key];
+}
+
+// Saves made before a discipline got its own puzzles hold notes in the old
+// format: those notes and open hypotheses are cleared (published results stay).
+export function migratePuzzles(st, speciesById) {
+  for (const [id, e] of Object.entries(st.journal || {})) {
+    const sp = speciesById(st.seed, id);
+    for (const [key, rec] of Object.entries(e.beh || {})) {
+      const B = behaviourFor(sp, key);
+      if (!B.pv || rec.pv === B.pv) continue;
+      rec.pv = B.pv;
+      rec.obs = [];
+      if (rec.status !== 'done') Object.assign(rec, { hyp: null, conf: 0, inds: [], status: 'open', miss: 0, risky: 0 });
+      else rec.hyp = ruleOf(sp, key);
+    }
+  }
+}
+
 // ---------------------------------------------------------------- per species
 
 // Every species feeds; older lineages show more behaviours.
@@ -306,9 +330,10 @@ export function speciesBehaviours(sp) {
 export function ruleOf(sp, key) {
   sp._rules = sp._rules || {};
   if (!sp._rules[key]) {
-    sp._rules[key] = key === 'feed'
+    const B = behaviourFor(sp, key);
+    sp._rules[key] = key === 'feed' && B === BEHAVIOURS.feed
       ? sp.rule
-      : BEHAVIOURS[key].makeRule(new RNG(hash32(sp.seed, sp.family, sp.tier, 404 + EXTRA.indexOf(key) + 1)), sp, sp.tier);
+      : B.makeRule(new RNG(hash32(sp.seed, sp.family, sp.tier, 404 + EXTRA.indexOf(key) + 1)), sp, sp.tier);
   }
   return sp._rules[key];
 }
@@ -366,7 +391,7 @@ export const paperTier = (rec) => (rec.paper ?? (rec.status === 'done' ? 0 : -1)
 export const nextSample = (rec) => SAMPLE_TIERS[paperTier(rec) + 1];
 export const paperPoints = (sp, i) => Math.round((25 + 10 * sp.tier) * (1 + 0.5 * i));
 
-export function behaviourRecord(entry, key) {
+export function behaviourRecord(entry, key, pv) {
   entry.beh = entry.beh || {};
-  return entry.beh[key] || (entry.beh[key] = { obs: [], hyp: null, conf: 0, inds: [], status: 'open' });
+  return entry.beh[key] || (entry.beh[key] = { obs: [], hyp: null, conf: 0, inds: [], status: 'open', ...(pv ? { pv } : {}) });
 }

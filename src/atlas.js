@@ -1,6 +1,6 @@
 // The Species Atlas: every family of a world, drawn with the game's own code.
 import { DISCIPLINES, FAMILIES_PER_DISC, PLANT_BASE, PLANT_FAMILIES_PER_DISC, DISC_INFO, HABITATS, TIER_DISTANCE, getSpecies } from './species.js';
-import { BEHAVIOURS, speciesBehaviours, ruleOf } from './behaviours.js';
+import { behaviourFor, speciesBehaviours, ruleOf } from './behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName } from './genetics.js';
 import { lineOf, RECIPE, fxText } from './gen/gadgets.js';
 import { specimenSprite } from './sprites.js';
@@ -38,7 +38,7 @@ function card(sp, st) {
   const info = DISC_INFO[sp.disc];
   const plant = sp.kind === 'plant';
   const behs = speciesBehaviours(sp).map((key) => {
-    const B = BEHAVIOURS[key], rec = e?.beh?.[key];
+    const B = behaviourFor(sp, key), rec = e?.beh?.[key];
     const solved = rec?.status === 'done';
     return `<div class="beh"><b>${esc(B.label(sp))}</b> <span class="small">${esc((plant ? PLANT_PUZZLE : PUZZLE)[key] || '')}</span>
       <span class="answer${solved ? ' done' : ''}">${solved ? '✓ ' : ''}${esc(B.ruleText(sp, ruleOf(sp, key)))}</span></div>`;

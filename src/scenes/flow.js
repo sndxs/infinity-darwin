@@ -1,7 +1,8 @@
 import { CAPITAL } from '../config.js';
 // Starting and continuing games.
 import { World } from '../world.js';
-import { DISCIPLINES } from '../species.js';
+import { DISCIPLINES, speciesById } from '../species.js';
+import { migratePuzzles } from '../behaviours.js';
 import { saveGame, loadGame } from '../save.js';
 import { OverworldScene } from './overworld.js';
 import { defaultProfile } from '../avatar.js';
@@ -49,6 +50,7 @@ export function continueGame(game) {
   const state = loadGame();
   if (!state) return false;
   migrate(state);
+  migratePuzzles(state, speciesById);
   game.state = state;
   game.world = new World(state.seed, state.picked);
   state.picked = game.world.picked;

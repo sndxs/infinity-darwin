@@ -1,6 +1,6 @@
 // Start menu, bag, career screen and field-station publishing.
 import { DISCIPLINES, DISC_INFO, DEGREES, degreeIndex, speciesById, getSpecies } from '../species.js';
-import { BEHAVIOURS, counterexample, equivalent, ruleOf, speciesBehaviours, SAMPLE_TIERS, tierFor, paperTier, nextSample, paperPoints } from '../behaviours.js';
+import { behaviourFor, counterexample, equivalent, ruleOf, speciesBehaviours, SAMPLE_TIERS, tierFor, paperTier, nextSample, paperPoints } from '../behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName, similarity } from '../genetics.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd } from '../ecd/model.js';
@@ -190,7 +190,7 @@ export function publishNotes(game, town) {
     const sp = speciesById(st.seed, id);
     for (const key of Object.keys(e.beh)) {
       const rec = e.beh[key];
-      const B = BEHAVIOURS[key];
+      const B = behaviourFor(sp, key);
       // replication papers: the finding holds in a bigger sample
       if (rec.status === 'done') {
         const i = tierFor((rec.inds || []).length);

@@ -14,7 +14,7 @@ import { REGION } from '../config.js';
 import { RNG } from '../rng.js';
 import { COLOR_HEX, DISC_INFO, degreeIndex } from '../species.js';
 import {
-  BEHAVIOURS, INDIVIDUALS_NEEDED, behaviourRecord, buildCandidates, evidenceNeeded, consistent, nextSample, paperTier, SAMPLE_TIERS,
+  behaviourFor, INDIVIDUALS_NEEDED, behaviourRecord, buildCandidates, evidenceNeeded, consistent, nextSample, paperTier, SAMPLE_TIERS,
   makeIndividual, individualFromTraits, ruleOf, sameRule, speciesBehaviours, HABITAT_MAX,
 } from '../behaviours.js';
 import { individualSprite, sizeScale, drawStimulus, drawForm } from '../sprites.js';
@@ -94,9 +94,9 @@ export class EncounterScene {
     this.hadDna = !!this.entry.dna?.inds?.length || (st.samples || []).some((x) => x.sp === sp.id);
 
     this.key = this.pickBehaviour();
-    this.B = BEHAVIOURS[this.key];
+    this.B = behaviourFor(sp, this.key);
     this.truth = ruleOf(sp, this.key);
-    this.rec = behaviourRecord(this.entry, this.key);
+    this.rec = behaviourRecord(this.entry, this.key, this.B.pv);
     this.need = evidenceNeeded(sp, this.degree);
     // individual variation: far lineages carry a variant; DNA tells who has it
     this.v = variantFreq(sp);
@@ -400,7 +400,7 @@ export class EncounterScene {
       if (alts.length) evidence(st, 'test_risky', alts.some((c) => B.outcome(c, input) !== B.outcome(rec.hyp, input)));
     }
     // control of variables: compare with the previous experiment in this encounter
-    const dims = this.key === 'feed' ? ['n', 'c', 'f'].map((k) => (x) => x[k]) : this.key === 'court' ? [0, 1, 2].map((k) => (x) => x.b[k]) : null;
+    const dims = this.B.dims || (this.key === 'feed' ? ['n', 'c', 'f'].map((k) => (x) => x[k]) : this.key === 'court' ? [0, 1, 2].map((k) => (x) => x.b[k]) : null);
     if (dims && this.lastTest) {
       const changed = dims.filter((f) => f(this.lastTest) !== f(input)).length;
       if (changed >= 1) evidence(st, 'test_cov', changed === 1, `${changed} change${changed > 1 ? 's' : ''}`);
@@ -730,7 +730,8 @@ export class EncounterScene {
     }
     if (this.mode === 'theory' || !this.shown) return;
     const sp = this.sp, i = this.shown.i;
-    if (this.key === 'feed') drawStimulus(g, sp.disc, i, COLOR_HEX[i.c], 131, 68);
+    if (this.B.draw) this.B.draw(g, sp, i);
+    else if (this.key === 'feed') drawStimulus(g, sp.disc, i, COLOR_HEX[i.c], 131, 68);
     else if (this.key === 'hunt') {
       for (let k = 0; k < i.n; k++) drawForm(g, sp.disc, this.B.prey(sp), INK, 131 + (k % 3) * 9, 64 + Math.floor(k / 3) * 9);
     } else if (this.key === 'habitat') {
@@ -793,7 +794,7 @@ export class EncounterScene {
         ui.text(`< ${row.get(this.testInput)} >`, 76, y, { size: 7, color: row.color ? COLOR_HEX[row.color(this.testInput)] : INK });
         if (i === this.row) ui.cursor(6, y);
       });
-      if (this.key === 'court') ui.text(`rival: ${this.testInput.a.join('/')}`, 14, 102 + rows.length * 12, { size: 5, color: MUTED });
+      if (this.key === 'court') ui.text(`rival: ${this.B.suitorText ? this.B.suitorText(this.testInput.a) : this.testInput.a.join('/')}`, 14, 102 + rows.length * 12, { size: 5, color: MUTED });
       ui.text(this.B.testHint(this.sp), 168, 104, { size: 6, align: 'right' });
       ui.text('B: back', 168, 116, { size: 6, align: 'right' });
       ui.text('costs 1 patience', 168, 128, { size: 5, align: 'right', color: MUTED });
@@ -820,10 +821,11 @@ export class EncounterScene {
       [i.a, i.b].forEach((t, k) => {
         const x = 128 + k * 32;
         ui.sprite(individualSprite(sp, individualFromTraits(t, 1000 + k)), x, 88, 26 * sizeScale(individualFromTraits(t)), k === 0);
-        ui.text(t.join('/'), x, 89, { size: 5, align: 'center', color: this.shown.o === k ? YES : INK });
+        ui.text(this.B.suitorText ? this.B.suitorText(t) : t.join('/'), x, 89, { size: this.B.suitorText ? 4 : 5, align: 'center', color: this.shown.o === k ? YES : INK });
       });
       if (this.mode === 'test') ui.text('DECOY', 160, 63, { size: 5, align: 'center', color: MUTED });
     }
+    this.B.drawUI?.(ui, sp, this.shown);
     if (this.shown.o !== undefined && this.mode !== 'test') {
       const t = this.B.outText(sp, this.shown);
       ui.text(t, 146, 60, { size: 5, align: 'center', color: this.B.obsText(sp, this.shown)[2] ? YES : NO });
@@ -836,7 +838,7 @@ export class EncounterScene {
     ui.box(0, 33, 114, 63);
     ui.text(`${this.label} NOTES`, 6, 37, { size: 5, color: MUTED });
     ui.text(`${rec.obs.length} obs`, 108, 37, { size: 5, align: 'right', color: MUTED });
-    if (this.key === 'court') ui.text('size/shade/marks', 6, 43, { size: 4, color: MUTED });
+    if (this.key === 'court') ui.text(B.legend || 'size/shade/marks', 6, 43, { size: 4, color: MUTED });
     rec.obs.slice(-3).forEach((o, k) => {
       const y = 48 + k * 8;
       const [l, r, good] = B.obsText(sp, o);
@@ -864,7 +866,7 @@ export class EncounterScene {
     const { sp, B, rec } = this;
     ui.box(0, 0, 176, 48);
     ui.text(`${this.label} NOTES (${rec.obs.length})`, 6, 4, { size: 5, color: MUTED });
-    if (this.key === 'court') ui.text('size/shade/marks', 170, 4, { size: 5, align: 'right', color: MUTED });
+    if (this.key === 'court') ui.text(B.legend || 'size/shade/marks', 170, 4, { size: 5, align: 'right', color: MUTED });
     const recent = rec.obs.slice(-10);
     recent.forEach((o, k) => {
       const col = k % 2, y = 11 + Math.floor(k / 2) * 7, x = 6 + col * 84;

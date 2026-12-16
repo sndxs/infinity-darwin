@@ -4,7 +4,7 @@
 // reading critically and replicating matters.
 import { RNG, hash32 } from '../rng.js';
 import { getSpecies, DISCIPLINES, FAMILIES_PER_DISC, PLANT_BASE, PLANT_FAMILIES_PER_DISC } from '../species.js';
-import { BEHAVIOURS, speciesBehaviours, ruleOf, consistent, equivalent } from '../behaviours.js';
+import { behaviourFor, speciesBehaviours, ruleOf, consistent, equivalent } from '../behaviours.js';
 import { variantFreq, isVariant, fitOf } from '../noise.js';
 
 export const JOURNALS = [
@@ -53,7 +53,7 @@ export function getIssue(seed, vol) {
       : di + DISCIPLINES.length * r.int(0, FAMILIES_PER_DISC - 1);
     const sp = getSpecies(seed, family, r.int(0, maxTier));
     const key = r.pick(speciesBehaviours(sp));
-    const B = BEHAVIOURS[key];
+    const B = behaviourFor(sp, key);
     const truth = ruleOf(sp, key);
     const n = r.pick(SAMPLES);
     // their observations: always real
@@ -110,7 +110,7 @@ export function openClaims(st, spId, key) {
 // your published result replicated it? Returns lines to show.
 export function judgeClaims(st, sp, key, rec) {
   const L = litState(st);
-  const B = BEHAVIOURS[key];
+  const B = behaviourFor(sp, key);
   const own = rec.obs.filter((o) => !o.src);
   const lines = [];
   const v = variantFreq(sp), dna = new Set(st.journal[sp.id]?.dna?.inds || []);
