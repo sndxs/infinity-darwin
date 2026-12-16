@@ -142,4 +142,25 @@ misma estrategia ingenua, desde una partida nueva.
 | 4. Tutorial del buceo al salir del agua | El diálogo se muestra en el primer `update()` de la escena submarina | Aparecía al volver a la superficie | Aparece al sumergirse |
 | 5. Demasiado texto | Las páginas se arman por frases y nunca cortan una frase si cabe en una página. La introducción es más corta y el saludo del encuentro va en una línea | Intro de 14 páginas (unas 26 pulsaciones); encuentros de 8-10 pulsaciones | Intro de 10 páginas (19 pulsaciones); encuentros de 2-6 pulsaciones (10 cuando el juego explica la prueba arriesgada) |
 
-Las fricciones 6 a 10 quedan pendientes.
+La fricción 6 (introducción larga) quedó resuelta con la 5.
+
+## Fricciones 7 a 10 y la estación de campo (tercera prueba)
+
+| Fricción | Arreglo | Comprobado |
+|---|---|---|
+| 7. Con paciencia 0 el encuentro no termina solo | Con paciencia 0 el cursor salta a LEAVE: una sola pulsación de A para salir. Se puede seguir eligiendo una HIPÓTESIS con lo anotado (vale como evidencia); si se elige, la criatura se va y el encuentro termina | El autopiloto vio el cursor en LEAVE |
+| 8. No dice adónde llevar una regla lista | Cuando una regla queda lista, y en cada encuentro siguiente con esa especie, el juego nombra la estación de campo más cercana con distancia y dirección ("the FIELD STATION in Rookport, about 13 steps northeast") | Los mensajes aparecieron así |
+| 9. Pulsaciones rápidas que se pierden | Si llega una segunda pulsación del mismo botón en el mismo cuadro, se guarda para el cuadro siguiente (`Input.queued`) | Revisado en el código |
+| 10. Los hisopos se acaban rápido | Se dejan escasos a propósito, pero ahora el juego avisa al usar el último y dice dónde conseguir más: cajas de suministros (el radar), mercados (15 cr) y becas | Revisado en el código |
+
+**Estación de campo (no se había probado):** esta vez el autopiloto jugó como
+un buen estudiante, buscando pruebas arriesgadas. En 82 s tuvo 2 reglas
+listas. Caminó a la estación de Rookport siguiendo la indicación, entró, habló
+con la científica y eligió PUBLISH. Resultado: ADN secuenciado (+16 Biología),
+2 artículos aceptados (+100 Matemática) y las dos reglas pasaron a "done".
+Todo el ciclo funciona de punta a punta.
+
+**Para revisar después (equilibrio):** 100 puntos de Matemática en 82 s
+alcanzan para el primer título (B.Sc., 60 puntos). Con la estrategia ideal se
+avanza muy rápido. Puede estar bien para el inicio, pero conviene mirarlo con
+datos de jugadores reales.

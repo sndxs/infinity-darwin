@@ -13,6 +13,7 @@ export class Input {
   constructor() {
     this.codes = new Set();
     this.just = new Set();
+    this.queued = []; // presses that arrive while this frame already has one of that button
     this.dirStack = [];
     addEventListener('keydown', (e) => {
       if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
@@ -21,7 +22,8 @@ export class Input {
       e.preventDefault();
       if (e.repeat) return;
       this.codes.add(e.code);
-      this.just.add(k);
+      // two quick taps of the same button within one frame: keep the second for the next frame
+      if (this.just.has(k)) this.queued.push(k); else this.just.add(k);
       if (DIRS.includes(k)) {
         this.dirStack = this.dirStack.filter((d) => d !== k);
         this.dirStack.push(k);
@@ -38,5 +40,10 @@ export class Input {
   down(k) { for (const c of this.codes) if (MAP[c] === k) return true; return false; }
   pressed(k) { return this.just.has(k); }
   dirHeld() { return this.dirStack[this.dirStack.length - 1] || null; }
-  endFrame() { this.just.clear(); }
+  endFrame() {
+    this.just.clear();
+    const q = this.queued;
+    this.queued = [];
+    if (q.length) { this.just.add(q.shift()); this.queued.push(...q); }
+  }
 }

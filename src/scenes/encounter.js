@@ -19,6 +19,7 @@ import {
 } from '../behaviours.js';
 import { individualSprite, sizeScale, drawStimulus, drawForm } from '../sprites.js';
 import { ChoiceScene, paginate } from './dialog.js';
+import { nearestTown } from '../gen/wanderers.js';
 import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd, once } from '../ecd/model.js';
@@ -138,7 +139,7 @@ export class EncounterScene {
       if (goal && this.rec.inds.length >= goal) intro.push(`Your n=${goal} follow-up paper is ready: take it to a FIELD STATION.`);
       else if (goal) intro.push(`Observe more individuals to grow your sample for a follow-up paper (${this.rec.inds.length}/${goal}).`);
     }
-    else if (this.rec.status === 'claim') intro.push(`Your hypothesis "${this.B.ruleText(sp, this.rec.hyp)}" is ready: take it to the FIELD STATION of any town.`);
+    else if (this.rec.status === 'claim') intro.push(`Your hypothesis "${this.B.ruleText(sp, this.rec.hyp)}" is ready: take it to ${this.stationHint()}.`);
     else if (this.rec.hyp) intro.push(`Your working hypothesis: "${this.B.ruleText(sp, this.rec.hyp)}". Test it!`);
     this.candidates = buildCandidates(this.B, sp, this.truth, this.seedObs, r, 4, this.rec.hyp);
     // published claims from journals you own appear among the hypotheses
@@ -238,6 +239,13 @@ export class EncounterScene {
   // something different: only then can the test tell the ideas apart. If no
   // rival is left, every test is risky. (Confirming only where all ideas agree
   // is confirmation bias.)
+  // "the FIELD STATION in Rookport, 140 steps north-east"
+  stationHint() {
+    const n = nearestTown(this.game.world, this.where.x, this.where.y);
+    if (!n) return 'the FIELD STATION of any town (press M for the map)';
+    return n.d < 12 ? `the FIELD STATION here in ${n.town.name}` : `the FIELD STATION in ${n.town.name}, about ${n.d} steps ${n.dir}`;
+  }
+
   isRisky(input) {
     const { B, rec } = this;
     if (!rec.hyp) return false;
@@ -294,7 +302,7 @@ export class EncounterScene {
         logEvent(this.game.state, `Hypothesis ready for review: ${sp.name} ${this.label.toLowerCase()}`);
         this.sfxLater = 'confirm';
         return [`Prediction confirmed! That makes ${rec.conf} confirmations from ${rec.inds.length} individuals.`,
-          'That is enough evidence! Take your hypothesis to a FIELD STATION for peer review.'];
+          `That is enough evidence! Take your hypothesis to ${this.stationHint()} for peer review.`];
       }
       if (rec.status === 'claim') return ['As predicted.'];
       const more = [];
@@ -430,7 +438,7 @@ export class EncounterScene {
 
   sample() {
     const st = this.game.state, bag = st.bag;
-    if ((bag.swab || 0) <= 0) return this.say('You have no DNA swabs left. Look for supply crates.');
+    if ((bag.swab || 0) <= 0) return this.say('You have no DNA swabs left. Supply crates hold them (the radar shows the nearest), MARKETS sell them for 15 cr, and grants send them.');
     if (this.tired()) return;
     const ind = this.ind;
     if (hasStatus(st, 'rash')) return this.say('Your hands itch too much with that RASH to take a sample. Cure it or wait.');
@@ -469,7 +477,7 @@ export class EncounterScene {
     if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
     audio.sfx('item');
     this.say(this.lowPatience([(this.plant ? `You snip a tiny leaf from the ${ind.sex === 'F' ? 'female' : 'male'}-flowered ${this.sp.name}.` : `You gently swab a few cells from the ${ind.sex === 'F' ? 'female' : 'male'} ${this.sp.name}.`),
-      this.brushSaved ? 'Your technology picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.`, ...geno, ...(ill ? [line.venomous ? `Ouch! It is venomous. ${ill}` : `Ouch! It stings. ${ill}`] : [])]));
+      this.brushSaved ? 'Your technology picked up the cells: no swab used!' : `DNA sample stored (${bag.swab} swab${bag.swab === 1 ? '' : 's'} left). Analyse it at a FIELD STATION.${bag.swab === 0 ? ' That was your last swab: crates and MARKETS have more.' : ''}`, ...geno, ...(ill ? [line.venomous ? `Ouch! It is venomous. ${ill}` : `Ouch! It stings. ${ill}`] : [])]));
     this.brushSaved = false;
   }
 
@@ -512,11 +520,12 @@ export class EncounterScene {
     logEvent(st, `Proposed: "${B.ruleText(sp, c)}"`);
     rec.hyp = c; rec.conf = 0; rec.miss = 0; rec.inds = []; rec.status = 'open'; rec.encs = []; rec.risky = 0;
     audio.sfx('confirm');
+    const out = this.patience <= 0 && !this.plant ? () => this.say(`${sp.name} wanders off. Test your idea next time you meet one.`, () => this.end('left')) : undefined;
     this.say([
       `${had ? 'You drop your old idea. ' : ''}New working hypothesis: "${B.ruleText(sp, c)}".`,
       `To establish it you need ${this.need} confirmed predictions from at least ${this.indsNeeded} individuals, and at least one RISKY test: a case where your idea predicts something different from the rival ideas.`,
       'Only observations made AFTER proposing it count as evidence. Use TEST and OBSERVE!',
-    ]);
+    ], out);
   }
 
   openBag() {
@@ -658,6 +667,8 @@ export class EncounterScene {
       return;
     }
     if (this.mode === 'menu') {
+      // out of patience: only HYPOTHESIS and LEAVE are left, so the cursor jumps to LEAVE
+      if (this.patience <= 0 && !this.zeroCursor) { this.zeroCursor = true; this.menuIdx = 5; }
       const i = this.menuIdx;
       if (inp.pressed('left') || inp.pressed('right')) this.menuIdx = i ^ 1;
       if (inp.pressed('up')) this.menuIdx = (i + 4) % 6;

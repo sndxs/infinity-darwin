@@ -70,11 +70,12 @@ export function wanderersOf(world, node) {
   return list;
 }
 
-// The nearest town to (x, y), with a compass direction.
-function nearestTown(world, x, y) {
+// The nearest town to (x, y), with a compass direction. (Every town has a
+// FIELD STATION, so this is also the nearest station.)
+export function nearestTown(world, x, y) {
   const rx = Math.floor(x / REGION), ry = Math.floor(y / REGION);
   let best = null;
-  for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
+  for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) {
     const t = world.node(rx + i, ry + j).town;
     if (!t) continue;
     const d = Math.hypot(t.x - x, t.y - y);
