@@ -247,3 +247,22 @@ Corregido: ahora guarda piezas solo si puede pagar la construcción, y vuelve al
 
 - Las medicinas de MIX no se pueden vender; solo sirven para curar animales enfermos, y cada cura deja una esencia.
 - Las granjas cuentan pasos. Correr en círculos por el pueblo, sin hacer ciencia, también produce.
+
+## Venta de medicinas y una corrección a las cifras
+
+**Venta de medicinas:** la farmacia del mercado tiene ahora la opción SELL
+MEDICINES. Compra las medicinas que mezclaste en el laboratorio a la mitad del
+precio de tienda. Comprar en oferta (60 %) y revender (50 %) da pérdida, así
+que no se puede explotar. La pantalla aconseja guardar algunas: curar a un
+animal enfermo deja una esencia y sube tu rango de veterinario.
+
+**Prueba:** el autopiloto tenía 3 pomadas, 2 geles para entablillar y 1 tónico.
+Vendió 2 pomadas y 1 gel por 24 cr y guardó una de cada una. Ahora lo hace solo
+en cada visita al mercado con la estrategia `farm`.
+
+**Corrección:** el juego da 60 cr al empezar, pero ese saldo solo se crea la
+primera vez que el juego lo consulta. Antes de eso, el autopiloto lo leía como
+0. Por eso, en cada prueba, la primera ganancia registrada está inflada en 60 cr
+(por ejemplo, la primera visita a la estación dio +30 cr, no +90). Las demás
+cifras están bien. Corregido: el autopiloto ahora usa la misma función `money()`
+que el juego.

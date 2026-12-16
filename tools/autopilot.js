@@ -34,6 +34,7 @@ import { nearestTown } from '/src/gen/wanderers.js';
 import { T } from '/src/tiles.js';
 import { workableFamilies, missing, techLevel, familyKnowledge, RECIPE, MAX_LEVEL, essencePiles, mixResult, essenceKnown } from '/src/gen/gadgets.js';
 import { stewardKnowledge, stewardOf, FARM_COST } from '/src/gen/farming.js';
+import { money } from '/src/scenes/market.js'; // reads START_MONEY (60) on a new game
 import { speciesById } from '/src/species.js';
 
 const g = () => window.game;
@@ -51,14 +52,14 @@ function show() {
   if (!box) { box = document.createElement('div'); box.id = 'apbox'; document.body.appendChild(box); }
   box.style.cssText = 'position:fixed;right:6px;top:6px;width:260px;max-height:96vh;overflow:hidden;font:11px/1.35 monospace;background:rgba(10,20,16,.88);color:#cfe;padding:6px;z-index:999;border-radius:6px;pointer-events:none';
   const st = g().state;
-  box.innerHTML = `<b style="color:#8f8">AUTOPILOT</b> <span style="color:#fd8">${st?.money ?? 0} cr · ${st?.bag?.swab ?? 0} swabs</span><br>` + S.log.slice(-24).map((l) => l.replace(/</g, '&lt;')).join('<br>');
+  box.innerHTML = `<b style="color:#8f8">AUTOPILOT</b> <span style="color:#fd8">${st ? money(st) : 0} cr · ${st?.bag?.swab ?? 0} swabs</span><br>` + S.log.slice(-24).map((l) => l.replace(/</g, '&lt;')).join('<br>');
 }
 const say = (s) => { S.log.push(s); show(); };
 const friction = (s) => { if (!S.friction.includes(s)) { S.friction.push(s); say('⚠ ' + s); } };
 const ledger = (label) => {
   const st = g().state;
   const farmed = (st.farms || []).reduce((a, f) => a + f.n, 0);
-  S.stats.money.push({ t: Math.round(st.playTime), steps: st.steps || 0, label, money: st.money || 0, swabs: st.bag.swab || 0, farmed, products: (st.products || []).length });
+  S.stats.money.push({ t: Math.round(st.playTime), steps: st.steps || 0, label, money: money(st), swabs: st.bag.swab || 0, farmed, products: (st.products || []).length });
   show();
 };
 
@@ -247,20 +248,21 @@ async function leave(room) {
 
 // One visit: enter, talk, follow a menu plan, leave. Logs money, swabs, presses.
 async function visit(town, bd, label, role, plan) {
-  const st = g().state, m0 = st.money || 0, s0 = st.bag.swab || 0, p0 = S.presses, t0 = performance.now(), n0 = S.texts.length;
+  const st = g().state, m0 = money(st), s0 = st.bag.swab || 0, p0 = S.presses, t0 = performance.now(), n0 = S.texts.length;
   S.hurry = true;
   const room = await enter(town, bd, label);
   S.hurry = false;
   if (!room) return;
   if (await talk(room, role)) {
     if (role === 'engineer') { await biotech(room); if (S.strategy === 'farm') { await machines(room); await mixEssences(); await biotechOption('BYE'); } }
+    if (role === 'clerk' && S.strategy === 'farm') await sellMedicines();
     await settle(room, plan);
   }
   await leave(room);
   const B = (S.stats.buildings[label] ||= { visits: 0, presses: 0, money: 0, swabs: 0, secs: 0 });
-  B.visits++; B.presses += S.presses - p0; B.money += (st.money || 0) - m0; B.swabs += (st.bag.swab || 0) - s0; B.secs += Math.round((performance.now() - t0) / 1000);
+  B.visits++; B.presses += S.presses - p0; B.money += money(st) - m0; B.swabs += (st.bag.swab || 0) - s0; B.secs += Math.round((performance.now() - t0) / 1000);
   B.said = S.texts.slice(n0).join(' | ').slice(0, 400);
-  say(`${label}: ${(st.money || 0) - m0 >= 0 ? '+' : ''}${(st.money || 0) - m0} cr, ${(st.bag.swab || 0) - s0 >= 0 ? '+' : ''}${(st.bag.swab || 0) - s0} swabs, ${S.presses - p0} presses`);
+  say(`${label}: ${money(st) - m0 >= 0 ? '+' : ''}${money(st) - m0} cr, ${(st.bag.swab || 0) - s0 >= 0 ? '+' : ''}${(st.bag.swab || 0) - s0} swabs, ${S.presses - p0} presses`);
   ledger(label);
 }
 
@@ -289,7 +291,7 @@ const buySwabs = (opts) => {
   const st = g().state, i = opts.findIndex((o) => o.startsWith('DNA SWAB'));
   if (i < 0) return -1;
   const reserve = S.strategy === 'farm' ? FARM_COST : RESERVE;
-  if ((st.money || 0) - SWAB_PRICE >= reserve && (st.bag.swab || 0) < swabTarget()) { S.stats.swabsBought++; return i; }
+  if (money(st) - SWAB_PRICE >= reserve && (st.bag.swab || 0) < swabTarget()) { S.stats.swabsBought++; return i; }
   return exitIndex(opts);
 };
 
@@ -319,7 +321,7 @@ async function farms() {
   const o = ow(), st = g().state;
   const ready = Object.keys(st.journal).map((id) => speciesById(st.seed, id)).filter((sp) => stewardKnowledge(st, sp).ready && !stewardOf(st, sp.id));
   if (!ready.length) return;
-  const m0 = st.money || 0, f0 = (st.farms || []).length, p0 = S.presses;
+  const m0 = money(st), f0 = (st.farms || []).length, p0 = S.presses;
   await press('start', 60, 250);
   const menu = top();
   if (!menu.options) { friction('start menu did not open'); return; }
@@ -329,7 +331,7 @@ async function farms() {
   for (let tries = 0; tries < 8; tries++) {
     const list = top();
     if (name(list) !== 'ListScene') { if (list.pages) { capture(); await press('a', 50, 170); continue; } break; }
-    const want = list.items.findIndex((it) => it !== 'how' && it.k.ready && !it.on && (!it.k.farm || (st.money || 0) >= FARM_COST));
+    const want = list.items.findIndex((it) => it !== 'how' && it.k.ready && !it.on && (!it.k.farm || money(st) >= FARM_COST));
     if (want < 0) { await press('b', 60, 300); break; }
     let s = 0; while (list.cursor !== want && s++ < 20) await press('down', 40, 90);
     await press('a', 60, 400);
@@ -337,7 +339,7 @@ async function farms() {
   }
   await settle(o);
   const made = (st.farms || []).length - f0;
-  if (made) { S.stats.farmsStarted = (S.stats.farmsStarted || 0) + made; say(`FARMS: started ${made} (${st.farms.map((f) => `${speciesById(st.seed, f.sp).name} ${f.kind}`).join(', ')}), ${(st.money || 0) - m0} cr, ${S.presses - p0} presses`); }
+  if (made) { S.stats.farmsStarted = (S.stats.farmsStarted || 0) + made; say(`FARMS: started ${made} (${st.farms.map((f) => `${speciesById(st.seed, f.sp).name} ${f.kind}`).join(', ')}), ${money(st) - m0} cr, ${S.presses - p0} presses`); }
   ledger('farms');
 }
 
@@ -348,7 +350,7 @@ function keepParts(st, fam) {
   const lv = techLevel(st, fam);
   if (lv >= MAX_LEVEL) return 0;
   const R = RECIPE[lv + 1], k = familyKnowledge(st, fam);
-  return k.rules >= R.rules && k.dna >= R.dna && (st.money || 0) >= R.cost ? R.parts : 0;
+  return k.rules >= R.rules && k.dna >= R.dna && money(st) >= R.cost ? R.parts : 0;
 }
 // Back to the BIOTECH menu (from a list or a message) and choose an option.
 async function biotechOption(opt) {
@@ -396,6 +398,37 @@ async function mixEssences() {
     if (made) S.stats.mixed = (S.stats.mixed || 0) + 1;
     say(`mix ${best.pair.map((k) => piles[k].sp.name).join('+')}: ${made ? 'made ' + Object.keys(st.items).join(', ') : 'sludge (properties learned)'}`);
   }
+}
+
+// MARKET > PHARMACY > SELL MEDICINES: sell mixed medicines, keeping one of
+// each to treat sick animals.
+async function sellMedicines() {
+  const st = g().state;
+  for (let n = 0; n < 30 && !top().options?.includes('PHARMACY'); n++) { if (top().pages) { capture(); await press('a', 50, 170); } else await sleep(80); }
+  const menu = top();
+  if (!menu.options?.includes('PHARMACY')) return;
+  const extra = () => Object.entries(st.items || {}).filter(([, n]) => n > 1).length;
+  if (!extra()) return;
+  const m0 = money(st);
+  let c = 0; while (menu.cursor !== 1 && c++ < 10) await press(menu.cursor < 1 ? 'down' : 'up', 40, 90);
+  await press('a', 60, 400);
+  for (let n = 0; n < 10 && name(top()) !== 'ListScene'; n++) { if (top().pages) { capture(); await press('a', 50, 170); } else await sleep(80); }
+  const list = top();
+  if (name(list) !== 'ListScene') { friction('pharmacy list did not open'); return; }
+  const si = list.items.indexOf('sell');
+  let s = 0; while (list.cursor !== si && s++ < 20) await press('down', 40, 90);
+  await press('a', 60, 400);
+  for (let k = 0; k < 20; k++) {
+    const ch = top();
+    if (!ch.options) break;
+    const want = ch.options.findIndex((o) => { const m = / x(\d+) /.exec(o); return m && Number(m[1]) > 1; });
+    if (want < 0) { let b = 0; while (ch.cursor !== ch.options.length - 1 && b++ < 12) await press('down', 40, 90); await press('a', 60, 300); break; }
+    let t = 0; while (ch.cursor !== want && t++ < 12) await press(ch.cursor < want ? 'down' : 'up', 40, 90);
+    await press('a', 60, 300);
+  }
+  if (name(top()) === 'ListScene') await press('b', 60, 300);
+  S.stats.medsSold = (S.stats.medsSold || 0) + (money(st) - m0);
+  say(`pharmacy: sold medicines for ${money(st) - m0} cr (kept ${Object.entries(st.items || {}).map(([k, n]) => `${k} x${n}`).join(', ')})`);
 }
 
 // BIOTECH > MACHINES: turn spare parts into products.
@@ -502,5 +535,5 @@ export async function sell() {
 export function stop() { S.stopped = true; }
 export function report() {
   const st = g().state;
-  return { friction: S.friction, stats: S.stats, presses: S.presses, money: st.money, swabs: st.bag.swab, papers: st.papers, published: st.published };
+  return { friction: S.friction, stats: S.stats, presses: S.presses, money: money(st), swabs: st.bag.swab, papers: st.papers, published: st.published };
 }

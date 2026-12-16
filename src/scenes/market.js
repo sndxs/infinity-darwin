@@ -170,19 +170,26 @@ export const medPrice = (st, town, id) => (id === pharmacyOffer(st, town) ? Math
 
 export function openPharmacy(game, town, back) {
   const st = game.state;
-  const items = [...MEDS, 'consult', 'back'];
+  const items = [...MEDS, 'sell', 'consult', 'back'];
   const GOOD = '#3a8a3a', BLUE = '#2a6e9a', MUTED = '#9a9488';
   const forWho = (r) => (r.heals === '*' ? 'FOR YOU AND ANIMALS' : r.heals ? 'FOR SICK ANIMALS' : 'FOR YOU');
   const open = (cursor = 0) => game.push(new ListScene(game, {
     title: 'PHARMACY', items, cursor,
     row: (it) => {
       if (it === 'consult') return { name: 'CONSULT', sub: `${CONSULT_PRICE} cr per illness` };
+      if (it === 'sell') { const n = heldMeds().reduce((a, r) => a + st.items[r.id], 0); return { name: 'SELL MEDICINES', sub: `half price · you have ${n}`, subColor: n ? GOOD : MUTED }; }
       if (it === 'back') return { name: 'BACK', sub: '' };
       const off = it.id === pharmacyOffer(st, town);
       return { name: it.name, sub: `${medPrice(st, town, it.id)} cr${off ? ' OFFER' : ''} · have ${st.items?.[it.id] || 0}`, subColor: off ? GOOD : MUTED };
     },
     detail: (ui, it) => {
       if (it === 'back') { wrapTo(ui, 'Back to the market.', 9, 4.5); return; }
+      if (it === 'sell') {
+        let y = wrapTo(ui, 'SELL MEDICINES', 9, 5, BLUE);
+        y = wrapTo(ui, 'The pharmacist buys the medicines you MIXED at a BIOTECH LAB, at half the shop price.', y + 2, 4.5);
+        wrapTo(ui, 'Keep some: curing a sick animal (BAG > TREAT) leaves you an essence and makes you a better vet.', y + 2, 4.5, MUTED);
+        return;
+      }
       if (it === 'consult') {
         let y = wrapTo(ui, 'CONSULT', 9, 5, BLUE);
         y = wrapTo(ui, 'The pharmacist examines you and treats every illness you have, on the spot.', y + 2, 4.5);
@@ -201,6 +208,7 @@ export function openPharmacy(game, town, back) {
     onBack: back,
     onSelect: (it, j) => {
       if (it === 'back') return back();
+      if (it === 'sell') return sellMeds(0, () => open(j));
       if (it === 'consult') {
         const ill = activeStatuses(st);
         if (!ill.length) return game.say('The pharmacist checks you over. "You are perfectly healthy! Come back if you feel unwell."', () => open(j));
@@ -220,6 +228,27 @@ export function openPharmacy(game, town, back) {
       open(j);
     },
   }));
+  // the medicines you hold, one row each, sold one at a time
+  const heldMeds = () => MEDS.filter((r) => (st.items?.[r.id] || 0) > 0);
+  const sellMeds = (cursor, done) => {
+    const held = heldMeds();
+    if (!held.length) return game.say('You have no medicines to sell. MIX essences at a BIOTECH LAB to make some.', done);
+    game.push(new ChoiceScene(game, {
+      x: 40, y: 4, w: 132, size: 7, lineH: 13, cursor: Math.min(cursor, held.length),
+      options: [...held.map((r) => `${r.name.slice(0, 13).padEnd(13)} x${st.items[r.id]} ${String(MED_PRICES[r.id] >> 1).padStart(3)}`), 'BACK'],
+      drawExtra: (ui) => moneyBox(ui, st),
+      onCancel: done,
+      onSelect: (k) => {
+        const r = held[k];
+        if (!r) return done();
+        st.items[r.id]--;
+        if (!st.items[r.id]) delete st.items[r.id];
+        addMoney(st, MED_PRICES[r.id] >> 1);
+        audio.sfx('item');
+        sellMeds(k, done);
+      },
+    }));
+  };
   game.say(['The pharmacist smiles. "Medicines for you, and for any creature you find unwell."'], () => open(0));
 }
 
