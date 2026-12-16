@@ -6,7 +6,7 @@ import { geneticsOf, chromosomeCount, ploidyName, similarity, diversityOf, BASES
 import { specimenSprite, silhouette } from '../sprites.js';
 import { degreeIndex } from '../species.js';
 import { MUTED, INK } from '../ui.js';
-import { evidence, once } from '../ecd/model.js';
+import { evidence, once, logEvent } from '../ecd/model.js';
 
 const ROWS = 6;
 const GREEN = '#2e9a46';
@@ -45,6 +45,15 @@ export class JournalScene {
     if (inp.pressed('up')) this.cursor = (this.cursor + n - 1) % n;
     if (inp.pressed('down')) this.cursor = (this.cursor + 1) % n;
     if (inp.pressed('a')) { this.detail = true; this.page = 0; }
+    // FOCUS: only focus species appear in encounters (none set = all species)
+    if (inp.pressed('right') || inp.pressed('left')) {
+      const st = this.game.state, id = this.list[this.cursor].sp.id;
+      st.focus ||= [];
+      const i = st.focus.indexOf(id);
+      if (i >= 0) st.focus.splice(i, 1); else st.focus.push(id);
+      logEvent(st, `${i >= 0 ? 'Removed' : 'Set'} FOCUS on ${this.list[this.cursor].sp.name}`);
+      if (i < 0 && once(st, 'focusTip')) this.game.say(['FOCUS set! From now on only your FOCUS species appear in encounters, so you save time on species you are done with.', 'Where none of them lives, nothing appears: check their habitat in the journal. Press < or > again to remove the FOCUS.']);
+    }
   }
 
   draw(g) {
@@ -76,13 +85,15 @@ export class JournalScene {
       ui.sprite(e.documented ? specimenSprite(sp) : silhouette(sp), 22, y + 17, 18);
       ui.text(sp.name, 36, y + 1, { size: 7 });
       ui.text(`${sp.disc} · gen ${sp.tier}`, 36, y + 10, { size: 5, color: DISC_INFO[sp.disc].color });
+      if (this.game.state.focus?.includes(sp.id)) ui.text('FOCUS', 36 + ui.measure(sp.name, 7) + 4, y + 2, { size: 5, color: '#c04a10' });
       const behs = speciesBehaviours(sp);
       const done = behs.filter((b) => e.beh?.[b]?.status === 'done').length;
       ui.text(`${done}/${behs.length} behaviours`, 168, y + 2, { size: 5, align: 'right', color: done ? GREEN : MUTED });
       ui.text(e.dna?.inds?.length ? 'DNA done' : 'no DNA', 168, y + 10, { size: 5, align: 'right', color: e.dna?.inds?.length ? GREEN : MUTED });
       if (start + k === this.cursor) ui.cursor(5, y + 4);
     }
-    ui.text('A: details   B: close', 88, 135, { size: 5, align: 'center', color: MUTED });
+    const nf = this.game.state.focus?.length || 0;
+    ui.text(`A: details   <>: focus${nf ? ` (${nf} set)` : ''}   B: close`, 88, 135, { size: 5, align: 'center', color: MUTED });
   }
 
   drawOverview(ui, { sp, e }) {

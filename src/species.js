@@ -459,6 +459,15 @@ export function wildSpecies(seed, x, y, habitat, origin, r, rare = 0) {
   return roll < 3 ? list[dom] : list[Math.floor(roll - 3) % list.length];
 }
 
+// FOCUS: species you chose in the journal. When some are set, only they
+// appear in encounters. Returns a focus species living here, or null when
+// none of them lives in this habitat and region (no encounter then).
+export function focusedSpecies(seed, x, y, habitat, origin, r, focus) {
+  if (!HABITATS[habitat]) habitat = 'grass';
+  const here = regionSpecies(seed, x, y, habitat, origin).filter((sp) => focus.includes(sp.id));
+  return here.length ? here[r.int(0, here.length - 1)] : null;
+}
+
 // ---------------------------------------------------------------- career
 
 export const DEGREES = [

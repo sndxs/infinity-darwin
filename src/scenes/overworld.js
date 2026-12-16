@@ -5,7 +5,7 @@ import { Mover, DIRS, OPPOSITE } from '../entities.js';
 import { characterSprite, supplySprite } from '../sprites.js';
 import { drawTiles } from '../render.js';
 import { RNG, hash32 } from '../rng.js';
-import { wildSpecies, plantAt, speciesById, HABITATS } from '../species.js';
+import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS } from '../species.js';
 import { ChoiceScene } from './dialog.js';
 import { fx as techFx, stepTech } from '../gen/gadgets.js';
 import { stepFarms } from '../gen/farming.js';
@@ -235,7 +235,19 @@ export class OverworldScene {
   }
 
   startEncounter(habitat = 'grass', lure = null, rare = 0) {
-    const p = this.player;
+    const p = this.player, focus = this.game.state.focus || [];
+    // FOCUS (set in the journal): only focus species show up; none here = no encounter
+    if (!lure && focus.length) {
+      const f = focusedSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), focus);
+      if (!f) {
+        const key = `${Math.floor(p.x / REGION)},${Math.floor(p.y / REGION)},${habitat}`;
+        if (this.focusTold !== key) { this.focusTold = key; this.showBanner('No FOCUS species here'); }
+        return;
+      }
+      this.justMoved = false;
+      this.game.push(new EncounterScene(this.game, f, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat }));
+      return;
+    }
     let sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare);
     // variety: the same species at most twice in a row (a lure still brings its species)
     const recent = (this.recentSp ||= []);

@@ -10,7 +10,7 @@ import { characterSprite } from '../sprites.js';
 import { drawTiles } from '../render.js';
 import { RNG, fbm, hash32, rand01 } from '../rng.js';
 import { coastDistance, continentAt } from '../gen/geo.js';
-import { wildSpecies } from '../species.js';
+import { wildSpecies, focusedSpecies } from '../species.js';
 import { EncounterScene } from './encounter.js';
 import { playerPal } from '../avatar.js';
 import { fx as techFx } from '../gen/gadgets.js';
@@ -118,8 +118,9 @@ export class UnderwaterScene {
     if (this.air === 15) audio.sfx('blip');
     if (this.air <= 0) { this.surfaceUp('Out of breath! You kick back up to the surface.'); return; }
     if (this.tile(p.x, p.y) === T.KELP && Math.random() < 0.12) {
-      const sp = wildSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, new RNG((Math.random() * 4294967296) >>> 0));
-      this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(st), { habitat: 'reef' }));
+      const r = new RNG((Math.random() * 4294967296) >>> 0), focus = st.focus || [];
+      const sp = focus.length ? focusedSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, r, focus) : wildSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, r);
+      if (sp) this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(st), { habitat: 'reef' }));
     }
   }
 
