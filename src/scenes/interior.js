@@ -28,7 +28,7 @@ export class InteriorScene {
     this.building = building;
     this.pal = playerPal;
     this.room = buildInterior(game.world.seed, town, building);
-    this.music = building.lab || building.test ? 'lab' : building.train ? 'field' : 'home';
+    this.music = `${building.lab || building.test ? 'lab' : 'home'}|${town.name}`;
     this.player = new Mover(this.room.mat.x, this.room.mat.y - 1, 'up');
     this.npcs = this.room.npcs.map((d) => Object.assign(new Mover(d.x, d.y, d.dir || 'down'), d, { homeX: d.x, homeY: d.y, wait: 1 + Math.random() * 2 }));
     this.time = 0;

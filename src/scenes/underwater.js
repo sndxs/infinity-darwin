@@ -42,7 +42,7 @@ export class UnderwaterScene {
     this.game = game;
     this.surface = surface;
     this.opaque = true;
-    this.music = () => 'field';
+    this.music = 'deep|underwater';
     const p = surface.player, st = game.state;
     this.player = new Mover(p.x, p.y, p.dir);
     this.seed = surface.world.seed;

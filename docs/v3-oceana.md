@@ -64,6 +64,26 @@ continente, así que hay continentes casi helados y otros tropicales.
   reglas del trazado garantizan que ninguna puerta quede tapada.
 - Cada pueblo tiene un estilo: plaza, parque, huerto o sencillo.
 
+### Música variada (`src/audio.js`)
+
+Toda la música se compone al vuelo desde una semilla. Cada pieza es original y
+usa uno de cinco estilos:
+
+| Estilo | Inspiración | Rasgos |
+|---|---|---|
+| `baroque` | La música de la época de Newton | Clavecín, bajo que camina hacia el acorde siguiente, figuras de Alberti, progresiones por el círculo de quintas y el motivo repetido sobre cada acorde |
+| `minuet` | Danza cortesana de la misma época | Compás de 3/4: bajo en el primer tiempo y acordes en el 2 y el 3 |
+| `chip` | Música clásica de videojuegos de 8 bits | Melodía de pulso, bajo que salta de octava, arpegios rápidos y batería de ruido |
+| `modern` | Música actual | Lo-fi (swing, acordes de séptima), synthwave (bajo pulsante, bombo en cada tiempo) y pop (I–V–vi–IV, bajo sincopado) |
+| `ambient` | El mar | Pads lentos y una melodía con eco |
+
+- **Por lugar:** cada pueblo y cada continente tienen sus propias piezas. Los
+  continentes fríos, helados o lluviosos suenan en menor. El mar abierto y el
+  fondo marino suenan ambient. Los encuentros son más rápidos (chip, synthwave
+  o barroco en menor), y casas y laboratorios suenan lo-fi o barroco.
+- **Rotación:** cada vez que vuelves a un lugar, y cada dos vueltas de una
+  pieza, se compone otra nueva, muchas veces en otro estilo.
+
 ### Sorpresas (`src/gen/surprises.js`)
 
 Primer paso del motor de [sorpresas.md](sorpresas.md): una sorpresa cada 10

@@ -46,7 +46,22 @@ export class OverworldScene {
   constructor(game) {
     this.game = game;
     this.opaque = true;
-    this.music = () => (this.currentTown ? 'town' : 'field');
+    // music changes with the place: each town and each continent has its own
+    // songs; cold and rainy continents play in minor, the open sea is ambient
+    this.music = () => {
+      const p = this.player;
+      if (this.currentTown) return `town|${this.currentTown.name}`;
+      const at = `${p.x},${p.y},${p.swimming}`;
+      if (this._musAt !== at) {
+        this._musAt = at;
+        if (p.swimming && isOcean(this.world.seed, p.x, p.y)) this._mus = 'sea|surface';
+        else {
+          const c = continentAt(this.world.seed, p.x, p.y);
+          this._mus = `field|${c.i},${c.j}|${['cold', 'frozen', 'rainy'].includes(c.climate) ? 'minor' : 'major'}`;
+        }
+      }
+      return this._mus;
+    };
     this.world = game.world;
     const p = game.state.player;
     this.player = new Mover(p.x, p.y, p.dir || 'down');

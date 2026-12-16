@@ -33,7 +33,7 @@ export class EncounterScene {
   constructor(game, sp, where, onEnd, opts = {}) {
     this.game = game;
     this.opaque = true;
-    this.music = 'encounter';
+    this.music = `encounter|${sp.family ?? sp.disc}`;
     this.sp = sp;
     this.info = DISC_INFO[sp.disc];
     this.where = where;
