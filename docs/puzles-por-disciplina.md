@@ -152,5 +152,16 @@ que clasificarla y elegir la estructura que lo prueba. Un acierto completo da
 "Eats any plant food" y "Chases when the meal is worth the run" y clasificó
 6 láminas en la estación (acertó 4, como estaba programado). No hubo errores.
 
+**Matemática: hecha** (`src/disciplines/math.js`).
+
+- **Alimentación:** semillas numeradas del 1 al 30. Las reglas son pares, primos, cuadrados perfectos, múltiplos, divisores de 24 o 30, triangulares, Fibonacci, y combinaciones.
+- **Apilar (sucesiones):** día n → piedras de su torre. Las sucesiones son aritméticas, geométricas, cuadrados, triangulares, Fibonacci y alternadas.
+- **Bandadas (divisibilidad):** tamaño de la bandada 1–24. Las reglas son múltiplos de k, resto r al dividir por m, divisores de m, primos y cuadrados.
+- **Cortejo:** cada pretendiente baila 3 pasos. Prefiere el patrón aritmético, el simétrico, el creciente, la suma mayor, la suma par o el producto mayor.
+
+**Probado (Matemática):** con FOCUS en Miriling, el autopiloto refutó
+"Eats divisors of 24" con la semilla 15 y estableció "Eats multiples of 3" y
+"Arithmetic: 1 stone on day 1, 2 more each day". No hubo errores.
+
 **Pendiente:** los desafíos de Darwin y la prueba corta de la estación de
 evaluación siguen con la alimentación genérica (paso 5 del orden propuesto).
