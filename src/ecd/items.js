@@ -2,8 +2,8 @@
 // procedurally, each built to elicit evidence about one construct.
 // An item is { construct, prompt, options[], answer, explain }.
 import { RNG } from '../rng.js';
-import { ALL_STIMULI, COLORS, DISC_INFO, describeStimulus, getSpecies, makeRule, ruleText, signature, testRule, MAX_N } from '../species.js';
-import { BEHAVIOURS } from '../behaviours.js';
+import { COLORS, DISC_INFO, getSpecies } from '../species.js';
+import { behaviourFor, ruleOf, speciesBehaviours } from '../behaviours.js';
 
 function shuffleItem(r, prompt, correct, wrongs, construct, explain) {
   const options = [correct, ...wrongs.slice(0, 3)];
@@ -15,56 +15,70 @@ function randomSpecies(r, seed) {
   return getSpecies(seed, r.int(0, 23), r.int(0, 2));
 }
 
-const ATTR = [
-  { k: 'n', name: 'AMOUNT', step: (s, r) => ({ ...s, n: ((s.n + r.int(0, MAX_N - 2)) % MAX_N) + 1 }) },
-  { k: 'c', name: 'COLOUR', step: (s, r) => ({ ...s, c: (s.c + r.int(1, 2)) % 3 }) },
-  { k: 'f', name: 'FORM', step: (s, r) => ({ ...s, f: (s.f + r.int(1, 2)) % 3 }) },
-];
+// Every item uses the species' own puzzles (compounds for Chemistry, light
+// for Physics, food for Biology, numbers for Math), so a learner meets the
+// same kind of case as in the field.
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const caseText = (B, sp, i) => B.obsText(sp, { i, o: true })[0];
+const rowsText = (B, sp, i) => B.rows(sp).map((row) => `${row.label.toLowerCase()} ${row.get(i)}`).join(', ');
 
-// Experimental design: control of variables.
+// Experimental design: control of variables. Uses a behaviour you can vary
+// along two or more settings (light colour and brightness, prey size and
+// distance, the three traits of a courtship decoy...).
 function itemEXP(r, seed) {
-  const sp = randomSpecies(r, seed);
-  const s = { ...r.pick(ALL_STIMULI) };
-  const target = r.int(0, 2), other = (target + r.int(1, 2)) % 3;
-  const d = (x) => describeStimulus(sp.disc, x);
-  const only = ATTR[target].step(s, r);
-  const both = ATTR[other].step(ATTR[target].step(s, r), r);
-  const wrongAttr = ATTR[other].step(s, r);
-  return shuffleItem(r,
-    `A ${sp.name} accepted ${d(s)}. You want to know whether ${ATTR[target].name} matters. Which offer is the best next test?`,
-    `Offer ${d(only)}`, [`Offer ${d(both)}`, `Offer ${d(wrongAttr)}`, `Offer ${d(s)} again`], 'EXP',
-    `Change ONLY the ${ATTR[target].name.toLowerCase()}. If you change two things at once you cannot tell which one caused the reaction.`);
+  for (let tries = 0; tries < 40; tries++) {
+    const sp = randomSpecies(r, seed);
+    const keys = speciesBehaviours(sp).filter((k) => behaviourFor(sp, k).rows(sp).length >= 2);
+    if (!keys.length) continue;
+    const B = behaviourFor(sp, r.pick(keys));
+    const rows = B.rows(sp);
+    const s = B.randomInput(r, sp);
+    const target = r.int(0, rows.length - 1), other = (target + r.int(1, rows.length - 1)) % rows.length;
+    const move = (i, k) => { const x = clone(i); rows[k].step(x, r.int(1, 2)); return x; };
+    const only = move(s, target), both = move(move(s, target), other), wrongAttr = move(s, other);
+    const d = (x) => rowsText(B, sp, x);
+    if (new Set([d(s), d(only), d(both), d(wrongAttr)]).size < 4) continue;
+    const name = rows[target].label.toLowerCase();
+    return shuffleItem(r,
+      `${B.label(sp)}: a ${sp.name} reacted to a test with ${d(s)}. You want to know whether the ${name} matters. Which is the best next test?`,
+      `Try ${d(only)}`, [`Try ${d(both)}`, `Try ${d(wrongAttr)}`, `Try ${d(s)} again`], 'EXP',
+      `Change ONLY the ${name}. If you change two things at once you cannot tell which one caused the reaction.`);
+  }
+  return itemGAME(r);
 }
 
 // Falsification: find the test that separates two hypotheses.
 function itemEVI(r, seed) {
   const sp = randomSpecies(r, seed);
+  const B = behaviourFor(sp, 'feed');
   let a, b;
   for (let i = 0; i < 50; i++) {
-    a = makeRule(r, sp.disc, r.int(0, 1)); b = makeRule(r, sp.disc, r.int(0, 1));
-    if (signature(a) !== signature(b)) break;
+    a = B.makeRule(r, sp, r.int(0, 1)); b = B.makeRule(r, sp, r.int(0, 1));
+    if (B.sig(a) !== B.sig(b)) break;
   }
-  const differ = ALL_STIMULI.filter((s) => testRule(a, s) !== testRule(b, s));
-  const agree = ALL_STIMULI.filter((s) => testRule(a, s) === testRule(b, s));
-  const d = (x) => describeStimulus(sp.disc, x);
+  const ins = B.inputs();
+  const differ = ins.filter((i) => B.outcome(a, i) !== B.outcome(b, i));
+  const agree = ins.filter((i) => B.outcome(a, i) === B.outcome(b, i));
+  if (!differ.length || agree.length < 3) return itemHYP(r, seed);
+  const d = (x) => caseText(B, sp, x);
   const wr = [];
-  while (wr.length < 3 && agree.length) wr.push(`Offer ${d(agree.splice(r.int(0, agree.length - 1), 1)[0])}`);
+  while (wr.length < 3 && agree.length) wr.push(`Try ${d(agree.splice(r.int(0, agree.length - 1), 1)[0])}`);
   return shuffleItem(r,
-    `Two ideas about the ${sp.name}. A: "${ruleText(sp.disc, a)}". B: "${ruleText(sp.disc, b)}". Which test could prove one of them WRONG?`,
-    `Offer ${d(r.pick(differ))}`, wr, 'EVI',
+    `Two ideas about the ${sp.name}. A: "${B.ruleText(sp, a)}". B: "${B.ruleText(sp, b)}". Which test could prove one of them WRONG?`,
+    `Try ${d(r.pick(differ))}`, wr, 'EVI',
     'Only a test where A and B predict DIFFERENT reactions can rule one out. Tests where they agree cannot tell them apart.');
 }
 
 // Hypothesis forming: which rule fits all the data?
 function itemHYP(r, seed) {
-  let sp;
-  do { sp = randomSpecies(r, seed); } while (!sp);
-  const B = BEHAVIOURS.hunt;
+  const sp = randomSpecies(r, seed);
+  const B = behaviourFor(sp, speciesBehaviours(sp).includes('hunt') ? 'hunt' : 'feed');
   const truth = B.makeRule(r, sp, r.int(0, 2));
-  const ns = [];
-  while (ns.length < 3) { const n = r.int(1, 9); if (!ns.includes(n)) ns.push(n); }
-  ns.sort((x, y) => x - y);
-  const data = ns.map((n) => ({ i: { n }, o: B.outcome(truth, { n }) }));
+  const data = [], used = new Set();
+  for (let k = 0; k < 60 && data.length < 3; k++) {
+    const i = B.randomInput(r, sp, truth), key = JSON.stringify(i);
+    if (!used.has(key)) { used.add(key); data.push({ i, o: B.outcome(truth, i) }); }
+  }
   const fits = (rule) => data.every((o) => B.outcome(rule, o.i) === o.o);
   const wr = [];
   const seen = new Set([B.sig(truth)]);
@@ -76,9 +90,8 @@ function itemHYP(r, seed) {
     seen.add(B.sig(c));
     wr.push(B.ruleText(sp, c));
   }
-  const unit = B.outText(sp, { o: 2 }).replace(/^\d+ /, '');
   return shuffleItem(r,
-    `A ${sp.name} was tested 3 times: ${data.map((o) => `${o.i.n} -> ${o.o}`).join(', ')} (${unit}). Which rule fits ALL the data?`,
+    `${B.label(sp)}: a ${sp.name} was tested 3 times: ${data.map((o) => B.obsText(sp, o).slice(0, 2).join(' -> ')).join('; ')}. Which rule fits ALL the data?`,
     B.ruleText(sp, truth), wr, 'HYP',
     'Check every data point against each rule. A rule that fits only some of the data is not good enough.');
 }
@@ -86,29 +99,30 @@ function itemHYP(r, seed) {
 // Belief revision: after a refutation, pick the idea that explains every note.
 function itemREV(r, seed) {
   const sp = randomSpecies(r, seed);
+  const B = behaviourFor(sp, 'feed');
   for (let tries = 0; tries < 80; tries++) {
-    const truth = makeRule(r, sp.disc, 1);
+    const truth = B.makeRule(r, sp, 1);
     const notes = [];
-    const pool = ALL_STIMULI.slice();
-    while (notes.length < 4) { const s = pool.splice(r.int(0, pool.length - 1), 1)[0]; notes.push({ s, yes: testRule(truth, s) }); }
-    if (!notes.some((o) => o.yes) || notes.every((o) => o.yes)) continue;
+    const pool = B.inputs().slice();
+    while (notes.length < 4) { const i = pool.splice(r.int(0, pool.length - 1), 1)[0]; notes.push({ i, o: B.outcome(truth, i) }); }
+    if (!notes.some((o) => o.o) || notes.every((o) => o.o)) continue;
     const wrong = [];
-    const seen = new Set([signature(truth)]);
+    const seen = new Set([B.sig(truth)]);
     for (let i = 0; i < 300 && wrong.length < 3; i++) {
-      const c = makeRule(r, sp.disc, r.int(0, 2));
-      const sig = signature(c);
+      const c = B.makeRule(r, sp, r.int(0, 2));
+      const sig = B.sig(c);
       if (seen.has(sig)) continue;
-      const bad = notes.filter((o) => testRule(c, o.s) !== o.yes).length;
+      const bad = notes.filter((o) => B.outcome(c, o.i) !== o.o).length;
       if (bad === 0 || bad > 2) continue;
       seen.add(sig);
       wrong.push(c);
     }
     if (wrong.length < 3) continue;
     const old = wrong[0];
-    const list = notes.map((o) => `${describeStimulus(sp.disc, o.s)} ${o.yes ? 'YES' : 'NO'}`).join('; ');
+    const list = notes.map((o) => B.obsText(sp, o).slice(0, 2).join(' ')).join('; ');
     return shuffleItem(r,
-      `Your idea "${ruleText(sp.disc, old)}" was refuted. Your notes: ${list}. Which new idea fits ALL notes?`,
-      ruleText(sp.disc, truth), wrong.map((w) => ruleText(sp.disc, w)), 'REV',
+      `Your idea "${B.ruleText(sp, old)}" was refuted. Your notes: ${list}. Which new idea fits ALL notes?`,
+      B.ruleText(sp, truth), wrong.map((w) => B.ruleText(sp, w)), 'REV',
       'A revised idea must explain every note, especially the one that refuted your old idea.');
   }
   return itemEXP(r, seed);
@@ -121,7 +135,7 @@ function itemSAMP(r, seed) {
     const names = ['Ada', 'Bo', 'Cy'];
     const k = r.int(5, 9);
     return shuffleItem(r,
-      `Three researchers claim the ${sp.name} "${ruleText(sp.disc, sp.rule)}". Whose claim is best supported?`,
+      `Three researchers claim the ${sp.name} "${behaviourFor(sp, 'feed').ruleText(sp, ruleOf(sp, 'feed'))}". Whose claim is best supported?`,
       `${names[2]}: ${k} tests on 3 different individuals, some could have failed`,
       [`${names[0]}: 1 test on 1 individual`, `${names[1]}: ${k} tests, all on the same individual`, 'All three are equally strong'], 'SAMP',
       'More tests help, but tests on DIFFERENT individuals tell you about the species, not about one animal.');

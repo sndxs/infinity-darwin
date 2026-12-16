@@ -6,12 +6,12 @@ import { RNG } from '../rng.js';
 import { INK, MUTED, PAPER } from '../ui.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent } from '../ecd/model.js';
-import { BEHAVIOURS } from '../behaviours.js';
+import { BEHAVIOURS, behaviourFor } from '../behaviours.js';
 import { describeStimulus, getSpecies, speciesById, FAMILIES_PER_DISC } from '../species.js';
 import { DISEASES } from '../gen/techdata.js';
 import { CHALLENGES, makeRev, makeSamp, makeExp, makeDiag, standing, fitting } from '../gen/challenges.js';
 
-const FEED = BEHAVIOURS.feed;
+let FEED = BEHAVIOURS.feed; // the feeding puzzle of this challenge's species
 const YES = '#2e8a46', NO = '#c03838', BLUE = '#2a6e9a';
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const fits = (rule, obs) => obs.every((o) => FEED.outcome(rule, o.i) === o.o);
@@ -82,6 +82,8 @@ const noteRow = (sp, o, k, hi = false) => {
 };
 const rule = (sp, d) => FEED.ruleText(sp, d);
 const outWord = (sp, yes) => FEED.outText(sp, { o: yes });
+// what a test case looks like: the discipline's own words (a formula, a colour of light...)
+const describe = (sp, i) => (FEED === BEHAVIOURS.feed ? describe(sp, i) : FEED.obsText(sp, { i, o: false })[0]);
 
 // ------------------------------------------------------------ REV
 
@@ -89,7 +91,7 @@ async function rev({ game, st, nb, sp, lvl, r, say, ask }) {
   const P = makeRev(r, sp, lvl);
   if (!P) return null;
   const all = [...P.notes, P.newNote];
-  nb.title = `${sp.name.toUpperCase()}: FEEDING`;
+  nb.title = `${sp.name.toUpperCase()}: ${FEED.label(sp)}`;
   await say([
     'Did I ever tell you about my earthworms? I played the piano to them, even the bassoon, to see whether they could hear.',
     'They could not! I was disappointed... but a negative result is still a result. It tells you which idea was wrong.',
@@ -122,14 +124,14 @@ async function rev({ game, st, nb, sp, lvl, r, say, ask }) {
   if (P.rival) {
     const [x, y] = P.ideas.map((d, j) => (fits(d, all) ? LETTERS[j] : null)).filter(Boolean);
     await say([`${fixOk ? 'Good! ' : ''}But look: ideas ${x} and ${y} BOTH fit every note. We need a test to tell them apart.`]);
-    nb.sections[0] = { label: 'TESTS WE COULD RUN', rows: P.tests.opts.map((i, j) => ({ tag: `${j + 1}`, text: describeStimulus(sp.disc, i) })) };
+    nb.sections[0] = { label: 'TESTS WE COULD RUN', rows: P.tests.opts.map((i, j) => ({ tag: `${j + 1}`, text: describe(sp, i) })) };
     const t = await ask('Which test would tell the two ideas apart?', P.tests.opts.map((_, j) => `${j + 1}`));
     testOk = t === P.tests.answer;
     evidence(st, `ch_rev_test@${lvl}`, testOk, sp.name);
     const best = P.tests.opts[P.tests.answer];
     const res = FEED.outcome(P.truth, best);
     await say([testOk ? 'Yes! The two ideas disagree on that one.' : `On that test both ideas predict the same thing, so it cannot separate them. Test ${P.tests.answer + 1} can.`,
-      `We try ${describeStimulus(sp.disc, best)}: ${outWord(sp, res)}. That leaves "${rule(sp, P.truth)}".`]);
+      `We try ${describe(sp, best)}: ${outWord(sp, res)}. That leaves "${rule(sp, P.truth)}".`]);
   } else if (fixOk) {
     await say([`Yes! "${rule(sp, P.truth)}" explains every note, including the one that broke my idea.`]);
   }
@@ -141,7 +143,7 @@ async function rev({ game, st, nb, sp, lvl, r, say, ask }) {
 async function samp({ st, nb, sp, lvl, r, say, ask }) {
   const P = makeSamp(r, sp, lvl);
   if (!P) return null;
-  nb.title = `${sp.name.toUpperCase()}: FEEDING`;
+  nb.title = `${sp.name.toUpperCase()}: ${FEED.label(sp)}`;
   await say([
     'I once spent eight years studying barnacles. Eight years! My friends joked I would never finish.',
     'But one barnacle tells you very little. Each individual is a little different, and only many of them show the pattern.',
@@ -210,11 +212,11 @@ async function exp({ st, nb, sp, lvl, r, say, ask }) {
     `So I planted 10 seeds that had stayed dry. ${P.fresh} of 10 sprouted. Salt cost us ${P.fresh - P.salt} seed${P.fresh - P.salt === 1 ? '' : 's'}, but most survived: they CAN cross the sea!`,
   ]);
   // part 2: a test that separates two rival ideas
-  nb.title = `${sp.name.toUpperCase()}: FEEDING`;
+  nb.title = `${sp.name.toUpperCase()}: ${FEED.label(sp)}`;
   nb.sections = [
     { label: 'NOTES', cols: 2, rows: P.notes.map((o, k) => noteRow(sp, o, k)) },
     { label: 'TWO RIVAL IDEAS', rows: P.ideas.map((d, k) => ({ tag: LETTERS[k], text: rule(sp, d), color: BLUE })) },
-    { label: 'TESTS WE COULD RUN', rows: P.tests.opts.map((i, j) => ({ tag: `${j + 1}`, text: describeStimulus(sp.disc, i) })) },
+    { label: 'TESTS WE COULD RUN', rows: P.tests.opts.map((i, j) => ({ tag: `${j + 1}`, text: describe(sp, i) })) },
   ];
   await say([`One more. My friend and I disagree about this ${sp.name}. Both our ideas fit the notes.`, 'Which test should we run to settle it?']);
   const t = await ask('Which test tells idea A from idea B?', P.tests.opts.map((_, j) => `${j + 1}`));
@@ -226,7 +228,7 @@ async function exp({ st, nb, sp, lvl, r, say, ask }) {
   nb.sections[1].rows.forEach((row, j) => { row.strike = P.ideas[j] !== P.truth; });
   await say([
     discOk ? 'Yes! On that test the two ideas predict different results.' : `On test ${t + 1} both ideas predict the same result, so whatever happens, we learn nothing. Test ${P.tests.answer + 1} is where they disagree.`,
-    `We offer ${describeStimulus(sp.disc, best)}: ${outWord(sp, res)}. Idea ${win} wins.`,
+    `We offer ${describe(sp, best)}: ${outWord(sp, res)}. Idea ${win} wins.`,
   ]);
   return controlOk && discOk;
 }
@@ -281,6 +283,7 @@ export function runChallenge(game, id, lvl) {
   const st = game.state;
   const r = new RNG((Math.random() * 4294967296) >>> 0);
   const sp = challengeSpecies(st, r);
+  FEED = behaviourFor(sp, 'feed');
   const nb = new NotebookScene(game, "DARWIN'S NOTEBOOK");
   const say = (pages) => new Promise((res) => game.say(pages, res));
   const ask = (prompt, options) => new Promise((res) => nb.ask(prompt, options, res));

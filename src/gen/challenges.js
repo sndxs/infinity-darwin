@@ -8,7 +8,7 @@
 // This file is pure logic (no scenes): scheduling, selection and the
 // generation of each challenge's puzzle.
 import { CONSTRUCTS, summary, ensureEcd } from '../ecd/model.js';
-import { BEHAVIOURS } from '../behaviours.js';
+import { BEHAVIOURS, behaviourFor } from '../behaviours.js';
 import { DISEASES } from './medicine.js';
 
 export const FREE_MIN = 30 * 60;   // free play lasts at least this long after meeting Darwin...
@@ -117,7 +117,9 @@ export function postponeChallenge(st, D) {
 
 // ------------------------------------------------------------ puzzles
 
-const FEED = BEHAVIOURS.feed;
+// The feeding puzzle of the species' discipline (set by each generator).
+let FEED = BEHAVIOURS.feed;
+const inKey = (i) => JSON.stringify(i);
 const sig = (r) => FEED.sig(r);
 const fits = (rule, obs) => obs.every((o) => FEED.outcome(rule, o.i) === o.o);
 const note = (truth, i) => ({ i, o: FEED.outcome(truth, i) });
@@ -141,6 +143,7 @@ function findRules(r, sp, tier, count, avoid, ok) {
 // The player has to notice the refutation and pick an idea that fits ALL notes.
 // At level 3 a rival also fits, and the player picks the test that separates them.
 export function makeRev(r, sp, lvl) {
+  FEED = behaviourFor(sp, 'feed');
   const tier = ruleTier(lvl);
   for (let tries = 0; tries < 200; tries++) {
     const truth = FEED.makeRule(r, sp, tier);
@@ -148,7 +151,7 @@ export function makeRev(r, sp, lvl) {
     const used = new Set();
     for (let k = 0; k < 80 && notes.length < 3; k++) {
       const i = FEED.randomInput(r, sp, truth);
-      const key = `${i.n}${i.c}${i.f}`;
+      const key = inKey(i);
       if (!used.has(key)) { used.add(key); notes.push(note(truth, i)); }
     }
     const avoid = new Set([sig(truth)]);
@@ -188,6 +191,7 @@ function testOptions(r, a, b, n) {
 // SAMP: notes arrive one individual at a time. Claim when the notes leave a
 // single idea standing (not before: that is a guess; not much later: wasted days).
 export function makeSamp(r, sp, lvl) {
+  FEED = behaviourFor(sp, 'feed');
   const tier = ruleTier(lvl);
   const nIdeas = lvl >= 2 ? 4 : 3;
   for (let tries = 0; tries < 200; tries++) {
@@ -199,10 +203,10 @@ export function makeSamp(r, sp, lvl) {
     // later notes rule out at most one idea each, so it takes a few individuals
     const notes = [first];
     let alive = wrong.slice();
-    const used = new Set([`${first.i.n}${first.i.c}${first.i.f}`]);
+    const used = new Set([inKey(first.i)]);
     for (let k = 0; k < 40 && alive.length && notes.length < 8; k++) {
       const i = FEED.inputs()[r.int(0, FEED.inputs().length - 1)];
-      const key = `${i.n}${i.c}${i.f}`;
+      const key = inKey(i);
       if (used.has(key)) continue;
       const nt = note(truth, i);
       const killed = alive.filter((d) => !fits(d, [nt])).length;
@@ -215,7 +219,7 @@ export function makeSamp(r, sp, lvl) {
     const enough = notes.length; // after this many notes one idea is left
     for (let k = 0; k < 40 && notes.length < enough + 2; k++) {
       const i = FEED.inputs()[r.int(0, FEED.inputs().length - 1)];
-      const key = `${i.n}${i.c}${i.f}`;
+      const key = inKey(i);
       if (!used.has(key)) { used.add(key); notes.push(note(truth, i)); }
     }
     return { truth, ideas: shuffle(r, [truth, ...wrong]), notes, enough, strike: lvl === 1 };
@@ -228,6 +232,7 @@ export const standing = (ideas, notes, k) => ideas.filter((d) => fits(d, notes.s
 
 // EXP: (1) a control group; (2) the test that separates two rival ideas.
 export function makeExp(r, sp, lvl) {
+  FEED = behaviourFor(sp, 'feed');
   const salt = r.int(5, 7), fresh = r.int(8, 10), days = [14, 21, 28, 42][r.int(0, 3)];
   const tier = ruleTier(lvl);
   for (let tries = 0; tries < 200; tries++) {

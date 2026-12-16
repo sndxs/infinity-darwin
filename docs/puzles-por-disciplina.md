@@ -163,5 +163,5 @@ que clasificarla y elegir la estructura que lo prueba. Un acierto completo da
 "Eats divisors of 24" con la semilla 15 y estableció "Eats multiples of 3" y
 "Arithmetic: 1 stone on day 1, 2 more each day". No hubo errores.
 
-**Pendiente:** los desafíos de Darwin y la prueba corta de la estación de
+**Desafíos de Darwin y prueba de evaluación: adaptados.** Usan los puzles de la disciplina de la especie (`behaviourFor`).
 evaluación siguen con la alimentación genérica (paso 5 del orden propuesto).
