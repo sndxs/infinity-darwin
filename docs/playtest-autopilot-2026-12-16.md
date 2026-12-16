@@ -214,3 +214,36 @@ la primera secuenciación de cada especie (puntos grandes, evidencia de
 evolución, monografías). Es coherente con el aprendizaje: muestrear con un
 propósito. Pero conviene que el jugador lo entienda, por ejemplo con una pista
 en el mercado o en la estación.
+
+## Quinta prueba: estrategia de granjas, máquinas y mezclas
+
+`A.run({ cycles: 7, strategy: 'farm' })` (15,75 min, 1232 pasos). Después de
+publicar, el autopiloto abre FARMS y crea una granja o reserva para cada
+especie lista. Guarda 40 cr para la próxima granja. En el laboratorio
+construye, hace funcionar las MÁQUINAS y MEZCLA esencias, y en el mercado
+vende los productos. `A.sell()` hace solo la parte de laboratorio y mercado.
+
+**Resultados:**
+
+- **Solo reservas:** las 3 especies cerca de Rookport (Miriling, Papis, Shimonut) no se pueden criar. La primera reserva se abrió al minuto 1:20 y las otras dos en el ciclo 3.
+- **Producción:** las 3 reservas dieron 17 restos (sobre todo piezas) y unos 100 cr en subsidios (6 cr cada 150 pasos).
+- **Ritmo:** el autopiloto camina cerca de 1,3 pasos por segundo, porque los encuentros toman tiempo. Las granjas cuentan pasos, no minutos: una reserva produce más o menos cada 2 minutos de juego.
+- **Especie criable:** apareció una sola (Bezuling), y solo una vez, así que no se pudo completar su estudio.
+
+**Error del autopiloto (no del juego):** las máquinas nunca fabricaban nada, por dos razones:
+
+1. Guardaba todas las piezas para la siguiente construcción, aunque no tuviera el dinero para pagarla.
+2. Tras un intento fallido de construir, se quedaba en la lista del laboratorio y nunca llegaba a MACHINES.
+
+Corregido: ahora guarda piezas solo si puede pagar la construcción, y vuelve al menú antes de elegir MACHINES o MIX.
+
+**Con la corrección (una sola visita, con lo acumulado en la partida):**
+
+- **Máquinas:** 4 piezas se convirtieron en 4 productos de 26 cr (nivel 2), que se vendieron por 104 cr. El mercado paga 1,5 veces más por la familia que busca esa temporada.
+- **Mezclas:** 3 mezclas de esencias dieron 6 medicinas (pomada, gel para entablillar, tónico para la gripe). El autopiloto prefiere esencias cuyas propiedades ya conoce. Si no conoce ninguna, prueba un par nuevo, porque así se aprenden las propiedades.
+- **Comparación:** las piezas de las reservas valían, como productos, más que los premios de los artículos en el mismo tiempo (unos 260 cr frente a unos 190). Una vez construidas las tecnologías, las reservas, las máquinas y el mercado son la mejor fuente de dinero.
+
+**Para decidir:**
+
+- Las medicinas de MIX no se pueden vender; solo sirven para curar animales enfermos, y cada cura deja una esencia.
+- Las granjas cuentan pasos. Correr en círculos por el pueblo, sin hacer ciencia, también produce.
