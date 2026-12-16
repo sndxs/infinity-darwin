@@ -1,0 +1,145 @@
+# Prueba de juego con autopiloto: v3 Oceana (16-12-2026)
+
+Un autopiloto jugó una partida nueva en el servidor local (rama `v3-oceana`).
+Jugó con teclas reales, igual que una persona: flechas, Z y X. Para decidir
+usó una estrategia de estudiante cuidadoso:
+
+1. Observar.
+2. Proponer la primera hipótesis que encaja con las notas.
+3. Probarla cambiando una condición al azar.
+4. Si la prueba la refuta, revisarla.
+5. Tomar una muestra de ADN y salir.
+
+Después caminó hasta el mar, nadó y buceó.
+
+**Resultado:**
+
+| Medida | Valor |
+|---|---|
+| Tiempo de juego | 13,7 min |
+| Teclas pulsadas | 1841 |
+| Encuentros | 22, con 11 especies |
+| Reglas "listas para revisión" | 7 |
+| Muestras de ADN | 8 (se acabaron los hisopos) |
+| Sorpresas | 1, el eclipse, a los 7:40 |
+| Tiempo hasta el primer mar | unos 5,5 min a pie |
+
+No llegó a cubrir la estación de campo (revisión de pares y publicación), los
+pueblos nuevos ni los naufragios.
+
+## Fricciones encontradas (de mayor a menor impacto)
+
+### 1. "Listo para revisión" solo con pruebas que confirman (aprendizaje)
+
+- **Qué pasó:** después de 1 observación, el autopiloto eligió 1 de 3
+  hipótesis que encajaban ("anida solo con calor 3-6"). La probó con calor 5,
+  5 y 4, todo dentro del rango que predecía "sí". El juego dijo **"Ready for
+  peer review"**. En el encuentro siguiente, calor 7 la refutó.
+- **Qué sí funciona:** el modelo ECD registró `test_risky` = 0, así que la
+  evaluación detecta el sesgo de confirmación.
+- **Problema:** el mensaje del juego premia ese sesgo.
+- **Mejora:** exigir al menos una prueba arriesgada (una predicción de "no", o
+  una condición en el borde del rango) antes de "listo para revisión". Si
+  falta, decir: "Todas tus pruebas estaban donde esperabas un sí. Prueba donde
+  tu idea predice un NO".
+
+### 2. La misma especie una y otra vez al inicio (monotonía)
+
+- **Qué pasó:** los primeros 9 encuentros fueron casi todos **Ruponut**. Recién
+  al alejarse del pueblo aparecieron otras especies: Bemel, Mima, Tinree y
+  luego especies de pantano, bosque, desierto y arrecife.
+- **Mejora:** dar menos peso a una especie que ya salió en los últimos
+  encuentros, o que el primer pasto alto tenga 3-4 especies con la misma
+  probabilidad.
+
+### 3. Llegar al mar toma demasiado
+
+- **Qué pasó:** el mar más cercano estaba a unos 340 pasos. El viaje tomó unos
+  5,5 min reales e incluyó unos 12 encuentros. Mientras viajas no hay forma de
+  evitar encuentros, y la ruta cruza mucho pasto alto.
+- **Mejoras posibles:**
+  - Correr con SHIFT por pasto alto baja la frecuencia de encuentros.
+  - Una opción "seguir de largo" en el primer mensaje de un encuentro.
+  - Un puerto o pueblo costero conectado por tren.
+  - Que el mapa (M) muestre hacia dónde está el mar.
+
+### 4. Error: el tutorial del primer buceo aparece al salir del agua
+
+- **Qué pasó:** en `src/scenes/underwater.js`, `game.say(...)` se llama dentro
+  del constructor. El diálogo queda **debajo** de la escena submarina y se ve
+  recién al volver a la superficie ("You take a deep breath and dive...").
+- **Arreglo:** mostrar el diálogo en el primer `update()` de la escena, o
+  después de `push`.
+
+### 5. Demasiado texto antes de actuar en cada encuentro
+
+- **Qué pasó:** antes de la primera acción hacían falta 8-10 pulsaciones de A.
+  Son mensajes de presentación más recordatorios: hipótesis actual, "As
+  predicted", "Ready for peer review".
+- **Mejora:** juntar los recordatorios en una sola página, o mostrarlos en el
+  panel de notas en lugar de diálogo.
+
+### 6. Introducción larga y con frases cortadas
+
+- **Qué pasó:** la bienvenida tiene 14 páginas, unas 26 pulsaciones. Algunas
+  frases se cortan a mitad de página ("you need several / confirmations...",
+  "decides what gets / published."). Además no menciona lo nuevo de v3: mares,
+  continentes y buceo.
+- **Mejora:** reducirla a unas 6 páginas, cortar por frase y no por línea, y
+  dejar el resto para pistas en contexto (ya existen para el mar y el buceo).
+
+### 7. Con paciencia 0 el encuentro no termina solo
+
+- **Qué pasó:** el menú se ve atenuado, pero hay que elegir LEAVE a mano.
+- **Mejora:** al llegar a 0, mostrar "se aleja" y cerrar el encuentro.
+
+### 8. Especies con regla ya lista siguen pidiendo pruebas
+
+- **Qué pasó:** si la regla está "lista para revisión", el encuentro igual
+  repite "(Ready for peer review.)" en cada página, y no dice claramente "lleva
+  esto a la estación de campo de X".
+- **Mejora:** en el primer mensaje, indicar la estación de campo más cercana y
+  su dirección.
+
+### 9. Pulsaciones rápidas se pierden (menor)
+
+- **Qué pasó:** dos pulsaciones de la misma tecla dentro de un mismo cuadro
+  cuentan como una (`Input.just` es un Set que se vacía en cada cuadro).
+- **Impacto:** a una persona casi no le afecta. Se notó en el creador de
+  personaje con pulsaciones muy seguidas.
+
+### 10. Los hisopos se acaban rápido
+
+- **Qué pasó:** se usaron 5 hisopos en 8 encuentros. Después no se puede
+  muestrear.
+- **Mejora:** muy probablemente esté bien como recurso escaso. Revisar que las
+  cajas de suministros o la tienda estén cerca al inicio.
+
+## Lo que funcionó bien
+
+- **El ciclo científico:** el autopiloto propuso, fue refutado ("my hypothesis
+  was refuted") y revisó varias veces. Las notas muestran el SÍ y NO de cada
+  caso con claridad.
+- **Variedad de biomas:** de camino al mar aparecieron especies de pantano,
+  bosque, desierto y arrecife.
+- **Las sorpresas:** el eclipse llegó a los 7:40, dentro de lo previsto.
+- **El buceo:** el paso costa → nadar → mar abierto → SNORKEL funcionó solo con
+  teclas. Bajo el agua hubo un encuentro de arrecife enseguida, y el aire bajó
+  de 70 a 46.
+- **La evaluación:** el modelo registró las pruebas arriesgadas y las no
+  arriesgadas (`test_risky`), la toma de ADN y el hábitat.
+
+## Arreglos y segunda prueba (mismo día)
+
+Se arreglaron las fricciones 1 a 5 y se volvió a correr el autopiloto con la
+misma estrategia ingenua, desde una partida nueva.
+
+| Fricción | Arreglo | Antes | Después |
+|---|---|---|---|
+| 1. Revisión solo con pruebas que confirman | Para dejar una regla lista hace falta al menos una **prueba arriesgada**: un caso donde una idea rival que aún encaja con las notas predice otra cosa. Si no queda ninguna rival, toda prueba cuenta. El juego explica qué falta, con el mensaje largo una sola vez por encuentro | Reglas listas sin ninguna prueba arriesgada | Todas las reglas listas tienen 1 o más pruebas arriesgadas; las que no la tenían quedaron abiertas |
+| 2. La misma especie una y otra vez | Una especie sale como máximo **2 veces seguidas** (un señuelo sí trae siempre la suya) | 9 de los primeros 11 encuentros eran Ruponut | Máximo 2 seguidas; 5 especies en 12 encuentros |
+| 3. El mar queda lejos | El continente al oeste del inicio queda cerca: el mar está a **unos 120 pasos al oeste**, y la introducción lo dice. Correr con SHIFT entre la hierba trae un 60% menos de encuentros | Unos 5,5 min y unos 12 encuentros | 32 s y 2 encuentros |
+| 4. Tutorial del buceo al salir del agua | El diálogo se muestra en el primer `update()` de la escena submarina | Aparecía al volver a la superficie | Aparece al sumergirse |
+| 5. Demasiado texto | Las páginas se arman por frases y nunca cortan una frase si cabe en una página. La introducción es más corta y el saludo del encuentro va en una línea | Intro de 14 páginas (unas 26 pulsaciones); encuentros de 8-10 pulsaciones | Intro de 10 páginas (19 pulsaciones); encuentros de 2-6 pulsaciones (10 cuando el juego explica la prueba arriesgada) |
+
+Las fricciones 6 a 10 quedan pendientes.

@@ -1,15 +1,38 @@
 // Text box and generic choice list. Both are overlay scenes (drawn over the scene below).
 
+// Split messages into pages of up to `rows` lines. Pages end at a sentence when
+// possible (no sentence cut in half unless it is longer than a page), and short
+// messages share a page, so the player presses A fewer times.
+export function paginate(ui, msgs, width = 158, rows = 3) {
+  const pages = [];
+  let cur = [];
+  const add = (chunk) => {
+    if (cur.length && cur.length + chunk.length <= rows) cur.push(...chunk);
+    else { if (cur.length) pages.push(cur); cur = chunk.slice(); }
+  };
+  for (const m of [].concat(msgs)) {
+    const sentences = String(m).split(/(?<=[.!?:])\s+(?=[A-Z"'(])/);
+    let para = '';
+    for (const s of sentences) {
+      const t = para ? `${para} ${s}` : s;
+      if (ui.wrap(t, width).length <= rows) { para = t; continue; }
+      if (para) add(ui.wrap(para, width));
+      const w = ui.wrap(s, width);
+      if (w.length <= rows) para = s;
+      else { for (let i = 0; i < w.length; i += rows) add(w.slice(i, i + rows)); para = ''; }
+    }
+    if (para) add(ui.wrap(para, width));
+  }
+  if (cur.length) pages.push(cur);
+  return pages.length ? pages : [['']];
+}
+
 export class DialogScene {
   constructor(game, pages, onDone) {
     this.game = game;
     this.opaque = false;
     this.onDone = onDone;
-    this.pages = [];
-    for (const p of [].concat(pages)) {
-      const lines = game.ui.wrap(p, 158);
-      for (let i = 0; i < lines.length; i += 3) this.pages.push(lines.slice(i, i + 3));
-    }
+    this.pages = paginate(game.ui, pages);
     this.i = 0;
     this.chars = 0;
     this.t = 0;

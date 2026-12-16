@@ -18,7 +18,7 @@ import {
   makeIndividual, individualFromTraits, ruleOf, sameRule, speciesBehaviours, HABITAT_MAX,
 } from '../behaviours.js';
 import { individualSprite, sizeScale, drawStimulus, drawForm } from '../sprites.js';
-import { ChoiceScene } from './dialog.js';
+import { ChoiceScene, paginate } from './dialog.js';
 import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd, once } from '../ecd/model.js';
@@ -105,13 +105,12 @@ export class EncounterScene {
     this.label = this.B.label(sp);
     logEvent(st, `Met ${n > 1 ? `${n} ` : 'a '}${sp.name} (${this.label.toLowerCase()})`);
 
-    const hab = HABITATS[this.habitat] || HABITATS.grass;
     const tag = String(this.group[0].id || 0).slice(-4);
     const intro = this.plant
       ? (this.revisit
         ? [`The same ${sp.name} you tagged here before (plant #${tag}). Same individual: it does not grow your sample.`, `It is ${this.B.verb(sp)}...`]
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
-      : [opts.lured ? `Your scent lure worked! A ${sp.name} comes out of the ${hab.name}.` : n > 1 ? `A group of ${n} wild ${sp.name} in the ${hab.name}! Each one looks a little different.` : `You found a wild ${sp.name} in the ${hab.name}!`, `It is ${this.B.verb(sp)}...`];
+      : [`${opts.lured ? `Your lure worked: a ${sp.name}!` : n > 1 ? `${n} wild ${sp.name}, each a little different!` : `A wild ${sp.name}!`} It is ${this.B.verb(sp)}...`];
     if (this.v > 0) {
       intro.push(`In this far lineage ${noiseWord(this.v)} individuals carry a genetic VARIANT and do not follow the species' rule. One odd case proves little here: look at the proportions, and SAMPLE their DNA to tell variants from typical ones.`);
       if (once(st, 'variants:first')) intro.push('(A DNA sample of an individual shows whether it carries the variant. Its notes are then set apart, and a typical individual that breaks your idea refutes it for good.)');
@@ -139,6 +138,7 @@ export class EncounterScene {
       if (goal && this.rec.inds.length >= goal) intro.push(`Your n=${goal} follow-up paper is ready: take it to a FIELD STATION.`);
       else if (goal) intro.push(`Observe more individuals to grow your sample for a follow-up paper (${this.rec.inds.length}/${goal}).`);
     }
+    else if (this.rec.status === 'claim') intro.push(`Your hypothesis "${this.B.ruleText(sp, this.rec.hyp)}" is ready: take it to the FIELD STATION of any town.`);
     else if (this.rec.hyp) intro.push(`Your working hypothesis: "${this.B.ruleText(sp, this.rec.hyp)}". Test it!`);
     this.candidates = buildCandidates(this.B, sp, this.truth, this.seedObs, r, 4, this.rec.hyp);
     // published claims from journals you own appear among the hypotheses
@@ -200,11 +200,7 @@ export class EncounterScene {
   // ---------------------------------------------------------- messages
   // Messages are wrapped and split into pages of up to 3 lines, all the same size.
   say(lines, then) {
-    this.msgQueue = [];
-    for (const m of [].concat(lines)) {
-      const w = this.game.ui.wrap(m, 158);
-      for (let i = 0; i < w.length; i += 3) this.msgQueue.push(w.slice(i, i + 3));
-    }
+    this.msgQueue = paginate(this.game.ui, lines);
     this.after = then || (() => { this.mode = 'menu'; });
     this.nextMsg();
   }
@@ -238,9 +234,21 @@ export class EncounterScene {
   // ---------------------------------------------------------- science
   // Records one observation on the focused individual and checks it against
   // the working hypothesis. Returns the lines to show.
+  // A prediction is RISKY when a rival idea that still fits the notes predicts
+  // something different: only then can the test tell the ideas apart. If no
+  // rival is left, every test is risky. (Confirming only where all ideas agree
+  // is confirmation bias.)
+  isRisky(input) {
+    const { B, rec } = this;
+    if (!rec.hyp) return false;
+    const alts = this.candidates.filter((c) => !sameRule(B, c, rec.hyp) && this.fit(c).ok);
+    return !alts.length || alts.some((c) => B.outcome(c, input) !== B.outcome(rec.hyp, input));
+  }
+
   observe(input, kind) {
     const { B, sp } = this;
     const ind = this.ind;
+    this.riskyNow = this.candidates ? this.isRisky(input) : false;
     const o = { i: clone(input), o: outcomeFor(B, this.truth, input, isVariant(sp, ind.id)), ind: ind.id };
     this.rec.obs.push(o);
     if (this.rec.obs.length > MAX_OBS) this.rec.obs.shift();
@@ -276,10 +284,11 @@ export class EncounterScene {
     const predicted = B.outcome(rec.hyp, o.i);
     if (predicted === o.o) {
       rec.conf++;
+      if (this.riskyNow) rec.risky = (rec.risky || 0) + 1;
       if (!rec.inds.includes(ind.id)) rec.inds.push(ind.id);
       rec.encs = rec.encs || [];
       if (!rec.encs.includes(this.encId)) rec.encs.push(this.encId);
-      if (rec.status === 'open' && rec.conf >= this.need && rec.inds.length >= this.indsNeeded) {
+      if (rec.status === 'open' && rec.conf >= this.need && rec.inds.length >= this.indsNeeded && (rec.risky || 0) >= 1) {
         rec.status = 'claim';
         evidence(this.game.state, 'multi_session', rec.encs.length >= 2, `${rec.encs.length} encounter${rec.encs.length > 1 ? 's' : ''}`);
         logEvent(this.game.state, `Hypothesis ready for review: ${sp.name} ${this.label.toLowerCase()}`);
@@ -287,10 +296,17 @@ export class EncounterScene {
         return [`Prediction confirmed! That makes ${rec.conf} confirmations from ${rec.inds.length} individuals.`,
           'That is enough evidence! Take your hypothesis to a FIELD STATION for peer review.'];
       }
-      if (rec.status === 'claim') return ['As predicted. (Ready for peer review.)'];
+      if (rec.status === 'claim') return ['As predicted.'];
       const more = [];
       if (rec.conf < this.need) more.push(`${this.need - rec.conf} more`);
       if (rec.inds.length < this.indsNeeded) more.push('another individual');
+      if (!(rec.risky >= 1)) more.push('a RISKY test');
+      if (!(rec.risky >= 1) && rec.conf >= this.need && rec.inds.length >= this.indsNeeded) {
+        if (this.riskyHinted) return ['Confirmed again, but still no RISKY test: one where your rival ideas predict something different.'];
+        this.riskyHinted = true;
+        return [`Prediction confirmed (${rec.conf} so far)... but every test was one where your rival ideas predict the SAME thing.`,
+          'That cannot tell them apart. Test a case where your hypothesis predicts something DIFFERENT from the other ideas in the HYPOTHESIS list.'];
+      }
       return [`Prediction confirmed! Evidence ${Math.min(rec.conf, this.need)}/${this.need}, individuals ${rec.inds.length}/${this.indsNeeded}. Still needed: ${more.join(' and ')}.`];
     }
     let why = null;
@@ -304,7 +320,7 @@ export class EncounterScene {
       } else why = [said, `${rec.miss} misses in ${n} predictions: more than the variants can explain.`];
     }
     const hypText = B.ruleText(sp, rec.hyp);
-    rec.hyp = null; rec.conf = 0; rec.miss = 0; rec.inds = []; rec.status = 'open';
+    rec.hyp = null; rec.conf = 0; rec.miss = 0; rec.inds = []; rec.status = 'open'; rec.risky = 0;
     rec.justRefuted = true;
     this.refutedHere = true;
     const st = this.game.state;
@@ -494,11 +510,11 @@ export class EncounterScene {
     }
     this.proposedHere = true;
     logEvent(st, `Proposed: "${B.ruleText(sp, c)}"`);
-    rec.hyp = c; rec.conf = 0; rec.miss = 0; rec.inds = []; rec.status = 'open'; rec.encs = [];
+    rec.hyp = c; rec.conf = 0; rec.miss = 0; rec.inds = []; rec.status = 'open'; rec.encs = []; rec.risky = 0;
     audio.sfx('confirm');
     this.say([
       `${had ? 'You drop your old idea. ' : ''}New working hypothesis: "${B.ruleText(sp, c)}".`,
-      `To establish it you need ${this.need} confirmed predictions from at least ${this.indsNeeded} individuals.`,
+      `To establish it you need ${this.need} confirmed predictions from at least ${this.indsNeeded} individuals, and at least one RISKY test: a case where your idea predicts something different from the rival ideas.`,
       'Only observations made AFTER proposing it count as evidence. Use TEST and OBSERVE!',
     ]);
   }

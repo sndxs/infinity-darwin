@@ -36,14 +36,12 @@ export function newGame(game, seed, profile = defaultProfile(), classCode = null
   game.say([
     `Welcome to ${town.name}, ${profile.name}!`,
     ...(classCode ? [`You joined class ${classCode}: your classmates explore this very same world.`] : []),
-    'This world is strange: it seems to go on forever, and it is full of species nobody has ever described.',
-    'Each creature has behaviours that follow hidden rules: how it feeds, courts, hunts, where it settles...',
-    'Observe it, propose a HYPOTHESIS, then test its predictions. One case is not science: you need several confirmations from different individuals.',
-    'Bring well-tested hypotheses and DNA samples to a FIELD STATION. Peer review there decides what gets published.',
-    'Here are 3 BAIT, 1 LENS and 5 DNA SWABS. Tall grass is just outside town, and someone seems to be waiting out there in the field. Good luck!',
-    `Rumour has it that the creator of this world lives in the penthouse of the DARWIN TOWER, in the capital ${CAPITAL.name}, far to the east. Railway stations have a line there.`,
-    'Town NOTICE BOARDS post adventures, markets sell JOURNALS by other researchers, and rare flowering PLANTS can be studied too.',
-    'Controls: arrows walk, Z acts, X goes back, SHIFT runs, ENTER menu, M map, N sound on/off.',
+    'This world goes on forever, and it is full of species nobody has ever described. Each one follows hidden rules: how it feeds, courts, hunts, where it settles.',
+    'Observe, propose a HYPOTHESIS, then test it where it could FAIL. You need several confirmations from different individuals.',
+    'Take well-tested hypotheses and DNA samples to a FIELD STATION: peer review decides what gets published.',
+    'Here are 3 BAIT, 1 LENS and 5 DNA SWABS. Tall grass is just outside town. Good luck!',
+    `The SEA is about 120 steps WEST: swim out and press A to snorkel. Far to the east, in ${CAPITAL.name}, stands the DARWIN TOWER.`,
+    'Arrows walk, Z acts, X goes back, SHIFT runs, ENTER menu, M map, N sound.',
   ], () => saveGame(game.state));
 }
 

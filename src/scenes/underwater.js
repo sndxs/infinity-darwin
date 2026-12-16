@@ -65,7 +65,7 @@ export class UnderwaterScene {
     (st.flags ||= {}).snorkeled = true;
     if (once(st, 'snorkel:first')) {
       logEvent(st, 'First snorkel dive');
-      game.say(['You take a deep breath and dive...', 'Under the sea there is a whole new world: kelp forests, coral and old shipwrecks.',
+      this.tutorial = () => game.say(['You take a deep breath and dive...', 'Under the sea there is a whole new world: kelp forests, coral and old shipwrecks.',
         'Species of the REEFS live in the kelp. Watch your AIR: when it runs out, you surface.']);
     }
   }
@@ -97,6 +97,9 @@ export class UnderwaterScene {
 
   update(dt) {
     this.time += dt;
+    // the first-dive tips, once this scene is on top (not from the constructor,
+    // which runs before the scene is pushed and would bury the dialog under it)
+    if (this.tutorial) { const t = this.tutorial; this.tutorial = null; t(); return; }
     for (const f of this.fish) { f.x += f.v * dt; if (f.x < -10) f.x = 186; if (f.x > 186) f.x = -10; }
     const p = this.player, inp = this.game.input;
     if (p.moving) { if (!p.advance(dt)) return; this.onStep(); if (this.game.top !== this) return; }

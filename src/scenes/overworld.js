@@ -144,6 +144,7 @@ export class OverworldScene {
       if (p.swimming) k = (F.swim >= 1 ? 1 : 1.6) * (chill ? 1.4 : 1);
       if (fever) k *= 1.4;
       p.start(dx, dy, (run ? RUN_TIME : STEP_TIME) * k);
+      this.running = run && inp.down('run'); // hurrying through cover startles fewer creatures
       this.justMoved = true;
     } else {
       this.justMoved = false;
@@ -208,6 +209,7 @@ export class OverworldScene {
       const F = techFx(st);
       let rate = hab === 'water' ? ENCOUNTER_RATE * (F.swim >= 2 ? 1.2 : 0.8) : ENCOUNTER_RATE;
       rate *= F.attract[hab] || 1;
+      if (this.running) rate *= 0.4; // travelling in a hurry: SHIFT through cover meets fewer creatures
       if ((st.buffs?.smoke || 0) > st.steps) rate = 0; // SMOKE CLOUD
       const M = surpriseMod(st);
       if (M?.rate) rate *= M.rate;
@@ -234,7 +236,13 @@ export class OverworldScene {
 
   startEncounter(habitat = 'grass', lure = null, rare = 0) {
     const p = this.player;
-    const sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare);
+    let sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare);
+    // variety: the same species at most twice in a row (a lure still brings its species)
+    const recent = (this.recentSp ||= []);
+    for (let k = 0; !lure && k < 4 && recent.length >= 2 && recent.every((id) => id === sp.id); k++)
+      sp = wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare);
+    recent.push(sp.id);
+    if (recent.length > 2) recent.shift();
     if (lure) { this.game.state.lure = null; evidence(this.game.state, 'lure_use', true, lure.name); } // used up when it works
     this.justMoved = false;
     this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat, lured: !!lure }));

@@ -2,8 +2,9 @@
 //
 // The world is cut into big Voronoi cells (CONT_CELL tiles across). Each cell is
 // a continent; a band of ocean runs along the borders between cells, with a
-// wobbly coastline. The first town sits in the middle of continent 0, so the
-// sea is always several hundred steps away from the start.
+// wobbly coastline. The first town sits in continent 0, and the continent to
+// its WEST is pulled close, so the sea is about 120 steps west of the start
+// (the rest of home stretches east, hundreds of steps).
 //
 // Climate: every point has a temperature and a wetness. Each continent has its
 // own climate bias, so some continents are mostly cold, others tropical.
@@ -18,6 +19,7 @@ const cache = new Map();
 // The centre of a continent cell (jittered; cell 0,0 is centred on the start).
 function centre(seed, i, j) {
   if (i === 0 && j === 0) return { x: 32, y: 32 };
+  if (i === -1 && j === 0) return { x: -300, y: 32 };
   const r = new RNG(hash32(seed, i, j, 8801));
   return { x: i * CONT_CELL + 32 + r.int(-170, 170), y: j * CONT_CELL + 32 + r.int(-170, 170) };
 }
