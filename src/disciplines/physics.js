@@ -74,9 +74,9 @@ const feed = {
   ruleText(sp, rule) {
     switch (rule.k) {
       case 'photo': return `Absorbs light from ${LIGHT[rule.f]} up (a frequency threshold), however dim`;
-      case 'band': return rule.w ? `Absorbs only light from ${LIGHT[rule.f - 1] || LIGHT[0]} to ${LIGHT[Math.min(rule.f + 1, 6)]} (its resonance band), at any brightness` : `Absorbs only ${light(rule.f)} (resonance), at any brightness`;
+      case 'band': return rule.w ? `Absorbs only ${LIGHT[rule.f - 1] || LIGHT[0]} to ${LIGHT[Math.min(rule.f + 1, 6)]} light (resonance band), any brightness` : `Absorbs only ${light(rule.f)} (resonance), any brightness`;
       case 'photoBright': return `Absorbs light from ${LIGHT[rule.f]} up, but only at brightness ${rule.b} or more`;
-      case 'heat': return `Absorbs any light that is bright enough (brightness ${rule.b} or more), whatever the colour`;
+      case 'heat': return `Absorbs any light of brightness ${rule.b} or more, whatever the colour`;
       case 'heatRed': return `Absorbs light from ${LIGHT[rule.f]} down (redder light has more energy)`;
       default: return '?';
     }

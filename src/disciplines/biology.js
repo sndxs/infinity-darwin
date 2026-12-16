@@ -41,9 +41,10 @@ const GUILDS = {
   insectivore: (x) => x.part === 'insect', piscivore: (x) => x.part === 'vertebrate', vegetarian: (x) => !!x.plant, carnivore: (x) => !x.plant,
 };
 const GUILD_TEXT = {
-  herbivore: 'leaves (a herbivore)', frugivore: 'fruit (a frugivore)', granivore: 'seeds (a granivore)', nectarivore: 'nectar (a nectarivore)',
-  insectivore: 'insects (an insectivore)', piscivore: 'fish (a piscivore)', vegetarian: 'any plant food', carnivore: 'any animal prey',
+  herbivore: 'leaves', frugivore: 'fruit', granivore: 'seeds', nectarivore: 'nectar',
+  insectivore: 'insects', piscivore: 'fish', vegetarian: 'any plant food', carnivore: 'any animal prey',
 };
+const GUILD_NAME = { herbivore: 'herbivore', frugivore: 'frugivore', granivore: 'granivore', nectarivore: 'nectarivore', insectivore: 'insectivore', piscivore: 'piscivore' };
 function eats(rule, i) {
   const food = FOODS[i.f];
   if (!food) return false;
@@ -84,10 +85,11 @@ const feed = {
     { label: 'SIZE', get: (i) => String(i.s), step: (i, d) => { i.s = ((i.s - 1 + d + SIZE_MAX) % SIZE_MAX) + 1; } },
   ],
   ruleText(sp, rule) {
-    const guilds = rule.g.split('+').map((g) => GUILD_TEXT[g]);
-    let s = `Eats ${guilds.join(' and ')}`;
-    if (rule.apo) s += ', but never prey in warning colours (red-yellow)';
-    if (rule.gape) s += `; nothing bigger than size ${rule.gape} (its gape)`;
+    const gs = rule.g.split('+');
+    let s = `Eats ${gs.map((g) => GUILD_TEXT[g]).join(' and ')}`;
+    if (gs.length === 1 && GUILD_NAME[gs[0]] && !rule.apo && !rule.gape) s += ` (a ${GUILD_NAME[gs[0]]})`;
+    if (rule.apo) s += '; avoids warning colours';
+    if (rule.gape) s += `; size ${rule.gape} max (gape)`;
     return s;
   },
   obsText: (sp, o) => [`${SHADES[o.i.c] ?? '?'} ${FOODS[o.i.f]?.id ?? '?'} ${o.i.s}`, o.o ? 'EATS' : 'NO', o.o],

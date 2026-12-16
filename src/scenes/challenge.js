@@ -49,8 +49,11 @@ export class NotebookScene {
         if (r.hi) ui.rect(x - 2, yy - 1, w - 2, 7, '#f3e3a8');
         let tx = x;
         if (r.tag) { ui.text(r.tag, x, yy, { size: 5, color: MUTED }); tx = x + ui.measure(r.tag, 5) + 3; }
-        ui.text(r.text, tx, yy, { size: 5, color: r.strike ? MUTED : r.color || INK });
-        if (r.strike) ui.rect(tx, yy + 3, ui.measure(r.text, 5), 1, MUTED);
+        // long rules (chemistry, physics) shrink to fit the page
+        const room = x + w - 4 - tx - (r.right ? ui.measure(r.right, 5) + 4 : 0);
+        const size = Math.max(3.5, Math.min(5, (5 * room) / Math.max(1, ui.measure(r.text, 5))));
+        ui.text(r.text, tx, yy + (5 - size) / 2, { size, color: r.strike ? MUTED : r.color || INK });
+        if (r.strike) ui.rect(tx, yy + 3, ui.measure(r.text, size), 1, MUTED);
         if (r.right) ui.text(r.right, x + w - 6, yy, { size: 5, align: 'right', color: r.rc || INK });
       });
       y += Math.ceil(s.rows.length / cols) * 7 + 2;

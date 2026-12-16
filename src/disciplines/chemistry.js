@@ -57,10 +57,10 @@ const TEST = {
   small: (c) => c.n <= 3, big: (c) => c.n >= 6,
 };
 const SHORT = {
-  acid: 'acids', base: 'bases', neutral: 'neutral compounds', notAcid: 'anything but acids', notBase: 'anything but bases',
-  organic: 'organic compounds', inorganic: 'inorganic compounds', ionic: 'ionic compounds', molecular: 'molecular (covalent) compounds',
+  acid: 'acids', base: 'bases', neutral: 'neutral compounds', notAcid: 'non-acids', notBase: 'non-bases',
+  organic: 'organic compounds', inorganic: 'inorganic compounds', ionic: 'ionic compounds', molecular: 'covalent compounds',
   hasO: 'compounds with oxygen', hasN: 'compounds with nitrogen', hasC: 'compounds with carbon', hasCl: 'compounds with chlorine',
-  small: 'small molecules (3 atoms or fewer)', big: 'big molecules (6 atoms or more)',
+  small: 'small molecules (3 atoms max)', big: 'big molecules (6+ atoms)',
 };
 const ADJ = {
   acid: 'are acids', base: 'are bases', neutral: 'are neutral', notAcid: 'are not acids', notBase: 'are not bases',
