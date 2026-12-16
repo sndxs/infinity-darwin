@@ -16,6 +16,7 @@ import { openMarket } from './market.js';
 import { openFunding } from './grants.js';
 import { openTrain } from './train.js';
 import { openCreator } from './creator.js';
+import { openMicroscope } from './microscope.js';
 
 const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
 
@@ -141,6 +142,7 @@ export class InteriorScene {
       this.game.say(npc.lines);
       return;
     }
+    if (this.room.tile(p.x + dx, p.y + dy) === T.MICROSCOPE || this.room.tile(fx, fy) === T.MICROSCOPE) { openMicroscope(this.game); return; }
     const text = this.room.thing(p.x + dx, p.y + dy) || this.room.thing(fx, fy);
     if (text === 'TERMINAL') { this.game.push(new ProfileScene(this.game)); return; }
     if (text) this.game.say(text);

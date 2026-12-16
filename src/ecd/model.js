@@ -149,6 +149,8 @@ export const OBSERVABLES = {
     tip: 'Name a species you have met, and read what each funder likes before writing.' },
   station_use: { c: { GAME: 1, SAMP: 0.2 }, a: 0.8, b: -0.5, good: 'brought samples and claims to field stations', bad: '',
     tip: 'Field stations sequence DNA and run peer review. Visit them often.' },
+  cell_id: { c: { EVI: 1, HYP: 0.3 }, a: 1.1, b: 0, good: 'identified cells under the microscope from the structures that prove their kind', bad: 'classified cells without the structure that settles it',
+    tip: 'Look for what tells kinds apart: a nucleus or not, a cell wall or not, chloroplasts or not. A membrane or DNA alone settles nothing: every cell has them.' },
 };
 // Diagnostic items from the Testing Station: one observable per construct.
 for (const c of CONSTRUCTS) {

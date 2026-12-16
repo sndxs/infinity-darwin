@@ -10,6 +10,7 @@
 import { RNG, hash32 } from './rng.js';
 import { CHEMISTRY } from './disciplines/chemistry.js';
 import { PHYSICS } from './disciplines/physics.js';
+import { BIOLOGY } from './disciplines/biology.js';
 import {
   ALL_STIMULI, COLORS, DISC_INFO, MAX_N, describeStimulus,
   makeRule as makeFeedRule, ruleText as feedRuleText, signature as feedSig, testRule,
@@ -294,7 +295,7 @@ const EXTRA = ['court', 'hunt', 'habitat'];
 
 // Each discipline can have its own puzzle for a behaviour (see
 // docs/puzles-por-disciplina.md). Plants keep the plant puzzles.
-const BY_DISC = { Chemistry: CHEMISTRY, Physics: PHYSICS };
+const BY_DISC = { Chemistry: CHEMISTRY, Physics: PHYSICS, Biology: BIOLOGY };
 export function behaviourFor(sp, key) {
   return (sp.kind !== 'plant' && BY_DISC[sp.disc]?.[key]) || BEHAVIOURS[key];
 }

@@ -1,3 +1,4 @@
+import { addSlide } from './microscope.js';
 import { rollRemnant } from '../remnants.js';
 import { openClaims, judgeClaims, citeOf } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
@@ -474,6 +475,10 @@ export class EncounterScene {
         logEvent(st, `Discovered a genetic variant in ${this.sp.name}`);
         geno.push(`DISCOVERY! A genetic variant in ${this.sp.name} explains why some individuals break the rule. (+${6 + this.sp.tier} Biology notes)`);
       }
+    }
+    if (this.sp.disc === 'Biology') {
+      const n = addSlide(st, this.sp, this.plant);
+      geno.push(`You also smear a few cells on a glass slide (${n} slide${n > 1 ? 's' : ''}). Look at them under a MICROSCOPE at a field station.`);
     }
     if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
     audio.sfx('item');

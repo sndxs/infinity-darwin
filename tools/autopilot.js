@@ -238,6 +238,35 @@ async function talk(room, role) {
   await press('a', 60, 400);
   return true;
 }
+// The field-station microscope: classify every cell slide. The bot plays a
+// competent biology student who gets about 4 in 5 right.
+const CELL_PROOF = ['A nucleus, but no cell wall', 'A cell wall and chloroplasts', 'A cell wall and a nucleus, but no chloroplasts', 'No nucleus'];
+async function microscope(room) {
+  const st = g().state;
+  let done = 0;
+  while (!S.stopped && (st.cells || []).length && done < 8) {
+    const scopes = [];
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 10; x++) if (room.room.tile(x, y) === T.MICROSCOPE) scopes.push([x, y]);
+    const spots = scopes.flatMap(([x, y]) => Object.entries(DIRV).map(([d, [dx, dy]]) => [x - dx, y - dy, d]));
+    const r = bfs(room.player, (x, y) => spots.some((s) => s[0] === x && s[1] === y), (x, y) => room.blocked(x, y, room.player) || room.room.tile(x, y) === T.MAT, 2000);
+    if (!r) { friction('cannot reach the microscope'); return; }
+    for (const [x, y] of r) await step(room, x, y);
+    const spot = spots.find((s) => s[0] === room.player.x && s[1] === room.player.y);
+    await face(room, spot[2]);
+    const kind = st.cells[0].kind, sure = Math.random() < 0.8;
+    const n0 = st.cells.length;
+    await press('a', 60, 400);
+    await settle(room, (opts) => {
+      if (opts[0] === 'ANIMAL CELL') return sure ? kind : (kind + 1) % 4;
+      const i = opts.findIndex((o) => o.startsWith(CELL_PROOF[kind]));
+      return sure ? i : (i + 1) % opts.length;
+    });
+    if (st.cells.length >= n0) { friction('microscope did not take the slide'); return; }
+    done++;
+    S.stats.cells = (S.stats.cells || 0) + 1;
+  }
+  if (done) say(`microscope: ${done} slide${done > 1 ? 's' : ''} classified`);
+}
 async function leave(room) {
   await settle(room);
   const r = bfs(room.player, (x, y) => room.room.tile(x, y) === T.MAT, (x, y) => room.blocked(x, y, room.player), 2000);
@@ -257,6 +286,7 @@ async function visit(town, bd, label, role, plan) {
     if (role === 'engineer') { await biotech(room); if (S.strategy === 'farm') { await machines(room); await mixEssences(); await biotechOption('BYE'); } }
     if (role === 'clerk' && S.strategy === 'farm') await sellMedicines();
     await settle(room, plan);
+    if (role === 'scientist') await microscope(room);
   }
   await leave(room);
   const B = (S.stats.buildings[label] ||= { visits: 0, presses: 0, money: 0, swabs: 0, secs: 0 });

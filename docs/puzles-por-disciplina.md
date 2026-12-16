@@ -134,5 +134,23 @@ líquido denso lo hunde". Quien sabe física las descarta sin gastar pruebas
 "Absorbs light from yellow up" y las publicó. No hubo errores. En 768 listas de
 hipótesis, 289 incluían una rival que viola una ley.
 
+**Biología: hecha** (`src/disciplines/biology.js`).
+
+- **Alimentación:** baya, semilla, hoja, néctar, escarabajo, oruga o pez; color verde, marrón o rojo-amarillo; tamaño 1–6. Las reglas son gremios tróficos (herbívoro, frugívoro, granívoro, insectívoro...), aposematismo (no come presas de colores de advertencia) y límite de la boca.
+- **Caza (forrajeo óptimo):** tamaño de la presa y distancia → ¿la persigue? La regla típica es "tamaño × k ≥ distancia".
+- **Cortejo (selección sexual):** tamaño, brillo del plumaje y simetría; señales honestas y selección estabilizadora.
+- **Anidar:** temperatura de −10 a 45 °C; rango de tolerancia.
+
+**Microscopio** (`src/scenes/microscope.js`): al pasar el hisopo por una especie
+de Biología también se guarda una lámina de células. En el microscopio de la
+estación de campo (o del laboratorio de biotecnología) se ve una célula: la del
+animal mismo o algo que vivía en él o que comió (bacteria, hongo, planta). Hay
+que clasificarla y elegir la estructura que lo prueba. Un acierto completo da
++3 notas de Biología y evidencia `cell_id` (EVI) en el modelo ECD.
+
+**Probado (Biología):** con FOCUS en Shimonut, el autopiloto estableció
+"Eats any plant food" y "Chases when the meal is worth the run" y clasificó
+6 láminas en la estación (acertó 4, como estaba programado). No hubo errores.
+
 **Pendiente:** los desafíos de Darwin y la prueba corta de la estación de
 evaluación siguen con la alimentación genérica (paso 5 del orden propuesto).
