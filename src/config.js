@@ -1,7 +1,8 @@
 // Global constants. Change GAME_TITLE freely — it is only a working title.
 export const GAME_TITLE = 'INFINITY DARWIN';
-// Branch v3-oceana: seas, ports, ship voyages and islands. It keeps its own
-// saves, so players of the current version are not affected.
+// Version 3 (OCEANA): seas, ports, ship voyages, islands, libraries and the
+// flow model. Its saves use their own key: v1 saves stay in the browser but
+// are not loaded, because the world and the ECD model changed too much.
 export const GAME_VERSION = 'v3 OCEANA';
 
 export const TILE = 16;            // pixels per tile
