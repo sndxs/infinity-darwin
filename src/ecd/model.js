@@ -49,6 +49,15 @@ export const CONSTRUCTS = [
   { id: 'EVO', name: 'Evolution & genetics', short: 'EVOLUTION',
     desc: 'Relating species through lineage and DNA: exploring generations, sequencing and comparing relatives.',
     how: 'travel farther, and sequence species together with their relatives.' },
+  // Research ethics (v4, cycle 26). Four strands that run through every field:
+  // honesty and credit, care for living subjects (the 3Rs), safety and the
+  // environment, and the consequences of research for people. Evidence comes
+  // from ethical dilemmas met in the world and from Library test items, scored
+  // by the QUALITY OF REASONING (weighing harms, alternatives and the people
+  // affected), not by agreeing with one opinion. See docs/ECD.md.
+  { id: 'ETH', name: 'Research ethics', short: 'ETHICS',
+    desc: 'Doing science responsibly: reporting honestly and giving credit, caring for the creatures you study (replace, reduce, refine), working safely, and weighing who could be helped or harmed by a finding.',
+    how: 'face the ethical choices you meet on the road and in the Library tests, and give reasons that weigh harms, alternatives and the people affected.' },
   { id: 'GAME', name: 'Game understanding', short: 'GAME SENSE',
     desc: 'Understanding how this world works: tools, items, stations, exploration and the research cycle.',
     how: 'explore towns, use items and visit stations.' },
@@ -143,7 +152,7 @@ export const OBSERVABLES = {
     tip: 'Read the journals in your LIBRARY: other researchers give you data and ideas to test.' },
   lit_critical: { c: { EVI: 1, REV: 0.3 }, a: 1.2, b: 0.5, good: 'checked published claims against your own data', bad: '',
     tip: 'Treat published claims as hypotheses: test them yourself, especially when their sample was small.' },
-  prop_honest: { c: { EVI: 1 }, a: 1, b: 0, good: 'described your results honestly to funders', bad: 'claimed results your notes do not support',
+  prop_honest: { c: { EVI: 1, ETH: 0.6 }, a: 1, b: 0, good: 'described your results honestly to funders', bad: 'claimed results your notes do not support',
     tip: 'Only claim what your notes and published papers show; say clearly what is still unknown.' },
   prop_fit: { c: { GAME: 0.6, HYP: 0.4 }, a: 1, b: 0.3, good: 'wrote focused proposals that match the funder', bad: 'wrote proposals that miss the species or the funder\'s interest',
     tip: 'Name a species you have met, and read what each funder likes before writing.' },
@@ -185,6 +194,27 @@ Object.assign(OBSERVABLES, {
   evo_popgen: { c: { EVO: 0.8, STAT: 0.8 }, a: 0.6, oneSided: true, b: 1.0,
     good: 'estimated how common a variant is from a DNA sample', bad: '',
     tip: 'Sample 6 or more individuals of a variable species and sequence them: the station estimates the variant frequency.' },
+});
+
+// Research ethics (v4): dilemmas in the world. Difficulty grows with the strand:
+// honesty is the first thing children learn about; weighing consequences for
+// people they will never meet comes last (Saunders & Rennie 2013).
+Object.assign(OBSERVABLES, {
+  eth_integrity: { c: { ETH: 1, EVI: 0.2 }, a: 1.3, b: -0.6,
+    good: 'reported data honestly, including results that did not fit', bad: 'hid, changed or invented data to make a result look better',
+    tip: 'Report every result, also the ones that break your idea. A refutation is a finding; a "cleaned" dataset is a lie.' },
+  eth_credit: { c: { ETH: 1 }, a: 1.1, b: -0.2,
+    good: 'gave credit to the people and papers your work built on', bad: 'presented other people\'s data or ideas as your own',
+    tip: 'Name who collected the data and whose idea you used. Science runs on trust and on credit.' },
+  eth_care: { c: { ETH: 1 }, a: 1.2, b: 0.2,
+    good: 'chose ways of studying creatures that reduce harm (replace, reduce, refine)', bad: 'chose a way of studying creatures that harms them more than the question needs',
+    tip: 'Before a study that could hurt a creature, ask: can I REPLACE it (existing data, a model), REDUCE how many I use, or REFINE the method so it hurts less?' },
+  eth_safety: { c: { ETH: 1, EXP: 0.2 }, a: 1.1, b: 0,
+    good: 'planned for safety and for the environment (waste, hazards, release)', bad: 'ignored a hazard to people or to the environment',
+    tip: 'Every experiment has a "what could go wrong" step: who could be hurt, and where will the waste go?' },
+  eth_society: { c: { ETH: 1 }, a: 1.3, b: 0.8,
+    good: 'weighed who could be helped or harmed by a finding, and listened to other views', bad: 'decided without thinking about the people affected',
+    tip: 'Ask who gains, who could be harmed, and how people with other backgrounds would see it. Then decide, and say why.' },
 });
 
 // Surprises (v3): choices a good scientist would make when the unexpected happens.

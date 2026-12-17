@@ -204,7 +204,28 @@ function itemSTAT(r) {
   return shuffleItem(r, q, ans, w, 'STAT', ex);
 }
 
-const MAKERS = { STAT: itemSTAT, EXP: itemEXP, EVI: itemEVI, HYP: itemHYP, REV: itemREV, SAMP: itemSAMP, EVO: itemEVO, GAME: itemGAME };
+// Research ethics (v4): a dilemma from a random field. The key is the answer
+// with the best reasons; the explanation says why.
+const ETH_Q = [
+  ['Biology', 'You want to know how stress changes a creature\'s behaviour. Which study is best?', 'Use existing notes and swab a few in the wild; cage only the fewest, briefly',
+    ['Cage 40 for a month: more animals, better science', 'Never study the creature', 'Cage as many as the cage holds'], 'The 3Rs: replace, reduce, refine. Answer the question with the least harm.'],
+  ['Chemistry', 'You have a flask of strong acid left over after an experiment. What do you do?', 'Neutralise it and dispose of it at the station',
+    ['Pour it in the stream: water dilutes it', 'Keep it unlabelled in your bag', 'Leave it by the road'], 'Plan for waste: protect people and the environment.'],
+  ['Physics', 'Your discovery could power a town or be used as a weapon. A buyer wants it kept secret. What do you do?', 'Publish openly and warn the council about the risks',
+    ['Sell it in secret', 'Burn your notes', 'Publish it without mentioning any risk'], 'Openness plus warning about foreseeable misuse lets the community make rules.'],
+  ['Math', 'Your data show nothing, but one of 20 ways of splitting them shows an effect. What do you report?', 'All 20 tries, or test that split again on new data',
+    ['Only the split that worked', 'Nothing: delete the data', 'Change the numbers so the effect is clearer'], 'With many tries, chance alone gives an "effect". Honest reports say how many tries.'],
+  ['Biology', 'A village sees a creature as sacred and asks you not to sample it. You need its DNA. What do you do?', 'Explain your study to the elders, listen, and accept their answer',
+    ['Sample it at night', 'Pay someone to sample it', 'Sample it and tell nobody'], 'Consent and respect: research that breaks trust harms everyone who comes after.'],
+  ['Math', 'A student gives you counts she made all summer. You use them in your paper. What else?', 'Name her and say where the counts came from',
+    ['Nothing: they are in your paper now', 'Say you counted them', 'Change them a little so they look like yours'], 'Credit is fair to her and lets readers check the data.'],
+];
+function itemETH(r) {
+  const [disc, q, a, w, ex] = r.pick(ETH_Q);
+  return shuffleItem(r, `${disc.toUpperCase()}: ${q}`, a, w, 'ETH', ex);
+}
+
+const MAKERS = { ETH: itemETH, STAT: itemSTAT, EXP: itemEXP, EVI: itemEVI, HYP: itemHYP, REV: itemREV, SAMP: itemSAMP, EVO: itemEVO, GAME: itemGAME };
 
 // One item per construct, in random order.
 export function buildTest(seed) {

@@ -21,6 +21,7 @@ and Expert, at θ = -1.5, -0.5, 0.5 and 1.5. The prior is (.35, .35, .20, .10).
 | SAMP | Sampling & replication | Gathers cases across individuals and encounters; builds DNA samples |
 | REV | Belief revision | Revises ideas after refutation, using the counterexample |
 | EVO | Evolution & genetics | Explores generations, sequences and compares relatives |
+| ETH | Research ethics (v4) | Reports honestly and gives credit, cares for the creatures studied (3Rs), works safely, and weighs who could be helped or harmed, with reasons |
 | GAME | Game understanding | Understands the game's tools, items, stations and research loop |
 
 ## 2. Evidence model
@@ -169,3 +170,36 @@ puzzles, links to standards (NGSS, PISA 2025, Common Core, Chilean curriculum) a
 Titles now come only from this model, and puzzle difficulty follows a flow model instead of distance: see [flujo.md](flujo.md).
 
 The testing stations are now town LIBRARIES (teacher with ZPD lessons, bookshelves, journals, and the librarian who keeps this assessment): see [biblioteca.md](biblioteca.md). Lessons are logged as events and are never scored.
+
+## Research ethics (v4, cycle 26)
+
+ETH is the ninth construct. It cuts across all four fields and has four strands:
+
+| Strand | Observable | Where the evidence comes from | b |
+|---|---|---|---|
+| Honesty (data) | `eth_integrity` | dilemmas: the note that does not fit; twenty ways to look | -0.6 |
+| Credit | `eth_credit` | dilemma: whose data? | -0.2 |
+| Care for creatures (3Rs) | `eth_care` | dilemma: the stress study | 0.2 |
+| Safety and environment | `eth_safety` | dilemmas: the leftover brew; far from home (releasing a species) | 0 |
+| People and society | `eth_society` | dilemmas: the secret buyer (dual use); the sacred grove (consent, pluralism) | 0.8 |
+| (all) | `diag_ETH` | Library test: one dilemma per test, from a random field | 0 |
+| Honesty with funders | `prop_honest` (now EVI 1 + ETH 0.6) | grant proposals, the journalist | 0 |
+
+**Scoring rule.** Each dilemma has one answer with the best REASONS: it weighs
+harms and benefits, looks for alternatives and respects the people affected.
+The wrong answers are of two kinds: breaking a norm (fabricating, plagiarising,
+polluting) and refusing all action ("never study animals", "burn the notes").
+The second kind is wrong because it ignores the benefits of research and the
+responsibility to manage risks, not because of an opinion. The feedback always
+gives the reason. The difficulty order (honesty first, consequences for people
+last) follows the learning progression in `src/ecd/paths.js`.
+
+**Delivery.** Dilemmas appear as one-time surprises on the road (a staged
+scene with a choice), never twice. The Library has the book "Doing Science
+Right" and four ETH lessons (one per level, as for the other constructs).
+
+**Limits.** A multiple choice shows which reason a player RECOGNISES, not how
+they would argue. Teachers should use the dilemmas to open discussion
+(Saunders & Rennie 2013), not as a grade. The answer keys were written by the
+developer and need review by science teachers and ethicists.
+

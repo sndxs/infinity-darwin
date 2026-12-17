@@ -18,6 +18,24 @@ const L = (o) => o;
 
 export const LESSONS = [
   // ---------------------------------------------------------------- skills
+  // Research ethics (v4, cycle 26): one lesson per step of the ETH progression.
+  L({ id: 'eth_rules', title: 'The three big no\'s', cid: 'ETH', lv: 1, book: 'ethics', pages: [
+    'Three things break science: inventing data, changing data, and copying the work of others.',
+    'They are not just rules. If one researcher lies, everybody who builds on that work builds on nothing.',
+  ], check: { q: 'Your rule fits every note but one. What do you report?', options: ['All the notes, including the odd one', 'Only the notes that fit', 'The notes, with the odd one changed'], a: 0, why: 'Hiding or changing a note is falsification. The odd case may be the most important one.' } }),
+  L({ id: 'eth_why', title: 'Why the rules exist', cid: 'ETH', lv: 2, book: 'ethics', pages: [
+    'Rules about honesty protect TRUST. Rules about credit protect the people who did the work. Rules about animals protect creatures that cannot speak for themselves.',
+    'Knowing WHY helps when a case is new and no rule fits exactly.',
+  ], check: { q: 'Why should you name the student who gave you her counts?', options: ['She did the work, and readers know whom to ask', 'Because a rule says so', 'It does not matter'], a: 0, why: 'Credit is fair to her and useful to science.' } }),
+  L({ id: 'eth_3rs', title: 'Replace, reduce, refine', cid: 'ETH', lv: 3, book: 'ethics', pages: [
+    'Before any study that could hurt a creature, ask three questions.',
+    'Can I REPLACE it, with old data or another method? Can I REDUCE how many creatures I need? Can I REFINE the method so it hurts less?',
+    'Then weigh what remains: is the knowledge worth the harm that is left?',
+  ], check: { q: 'Which plan follows the 3Rs best?', options: ['Use old notes, swab a few in the wild, cage the fewest, briefly', 'Cage 40 for a month: more data is better', 'Never study animals'], a: 0, why: 'It replaces, reduces and refines, and still answers the question.' } }),
+  L({ id: 'eth_people', title: 'Many people, many views', cid: 'ETH', lv: 4, book: 'ethics', pages: [
+    'Some questions have no single right answer. A village may see a creature as sacred; a town may want a discovery for power, another for war.',
+    'A good decision weighs harms and benefits, looks for alternatives, listens to the people affected, and explains its reasons.',
+  ], check: { q: 'A buyer wants your notes kept secret, for money. The best answer:', options: ['Publish openly and warn about the risks', 'Sell: what he does is his business', 'Burn the notes'], a: 0, why: 'Openness lets others check the work and make rules for its risky uses.' } }),
   L({ id: 'hyp_fit', title: 'An idea that fits ALL your notes', cid: 'HYP', lv: 1, book: 'falsify', pages: [
     'Let us start with something every scientist forgets sometimes.',
     'Before you pick a hypothesis, read ALL your notes, not only the last one. A good idea has to agree with every case you have seen.',

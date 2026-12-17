@@ -11,7 +11,7 @@ export const ASSESSMENT_ARGUMENT = {
   sections: [
     { name: 'CLAIM', lines: [
       '# Intended interpretation',
-      'The estimates in MY PROFILE describe how a player currently reasons about scientific inquiry in this world, on 7 constructs: hypotheses, experiments, evidence, sampling, belief revision, evolution, and game understanding.',
+      'The estimates in MY PROFILE describe how a player currently reasons about scientific inquiry in this world, on 9 constructs: hypotheses, experiments, evidence, sampling, belief revision, reasoning with variation, evolution, research ethics, and game understanding.',
       '# Intended use',
       'LOW-STAKES, FORMATIVE feedback: the coach tips for the player, and conversation material for a teacher. NOT grades, placement or any high-stakes decision.',
       '# How it works',
@@ -41,6 +41,8 @@ export const ASSESSMENT_ARGUMENT = {
       '? Correlate estimates with established measures, e.g. control-of-variables tasks or scientific reasoning tests.',
       '? Check that GAME understanding is not driving the other scores (construct-irrelevant variance); it is modelled separately on purpose.',
       '! Fantasy content may not transfer to real science content without teacher bridging.',
+      '! ETHICS: choosing the best-reasoned answer to a dilemma shows which reasons a player recognises, not how they act. Use the dilemmas to open discussion, not as a measure of character.',
+      '? Expert review of the ethics answer keys by science teachers and ethicists.',
     ] },
     { name: 'USE', lines: [
       '# Inference 4: estimate -> decision',

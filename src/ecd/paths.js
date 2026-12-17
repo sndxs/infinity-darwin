@@ -87,6 +87,19 @@ export const PATHS = {
     'Reconstructs whole branches of the tree of life.',
     'Open.',
   ],
+  // Research ethics (v4). After Saunders & Rennie 2013 (ethical inquiry into
+  // socioscientific issues) and the INTEGRITY high-school course: from rules
+  // obeyed for their own sake, to reasons, to weighing people and alternatives.
+  ETH: [
+    'Follows or breaks rules depending on whether someone is watching; "it worked" justifies the method.',
+    'Knows the basic rules (do not invent data, do not copy, do not hurt animals) as rules.',
+    'Explains WHY the rules exist: trust in data, credit, the welfare of the creatures, safety.',
+    'Weighs harms against benefits and looks for alternatives (replace, reduce, refine) before deciding.',
+    'Builds ethics into study design: sample sizes that avoid needless harm, safe disposal, honest reporting plans.',
+    'Considers several stakeholders and cultural views (pluralism); defends a decision with reasons.',
+    'Shapes the norms of a field: reviews the ethics of others\' work, mentors, speaks up about misconduct.',
+    'Open: new dilemmas that the rules do not cover yet.',
+  ],
   GAME: [
     'Wanders without using the tools.',
     'Uses observation and the basic items.',

@@ -42,6 +42,7 @@ solo del modelo ECD.
 | 23 | Mendel 1866; Lewis & Wood-Robinson 2000, herencia | **Puzzle NUEVO de biología "cruzas"** (`cross`): cruzar madre y padre de tres líneas (OSCURA, MIXTA, PÁLIDA) y ver 4 crías (el cuadro de Punnett). Reglas: domina lo oscuro, domina lo pálido o dominancia incompleta. Rivales de los estudiantes: herencia por MEZCLA ("blending") y "las crías salen a la madre". La cruza MIXTA × MIXTA las separa (3:1 contra "todas intermedias"). | `genetics.js` (nuevo), `lessons.js` |
 | 24 | Hackling & Garnett 1985, concepciones sobre equilibrio | **Puzzle NUEVO de química "el estanque en equilibrio"** (`shift`): agregar A, agregar B, enfriar o calentar, y ver hacia dónde se DESPLAZA A ⇌ B (Le Chatelier) y con qué fuerza. Cada especie tiene su reacción: el calor la empuja hacia adelante o hacia atrás; en especies avanzadas A es un sólido (agregarlo no cambia nada). Rivales de los estudiantes: "agregar cualquier sustancia la hace avanzar" (tratar cada sustancia por separado), "calentar siempre empuja hacia adelante", "la temperatura no hace nada". | `equilibrium.js` (nuevo), `lessons.js` |
 | 25 | Lecoutre 1992, sesgo de equiprobabilidad | **Puzzle NUEVO de matemáticas "dados de concha"** (`chance`): elegir cuántos dados y un total; la criatura muestra de cuántas FORMAS sale. Lo oculto es cuántas caras tienen sus dados (3 a 6). Rivales: "todo total sale de una sola forma" (el sesgo que Lecoutre halló en más de 1000 estudiantes) y "1+2 y 2+1 son la misma forma" (el error de d'Alembert). | `chance.js` (nuevo), `lessons.js` |
+| 26 | Saunders & Rennie 2013; Reiss 1999; Russell & Burch 1959 (3R); curso INTEGRITY; Grinnell et al. 2017; Zeidler et al. 2005 | **Ética de la investigación en el modelo ECD**: noveno constructo ETH con 4 hebras para los 4 campos (honestidad y crédito, cuidado de las criaturas con las 3R, seguridad y ambiente, consecuencias para las personas). 5 observables nuevos, 8 dilemas en el mundo (física, química, biología y matemáticas), ítems de dilema en la prueba de la biblioteca, el libro "Doing Science Right", 4 lecciones (una por nivel) y la progresión de aprendizaje de 8 niveles. Se puntúa la calidad de las RAZONES, no una opinión. | `model.js`, `paths.js`, `items.js`, `surprises.js`, `knowledge.js`, `lessons.js`, `validity.js` |
 
 ---
 
@@ -870,4 +871,59 @@ posibles.
 **Prueba:** con dos dados de 6 caras: total 2 → 1, 7 → 6, 11 → 2, 12 → 1. La
 rival "una sola forma" predijo 1 para el total 3 con dos dados; la criatura
 halló 2: REFUTADA, con el TIP de contar los totales del medio.
+
+---
+
+## Ciclo 26. La ética de la investigación entra al modelo ECD
+
+**Papers:**
+- Saunders, K. J. & Rennie, L. J. (2013). *A pedagogical model for ethical
+  inquiry into socioscientific issues in science.* Research in Science
+  Education 43. Un modelo por etapas para docentes de secundaria; propone el
+  pluralismo (perspectivas culturales, religiosas, de género) como marco ético
+  adicional.
+- Reiss, M. J. (1999). *Teaching ethics in science.* Studies in Science
+  Education 34. El debate: la ciencia pregunta cómo es el mundo, la ética cómo
+  debería ser; por eso hay que darles marcos a los estudiantes.
+- Zeidler, Sadler, Simmons & Howes (2005), *Beyond STS*; Sadler (2004),
+  sensibilidad moral en temas sociocientíficos.
+- Russell & Burch (1959): las 3R (reemplazar, reducir, refinar) para la
+  investigación con animales; el JRC europeo tiene material para llevarlas a la
+  secundaria.
+- Curso INTEGRITY para secundaria (H2020): 9 módulos de integridad científica
+  para los últimos años del colegio. Grinnell et al. (2017, PLOS ONE): en
+  ferias de ciencia escolares ya aparecen datos inventados; conviene enseñar
+  integridad antes de la universidad.
+
+(Leí resúmenes y registros, no los textos completos.)
+
+**Idea para 12+:** la ética se enseña mejor con DILEMAS en contexto que con
+reglas sueltas. Los dilemas deben pedir razones (daños, beneficios,
+alternativas, personas afectadas) y respetar distintos puntos de vista. La
+progresión va de "reglas que se obedecen" a "por qué existen", "sopesar y
+buscar alternativas", "integrar la ética al diseño" y "considerar muchas
+perspectivas".
+
+**Implementación:**
+- `model.js`: constructo ETH (Research ethics), con 5 observables:
+  `eth_integrity` (b −0.6), `eth_credit` (−0.2), `eth_care` (0.2),
+  `eth_safety` (0), `eth_society` (0.8). `prop_honest` ahora también pesa en
+  ETH (0.6). La prueba de la biblioteca suma `diag_ETH`. No cuenta para los
+  títulos de la carrera (que siguen midiendo la indagación).
+- `paths.js`: la progresión de 8 niveles; aparece en la página Learning Paths.
+- `surprises.js`: 8 dilemas de una sola vez: la nota que no encaja y las 20
+  formas de mirar (matemáticas, honestidad); ¿de quién son los datos? (crédito);
+  el estudio de estrés (biología, 3R); el sobrante de ácido (química,
+  residuos); llevarlas a otro continente (biología, especies invasoras); el
+  comprador secreto (física, doble uso); el bosque sagrado (consentimiento y
+  pluralismo). Cada respuesta explica su razón.
+- `items.js`: 6 dilemas para la prueba, uno por prueba.
+- `knowledge.js`, `lessons.js`: el libro "Doing Science Right" y 4 lecciones.
+- `validity.js`, `docs/ECD.md`: la refutación del argumento (reconocer una
+  buena razón no es actuar éticamente) y la falta de revisión experta.
+
+**Prueba:** el perfil muestra 9 constructos sin salirse de la pantalla. La prueba
+de la biblioteca incluye un ítem ETH. El dilema del estudio de estrés salió en
+escena y registró `eth_care`. Con 3 evidencias ETH el perfil pasa a "Proficient"
+con incertidumbre alta, como corresponde.
 

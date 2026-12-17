@@ -29,7 +29,7 @@ export function openAssessment(game) {
       else if (i === 2) {
         game.say([
           'Everything you do in the field leaves evidence: how you design tests, when you propose ideas, how you react when you are wrong.',
-          'We score each action against seven skills, from Novice to Expert, and update our belief about you with every new piece of evidence.',
+          'We score each action against nine skills, from Novice to Expert, and update our belief about you with every new piece of evidence.',
           'Recent evidence counts more, so you can always improve. The test here gives extra evidence quickly.',
           'Your PROFILE shows our current estimate, the evidence behind it, and advice on how to become a better scientist.',
         ], menu);
@@ -111,7 +111,7 @@ export class ProfileScene {
   drawSkills(ui) {
     const st = this.game.state;
     CONSTRUCTS.forEach((c, i) => {
-      const y = 18 + i * 13;
+      const y = CONSTRUCTS.length > 8 ? 17 + i * 11.5 : 18 + i * 13;
       const s = summary(st, c.id);
       ui.text(c.short, 12, y, { size: 6 });
       ui.text(s.label, 12, y + 6.5, { size: 4.5, color: s.n < 3 ? MUTED : LEVEL_COLORS[s.level] });

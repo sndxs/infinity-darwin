@@ -122,6 +122,34 @@ export const SHELVES = {
         '+ The journals rack in this library has papers by other researchers. Some of them are wrong. Can you tell which?',
       ] },
     ]),
+    // v4 (cycle 26): research ethics across the fields.
+    book('ethics', 'Doing Science Right', 'Research ethics for young scientists', [
+      { name: 'HONESTY', lines: [
+        '# Science runs on trust',
+        'Nobody can repeat every experiment. So researchers trust each other\'s data. Inventing data (fabrication), changing it (falsification) or copying (plagiarism) breaks that trust.',
+        'Report the results that do NOT fit too. A refutation is a finding.',
+        '! Trying twenty ways to analyse your data and reporting only the one that "works" is a quiet way of fooling readers.',
+        '+ Give credit: name who collected the data and whose ideas you used.',
+      ] },
+      { name: 'CREATURES', lines: [
+        '# Replace, reduce, refine',
+        'In 1959 William Russell and Rex Burch proposed three rules for research with animals, the 3Rs, still used today:',
+        'REPLACE: use existing data, models or other methods when you can.',
+        'REDUCE: use the fewest animals that can answer the question (no more, but no fewer, or the study is wasted).',
+        'REFINE: change the method so it causes less pain and stress: a swab instead of a capture, a short visit instead of a cage.',
+      ] },
+      { name: 'SAFETY', lines: [
+        '# What could go wrong?',
+        'Every experiment has a safety step: who could be hurt, and where will the waste go? Acids are neutralised, not poured into streams.',
+        'Moving a species to a new place is an experiment that cannot be undone: newcomers can spread disease or push out the locals.',
+      ] },
+      { name: 'PEOPLE', lines: [
+        '# Who gains, who could be harmed?',
+        'A discovery can be used well or badly (dual use). Scientists share responsibility for the uses they can foresee: they publish openly, warn about risks and help communities make rules.',
+        'People see the same question differently, because of their culture, beliefs or needs. Listen, ask for consent, and explain your reasons.',
+        '+ There is often no single "right" answer. A good answer weighs the harms, the benefits, the alternatives and the people affected, and says why.',
+      ] },
+    ]),
   ],
 
   history: [

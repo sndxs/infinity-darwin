@@ -104,6 +104,57 @@ export const STORIES = [
       { text: 'The sample was too small.', good: true, obs: 'sur_stat', then: ['Probably. With 2 individuals, chance alone can fool you. That is why the station asks for more. +5 Math.'], reward: (st) => pts(st, 'Math', 5) },
       { text: 'The second lab must be wrong.', good: false, obs: 'sur_stat', then: ['Maybe, but the bigger study is usually the better bet. Small samples fool people often.'] },
     ] } }) },
+  // ---------------------------------------------------------- research ethics
+  // v4 (cycle 26): dilemmas across the fields, for the ETH construct. The best
+  // answer is the one with the best REASONS (weighing harms, alternatives and
+  // the people affected; Saunders & Rennie 2013), and the feedback says why.
+  // The 3Rs (Russell & Burch 1959) frame the care of creatures.
+  { id: 'eth_outlier', title: 'The note that does not fit', when: (c) => described(c.st) >= 1,
+    run: (c) => ({ pages: [`Your assistant points at your notebook: "Your rule for the ${c.species().name} fits 11 notes... but this 12th one breaks it. Shall I just leave it out of the paper?"`], choice: { q: 'What do you do?', options: [
+      { text: 'Leave it out: it is probably a mistake.', good: false, obs: 'eth_integrity', then: ['If it was a real case, your paper is now false, and nobody can find out why. Data you dislike are still data.'] },
+      { text: 'Keep it, report it, and test that case again.', good: true, obs: 'eth_integrity', then: ['Good. If the case repeats, your rule is wrong and you just saved the field from an error. If not, you report it as an odd case. Honest either way. +4 Math.'], reward: (st) => pts(st, 'Math', 4) },
+      { text: 'Change it so it fits: nobody will check.', good: false, obs: 'eth_integrity', then: ['That is fabrication: the worst sin in science. Other researchers would build on a lie.'] },
+    ] } }) },
+  { id: 'eth_credit', title: 'Whose data?', when: (c) => (c.st.papers || 0) >= 1,
+    run: (c) => ({ pages: ['A student from the field station hands you a notebook: "I counted creatures all summer. Maybe it helps your next paper?" The counts are exactly what you needed.'], choice: { q: 'How do you use the counts?', options: [
+      { text: 'Use them, name the student, and say where the data came from.', good: true, obs: 'eth_credit', then: ['The student beams when the paper comes out with her name on it. Credit is how science says thank you, and how readers know whom to ask. +4 Biology.'], reward: (st) => pts(st, 'Biology', 4) },
+      { text: 'Use them as if you had counted them yourself.', good: false, obs: 'eth_credit', then: ['That is plagiarism. And if her counts had a problem, nobody would know where to look.'] },
+      { text: 'Do not use them: only your own data count.', good: false, obs: 'eth_credit', then: ['Shared data are a gift to science. Use them, with credit, and check them like any data.'] },
+    ] } }) },
+  { id: 'eth_capture', title: 'The stress study', when: (c) => described(c.st) >= 2,
+    run: (c) => ({ pages: [`A colleague plans a study: "Let's catch 40 ${c.species().name}s and keep them in cages for a month, to see how stress changes their behaviour."`], choice: { q: 'What do you suggest?', options: [
+      { text: '"More animals always means better science. Catch 40."', good: false, obs: 'eth_care', then: ['A sample should be as big as the question NEEDS, not bigger. Every extra animal in a cage pays the price.'] },
+      { text: '"Use the field notes we have, swab a few in the wild, and only cage the fewest you need, briefly."', good: true, obs: 'eth_care', then: ['That is the 3Rs: REPLACE (old data), REDUCE (fewer animals), REFINE (less stress). Good science and less harm. +5 Biology.'], reward: (st) => pts(st, 'Biology', 5) },
+      { text: '"Never study animals at all."', good: false, obs: 'eth_care', then: ['Studying creatures can protect them too: think of disease, habitats, food. The question is HOW to study them with the least harm.'] },
+    ] } }) },
+  { id: 'eth_waste', title: 'The leftover brew', when: (c) => (c.st.notes?.Chemistry || 0) >= 1 || c.st.playTime > 1200,
+    run: (c) => ({ pages: ['After a day of brewing experiments you have a flask of strong acid left over. A stream runs right past your camp.'], choice: { q: 'What do you do with it?', options: [
+      { text: 'Pour it in the stream: the water will dilute it.', good: false, obs: 'eth_safety', then: ['Downstream, the creatures you study drink that water. "Diluted" is not the same as "harmless".'] },
+      { text: 'Keep it in your bag, unlabelled, for later.', good: false, obs: 'eth_safety', then: ['An unlabelled acid is a trap for the next person who opens your bag.'] },
+      { text: 'Neutralise it with chalk, check it, and dispose of it at the station.', good: true, obs: 'eth_safety', then: ['Safe for people and for the stream. Planning for waste is part of every experiment. +4 Chemistry.'], reward: (st) => pts(st, 'Chemistry', 4) },
+    ] } }) },
+  { id: 'eth_dualuse', title: 'The secret buyer', when: (c) => (c.st.papers || 0) >= 2,
+    run: (c) => ({ pages: ['A stranger in a long coat: "Your glowing creatures... their light could power a town. Or blind an army. I will pay 300 cr for your notes, if you never publish them."'], choice: { q: 'What do you answer?', options: [
+      { text: 'Take the money: what he does with it is not your business.', good: false, obs: 'eth_society', then: ['Scientists share responsibility for foreseeable uses of their work. You never learn what the notes were used for.'] },
+      { text: 'Refuse, publish openly, and raise the risks with the town council.', good: true, obs: 'eth_society', then: ['Open science lets everyone check the work and its uses; the council can make rules for the dangerous ones. +5 Physics.'], reward: (st) => pts(st, 'Physics', 5) },
+      { text: 'Burn your notes so nobody ever uses them.', good: false, obs: 'eth_society', then: ['The danger stays in the world, and so does the good the light could do. Someone else will find it, maybe without thinking of the risks.'] },
+    ] } }) },
+  { id: 'eth_sacred', title: 'The sacred grove', when: (c) => described(c.st) >= 2,
+    run: (c) => ({ pages: [`In a village the ${c.species().name} is sacred. The elders do not want strangers to take samples. You need DNA from this population.`], choice: { q: 'What do you do?', options: [
+      { text: 'Swab a few at night: science is more important.', good: false, obs: 'eth_society', then: ['Research that breaks trust costs everyone after you. And the elders\' knowledge of the grove is lost to you.'] },
+      { text: 'Meet the elders, explain the study, listen, and accept their answer.', good: true, obs: 'eth_society', then: ['They tell you stories of the creature that no notebook holds, and allow two swabs from shed feathers. Consent and respect, and better science. +4 Biology.'], reward: (st) => { pts(st, 'Biology', 4); give(st, 'swab', 1); } },
+      { text: 'Leave without saying anything.', good: false, obs: 'eth_society', then: ['No harm done, but no conversation either. Asking respectfully often opens doors.'] },
+    ] } }) },
+  { id: 'eth_fishing', title: 'Twenty ways to look', when: (c) => (c.st.papers || 0) >= 1 && c.st.playTime > 900,
+    run: (c) => ({ pages: ['A colleague grins: "My data showed nothing. So I tried 20 different ways of splitting it, and one split shows an effect! Paper time?"'], choice: { q: 'What do you tell her?', options: [
+      { text: '"Great: publish the split that worked."', good: false, obs: 'eth_integrity', then: ['With 20 tries, chance alone will hand you one "effect". Publishing only that one misleads every reader.'] },
+      { text: '"Report all 20 tries, or test that split again on NEW data."', good: true, obs: 'eth_integrity', then: ['Right. Honest reporting includes how many things you tried. A real effect will show up again in new data. +5 Math.'], reward: (st) => pts(st, 'Math', 5) },
+    ] } }) },
+  { id: 'eth_release', title: 'Far from home', when: (c) => c.st.playTime > 1500,
+    run: (c) => ({ pages: [`A trader offers to carry some ${c.species().name}s to the next continent: "Set them free there! More creatures for everyone to study."`], choice: { q: 'Is that a good idea?', options: [
+      { text: 'No: a species moved to a new place can harm the creatures living there.', good: true, obs: 'eth_safety', then: ['Exactly. Released species can spread disease or outcompete locals. Study them where they live. +4 Biology.'], reward: (st) => pts(st, 'Biology', 4) },
+      { text: 'Yes: more creatures is always good.', good: false, obs: 'eth_safety', then: ['Many islands lost their own species to newcomers. A release is an experiment that cannot be undone.'] },
+    ] } }) },
 ];
 
 // Called by the overworld: start a surprise when it is due and the moment is calm.
@@ -154,7 +205,7 @@ export function surpriseTick(scene) {
 // A one-off story, staged: quoted lines are spoken by the story's character,
 // the rest is narration; a choice is played out on stage.
 const WEATHER = { eclipse: 'night', storm: 'storm' };
-const MOODS = { eclipse: 'dark', storm: 'tense', skeptic: 'tense', smuggler: 'tense', too_good: 'tense', fair: 'bright', bloom: 'bright', migration: 'warm', darwin_letter: 'warm' };
+const MOODS = { eth_dualuse: 'tense', eth_fishing: 'tense', eclipse: 'dark', storm: 'tense', skeptic: 'tense', smuggler: 'tense', too_good: 'tense', fair: 'bright', bloom: 'bright', migration: 'warm', darwin_letter: 'warm' };
 function interlude(story, res, ctx, sc) {
   const r = new RNG(story.id.length * 131 + (ctx.st.playTime | 0));
   const npc = story.title.replace(/^(The|A) /, '').replace(/^./, (c) => c.toUpperCase());
