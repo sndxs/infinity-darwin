@@ -404,7 +404,7 @@ export class EncounterScene {
     if (rec.status === 'done' || this.v > 0 || rec.contrasted || this.degree > 2 || (st.contrasts || 0) >= 4) return [];
     const rows = B.rows ? B.rows(sp) : [];
     // courtship also changes the rival outside the rows: no clean one-feature pairs there
-    if (rows.length < 2 || this.key === 'court') return [];
+    if (rows.length < 2 || this.key === 'court' || this.B.noContrast) return [];
     for (const p of rec.obs) {
       if (p === o || p.o === o.o) continue;
       const diff = rows.filter((rw) => rw.get(p.i) !== rw.get(o.i));

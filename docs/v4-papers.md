@@ -37,6 +37,7 @@ solo del modelo ECD.
 | 18 | Van Dooren et al. 2008, ilusión de linealidad | **Puzzle de matemáticas APILAR**: cuando la torre crece de forma no lineal (cuadrados, triangulares, potencias de 2, Fibonacci), aparece una rival lineal o proporcional que encaja con las notas ("twice the days, twice the stones"). Al refutar una idea lineal, un TIP propio del campo: mirar cuánto crece cada día (tabla de diferencias). Nuevo gancho `refuteTip` para que cada puzzle dé consejos de su disciplina. | `math.js`, `encounter.js` |
 | 19 | Kuhn 2007; Kuhn et al. 2008, razonar con varias variables | **Tipo de puzzle NUEVO "varias causas a la vez"** (`factors`), en las 4 disciplinas: física BALANCEO (la tarea del péndulo de Inhelder y Piaget: solo el largo de la cuerda cuenta, la carga no), química DISOLVER (calor, polvo y revolver aceleran; el color del frasco no), biología CRECER (calor, comida, días largos; el canto no) y matemáticas PUNTOS (cartas que suman, con bonos de interacción). Hay que descubrir qué factores importan y SUMAR sus efectos para predecir. Las rivales usan el mito de cada campo. 4 lecciones nuevas en la biblioteca. | `factors.js` (nuevo), `behaviours.js`, `lessons.js` |
 | 20 | Siegler 1976, balanza; Noelting 1980, jugo de naranja | **Tipo de puzzle NUEVO "comparar dos lados"** (`balance`), en las 4 disciplinas: física SUBIBAJA (peso × distancia), química NEUTRAL (fuerza × volumen del ácido), biología ESTANQUES (comida por pez, Milinski 1979) y matemáticas JUGO (proporción de jugo). Las rivales son las reglas de los estudiantes que encontró Siegler (solo el peso; el peso y luego la distancia) y la estrategia aditiva de Noelting (jugo MENOS agua). Solo los casos "en conflicto" las separan, y el TIP de refutación lo dice. Arreglos: 4 filas caben en el panel de prueba; THINK no se suma a una refutación; la opción extra de PREDECIR ya no da números negativos. | `balance.js` (nuevo), `encounter.js`, `noise.js`, `lessons.js` |
+| 21 | Klahr & Dunbar 1988, búsqueda en dos espacios | **Tipo de puzzle NUEVO "la tecla misteriosa REPEAT"** (`repeat`): la criatura hace una secuencia corta y luego su propio REPEAT n. Biología CANTO (frases), física TAMBOR (golpes), química CADENA (monómeros de un polímero), matemáticas DÍGITOS. ¿Repite todo n veces, los últimos n pasos, el paso n o el último paso n veces? Como en el estudio, la idea inicial típica ("todo n veces") suele estar entre las candidatas, y solo los casos con n menor Y mayor que el largo las separan. Lección "What does REPEAT do?" en las 4 disciplinas. Los CONTRASTES automáticos se apagan aquí (alargar la secuencia siempre cambia el resultado). | `repeat.js` (nuevo), `encounter.js`, `lessons.js` |
 
 ---
 
@@ -746,4 +747,33 @@ en 92, de la Regla II en 44 y de la aditiva en 20 (por eso la aditiva es la
 más difícil de descartar, como en los estudios). En un encuentro: la idea "solo
 la distancia" se confirmó en un caso y se refutó en otro (4 pesos a 2 pasos vs 1
 a 4), con el TIP de conflicto.
+
+---
+
+## Ciclo 21. Un tipo de puzzle nuevo: la tecla misteriosa
+
+**Paper:** Klahr, D. & Dunbar, K. (1988). *Dual space search during scientific
+reasoning.* Cognitive Science 12(1), 1-48.
+
+**Idea:** a adultos se les dio un robot programable con una tecla desconocida,
+RPT n. Casi todos empezaron con "repite el programa n veces"; la verdad era
+"repite los últimos n pasos". Descubrir exige buscar en dos espacios: el de
+HIPÓTESIS (recordar o inventar ideas) y el de EXPERIMENTOS (correr programas y
+generalizar). Los "teóricos" y los "experimentadores" llegaban por caminos
+distintos.
+
+**Encaje:** ningún puzzle del juego tenía una salida que fuera una SECUENCIA, ni
+un "aparato" cuyo mecanismo descubrir. Es un tipo nuevo, cercano al
+descubrimiento de mecanismos.
+
+**Implementación:** `src/disciplines/repeat.js`. El jugador elige el largo de la
+secuencia (1-4) y el número del REPEAT (1-4). Cuatro reglas posibles; las
+especies de generación 0 solo usan las dos más simples. Si se refuta una idea,
+el TIP pide probar n menor y mayor que el largo. La nota muestra el resultado
+en código compacto ("CTBBBB"); los textos, en palabras ("chirp trill buzz…").
+
+**Prueba:** en un encuentro de biología, la idea "los últimos n pasos" se
+refutó con 1 frase y REPEAT 2 (salió "chirp chirp chirp": la verdad era "el
+último paso n veces"), con TIP y NEXT STEP. Pantalla de prueba con 2 filas, sin
+CONTRASTE engañoso.
 

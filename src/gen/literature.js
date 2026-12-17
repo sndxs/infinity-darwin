@@ -32,6 +32,7 @@ const TITLE = {
   court: (sp) => `Mate choice in ${sp.name}`,
   hunt: (sp) => (sp.kind === 'plant' ? `How light shapes the growth of ${sp.name}` : `A numerical response in ${sp.name}`),
   habitat: (sp) => (sp.kind === 'plant' ? `When does ${sp.name} bloom?` : `Habitat preference of ${sp.name}`),
+  repeat: (sp) => `The repeat in ${sp.name}'s ${({ Biology: 'song', Physics: 'drumming', Chemistry: 'chains' })[sp.disc] || 'digits'}`,
   balance: (sp) => `How ${sp.name} compares two options`,
   factors: (sp) => `What controls ${sp.name}'s ${({ Physics: 'swing', Chemistry: 'reaction speed', Biology: 'chick growth' })[sp.disc] || 'score'}?`,
 };

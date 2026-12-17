@@ -15,6 +15,7 @@ import { BIOLOGY } from './disciplines/biology.js';
 import { MATH } from './disciplines/math.js';
 import { factorsFor } from './disciplines/factors.js';
 import { balanceFor } from './disciplines/balance.js';
+import { repeatFor } from './disciplines/repeat.js';
 import {
   ALL_STIMULI, COLORS, DISC_INFO, MAX_N, describeStimulus,
   makeRule as makeFeedRule, ruleText as feedRuleText, signature as feedSig, testRule,
@@ -303,6 +304,7 @@ const BY_DISC = { Chemistry: CHEMISTRY, Physics: PHYSICS, Biology: BIOLOGY, Math
 export function behaviourFor(sp, key) {
   if (key === 'factors') return factorsFor(sp);
   if (key === 'balance') return balanceFor(sp);
+  if (key === 'repeat') return repeatFor(sp);
   return (sp.kind !== 'plant' && BY_DISC[sp.disc]?.[key]) || BEHAVIOURS[key];
 }
 
@@ -338,6 +340,7 @@ export function speciesBehaviours(sp) {
     const r2 = new RNG(hash32(sp.seed, sp.family, 9191));
     if (sp.tier >= 1 || r2.next() < 0.5) sp._behs.push('factors');
     if (sp.tier >= 2 || r2.next() < 0.4) sp._behs.push('balance');
+    if (r2.next() < 0.4) sp._behs.push('repeat');
   }
   return sp._behs;
 }

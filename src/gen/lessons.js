@@ -238,6 +238,12 @@ export const LESSONS = [
     'Which jug tastes stronger? Compare the SHARE of juice: juice / (juice + water).',
     'A common mistake is juice MINUS water. 2 juice + 1 water and 4 juice + 2 water have different differences but the same share.',
   ], check: { q: '1 juice + 1 water, or 3 juice + 2 water: which is stronger?', options: ['3 juice + 2 water', '1 juice + 1 water', 'The same'], a: 0, why: '1/2 = 0.5 and 3/5 = 0.6.' } }),
+  // A mystery key (Klahr & Dunbar 1988): search ideas AND experiments.
+  ...['Biology', 'Physics', 'Chemistry', 'Math'].map((disc) => L({ id: `t_${disc.slice(0, 4).toLowerCase()}_repeat`, title: 'What does REPEAT do?', disc, key: 'repeat', book: 'induction', pages: [
+    'Many creatures end a pattern with their own REPEAT n. Your first idea may be "the whole thing n times". It may be wrong!',
+    'Two ways to find out: think of other ideas (the last n steps? step number n?), and run patterns that tell them apart.',
+    'Try n SMALLER than the length, and n BIGGER than it.',
+  ], check: { q: 'Three steps A B C, then REPEAT 2 gives A B C B C. What did REPEAT do?', options: ['Played the last 2 steps again', 'Played everything twice', 'Played step 2 again'], a: 0, why: 'B C are the last two steps. "Everything twice" would give A B C A B C.' } })),
   L({ id: 't_ties', title: 'Rules with tie-breakers', minD: 2, book: 'induction', pages: [
     'Your current puzzles are getting richer: some rules have a tie-breaker.',
     'To see a tie-breaker, build cases where the main condition gives a tie. Only then does the second condition decide.',
