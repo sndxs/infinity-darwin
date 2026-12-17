@@ -13,6 +13,8 @@ import { CHEMISTRY } from './disciplines/chemistry.js';
 import { PHYSICS } from './disciplines/physics.js';
 import { BIOLOGY } from './disciplines/biology.js';
 import { MATH } from './disciplines/math.js';
+import { factorsFor } from './disciplines/factors.js';
+import { balanceFor } from './disciplines/balance.js';
 import {
   ALL_STIMULI, COLORS, DISC_INFO, MAX_N, describeStimulus,
   makeRule as makeFeedRule, ruleText as feedRuleText, signature as feedSig, testRule,
@@ -299,6 +301,8 @@ const EXTRA = ['court', 'hunt', 'habitat'];
 // docs/puzles-por-disciplina.md). Plants keep the plant puzzles.
 const BY_DISC = { Chemistry: CHEMISTRY, Physics: PHYSICS, Biology: BIOLOGY, Math: MATH };
 export function behaviourFor(sp, key) {
+  if (key === 'factors') return factorsFor(sp);
+  if (key === 'balance') return balanceFor(sp);
   return (sp.kind !== 'plant' && BY_DISC[sp.disc]?.[key]) || BEHAVIOURS[key];
 }
 
@@ -328,6 +332,13 @@ export function speciesBehaviours(sp) {
   for (let i = order.length - 1; i > 0; i--) { const j = r.int(0, i); [order[i], order[j]] = [order[j], order[i]]; }
   const extra = Math.min(order.length, sp.tier === 0 ? 1 : sp.tier < 3 ? 2 : 3);
   sp._behs = ['feed', ...order.slice(0, extra)];
+  // New puzzle types are added on their own draw, so the puzzles a species
+  // already had (and saved games) do not change.
+  if (!isPlant(sp)) {
+    const r2 = new RNG(hash32(sp.seed, sp.family, 9191));
+    if (sp.tier >= 1 || r2.next() < 0.5) sp._behs.push('factors');
+    if (sp.tier >= 2 || r2.next() < 0.4) sp._behs.push('balance');
+  }
   return sp._behs;
 }
 

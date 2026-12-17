@@ -17,6 +17,8 @@ const PUZZLE = {
   court: 'Which suitor does it accept? Traits of the individual decide.',
   hunt: 'A numeric response: find the function from input to output.',
   habitat: 'A range: find the band of conditions where it says yes.',
+  balance: 'Two sides: what does it compare? Conflict cases tell the rules apart.',
+  factors: 'Several causes at once: which factors matter, and how do their effects add up?',
 };
 const PLANT_PUZZLE = {
   feed: 'Which nutrients make it thrive?',

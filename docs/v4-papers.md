@@ -35,6 +35,8 @@ solo del modelo ECD.
 | 16 | Krebs et al. 1977, dieta óptima (carboneros) | **Puzzle de biología CAZAR**: nueva variable BIG PREY AROUND (pocas/muchas). Nueva regla de dieta óptima: con muchas presas grandes ignora las chicas aunque estén cerca. "Más grande siempre es mejor, esté donde esté" pasa de regla verdadera a rival errónea (ignora el costo de la persecución). | `biology.js` |
 | 17 | Gauchon & Méheut 2007, reactivo limitante | **Puzzle de química ELABORAR**: nueva variable CHALK SCOOPS (tiza en la mezcla). El reactivo limitante ahora se ve de verdad: cuando se acaba la tiza, más ácido no da más gas. Química no tenía rivales erróneas; ahora aparecen tres concepciones de estudiantes: "más ácido siempre da más gas", "todo se convierte en gas" y "se acaba lo que pones en menor cantidad". | `chemistry.js` |
 | 18 | Van Dooren et al. 2008, ilusión de linealidad | **Puzzle de matemáticas APILAR**: cuando la torre crece de forma no lineal (cuadrados, triangulares, potencias de 2, Fibonacci), aparece una rival lineal o proporcional que encaja con las notas ("twice the days, twice the stones"). Al refutar una idea lineal, un TIP propio del campo: mirar cuánto crece cada día (tabla de diferencias). Nuevo gancho `refuteTip` para que cada puzzle dé consejos de su disciplina. | `math.js`, `encounter.js` |
+| 19 | Kuhn 2007; Kuhn et al. 2008, razonar con varias variables | **Tipo de puzzle NUEVO "varias causas a la vez"** (`factors`), en las 4 disciplinas: física BALANCEO (la tarea del péndulo de Inhelder y Piaget: solo el largo de la cuerda cuenta, la carga no), química DISOLVER (calor, polvo y revolver aceleran; el color del frasco no), biología CRECER (calor, comida, días largos; el canto no) y matemáticas PUNTOS (cartas que suman, con bonos de interacción). Hay que descubrir qué factores importan y SUMAR sus efectos para predecir. Las rivales usan el mito de cada campo. 4 lecciones nuevas en la biblioteca. | `factors.js` (nuevo), `behaviours.js`, `lessons.js` |
+| 20 | Siegler 1976, balanza; Noelting 1980, jugo de naranja | **Tipo de puzzle NUEVO "comparar dos lados"** (`balance`), en las 4 disciplinas: física SUBIBAJA (peso × distancia), química NEUTRAL (fuerza × volumen del ácido), biología ESTANQUES (comida por pez, Milinski 1979) y matemáticas JUGO (proporción de jugo). Las rivales son las reglas de los estudiantes que encontró Siegler (solo el peso; el peso y luego la distancia) y la estrategia aditiva de Noelting (jugo MENOS agua). Solo los casos "en conflicto" las separan, y el TIP de refutación lo dice. Arreglos: 4 filas caben en el panel de prueba; THINK no se suma a una refutación; la opción extra de PREDECIR ya no da números negativos. | `balance.js` (nuevo), `encounter.js`, `noise.js`, `lessons.js` |
 
 ---
 
@@ -685,3 +687,63 @@ no aparece rival lineal; en las de cuadrados, triangulares, potencias y
 Fibonacci sí ("day 5 → 10, day 1 → 2 ⇒ Proportional: 2 stones per day"). En un
 encuentro, la idea proporcional se refutó en el día 7 (50 piedras, n² + 1) y
 salió el TIP antes del NEXT STEP.
+
+---
+
+## Ciclo 19. Un tipo de puzzle nuevo: varias causas a la vez
+
+**Paper:** Kuhn, D. (2007). *Reasoning about multiple variables: Control of
+variables is not the only challenge.* Science Education 91(5). Y Kuhn, Iordanou,
+Pease & Wirkala (2008), *Beyond control of variables*.
+
+**Idea:** controlar variables no basta. Aun quienes diseñan experimentos justos
+fallan al decir qué factores importan cuando hay varios, y al COMBINAR sus
+efectos para predecir. Kuhn propone enseñar un modelo explícito: varios efectos
+que se suman.
+
+**Encaje:** todos los puzzles del juego tenían una sola respuesta sí/no, un
+número o una banda. Ninguno pedía integrar varias causas. Es un tipo de puzzle
+nuevo, central en ciencia. (El PDF del paper no cargó, servidor caído; uso el
+resumen y las citas de trabajos que lo describen.)
+
+**Implementación:** `src/disciplines/factors.js`. Cada disciplina tiene 3 o 4
+interruptores ON/OFF y un número de resultado. Algunos factores suman, otros no
+hacen nada y, en niveles altos, dos factores interactúan (un bono extra). Cada
+campo usa un caso clásico y su mito: el péndulo (la carga no cambia el
+período), la velocidad de reacción (el color del frasco no importa), el
+crecimiento de un polluelo (cantarle no lo hace crecer). Las rivales "erróneas"
+hacen que el mito importe. Aparece en especies animales: siempre desde la
+generación 1, y en la mitad de las de generación 0 (sorteo aparte, así los
+puzzles que ya tenía una especie no cambian).
+
+**Prueba:** las 4 disciplinas generan 16 a 38 reglas distintas. En un encuentro
+de física: notas, CONTRASTE automático ("rope matters here"), y la rival "HEAVY
+adds 1 tick" (mito) entre los candidatos. Pantalla de prueba con 3 filas.
+
+---
+
+## Ciclo 20. Un tipo de puzzle nuevo: comparar dos lados
+
+**Papers:** Siegler, R. S. (1976). *Three aspects of cognitive development.*
+Cognitive Psychology 8. Noelting, G. (1980). La tarea del jugo de naranja
+(razonamiento proporcional). Milinski (1979), distribución libre ideal en
+espinosos.
+
+**Idea:** frente a una balanza, los niños siguen reglas: Regla I (solo el
+peso), Regla II (la distancia solo si los pesos empatan), Regla III (adivinar si
+chocan) y Regla IV (peso × distancia). Solo los problemas EN CONFLICTO (más peso
+de un lado, más distancia del otro) distinguen las reglas. Con proporciones,
+muchos usan la diferencia (jugo menos agua) en vez de la razón.
+
+**Implementación:** `src/disciplines/balance.js`. La criatura mira dos lados y
+elige uno o dice "igual". El jugador ajusta 4 valores. La ciencia es la misma
+para toda la especie; lo que varía es qué tan fina es la diferencia que nota.
+Las rivales son las reglas I y II de Siegler, la aditiva y "solo el segundo
+factor". Si refutas una, el TIP propio del campo sugiere un caso en conflicto.
+
+**Prueba:** en 256 casos posibles, la regla verdadera difiere de "solo el peso"
+en 92, de la Regla II en 44 y de la aditiva en 20 (por eso la aditiva es la
+más difícil de descartar, como en los estudios). En un encuentro: la idea "solo
+la distancia" se confirmó en un caso y se refutó en otro (4 pesos a 2 pasos vs 1
+a 4), con el TIP de conflicto.
+

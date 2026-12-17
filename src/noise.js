@@ -24,6 +24,7 @@ export function outcomeFor(B, rule, input, variant) {
   const o = B.outcome(rule, input);
   if (!variant) return o;
   if (typeof o === 'boolean') return !o;
+  if (B.vary) return B.vary(o, input);
   if (B.key === 'court') return o === 0 ? 1 : o === 1 ? 0 : (input.a[0] >= input.b[0] ? 0 : 1);
   return o + 1;
 }

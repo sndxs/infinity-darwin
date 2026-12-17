@@ -201,6 +201,43 @@ export const LESSONS = [
     'Two dances can have the same total but different products: 2-2-2 and 1-2-3 both total 6, but their products are 8 and 6.',
     'Design rival dances that tie on one feature and differ on another.',
   ], check: { q: '2-2-2 versus 1-2-3: what is equal?', options: ['The total', 'The product', 'Nothing'], a: 0, why: 'Both total 6; the products are 8 and 6.' } }),
+  // Several causes at once (Kuhn 2007): which factors matter, and how they add up.
+  L({ id: 't_phys_factors', title: 'What sets a swing?', disc: 'Physics', key: 'factors', book: 'induction', pages: [
+    'A swing can depend on the rope, the load and the push. Change ONE at a time to see each effect.',
+    'Many people think a heavier load swings slower. Test it: for a pendulum, the length is what counts.',
+    'Once you know each effect, ADD them up to predict a new set-up.',
+  ], check: { q: 'Long rope adds 2 ticks, a big push adds 1. Short rope, small push: 3 ticks. Long rope, big push?', options: ['6 ticks', '5 ticks', '3 ticks'], a: 0, why: '3 + 2 + 1 = 6. Each effect adds on.' } }),
+  L({ id: 't_chem_factors', title: 'What speeds a reaction?', disc: 'Chemistry', key: 'factors', book: 'induction', pages: [
+    'Heat, a powder instead of a lump, and stirring can all make a reaction faster: more particles meet.',
+    'The colour of the flask cannot change how often particles meet. Check such ideas with a test.',
+    'Find each effect with a fair test, then add the effects to predict.',
+  ], check: { q: 'Why does powder react faster than a lump?', options: ['More surface for particles to meet', 'Powder is hotter', 'Powder weighs less'], a: 0, why: 'Same amount, more surface: more collisions each second.' } }),
+  L({ id: 't_bio_factors', title: 'What makes a chick grow?', disc: 'Biology', key: 'factors', book: 'induction', pages: [
+    'A chick may grow faster when the nest is warm, the food is plentiful or the days are long.',
+    'Not every factor matters for every species. Some that "should" matter do not.',
+    'Change one factor at a time, then combine what you learned.',
+  ], check: { q: 'Warm nest: +2 g. Extra food: +1 g. Cool nest, usual food: 1 g. Warm nest, extra food?', options: ['4 g', '3 g', '2 g'], a: 0, why: '1 + 2 + 1 = 4.' } }),
+  L({ id: 't_math_factors', title: 'Points that add up', disc: 'Math', key: 'factors', book: 'induction', pages: [
+    'In a card game each card may be worth some points, and two cards together may give a BONUS.',
+    'Find each card\'s value alone first. Then play two together: if the total is more than the sum, there is a bonus.',
+  ], check: { q: 'Red alone: +2. Blue alone: +3. No cards: 1 point. Red with blue scores 9. What is the bonus?', options: ['3', '0', '9'], a: 0, why: '1 + 2 + 3 = 6, and 9 - 6 = 3 extra.' } }),
+  // Comparing two sides (Siegler 1976; Noelting 1980): conflict cases decide.
+  L({ id: 't_phys_balance', title: 'Seesaws: weight AND distance', disc: 'Physics', key: 'balance', book: 'induction', pages: [
+    'A seesaw turns by weight TIMES distance from the pivot. 2 weights at 3 steps balance 3 weights at 2 steps.',
+    'Many people look only at the weights. A CONFLICT case shows the difference: more weights near the pivot against fewer far out.',
+  ], check: { q: '3 weights at 1 step against 1 weight at 4 steps. Which side goes down?', options: ['The 1 weight at 4 steps', 'The 3 weights', 'It balances'], a: 0, why: '3 x 1 = 3, 1 x 4 = 4: the far side wins.' } }),
+  L({ id: 't_chem_balance', title: 'How much acid is there?', disc: 'Chemistry', key: 'balance', book: 'stoich', pages: [
+    'The amount of acid is its strength TIMES its volume. A weak acid can do as much as a strong one if there is more of it.',
+    'Test a strong small beaker against a weak big one.',
+  ], check: { q: '1 cup of strength-4 acid against 3 cups of strength-2. Which uses up more chalk?', options: ['The 3 cups of strength-2', 'The strength-4 cup', 'The same'], a: 0, why: '4 x 1 = 4, 2 x 3 = 6.' } }),
+  L({ id: 't_bio_balance', title: 'Food per fish', disc: 'Biology', key: 'balance', book: 'foraging', pages: [
+    'A fish does best where each fish gets the most food: food DIVIDED by the fish already there (Milinski 1979).',
+    'A rich pond full of fish can be worse than a poor, empty one.',
+  ], check: { q: '6 food and 3 fish, or 2 food and 1 fish?', options: ['Both give 2 food per fish', 'The 6-food pond', 'The 2-food pond'], a: 0, why: '6 / 3 = 2 and 2 / 1 = 2.' } }),
+  L({ id: 't_math_balance', title: 'Shares, not differences', disc: 'Math', key: 'balance', book: 'special', pages: [
+    'Which jug tastes stronger? Compare the SHARE of juice: juice / (juice + water).',
+    'A common mistake is juice MINUS water. 2 juice + 1 water and 4 juice + 2 water have different differences but the same share.',
+  ], check: { q: '1 juice + 1 water, or 3 juice + 2 water: which is stronger?', options: ['3 juice + 2 water', '1 juice + 1 water', 'The same'], a: 0, why: '1/2 = 0.5 and 3/5 = 0.6.' } }),
   L({ id: 't_ties', title: 'Rules with tie-breakers', minD: 2, book: 'induction', pages: [
     'Your current puzzles are getting richer: some rules have a tie-breaker.',
     'To see a tie-breaker, build cases where the main condition gives a tie. Only then does the second condition decide.',

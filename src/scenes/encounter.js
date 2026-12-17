@@ -580,7 +580,7 @@ export class EncounterScene {
       this.predictedHere = true;
       const input = clone(this.testInput);
       const vals = [...new Set([this.truth, ...this.candidates].map((c) => B.outcome(c, input)))];
-      if (vals.length < 2) vals.push(typeof vals[0] === 'boolean' ? !vals[0] : 1 - vals[0]);
+      if (vals.length < 2) vals.push(typeof vals[0] === 'boolean' ? !vals[0] : B.vary ? B.vary(vals[0]) : vals[0] + 1);
       vals.sort((x, y) => String(x).localeCompare(String(y)));
       const label = (v) => B.outText(this.sp, { i: input, o: v });
       this.game.push(new ChoiceScene(this.game, {
@@ -611,7 +611,7 @@ export class EncounterScene {
     // one did it. Faded: only the first few times, while the skill is new.
     const st = this.game.state, prev = this.prevOut;
     this.prevOut = o.o;
-    if (this.multiChange && prev !== undefined && prev !== o.o && (st.covProbes || 0) < 3 && this.degree <= 2) {
+    if (this.multiChange && prev !== undefined && prev !== o.o && !lines.some((l) => l.startsWith('REFUTED')) && (st.covProbes || 0) < 3 && this.degree <= 2) {
       st.covProbes = (st.covProbes || 0) + 1;
       const what = Array.isArray(this.multiChange) ? this.multiChange.join(' and ') : `${this.multiChange} things`;
       lines.push(`THINK: since your last test you changed ${what} at once, and the result changed. Can you tell for sure WHICH change did it? Change one thing at a time and the answer is clear.`);
@@ -1005,8 +1005,9 @@ export class EncounterScene {
     } else if (this.mode === 'test') {
       ui.box(0, 96, 176, 48);
       const rows = this.B.rows(sp);
+      const lh = rows.length > 3 ? 10 : 12; // four settings still fit the box
       rows.forEach((row, i) => {
-        const y = 102 + i * 12;
+        const y = (rows.length > 3 ? 100 : 102) + i * lh;
         ui.text(row.label, 14, y, { size: 6 });
         ui.text(`< ${row.get(this.testInput)} >`, 76, y, { size: 7, color: row.color ? COLOR_HEX[row.color(this.testInput)] : INK });
         if (i === this.row) ui.cursor(6, y);
