@@ -293,6 +293,7 @@ function commonName(seed, family, tier) {
 
 // ---------------------------------------------------------------- species
 function branchName(seed, family, tier) {
+  if (BRANCHES[branchIndex(family)].fixed) return BRANCHES[branchIndex(family)].fixed;
   const ends = BRANCHES[branchIndex(family)].ends;
   let root = familyRoot(seed, family);
   const end = ends[(hash32(seed, family, 0, 306) + tier * 3) % ends.length];
@@ -321,14 +322,18 @@ export const BRANCHES = [
   { id: 'parasite', name: 'PARASITES', prof: 'vet', habitat: 'host', puzzles: ['dose'], ends: ['worm', 'fluke', 'tick', 'louse'] },
   { id: 'germ', name: 'HUMAN PATHOGENS', prof: 'doctor', habitat: 'clinic', puzzles: ['outbreak'], ends: ['coccus', 'virus', 'bacillus', 'vibrio'] },
   { id: 'microbe', name: 'MICROBES', prof: 'micro', habitat: 'micro', puzzles: ['growth'], ends: ['ella', 'monas', 'spora', 'yeast', 'coccus'] },
+  { id: 'flora', name: 'RARE FLORA', prof: 'bot', habitat: 'meadow', puzzles: ['grow', 'hunt'], ends: ['orchid', 'wort', 'lily', 'sundew', 'fern'], plant: true },
+  // Humans are animals too: one living species, Homo sapiens, on its own twig of the primates.
+  { id: 'human', name: 'HUMANS', prof: 'anth', habitat: 'town', puzzles: ['milk'], ends: ['an'], fixed: 'Human' },
 ];
 export const branchIndex = (family) => (family >= BRANCH_BASE ? Math.floor((family - BRANCH_BASE) / BRANCH_STRIDE) : -1);
 export const branchOf = (sp) => BRANCHES[branchIndex(sp.family)] || null;
-export const isPlantFamily = (family) => family >= PLANT_BASE && family < BRANCH_BASE;
+export const isPlantFamily = (family) => (family >= PLANT_BASE && family < BRANCH_BASE) || !!BRANCHES[branchIndex(family)]?.plant;
 // A branch species met at (x, y): the lineage tier comes from the distance to
 // the origin, the family from the region (a few families per region).
 export function branchSpecies(seed, bid, x, y, origin, r) {
   const b = BRANCHES.findIndex((B) => B.id === bid);
+  if (BRANCHES[b].fixed) return getSpecies(seed, BRANCH_BASE + b * BRANCH_STRIDE, 0); // one species everywhere
   const tier = Math.floor(Math.hypot(x - origin.x, y - origin.y) / TIER_DISTANCE);
   const di = r.int(0, DISCIPLINES.length - 1);
   const k = hash32(seed, Math.floor(x / 64), Math.floor(y / 64), di, b, 81) % BRANCH_FAMILIES;
@@ -342,6 +347,8 @@ const BRANCH_LOOK = [
   (r, g) => Object.assign(g, { legs: 0, legLen: 0, arms: 4, rx: r.int(10, 12), ry: r.int(3, 4), headR: 3, headMode: 0, ears: 0, pattern: 1 }),
   (r, g) => Object.assign(g, { legs: 0, legLen: 0, ears: 0, headMode: 0, rx: 8, ry: 8, back: 1, arms: 0, mouth: 0, hue: r.int(300, 360) % 360 }),
   (r, g) => Object.assign(g, { legs: 0, legLen: 0, ears: 0, headMode: 0, rx: r.int(9, 11), ry: r.int(6, 8), back: 2, arms: 4, mouth: 0, hue: r.int(90, 180) }),
+  (r, g) => g,
+  (r, g) => Object.assign(g, { legs: 2, legLen: 4, legW: 2, arms: 2, ears: 0, headMode: 1, headR: 4, rx: 5, ry: 7, pattern: 0, back: 0, hue: r.int(18, 32), sat: r.int(30, 45), lit: r.int(45, 70) }),
 ];
 const PLANT_ENDS = ['wort', 'bloom', 'fern', 'leaf', 'thorn', 'cap', 'vine', 'moss', 'bell', 'reed', 'root', 'petal'];
 
@@ -412,7 +419,8 @@ export function getSpecies(seed, family, tier) {
     seed, family, tier, disc,
     kind: plant ? 'plant' : 'animal',
     habitat: familyHabitat(seed, family),
-    name: plant ? plantName(seed, family, tier) : family >= BRANCH_BASE ? branchName(seed, family, tier) : commonName(seed, family, tier),
+    ...(BRANCHES[branchIndex(family)]?.fixed ? { human: true } : {}),
+    name: family >= BRANCH_BASE ? branchName(seed, family, tier) : plant ? plantName(seed, family, tier) : commonName(seed, family, tier),
     sci: `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
     genome: g,
     rule: makeRule(new RNG(hash32(seed, family, tier, 404)), disc, tier),

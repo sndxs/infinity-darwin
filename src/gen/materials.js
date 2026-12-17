@@ -112,6 +112,7 @@ const POOLS = {
   parasite: ['antigen'],
   germ: ['antigen'],
   microbe: ['yeast', 'lacto', 'penicillium', 'rhizo'],
+  flora: ['seeds', 'pollen', 'oil', 'sugar'],
 };
 // Elements come in pairs per harvest, H and O more often: they are in most compounds.
 export function yieldsOf(sp) {

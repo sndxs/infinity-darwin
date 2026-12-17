@@ -17,7 +17,7 @@ import { openFunding } from './grants.js';
 import { openTrain } from './train.js';
 import { openCreator } from './creator.js';
 import { openMicroscope } from './microscope.js';
-import { talkGuild, examineClue } from './guild.js';
+import { talkGuild, examineClue, storyTalk } from './guild.js';
 import { PROFS } from '../gen/professions.js';
 import { openShelf, openTeacher, restInArmchair, readChalkboard, openLibrarian } from './library.js';
 
@@ -143,6 +143,7 @@ export class InteriorScene {
           this.game.say([...npc.lines, `"Here, take this for your research." You received 1 ${ITEM_NAMES[this.room.gift]}!`]);
           return;
         }
+        if (storyTalk(this.game, { ...npc, lineSeed: `${this.room.key}@${npc.x},${npc.y}` }, this.town)) return;
         const lines = Math.random() < 0.5 ? npc.lines : npcLines(this.game.world, { ...npc, town: this.town });
         this.game.say(lines);
         return;

@@ -179,18 +179,20 @@ const SHOP_DECOR = {
   vet: { back: [[1, 'SHELF'], [2, 'TANK'], [7, 'SHELF'], [8, 'PLANT']], floor: [[0, 5, 'BED'], [1, 6, 'RUG'], [9, 6, 'PLANT']], clue: [8, 5, 'BED'] },
   doctor: { back: [[1, 'SHELF'], [2, 'STOVE'], [7, 'SHELF'], [8, 'PLANT']], floor: [[0, 4, 'BED'], [0, 6, 'BED'], [9, 6, 'PLANT'], [7, 5, 'CHAIR']], clue: [8, 5, 'TABLE'] },
   micro: { back: [[1, 'GOODS'], [2, 'GOODS'], [7, 'GOODS'], [0, 'PLANT']], floor: [[2, 5, 'TABLE'], [3, 5, 'TABLE'], [9, 6, 'PLANT']], clue: [8, 4, 'STOVE'] },
+  bot: { back: [[1, 'PLANT'], [2, 'GOODS'], [7, 'GOODS'], [8, 'PLANT']], floor: [[0, 5, 'PLANT'], [1, 6, 'PLANT'], [3, 5, 'TABLE'], [9, 6, 'PLANT']], clue: [9, 4, 'SHELF'] },
+  anth: { back: [[1, 'STOVE'], [2, 'SHELF'], [7, 'SHELF'], [8, 'PLANT']], floor: [[2, 5, 'TABLE'], [3, 5, 'TABLE'], [1, 5, 'CHAIR'], [4, 5, 'CHAIR'], [0, 6, 'RUG']], clue: [9, 5, 'SHELF'] },
 };
 const SHOP_THINGS = {
-  GOODS: { ento: 'Seed packets, clay pots and twine.', marine: 'Coils of rope, floats and nets.', micro: 'Loaves, rolls and a tray of cinnamon buns.' },
-  SHELF: { geo: 'Chisels, hammers and a ledger of orders.', vet: 'Bags of feed and rolls of bandage.', doctor: 'Clean towels and a few old, heavy books with no titles on the spines.' },
+  GOODS: { bot: 'Jars of dried leaves and flowers, each labelled by hand.', ento: 'Seed packets, clay pots and twine.', marine: 'Coils of rope, floats and nets.', micro: 'Loaves, rolls and a tray of cinnamon buns.' },
+  SHELF: { anth: 'Teapots from many towns, each a different shape.', geo: 'Chisels, hammers and a ledger of orders.', vet: 'Bags of feed and rolls of bandage.', doctor: 'Clean towels and a few old, heavy books with no titles on the spines.' },
   TANK: { marine: 'A tank of small striped fish from the harbour.', vet: 'A tank with a recovering newt.' },
   WORKBENCH: { geo: 'A half-carved millstone and a lot of dust.' },
   BED: { vet: 'An empty basket with a blanket.', doctor: 'A guest bed, neatly made.' },
   BENCH: { marine: 'A bench where the fishermen mend nets.' },
-  STOVE: { doctor: 'A pot of soup. It smells of herbs.' },
-  TABLE: { geo: 'A table covered in stone dust.', micro: 'A floury table for kneading dough.' },
-  PLANT: { ento: 'A tray of seedlings.', vet: 'A potted plant, slightly chewed.', doctor: 'A potted plant.', micro: 'A pot of rosemary.', geo: 'A dusty plant.', marine: 'A plant by the window.' },
-  RUG: { vet: 'A rug covered in fur.' }, CHAIR: { doctor: 'A chair by the guest book.' },
+  STOVE: { doctor: 'A pot of soup. It smells of herbs.', anth: 'A kettle that never quite stops simmering.' },
+  TABLE: { anth: 'A low table with cups. Somebody left a game of stones half played.', bot: 'A table of seedlings under a glass cover.', geo: 'A table covered in stone dust.', micro: 'A floury table for kneading dough.' },
+  PLANT: { bot: 'A healthy herb in a clay pot. Its label gives its Latin name.', anth: 'A potted plant.', ento: 'A tray of seedlings.', vet: 'A potted plant, slightly chewed.', doctor: 'A potted plant.', micro: 'A pot of rosemary.', geo: 'A dusty plant.', marine: 'A plant by the window.' },
+  RUG: { vet: 'A rug covered in fur.', anth: 'A woven rug. One stitch is wrong, on purpose.' }, CHAIR: { doctor: 'A chair by the guest book.', anth: 'A cushioned chair, warm from the last guest.' },
 };
 function buildGuildShop(seed, town, b) {
   const id = b.prof, D = SHOP_DECOR[id], P = PROFS[id];

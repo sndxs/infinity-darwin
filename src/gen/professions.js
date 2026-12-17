@@ -16,7 +16,7 @@
 // reasoning AND a professional value.
 import { RNG, hash32 } from '../rng.js';
 
-export const PROF_IDS = ['ento', 'geo', 'marine', 'vet', 'doctor', 'micro'];
+export const PROF_IDS = ['ento', 'geo', 'marine', 'vet', 'doctor', 'micro', 'bot', 'anth'];
 
 // Retired scientists keep a field coat under the apron.
 const pal = (hair, skin, shirt, pants, coat) => ({ hair, skin, shirt, pants, coat, outfit: 'field' });
@@ -156,6 +156,57 @@ export const PROFS = {
   },
 };
 
+PROFS.bot = {
+  title: 'BOTANIST', field: 'BOTANY', branch: 'flora', front: 'HERBALIST',
+  tagline: 'Its herbalist brews the best tea in the region.',
+  owner: pal('#3a2a1a', '#a86a48', '#5a8a3a', '#5a4030', '#8aa060'),
+  shopLines: ['Mint, chamomile, nettle. A cup for the road?'],
+  gift: 'swab', giftLine: 'Take a swab for your journey. Plants have DNA too, you know.',
+  clue: 'SHELF',
+  clueText: 'A thick book of pressed plants. Each one has a date, a place and a Latin name in tiny writing. The last page is blank and labelled: "Yours?"',
+  ability: 'Rare plants hide among ordinary ones: face flowers, ferns, cacti or scrub and press A to search for RARE FLORA.',
+  service: null,
+  quiz: {
+    q: ['"Two seedlings. One by the window, never watered. One watered every day, in the dark cupboard. Both are tiny."', '"Which needs what?"'],
+    options: ['EACH LACKS ONE THING', 'THE WINDOW ONE IS FINE', 'PLANTS NEED NOTHING'], right: 0,
+    yes: '"Yes. One has light but no water, the other water but no light. A plant can only grow as far as its scarcest need allows."',
+    no: '"Look again: what does each one have, and what is it missing?"',
+  },
+  path: [
+    'INITIATE: knows plants make their own food from light, water and air.',
+    'COLLECTOR: presses and labels specimens with place and date; tells families apart by flowers and leaves.',
+    'EXPERIMENTER: grows plants under controlled light and water, changing one thing at a time.',
+    'LIMIT FINDER: uses the law of the minimum: growth is set by the scarcest resource.',
+    'CONSERVATIONIST: knows why rare plants are rare and how to protect them where they grow.',
+    'MASTER BOTANIST: links plants to the people and animals that depend on them, and respects local plant knowledge.',
+  ],
+};
+PROFS.anth = {
+  title: 'ANTHROPOLOGIST', field: 'ANTHROPOLOGY', branch: 'human', pubWhat: 'studies of people', front: 'TEAHOUSE',
+  tagline: 'Old friends meet at its teahouse.',
+  owner: pal('#d0d0d0', '#7a4a30', '#c04030', '#303030', '#a07050'),
+  shopLines: ['Sit, sit. Tea first, talk later.'],
+  gift: null, giftLine: '',
+  clue: 'SHELF',
+  clueText: 'A shelf of worn notebooks, one for each town. Inside, pages and pages of people\'s stories in a careful hand. Each one ends: "Read back to the teller. Approved."',
+  ability: 'People open up to you: talk to anyone and they tell you their STORY. Ask before you write it down. Their knowledge of the creatures can become one of your ideas in the field.',
+  service: 'STORIES', service2: 'SURVEY',
+  quiz: {
+    q: ['"I read every story back to the person who told it before I keep it."', '"Why do you think I do that?"'],
+    options: ['SO THEY AGREE', 'TO PRACTISE READING', 'IT IS JUST POLITE'], right: 0,
+    yes: '"Yes. It is THEIR story. They decide what is true and what may be kept. That is consent."',
+    no: '"Hm. Think about whose story it is."',
+  },
+  path: [
+    'INITIATE: listens without interrupting; knows every person has a story worth hearing.',
+    'RECORDER: asks permission before writing anything down, and reads it back.',
+    'INSIDER\'S VIEW: describes a custom the way the people who live it understand it, not only from outside.',
+    'COMPARER: sees patterns and differences between towns without ranking one above another.',
+    'COLLABORATOR: tests local knowledge fairly and credits the people who shared it.',
+    'MASTER ANTHROPOLOGIST: returns the work to the community and protects what they asked to keep private.',
+  ],
+};
+
 // Initiation dilemmas: a professional value, scored as research ethics.
 export const OATHS = {
   ento: { q: '"Last thing. When you study insects, do you collect every one you find?"', options: ['ONLY WHAT I NEED', 'PIN THEM ALL', 'NEVER TOUCH ONE'], good: 0, obs: 'eth_care',
@@ -168,6 +219,10 @@ export const OATHS = {
     then: ['"Yes: a small group first, the right dose for each body, and careful watching. Then the rest."', '"And if the dose is wrong? You could lose the whole herd in a day."', '"Then the sick ones suffer. Careful testing is how medicines become safe."'] },
   doctor: { q: '"The mayor asks you for the names of the sick guests. What do you say?"', options: ['ONLY WHAT HELPS', 'GIVE ALL THE NAMES', 'REFUSE TO HELP'], good: 0, obs: 'eth_society',
     then: ['"Yes: the town needs to know which well to close, not who was ill. Patients trust us with their secrets."', '"Then nobody will tell a doctor the truth again, and the next outbreak will hide."', '"The town does need help: tell them what protects people, without the names."'] },
+  bot: { q: '"You find the last three plants of a rare orchid. A collector offers good money for one."', options: ['LEAVE THEM, TELL', 'SELL ONE', 'DIG ALL TO SAVE'], good: 0, obs: 'eth_care',
+    then: ['"Right: record where they grow, tell the reserve, and leave them in the soil that suits them."', '"Then there would be two. And the collector will be back."', '"Moved from their soil and their fungi, they would most likely die."'] },
+  anth: { q: '"A storyteller shows you a sacred grove where a rare creature lives. Will you publish where it is?"', options: ['ASK THEM FIRST', 'YES, SCIENCE IS OPEN', 'NEVER MENTION IT'], good: 0, obs: 'eth_society',
+    then: ['"Yes. It is their place and their knowledge. Ask what they want shared, and respect the answer."', '"Open science does not mean taking what people trusted you with. Collectors would strip that grove."', '"Kind, but perhaps they WANT it protected and known. Ask them."'] },
   micro: { q: '"Someone brings a swab from a very sick patient. Where do you grow it?"', options: ['IN THE SAFE CABINET', 'NEXT TO THE BREAD', 'TAKE IT HOME'], good: 0, obs: 'eth_safety',
     then: ['"Yes: closed cabinet, gloves, and everything boiled afterwards. Microbes do not stay where you put them."', '"Next to the BREAD? I hope you are joking."', '"Never. What grows in a jar can grow in your family too."'] },
 };
@@ -204,4 +259,6 @@ export const RUMOURS = [
   ['The shelter keeper looks at a sick animal for one minute and knows what it has.', 'Spooky.'],
   ['The innkeeper used to be something else, you know. Before the inn.', 'Ask about the guest book.'],
   ['The baker says bread is alive.', 'Well, the bread is not. The jar is.'],
+  ['The herbalist presses a flower in her book for every visitor.', 'Mine is on page 212, she says.'],
+  ['The old man at the teahouse remembers everyone\'s story.', 'Funny, he never tells his own.'],
 ];

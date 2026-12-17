@@ -18,7 +18,7 @@ const PUZZLE = {
   hunt: 'A numeric response: find the function from input to output.',
   habitat: 'A range: find the band of conditions where it says yes.',
   chance: 'Shell dice: in how many ways can a total come up?',
-  chirp: '(guild) How does chirping depend on temperature?', strata: '(guild) How old is the layer at each depth?',
+  milk: '(guild) Which people digest milk as adults?', grow: '(guild) What limits how tall the plant grows?', chirp: '(guild) How does chirping depend on temperature?', strata: '(guild) How old is the layer at each depth?',
   glow: '(guild) When does a deep creature glow?', dose: '(guild) Which dose cures a host of each size?',
   outbreak: '(guild) Who falls ill, and why?', growth: '(guild) How does a colony grow?',
   shift: 'A pond in balance: which way does the reaction shift?',
@@ -72,7 +72,7 @@ function card(sp, st) {
     <h3>BEHAVIOUR PUZZLES</h3>${behs}
     <h3>REMNANTS · DNA</h3><div>part: ${esc(line.part)} · essence: ${esc(line.essence.name)} <span class="answer">(${line.essence.tags.join(' + ')})</span><br>
       <span class="small">${chromosomeCount(g)} chromosomes · ${esc(ploidyName(g))}${line.venomous ? ' · venomous' : ''}${line.toxic ? ' · stinging' : ''}</span></div>
-    <h3>KEEPING · ${farmability(sp).farm ? kindName(sp, 'farm') : 'RESERVE only'}</h3><div class="small">${esc(farmability(sp).reason)} Needs every behaviour published${farmability(sp).farm ? ' and its DNA sequenced' : ''}.</div>
+    <h3>KEEPING · ${farmability(sp).never ? 'NEVER' : farmability(sp).farm ? kindName(sp, 'farm') : 'RESERVE only'}</h3><div class="small">${esc(farmability(sp).reason)} Needs every behaviour published${farmability(sp).farm ? ' and its DNA sequenced' : ''}.</div>
     <h3>TECH LINE · ${esc(line.name)}</h3><div class="small">Machine product: ${esc(line.product)}. <a href="techs.html#${line.id}">In the catalogue</a></div>
     <table>${levels}</table>
   </article>`;

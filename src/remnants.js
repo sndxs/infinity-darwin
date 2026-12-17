@@ -25,6 +25,7 @@ export function normalizeRemnants(st) {
 // Rolls for a remnant. Applies it to the save and returns the lines to show,
 // or null. `force` = 'part' / 'essence' always drops that kind.
 export function rollRemnant(st, sp, group, { force = null, rand = Math.random } = {}) {
+  if (sp.family >= 3000 && sp.name === 'Human') return null; // people leave no 'remnants'
   const f = fx(st);
   if (!force && rand() >= REMNANT_CHANCE + f.remnant) return null;
   const kind = force || (rand() < ESSENCE_SHARE ? 'essence' : 'part');

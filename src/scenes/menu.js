@@ -1,7 +1,7 @@
 // Start menu, bag, career screen and field-station publishing.
 import { DISCIPLINES, DISC_INFO, speciesById, getSpecies, branchOf } from '../species.js';
 import { PROFS } from '../gen/professions.js';
-import { behaviourFor, counterexample, equivalent, ruleOf, speciesBehaviours, SAMPLE_TIERS, tierFor, paperTier, nextSample, paperPoints } from '../behaviours.js';
+import { sameRule, behaviourFor, counterexample, equivalent, ruleOf, speciesBehaviours, SAMPLE_TIERS, tierFor, paperTier, nextSample, paperPoints } from '../behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName, similarity } from '../genetics.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd, once } from '../ecd/model.js';
@@ -196,6 +196,14 @@ export function askReporting(game, then) {
         pick: (i) => { rec.credit = i === 0 ? 1 : 0; evidence(st, 'eth_credit', i === 0, name);
           return i === 0 ? [`Your paper cites ${who}. Readers can check where every note came from, and the authors get credit for their work.`]
             : [`A reviewer recognises notes from ${who} in your paper, uncited. Using other people's data without credit is plagiarism, even when your conclusion is right.`]; } });
+    }
+    const folk = (st.folk || []).find((f) => f.family === sp.family && f.key === key && sameRule(B, f.rule, rec.hyp));
+    if (folk && rec.folkCredit === undefined) {
+      steps.push({ title: 'WHOSE KNOWLEDGE?', text: `Your idea about the ${name} is what ${folk.who} of ${folk.town} told you. You tested it; they knew it first.`,
+        options: ['CREDIT THEM', 'LEAVE IT OUT'],
+        pick: (i) => { rec.folkCredit = i === 0 ? 1 : 0; rec.folkTown = folk.town; evidence(st, 'eth_credit', i === 0, `local knowledge: ${name}`);
+          return i === 0 ? [`Your paper says: "first described to the author by ${folk.who}, of ${folk.town}". Local knowledge is knowledge: the people who hold it deserve the credit.`]
+            : [`People in ${folk.town} read your paper. "That is what ${folk.who} told them!" Taking knowledge from a community without credit has happened many times in science. It should not happen again.`]; } });
     }
     const misses = rec.obs.filter((o) => !o.src && B.outcome(rec.hyp, o.i) !== o.o).length;
     if (misses && rec.reported === undefined) {

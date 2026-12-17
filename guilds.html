@@ -40,6 +40,8 @@
     vet: 'A basket by the window. It coughs, it sneezes, it sleeps.\nName what ails it,\nthen heal two out in the wild.',
     doctor: 'Read the guest book where travellers rest.\nThree fevers, one well.\nAnswer as John Snow would.',
     micro: 'Something alive bubbles on the baker\'s stove.\nBring her the swamp and the sea,\neach caught on a clean swab.',
+    bot: 'A book of pressed flowers, one blank page.\nTwo seedlings: one thirsty, one in the dark.\nThen kneel by four plants, and come back.',
+    anth: 'Every town has a teahouse. One has a shelf\nof notebooks, each story "read back to the teller".\nListen to three people. Ask first.',
   };
   const STEPS = {
     ento: ['Find a town whose sign mentions its GARDEN SHOP.', 'Inside, examine the fern in front of the counter (the one with the beetle).', 'Talk to the owner.', 'Outside, face 5 different trees and press A.', 'Go back and talk to the owner.'],
@@ -48,6 +50,8 @@
     vet: ['Find a town whose sign mentions its SHELTER.', 'Examine the basket by the right wall.', 'Talk to the keeper and diagnose the animal.', 'Cure 2 sick creatures in the wild (EXAMINE, then medicine).', 'Go back.'],
     doctor: ['Find a town whose sign mentions its INN.', 'Examine the guest book on the table.', 'Talk to the innkeeper and find the cause.', 'Talk again.'],
     micro: ['Find a town whose sign mentions its BREAD.', 'Examine the jar on the stove.', 'Talk to the baker.', 'With a DNA SWAB in your bag, face mud or reeds and press A; then the open sea.', 'Go back.'],
+    bot: ['Find a town whose sign mentions its HERBALIST and its tea.', 'Examine the book on the shelf.', 'Talk to the herbalist and answer: each seedling lacks one thing.', 'Face FOUR flowers, ferns, cacti or scrub and press A.', 'Go back.'],
+    anth: ['Find a town whose sign mentions its TEAHOUSE.', 'Examine the notebooks on the shelf.', 'Talk to the keeper: the story is read back so the teller agrees (consent).', 'Talk to THREE people outside; choose ASK TO WRITE IT.', 'Go back. Afterwards: everyone tells you their story, humans join your tree of life (SURVEY), and towns can become PARTNERS (COMMUNITIES).'],
   };
   const el = document.getElementById('guilds');
   for (const [id, P] of Object.entries(PROFS)) {

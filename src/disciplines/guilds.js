@@ -331,7 +331,106 @@ export const GROWTH = {
   },
 };
 
-export const GUILD_PUZZLES = { chirp: CHIRP, strata: STRATA, glow: GLOW, dose: DOSE, outbreak: OUTBREAK, growth: GROWTH };
+// ---------------------------------------------------------------- grow
+// BOTANY. Liebig's law of the minimum (Sprengel 1828, Liebig 1840): a plant
+// grows only as much as its SCARCEST resource allows, like a barrel that holds
+// water only up to its shortest stave. Rivals: "resources add up" (more light
+// makes up for little water) and "only light matters".
+const GIN2 = [];
+for (let L = 1; L <= 4; L++) for (let W = 1; W <= 4; W++) GIN2.push({ L, W });
+function height(rule, i) {
+  if (rule.k === 'min') return Math.min(rule.a * i.L, rule.b * i.W);
+  if (rule.k === 'sum') return Math.round((rule.a * i.L + rule.b * i.W) / 2);
+  if (rule.k === 'light') return rule.a * i.L;
+  return rule.b * i.W; // water
+}
+export const GROW = {
+  key: 'grow', pv: 1,
+  label: () => 'GROWTH',
+  verb: () => 'leaning towards the light',
+  makeRule(r, sp, tier) { return { k: 'min', a: pick(r, [1, 2, 3]), b: pick(r, [1, 2, 3]) }; },
+  wrongRule(r, sp, known) {
+    const c = [];
+    for (const a of [1, 2, 3]) for (const b of [1, 2, 3]) c.push({ k: 'sum', a, b, wrong: 1 });
+    for (const a of [1, 2, 3]) { c.push({ k: 'light', a, b: 1, wrong: 1 }); c.push({ k: 'water', a: 1, b: a, wrong: 1 }); }
+    return firstFit(this, c, known, r);
+  },
+  outcome: height,
+  vary: (o) => o + 1,
+  sig: (rule) => GIN2.map((i) => height(rule, i)).join(','),
+  inputs: () => GIN2,
+  randomInput: (r) => ({ L: r.int(1, 4), W: r.int(1, 4) }),
+  initInput: () => ({ L: 2, W: 2 }),
+  rows: () => [
+    { label: 'LIGHT', get: (i) => '*'.repeat(i.L), step: (i, d = 1) => { i.L = ((i.L - 1 + d + 40) % 4) + 1; } },
+    { label: 'WATER', get: (i) => 'o'.repeat(i.W), step: (i, d = 1) => { i.W = ((i.W - 1 + d + 40) % 4) + 1; } },
+  ],
+  ruleText(sp, rule) {
+    if (rule.k === 'min') return `It grows only as far as its SCARCER resource allows: ${rule.a} cm per level of light, ${rule.b} cm per level of water, whichever gives less`;
+    if (rule.k === 'sum') return `Light and water add up: plenty of one makes up for little of the other (${rule.a} cm per light, ${rule.b} cm per water, averaged)`;
+    if (rule.k === 'light') return `Only light matters: ${rule.a} cm per level of light, whatever the water`;
+    return `Only water matters: ${rule.b} cm per level of water, whatever the light`;
+  },
+  obsText: (sp, o) => [`light ${o.i.L}, water ${o.i.W}`, `${o.o} cm`, true],
+  outText: (sp, o) => `${o.o} cm`,
+  narrate: (sp, o) => `This one grew with light ${o.i.L} and water ${o.i.W}: ${o.o} cm tall.`,
+  testNarrate: (sp, o) => `You grow a cutting with light ${o.i.L} and water ${o.i.W} for a week: ${o.o} cm!`,
+  testHint: () => 'A: grow a cutting',
+  refuteTip: () => ['TIP: keep the water low and add more and more light. Does the plant keep growing, or does it stop? A barrel only holds water up to its SHORTEST stave.'],
+  draw(g, sp, i) {
+    g.fillStyle = '#e0c040'; g.fillRect(122, 50, 4, i.L * 6);
+    g.fillStyle = '#4080e0'; g.fillRect(130, 50, 4, i.W * 6);
+  },
+};
+
+// ---------------------------------------------------------------- milk
+// ANTHROPOLOGY + BIOLOGY. Lactase persistence: every baby digests milk; most
+// adults in the world cannot. Adults keep digesting it where their ancestors
+// herded dairy animals for thousands of years: culture changed the genes
+// (gene-culture coevolution: Durham 1991; Tishkoff et al. 2007). Rivals:
+// "everyone digests milk", "only children do", "it depends on THEM drinking
+// milk as a child" (a habit, not ancestry).
+const MIN = [];
+for (const ky of [0, 2, 4, 6, 8, 10]) for (const adult of [0, 1]) for (const drank of [0, 1]) MIN.push({ ky, adult, drank });
+function digests(rule, i) {
+  if (rule.k === 'all') return 1;
+  if (!i.adult) return 1;
+  if (rule.k === 'kids') return 0;
+  if (rule.k === 'habit') return i.drank;
+  return i.ky >= rule.g ? 1 : 0;
+}
+export const MILK = {
+  key: 'milk', pv: 1,
+  label: () => 'MILK',
+  verb: () => 'A cup of milk for each',
+  makeRule(r) { return { k: 'herd', g: pick(r, [2, 4, 6, 8]) }; },
+  wrongRule(r, sp, known) { return firstFit(this, [{ k: 'all', wrong: 1 }, { k: 'kids', wrong: 1 }, { k: 'habit', wrong: 1 }], known, r); },
+  outcome: digests,
+  sig: (rule) => MIN.map((i) => digests(rule, i)).join(''),
+  inputs: () => MIN,
+  randomInput: (r) => ({ ky: pick(r, [0, 2, 4, 6, 8, 10]), adult: r.int(0, 1), drank: r.int(0, 1) }),
+  initInput: () => ({ ky: 0, adult: 1, drank: 1 }),
+  rows: () => [
+    { label: 'HERDING', get: (i) => (i.ky ? `${i.ky}000 yrs` : 'never'), step: (i, d = 1) => { i.ky = (i.ky + 2 * d + 12) % 12; } },
+    { label: 'AGE', get: (i) => (i.adult ? 'ADULT' : 'CHILD'), step: (i) => { i.adult = 1 - i.adult; } },
+    { label: 'AS A CHILD', get: (i) => (i.drank ? 'drank milk' : 'no milk'), step: (i) => { i.drank = 1 - i.drank; } },
+  ],
+  ruleText(sp, rule) {
+    if (rule.k === 'all') return 'Everyone digests milk, at any age';
+    if (rule.k === 'kids') return 'Only children digest milk; no adult can';
+    if (rule.k === 'habit') return 'Adults digest milk only if they drank it as children (a habit)';
+    return `Children digest milk; adults do only if their ancestors herded dairy animals for ${rule.g}000 years or more`;
+  },
+  obsText: (sp, o) => [`${o.i.adult ? 'adult' : 'child'} · herd ${o.i.ky ? `${o.i.ky}k yr` : 'never'} · ${o.i.drank ? 'milk' : 'no milk'}`, o.o ? 'fine' : 'ache', o.o === 1],
+  outText: (sp, o) => (o.o ? 'digests milk' : 'stomach ache'),
+  narrate: (sp, o) => `A${o.i.adult ? 'n adult' : ' child'} whose ancestors ${o.i.ky ? `herded cattle and goats for ${o.i.ky}000 years` : 'never herded dairy animals'} ${o.i.drank ? 'drank milk as a child' : 'never drank milk as a child'}. After a cup of milk: ${o.o ? 'fine' : 'a stomach ache'}.`,
+  testNarrate: (sp, o) => `You ask a volunteer (with their permission) and offer a cup of milk: ${o.o ? 'no problem at all' : 'a stomach ache, poor thing'}.`,
+  testHint: () => 'A: ask a volunteer',
+  refuteTip: () => ['TIP: compare two adults who BOTH drank milk as children, one from a herding people and one not. Habit or ancestry?'],
+  draw(g, sp, i) { g.fillStyle = '#f4f4f0'; g.fillRect(124, 54, 8, 10); g.fillStyle = '#8a8a90'; g.fillRect(124, 54, 8, 1); },
+};
+
+export const GUILD_PUZZLES = { milk: MILK, grow: GROW, chirp: CHIRP, strata: STRATA, glow: GLOW, dose: DOSE, outbreak: OUTBREAK, growth: GROWTH };
 
 export function selfTest() {
   const out = {};

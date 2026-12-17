@@ -130,6 +130,7 @@ export class EncounterScene {
       ? (this.revisit
         ? [`The same ${sp.name} you tagged here before (plant #${tag}). Same individual: it does not grow your sample.`, `It is ${this.B.verb(sp)}...`]
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
+      : sp.human ? [`${n > 1 ? `${n} volunteers` : 'A volunteer'} from ${this.where?.name || 'town'} sit${n > 1 ? '' : 's'} down at the table. ${this.B.verb(sp)}...`]
       : [`${opts.lured ? `Your lure worked: a ${sp.name}!` : n > 1 ? `${n} wild ${sp.name}, each a little different!` : `A wild ${sp.name}!`} It is ${this.B.verb(sp)}...`];
     if (this.v > 0) {
       // the full explanation once per species; after that a short reminder
@@ -177,6 +178,17 @@ export class EncounterScene {
         this.litTags.set(k, `${citeOf(p)} n=${p.n}`);
         intro.push(`${citeOf(p)} (${p.journal}, n=${p.n}) claims: "${this.B.ruleText(sp, p.claim)}". Does it hold?`);
       }
+    }
+    // v4 anthropology: what townsfolk told you about this family is one of your ideas
+    for (const f of (st.folk || []).filter((f) => f.family === sp.family && f.key === this.key)) {
+      if (this.rec.status === 'done') { f.tested ||= sameRule(this.B, f.rule, this.truth) ? 'right' : 'wrong'; continue; }
+      let k = this.candidates.findIndex((c) => sameRule(this.B, c, f.rule));
+      if (k < 0) {
+        k = this.candidates.findIndex((c, j) => !sameRule(this.B, c, this.truth) && !(this.rec.hyp && sameRule(this.B, c, this.rec.hyp)) && !this.litTags.has(j));
+        if (k < 0) { this.candidates.push(f.rule); k = this.candidates.length - 1; } else this.candidates[k] = f.rule;
+      }
+      this.litTags.set(k, `told by ${f.who}`);
+      intro.push(`${f.who} of ${f.town} told you: "${this.B.ruleText(sp, f.rule)}". Local knowledge: does it hold here?`);
     }
     // Worked example, faded backward (Renkl & Atkinson 2003): a new scientist
     // first SEES the key move (find ideas that disagree, test where they do),
@@ -226,7 +238,7 @@ export class EncounterScene {
       if (rec.status === 'done') return nextSample(rec) ? 1.2 : 0.3;
       if (rec.status === 'claim') return 1;
       return rec.hyp ? 3 : 2;
-    });
+    }).map((v, i) => (v >= 1 && (this.game.state.folk || []).some((f) => f.family === this.sp.family && f.key === keys[i]) ? v * 3 : v)); // what people told you draws your eye
     let x = this.r.next() * w.reduce((a, b) => a + b, 0);
     for (let i = 0; i < keys.length; i++) { x -= w[i]; if (x <= 0) return keys[i]; }
     return keys[0];

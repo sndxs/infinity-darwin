@@ -24,7 +24,8 @@ import { openStartMenu, toolUsed } from './menu.js';
 import { MapScene } from './map.js';
 import { UnderwaterScene } from './underwater.js';
 import { isOcean, continentAt } from '../gen/geo.js';
-import { guildInteract, canopyStep, canClimb, TREE_TILES } from './guild.js';
+import { stepCommunities } from '../gen/community.js';
+import { guildInteract, canopyStep, canClimb, TREE_TILES, storyTalk } from './guild.js';
 import { surpriseTick, surpriseMod } from '../gen/surprises.js';
 
 import { playerPal } from '../avatar.js';
@@ -198,6 +199,8 @@ export class OverworldScene {
     if (gains.length) this.showBanner(`Your tech: ${gains.join(', ')}`);
     const crops = stepFarms(st);
     if (crops.length) this.showBanner(`Farms: ${crops.join(', ')}`);
+    const kin = stepCommunities(st, this.world);
+    if (kin.length) this.showBanner(`Community: ${kin.join(', ')}`);
     for (const k of Object.keys(st.status || {})) if (!hasStatus(st, k)) { delete st.status[k]; this.showBanner(`${STATUSES[k].name} wore off`); }
     this.swimSteps = p.swimming ? (this.swimSteps || 0) + 1 : 0;
     if (this.swimSteps === 45) { const ill = catchStatus(st, 'chill', 0.7); if (ill) this.say(['The water is cold...', ill]); }
@@ -378,6 +381,7 @@ export class OverworldScene {
         this.say(pages);
         return;
       }
+      if (storyTalk(this, npc, npc.town)) return;
       this.say(npcLines(this.world, npc));
       return;
     }

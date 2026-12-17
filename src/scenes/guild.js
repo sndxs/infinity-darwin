@@ -13,10 +13,13 @@ import { RNG } from '../rng.js';
 import { isOcean } from '../gen/geo.js';
 import { askConfidence, askReporting, publishNotes } from './menu.js';
 import { TreeScene } from './tree.js';
+import { lifeStory } from '../gen/stories.js';
+import { candidateTowns, startPartnership, endPartnership, partnerOf, PARTNER_EVERY, STORIES_NEEDED, MAX_PARTNERS } from '../gen/community.js';
 
 const rnd = () => new RNG((Math.random() * 4294967296) >>> 0);
 export const TREE_TILES = new Set([T.TREE, T.PINE, T.JUNGLE, T.PALM]);
 export const ROCK_TILES = new Set([T.ROCK, T.BASALT]);
+export const PLANT_TILES = new Set([T.FLOWER, T.FERN, T.CACTUS, T.SCRUB]);
 const SAMPLE_TILES = { [T.WATER]: 'water', [T.MUD]: 'swamp', [T.REEDS]: 'swamp' };
 
 // A question with its text in a box above the options (cannot be skipped).
@@ -52,9 +55,12 @@ export function examineClue(game, id) {
   game.say(P.clueText);
 }
 
+const guildPapersOf = (st, bid) => { let n = 0; for (const [sid, e] of Object.entries(st.journal || {})) { if (branchOf(speciesById(st.seed, sid))?.id !== bid) continue; for (const rec of Object.values(e.beh || {})) if (rec.status === 'done') n++; } return n; };
 // Papers published on this guild's branch (its rank).
 export function guildPapers(st, id) {
   const bid = PROFS[id].branch;
+  // anthropologists climb by stories kept (two per step) and local knowledge tested
+  if (id === 'anth') return guildPapersOf(st, 'human') + Math.floor(((st.guild?.anth?.heard || []).length + (st.folk || []).filter((f) => f.tested).length) / 2);
   let n = 0;
   for (const [sid, e] of Object.entries(st.journal || {})) {
     const sp = speciesById(st.seed, sid);
@@ -74,7 +80,8 @@ function join(game, id, town) {
     audio.sfx('fanfare');
     saveGame(st);
     game.say([O.then[i],
-      `"Then welcome. This ${P.front.toLowerCase()} is your guild base now: publish your ${BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here. The field station reviewers would not know what to do with them."`,
+      P.branch ? `"Then welcome. This ${P.front.toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here. The field station reviewers would not know what to do with them."`
+        : `"Then welcome. This ${P.front.toLowerCase()} is your base now. Keep your notebook here."`,
       `YOU ARE NOW ${/^[AEIOU]/.test(P.title) ? "AN" : "A"} ${P.title}!`, P.ability,
       'Guild findings are a secret of the trade. Other researchers may find their own way in.']);
   });
@@ -118,6 +125,8 @@ function stepTwo(id) {
     marine: ['"The shallows are only the beginning."', '"Snorkel FAR out, 25 or more tiles from any shore, and look down. Then come back."'],
     vet: ['"Good eyes. Now good hands."', '"Cure TWO sick creatures in the wild (EXAMINE, then treat them with medicine). Then come back."'],
     doctor: ['"One more thing before I tell you who I used to be."'],
+    bot: ['"Most people see a green blur. A botanist sees a hundred different plants."', '"Look closely at FOUR plants out on the land: flowers, ferns, cacti or scrub. Face one and press A. Then come back."'],
+    anth: ['"Everybody has a story. Most of them are never written down."', '"Listen to THREE people outside and ask for their stories. Ask before you write. Then come back."'],
     micro: ['"Bread rises because of creatures too small to see. They live everywhere."', '"Bring me TWO samples: water from a SWAMP (mud or reeds) and from the SEA. Face it with a DNA SWAB in your bag and press A."'],
   }[id];
 }
@@ -129,13 +138,15 @@ function stepTwoDone(st, id) {
   if (id === 'vet') return (st.medicine?.cured || 0) >= (g.base?.cured || 0) + 2;
   if (id === 'doctor') return true;
   if (id === 'micro') return !!(g.got?.swamp && g.got?.water);
+  if (id === 'bot') return (g.plants || []).length >= 4;
+  if (id === 'anth') return (g.heard || []).length >= 3;
   return false;
 }
 
 // ---------------------------------------------------------------- the base
 function guildMenu(game, town, id) {
   const st = game.state, P = PROFS[id];
-  const opts = ['PUBLISH', 'GUILD PATH', ...(P.service ? [P.service] : []), 'TREE OF LIFE', 'BYE'];
+  const opts = ['PUBLISH', 'GUILD PATH', ...(P.service ? [P.service] : []), ...(P.service2 ? [P.service2] : []), ...(id === 'anth' ? ['COMMUNITIES'] : []), 'TREE OF LIFE', 'BYE'];
   const menu = () => game.push(new ChoiceScene(game, {
     x: 60, y: 4, w: 112, size: 7, lineH: 13, options: opts,
     onSelect: (i) => {
@@ -145,6 +156,9 @@ function guildMenu(game, town, id) {
       else if (o === 'TREE OF LIFE') game.push(new TreeScene(game));
       else if (o === 'WARD' || o === 'CLINIC') patient(game, town, id);
       else if (o === 'MICROSCOPE') microscope(game, town);
+      else if (o === 'STORIES') notebook(game, menu);
+      else if (o === 'SURVEY') survey(game, town);
+      else if (o === 'COMMUNITIES') communities(game, menu);
     },
   }));
   game.say([`"Welcome back, ${P.title.toLowerCase()}."`], menu);
@@ -155,9 +169,9 @@ function showPath(game, id, then) {
   const n = guildPapers(st, id), k = guildRank(st, id, n);
   const next = RANK_AT[k + 1];
   game.say([
-    `YOUR GUILD PATH (${P.field}): level ${k + 1} of ${P.path.length}. Papers on your branch: ${n}.`,
+    `YOUR GUILD PATH (${P.field}): level ${k + 1} of ${P.path.length}. ${id === 'anth' ? `Papers, stories and tested knowledge: ${n}` : `Papers on your branch: ${n}`}.`,
     `NOW: ${P.path[k]}`,
-    ...(next != null ? [`NEXT (${next} paper${next === 1 ? '' : 's'}): ${P.path[k + 1]}`] : ['You walk the whole path. Teach someone else.']),
+    ...(next != null ? [`NEXT (${next}${id === 'anth' ? '' : ` paper${next === 1 ? '' : 's'}`}): ${P.path[k + 1]}`] : ['You walk the whole path. Teach someone else.']),
   ], then);
 }
 
@@ -181,6 +195,93 @@ function microscope(game, town) {
   if (!s) { game.say(['No samples to look at.', 'Face water, mud or the sea with a DNA SWAB in your bag and press A to take one.']); return; }
   const sp = branchSpecies(st.seed, 'microbe', s.x, s.y, game.world?.origin || { x: 0, y: 0 }, rnd());
   game.say(`You put a drop of the ${s.hab} sample under the lens. Something swims: ${sp.name}!`, () => game.push(new EncounterScene(game, sp, { x: s.x, y: s.y }, () => saveGame(st), { habitat: 'micro' })));
+}
+
+// The anthropologist's NOTEBOOK: the stories you were allowed to keep.
+function notebook(game, then) {
+  const st = game.state, g = guildState(st, 'anth');
+  const n = (g.heard || []).length, folk = st.folk || [];
+  game.say([
+    `YOUR NOTEBOOK: ${n} life stor${n === 1 ? 'y' : 'ies'}, from ${new Set((g.heard || []).map((k) => k.split(':')[0])).size} town${new Set((g.heard || []).map((k) => k.split(':')[0])).size === 1 ? '' : 's'}.`,
+    ...(folk.length ? folk.slice(-4).map((f) => `${f.who} of ${f.town} says about the ${f.name}: "${f.text}." ${f.tested ? (f.tested === 'right' ? 'You tested it: TRUE.' : 'You tested it: it did not hold here.') : 'Not tested yet.'}`)
+      : ['No local knowledge about creatures yet. Many people know things about the creatures near their town.']),
+    ...(st.communityNews || []).slice(-3),
+    '"Knowledge that people share is a gift. Test it fairly, and say whose it is."',
+  ], then);
+}
+
+// COMMUNITIES: the anthropologist's version of a farm. You never keep people;
+// you keep faith with a community, and it shares favours, gifts and knowledge.
+function communities(game, then) {
+  const st = game.state, g = guildState(st, 'anth');
+  const list = candidateTowns(st);
+  if (!list.length) { game.say(['"A partnership starts with listening."', `Keep ${STORIES_NEEDED} stories (with permission) in a town, and its people may want to work with you.`], then); return; }
+  const opts = [...list.map((c) => `${c.partner ? '* ' : ''}${c.town.slice(0, 11)} ${c.stories}st T${c.trust}`), 'HOW?', 'BACK'];
+  game.push(new ChoiceScene(game, {
+    x: 60, y: 4, w: 112, size: 6, lineH: 12, options: opts,
+    onSelect: (i) => {
+      if (opts[i] === 'BACK') { then(); return; }
+      if (opts[i] === 'HOW?') { game.say(['People are never farmed. An anthropologist tends a PARTNERSHIP with a community.', `Every ${PARTNER_EVERY} steps, a partner town shares something: a FAVOUR (a train pass, bait, a swab), a GIFT of what it makes (bread, soap, candles), or KNOWLEDGE (a letter about a creature: a new idea to test).`, 'It runs on TRUST (T): +1 per story kept with permission, +2 when you credit their knowledge in a paper, -3 when you do not. At zero, they stop sharing.', `* marks a partner town. At most ${MAX_PARTNERS}.`], () => communities(game, then)); return; }
+      const c = list[i];
+      if (c.partner) {
+        ask(game, c.town, `You work with the people of ${c.town} (trust ${c.trust}). End the partnership?`, ['KEEP IT', 'END IT'], (k) => { if (k === 1) { endPartnership(st, c.town); saveGame(st); game.say(`You thank the people of ${c.town} and end the partnership. Your notebook keeps their stories.`, () => communities(game, then)); } else communities(game, then); });
+        return;
+      }
+      const err = startPartnership(st, c.town, g.towns?.[c.town]);
+      if (err) { game.say(err, () => communities(game, then)); return; }
+      evidence(st, 'eth_society', true, `partnership with ${c.town}`);
+      saveGame(st);
+      audio.sfx('fanfare');
+      game.say([`You sit down with the people of ${c.town} and agree on how to work together: what you may write, what stays private, and that they read your papers first.`, `PARTNERSHIP with ${c.town}! Every ${PARTNER_EVERY} steps they share a favour, a gift or knowledge, while their trust lasts.`], () => communities(game, then));
+    },
+  }));
+}
+
+// The teahouse SURVEY: humans are animals too, one species on the tree of life.
+function survey(game, town) {
+  const st = game.state, g = guildState(st, 'anth');
+  const wait = 40 - ((st.steps || 0) - (g.lastSurvey ?? -1e9));
+  if (wait > 0) { game.say(`Everyone at the teahouse has answered already. Come back after about ${wait} more steps.`); return; }
+  g.lastSurvey = st.steps || 0;
+  const sp = branchSpecies(st.seed, 'human', town.x, town.y, game.world?.origin || { x: 0, y: 0 }, rnd());
+  const first = once(st, 'humanTree');
+  game.say([
+    ...(first ? ['Every person you have met, in every town, is the same species: HUMANS, Homo sapiens. We are animals, a twig of the primates on the same tree of life as every creature you study.',
+      'People differ in small ways, and some of those differences have a history. Today: who can digest milk?'] : []),
+    `Volunteers from ${town.name} gather around a jug of milk. Everyone agreed to take part.`,
+  ], () => game.push(new EncounterScene(game, sp, { x: town.x, y: town.y, name: town.name }, () => saveGame(st), { habitat: 'town' })));
+}
+
+// Townsfolk tell an anthropologist (or an apprentice) their life story.
+export function storyTalk(scene, npc, town) {
+  const game = scene.game || scene, st = game.state, g = st.guild?.anth;
+  if (!g || g.step < 2 || !town) return false;
+  const key = `${town.name}:${npc.lineSeed ?? npc.x * 31 + npc.y}`;
+  const S = lifeStory(scene.world || game.world, town, key);
+  g.heard ||= [];
+  if (g.heard.includes(key)) { game.say([`${S.name} smiles. "You already have my story. Did you write it true?"`]); return true; }
+  game.say(S.pages, () => ask(game, 'A LIFE STORY', `${S.name} has told you their story. What do you do?`, ['ASK TO WRITE IT', 'WRITE IT DOWN', 'JUST LISTEN'], (i) => {
+    if (i === 2) { game.say([`"Thank you for listening," says ${S.name}.`]); return; }
+    evidence(st, 'eth_society', i === 0, `life story of ${S.name}`);
+    if (i === 1) { game.say([`${S.name} frowns. "Hey. I did not say you could write that down."`, 'A story belongs to the person who lived it. Ask first.']); return; }
+    g.heard.push(key);
+    (g.towns ||= {})[town.name] = { rx: town.rx, ry: town.ry };
+    const lines = [`"Yes, write it. Read it back to me, though." You read it back, and ${S.name} nods.`];
+    if (S.folk) {
+      st.folk ||= [];
+      const sp = speciesById(st.seed, S.folk.sp);
+      if (!st.folk.some((f) => f.family === sp.family && f.key === S.folk.key)) {
+        st.folk.push({ ...S.folk, family: sp.family, name: sp.name });
+        lines.push(`You also noted what ${S.name} knows about the ${sp.name}. When you study one in the field, their idea will be among your hypotheses: [told by ${S.name}].`);
+      }
+    }
+    if (!g.joined) lines.push(g.heard.length >= 3 ? 'Three stories. The teahouse keeper will want to know.' : `(${g.heard.length} of 3 stories)`);
+    logEvent(st, `Life story: ${S.name}, ${S.work}, ${town.name}`);
+    saveGame(st);
+    audio.sfx('item');
+    game.say(lines);
+  }));
+  return true;
 }
 
 // ---------------------------------------------------------------- the field
@@ -224,6 +325,27 @@ export function guildInteract(scene, x, y, t) {
     evidence(st, 'explore', true, `rock (${kind})`);
     if (kind === 'sedimentary' && Math.random() < 0.6) { meet(scene, 'fossil', x, y, `${desc} You split it with your hammer... a FOSSIL!`); return true; }
     game.say([desc, kind === 'igneous' ? 'No fossil here: lava melts everything.' : 'You split it carefully. No fossil this time.']);
+    return true;
+  }
+  if (PLANT_TILES.has(t) && !scene.player?.swimming) {
+    const g = st.guild?.bot;
+    if (!g || g.step < 2) return false;
+    const kind = { [T.FLOWER]: 'flowers', [T.FERN]: 'ferns', [T.CACTUS]: 'a cactus', [T.SCRUB]: 'dry scrub' }[t];
+    const k = `${x},${y}`;
+    if (!g.joined) {
+      g.plants ||= [];
+      if (!g.plants.includes(k)) g.plants.push(k);
+      const n = g.plants.length;
+      game.say([`You kneel by the ${kind} and look closely: ${['three different leaf shapes, and one with hairs', 'a tiny flower almost hidden under the leaves', 'seeds with little hooks to catch on fur', 'a leaf eaten in neat circles'][n % 4]}.`, n >= 4 ? 'Four plants. The herbalist will want to hear about them.' : `(${n} of 4 plants)`]);
+      return true;
+    }
+    g.looked ||= {};
+    if (g.looked[k]) { game.say(`You already searched these ${kind}.`); return true; }
+    g.looked[k] = 1;
+    if (Object.keys(g.looked).length > 400) g.looked = {};
+    evidence(st, 'explore', true, `plants (${kind})`);
+    if (Math.random() < 0.45) { meet(scene, 'flora', x, y, `You part the ${kind}... among the common ones grows something RARE!`); return true; }
+    game.say(`You search the ${kind} carefully. Only common plants here.`);
     return true;
   }
   const hab = SAMPLE_TILES[t];

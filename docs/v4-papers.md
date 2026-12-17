@@ -47,6 +47,7 @@ solo del modelo ECD.
 | 28 | Saunders & Rennie 2013 (la ética como conversación) | **Pregunta para pensar después de cada dilema**: "THINK ABOUT IT: ¿quién vive río abajo de tus experimentos?". No se puntúa; queda en el registro para que el docente la retome en clase. | `surprises.js` |
 | 29 | Shaffer 2006 (juegos epistémicos); Gee 2004 (espacios de afinidad); Dolbear 1897; Dodick & Orion 2003; Snow 1855 | **Profesiones secretas**: seis gremios ocultos (entomología, geología, biología marina, veterinaria, medicina, microbiología). Cada uno tiene: un negocio de fachada en algunos pueblos, una iniciación de 3 pasos (fijarse en algo, razonar y probarlo en terreno), un juramento ético, una habilidad, una rama oculta del árbol de la vida, un puzzle propio y una progresión de 6 niveles. Las pistas están fuera del juego (`guilds.html`). | `professions.js`, `guild.js`, `guilds.js`, `species.js`, `towns.js`, `interiors.js`, `overworld.js`, `underwater.js`, `menu.js`, `guilds.html` |
 | 30 | Lavoisier 1789 (conservación de la masa); idea del usuario | **Granjas temáticas y química real**: cada familia da 2 materiales de su campo (elementos de química, componentes de física, patrones de matemática, materiales biológicos, y de los gremios miel, seda, minerales, luciferina, gérmenes debilitados, microbios). En el BANCO del laboratorio se combinan en compuestos reales (H2O, NaCl, NH3, CuSO4...), luego en reacciones más avanzadas (neutralización, fotosíntesis, fermentación, fundición de minerales) y en objetos con sus propiedades reales (pila de Volta, telescopio, vacuna, penicilina, jabón...). La primera vez hay que balancear la ecuación (registrado, sin puntaje). | `materials.js`, `farming.js`, `biotech.js`, `techdata.js`, `menu.js`, `medicine.js`, `catalogue.js` |
+| 31 | Liebig 1840 (ley del mínimo); Berkes 1999 (saber ecológico tradicional); Durham 1991 y Tishkoff 2007 (coevolución gen-cultura: la lactasa); Israel 1998 (investigación participativa); Carroll 2020 (principios CARE); ideas del usuario | **Gremios de botánica y antropología, y los humanos en el árbol de la vida.** Botánica: flora rara escondida en flores, helechos y cactus, con un puzzle sobre el recurso más escaso. Antropología: la gente te cuenta su historia de vida (con consentimiento); su saber sobre las criaturas se vuelve una hipótesis "[told by …]" y al publicar se pide darle crédito. HUMANOS (Homo sapiens) es una rama del árbol, con un puzzle de quién digiere la leche de adulto. A las personas nunca se las cría: lo que se cuida son **alianzas con comunidades**, que dan favores, regalos y saber local según la confianza. | `guilds.js`, `stories.js`, `community.js`, `guild.js`, `species.js`, `professions.js`, `interiors.js`, `encounter.js`, `menu.js`, `farming.js`, `sprites.js`, `remnants.js`, `overworld.js`, `interior.js`, `guilds.html` |
 
 ---
 
@@ -1067,4 +1068,77 @@ no se puntúa.
   espectroscopio, el papel cuadriculado y el pan de abeja.
 - Las especies extintas (fósiles) y las del mar profundo solo pueden ir a una
   reserva. Los microbios y gérmenes se cultivan en el laboratorio.
+
+---
+
+## Ciclo 31. Botánica, antropología y los humanos en el árbol de la vida
+
+**Pedido:** dos gremios más, botánica y antropología. El antropólogo
+desbloquea una versión del juego en la que la gente empieza a contarte su
+historia. Durante el trabajo el usuario agregó dos ideas: "los humanos son
+parte del árbol de la vida", y en vez de "criar" humanos, lo que se cultiva es
+la comunidad, que puede dar favores, objetos y saber.
+
+**Botánica (fachada: HERBOLARIO).**
+- Pista: un libro de plantas prensadas con la última página en blanco.
+- Acertijo: dos plantines, uno sin agua y otro sin luz. A cada uno le falta
+  una cosa.
+- Prueba de campo: mirar de cerca cuatro plantas.
+- Juramento: las últimas tres orquídeas, ¿se venden, se arrancan o se dejan y
+  se avisa?
+- Una vez dentro, buscar en flores, helechos, cactus o matorrales a veces
+  revela FLORA RARA, una rama nueva del árbol.
+- Puzzle GROW: ley del mínimo de Liebig. La planta crece hasta donde lo
+  permite el recurso más escaso. Las alternativas rivales son "los recursos se
+  suman" y "solo importa la luz" (o "solo el agua").
+
+**Antropología (fachada: CASA DE TÉ).**
+- Pista: cuadernos de historias "leídas de vuelta a quien las contó".
+- Acertijo: ¿por qué se lee la historia de vuelta? Para que la persona esté
+  de acuerdo (consentimiento).
+- Prueba de campo: escuchar a tres personas.
+- Juramento: un bosque sagrado con una criatura rara. ¿Se publica dónde está?
+  Primero se pregunta.
+- **Historias de vida.** Desde el paso 2 de la iniciación, cualquier habitante
+  (afuera o en su casa) cuenta su historia: nombre, edad y oficio, de dónde
+  viene, un recuerdo, una tradición, una opinión. Cada persona tiene siempre
+  la misma historia.
+- **Consentimiento.** Al final se elige entre PEDIR PERMISO, ANOTARLA o SOLO
+  ESCUCHAR. Anotar sin permiso hace que la persona se queje y la historia no
+  se guarda (evidencia `eth_society`).
+- **Saber local.** El 60 % de las historias trae saber sobre una criatura
+  cercana. Suele ser correcto, y un 30 % viene "de otro lugar". En el campo
+  aparece como una hipótesis marcada "[told by Nombre]". Si tu artículo se
+  apoya en ese saber, el juego pregunta: ¿le das crédito? (`eth_credit`).
+- **HUMANOS en el árbol de la vida.** Homo sapiens es una rama propia: una
+  sola especie en todos los pueblos, dibujada como personas distintas. Se
+  estudia en la ENCUESTA de la casa de té, con voluntarios. El puzzle MILK es
+  sobre la persistencia de la lactasa: todos los niños digieren la leche, y
+  los adultos solo si sus antepasados pastorearon animales lecheros durante
+  miles de años. Las alternativas rivales son "todos", "solo los niños" y "es
+  un hábito de haberla tomado de niño". Las personas nunca dejan "restos"
+  y no se pueden criar.
+- **Alianzas con comunidades**, el equivalente de una granja: con 2 historias
+  guardadas en un pueblo, se puede formar una alianza (máximo 3). Cada 120
+  pasos el pueblo comparte algo, en ciclo:
+  - un FAVOR: pase de tren, cebo o hisopo;
+  - un REGALO de lo que hace: pan, jabón, velas o yogur;
+  - SABER: una carta con lo que alguien sabe de una criatura, que se vuelve
+    una hipótesis nueva.
+  
+  Todo depende de la CONFIANZA: +1 por historia guardada con permiso, +2 por
+  saber acreditado y −3 por saber usado sin crédito. Con confianza 0 el
+  pueblo deja de compartir.
+
+**Pruebas:**
+- Iniciación completa de los dos gremios.
+- Historias distintas por persona, y "anotar sin permiso" no guarda la
+  historia.
+- El saber local aparece como hipótesis "[told by Omar]", y la pregunta de
+  crédito funciona.
+- El encuentro con humanos muestra a un voluntario dibujado como persona.
+- La alianza dio favor, regalo y carta en 360 pasos, y la confianza bajó a 0
+  al usar saber sin crédito.
+- Regresión con el autopiloto (semilla 5252): 6 encuentros, 0 fricción y sin
+  errores.
 

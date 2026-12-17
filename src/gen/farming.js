@@ -39,6 +39,7 @@ const TAME_REASONS = [
 export function farmability(sp) {
   if (sp.kind === 'plant') return { farm: true, reason: 'Plants grow from cuttings and seeds: you can keep them in a GARDEN.' };
   const br = branchOf(sp)?.id;
+  if (br === 'human') return { farm: false, never: true, reason: 'People are never kept or farmed. What an anthropologist tends is a PARTNERSHIP with a community (at the teahouse): favours, gifts and knowledge, built on trust.' };
   if (br === 'fossil') return { farm: false, reason: 'It is extinct: you can only protect its fossil bed, and the rocks around it.' };
   if (br === 'germ' || br === 'parasite' || br === 'microbe') return { farm: true, reason: 'It can be grown as a CULTURE, sealed in a safe cabinet at the lab.' };
   if (br === 'abyss') return { farm: false, reason: 'It lives under crushing pressure in the dark: it would die at the surface.' };
@@ -55,7 +56,7 @@ export function stewardKnowledge(st, sp) {
   const done = behs.filter((k) => e?.beh?.[k]?.status === 'done').length;
   const dna = !!e?.dna?.inds?.length;
   const f = farmability(sp);
-  const ready = done === behs.length && (dna || !f.farm);
+  const ready = !f.never && done === behs.length && (dna || !f.farm);
   return { done, total: behs.length, dna, needDna: f.farm, ready, ...f };
 }
 
@@ -66,6 +67,7 @@ export const kindName = (sp, kind) => (kind === 'reserve' ? 'RESERVE' : sp.kind 
 // Starts a farm or reserve. Returns an error message, or null on success.
 export function establish(st, sp) {
   const k = stewardKnowledge(st, sp);
+  if (k.never) return k.reason;
   if (!k.ready) return 'You do not know this species well enough yet.';
   if (stewardOf(st, sp.id)) return 'You already look after this species.';
   const kind = k.farm ? 'farm' : 'reserve';

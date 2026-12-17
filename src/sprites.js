@@ -2,6 +2,7 @@
 import { C } from './tiles.js';
 import { DISC_INFO } from './species.js';
 import { hash32 as _h } from './rng.js';
+import { profilePal } from './avatar.js';
 
 const INK = C.ink;
 
@@ -208,6 +209,14 @@ export function individualSprite(sp, ind) {
   if (c) return c;
   if (spriteCache.size > 300) spriteCache.clear();
   if (sp.kind === 'plant') { c = plantSprite(sp, ind); spriteCache.set(key, c); return c; }
+  if (sp.human) { // people are drawn as people: every volunteer looks different
+    const h = ind ? _h(ind.id, 77) : 5;
+    const pal = profilePal({ skin: h % 8, hairColor: (h >> 3) % 9, hairStyle: (h >> 7) % 8, outfit: (h >> 10) % 6, colors: (h >> 13) % 6 });
+    const small = characterSprite(pal, 'down', 0);
+    c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(small, 0, 0, 16, 16, 0, 0, S, S);
+    spriteCache.set(key, c); return c;
+  }
   const gen = sp.genome;
   const { t, headCy, hr, bodyCy, rx, ry } = layout(gen);
   const jitter = ind ? (_h(ind.id, 1) % 17) - 8 : 0;
