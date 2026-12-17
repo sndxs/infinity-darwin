@@ -238,6 +238,10 @@ export const LESSONS = [
     'Which jug tastes stronger? Compare the SHARE of juice: juice / (juice + water).',
     'A common mistake is juice MINUS water. 2 juice + 1 water and 4 juice + 2 water have different differences but the same share.',
   ], check: { q: '1 juice + 1 water, or 3 juice + 2 water: which is stronger?', options: ['3 juice + 2 water', '1 juice + 1 water', 'The same'], a: 0, why: '1/2 = 0.5 and 3/5 = 0.6.' } }),
+  L({ id: 't_math_chance', title: 'Are all totals equally likely?', disc: 'Math', key: 'chance', book: 'special', pages: [
+    'With two dice, 11 can come up as 5+6 or 6+5: two ways. 12 only as 6+6: one way. So 11 is twice as likely.',
+    'A very common idea is that random results are all equally likely. Count the ways before you believe it.',
+  ], check: { q: 'Two 6-sided dice. In how many ways can you get 7?', options: ['6', '3', '1'], a: 0, why: '1+6, 2+5, 3+4, 4+3, 5+2, 6+1.' } }),
   L({ id: 't_chem_shift', title: 'A balance that pushes back', disc: 'Chemistry', key: 'shift', book: 'ph', pages: [
     'In A <=> B both reactions run all the time. At balance they run at the same speed.',
     'Change something and the balance pushes back: add A and more B is made; add B and some turns back into A.',

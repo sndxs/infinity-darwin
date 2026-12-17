@@ -17,6 +17,7 @@ const PUZZLE = {
   court: 'Which suitor does it accept? Traits of the individual decide.',
   hunt: 'A numeric response: find the function from input to output.',
   habitat: 'A range: find the band of conditions where it says yes.',
+  chance: 'Shell dice: in how many ways can a total come up?',
   shift: 'A pond in balance: which way does the reaction shift?',
   cross: 'Breeding: what do the chicks of two lines look like?',
   circuit: 'Living circuits: how bright does one bulb glow?',

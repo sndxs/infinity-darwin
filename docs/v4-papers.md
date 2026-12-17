@@ -41,6 +41,7 @@ solo del modelo ECD.
 | 22 | McDermott & Shaffer 1992; Shipstone 1984, circuitos | **Puzzle NUEVO de física "circuitos vivos"** (`circuit`): el jugador arma ampolletas EN FILA, FILAS lado a lado y CELDAS, y ve cuánto brilla una. La pila mantiene el voltaje, no la corriente. Las rivales son las dos ideas más persistentes de los estudiantes: "la pila da corriente fija" (filas en paralelo se atenúan) y "cada ampolleta recibe una parte igual". Las especies difieren en la resistencia interna de su pila. El dibujo no delata el brillo. | `circuits.js` (nuevo), `lessons.js` |
 | 23 | Mendel 1866; Lewis & Wood-Robinson 2000, herencia | **Puzzle NUEVO de biología "cruzas"** (`cross`): cruzar madre y padre de tres líneas (OSCURA, MIXTA, PÁLIDA) y ver 4 crías (el cuadro de Punnett). Reglas: domina lo oscuro, domina lo pálido o dominancia incompleta. Rivales de los estudiantes: herencia por MEZCLA ("blending") y "las crías salen a la madre". La cruza MIXTA × MIXTA las separa (3:1 contra "todas intermedias"). | `genetics.js` (nuevo), `lessons.js` |
 | 24 | Hackling & Garnett 1985, concepciones sobre equilibrio | **Puzzle NUEVO de química "el estanque en equilibrio"** (`shift`): agregar A, agregar B, enfriar o calentar, y ver hacia dónde se DESPLAZA A ⇌ B (Le Chatelier) y con qué fuerza. Cada especie tiene su reacción: el calor la empuja hacia adelante o hacia atrás; en especies avanzadas A es un sólido (agregarlo no cambia nada). Rivales de los estudiantes: "agregar cualquier sustancia la hace avanzar" (tratar cada sustancia por separado), "calentar siempre empuja hacia adelante", "la temperatura no hace nada". | `equilibrium.js` (nuevo), `lessons.js` |
+| 25 | Lecoutre 1992, sesgo de equiprobabilidad | **Puzzle NUEVO de matemáticas "dados de concha"** (`chance`): elegir cuántos dados y un total; la criatura muestra de cuántas FORMAS sale. Lo oculto es cuántas caras tienen sus dados (3 a 6). Rivales: "todo total sale de una sola forma" (el sesgo que Lecoutre halló en más de 1000 estudiantes) y "1+2 y 2+1 son la misma forma" (el error de d'Alembert). | `chance.js` (nuevo), `lessons.js` |
 
 ---
 
@@ -848,4 +849,25 @@ montajes posibles. Las notas usan flechas (>, >>, <, <<, =).
 **Prueba:** la rival "agregar A o B la hace avanzar" predijo "no se desplaza"
 al agregar B y enfriar; el estanque se desplazó fuertemente HACIA ATRÁS:
 REFUTADA, con el TIP "prueba cada cambio por separado".
+
+---
+
+## Ciclo 25. Matemáticas: contar chances
+
+**Paper:** Lecoutre, M.-P. (1992). *Cognitive models and problem spaces in
+"purely random" situations.* Educational Studies in Mathematics 23. Y la
+revisión de Gauvrit & Morsanyi (2014) sobre el sesgo de equiprobabilidad.
+
+**Idea:** más de 1000 estudiantes, con o sin formación en probabilidad,
+pensaron que los resultados al azar son igual de probables "por naturaleza".
+Con dos dados, 11 sale de dos formas (5+6, 6+5) y 12 de una.
+
+**Implementación:** `src/disciplines/chance.js`, solo en especies de
+matemáticas. La criatura cuenta todas las formas (con orden). Con un dado se
+descubre el número de caras; con dos o tres, si cuenta el orden. 33 preguntas
+posibles.
+
+**Prueba:** con dos dados de 6 caras: total 2 → 1, 7 → 6, 11 → 2, 12 → 1. La
+rival "una sola forma" predijo 1 para el total 3 con dos dados; la criatura
+halló 2: REFUTADA, con el TIP de contar los totales del medio.
 
