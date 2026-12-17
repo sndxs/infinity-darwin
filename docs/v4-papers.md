@@ -40,6 +40,7 @@ solo del modelo ECD.
 | 21 | Klahr & Dunbar 1988, búsqueda en dos espacios | **Tipo de puzzle NUEVO "la tecla misteriosa REPEAT"** (`repeat`): la criatura hace una secuencia corta y luego su propio REPEAT n. Biología CANTO (frases), física TAMBOR (golpes), química CADENA (monómeros de un polímero), matemáticas DÍGITOS. ¿Repite todo n veces, los últimos n pasos, el paso n o el último paso n veces? Como en el estudio, la idea inicial típica ("todo n veces") suele estar entre las candidatas, y solo los casos con n menor Y mayor que el largo las separan. Lección "What does REPEAT do?" en las 4 disciplinas. Los CONTRASTES automáticos se apagan aquí (alargar la secuencia siempre cambia el resultado). | `repeat.js` (nuevo), `encounter.js`, `lessons.js` |
 | 22 | McDermott & Shaffer 1992; Shipstone 1984, circuitos | **Puzzle NUEVO de física "circuitos vivos"** (`circuit`): el jugador arma ampolletas EN FILA, FILAS lado a lado y CELDAS, y ve cuánto brilla una. La pila mantiene el voltaje, no la corriente. Las rivales son las dos ideas más persistentes de los estudiantes: "la pila da corriente fija" (filas en paralelo se atenúan) y "cada ampolleta recibe una parte igual". Las especies difieren en la resistencia interna de su pila. El dibujo no delata el brillo. | `circuits.js` (nuevo), `lessons.js` |
 | 23 | Mendel 1866; Lewis & Wood-Robinson 2000, herencia | **Puzzle NUEVO de biología "cruzas"** (`cross`): cruzar madre y padre de tres líneas (OSCURA, MIXTA, PÁLIDA) y ver 4 crías (el cuadro de Punnett). Reglas: domina lo oscuro, domina lo pálido o dominancia incompleta. Rivales de los estudiantes: herencia por MEZCLA ("blending") y "las crías salen a la madre". La cruza MIXTA × MIXTA las separa (3:1 contra "todas intermedias"). | `genetics.js` (nuevo), `lessons.js` |
+| 24 | Hackling & Garnett 1985, concepciones sobre equilibrio | **Puzzle NUEVO de química "el estanque en equilibrio"** (`shift`): agregar A, agregar B, enfriar o calentar, y ver hacia dónde se DESPLAZA A ⇌ B (Le Chatelier) y con qué fuerza. Cada especie tiene su reacción: el calor la empuja hacia adelante o hacia atrás; en especies avanzadas A es un sólido (agregarlo no cambia nada). Rivales de los estudiantes: "agregar cualquier sustancia la hace avanzar" (tratar cada sustancia por separado), "calentar siempre empuja hacia adelante", "la temperatura no hace nada". | `equilibrium.js` (nuevo), `lessons.js` |
 
 ---
 
@@ -826,4 +827,25 @@ verdaderas posibles y dos rivales de estudiantes. El dibujo muestra la LÍNEA
 **Prueba:** con notas OSCURA×OSCURA, PÁLIDA×PÁLIDA y OSCURA×MIXTA, en 40 de 40
 conjuntos de candidatas aparece una rival de estudiante. Con "domina lo oscuro",
 MIXTA×MIXTA da "3 dark, 1 pale"; "salen a la madre" predice 4 iguales.
+
+---
+
+## Ciclo 24. Química: el estanque en equilibrio
+
+**Paper:** Hackling, M. W. & Garnett, P. J. (1985). *Misconceptions of chemical
+equilibrium.* European Journal of Science Education 7, 205-214. (Leí resúmenes
+de RSC Education y de una réplica en Maldivas, no el texto completo.)
+
+**Idea:** los estudiantes tratan cada sustancia por separado en vez de ver el
+balance entre ellas, creen que un cambio acelera la reacción favorecida y frena
+la otra, y no ven que la temperatura cambia el balance mismo.
+
+**Implementación:** `src/disciplines/equilibrium.js`, solo en especies de
+química. Los empujes se suman: +A adelante, +B atrás, calor hacia el lado que
+absorbe calor (distinto según la especie), con un tope de "fuertemente". 12
+montajes posibles. Las notas usan flechas (>, >>, <, <<, =).
+
+**Prueba:** la rival "agregar A o B la hace avanzar" predijo "no se desplaza"
+al agregar B y enfriar; el estanque se desplazó fuertemente HACIA ATRÁS:
+REFUTADA, con el TIP "prueba cada cambio por separado".
 

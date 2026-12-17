@@ -238,6 +238,11 @@ export const LESSONS = [
     'Which jug tastes stronger? Compare the SHARE of juice: juice / (juice + water).',
     'A common mistake is juice MINUS water. 2 juice + 1 water and 4 juice + 2 water have different differences but the same share.',
   ], check: { q: '1 juice + 1 water, or 3 juice + 2 water: which is stronger?', options: ['3 juice + 2 water', '1 juice + 1 water', 'The same'], a: 0, why: '1/2 = 0.5 and 3/5 = 0.6.' } }),
+  L({ id: 't_chem_shift', title: 'A balance that pushes back', disc: 'Chemistry', key: 'shift', book: 'ph', pages: [
+    'In A <=> B both reactions run all the time. At balance they run at the same speed.',
+    'Change something and the balance pushes back: add A and more B is made; add B and some turns back into A.',
+    'Heat favours the direction that ABSORBS heat. Which way that is depends on the reaction: test it.',
+  ], check: { q: 'You add more B to A <=> B. The reaction shifts...', options: ['Back, toward A', 'Forward, toward B', 'Not at all'], a: 0, why: 'It uses up some of the extra B.' } }),
   L({ id: 't_bio_cross', title: 'Copies, not blends', disc: 'Biology', key: 'cross', book: 'selection', pages: [
     'Each parent passes ONE of its two copies of a colour gene to each chick. The copies do not blend.',
     'A bird can carry a hidden copy. Two MIXED birds can have a chick of the hidden colour: about 1 in 4.',
