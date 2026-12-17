@@ -226,3 +226,39 @@ cada test sería pesado; una vez por encuentro es suficiente para crear el hábi
 
 **Prueba:** encuentro con una hipótesis equivocada; predije NO; el juego mostró
 la advertencia de derivación y la sorpresa, en ese orden, tras la observación.
+
+---
+
+## Ciclo 7. Ejemplo resuelto que se desvanece
+
+**Paper:** Renkl & Atkinson (2003). *Structuring the transition from example
+study to problem solving in cognitive skills acquisition: A cognitive load
+perspective.* Educational Psychologist 38. (Más Atkinson, Renkl & Merrill 2003
+y Renkl et al. 2002 sobre el sentido del desvanecimiento; leídos resúmenes.)
+
+**Qué dice:** para novatos, estudiar **ejemplos resueltos** rinde más que
+resolver problemas desde cero (menos carga cognitiva). Lo mejor es una
+transición gradual: ir quitando pasos resueltos hasta que el alumno resuelve
+solo. Quitar primero los **últimos** pasos (desvanecimiento hacia atrás) funciona
+mejor que quitar los primeros. Mejora la transferencia cercana. Con más
+experiencia el ejemplo deja de ayudar: hay que retirarlo.
+
+**Análisis:** la jugada clave del juego (elegir un test que separe dos ideas)
+nunca se muestra hecha; el jugador la descubre por ensayo y error. La guía del
+ciclo 4 dice *qué* paso toca, pero no *cómo* se razona. Un ejemplo resuelto con
+el caso real del encuentro enseña el razonamiento sin dar la respuesta (no dice
+cuál idea es la verdadera).
+
+**Implementado:**
+- **1er encuentro** de un jugador nuevo (grado 0, sin hipótesis): `WORKED
+  EXAMPLE`: 1) dos ideas que encajan con lo visto; 2) un caso real donde
+  discrepan y qué predice cada una; 3) "so a scientist tests ...: whatever
+  happens, one idea is out".
+- **2º encuentro**: `EXAMPLE, YOUR TURN`: el paso 1 igual; desde el paso 2,
+  "Your turn: find a case where these two ideas DISAGREE, and TEST it".
+- **Después**: nada (queda la guía del ciclo 4 hasta grado 1).
+- Contador `st.worked`. Código en el constructor de `EncounterScene`.
+
+**Prueba:** tres encuentros seguidos de un jugador nuevo: el 1º muestra el
+ejemplo completo (p. ej. "green seed 2: the first says NO, the second says
+EATS"), el 2º la versión desvanecida y el 3º nada. Se ve en el diálogo del encuentro.

@@ -177,6 +177,24 @@ export class EncounterScene {
         intro.push(`${citeOf(p)} (${p.journal}, n=${p.n}) claims: "${this.B.ruleText(sp, p.claim)}". Does it hold?`);
       }
     }
+    // Worked example, faded backward (Renkl & Atkinson 2003): a new scientist
+    // first SEES the key move (find ideas that disagree, test where they do),
+    // then gets the same example with the last step left for them, then none.
+    const W = st.worked || 0;
+    if (this.rec.status === 'open' && !this.rec.hyp && this.degree === 0 && W < 2 && this.candidates.length >= 2) {
+      const [c1, c2] = this.candidates, B = this.B;
+      let inp = null;
+      for (let t = 0; t < 80 && !inp; t++) { const x = B.randomInput(r, sp, this.truth); if (B.outcome(c1, x) !== B.outcome(c2, x)) inp = x; }
+      if (inp) {
+        st.worked = W + 1;
+        const say = (c) => B.obsText(sp, { i: inp, o: B.outcome(c, inp) })[1];
+        const what = B.obsText(sp, { i: inp, o: B.outcome(c1, inp) })[0];
+        intro.push(`${W ? 'EXAMPLE, YOUR TURN' : 'WORKED EXAMPLE'}: how a scientist starts. 1) Two ideas fit what you saw: "${B.ruleText(sp, c1)}" and "${B.ruleText(sp, c2)}".`);
+        if (W) intro.push('2) Your turn: find a case where these two ideas DISAGREE, and TEST it. Whatever happens, one of them is out.');
+        else intro.push(`2) They disagree on ${what}: the first says ${say(c1)}, the second says ${say(c2)}.`,
+          `3) So a scientist tests ${what}: whatever happens, one idea is out. Choose a hypothesis, then try it.`);
+      }
+    }
     this.lensStruck = new Set();
     // technology that rules out wrong hypotheses before you start
     if (F.strike && this.rec.status !== 'done') {
