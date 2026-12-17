@@ -132,6 +132,37 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // At a field station: sequence DNA samples, send claims to peer review,
 // then publish everything. Titles come from the ECD model (see ecd/model.js).
+// Calibration (Dunlosky & Rawson 2012): overconfident learners stop studying
+// too early. Before peer review, say how sure you are about one claim; the
+// verdict then tells you whether your confidence matched the result. Logged only.
+const SURE = ['NOT SURE', 'FAIRLY SURE', 'VERY SURE'];
+export function askConfidence(game, then) {
+  const st = game.state;
+  let pick = null;
+  for (const [id, e] of Object.entries(st.journal || {})) for (const [key, rec] of Object.entries(e.beh || {})) if (!pick && rec.status === 'claim') pick = { sp: speciesById(st.seed, id), key, rec };
+  if (!pick) return then();
+  const B = behaviourFor(pick.sp, pick.key);
+  game.push(new ChoiceScene(game, {
+    x: 96, y: 50, w: 76, size: 6, lineH: 12, cancelable: false, options: SURE,
+    drawExtra: (ui) => {
+      ui.box(4, 4, 168, 42);
+      ui.text('BEFORE THE REVIEW: HOW SURE ARE YOU?', 10, 8, { size: 5, color: '#3a6ec8' });
+      ui.wrap(`${pick.sp.name} ${B.label(pick.sp).toLowerCase()}: "${B.ruleText(pick.sp, pick.rec.hyp)}"`, 156, 5).slice(0, 4).forEach((l, k) => ui.text(l, 10, 17 + k * 6.5, { size: 5 }));
+    },
+    onSelect: (i) => { pick.rec.sure = i; then(); },
+  }));
+}
+function calibration(st, rec, ok) {
+  if (rec.sure === undefined) return [];
+  const s = rec.sure;
+  delete rec.sure;
+  logEvent(st, `Confidence before review: ${SURE[s].toLowerCase()}, ${ok ? 'accepted' : 'rejected'}`);
+  if (ok) return [s === 0 ? 'You were NOT SURE, yet it held: your evidence was stronger than you thought. Notice what made it strong.' : `You were ${SURE[s]} and it held: your confidence matched your evidence.`];
+  return [s === 2 ? 'You were VERY SURE, but it was rejected. Confidence is not evidence: before claiming, ask "which rival idea have I NOT tested?"'
+    : s === 1 ? 'You were FAIRLY SURE and it was rejected: that doubt was worth listening to. Check for untested rivals before claiming.'
+    : 'You were NOT SURE, and rightly so: trust that feeling and test more before claiming.'];
+}
+
 export function publishNotes(game, town) {
   const st = game.state;
   const lines = [`Welcome to the ${town.name} FIELD STATION.`];
@@ -227,7 +258,7 @@ export function publishNotes(game, town) {
         st.papers = (st.papers || 0) + 1;
         const prize = 15 + 5 * difficultyOf(sp); // harder puzzles pay more
         addMoney(st, prize);
-        lines.push(`ACCEPTED: ${study} (n=${SAMPLE_TIERS[rec.paper]}). +${prize} ${CURRENCY}.`);
+        lines.push(`ACCEPTED: ${study} (n=${SAMPLE_TIERS[rec.paper]}). +${prize} ${CURRENCY}.`, ...calibration(st, rec, true));
         if (vf > 0) lines.push(`You found the rule despite the variants (about ${Math.round(vf * 100)}% of individuals): a hard-won result.`);
         if (nextSample(rec) && !sampleTip) { sampleTip = true; lines.push(`Bigger samples make stronger papers: reach n=${nextSample(rec)} individuals for a follow-up paper.`); }
         fanfare = true;
@@ -253,6 +284,7 @@ export function publishNotes(game, town) {
         // how it went, and where to next
         lines.push(`Peer review of your ${study}...`, `REJECTED. A reviewer found a counterexample: ${l} -> ${r}.`,
           `HOW IT WENT: ${had.conf} confirmation${had.conf === 1 ? '' : 's'} (${had.risky} risky) on ${had.inds} individual${had.inds === 1 ? '' : 's'} supported it, but none of them tried a case like this one. Your evidence only tested cases where the idea happened to work.`,
+          ...calibration(st, rec, false),
           'NEXT STEP: the counterexample is now in your notes. Find an idea that fits ALL your notes, and test it where it differs from your old idea before you claim again.');
       }
     }

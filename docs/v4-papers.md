@@ -10,6 +10,27 @@ v3 (sin tocarla).
 
 ---
 
+## Resumen de mejoras por ciclo
+
+Se actualiza en cada ciclo. Ninguna mejora puntúa: los títulos siguen saliendo
+solo del modelo ECD.
+
+| Ciclo | Paper | Qué cambió en el juego | Dónde |
+|---|---|---|---|
+| 1 | O'Rourke et al. 2014, *Brain Points* (premiar el proceso) | Al cerrar un puzzle: "GOOD PROCESS" cuando usaste 2 o más buenos hábitos (test nuevo, arriesgado, una variable a la vez, revisar la idea), y una nota de esfuerzo ("did not make you struggle" / "your persistence paid off"). | `encounter.js` |
+| 2 | McLaren et al. 2022, autoexplicación enfocada | Al reclamar una regla: "EXPLAIN IT TO YOURSELF": ¿cuál de tus tests descartó a la idea rival? La respuesta nombra la regla rival. | `encounter.js` |
+| 3 | Dunlosky et al. 2013, práctica de recuerdo y repaso espaciado | La maestra Amara pide repasos de lecciones a intervalos crecientes (15, 45, 120, 300 min de juego). Acertar sube la lección de caja; fallar la devuelve al inicio. La pizarra avisa "REVIEW TODAY". | `lessons.js`, `library.js` |
+| 4 | Lazonder & Harmsen 2016, guía de indagación | Guía de pasos (1 OBSERVE, 2 IDEA, 3 TEST, 4 REVIEW) en el menú del encuentro. Con pista en grado 0; solo el paso en grado 1; desaparece después. | `encounter.js` |
+| 5 | Chase et al. 2009, efecto protegido | Opción **TEACH** en la mascota: le enseñas una regla ya establecida y la prueba en un caso real. Si le enseñaste mal, falla justo donde tu regla se rompe. | `pet.js` |
+| 6 | Brod et al. 2018, predecir antes de ver | "PREDICT FIRST" en el primer test de cada encuentro. Después: "SURPRISE!" si el resultado rompe tu expectativa, y aviso si tu predicción no era la de tu propia idea. | `encounter.js` |
+| 7 | Renkl & Atkinson 2003, ejemplos resueltos que se desvanecen | Encuentro 1: ejemplo completo de cómo separar dos ideas. Encuentro 2: solo el paso 1, el resto lo haces tú. Desde el 3: nada. | `encounter.js` |
+| 8 | Hattie & Timperley 2007, retroalimentación | Rechazo en peer review y refutación: "HOW IT WENT" con tus números y "NEXT STEP". | `menu.js`, `encounter.js` |
+| 9 | Richland, Kornell & Kao 2009, pretesting | Amara pide adivinar antes de cada lección ("any answer is fine") y elogia cambiar de opinión con evidencia. | `library.js` |
+| 10 | Chen & Klahr 1999, control de variables | "THINK": si cambiaste 2 o más variables y el resultado cambió, ¿sabes cuál fue? Máximo 3 veces. **Bug arreglado:** el observable `test_cov` ahora lee las variables reales de cada disciplina. | `encounter.js` |
+| 11 | Dunlosky & Rawson 2012, sobreconfianza | Antes del peer review: "HOW SURE ARE YOU?" sobre una afirmación. El veredicto dice si tu confianza coincidió con el resultado ("Confidence is not evidence..."). | `menu.js`, `interior.js` |
+
+---
+
 ## Ciclo 1. Elogiar el proceso, no el talento
 
 **Paper:** O'Rourke, Haimovitz, Ballweber, Dweck & Popović (2014). *Brain
@@ -369,3 +390,33 @@ Esto **corrige el observable** `test_cov` en todas las disciplinas.
 **Prueba:** encuentros en Biología (hunt: prey size + distance), Física,
 Química y Matemáticas. Aparece solo en las conductas con varias variables y con
 los nombres correctos de cada disciplina.
+
+---
+
+## Ciclo 11. ¿Qué tan seguro estás? (calibración)
+
+**Paper:** Dunlosky & Rawson (2012). *Overconfidence produces underachievement:
+Inaccurate self-evaluations undermine students' learning and retention.*
+Learning and Instruction 22. (Leídos resumen y citas secundarias.)
+
+**Qué dice:** los estudiantes que sobreestiman lo que saben dejan de estudiar
+antes de tiempo y rinden y retienen menos. Juzgar bien el propio aprendizaje es
+una habilidad que se puede entrenar con retroalimentación sobre la precisión del
+juicio.
+
+**Análisis:** en el juego, el equivalente a "dejar de estudiar" es reclamar una
+regla antes de tiempo. El peer review ya da el veredicto, pero no se compara con
+lo que el jugador creía. Pedir la confianza **antes** del veredicto y contrastarla
+después entrena la calibración, sin puntuar.
+
+**Implementado:**
+- En la estación, PUBLISH abre `BEFORE THE REVIEW: HOW SURE ARE YOU?` (NOT SURE /
+  FAIRLY SURE / VERY SURE) para una afirmación pendiente (`askConfidence` en
+  `src/scenes/menu.js`, llamado desde `interior.js`).
+- El veredicto añade una línea de calibración: aceptado sin estar seguro → "your
+  evidence was stronger than you thought"; rechazado estando muy seguro →
+  "Confidence is not evidence: ask which rival idea have I NOT tested?"; etc.
+- Solo se registra en el log. Una sola pregunta por visita.
+
+**Prueba:** afirmación equivocada con VERY SURE → mensaje de sobreconfianza;
+afirmación correcta con NOT SURE → "stronger than you thought".
