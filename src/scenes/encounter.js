@@ -529,9 +529,12 @@ export class EncounterScene {
       if (alts.length) { const risky = alts.some((c) => B.outcome(c, input) !== B.outcome(rec.hyp, input)); evidence(st, 'test_risky', risky); if (risky) this.habit('risky'); }
     }
     // control of variables: compare with the previous experiment in this encounter
-    const dims = this.B.dims || (this.key === 'feed' ? ['n', 'c', 'f'].map((k) => (x) => x[k]) : this.key === 'court' ? [0, 1, 2].map((k) => (x) => x.b[k]) : null);
+    // the test's own rows are the variables the player can set (their keys differ by discipline)
+    const rows = this.B.rows ? this.B.rows(this.sp) : null;
+    const dims = rows && rows.length >= 2 ? rows.map((rw) => (x) => rw.get(x)) : null;
     if (dims && this.lastTest) {
       const changed = dims.filter((f) => f(this.lastTest) !== f(input)).length;
+      this.multiChange = changed >= 2 ? dims.map((f, k) => f(this.lastTest) !== f(input) ? rows[k].label.toLowerCase() : null).filter(Boolean) : null;
       if (changed >= 1) { evidence(st, 'test_cov', changed === 1, `${changed} change${changed > 1 ? 's' : ''}`); if (changed === 1) this.habit('cov'); }
     }
     this.lastTest = clone(input);
@@ -573,6 +576,16 @@ export class EncounterScene {
     this.scoreTest(this.testInput);
     const lines = this.observe(this.testInput, 'test');
     const o = this.shown;
+    // Control of variables, probed (Chen & Klahr 1999): when two or more things
+    // changed at once AND the result changed, ask whether you can tell which
+    // one did it. Faded: only the first few times, while the skill is new.
+    const st = this.game.state, prev = this.prevOut;
+    this.prevOut = o.o;
+    if (this.multiChange && prev !== undefined && prev !== o.o && (st.covProbes || 0) < 3 && this.degree <= 2) {
+      st.covProbes = (st.covProbes || 0) + 1;
+      const what = Array.isArray(this.multiChange) ? this.multiChange.join(' and ') : `${this.multiChange} things`;
+      lines.push(`THINK: since your last test you changed ${what} at once, and the result changed. Can you tell for sure WHICH change did it? Change one thing at a time and the answer is clear.`);
+    }
     if (hasGuess) {
       const pre = [];
       if (guess !== hypSays) pre.push(`Careful: you predicted "${said(guess)}", but your own idea says "${said(hypSays)}" here. Work out what your idea predicts before testing it.`);

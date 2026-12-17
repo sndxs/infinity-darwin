@@ -332,3 +332,40 @@ equivocarse está bien y que no puntúa (las lecciones solo se registran).
 **Prueba:** lección "An idea that fits ALL your notes": adiviné mal, leí la
 lección, respondí bien; salió el mensaje de cambio de opinión y `done` quedó
 con `ok: 1, box: 0`.
+
+---
+
+## Ciclo 10. Control de variables, con pregunta de sondeo
+
+**Paper:** Chen & Klahr (1999). *All other things being equal: Acquisition and
+transfer of the control of variables strategy.* Child Development 70(5).
+
+**Qué dice:** los niños de 7 a 10 años rara vez descubren solos la estrategia
+de **cambiar una sola cosa a la vez**. Lo que más ayudó fue la instrucción
+explícita más **preguntas de sondeo** ("¿puedes saber con seguridad, con este
+experimento, si X importa?"); el aprendizaje se transfirió a otras tareas
+semanas después. Explorar solo, sin esa ayuda, apenas mejoró la estrategia.
+
+**Análisis:** el juego mide el control de variables (observable `test_cov` del
+ECD) pero nunca **dice nada** al jugador: el hábito solo se elogia cuando ya
+existe (ciclo 1). Falta el sondeo en el momento justo: cuando cambió varias
+cosas a la vez **y** el resultado cambió, que es cuando la confusión es real.
+
+**Bug encontrado al implementarlo:** el código del ECD buscaba las variables
+con claves fijas (`n`, `c`, `f`), pero cada disciplina usa otras (`s`, `b`,
+`d`...). Resultado: en Física solo contaba el color, y en "hunt" de Biología o
+en "feed" de Física con brillo no contaba nada. Ahora las variables salen de
+las filas del propio test (`B.rows`), que es lo que el jugador ve y controla.
+Esto **corrige el observable** `test_cov` en todas las disciplinas.
+
+**Implementado** (`scoreTest()` y `doTest()` en `src/scenes/encounter.js`):
+- Si desde el último test cambiaron 2 o más variables y el resultado cambió:
+  "THINK: since your last test you changed prey size and distance at once, and
+  the result changed. Can you tell for sure WHICH change did it? Change one
+  thing at a time and the answer is clear."
+- Se desvanece: máximo 3 veces por partida, y solo hasta grado 2.
+- No puntúa (el observable `test_cov` ya existía).
+
+**Prueba:** encuentros en Biología (hunt: prey size + distance), Física,
+Química y Matemáticas. Aparece solo en las conductas con varias variables y con
+los nombres correctos de cada disciplina.
