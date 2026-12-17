@@ -4,8 +4,9 @@
 //
 //   FEEDING  which compounds it absorbs: acids, bases, organic compounds,
 //            ionic compounds, those with oxygen... Only the FORMULA is shown.
-//   BREWING  drops of acid into its brew -> bubbles of gas: reaction ratios,
-//            the limiting reagent (a plateau), neutralisation (nothing at first).
+//   BREWING  drops of acid onto scoops of chalk -> bubbles of gas: reaction
+//            ratios, the limiting reagent (the chalk runs out), neutralisation.
+//            Rivals: student conceptions (only the acid matters...).
 //   SOAKING  the pH of the water it settles in (1-14): acidic, neutral, basic.
 //   COURTSHIP the scent molecules of two suitors: chain length (volatility),
 //            functional group, strength.
@@ -125,49 +126,65 @@ const feed = {
 };
 
 // ---------------------------------------------------------------- BREWING (stoichiometry)
-const BREW_MAX = 9;
-function brew(rule, n) {
+// Acid drops onto the chalk in its brew make bubbles of gas (like
+// CaCO3 + 2 HCl -> CO2). Two reagents, so the LIMITING REAGENT shows: once the
+// chalk is used up, more acid makes no more gas. Rivals are the conceptions
+// students hold (Gauchon & Meheut 2007): only the acid matters, everything turns
+// into gas whatever the proportions, or "the one you add less of runs out".
+const BREW_MAX = 9, SCOOP_MAX = 3;
+function brew(rule, n, s = 2) {
   switch (rule.k) {
-    case 'coef': return rule.a * n;
-    case 'limit': return rule.a * Math.min(n, rule.c);
-    case 'ratio': return Math.floor(n / rule.m);
-    case 'excess': return rule.a * Math.max(0, n - rule.c);
+    case 'react': return Math.min(Math.floor(n / rule.m), rule.q * s);
+    case 'excess': return Math.min(Math.floor(Math.max(0, n - rule.c) / rule.m), rule.q * s);
+    case 'endless': return Math.floor(n / rule.m); // rival: only the acid matters
+    case 'both': return Math.floor((n + s) / rule.m); // rival: everything turns into gas
+    case 'fewer': return rule.q * Math.min(n, s); // rival: the smaller amount runs out, ignoring the ratio
     default: return n;
   }
 }
-const W_BREW = { coef: 3, limit: 4, ratio: 2, excess: 3 };
+const ALL_BREW = [];
+for (let s = 1; s <= SCOOP_MAX; s++) for (let n = 1; n <= BREW_MAX; n++) ALL_BREW.push({ n, s });
 const hunt = {
   key: 'hunt',
-  pv: PUZZLE_VERSION,
+  pv: 3,
   label: () => 'BREWING',
   verb: () => 'brewing',
   makeRule(r, sp, tier) {
-    const k = tier === 0 ? r.pick(['coef', 'coef', 'ratio', 'limit']) : weighted(r, W_BREW);
-    if (k === 'coef') return { k, a: tier === 0 ? r.int(1, 2) : r.int(1, 3) };
-    if (k === 'ratio') return { k, m: r.int(2, 3) };
-    if (k === 'limit') return { k, a: tier >= 2 ? r.int(1, 2) : 1, c: r.int(3, 6) };
-    return { k, a: tier >= 2 ? r.int(1, 2) : 1, c: r.int(2, 4) };
+    if (tier >= 1 && r.next() < 0.35) return { k: 'excess', c: r.int(1, 3), m: 1, q: r.int(2, 3) };
+    return { k: 'react', m: tier === 0 ? 1 : r.int(1, 2), q: r.int(2, 3) };
   },
-  outcome: (rule, i) => brew(rule, i.n),
-  sig: (rule) => Array.from({ length: BREW_MAX }, (_, n) => brew(rule, n + 1)).join(','),
-  inputs: () => Array.from({ length: BREW_MAX }, (_, n) => ({ n: n + 1 })),
-  randomInput: (r) => ({ n: r.int(1, BREW_MAX) }),
-  initInput: () => ({ n: 3 }),
-  rows: () => [{ label: 'ACID DROPS', get: (i) => String(i.n), step: (i, d) => { i.n = ((i.n - 1 + d + BREW_MAX) % BREW_MAX) + 1; } }],
+  wrongRule(r, sp, known) {
+    for (let t = 0; t < 16; t++) {
+      const k = r.pick(['endless', 'endless', 'both', 'fewer']);
+      const rule = k === 'fewer' ? { k, q: r.int(1, 3), wrong: 1 } : { k, m: r.int(1, 2), wrong: 1 };
+      if (known.every((o) => brew(rule, o.i.n, o.i.s) === o.o)) return rule;
+    }
+    return null;
+  },
+  outcome: (rule, i) => brew(rule, i.n, i.s),
+  sig: (rule) => ALL_BREW.map((i) => brew(rule, i.n, i.s)).join(','),
+  inputs: () => ALL_BREW,
+  randomInput: (r) => ({ n: r.int(1, BREW_MAX), s: r.int(1, SCOOP_MAX) }),
+  initInput: () => ({ n: 3, s: 1 }),
+  rows: () => [
+    { label: 'ACID DROPS', get: (i) => String(i.n), step: (i, d) => { i.n = ((i.n - 1 + d + BREW_MAX) % BREW_MAX) + 1; } },
+    { label: 'CHALK SCOOPS', get: (i) => String(i.s ?? 2), step: (i, d) => { i.s = (((i.s ?? 2) - 1 + d + SCOOP_MAX) % SCOOP_MAX) + 1; } },
+  ],
   ruleText(sp, rule) {
-    const per = (a) => `${a} bubble${a > 1 ? 's' : ''} of gas per drop`;
+    const per = rule.m > 1 ? `every ${rule.m} drops of acid make 1 bubble` : '1 drop of acid makes 1 bubble';
     switch (rule.k) {
-      case 'coef': return `Bubbles = ${rule.a > 1 ? `${rule.a} x ` : ''}drops (${per(rule.a)})`;
-      case 'limit': return `${per(rule.a)}, but only up to ${rule.c} drops: then its brew is used up (limiting reagent)`;
-      case 'ratio': return `${rule.m} drops react to make 1 bubble (bubbles = drops / ${rule.m}, rounded down)`;
-      case 'excess': return `The first ${rule.c} drops are neutralised (no bubbles); then ${per(rule.a)}`;
+      case 'react': return `${per[0].toUpperCase()}${per.slice(1)}, but each scoop of chalk can make only ${rule.q}: then the chalk is used up (limiting reagent)`;
+      case 'excess': return `The first ${rule.c} drop${rule.c > 1 ? 's are' : ' is'} neutralised; then ${per}, up to ${rule.q} per scoop of chalk`;
+      case 'endless': return `${per[0].toUpperCase()}${per.slice(1)}, however little chalk: more acid always makes more gas`;
+      case 'both': return `Acid and chalk all turn into gas: bubbles = (drops + scoops)${rule.m > 1 ? ` / ${rule.m}` : ''}`;
+      case 'fewer': return `Whatever you add less of runs out: bubbles = ${rule.q > 1 ? `${rule.q} x ` : ''}the smaller of drops and scoops`;
       default: return '?';
     }
   },
-  obsText: (sp, o) => [`${o.i.n} drop${o.i.n > 1 ? 's' : ''}`, `${o.o} bubble${o.o === 1 ? '' : 's'}`, true],
+  obsText: (sp, o) => [`${o.i.n} drop${o.i.n > 1 ? 's' : ''}, ${o.i.s ?? 2} chalk`, `${o.o} bubble${o.o === 1 ? '' : 's'}`, true],
   outText: (sp, o) => `${o.o} bubble${o.o === 1 ? '' : 's'}`,
-  narrate: (sp, o) => `It adds ${o.i.n} drop${o.i.n > 1 ? 's' : ''} of acid to its brew: ${o.o ? `${o.o} bubble${o.o > 1 ? 's' : ''} of gas rise` : 'nothing fizzes'}.`,
-  testNarrate: (sp, o) => `You add ${o.i.n} drop${o.i.n > 1 ? 's' : ''} of acid to its brew. ${o.o ? `${o.o} bubble${o.o > 1 ? 's' : ''} of gas rise!` : 'Not a single bubble.'}`,
+  narrate: (sp, o) => `It adds ${o.i.n} drop${o.i.n > 1 ? 's' : ''} of acid to a brew with ${o.i.s ?? 2} scoop${(o.i.s ?? 2) > 1 ? 's' : ''} of chalk: ${o.o ? `${o.o} bubble${o.o > 1 ? 's' : ''} of gas rise` : 'nothing fizzes'}.`,
+  testNarrate: (sp, o) => `You put ${o.i.s ?? 2} scoop${(o.i.s ?? 2) > 1 ? 's' : ''} of chalk in its brew and add ${o.i.n} drop${o.i.n > 1 ? 's' : ''} of acid. ${o.o ? `${o.o} bubble${o.o > 1 ? 's' : ''} of gas rise!` : 'Not a single bubble.'}`,
   testHint: () => 'A: add drops',
   prey: () => 1, // droplets
 };

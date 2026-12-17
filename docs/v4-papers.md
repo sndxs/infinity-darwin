@@ -33,6 +33,7 @@ solo del modelo ECD.
 | 14 | Mayer 2009, coherencia (carga cognitiva) | Auditoría con autopiloto: ~1,6 mensajes de ayuda v4 por encuentro, aceptable. Se quitó una redundancia: si tu predicción no coincidía con tu propia idea salían "Careful" y "SURPRISE" juntos; ahora sale solo "Careful". | `encounter.js` |
 | 15 | Smith, Carey & Wiser 1985, peso vs densidad | **Puzzle de física FLOTAR**: nueva variable PEBBLES (piedras que carga). Cada piedra hace su cuerpo más denso, así que flotar depende de la densidad, no del peso. La idea rival "lo pesado se hunde" aparece y se refuta con una carga pesada en salmuera densa. Arreglado: la etiqueta bajo el tanque mostraba el índice crudo. | `physics.js`, `encounter.js` |
 | 16 | Krebs et al. 1977, dieta óptima (carboneros) | **Puzzle de biología CAZAR**: nueva variable BIG PREY AROUND (pocas/muchas). Nueva regla de dieta óptima: con muchas presas grandes ignora las chicas aunque estén cerca. "Más grande siempre es mejor, esté donde esté" pasa de regla verdadera a rival errónea (ignora el costo de la persecución). | `biology.js` |
+| 17 | Gauchon & Méheut 2007, reactivo limitante | **Puzzle de química ELABORAR**: nueva variable CHALK SCOOPS (tiza en la mezcla). El reactivo limitante ahora se ve de verdad: cuando se acaba la tiza, más ácido no da más gas. Química no tenía rivales erróneas; ahora aparecen tres concepciones de estudiantes: "más ácido siempre da más gas", "todo se convierte en gas" y "se acaba lo que pones en menor cantidad". | `chemistry.js` |
 
 ---
 
@@ -607,3 +608,42 @@ que contradice el costo de la persecución: un biólogo la descartaría.
 (3), ratio (1). En 200 conjuntos de candidatas aparecen las rivales "bigger is
 better" (95) y "only when plentiful" (51), siempre coherentes con las notas.
 El encuentro muestra las tres filas y el dibujo.
+
+---
+
+## Ciclo 17. Química: el reactivo limitante, con dos reactivos
+
+**Paper:** Gauchon & Méheut (2007). *Learning about stoichiometry: from
+students' preconceptions to the concept of limiting reactant.* Chemistry
+Education Research and Practice 8(4). (Leído el resumen; más el material de la
+RSC para 14-16 años sobre el error "el reactivo en menor cantidad es el
+limitante".)
+
+**Qué dice:** en alumnos de 15-16 años conviven dos concepciones opuestas:
+"**ambos reactivos se consumen por completo**, sean cuales sean las
+proporciones" (más fuerte si están en el mismo estado físico) y "**solo uno de
+los reactivos se transforma**" (un agente activo y un objeto pasivo). La
+enseñanza movió sobre todo a quienes no respondían hacia la respuesta correcta,
+pero cambió poco las respuestas equivocadas. Otro error frecuente: creer que el
+limitante es el que hay en menor cantidad, sin mirar la proporción.
+
+**Análisis:** el puzzle ELABORAR tenía una sola variable (gotas de ácido) y el
+límite fijo escondido en la regla: el "reactivo limitante" no se podía
+manipular, así que era una meseta numérica más que una idea química. Y química
+era la única disciplina sin rivales erróneas (`wrongRule`).
+
+**Implementado** (`src/disciplines/chemistry.js`, `hunt.pv = 3`):
+- Nueva fila **CHALK SCOOPS** (1-3). Burbujas = mín(gotas / m, q × cucharadas):
+  la tiza se agota y entonces más ácido no da más gas (como CaCO3 + 2 HCl → CO2).
+- Reglas verdaderas: `react` y, desde el nivel 1, `excess` (las primeras gotas
+  se neutralizan).
+- Rivales erróneas (las concepciones del paper):
+  - "more acid always makes more gas" (solo importa uno de los reactivos);
+  - "acid and chalk all turn into gas" (ambos se consumen sin importar la
+    proporción);
+  - "whatever you add less of runs out" (limitante = menor cantidad).
+- La narración nombra la tiza y las notas la muestran ("8 drops, 1 chalk").
+
+**Prueba:** 10 especies de química con este puzzle: en 200 conjuntos de
+candidatas aparecen las tres rivales, siempre coherentes con las notas. En el
+encuentro, 8 gotas con 1 cucharada dan solo 2 burbujas.
