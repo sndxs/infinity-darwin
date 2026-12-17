@@ -245,10 +245,15 @@ export function publishNotes(game, town) {
         evidence(st, 'peer_review', false, `${sp.name} ${B.label(sp).toLowerCase()}`, { task: taskOf(sp) });
         const ce = counterexample(B, rec.hyp, truth);
         const o = { i: ce, o: B.outcome(truth, ce) };
+        const had = { conf: rec.conf || 0, risky: rec.risky || 0, inds: (rec.inds || []).length };
         rec.obs.push(o);
         rec.hyp = null; rec.conf = 0; rec.inds = []; rec.status = 'open';
         const [l, r] = B.obsText(sp, o);
-        lines.push(`Peer review of your ${study}...`, `REJECTED. A reviewer found a counterexample: ${l} -> ${r}.`, 'It was added to your notes. Your evidence only tested cases where the idea happened to work!');
+        // feedback in three parts (Hattie & Timperley 2007): where you were going,
+        // how it went, and where to next
+        lines.push(`Peer review of your ${study}...`, `REJECTED. A reviewer found a counterexample: ${l} -> ${r}.`,
+          `HOW IT WENT: ${had.conf} confirmation${had.conf === 1 ? '' : 's'} (${had.risky} risky) on ${had.inds} individual${had.inds === 1 ? '' : 's'} supported it, but none of them tried a case like this one. Your evidence only tested cases where the idea happened to work.`,
+          'NEXT STEP: the counterexample is now in your notes. Find an idea that fits ALL your notes, and test it where it differs from your old idea before you claim again.');
       }
     }
   }

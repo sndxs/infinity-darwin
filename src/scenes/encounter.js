@@ -464,7 +464,9 @@ export class EncounterScene {
     st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 2;
     this.sfxLater = 'refute';
     return [...(why || [`Your hypothesis predicted "${B.outText(sp, { i: o.i, o: predicted })}", but that is not what happened!`]),
-      `REFUTED: "${hypText}". A refutation is still knowledge.`];
+      `REFUTED: "${hypText}". A refutation is still knowledge.`,
+      // feed-forward (Hattie & Timperley 2007): not only how it went, but where to next
+      'NEXT STEP: pick an idea that also fits this new case (check your notes), then test where it differs from the one that just failed.'];
   }
 
   struck(i) {

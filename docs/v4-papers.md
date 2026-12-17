@@ -262,3 +262,39 @@ cuál idea es la verdadera).
 **Prueba:** tres encuentros seguidos de un jugador nuevo: el 1º muestra el
 ejemplo completo (p. ej. "green seed 2: the first says NO, the second says
 EATS"), el 2º la versión desvanecida y el 3º nada. Se ve en el diálogo del encuentro.
+
+---
+
+## Ciclo 8. Retroalimentación que mira hacia adelante
+
+**Paper:** Hattie & Timperley (2007). *The Power of Feedback.* Review of
+Educational Research 77(1). (Y el metaanálisis de Wisniewski, Zierer & Hattie
+2020, que lo confirma: la retroalimentación más informativa rinde más.)
+
+**Qué dice:** la retroalimentación eficaz responde a tres preguntas: **¿adónde
+voy?** (feed-up), **¿cómo voy?** (feed-back) y **¿qué sigue?** (feed-forward).
+Funciona en cuatro niveles: tarea, proceso, autorregulación y persona. Los
+niveles de proceso y autorregulación son los más potentes; el elogio a la
+persona ("¡qué listo!") casi no ayuda.
+
+**Análisis:** el juego ya decía bien *cómo fue* ("REJECTED... counterexample")
+y el ciclo 1 añadió elogio de proceso. Pero al **rechazar** un paper o
+**refutar** una idea no decía **qué hacer ahora**, que es justo cuando el
+jugador está más perdido. Además, el rechazo no conectaba el resultado con el
+proceso concreto del jugador (cuántos tests, cuántos arriesgados).
+
+**Implementado:**
+- **Rechazo en peer review** (`publishNotes` en `src/scenes/menu.js`):
+  - "HOW IT WENT: 4 confirmations (1 risky) on 2 individuals supported it, but
+    none of them tried a case like this one."
+  - "NEXT STEP: the counterexample is now in your notes. Find an idea that fits
+    ALL your notes, and test it where it differs from your old idea before you
+    claim again."
+- **Refutación en el encuentro**: se añade "NEXT STEP: pick an idea that also
+  fits this new case (check your notes), then test where it differs from the
+  one that just failed."
+- Todo es de nivel proceso/autorregulación; nada sobre la persona. Nada puntúa.
+
+**Prueba:** forcé una afirmación equivocada (4 confirmaciones, 1 arriesgada, 2
+individuos) y fui a la estación: el rechazo muestra el contraejemplo, el
+balance con los números del jugador y el siguiente paso.
