@@ -28,7 +28,7 @@ import { nearestTown } from './wanderers.js';
 import { randomPal } from './towns.js';
 import { evidence, logEvent, summary, CONSTRUCTS } from '../ecd/model.js';
 import { playerName } from '../avatar.js';
-import { adoptPet, petName } from '../pet.js';
+import { adoptPet, petName, petCandidate } from '../pet.js';
 import { T } from '../tiles.js';
 
 // the same table as the overworld's HAB_TILE (copied: importing it would be circular)
@@ -303,13 +303,19 @@ export function nextChapter(s, c) {
     script.push(...T.ret(s, c));
     if (s.cast.mentor && s.introduced.includes('mentor')) script.push({ who: 'mentor', act: 'enter', emote: '♥', text: `${s.quirk.back}` });
     const prize = 30 + 10 * (sp.tier || 0);
-    if (!st.pet && r.next() < 0.6) script.push(
-      { who: 'species', act: 'enter', emote: '?', text: `A young ${s.spName} has followed you all the way from ${s.where}. It will not stop staring at your notebook.` },
-      { choice: { q: `Take the little ${s.spName} along?`, options: [
-        { text: 'Yes! It can be my field assistant.', then: [{ who: 'species', emote: '♥', text: `It hops in a circle. You name it ${petName(sp, s.seed)}! It will follow you and watch the creatures with you.`, effect: () => adoptPet(st, sp, s.seed) }] },
-        { text: 'No: it belongs in the wild.', then: [{ who: 'species', text: 'It looks at you for a long moment, then bounds home. Maybe you will meet again.' }] },
-      ] } },
-    );
+    const cand = !st.pet && r.next() < 0.6 && petCandidate(st);
+    if (cand) {
+      const psp = cand.sp, nm = petName(psp, s.seed);
+      script.push(
+        { who: 'narrator', emote: '?', text: cand.from === 'farm'
+          ? `Back in town, a familiar face: one of the ${psp.name}s from your farm escaped to welcome you home.`
+          : `On the way back, a ${psp.name} (you met its kind before) trotted after you the whole way.` },
+        { choice: { q: `Take the ${psp.name} along on your travels?`, options: [
+          { text: 'Yes! It can be my field assistant.', then: [{ who: 'player', emote: '♥', text: `You name it ${nm}! It will follow you and watch the creatures with you.`, effect: () => adoptPet(st, psp, s.seed) }] },
+          { text: cand.from === 'farm' ? 'No: back to the farm with you.' : 'No: it belongs in the wild.', then: [{ who: 'narrator', text: 'It looks at you for a long moment, then trots off. Maybe another time.' }] },
+        ] } },
+      );
+    }
     script.push({ who: 'narrator', text: `THE END. You earn ${prize} cr and the respect of ${s.townName}. (+5 ${sp.disc} notes)`, effect: () => { st.money = (st.money || 0) + prize; st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 5; } });
   } else {
     // pick a variant the filter accepts (MENTOR, THRESHOLD, ORDEAL)

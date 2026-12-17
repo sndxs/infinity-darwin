@@ -5,7 +5,7 @@
 // evidence for the assessment), so the fun keeps the learning on track.
 import { continentAt, isOcean } from './geo.js';
 import { randomPal } from './towns.js';
-import { adoptPet, petName } from '../pet.js';
+import { adoptPet, petName, petCandidate } from '../pet.js';
 import { wildSpecies, HABITATS, HAB_LIST, DISCIPLINES } from '../species.js';
 import { RNG } from '../rng.js';
 import { evidence, logEvent } from '../ecd/model.js';
@@ -45,11 +45,13 @@ export const STORIES = [
     run: (c) => { c.mod({ rate: 0.3 }, 90); give(c.st, 'bait', 2); return ['Dark clouds... a STORM! The animals hide.', 'A ranger shares her shelter and two BAITS: "They will come out again when it passes."']; } },
   { id: 'old_naturalist', title: 'The old naturalist', when: (c) => c.st.playTime > 900,
     run: (c) => { give(c.st, 'lens', 1); give(c.st, 'swab', 2); const sp = c.species(); return [`An old naturalist sits by the road. "Fifty years I've studied this land."`, `"Look for ${sp.name} in ${HABITATS[sp.habitat].where}. I never cracked its rule. Maybe you will."`, 'She gives you a LENS and 2 DNA SWABS.']; } },
-  { id: 'stray', title: 'The little stray', when: (c) => !c.st.pet && c.studied,
-    run: (c) => { const sp = c.species(); return { species: sp, pages: [`Something rustles behind you. A young ${sp.name} has been following you for a while.`, `It sits down and looks at your notebook. It seems to like the way you watch things: quietly, carefully.`],
-      choice: { q: `Take the little ${sp.name} along?`, options: [
+  { id: 'stray', title: 'The little stray', when: (c) => !c.st.pet && !!petCandidate(c.st),
+    run: (c) => { const { sp, from } = petCandidate(c.st); return { species: sp, pages: [from === 'farm'
+        ? `Something rustles behind you. One of the ${sp.name}s from your farm has slipped out and followed you all the way here!`
+        : `Something rustles behind you. A ${sp.name}, the same kind you met before, has been following you for a while.`, `It sits down and looks at your notebook. It seems to like the way you watch things: quietly, carefully.`],
+      choice: { q: `Take the ${sp.name} along?`, options: [
         { text: 'Yes! Welcome to the expedition.', then: [`It hops after you, very pleased with itself. You name it ${petName(sp, c.st.seed)}: it will follow you and watch the creatures with you.`], reward: (st) => adoptPet(st, sp, st.seed) },
-        { text: 'No: it belongs with its family.', then: ['It looks at you, then scampers back into the grass. Maybe you will meet again.'] },
+        { text: from === 'farm' ? 'No: walk it back to the farm.' : 'No: it belongs with its family.', then: [from === 'farm' ? 'You walk it home. It looks back at you twice.' : 'It looks at you, then scampers back into the grass. Maybe you will meet again.'] },
       ] } }; } },
   { id: 'kid', title: 'The curious kid', when: (c) => described(c.st) >= 1,
     run: (c) => ({ pages: [`A kid runs up to you. "Why does the ${c.species().name} do what it does?"`], choice: { q: 'What do you answer?', options: [
@@ -163,7 +165,7 @@ function interlude(story, res, ctx, sc) {
   if (res.species) for (const l of [...script, ...(script.at(-1)?.choice?.options.flatMap((o) => o.then) || [])]) if (/^(It|Something) /.test(l.text || '')) l.who = 'species';
   if (res.choice) script.push({ choice: { q: res.choice.q, options: res.choice.options.map((o) => ({ ...o, then: (o.then || []).map(line) })) } });
   const cast = [{ id: 'player', kind: 'person', name: sc?.name || 'You' }];
-  if (res.species) cast.push({ id: 'species', kind: 'species', spId: res.species.id, name: `Young ${res.species.name}` });
+  if (res.species) cast.push({ id: 'species', kind: 'species', spId: res.species.id, name: res.species.name });
   if (script.some((l) => l.who === 'npc' || l.choice?.options.some((o) => o.then.some((t) => t.who === 'npc')))) cast.push({ id: 'npc', kind: 'person', pal: randomPal(r), name: npc });
   return { title: story.title, chapter: ctx.town ? `In ${ctx.town.name}` : (sc?.continent?.name ? `Somewhere in ${sc.continent.name}` : 'On the road'), mood: MOODS[story.id] || 'light', habitat: ctx.town ? 'town' : sc?.habitatHere || 'grass', cast, script };
 }

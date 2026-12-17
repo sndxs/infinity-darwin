@@ -20,6 +20,17 @@ export function adoptPet(st, sp, seed = 0) {
   return st.pet;
 }
 
+// Which creature can become your pet: one from your farms or reserves first
+// (you already look after it), otherwise one you have met (the most seen).
+export function petCandidate(st) {
+  const farmed = (st.farms || []).map((f) => speciesById(st.seed, f.sp)).filter((sp) => sp.kind !== 'plant');
+  if (farmed.length) return { sp: farmed[(st.steps || 0) % farmed.length], from: 'farm' };
+  const seen = Object.entries(st.journal || {}).filter(([, e]) => e.seen > 0)
+    .map(([id, e]) => ({ sp: speciesById(st.seed, id), n: e.seen })).filter((x) => x.sp.kind !== 'plant')
+    .sort((a, b) => b.n - a.n);
+  return seen.length ? { sp: seen[0].sp, from: 'seen' } : null;
+}
+
 export function petSpecies(st) { return st.pet ? speciesById(st.seed, st.pet.spId) : null; }
 
 const BOND = [[0, 'shy'], [5, 'curious'], [15, 'loyal'], [35, 'inseparable']];

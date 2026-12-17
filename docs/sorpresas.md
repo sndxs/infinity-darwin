@@ -379,7 +379,7 @@ Cada una se llena con el mundo y puede ocurrir muchas veces, nunca igual.
 
 ## Mascota
 
-- Se suma por una historia: la historia corta "The little stray" o el final de una saga, donde una cría de la especie estudiada te sigue desde su hábitat. Puedes adoptarla o dejarla en la naturaleza. El código está en `src/pet.js`.
+- Se suma por una historia ("The little stray" o el final de una saga). Es una criatura real del juego: primero una de tus granjas o reservas; si no tienes, la especie que más has visto. Puedes llevarla o devolverla (a la granja o a la naturaleza). El código está en `src/pet.js`.
 - En el mapa te sigue un paso atrás, dando saltitos. No entra al agua.
 - En los encuentros reacciona al llegar, de forma distinta si es su propia especie o una nueva. Al OBSERVAR hace travesuras. Casi la mitad de las veces provoca un experimento natural según la disciplina y el comportamiento, y eso deja una observación real en tu diario.
 - El vínculo crece con cada observación compartida: tímida, curiosa, leal, inseparable.
