@@ -15,8 +15,8 @@ un lugar acogedor donde el juego invierte en educación.
   ellos.
 - **Aula** a la derecha: pizarra, la profesora y pupitres.
 - Estantes de **física y matemática** a la derecha, abajo.
-- **Escritorio de la bibliotecaria** frente a la puerta, con dos terminales
-  (perfil de habilidades).
+- **Escritorio de la bibliotecaria** frente a la puerta, y junto a la entrada
+  **dos computadoras**: SKILLS & TESTS (izquierda) y GRANTS (derecha).
 - **Revistero** de revistas científicas.
 - Plantas, y 2–3 lectores que pasean y comentan lo que leen.
 
@@ -80,8 +80,16 @@ Muebles nuevos (`src/tiles.js`): `HEARTH_L/R`, `ARMCHAIR`, `LAMP`, `CARPET`,
 - Chimenea con el lema de la Royal Society, *Nullius in verba* ("no aceptes la
   palabra de nadie").
 
-## La bibliotecaria (evaluación)
+## Las computadoras (evaluación y financiamiento)
 
-Conserva todo lo del antiguo Testing Station: MY PROFILE, TAKE A TEST, HOW IT
-WORKS, IS IT VALID?, EXPORT MY DATA. Los textos del juego, el argumento de
-validez y la página de rutas ahora dicen "Library".
+- **SKILLS & TESTS** (izquierda de la puerta): todo lo del antiguo Testing
+  Station: MY PROFILE, TAKE A TEST, HOW IT WORKS, IS IT VALID?, EXPORT MY DATA.
+- **GRANTS** (derecha de la puerta): elegir un financista y conversar con su
+  program officer por videollamada. Antes estaba en la Field Station; ahora el
+  científico de la estación te manda a la biblioteca.
+
+## La bibliotecaria
+
+Ya no evalúa. Te recibe, lleva tu **tarjeta de lectura** (libros leídos por
+estante) y explica qué hay en la biblioteca. Los textos del juego, el argumento
+de validez y la página de rutas ahora dicen "Library".

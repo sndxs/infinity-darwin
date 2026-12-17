@@ -140,7 +140,7 @@ export class GrantChatScene {
     this.t = 0;
     game.state.grants = game.state.grants || { last: {}, history: [] };
     this.context = researchContext(game.state);
-    this.log.push({ who: 'note', text: `${funder.officer} of the ${funder.name} receives you. Write in English or Spanish.` });
+    this.log.push({ who: 'note', text: `${funder.officer} of the ${funder.name} joins the video call. Write in English or Spanish.` });
     if (OFFICER_MODE !== 'llm') this.log.push({ who: 'officer', text: officerGreeting(funder.id, false) });
 
     const ta = document.createElement('textarea');

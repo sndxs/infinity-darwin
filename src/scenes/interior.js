@@ -17,7 +17,7 @@ import { openFunding } from './grants.js';
 import { openTrain } from './train.js';
 import { openCreator } from './creator.js';
 import { openMicroscope } from './microscope.js';
-import { openShelf, openTeacher, restInArmchair, readChalkboard } from './library.js';
+import { openShelf, openTeacher, restInArmchair, readChalkboard, openLibrarian } from './library.js';
 
 const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
 
@@ -113,17 +113,18 @@ export class InteriorScene {
         const g = this.game;
         const menu = () => g.push(new ChoiceScene(g, {
           x: 60, y: 4, w: 112, size: 7, lineH: 13,
-          options: ['PUBLISH', 'TREE OF LIFE', 'APPLY FOR FUNDS', 'BYE'],
+          options: ['PUBLISH', 'TREE OF LIFE', 'FUNDING?', 'BYE'],
           onSelect: (i) => {
             if (i === 0) g.say(['Let me run your DNA samples and send your hypotheses to peer review.'], () => publishNotes(g, this.town));
             if (i === 1) g.push(new TreeScene(g));
-            if (i === 2) g.say(['Funders support good research plans. Pick a funder and talk to their officer about your proposal.'], () => openFunding(g));
+            if (i === 2) g.say(['Grant applications are online now. Use the GRANTS computer by the door of any town LIBRARY (purple roof).'], menu);
           },
         }));
         g.say(['Hello, researcher! How can the station help you today?'], menu);
         return;
       }
       if (npc.role === 'assessor') { openAssessment(this.game); return; }
+      if (npc.role === 'librarian') { openLibrarian(this.game, this.town); return; }
       if (npc.role === 'teacher') { openTeacher(this.game, this.town); return; }
       if (npc.role === 'creator') { openCreator(this.game); return; }
       if (npc.role === 'clerk') { openMarket(this.game, this.town); return; }
@@ -148,7 +149,14 @@ export class InteriorScene {
     }
     if (this.room.tile(p.x + dx, p.y + dy) === T.MICROSCOPE || this.room.tile(fx, fy) === T.MICROSCOPE) { openMicroscope(this.game); return; }
     const text = this.room.thing(p.x + dx, p.y + dy) || this.room.thing(fx, fy);
-    if (text === 'TERMINAL') { this.game.push(new ProfileScene(this.game)); return; }
+    if (text === 'TERMINAL') {
+      const kind = this.room.terminalKind?.(p.x + dx, p.y + dy) || this.room.terminalKind?.(fx, fy);
+      audio.sfx('blip');
+      if (kind === 'skills') { openAssessment(this.game); return; }
+      if (kind === 'grants') { this.game.say(['GRANTS COMPUTER. Choose a funder, then video-call their program officer about your research plan.'], () => openFunding(this.game)); return; }
+      this.game.push(new ProfileScene(this.game));
+      return;
+    }
     if (this.room.library) {
       const sx = this.room.shelfTopic(p.x + dx, p.y + dy) ? p.x + dx : fx, sy = this.room.shelfTopic(p.x + dx, p.y + dy) ? p.y + dy : fy;
       if (text === 'SHELF') { const top = this.room.shelfTopic(sx, sy); if (top) { audio.sfx('blip'); openShelf(this.game, top); } return; }

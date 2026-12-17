@@ -75,7 +75,7 @@ export function openTrain(game, interior) {
         return null;
       };
       const how = pay();
-      if (!how) { game.say(`The ticket costs ${f.fare} ${CURRENCY}. Publish papers or apply for funding at a FIELD STATION.`); return; }
+      if (!how) { game.say(`The ticket costs ${f.fare} ${CURRENCY}. Publish papers or apply for funding at a LIBRARY computer.`); return; }
       game.say([how, `All aboard for ${f.town.name}!`], () => travel(game, interior, f.town));
     },
   })));

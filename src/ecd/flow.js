@@ -130,7 +130,7 @@ export function flowSolved(st, sp) {
   t.enc = 0; t.idle = 0;
 }
 
-// The flow profile for the Library (librarian's desk) and for diagnostics.
+// The flow profile for the Library (SKILLS & TESTS computer) and for diagnostics.
 export function flowProfile(st, disciplines) {
   const f = flow(st);
   return disciplines.map((disc) => ({ disc, F: flowSkill(st, disc), recent: f.hist.filter((h) => h.disc === disc).slice(-3).map((h) => h.d) }));

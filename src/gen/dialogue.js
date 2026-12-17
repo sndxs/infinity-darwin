@@ -14,7 +14,7 @@ export function npcLines(world, npc) {
     ['The farther you travel from the first outpost, the more the species have evolved.', 'Their ancestors live closer to home.'],
     ['They say the roads never end.', 'Nobody has ever found the edge of the world.'],
     ['The building with the teal roof is a FIELD STATION.', 'Peer review there decides what gets published.'],
-    ['Purple roofs are LIBRARIES.', 'Books by the fire, a teacher who knows what you need next, and a librarian who tracks how your research skills grow.'],
+    ['Purple roofs are LIBRARIES.', 'Books by the fire, a teacher who knows what you need next, and computers for your skills profile and grant applications.'],
     ['A good experiment changes only one thing at a time.', 'That is what my old professor used to say.'],
     ['If two hypotheses both fit your notes, find a test where they disagree!'],
     ['Specimens lose patience with you. Bait buys you a little more time.'],

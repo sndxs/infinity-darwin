@@ -7,7 +7,7 @@
 //                   beliefs about the constructs.
 //   Task model      encounters, stations and diagnostic items (ecd/items.js)
 //                   are the situations that elicit the evidence.
-//   Delivery        the Library (librarian's desk) shows the profile, the evidence log
+//   Delivery        the Library (SKILLS & TESTS computer) shows the profile, the evidence log
 //                   and feedback generated from the evidence.
 //
 // All data lives in state.ecd so it is saved with the game:
@@ -152,7 +152,7 @@ export const OBSERVABLES = {
   cell_id: { c: { EVI: 1, HYP: 0.3 }, a: 1.1, b: 0, good: 'identified cells under the microscope from the structures that prove their kind', bad: 'classified cells without the structure that settles it',
     tip: 'Look for what tells kinds apart: a nucleus or not, a cell wall or not, chloroplasts or not. A membrane or DNA alone settles nothing: every cell has them.' },
 };
-// Diagnostic items from the Library (librarian's desk): one observable per construct.
+// Diagnostic items from the Library (SKILLS & TESTS computer): one observable per construct.
 for (const c of CONSTRUCTS) {
   OBSERVABLES[`diag_${c.id}`] = { c: { [c.id]: 1 }, a: 1.6, b: 0, diag: true,
     good: `answered test questions on ${c.name.toLowerCase()} correctly`, bad: `missed test questions on ${c.name.toLowerCase()}`,

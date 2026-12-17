@@ -222,14 +222,16 @@ function buildLibrary(seed, town, b) {
   set(19, 1, T.SHELF, 'journals'); set(13, 1, T.PLANT);
   // right wing: physics and mathematics
   for (let x = 14; x <= 19; x++) { set(x, 8, T.SHELF, 'physics'); set(x, 11, T.SHELF, 'math'); }
-  // the librarian's desk facing the door, with terminals for your profile
+  // the librarian's desk facing the door; two research computers by the
+  // entrance: SKILLS & TESTS on the left, GRANTS on the right
   for (let x = 8; x <= 11; x++) set(x, 9, T.DESK);
   set(7, 12, T.TERMINAL); set(12, 12, T.TERMINAL);
+  room.terminalKind = (x, y) => (x === 7 && y === 12 ? 'skills' : x === 12 && y === 12 ? 'grants' : null);
   set(7, 9, T.LAMP); set(12, 9, T.LAMP);
   // plants in the corners
   for (const [x, y] of [[0, 13], [19, 13], [6, 13], [13, 13], [0, 3], [19, 6]]) set(x, y, T.PLANT);
   set(room.mat.x, room.mat.y, T.MAT);
-  room.npcs.push({ x: 10, y: 8, pal: LIBRARIAN_PAL, role: 'assessor', fixed: true, dir: 'down' });
+  room.npcs.push({ x: 10, y: 8, pal: LIBRARIAN_PAL, role: 'librarian', fixed: true, dir: 'down' });
   room.npcs.push({ x: 15, y: 2, pal: TEACHER_PAL, role: 'teacher', fixed: true, dir: 'down' });
   // a few readers
   const spots = [[7, 3], [12, 4], [3, 2], [2, 8], [16, 6], [17, 9]];

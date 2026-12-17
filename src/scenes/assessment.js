@@ -1,4 +1,4 @@
-// The librarian's desk (in every town LIBRARY): the assessor's menu, your skills profile (student
+// The SKILLS & TESTS computer (in every town LIBRARY): the assessment menu, your skills profile (student
 // model), coach feedback, the evidence log, and the diagnostic test.
 import { CONSTRUCTS, CONSTRUCT, LEVELS, OBSERVABLES, summary, buildFeedback, ensureEcd, evidence, logEvent, logLine } from '../ecd/model.js';
 import { buildTest } from '../ecd/items.js';
@@ -20,7 +20,7 @@ export function openAssessment(game) {
   e.flags.metAssessor = 1;
   const menu = () => game.push(new ChoiceScene(game, {
     x: 76, y: 4, w: 96, size: 7, lineH: 12,
-    options: ['MY PROFILE', 'TAKE A TEST', 'HOW IT WORKS', 'IS IT VALID?', 'EXPORT MY DATA', 'BYE'],
+    options: ['MY PROFILE', 'TAKE A TEST', 'HOW IT WORKS', 'IS IT VALID?', 'EXPORT MY DATA', 'LOG OFF'],
     onSelect: (i) => {
       if (i === 0) game.push(new ProfileScene(game));
       else if (i === 1) game.push(new TestScene(game));
@@ -38,8 +38,8 @@ export function openAssessment(game) {
   }));
   if (first) {
     game.say([
-      'Welcome to the LIBRARY! I am the librarian, and I also keep track of how researchers do science.',
-      'I can show your skills profile, built from your field activity, or give you a short test. For lessons, see the teacher by the chalkboard; for books, the shelves.',
+      'The screen lights up: SKILLS & TESTS. This computer keeps track of how you do science.',
+      'It shows your skills profile, built from your field activity, or gives you a short test. For lessons, see the teacher by the chalkboard; for books, the shelves.',
     ], menu);
   } else menu();
 }

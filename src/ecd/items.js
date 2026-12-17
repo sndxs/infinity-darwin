@@ -1,4 +1,4 @@
-// Task model for the Library (librarian's desk): short diagnostic items, generated
+// Task model for the Library (SKILLS & TESTS computer): short diagnostic items, generated
 // procedurally, each built to elicit evidence about one construct.
 // An item is { construct, prompt, options[], answer, explain }.
 import { RNG } from '../rng.js';

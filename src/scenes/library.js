@@ -293,3 +293,30 @@ export function readChalkboard(game) {
     ? ['The chalkboard. Today\'s lesson, in Teacher Amara\'s neat handwriting:', `"${p.l.title}"`, 'Talk to the teacher to take it.']
     : ['The chalkboard is covered in arrows: OBSERVE -> HYPOTHESIS -> RISKY TEST -> REVISE -> PEER REVIEW.']);
 }
+
+// ---------------------------------------------------------------- librarian
+export function openLibrarian(game, town) {
+  const st = game.state, S = learnState(st);
+  const total = allBooks().length, n = Object.keys(S.books).length;
+  const menu = () => game.push(new ChoiceScene(game, {
+    x: 84, y: 4, w: 88, size: 7, lineH: 12,
+    options: ['READING CARD', 'WHAT IS HERE?', 'BYE'],
+    onSelect: (i) => {
+      if (i === 0) {
+        const perShelf = Object.entries(SHELVES).map(([top, list]) => `${shelfName(top)}: ${list.filter((b) => S.books[b.id]).length}/${list.length}`);
+        game.say([`Your reading card: ${n} of ${total} books.`, perShelf.join('. ') + '.', n < total ? 'Stamps at 5, 10, 20 and all of them!' : 'A golden star. Well read!'], menu);
+      } else if (i === 1) {
+        game.say([
+          'Shelves along the walls: method, history, biology, chemistry, physics and mathematics. The journal rack is in the corner.',
+          'Teacher Amara by the chalkboard explains whatever you are ready to learn next.',
+          'By the door, two computers: SKILLS & TESTS for your research profile, and GRANTS to apply for funding.',
+          'And the armchairs by the fire are for everyone.',
+        ], menu);
+      }
+    },
+  }));
+  if (!S.metLibrarian) {
+    S.metLibrarian = 1;
+    game.say([`Welcome to the ${town.name} library! Shh... just kidding, talk all you like.`, 'Everything here is free: books, lessons, the fire. I will keep your reading card.'], menu);
+  } else game.say(['Welcome back! Have a look around.'], menu);
+}
