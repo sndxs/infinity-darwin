@@ -190,8 +190,8 @@ const L = {
 };
 
 const BEH_NAMES = {
-  en: { feed: 'feeding', court: 'courtship', hunt: 'hunting or counting', habitat: 'habitat', factors: 'several causes', balance: 'comparing two sides', repeat: 'a repeating pattern' },
-  es: { feed: 'alimentación', court: 'cortejo', hunt: 'caza o conteo', habitat: 'hábitat', factors: 'varias causas', balance: 'comparar dos lados', repeat: 'un patrón que se repite' },
+  en: { feed: 'feeding', court: 'courtship', hunt: 'hunting or counting', habitat: 'habitat', factors: 'several causes', balance: 'comparing two sides', repeat: 'a repeating pattern', circuit: 'circuits', cross: 'inheritance' },
+  es: { feed: 'alimentación', court: 'cortejo', hunt: 'caza o conteo', habitat: 'hábitat', factors: 'varias causas', balance: 'comparar dos lados', repeat: 'un patrón que se repite', circuit: 'circuitos', cross: 'herencia' },
 };
 
 function score(f, funder) {

@@ -238,6 +238,16 @@ export const LESSONS = [
     'Which jug tastes stronger? Compare the SHARE of juice: juice / (juice + water).',
     'A common mistake is juice MINUS water. 2 juice + 1 water and 4 juice + 2 water have different differences but the same share.',
   ], check: { q: '1 juice + 1 water, or 3 juice + 2 water: which is stronger?', options: ['3 juice + 2 water', '1 juice + 1 water', 'The same'], a: 0, why: '1/2 = 0.5 and 3/5 = 0.6.' } }),
+  L({ id: 't_bio_cross', title: 'Copies, not blends', disc: 'Biology', key: 'cross', book: 'selection', pages: [
+    'Each parent passes ONE of its two copies of a colour gene to each chick. The copies do not blend.',
+    'A bird can carry a hidden copy. Two MIXED birds can have a chick of the hidden colour: about 1 in 4.',
+    'Some colours win over others (dominant). Some mix in one bird (medium), but still come back apart in its chicks.',
+  ], check: { q: 'Dark wins. Two MIXED (dark-looking) birds have 4 chicks. On average:', options: ['3 dark, 1 pale', '4 medium', '4 dark'], a: 0, why: 'AA, Aa, aA, aa: three have a dark copy, one is pale.' } }),
+  L({ id: 't_phys_circuit', title: 'Bulbs in a row, rows side by side', disc: 'Physics', key: 'circuit', book: 'waves', pages: [
+    'A cell is not a tap of fixed current. It keeps a fixed PUSH (voltage) and the bulbs decide how much current flows.',
+    'Two bulbs in a row share the push: each glows much less. Two rows side by side each get the full push: they glow as bright as one.',
+    'Many people think rows side by side must share the current and dim. Test it!',
+  ], check: { q: 'One bulb glows 9. You add a second bulb in a NEW ROW beside it (ideal cell). The first bulb glows...', options: ['9, the same', 'About 2', 'Half, 4 or 5'], a: 0, why: 'Each row gets the full voltage of the cell.' } }),
   // A mystery key (Klahr & Dunbar 1988): search ideas AND experiments.
   ...['Biology', 'Physics', 'Chemistry', 'Math'].map((disc) => L({ id: `t_${disc.slice(0, 4).toLowerCase()}_repeat`, title: 'What does REPEAT do?', disc, key: 'repeat', book: 'induction', pages: [
     'Many creatures end a pattern with their own REPEAT n. Your first idea may be "the whole thing n times". It may be wrong!',

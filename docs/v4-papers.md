@@ -38,6 +38,8 @@ solo del modelo ECD.
 | 19 | Kuhn 2007; Kuhn et al. 2008, razonar con varias variables | **Tipo de puzzle NUEVO "varias causas a la vez"** (`factors`), en las 4 disciplinas: física BALANCEO (la tarea del péndulo de Inhelder y Piaget: solo el largo de la cuerda cuenta, la carga no), química DISOLVER (calor, polvo y revolver aceleran; el color del frasco no), biología CRECER (calor, comida, días largos; el canto no) y matemáticas PUNTOS (cartas que suman, con bonos de interacción). Hay que descubrir qué factores importan y SUMAR sus efectos para predecir. Las rivales usan el mito de cada campo. 4 lecciones nuevas en la biblioteca. | `factors.js` (nuevo), `behaviours.js`, `lessons.js` |
 | 20 | Siegler 1976, balanza; Noelting 1980, jugo de naranja | **Tipo de puzzle NUEVO "comparar dos lados"** (`balance`), en las 4 disciplinas: física SUBIBAJA (peso × distancia), química NEUTRAL (fuerza × volumen del ácido), biología ESTANQUES (comida por pez, Milinski 1979) y matemáticas JUGO (proporción de jugo). Las rivales son las reglas de los estudiantes que encontró Siegler (solo el peso; el peso y luego la distancia) y la estrategia aditiva de Noelting (jugo MENOS agua). Solo los casos "en conflicto" las separan, y el TIP de refutación lo dice. Arreglos: 4 filas caben en el panel de prueba; THINK no se suma a una refutación; la opción extra de PREDECIR ya no da números negativos. | `balance.js` (nuevo), `encounter.js`, `noise.js`, `lessons.js` |
 | 21 | Klahr & Dunbar 1988, búsqueda en dos espacios | **Tipo de puzzle NUEVO "la tecla misteriosa REPEAT"** (`repeat`): la criatura hace una secuencia corta y luego su propio REPEAT n. Biología CANTO (frases), física TAMBOR (golpes), química CADENA (monómeros de un polímero), matemáticas DÍGITOS. ¿Repite todo n veces, los últimos n pasos, el paso n o el último paso n veces? Como en el estudio, la idea inicial típica ("todo n veces") suele estar entre las candidatas, y solo los casos con n menor Y mayor que el largo las separan. Lección "What does REPEAT do?" en las 4 disciplinas. Los CONTRASTES automáticos se apagan aquí (alargar la secuencia siempre cambia el resultado). | `repeat.js` (nuevo), `encounter.js`, `lessons.js` |
+| 22 | McDermott & Shaffer 1992; Shipstone 1984, circuitos | **Puzzle NUEVO de física "circuitos vivos"** (`circuit`): el jugador arma ampolletas EN FILA, FILAS lado a lado y CELDAS, y ve cuánto brilla una. La pila mantiene el voltaje, no la corriente. Las rivales son las dos ideas más persistentes de los estudiantes: "la pila da corriente fija" (filas en paralelo se atenúan) y "cada ampolleta recibe una parte igual". Las especies difieren en la resistencia interna de su pila. El dibujo no delata el brillo. | `circuits.js` (nuevo), `lessons.js` |
+| 23 | Mendel 1866; Lewis & Wood-Robinson 2000, herencia | **Puzzle NUEVO de biología "cruzas"** (`cross`): cruzar madre y padre de tres líneas (OSCURA, MIXTA, PÁLIDA) y ver 4 crías (el cuadro de Punnett). Reglas: domina lo oscuro, domina lo pálido o dominancia incompleta. Rivales de los estudiantes: herencia por MEZCLA ("blending") y "las crías salen a la madre". La cruza MIXTA × MIXTA las separa (3:1 contra "todas intermedias"). | `genetics.js` (nuevo), `lessons.js` |
 
 ---
 
@@ -776,4 +778,52 @@ en código compacto ("CTBBBB"); los textos, en palabras ("chirp trill buzz…").
 refutó con 1 frase y REPEAT 2 (salió "chirp chirp chirp": la verdad era "el
 último paso n veces"), con TIP y NEXT STEP. Pantalla de prueba con 2 filas, sin
 CONTRASTE engañoso.
+
+---
+
+## Ciclo 22. Física: circuitos vivos
+
+**Papers:** McDermott, L. C. & Shaffer, P. S. (1992). *Research as a guide for
+curriculum development: An example from introductory electricity. Part I.* Am.
+J. Phys. 60. Shipstone, D. (1984), modelos de corriente de los estudiantes.
+
+**Idea:** la dificultad más persistente en circuitos es pensar la pila como
+fuente de CORRIENTE constante; de ahí que dos ampolletas en paralelo "deban"
+brillar menos. También el modelo de "reparto": cada ampolleta toma una parte
+igual.
+
+**Implementación:** `src/disciplines/circuits.js`, solo en especies de física.
+Brillo de una ampolleta = 9·c²·((1+r)/(s+r·p))², escalado a 9 con una ampolleta
+y una celda. Con pila ideal (r = 0), las filas en paralelo no se atenúan; con
+resistencia interna (r = 1 o 2, especies avanzadas), se atenúan un poco. Las
+rivales "corriente fija" (9c²/p²) y "reparto" (9c²/(s·p)) difieren de la verdad
+en 12 de 18 montajes.
+
+**Prueba:** en un encuentro, la idea "corriente fija" predijo brillo 1 con 3
+filas; la criatura brilló 9: REFUTADA, con el TIP "una pila mantiene su empuje
+(voltaje), no su corriente".
+
+---
+
+## Ciclo 23. Biología: cruzas y herencia
+
+**Papers:** Mendel (1866). Lewis, J. & Wood-Robinson, C. (2000). *Genes,
+chromosomes, cell division and inheritance: do students see any relationship?*
+IJSE 22. Además, estudios con adultos que encuentran la idea de que las crías
+"salen a la madre".
+
+**Idea:** muchas personas piensan la herencia como MEZCLA (las crías quedan
+entre medio de sus padres) o como parecido directo a un progenitor. La cruza de
+dos híbridos (3:1) es lo que Mendel usó para mostrar que las copias no se
+mezclan.
+
+**Implementación:** `src/disciplines/genetics.js`, solo en especies de
+biología. Tres líneas (AA, Aa, aa) que el jugador no ve como genotipos; 4 crías
+por cruza, exactamente los 4 casos del cuadro de Punnett. Tres reglas
+verdaderas posibles y dos rivales de estudiantes. El dibujo muestra la LÍNEA
+(la mixta, mitad y mitad), no el aspecto, para no regalar la dominancia.
+
+**Prueba:** con notas OSCURA×OSCURA, PÁLIDA×PÁLIDA y OSCURA×MIXTA, en 40 de 40
+conjuntos de candidatas aparece una rival de estudiante. Con "domina lo oscuro",
+MIXTA×MIXTA da "3 dark, 1 pale"; "salen a la madre" predice 4 iguales.
 

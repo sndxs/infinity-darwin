@@ -16,6 +16,8 @@ import { MATH } from './disciplines/math.js';
 import { factorsFor } from './disciplines/factors.js';
 import { balanceFor } from './disciplines/balance.js';
 import { repeatFor } from './disciplines/repeat.js';
+import { CIRCUIT } from './disciplines/circuits.js';
+import { GENETICS } from './disciplines/genetics.js';
 import {
   ALL_STIMULI, COLORS, DISC_INFO, MAX_N, describeStimulus,
   makeRule as makeFeedRule, ruleText as feedRuleText, signature as feedSig, testRule,
@@ -305,6 +307,8 @@ export function behaviourFor(sp, key) {
   if (key === 'factors') return factorsFor(sp);
   if (key === 'balance') return balanceFor(sp);
   if (key === 'repeat') return repeatFor(sp);
+  if (key === 'circuit') return CIRCUIT;
+  if (key === 'cross') return GENETICS;
   return (sp.kind !== 'plant' && BY_DISC[sp.disc]?.[key]) || BEHAVIOURS[key];
 }
 
@@ -341,6 +345,8 @@ export function speciesBehaviours(sp) {
     if (sp.tier >= 1 || r2.next() < 0.5) sp._behs.push('factors');
     if (sp.tier >= 2 || r2.next() < 0.4) sp._behs.push('balance');
     if (r2.next() < 0.4) sp._behs.push('repeat');
+    if (sp.disc === 'Physics' && r2.next() < 0.5) sp._behs.push('circuit');
+    if (sp.disc === 'Biology' && r2.next() < 0.5) sp._behs.push('cross');
   }
   return sp._behs;
 }

@@ -17,6 +17,8 @@ const PUZZLE = {
   court: 'Which suitor does it accept? Traits of the individual decide.',
   hunt: 'A numeric response: find the function from input to output.',
   habitat: 'A range: find the band of conditions where it says yes.',
+  cross: 'Breeding: what do the chicks of two lines look like?',
+  circuit: 'Living circuits: how bright does one bulb glow?',
   repeat: 'A mystery REPEAT key: what does it repeat, and how often?',
   balance: 'Two sides: what does it compare? Conflict cases tell the rules apart.',
   factors: 'Several causes at once: which factors matter, and how do their effects add up?',
