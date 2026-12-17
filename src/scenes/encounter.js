@@ -382,10 +382,33 @@ export class EncounterScene {
     this.shown = o;
     const lines = [kind === 'test' ? B.testNarrate(sp, o, this.r) : B.narrate(sp, o, this.r)];
     lines.push(...this.evidence(o, ind));
+    lines.push(...this.contrast(o));
     const lit = judgeClaims(this.game.state, sp, this.key, this.rec);
     if (lit.length) { lines.push(...lit); evidence(this.game.state, 'lit_critical', true, sp.name); questEvent(this.game.state, 'verdict', {}); }
     if (this.group.length > 1) this.focus = (this.focus + 1) % this.group.length;
     return lines;
+  }
+
+  // Contrasting cases (Schwartz & Bransford 1998): two cases that differ in ONE
+  // feature but end differently make that feature visible. Point out the first
+  // such pair in each puzzle while the player is new (not in noisy lineages,
+  // where a variant could be the reason).
+  contrast(o) {
+    const { B, sp, rec } = this, st = this.game.state;
+    if (rec.status === 'done' || this.v > 0 || rec.contrasted || this.degree > 2 || (st.contrasts || 0) >= 4) return [];
+    const rows = B.rows ? B.rows(sp) : [];
+    // courtship also changes the rival outside the rows: no clean one-feature pairs there
+    if (rows.length < 2 || this.key === 'court') return [];
+    for (const p of rec.obs) {
+      if (p === o || p.o === o.o) continue;
+      const diff = rows.filter((rw) => rw.get(p.i) !== rw.get(o.i));
+      if (diff.length !== 1) continue;
+      rec.contrasted = true;
+      st.contrasts = (st.contrasts || 0) + 1;
+      const t = (x) => B.obsText(sp, x).slice(0, 2).join(' -> ');
+      return [`CONTRAST: "${t(p)}" and "${t(o)}" differ ONLY in ${diff[0].label.toLowerCase()}, and the result changed. So ${diff[0].label.toLowerCase()} matters here. Does your idea say why?`];
+    }
+    return [];
   }
 
   evidence(o, ind) {

@@ -28,6 +28,7 @@ solo del modelo ECD.
 | 9 | Richland, Kornell & Kao 2009, pretesting | Amara pide adivinar antes de cada lección ("any answer is fine") y elogia cambiar de opinión con evidencia. | `library.js` |
 | 10 | Chen & Klahr 1999, control de variables | "THINK": si cambiaste 2 o más variables y el resultado cambió, ¿sabes cuál fue? Máximo 3 veces. **Bug arreglado:** el observable `test_cov` ahora lee las variables reales de cada disciplina. | `encounter.js` |
 | 11 | Dunlosky & Rawson 2012, sobreconfianza | Antes del peer review: "HOW SURE ARE YOU?" sobre una afirmación. El veredicto dice si tu confianza coincidió con el resultado ("Confidence is not evidence..."). | `menu.js`, `interior.js` |
+| 12 | Schwartz & Bransford 1998, casos contrastados | La primera vez en cada puzzle que dos observaciones difieren en UNA sola variable y el resultado cambia: "CONTRAST: ... differ ONLY in food ... So food matters here. Does your idea say why?" Máx. 4 por partida, hasta grado 2. | `encounter.js` |
 
 ---
 
@@ -420,3 +421,36 @@ después entrena la calibración, sin puntuar.
 
 **Prueba:** afirmación equivocada con VERY SURE → mensaje de sobreconfianza;
 afirmación correcta con NOT SURE → "stronger than you thought".
+
+---
+
+## Ciclo 12. Casos contrastados
+
+**Paper:** Schwartz & Bransford (1998). *A Time for Telling.* Cognition and
+Instruction 16(4). (Leídos resúmenes; el PDF está en wright.edu.)
+
+**Qué dice:** analizar **casos contrastados** (pares que difieren en un rasgo
+clave) ayuda a notar qué rasgos importan, como en el aprendizaje perceptual.
+Eso crea un "momento para explicar": después, la explicación o la lectura se
+aprovechan mucho más. Leer o escuchar la explicación sin haber contrastado
+casos rindió menos.
+
+**Análisis:** las notas del encuentro ya contienen pares así, pero el jugador
+novato no los ve: lee una lista. Señalar el primer par "limpio" de cada puzzle
+enseña a mirar las notas como un científico, y conecta con el ciclo 10 (una
+variable a la vez): ahí se avisa del test confuso, aquí se muestra el
+informativo. Cuidados:
+- en linajes con variantes (`v > 0`) el cambio podría deberse a una variante:
+  no se señala;
+- en el cortejo (`court`) el rival cambia fuera de las filas del test, así que
+  ningún par difiere en una sola cosa: se excluye (lo detecté en la prueba).
+
+**Implementado** (`contrast(o)` en `src/scenes/encounter.js`, llamado en
+`observe`): "CONTRAST: "brown nectar 5 -> EATS" and "brown beetle 5 -> NO"
+differ ONLY in food, and the result changed. So food matters here. Does your
+idea say why?". Una vez por conducta, máximo 4 por partida, solo hasta grado 2.
+No puntúa.
+
+**Prueba:** cuatro especies. Aparece en "feed" de Biología con el par correcto.
+No aparece en las conductas de una sola variable ni en el cortejo (antes de
+excluirlo, mostraba pares falsos).
