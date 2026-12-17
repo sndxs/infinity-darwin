@@ -298,3 +298,37 @@ proceso concreto del jugador (cuántos tests, cuántos arriesgados).
 **Prueba:** forcé una afirmación equivocada (4 confirmaciones, 1 arriesgada, 2
 individuos) y fui a la estación: el rechazo muestra el contraejemplo, el
 balance con los números del jugador y el siguiente paso.
+
+---
+
+## Ciclo 9. Adivina antes de la lección (pretesting)
+
+**Paper:** Richland, Kornell & Kao (2009). *The pretesting effect: Do
+unsuccessful retrieval attempts enhance learning?* Journal of Experimental
+Psychology: Applied 15(3). (Relacionado: Kornell, Hays & Bjork 2009; y la
+"falla productiva" de Kapur.)
+
+**Qué dice:** en 5 experimentos con un texto de ciencia (la visión), quienes
+respondieron preguntas **antes** de leer recordaron mejor que quienes usaron
+ese tiempo en estudiar más, **incluso en las preguntas que fallaron** en el
+pretest. Un intento fallido prepara la mente para la respuesta.
+
+**Análisis:** las lecciones de la maestra Amara iban: explicación → pregunta.
+Darle la vuelta es barato y aprovecha la misma pregunta. Riesgo: que el jugador
+sienta que lo evalúan antes de enseñarle; se mitiga diciendo explícitamente que
+equivocarse está bien y que no puntúa (las lecciones solo se registran).
+
+**Implementado** (`teach()` en `src/scenes/library.js`):
+- Lección nueva: "Before I explain..., take a guess at this question. Do not
+  worry about getting it wrong: a guess gets your brain ready to learn."
+- Pregunta con el encabezado `TAKE A GUESS FIRST (ANY ANSWER IS FINE)`.
+- "You guessed: ... Hold on to that guess while I explain." → la lección →
+  "Now, with all that: what is your answer? Change it or keep it."
+- Si cambió de una respuesta equivocada a la correcta: "you changed your mind
+  with the evidence. That is exactly what scientists do."
+- Los repasos espaciados (ciclo 3) no cambian.
+- Arreglado de paso: "on the the scientific method shelf".
+
+**Prueba:** lección "An idea that fits ALL your notes": adiviné mal, leí la
+lección, respondí bien; salió el mensaje de cambio de opinión y `done` quedó
+con `ok: 1, box: 0`.

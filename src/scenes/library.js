@@ -238,15 +238,25 @@ function teach(game, l, back, review = false) {
   const r = new RNG((Math.random() * 4294967296) >>> 0);
   const order = l.check.options.map((o, k) => k);
   for (let k = order.length - 1; k > 0; k--) { const j = r.int(0, k); [order[k], order[j]] = [order[j], order[k]]; }
-  const ask = () => game.push(new ChoiceScene(game, {
+  // Pretesting (Richland, Kornell & Kao 2009): trying the question BEFORE the
+  // lesson, even when the guess is wrong, makes the lesson stick better. So a
+  // new lesson opens with its question as a guess; the lesson then answers it.
+  let guess = null;
+  const ask = (pre = false) => game.push(new ChoiceScene(game, {
     x: 4, y: 52, w: 168, size: 5.5, lineH: 11, cancelable: false,
     options: order.map((k) => l.check.options[k]),
     drawExtra: (ui) => {
       ui.box(4, 4, 168, 44);
-      ui.text(review ? 'REVIEW: DO YOU STILL REMEMBER?' : 'QUICK CHECK', 10, 8, { size: 5, color: BLUE });
+      ui.text(review ? 'REVIEW: DO YOU STILL REMEMBER?' : pre ? 'TAKE A GUESS FIRST (ANY ANSWER IS FINE)' : 'QUICK CHECK', 10, 8, { size: 5, color: BLUE });
       ui.wrap(l.check.q, 156, 5.5).slice(0, 4).forEach((t, k) => ui.text(t, 10, 17 + k * 7.5, { size: 5.5 }));
     },
     onSelect: (i) => {
+      if (pre) {
+        guess = order[i];
+        logEvent(st, `Lesson "${l.title}": guessed ${guess === l.check.a ? 'right' : 'wrong'} before the lesson`);
+        return game.say([`You guessed: "${l.check.options[guess]}". Hold on to that guess while I explain.`, `${l.title.toUpperCase()}`, ...l.pages,
+          'Now, with all that: what is your answer? Change it or keep it.'], () => ask());
+      }
       const ok = order[i] === l.check.a;
       // teaching, not assessment: logged as an event, never scored
       if (review) recordReview(st, l, ok);
@@ -256,14 +266,15 @@ function teach(game, l, back, review = false) {
       const b = l.book && bookById(l.book);
       game.say([
         ok ? (review ? 'You remembered! I will ask again in a while, a little later each time.' : 'Exactly right!') : `Not quite. The answer is: ${l.check.options[l.check.a]}.`,
+        ...(guess !== null && guess !== l.check.a && ok ? ['Your first guess was different, and you changed your mind with the evidence. That is exactly what scientists do.'] : []),
         l.check.why,
         ...(review && !ok ? ['No problem: forgetting is normal. I will ask you again soon, and it will stick a little better each time.'] : []),
-        ...(b ? [`If you want more, read "${b.title}" on the ${shelfName(SHELF_OF[b.id]).toLowerCase()} shelf.`] : []),
+        ...(b ? [`If you want more, read "${b.title}" on the ${shelfName(SHELF_OF[b.id]).toLowerCase().replace(/^the /, "")} shelf.`] : []),
       ], back);
     },
   }));
-  if (review) game.say([`Let's see if you remember "${l.title}". Try to recall it before you look at the options.`], ask);
-  else game.say([`${l.title.toUpperCase()}`, ...l.pages, 'Let me check it made sense. No pressure: this is not a test.'], ask);
+  if (review) game.say([`Let's see if you remember "${l.title}". Try to recall it before you look at the options.`], () => ask());
+  else game.say([`Before I explain "${l.title}", take a guess at this question. Do not worry about getting it wrong: a guess gets your brain ready to learn.`], () => ask(true));
 }
 
 function learned(game, back) {
