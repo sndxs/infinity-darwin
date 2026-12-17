@@ -17,6 +17,7 @@ import { openFunding } from './grants.js';
 import { openTrain } from './train.js';
 import { openCreator } from './creator.js';
 import { openMicroscope } from './microscope.js';
+import { openShelf, openTeacher, restInArmchair, readChalkboard } from './library.js';
 
 const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
 
@@ -29,13 +30,13 @@ export class InteriorScene {
     this.building = building;
     this.pal = playerPal;
     this.room = buildInterior(game.world.seed, town, building);
-    this.music = `${building.lab || building.test ? 'lab' : 'home'}|${town.name}`;
+    this.music = `${building.lab ? 'lab' : 'home'}|${town.name}`;
     this.player = new Mover(this.room.mat.x, this.room.mat.y - 1, 'up');
     this.npcs = this.room.npcs.map((d) => Object.assign(new Mover(d.x, d.y, d.dir || 'down'), d, { homeX: d.x, homeY: d.y, wait: 1 + Math.random() * 2 }));
     this.time = 0;
     this.turnHold = 0;
     this.justMoved = false;
-    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.bio ? `${town.name} BIOTECH LAB` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} TESTING STATION` : `A house in ${town.name}`, t: 2 };
+    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.bio ? `${town.name} BIOTECH LAB` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} LIBRARY` : `A house in ${town.name}`, t: 2 };
   }
 
   blocked(x, y, self) {
@@ -84,7 +85,7 @@ export class InteriorScene {
     const tx = n.x + dx, ty = n.y + dy;
     if (Math.abs(tx - n.homeX) > 2 || Math.abs(ty - n.homeY) > 2) return;
     // nobody loiters in front of a counter: that is where you talk to the clerk
-    if (this.room.tile(tx, ty - 1) === T.COUNTER && this.room.npcs.some((m) => m.fixed && m.x === tx && m.y === ty - 2)) return;
+    if ((this.room.tile(tx, ty - 1) === T.COUNTER || this.room.tile(tx, ty - 1) === T.DESK) && this.room.npcs.some((m) => m.fixed && m.x === tx && m.y === ty - 2)) return;
     if (!this.blocked(tx, ty, n)) n.start(dx, dy, STEP_TIME * 1.5);
   }
 
@@ -103,7 +104,7 @@ export class InteriorScene {
     const [dx, dy] = DIRS[p.dir];
     let fx = p.x + dx, fy = p.y + dy;
     // talk across a counter, like at a reception desk
-    if (this.room.tile(fx, fy) === T.COUNTER) { fx += dx; fy += dy; }
+    if (this.room.tile(fx, fy) === T.COUNTER || this.room.tile(fx, fy) === T.DESK) { fx += dx; fy += dy; }
     const npc = this.npcAt(fx, fy);
     if (npc) {
       npc.dir = OPPOSITE[p.dir];
@@ -123,6 +124,7 @@ export class InteriorScene {
         return;
       }
       if (npc.role === 'assessor') { openAssessment(this.game); return; }
+      if (npc.role === 'teacher') { openTeacher(this.game, this.town); return; }
       if (npc.role === 'creator') { openCreator(this.game); return; }
       if (npc.role === 'clerk') { openMarket(this.game, this.town); return; }
       if (npc.role === 'engineer') { openBiotech(this.game); return; }
@@ -147,17 +149,30 @@ export class InteriorScene {
     if (this.room.tile(p.x + dx, p.y + dy) === T.MICROSCOPE || this.room.tile(fx, fy) === T.MICROSCOPE) { openMicroscope(this.game); return; }
     const text = this.room.thing(p.x + dx, p.y + dy) || this.room.thing(fx, fy);
     if (text === 'TERMINAL') { this.game.push(new ProfileScene(this.game)); return; }
+    if (this.room.library) {
+      const sx = this.room.shelfTopic(p.x + dx, p.y + dy) ? p.x + dx : fx, sy = this.room.shelfTopic(p.x + dx, p.y + dy) ? p.y + dy : fy;
+      if (text === 'SHELF') { const top = this.room.shelfTopic(sx, sy); if (top) { audio.sfx('blip'); openShelf(this.game, top); } return; }
+      if (text === 'ARMCHAIR') { restInArmchair(this.game); return; }
+      if (text === 'CHALK') { readChalkboard(this.game); return; }
+    }
     if (text) this.game.say(text);
   }
 
   // ---------------------------------------------------------- drawing
+  // Small rooms are centred; big ones (the library) scroll with the player.
+  camera() {
+    const room = this.room, W = room.W * TILE, H = room.H * TILE;
+    const fit = (size, view, centre) => (size <= view ? Math.floor((view - size) / 2) : -Math.round(Math.max(0, Math.min(size - view, centre - view / 2))));
+    return { ox: fit(W, 176, this.player.px() + TILE / 2), oy: fit(H, 144, this.player.py() + TILE / 2) };
+  }
+
   draw(g) {
     const room = this.room, ts = this.game.tileset;
-    const ox = Math.floor((176 - room.W * TILE) / 2), oy = Math.floor((144 - room.H * TILE) / 2);
+    const { ox, oy } = this.camera();
     const frame = Math.floor(this.time * 1.5) % 2;
     g.fillStyle = '#000';
     g.fillRect(0, 0, 176, 144);
-    const floorT = room.lab ? T.FLOOR_LAB : T.FLOOR, wallT = room.lab ? T.IWALL_LAB : T.IWALL;
+    const floorT = room.floorT ?? (room.lab ? T.FLOOR_LAB : T.FLOOR), wallT = room.wallT ?? (room.lab ? T.IWALL_LAB : T.IWALL);
     const put = (t, x, y) => g.drawImage(ts, t * TILE, frame * TILE, TILE, TILE, ox + x * TILE, oy + y * TILE, TILE, TILE);
     for (let y = 0; y < room.H; y++) for (let x = 0; x < room.W; x++) {
       const t = room.tile(x, y);

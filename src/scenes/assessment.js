@@ -1,4 +1,4 @@
-// Testing Station screens: the assessor's menu, your skills profile (student
+// The librarian's desk (in every town LIBRARY): the assessor's menu, your skills profile (student
 // model), coach feedback, the evidence log, and the diagnostic test.
 import { CONSTRUCTS, CONSTRUCT, LEVELS, OBSERVABLES, summary, buildFeedback, ensureEcd, evidence, logEvent, logLine } from '../ecd/model.js';
 import { buildTest } from '../ecd/items.js';
@@ -38,8 +38,8 @@ export function openAssessment(game) {
   }));
   if (first) {
     game.say([
-      'Welcome to the TESTING STATION! I assess how researchers do science.',
-      'I can show your skills profile, built from your field activity, or give you a short test.',
+      'Welcome to the LIBRARY! I am the librarian, and I also keep track of how researchers do science.',
+      'I can show your skills profile, built from your field activity, or give you a short test. For lessons, see the teacher by the chalkboard; for books, the shelves.',
     ], menu);
   } else menu();
 }

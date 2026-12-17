@@ -113,7 +113,7 @@ export function wandererTalk(world, st, w) {
       ['My grandmother kept notes on every animal that crossed this field. Forty years of notes!', 'She said one season tells you nothing. Many seasons tell you everything.'],
     ],
     ranger: [
-      [toTown, 'Every town has a field station, a testing station, a market, a railway station and a biotech lab.'],
+      [toTown, 'Every town has a field station, a library, a market, a railway station and a biotech lab.'],
       ['Supply crates turn up along the roads. Rangers leave them for researchers like you.'],
       [`Watch the ${where.split(' in ')[0]} around here: ${sp.name} live there.`],
       ['Lost? Press M for the map. The railway goes to the capital from every station.'],

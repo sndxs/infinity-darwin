@@ -79,9 +79,10 @@ const ENGINEER_PAL = { hair: '#c04030', skin: '#e0a878', shirt: '#e0a030', pants
 const CREATOR_PAL = { hair: '#2a2a2a', skin: '#d8a878', shirt: '#2a3a5a', pants: '#303038', coat: '#e8e8e8', hairStyle: 'short', outfit: 'field' };
 
 export function buildInterior(seed, town, b) {
+  if (b.test) return buildLibrary(seed, town, b);
   const r = new RNG(hash32(seed, b.door.x, b.door.y, 555));
   const W = ROOM_W, H = ROOM_H;
-  const lab = b.lab || b.test || b.bio;
+  const lab = b.lab || b.bio;
   const t = new Array(W * H).fill(lab ? T.FLOOR_LAB : T.FLOOR);
   const set = (x, y, v) => { t[y * W + x] = v; };
   const room = {
@@ -123,13 +124,6 @@ export function buildInterior(seed, town, b) {
     room.npcs.push({ x: 4, y: 2, pal: TICKET_PAL, role: 'ticket', fixed: true, dir: 'down' });
     const v = freeTile(room, r, [1, 8], [4, 6]);
     if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(TRAVELLER_LINES) });
-  } else if (b.test) {
-    set(2, 0, T.BOARD); set(7, 0, T.BOARD); set(4, 0, T.IWINDOW);
-    set(0, 1, T.SHELF); set(9, 1, T.SHELF); set(2, 1, T.TERMINAL); set(7, 1, T.TERMINAL);
-    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
-    for (const x of [1, 2, 7, 8]) set(x, 5, T.TERMINAL);
-    set(0, 6, T.PLANT); set(9, 6, T.PLANT);
-    room.npcs.push({ x: 4, y: 2, pal: ASSESSOR_PAL, role: 'assessor', fixed: true, dir: 'down' });
   } else if (lab) {
     set(1, 0, T.BOARD); set(5, 0, T.BOARD); set(8, 0, T.IWINDOW);
     set(0, 1, T.TANK); set(1, 1, T.TANK); set(7, 1, T.SEQUENCER); set(8, 1, T.SEQUENCER); set(9, 1, T.SHELF);
@@ -169,6 +163,94 @@ export function buildInterior(seed, town, b) {
     if (tile === T.SHELF) return BOOKS[hash32(seed, b.door.x, x, y) % BOOKS.length];
     const opts = table[tile] || (lab ? null : null);
     return opts ? opts[hash32(seed, b.door.y, x, y) % opts.length] : null;
+  };
+  return room;
+}
+
+// ---------------------------------------------------------------- the library
+// Every town's library is a big, warm reading room (20 x 14 tiles, the camera
+// follows you): an aisle of bookshelves by topic, a fireplace with armchairs,
+// a classroom where the teacher explains what you are about to need, the
+// librarian's desk (your skills profile and tests) and a journal rack.
+export const LIB_W = 20, LIB_H = 14;
+export const SHELF_TOPICS = {
+  method: 'THE SCIENTIFIC METHOD', history: 'HISTORY OF SCIENCE', biology: 'BIOLOGY',
+  chemistry: 'CHEMISTRY', physics: 'PHYSICS', math: 'MATHEMATICS', journals: 'JOURNALS & PAPERS',
+};
+export const LIBRARIAN_PAL = ASSESSOR_PAL;
+export const TEACHER_PAL = { hair: '#5a3a2a', skin: '#c88a5a', shirt: '#e8d8b0', pants: '#4a3a5a', coat: '#3a6a5a', outfit: 'field' };
+const READER_LINES = [
+  ['Shh... I am on the best chapter.', 'The one where the hypothesis survives!'],
+  ['I come here when it rains. The fire, the books...', 'And the teacher always knows what I am stuck on.'],
+  ['I read about Mendel today. Eight years counting peas!', 'And I complain about counting eight Miriling.'],
+  ['The journals rack gets new issues when you publish.', 'Other researchers are not always right, you know.'],
+  ['Did you know a feather can be an honest signal?', 'It is in the biology shelf, second row.'],
+  ['I failed a peer review last week.', 'So I came to read about risky tests. Now I get it.'],
+];
+
+function buildLibrary(seed, town, b) {
+  const r = new RNG(hash32(seed, b.door.x, b.door.y, 556));
+  const W = LIB_W, H = LIB_H;
+  const t = new Array(W * H).fill(T.LIBFLOOR);
+  const topic = new Map();
+  const set = (x, y, v, top) => { t[y * W + x] = v; if (top) topic.set(`${x},${y}`, top); };
+  const room = {
+    W, H, lab: false, library: true, big: true, floorT: T.LIBFLOOR, wallT: T.LIBWALL,
+    tiles: t, npcs: [], gift: null,
+    mat: { x: 10, y: H - 1 },
+    tile(x, y) { return x < 0 || y < 0 || x >= W || y >= H ? T.VOID : t[y * W + x]; },
+    key: `${b.door.x},${b.door.y}`,
+    shelfTopic: (x, y) => topic.get(`${x},${y}`) || null,
+  };
+  // the back wall: windows, the fireplace in the middle, the chalkboard
+  for (let x = 0; x < W; x++) set(x, 0, T.LIBWALL);
+  for (const x of [1, 4]) set(x, 0, T.IWINDOW);
+  set(9, 0, T.HEARTH_L); set(10, 0, T.HEARTH_R);
+  for (const x of [14, 15, 16]) set(x, 0, T.CHALK);
+  set(18, 0, T.IWINDOW);
+  // left wing: four rows of bookshelves, one topic each (aisles in between)
+  [['method', 1], ['history', 4], ['biology', 7], ['chemistry', 10]].forEach(([top, y]) => {
+    for (let x = 0; x <= 5; x++) set(x, y, T.SHELF, top);
+  });
+  // the reading corner by the fire
+  for (let y = 1; y <= 5; y++) for (let x = 7; x <= 12; x++) set(x, y, T.CARPET);
+  set(7, 1, T.LAMP); set(12, 1, T.LAMP);
+  set(8, 2, T.ARMCHAIR); set(11, 2, T.ARMCHAIR);
+  set(9, 4, T.TABLE); set(10, 4, T.TABLE);
+  // the classroom: the teacher by the chalkboard, desks for students
+  for (const x of [14, 16, 18]) { set(x, 4, T.TABLE); set(x, 5, T.CHAIR); }
+  set(19, 1, T.SHELF, 'journals'); set(13, 1, T.PLANT);
+  // right wing: physics and mathematics
+  for (let x = 14; x <= 19; x++) { set(x, 8, T.SHELF, 'physics'); set(x, 11, T.SHELF, 'math'); }
+  // the librarian's desk facing the door, with terminals for your profile
+  for (let x = 8; x <= 11; x++) set(x, 9, T.DESK);
+  set(7, 12, T.TERMINAL); set(12, 12, T.TERMINAL);
+  set(7, 9, T.LAMP); set(12, 9, T.LAMP);
+  // plants in the corners
+  for (const [x, y] of [[0, 13], [19, 13], [6, 13], [13, 13], [0, 3], [19, 6]]) set(x, y, T.PLANT);
+  set(room.mat.x, room.mat.y, T.MAT);
+  room.npcs.push({ x: 10, y: 8, pal: LIBRARIAN_PAL, role: 'assessor', fixed: true, dir: 'down' });
+  room.npcs.push({ x: 15, y: 2, pal: TEACHER_PAL, role: 'teacher', fixed: true, dir: 'down' });
+  // a few readers
+  const spots = [[7, 3], [12, 4], [3, 2], [2, 8], [16, 6], [17, 9]];
+  for (let k = 0, n = r.int(2, 3); k < n; k++) {
+    const [x, y] = spots.splice(r.int(0, spots.length - 1), 1)[0];
+    room.npcs.push({ x, y, pal: randomPal(r), role: 'visitor', lines: r.pick(READER_LINES) });
+  }
+  room.thing = (x, y) => {
+    const tile = room.tile(x, y);
+    if (tile === T.TERMINAL) return 'TERMINAL';
+    if (tile === T.DESK) return 'The librarian\'s desk: a stamp, an ink pad and a stack of reading cards.';
+    if (tile === T.SHELF) return 'SHELF';
+    if (tile === T.HEARTH_L || tile === T.HEARTH_R) return r.pick(['The fire crackles. Someone has left a kettle warming on the hearth.', 'The fire crackles. Above the mantel, a motto is carved in the wood: "NULLIUS IN VERBA: take nobody\'s word for it."']);
+    if (tile === T.ARMCHAIR) return 'ARMCHAIR';
+    if (tile === T.LAMP) return 'A reading lamp. Its warm light makes the pages glow.';
+    if (tile === T.CHALK) return 'CHALK';
+    if (tile === T.TABLE) return x >= 14 ? 'A student desk. Someone carved "p < 0.05?" into it.' : 'A low table with a teapot, two cups and an open atlas of species.';
+    if (tile === T.CHAIR) return 'A school chair.';
+    if (tile === T.IWINDOW) return 'Outside, the town goes on with its day. In here, time slows down.';
+    if (tile === T.PLANT) return 'A big leafy plant. Its label reads "Do not water with coffee".';
+    return null;
   };
   return room;
 }

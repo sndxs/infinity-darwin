@@ -48,7 +48,7 @@ const X = (t) => PADL + ((Math.min(t, TMAX) - TMIN) / (TMAX - TMIN)) * (W - PADL
 const LANES = [
   { kind: 'field', name: 'Field & station work' },
   { kind: 'challenge', name: "Darwin's challenges" },
-  { kind: 'test', name: 'Testing station' },
+  { kind: 'test', name: 'Library' },
   { kind: 'variable', name: 'Open-ended tasks' },
   { kind: 'achievement', name: 'Achievements (logged)' },
 ];

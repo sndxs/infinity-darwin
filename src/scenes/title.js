@@ -104,6 +104,6 @@ class CodeScene {
     ui.text('CLASSROOM', 88, 10, { size: 10, align: 'center' });
     ['Type the class code your teacher gave you.', 'Everyone with the same code explores', 'the SAME world and the same species.'].forEach((l, i) => ui.text(l, 88, 28 + i * 9, { size: 5.5, align: 'center', color: MUTED }));
     ui.text('Enter: start   Esc: back', 88, 96, { size: 5.5, align: 'center', color: MUTED });
-    ['Teachers: pick any code (e.g. your class name).', 'Students can EXPORT MY DATA at a Testing Station.'].forEach((l, i) => ui.text(l, 88, 116 + i * 8, { size: 4.6, align: 'center', color: MUTED }));
+    ['Teachers: pick any code (e.g. your class name).', 'Students can EXPORT MY DATA at any town Library.'].forEach((l, i) => ui.text(l, 88, 116 + i * 8, { size: 4.6, align: 'center', color: MUTED }));
   }
 }

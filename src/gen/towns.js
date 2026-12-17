@@ -28,7 +28,7 @@ export function buildTown(seed, node, r) {
   town.buildings = slots.map(([dx, dy], i) => ({
     x: x + dx, y: y + dy, lab: i === lab, door: { x: x + dx + 1, y: y + dy + 2 },
   }));
-  // Every town has every service: field station, TESTING STATION, market,
+  // Every town has every service: field station, LIBRARY, market,
   // railway station and BIOTECH LAB. The rolls that once decided whether a
   // town had them are still drawn, so the layout of older towns is kept.
   const tr = new RNG(hash32(seed, node.rx, node.ry, 313));

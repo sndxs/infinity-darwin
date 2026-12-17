@@ -27,7 +27,7 @@ import { stewardNews } from '../gen/farming.js';
 
 export function openStartMenu(game) {
   const beacon = techFx(game.state).beacon && game.state.lastStation;
-  const keys = ['journal', 'library', 'quests', 'career', 'bag', 'farms', 'map', ...(beacon ? ['return'] : []), 'save', 'feedback'];
+  const keys = ['journal', 'journals', 'quests', 'career', 'bag', 'farms', 'map', ...(beacon ? ['return'] : []), 'save', 'feedback'];
   game.push(new ChoiceScene(game, {
     x: 100, y: 4, w: 72, size: 7, lineH: keys.length > 9 ? 11 : 12,
     options: [...keys.map((k) => k.toUpperCase()), 'EXIT'],
@@ -36,7 +36,7 @@ export function openStartMenu(game) {
       if (opt === 'return') { returnToStation(game); return; }
       if (opt && opt !== 'bag' && opt !== 'save' && opt !== 'feedback') toolUsed(game.state, opt);
       if (opt === 'journal') game.push(new JournalScene(game));
-      else if (opt === 'library') game.push(new LibraryScene(game));
+      else if (opt === 'journals') game.push(new LibraryScene(game));
       else if (opt === 'quests') game.push(new QuestLogScene(game));
       else if (opt === 'career') game.push(new CareerScene(game));
       else if (opt === 'bag') openBag(game);
@@ -275,7 +275,7 @@ export function publishNotes(game, town) {
   if ((st.papers || 0) > (st.papersAtLastIssue || 0)) {
     st.papersAtLastIssue = st.papers;
     const vol = newIssue(st);
-    lines.push(`Your journal subscription arrived: ${getIssue(st.seed, vol).journal}, vol ${vol}. Read it in your LIBRARY.`);
+    lines.push(`Your journal subscription arrived: ${getIssue(st.seed, vol).journal}, vol ${vol}. Read it under JOURNALS in the menu, or at any town LIBRARY.`);
   }
   if (fanfare) audio.sfx('fanfare');
   st.lastStation = { ...town.stationFront };

@@ -167,3 +167,5 @@ puzzles, links to standards (NGSS, PISA 2025, Common Core, Chilean curriculum) a
 ## Titles and flow (2026-12-17)
 
 Titles now come only from this model, and puzzle difficulty follows a flow model instead of distance: see [flujo.md](flujo.md).
+
+The testing stations are now town LIBRARIES (teacher with ZPD lessons, bookshelves, journals, and the librarian who keeps this assessment): see [biblioteca.md](biblioteca.md). Lessons are logged as events and are never scored.

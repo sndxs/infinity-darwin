@@ -1,0 +1,263 @@
+// The library teacher: short lessons chosen for your ZONE OF PROXIMAL
+// DEVELOPMENT (Vygotsky): what you cannot quite do alone yet, but can with a
+// little help. Two sources decide what is "next" for you:
+//   - SKILL lessons follow the ECD student model: a lesson aimed one level
+//     above your current level in a skill is "your next step"; two levels
+//     above is a stretch; further away is not offered yet.
+//   - TOPIC lessons follow your open puzzles: the discipline and behaviour you
+//     are studying now, and features of their difficulty (tie-breakers appear
+//     around challenge 2, genetic variants from challenge 5; see ecd/flow.js).
+// Lessons TEACH; they are not assessment. The check question at the end gives
+// feedback only and is logged as an event, never scored (see docs/biblioteca.md).
+// Lessons never reveal a creature's hidden rule.
+import { summary, LEVELS, CONSTRUCT } from '../ecd/model.js';
+import { speciesById } from '../species.js';
+import { difficultyOf } from '../ecd/flow.js';
+
+const L = (o) => o;
+
+export const LESSONS = [
+  // ---------------------------------------------------------------- skills
+  L({ id: 'hyp_fit', title: 'An idea that fits ALL your notes', cid: 'HYP', lv: 1, book: 'falsify', pages: [
+    'Let us start with something every scientist forgets sometimes.',
+    'Before you pick a hypothesis, read ALL your notes, not only the last one. A good idea has to agree with every case you have seen.',
+    'If an idea fits nine notes and contradicts one, it is wrong, at least near home where creatures follow their rule exactly.',
+    'So: read, cross out the ideas that contradict a note, and keep the ones that are left.',
+  ], check: { q: 'Your idea fits 5 of your 6 notes (near home, no variants). What now?', options: ['Drop it: one note contradicts it', 'Keep it: 5 of 6 is good', 'Ignore the odd note'], a: 0,
+    why: 'Near home every individual follows the rule, so one contradicting note is enough to rule an idea out.' } }),
+  L({ id: 'hyp_timing', title: 'When to commit to an idea', cid: 'HYP', lv: 2, book: 'induction', pages: [
+    'Some researchers pick a hypothesis after a single observation. Others never pick one at all.',
+    'Both are mistakes. One case fits too many ideas; but without an idea, you cannot design a test.',
+    'A good moment is after a few varied observations, when the list of ideas that fit is short.',
+    'Then commit: make it your working hypothesis and start testing it. You can always change it.',
+  ], check: { q: 'When is the best moment to choose a working hypothesis?', options: ['After a few varied notes', 'After the very first note', 'Only when you are certain'], a: 0,
+    why: 'One note fits too many ideas, and certainty only comes from testing: commit after a few varied notes.' } }),
+  L({ id: 'hyp_simple', title: 'Simple first, then add a condition', cid: 'HYP', lv: 3, book: 'induction', pages: [
+    'Harder puzzles have rules with two parts: a main condition, and a second one that decides ties or adds an exception.',
+    'Start with the simplest rule that fits your notes. When a case breaks it, ask: is there a second condition that would explain this case?',
+    'Look at the cases where the main condition gave a TIE. That is where a tie-breaker hides.',
+  ], check: { q: 'Your simple rule fails only on cases where both options tie on the main trait. What is likely?', options: ['A tie-breaker decides those cases', 'The data are wrong', 'Rules never have two parts'], a: 0,
+    why: 'Failures that cluster on ties point to a second condition that breaks the tie.' } }),
+  L({ id: 'exp_novel', title: 'New cases teach more', cid: 'EXP', lv: 1, book: 'variables', pages: [
+    'Here is a question: if you already saw a creature eat seed 6, what do you learn by offering seed 6 again?',
+    'Almost nothing. A new case, one you have not tried, can surprise you. That is where information is.',
+    'Repeating the same case on the same individual does not even count as new evidence.',
+  ], check: { q: 'Which test is most informative?', options: ['A case you have never tried', 'The case that worked last time', 'Any case, it makes no difference'], a: 0,
+    why: 'Information comes from cases whose outcome you cannot already predict for sure.' } }),
+  L({ id: 'exp_control', title: 'One change at a time', cid: 'EXP', lv: 2, book: 'variables', pages: [
+    'When a test has several settings, change only ONE from your last case.',
+    'If you change the colour and the size together and the creature reacts differently, you cannot tell which change mattered.',
+    'Scientists call this controlling variables. It is slower, but every result means something.',
+  ], check: { q: 'Last test: red, size 3. Which next test isolates the effect of size?', options: ['Red, size 5', 'Blue, size 5', 'Blue, size 3'], a: 0,
+    why: 'Only the size changed, so any difference comes from the size.' } }),
+  L({ id: 'exp_range', title: 'Explore the edges', cid: 'EXP', lv: 3, book: 'variables', pages: [
+    'Many rules only show their true shape at the edges: a threshold, a limit, a range with two ends.',
+    'Testing only middle values can make two very different rules look the same.',
+    'Try low, middle and high values. Then narrow in on where the behaviour changes, like a detective closing in.',
+  ], check: { q: 'You suspect a threshold somewhere between 1 and 16. Smart next test?', options: ['The middle, around 8', 'Value 1 again', 'Value 2, then 3, then 4...'], a: 0,
+    why: 'Halving the interval finds a threshold in few tests.' } }),
+  L({ id: 'exp_split', title: 'Tests that split your rivals', cid: 'EXP', lv: 4, book: 'falsify', pages: [
+    'At the research level, every test should earn its place.',
+    'Before testing, list the ideas still alive and what each predicts for the case you are about to try.',
+    'If they all predict the same thing, skip it. Choose the case where they disagree most: whatever happens, some ideas die.',
+  ], check: { q: 'Three ideas left. Case A: all three predict YES. Case B: they predict YES, NO, NO. Which test?', options: ['Case B', 'Case A', 'Either one'], a: 0,
+    why: 'Case B eliminates ideas whatever the result; case A cannot.' } }),
+  L({ id: 'evi_risky', title: 'Try to break your own idea', cid: 'EVI', lv: 1, book: 'falsify', pages: [
+    'Confirmations feel good. But a test your idea was sure to pass proves very little.',
+    'A RISKY test is one where your idea could fail: a case where it predicts something different from the other ideas.',
+    'Peer reviewers know this. They will look for the case you avoided.',
+  ], check: { q: 'What makes a test "risky"?', options: ['Your idea could fail it', 'It is hard to set up', 'It uses rare items'], a: 0,
+    why: 'Risky means the idea sticks its neck out: the result could refute it.' } }),
+  L({ id: 'evi_enough', title: 'When is evidence enough?', cid: 'EVI', lv: 2, book: 'review', pages: [
+    'Bringing a claim to review too early wastes your work; waiting forever wastes your time.',
+    'Ask three questions: Did I confirm it several times? On different individuals? Did at least one test risk refuting it?',
+    'If all three are yes, the claim is ready.',
+  ], check: { q: 'Six confirmations, all on one individual, none risky. Ready for review?', options: ['No', 'Yes', 'Only if the reviewer is kind'], a: 0,
+    why: 'One individual and no risky test: the evidence is thin, however many confirmations.' } }),
+  L({ id: 'evi_critical', title: 'Reading papers critically', cid: 'EVI', lv: 3, book: 'review', pages: [
+    'The journals on the rack contain papers by other researchers. Some are wrong.',
+    'When you read one, ask: how big was the sample? Did they test cases that could break their rule? Does my own data agree?',
+    'You can copy their data into your notes, but their CONCLUSION is a hypothesis for you to test.',
+  ], check: { q: 'A paper claims a rule with n=2 and no risky tests. You should...', options: ['Test it yourself before trusting it', 'Trust it: it is published', 'Ignore all papers'], a: 0,
+    why: 'Published is not the same as true; small samples and safe tests deserve a check.' } }),
+  L({ id: 'samp_inds', title: 'Many individuals, not many repeats', cid: 'SAMP', lv: 1, book: 'sampling', pages: [
+    'One creature is not the whole species. Your claims need confirmations from several individuals.',
+    'Groups of two or three are a gift: you can test each one.',
+    'And a DNA swab from each individual adds to your sample too.',
+  ], check: { q: 'Which sample says more about a species?', options: ['4 individuals, 1 test each', '1 individual, 4 tests', 'They are equal'], a: 0,
+    why: 'Different individuals show the species; repeats on one show one animal.' } }),
+  L({ id: 'samp_sessions', title: 'Come back another day', cid: 'SAMP', lv: 2, book: 'sampling', pages: [
+    'Evidence from one afternoon may hide something: the same group, the same place, the same conditions.',
+    'Confirming an idea across several encounters, in different places, makes it far stronger.',
+  ], check: { q: 'Why confirm across several encounters?', options: ['Different conditions and individuals', 'It is faster', 'Reviewers like long journals'], a: 0,
+    why: 'New encounters bring new individuals and conditions that could break the idea.' } }),
+  L({ id: 'samp_n', title: 'n = 2, 4, 8, 16...', cid: 'SAMP', lv: 3, book: 'sampling', pages: [
+    'A first paper with n=2 is a start. A follow-up with n=8 is far more convincing.',
+    'Bigger samples make it unlikely that a pattern is luck, and they let you see variation within a species.',
+  ], check: { q: 'What does n stand for in a paper?', options: ['The number of individuals studied', 'The number of tests', 'The number of authors'], a: 0,
+    why: 'n is the sample size: how many individuals.' } }),
+  L({ id: 'rev_clue', title: 'A refutation is a clue', cid: 'REV', lv: 1, book: 'falsify', pages: [
+    'When your idea is refuted, do not just pick another idea at random.',
+    'Look at the case that broke it. What was special about it? That case is the most informative note you have.',
+    'The next idea must fit ALL your notes, including the one that just surprised you.',
+  ], check: { q: 'Your idea was refuted. The best next step?', options: ['Find an idea that also fits the surprising case', 'Pick any other idea', 'Retest until it works'], a: 0,
+    why: 'The failed case tells you where the new idea has to differ from the old one.' } }),
+  L({ id: 'rev_speed', title: 'Revise quickly, not rashly', cid: 'REV', lv: 2, book: 'falsify', pages: [
+    'After a refutation, propose a revised idea soon, while the evidence is fresh.',
+    'But do not panic: near far lineages, a single odd case may be a variant, not a refutation.',
+    'Revise when the evidence says so; keep calm when the data are simply noisy.',
+  ], check: { q: 'Near home (no variants), one case breaks your idea. You...', options: ['Revise it now', 'Wait for more failures', 'Keep it anyway'], a: 0,
+    why: 'Without variants, one contradiction is decisive: revise.' } }),
+  L({ id: 'stat_prop', title: 'Variants: think in proportions', cid: 'STAT', lv: 3, minD: 5, book: 'variation', pages: [
+    'In far lineages some individuals carry a genetic variant and break the rule. One odd case is not a refutation anymore.',
+    'Compare ideas by how many cases they fit. A rule that fits 18 of 20 can be right if about 10% are variants.',
+    'But too many misses mean the idea is wrong. The game tells you how many misses the variants can explain.',
+  ], check: { q: 'About 10% are variants. An idea fits 17 of 20 cases; a rival fits 11 of 20. Which is better?', options: ['The first', 'The rival', 'Neither: both have misses'], a: 0,
+    why: 'Judge by fit: 3 misses are compatible with 10% variants; 9 are not.' } }),
+  L({ id: 'stat_dna', title: 'Use DNA to explain odd cases', cid: 'STAT', lv: 4, minD: 5, book: 'genes', pages: [
+    'The strongest move with a noisy sample: explain the odd individuals.',
+    'SAMPLE them. If DNA shows a variant, its notes can be set apart honestly, because you decided why BEFORE checking the fit.',
+    'If a TYPICAL individual breaks your idea, the idea is refuted for good.',
+  ], check: { q: 'An odd individual is typical by DNA. What does its contradiction mean?', options: ['Your idea is refuted', 'Nothing: it is noise', 'The DNA test failed'], a: 0,
+    why: 'Typical individuals follow the true rule, so the contradiction is real.' } }),
+
+  // ---------------------------------------------------------------- topics
+  L({ id: 't_bio_feed', title: 'What do animals eat?', disc: 'Biology', key: 'feed', book: 'selection', pages: [
+    'Animals choose food by many cues: the kind of food, its colour, its size.',
+    'A rule might depend on one cue, or combine two. So vary one cue at a time.',
+    'Remember: colour, size and kind are separate variables.',
+  ], check: { q: 'To test whether colour matters, you should...', options: ['Change only the colour', 'Change colour and size', 'Offer the same food again'], a: 0, why: 'Change only the variable you are testing.' } }),
+  L({ id: 't_bio_hunt', title: 'Is the chase worth it?', disc: 'Biology', key: 'hunt', book: 'foraging', pages: [
+    'Hunters balance the size of the prey against the distance to run.',
+    'Some only care about distance, some only about size, some about both together.',
+    'Hold one fixed while you change the other.',
+  ], check: { q: 'To see if distance matters, you...', options: ['Keep size fixed, change distance', 'Change both at once', 'Only use big prey'], a: 0, why: 'Holding size fixed isolates the effect of distance.' } }),
+  L({ id: 't_bio_court', title: 'Choosing a mate', disc: 'Biology', key: 'court', book: 'sexsel', pages: [
+    'Animals compare suitors by traits: size, brightness, symmetry. Bright colours and symmetry can be honest signals of health.',
+    'Some prefer the biggest; some prefer a middle size, which biologists call stabilising selection.',
+    'Use the decoy to change one trait at a time against the rival.',
+  ], check: { q: 'What is stabilising selection?', options: ['Favouring the middle', 'Favouring the biggest', 'Favouring the brightest'], a: 0, why: 'Stabilising selection favours intermediate values.' } }),
+  L({ id: 't_bio_hab', title: 'Tolerance ranges', disc: 'Biology', key: 'habitat', book: 'tolerance', pages: [
+    'Every species nests only within a range of temperatures.',
+    'To find a range you must find BOTH edges, low and high.',
+    'Some species do the opposite and avoid a middle band. Test both ends and the middle.',
+  ], check: { q: 'To find a tolerance range you need...', options: ['Both its lower and upper edge', 'Only the middle', 'Only the hottest value'], a: 0, why: 'A range is defined by two edges.' } }),
+  L({ id: 't_chem_feed', title: 'Acids, bases and big molecules', disc: 'Chemistry', key: 'feed', book: 'formula', pages: [
+    'Chemical creatures may choose compounds by family (acid, base, salt), by an element they contain (nitrogen?), or by size (number of atoms).',
+    'Read each formula carefully: count the atoms, spot the elements.',
+    'Pick compounds that differ in only one of those properties.',
+  ], check: { q: 'How many atoms are in H2SO4?', options: ['7', '3', '4'], a: 0, why: '2 hydrogen + 1 sulfur + 4 oxygen = 7.' } }),
+  L({ id: 't_chem_hunt', title: 'Brewing: recipes and limits', disc: 'Chemistry', key: 'hunt', book: 'stoich', pages: [
+    'When a creature brews, the bubbles depend on the drops you add, following a recipe.',
+    'Some recipes are straight lines; some stop when an ingredient runs out (a limiting reagent); some only start after the first drops are neutralised.',
+    'Try few drops, a medium amount and many drops, and watch the shape.',
+  ], check: { q: 'More drops stop making more bubbles after a point. This suggests...', options: ['A limiting reagent', 'A straight-line recipe', 'Nothing at all'], a: 0, why: 'A levelling-off means something ran out.' } }),
+  L({ id: 't_chem_hab', title: 'The pH scale', disc: 'Chemistry', key: 'habitat', book: 'ph', pages: [
+    'pH 7 is neutral; lower is acidic, higher is basic.',
+    'Creatures that soak in pools tolerate a band of pH, or avoid one.',
+    'Test acidic, neutral and basic pools before narrowing down.',
+  ], check: { q: 'Which is the most acidic?', options: ['pH 2', 'pH 7', 'pH 12'], a: 0, why: 'Lower pH means more acidic.' } }),
+  L({ id: 't_chem_court', title: 'Scents: chains and groups', disc: 'Chemistry', key: 'court', book: 'groups', pages: [
+    'A scent molecule has a carbon chain (C1 to C5), a functional group (-OH, -COOH, -CHO...) and a strength.',
+    'Short chains evaporate fast; long chains linger.',
+    'Change the chain, the group or the strength, one at a time.',
+  ], check: { q: 'Which smell lasts longer?', options: ['A C5 chain', 'A C1 chain', 'They last the same'], a: 0, why: 'Longer chains evaporate more slowly.' } }),
+  L({ id: 't_phys_feed', title: 'Colour versus brightness', disc: 'Physics', key: 'feed', book: 'light', pages: [
+    'Light has a colour (its frequency) and a brightness.',
+    'Higher frequency, towards violet, carries more energy per photon. Brightness is how many photons.',
+    'Vary them separately to see which one the creature cares about.',
+  ], check: { q: 'Which light has more energy per photon?', options: ['Violet', 'Red', 'They are equal'], a: 0, why: 'Higher frequency, more energy per photon.' } }),
+  L({ id: 't_phys_hunt', title: 'Bounces: a share or a fixed loss?', disc: 'Physics', key: 'hunt', book: 'bounce', pages: [
+    'A bouncer may keep a fraction of its drop height, or lose a fixed amount each time.',
+    'For small drops the two can look alike. For big drops they differ a lot.',
+    'So try a small drop AND a big drop.',
+  ], check: { q: 'Bounces 2 from a drop of 4. Which test best tells a share from a fixed loss?', options: ['A drop of 16', 'A drop of 4 again', 'A drop of 3'], a: 0, why: 'A big drop separates "half" (8) from "lose 2" (14).' } }),
+  L({ id: 't_phys_hab', title: 'Floating and density', disc: 'Physics', key: 'habitat', book: 'density', pages: [
+    'Objects float in liquids denser than themselves and sink in lighter ones.',
+    'Water is about 1.00 g/mL. A creature\'s body density decides where it floats.',
+    'Find the threshold by halving the interval.',
+  ], check: { q: 'A body of 1.10 g/mL in a liquid of 1.05 g/mL will...', options: ['Sink', 'Float', 'Hover'], a: 0, why: 'The liquid is lighter than the body, so it sinks.' } }),
+  L({ id: 't_phys_court', title: 'Pitch, loudness, resonance', disc: 'Physics', key: 'court', book: 'waves', pages: [
+    'A call has a frequency (pitch) and an amplitude (loudness).',
+    'Some creatures respond to calls near their own natural frequency: resonance.',
+    'Hold loudness fixed while you change pitch, and the other way round.',
+  ], check: { q: 'Which property is loudness?', options: ['Amplitude', 'Frequency', 'Wavelength'], a: 0, why: 'Amplitude is the size of the wave: loudness.' } }),
+  L({ id: 't_math_feed', title: 'Number families', disc: 'Math', key: 'feed', book: 'special', pages: [
+    'Number creatures pick numbers by family: multiples, primes, squares, triangular numbers...',
+    'Many numbers belong to several families. 6 is even, a multiple of 3 and triangular!',
+    'Choose numbers that belong to one family but not the other.',
+  ], check: { q: 'Which number is triangular but not even?', options: ['15', '6', '10'], a: 0, why: '1, 3, 6, 10, 15: 15 is triangular and odd.' } }),
+  L({ id: 't_math_hunt', title: 'Patterns that grow', disc: 'Math', key: 'hunt', book: 'sequences', pages: [
+    'A tower can grow by adding the same each day (arithmetic), doubling (geometric), or adding the last two days (Fibonacci).',
+    'The first two or three days can fit several patterns.',
+    'Look at day 5 or day 6 before deciding.',
+  ], check: { q: 'Day 1: 1, day 2: 2, day 3: 4... what could day 4 be?', options: ['8 or 7, check it!', 'Only 8', 'Only 6'], a: 0, why: 'Doubling gives 8; adding 1, 2, 3 gives 7. Observe more days.' } }),
+  L({ id: 't_math_hab', title: 'Groups and remainders', disc: 'Math', key: 'habitat', book: 'divis', pages: [
+    'Flocking birds may join flocks that split evenly into groups, or that leave a remainder.',
+    'Try sizes that separate the ideas: multiples of 2 that are not multiples of 4, and so on.',
+  ], check: { q: '14 birds in groups of 4 leaves...', options: ['2', '0', '4'], a: 0, why: '3 groups of 4 = 12, so 2 are left over.' } }),
+  L({ id: 't_math_court', title: 'Comparing dances', disc: 'Math', key: 'court', book: 'induction', pages: [
+    'A dance is three numbers. Creatures may compare their total, their product, their symmetry or their pattern.',
+    'Two dances can have the same total but different products: 2-2-2 and 1-2-3 both total 6, but their products are 8 and 6.',
+    'Design rival dances that tie on one feature and differ on another.',
+  ], check: { q: '2-2-2 versus 1-2-3: what is equal?', options: ['The total', 'The product', 'Nothing'], a: 0, why: 'Both total 6; the products are 8 and 6.' } }),
+  L({ id: 't_ties', title: 'Rules with tie-breakers', minD: 2, book: 'induction', pages: [
+    'Your current puzzles are getting richer: some rules have a tie-breaker.',
+    'To see a tie-breaker, build cases where the main condition gives a tie. Only then does the second condition decide.',
+  ], check: { q: 'Where does a tie-breaker show itself?', options: ['In cases that tie on the main condition', 'In any case', 'Only in big samples'], a: 0, why: 'Otherwise the main condition decides and the tie-breaker never acts.' } }),
+];
+
+export const lessonById = (id) => LESSONS.find((l) => l.id === id);
+
+export function learnState(st) {
+  st.learn ||= { done: {}, books: {}, last: null };
+  return st.learn;
+}
+
+// The puzzles the player is working on now: open behaviours with notes.
+function openPuzzles(st) {
+  const out = [];
+  for (const [id, e] of Object.entries(st.journal || {})) {
+    const sp = speciesById(st.seed, id);
+    for (const [key, rec] of Object.entries(e.beh || {})) {
+      if (rec.status === 'done' || !(rec.obs?.length)) continue;
+      out.push({ sp, key, d: difficultyOf(sp), recent: e.seen || 0 });
+    }
+  }
+  return out;
+}
+
+// Lessons in the zone of proximal development, best first, with the reason.
+export function zpdLessons(st, n = 3) {
+  const S = learnState(st);
+  const open = openPuzzles(st);
+  const maxD = open.reduce((m, p) => Math.max(m, p.d), 0);
+  const scored = [];
+  for (const l of LESSONS) {
+    if (l.minD && maxD < l.minD) continue;
+    let score = 0, why = '';
+    if (l.cid) {
+      const s = summary(st, l.cid), cur = s.n < 3 ? 0 : s.level, gap = l.lv - cur;
+      if (gap > 2) continue;
+      score = gap === 1 ? 3 : gap === 2 ? 1.2 : 0.3;
+      why = gap === 1 ? `Your next step in ${CONSTRUCT[l.cid].short} (now ${LEVELS[cur]}).` : gap === 2 ? `A stretch for your ${CONSTRUCT[l.cid].short} skill.` : `A review: you already work at this level.`;
+    }
+    if (l.disc) {
+      const here = open.filter((p) => p.sp.disc === l.disc && p.key === l.key);
+      if (!here.length) continue;
+      score = Math.max(score, 2.6 + Math.min(1, here.length * 0.2));
+      why = `You are studying ${here.slice(0, 2).map((p) => p.sp.name).join(' and ')} right now.`;
+    } else if (l.minD) {
+      score = Math.max(score, 2.4);
+      why = 'Your puzzles have reached this kind of rule.';
+    }
+    if (S.done[l.id]) { score *= 0.15; why = `Seen before. ${why}`; }
+    scored.push({ l, score, why });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  // always keep one place for what you are studying right now (if anything)
+  const out = scored.slice(0, n);
+  const topic = scored.find((x) => !x.l.cid && !S.done[x.l.id]);
+  if (topic && !out.includes(topic)) { out[n - 1] = topic; out.sort((a, b) => b.score - a.score); }
+  return out;
+}

@@ -14,13 +14,16 @@ export const T = {
   // v3 Oceana biomes: tundra, swamp, jungle, savanna, volcanic, and the sea floor
   SNOW: 50, PINE: 51, SNOWBUSH: 52, ICE: 53, MUD: 54, REEDS: 55, PALM: 56, JUNGLE: 57,
   ASH: 58, BASALT: 59, DRYGRASS: 60, SEAFLOOR: 61, KELP: 62, CORAL: 63, REEFROCK: 64, DOCK: 65,
+  // the library: a big, cozy reading room
+  HEARTH_L: 66, HEARTH_R: 67, ARMCHAIR: 68, LAMP: 69, CARPET: 70, CHALK: 71, LIBFLOOR: 72, LIBWALL: 73, DESK: 74,
 };
-export const TILE_COUNT = 66;
+export const TILE_COUNT = 75;
 
 const SOLID = new Set([T.TREE, T.WATER, T.ROCK, T.ROOF, T.ROOF_LAB, T.WALL, T.DOOR, T.WINDOW, T.SIGN,
   T.IWALL, T.IWINDOW, T.SHELF, T.BED, T.TABLE, T.PLANT, T.STOVE, T.COUNTER, T.SEQUENCER, T.TANK,
   T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER, T.CACTUS, T.ROOF_BIO, T.WORKBENCH,
-  T.PINE, T.PALM, T.BASALT, T.CORAL, T.REEFROCK]);
+  T.PINE, T.PALM, T.BASALT, T.CORAL, T.REEFROCK,
+  T.HEARTH_L, T.HEARTH_R, T.ARMCHAIR, T.LAMP, T.CHALK, T.LIBWALL, T.DESK]);
 export const isSolid = (t) => SOLID.has(t);
 
 export const C = {
@@ -447,6 +450,105 @@ Object.assign(DRAW, {
     if (box(x, y, 7, 0, 10, 1)) return C.ink;
     return null;
   }),
+});
+
+
+// ---------------------------------------------------------------- library
+const LIB = {
+  wall: '#355a46', wallD: '#2c4c3b', trim: '#d9a874', panel: '#8a5a34', panelD: '#6e4422',
+  plank: '#9a6a44', plankA: '#946440', plankD: '#86593a', seam: '#6a4630',
+  stone: '#b0a69a', stoneD: '#857b70', stoneL: '#d4cbbf', soot: '#2a2220',
+  velvet: '#a83a3a', velvetL: '#d05a4a', velvetD: '#742626',
+  shade: '#f8e08a', shadeD: '#e0b44a', glow: '#fff4c0', brass: '#b8903a',
+  carpet: '#8a3442', carpetD: '#742a38', carpetL: '#c8906a', carpetG: '#3a6a5a',
+  board: '#2f5a44', chalk: '#e4ecd8',
+};
+const libWall = (x, y) => {
+  if (y < 10) return x % 4 === 0 ? LIB.wallD : LIB.wall;
+  if (y === 10) return LIB.trim;
+  return x % 8 === 0 || y === 15 ? LIB.panelD : LIB.panel;
+};
+const libFloor = (x, y) => {
+  // long, muted floorboards: 4-pixel rows, few joints, faint grain
+  const row = Math.floor(y / 4);
+  if (y % 4 === 3) return LIB.seam;
+  if (row % 3 === 1 && x === (row * 5) % 16) return LIB.seam;
+  if (y % 4 === 1 && rand01(33, x >> 2, row) < 0.35) return LIB.plankD; // grain
+  return row % 2 ? LIB.plank : LIB.plankA;
+};
+function hearth(side) {
+  // two tiles: a stone fireplace with a mantel and a crackling fire
+  return (x, y, f) => {
+    const gx = side ? x + 16 : x;               // x over the 32-pixel fireplace
+    if (gx < 2 || gx > 29) return libWall(x, y);
+    if (y <= 2) return y === 0 ? LIB.panelD : LIB.trim;          // mantel
+    if (gx < 7 || gx > 24 || y < 6) {                              // stone surround
+      const bx = Math.floor((gx + (Math.floor(y / 3) % 2) * 2) / 4);
+      return y % 3 === 2 || (gx + (Math.floor(y / 3) % 2) * 2) % 4 === 0 ? LIB.stoneD : rand01(41, bx, Math.floor(y / 3)) < 0.3 ? LIB.stoneL : LIB.stone;
+    }
+    // the opening and the fire
+    const cx = 15.5, h = 15 - y, w = Math.abs(gx - cx);
+    if (y >= 14) return w < 7 ? (((gx + y) % 3) ? '#5a3a20' : '#3a2412') : LIB.soot; // logs
+    const flick = f ? 1 : 0;
+    const tongue = 7 - w * 0.6 + Math.sin(gx * 1.7 + flick * 2) * 1.5;
+    if (h < tongue - 3) return '#f8d838';
+    if (h < tongue - 1) return '#f08030';
+    if (h < tongue) return '#d04020';
+    return LIB.soot;
+  };
+}
+Object.assign(DRAW, {
+  [T.LIBWALL]: libWall,
+  [T.LIBFLOOR]: libFloor,
+  [T.HEARTH_L]: hearth(0),
+  [T.HEARTH_R]: hearth(1),
+  [T.CARPET]: (x, y) => {
+    const a = (x + y) % 8, b = (x - y + 16) % 8;
+    if (a === 0 || b === 0) return LIB.carpetL;
+    if ((a === 4 && b === 4)) return LIB.carpetG;
+    return (Math.floor(x / 4) + Math.floor(y / 4)) % 2 ? LIB.carpet : LIB.carpetD;
+  },
+  [T.ARMCHAIR]: (x, y) => {
+    if (y >= 14 && (x === 3 || x === 12)) return C.woodD;                     // legs
+    if (box(x, y, 1, 6, 14, 13)) {                                             // arms and seat
+      if (edge(x, y, 1, 6, 14, 13)) return C.ink;
+      if (x <= 3 || x >= 12) return y === 7 ? LIB.velvetL : LIB.velvet;
+      return y <= 8 ? LIB.velvetD : y === 9 ? LIB.velvetL : LIB.velvet;
+    }
+    if (box(x, y, 3, 1, 12, 6)) {                                              // back
+      if (edge(x, y, 3, 1, 12, 6)) return C.ink;
+      return (x === 6 || x === 9) && y === 3 ? LIB.brass : y === 2 ? LIB.velvetL : LIB.velvet;
+    }
+    return null;
+  },
+  [T.LAMP]: (x, y, f) => {
+    if (box(x, y, 3, 1, 12, 6)) {                                              // shade
+      const inset = Math.floor((6 - y) / 2);
+      if (x < 3 + inset || x > 12 - inset) return null;
+      if (y === 1 || y === 6 || x === 3 + inset || x === 12 - inset) return C.ink;
+      return y >= 5 ? LIB.shadeD : LIB.shade;
+    }
+    if (y === 7 && box(x, y, 5, 7, 10, 7)) return f ? LIB.glow : LIB.shade;    // warm light
+    if (box(x, y, 7, 7, 8, 13)) return x === 7 ? LIB.brass : C.woodD;           // pole
+    if (box(x, y, 4, 14, 11, 15)) return y === 14 ? LIB.brass : C.ink;          // base
+    return null;
+  },
+  [T.DESK]: (x, y) => {
+    // the librarian's wooden desk, with a little brass lamp-free top and panels
+    if (y < 3) return null;
+    if (y === 3) return C.ink;
+    if (y <= 5) return y === 4 ? C.woodL : C.wood;
+    if (y === 6 || y === 15) return C.ink;
+    return x % 8 === 0 ? C.ink : (y === 7 ? LIB.panelD : x % 8 === 4 && y === 10 ? LIB.brass : LIB.panel);
+  },
+  [T.CHALK]: (x, y) => {
+    if (!box(x, y, 0, 2, 15, 12)) return libWall(x, y);
+    if (y === 2 || y === 12) return C.woodD;
+    if (y === 11) return C.woodL; // chalk ledge
+    // a few chalk marks: an arrow, a formula, a little graph (seamless across 3 tiles)
+    const marks = (y === 4 && x % 7 < 4) || (y === 6 && (x * 5) % 9 < 3) || (y === 8 && x % 5 === 1) || (x % 11 === 3 && y > 4 && y < 9);
+    return marks ? LIB.chalk : LIB.board;
+  },
 });
 
 // Tileset canvas: column = tile id, row = animation frame (0 or 1).

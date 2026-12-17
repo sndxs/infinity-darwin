@@ -6,7 +6,7 @@
 // (a threat to the claim). Everything else is plain text.
 
 export const ASSESSMENT_ARGUMENT = {
-  title: 'VALIDITY OF THE TESTING STATIONS',
+  title: 'VALIDITY OF THE LIBRARY ASSESSMENT',
   intro: 'An argument-based case (Kane) for how the scores in MY PROFILE may be interpreted and used.',
   sections: [
     { name: 'CLAIM', lines: [
@@ -94,7 +94,7 @@ export const SYSTEM_ARGUMENT = {
       '# Requirements the classroom places on the game',
       '+ Short, resumable sessions (auto-save, 15-20 minute arcs).',
       '+ A CLASSROOM code so a whole class shares the same world and can compare notes.',
-      '+ Teacher-readable evidence: EXPORT MY DATA from any Testing Station.',
+      '+ Teacher-readable evidence: EXPORT MY DATA from any town Library.',
       '+ Privacy by default: local storage only.',
       '+ Low-stakes framing of every score.',
       '? Teacher guide and debrief questions, curriculum mapping, Spanish translation.',

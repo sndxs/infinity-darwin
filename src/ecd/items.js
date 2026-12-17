@@ -1,4 +1,4 @@
-// Task model for the Testing Station: short diagnostic items, generated
+// Task model for the Library (librarian's desk): short diagnostic items, generated
 // procedurally, each built to elicit evidence about one construct.
 // An item is { construct, prompt, options[], answer, explain }.
 import { RNG } from '../rng.js';
@@ -176,7 +176,7 @@ function itemEVO(r, seed) {
 
 // Game understanding.
 const GAME_Q = [
-  ['Where are your hypotheses peer reviewed?', 'At a Field Station (teal roof)', ['At any house', 'In the tall grass', 'At the Testing Station only'], 'Field stations sequence DNA and run peer review.'],
+  ['Where are your hypotheses peer reviewed?', 'At a Field Station (teal roof)', ['At any house', 'In the tall grass', 'At the Library only'], 'Field stations sequence DNA and run peer review.'],
   ['What does BAIT do in an encounter?', 'Gives the specimen +3 patience', ['Rules out a wrong hypothesis', 'Collects a DNA sample', 'Reveals the hidden rule'], 'BAIT buys time; a LENS rules out a wrong idea.'],
   ['When is a hypothesis ready for peer review?', 'After enough confirmed predictions from 2+ individuals', ['As soon as you propose it', 'After one confirmation', 'When the specimen falls asleep'], 'You need several confirmations, from at least two individuals.'],
   ['Which observations count as evidence for your hypothesis?', 'Only those made AFTER you proposed it', ['All your notes, old and new', 'Only the first one', 'Only DNA samples'], 'Evidence must be a prediction that could have failed.'],
