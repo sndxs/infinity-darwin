@@ -178,6 +178,8 @@ async function encounter() {
   };
   const intro = await waitMenu();
   say(`ENCOUNTER ${e.sp.name} (${e.key}) · intro ${intro}`);
+  // S.quick (recorded tours): an encounter on the road is not the point, step away
+  if (S.quick) { await goMenu(5); let s = 0; while ((top() === e || top().pages) && s++ < 80) { if (top().pages || e.mode === 'msg') await press('a', 50, 150); else await sleep(80); } return; }
   for (let turn = 0; turn < 16 && top() === e && !S.stopped; turn++) {
     const rec = e.rec;
     if (rec.status !== 'open' || e.patience <= 0) break;

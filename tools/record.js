@@ -14,6 +14,7 @@
 import * as A from './autopilot.js';
 import { PROFS } from '../src/gen/professions.js';
 import { T } from '../src/tiles.js';
+import { HAB_TILE } from '../src/scenes/overworld.js';
 
 const g = () => window.game;
 const H = A.H;
@@ -105,6 +106,8 @@ export async function stop(name) {
 }
 
 // ---------------------------------------------------------------- tour helpers
+// Play an encounter in full (on the road the tours just step away: A.state.quick).
+async function full(f) { A.state.quick = false; try { await f(); } finally { A.state.quick = true; } }
 const sleep = (ms) => H.sleep(ms);
 const ow = () => H.ow();
 // Hold a caption long enough to read (in real seconds of video).
@@ -164,7 +167,10 @@ async function goTo(town, bd, label) {
   const o = ow(), p = o.player, at = (x, y) => x === bd.door.x && y === bd.door.y + 1;
   for (let k = 0; k < 30 && !at(p.x, p.y); k++) {
     if (H.top() !== o) { await read(o, choose('LEAVE', 'BACK', 'NO')); continue; }
-    const r = H.bfs(p, at, (x, y) => o.world.tile(x, y) === T.WATER || o.blocked(x, y, p), 60000);
+    // around wild habitats when there is a way (encounters on the road are not the point)
+    const wild = (x, y) => o.world.tile(x, y) === T.WATER || o.blocked(x, y, p);
+    const r = H.bfs(p, at, (x, y) => wild(x, y) || (!!HAB_TILE[o.world.tile(x, y)] && !(x === bd.door.x && y === bd.door.y + 1)), 60000) || H.bfs(p, at, wild, 60000);
+    if (!r && o.npcs.some((n) => n.x === bd.door.x && n.y === bd.door.y + 1)) { await sleep(800); continue; } // someone in the doorway: wait
     if (!r) { await H.travelTo(bd.door.x, bd.door.y + 2, label); break; }
     for (const [x, y] of r) if (!(await H.step(o, x, y))) break;
   }
@@ -253,7 +259,7 @@ TOURS.cs = { seed: 5252, async run() {
   await read(o, null, 1600);
   if (H.top()?.constructor?.name === 'EncounterScene') {
     caption('Observamos su regla, proponemos una idea y la ponemos a prueba, como con cualquier criatura.', '10 · estudiarlo');
-    await H.encounter();
+    await full(() => H.encounter());
   }
   await read(o, choose('LEAVE', 'BACK'));
   await say('Con 3 papers sobre vida digital (nivel 3 del gremio) se pueden escribir SCRIPTS: programas que hacen experimentos por ti (BAG > SCRIPT).\nFin del recorrido.', 7, 'fin');
@@ -378,7 +384,8 @@ async function useNearest(tiles, done = () => false) {
   for (let k = 0; k < 6; k++) {
     if (H.top() !== o) { await read(o, choose('LEAVE', 'BACK', 'NO')); continue; }
     if (!target(p.x, p.y)) {
-      const r = H.bfs(p, (x, y) => !!target(x, y), (x, y) => W.tile(x, y) === T.WATER || o.blocked(x, y, p), 20000);
+      const wild = (x, y) => W.tile(x, y) === T.WATER || o.blocked(x, y, p);
+      const r = H.bfs(p, (x, y) => !!target(x, y), (x, y) => wild(x, y) || !!HAB_TILE[W.tile(x, y)], 20000) || H.bfs(p, (x, y) => !!target(x, y), wild, 20000);
       if (!r) return false;
       for (const [x, y] of r) if (!(await H.step(o, x, y))) break;
       continue;
@@ -439,7 +446,7 @@ async function tryUntilEncounter(tiles, n, text) {
     tried.add(`${p.x + d[0]},${p.y + d[1]}`);
     for (let w = 0; w < 20 && !H.top()?.pages && !isEnc(); w++) await sleep(60);
     if (H.top()?.pages && !isEnc()) { await pages(1600); }
-    if (isEnc()) { caption(text, 'el poder nuevo'); await H.encounter(); return true; }
+    if (isEnc()) { caption(text, 'el poder nuevo'); await full(() => H.encounter()); return true; }
   }
   return false;
 }
@@ -502,16 +509,179 @@ TOURS.micro = guildTour('micro', { seed: 39, title: 'GREMIO DE MICROBIOLOGÍA', 
   power: 'Con un hisopo puedes muestrear agua, barro o mar, y mirar la muestra al MICROSCOPIO en la panadería.',
   end: 'Los microbios se ven al microscopio de la panadería: cada muestra puede traer uno nuevo.' });
 
+// Swim out to open water at least `far` tiles from any shore, then snorkel.
+async function snorkelFar(st, far = 28) {
+  const { coastDistance } = await import('../src/gen/geo.js');
+  const o = ow(), p = o.player;
+  let best = null;
+  for (let r = 10; r < 400 && !best; r += 6) for (let a = 0; a < 32 && !best; a++) {
+    const x = Math.round(p.x + Math.cos(a / 32 * Math.PI * 2) * r), y = Math.round(p.y + Math.sin(a / 32 * Math.PI * 2) * r);
+    if (coastDistance(st.seed, x, y) < -far - 6) best = { x, y };
+  }
+  if (!best) return false;
+  // a margin past the line: the deep starts at 25 tiles from the shore
+  await H.travelTo(best.x, best.y, 'open sea', (x, y) => coastDistance(st.seed, x, y) < -far - 3);
+  await read(o, null, 1200);
+  await H.press('a', 60, 500);
+  await read(o, choose('SNORKEL'), 1500);
+  for (let k = 0; k < 30 && H.top()?.constructor?.name !== 'UnderwaterScene'; k++) await sleep(100);
+  return H.top()?.constructor?.name === 'UnderwaterScene';
+}
+// Swim around under water (arrows) until cond() or out of air.
+async function dive(cond, steps = 30) {
+  const u = H.top(), dirs = ['left', 'down', 'right', 'up'];
+  for (let k = 0; k < steps && H.top() === u && !cond(); k++) {
+    await H.press(dirs[Math.floor(k / 4) % 4], 140, 120);
+    for (let w = 0; w < 20 && u.player.moving; w++) await sleep(20);
+  }
+}
+
+TOURS.marine = guildTour('marine', { seed: 286, title: 'GREMIO DE BIOLOGÍA MARINA', shop: 'un cobertizo de botes (BOATHOUSE)',
+  clue: 'Una carta náutica en la pared. Lejos de toda costa alguien dibujó un círculo negro: "EL AZUL DE ABAJO. BRILLAN."',
+  riddle: 'El barquero: "Lo viste, ¿verdad? La mayoría pasa de largo."',
+  task: 'Prueba de campo: nadar mar adentro, a MÁS DE 25 casillas de cualquier costa, y bucear (A mientras nadas: SNORKEL).',
+  async field(st, gs) {
+    caption('Nadando mar adentro, lejos de toda costa…', '4 · prueba de campo');
+    if (!(await snorkelFar(st))) return;
+    caption('Bajo el agua. El aire se acaba con cada paso: hay que mirar rápido.', '4 · prueba de campo');
+    await dive(() => gs().deep || H.top()?.pages, 30);
+    caption('El agua pasa de azul a negro… y algo brilla allá abajo.', '4 · prueba de campo');
+    await pages(2000);
+    await H.press('b', 60, 600);
+    await read(ow(), null, 1200);
+  },
+  oath: 'NO, FILM IT', oathText: 'Juramento: ¿subirías una de las criaturas que brillan para el acuario del pueblo? Elegimos NO, FILMARLA.',
+  power: 'Mar adentro, buceando, puedes encontrar VIDA DE LAS PROFUNDIDADES.',
+  async after(st) {
+    await say('Volvemos al mar profundo a buscarla.', 3.5, 'el poder nuevo');
+    for (let t = 0; t < 5 && !isEnc(); t++) {
+      if (!(await snorkelFar(st))) break;
+      await dive(() => isEnc() || H.top()?.pages, 60);
+      if (H.top()?.pages) await pages(1500);
+      if (isEnc()) { caption('Una criatura de las profundidades: brilla para cazar, comunicarse o esconderse. ¿Cuál es su regla?', 'el poder nuevo'); await full(() => H.encounter()); break; }
+      if (H.top()?.constructor?.name === 'UnderwaterScene') await H.press('b', 60, 600);
+      await read(ow(), null, 1000);
+    }
+  },
+  end: 'Bajo el agua el aire es limitado: cada paso cuenta.' });
+
+// ---- driving an encounter by hand (the vet tour)
+async function encWait(e, perMsg = 1300) {
+  for (let n = 0; n < 80 && H.top() === e && e.mode !== 'menu'; n++) {
+    if (e.mode === 'msg') { await new Promise((r) => setTimeout(r, perMsg)); await H.press('a', 50, 150); } else await sleep(60);
+  }
+  while (H.top() !== e && H.top()?.pages) await pages(perMsg);
+}
+async function encMenu(e, idx) {
+  let s = 0;
+  while (e.menuIdx !== idx && s++ < 8) {
+    const r = Math.floor(e.menuIdx / 2), c = e.menuIdx % 2, tr = Math.floor(idx / 2), tc = idx % 2;
+    await H.press(r < tr ? 'down' : r > tr ? 'up' : c !== tc ? 'right' : 'down', 40, 160);
+  }
+  await new Promise((r) => setTimeout(r, 400));
+  await H.press('a', 60, 300);
+}
+async function encLeave(e) {
+  if (H.top() === e) { await encWait(e, 400); await encMenu(e, 5); }
+  for (let s = 0; s < 80 && (H.top() === e || H.top()?.pages); s++) { if (H.top()?.pages || e.mode === 'msg') await H.press('a', 50, 150); else await sleep(80); }
+}
+const MED_FOR = { flu: 'fluTonic', parasites: 'dewormer', injury: 'splint', blight: 'fungicide' };
+
+TOURS.vet = guildTour('vet', { seed: 172, title: 'GREMIO DE VETERINARIA', shop: 'un refugio de animales (ANIMAL SHELTER)',
+  clue: 'En una canasta, un animalito tose, estornuda y duerme todo el día. No ha tocado su agua.',
+  riddle: 'El cuidador: "Tose, estornuda y solo duerme. ¿Qué crees que tiene?" Respuesta: GRIPE (FLU).',
+  right: 'FLU',
+  task: 'Prueba de campo: CURAR a DOS criaturas enfermas en estado salvaje. Primero EXAMINAR (síntomas → diagnóstico), después la medicina correcta.',
+  async field(st, gs) {
+    const M = await import('../src/gen/medicine.js');
+    const o = ow(), p = o.player, cured = () => (st.medicine?.cured || 0) - (gs().base?.cured || 0);
+    // 1. a region where many animals are sick
+    let zone = null;
+    for (let r = 0; r < 6 && !zone; r++) for (let dx = -r; dx <= r && !zone; dx++) for (let dy = -r; dy <= r && !zone; dy++) {
+      const rx = Math.floor(p.x / 64) + dx, ry = Math.floor(p.y / 64) + dy;
+      if (M.outbreakAt(st.seed, rx * 64, ry * 64)) zone = { x: rx * 64 + 32, y: ry * 64 + 32 };
+    }
+    caption('Los animales enfermos son raros… salvo en zonas de BROTE, donde enferman muchos de lo mismo. Vamos a buscar una.', '4 · prueba de campo');
+    if (!zone) throw new Error('no outbreak nearby');
+    await H.travelTo(zone.x, zone.y, 'outbreak', (x, y) => !!M.outbreakAt(st.seed, x, y) && !!HAB_TILE[o.world.tile(x, y)]);
+    let disease = null, bought = false;
+    for (let k = 0; k < 60 && cured() < 2; k++) {
+      // walk in wild habitat until something turns up
+      if (!isEnc()) {
+        caption(cured() ? `Curados: ${cured()} de 2. Buscamos otro animal enfermo…` : 'Caminamos por el pasto: los animales aparecen al azar.', '4 · prueba de campo');
+        await wander(() => isEnc() || (H.top() !== o && !H.top()?.pages), 40);
+        if (!isEnc()) { if (H.top() !== o) await read(o, choose('LEAVE', 'BACK', 'NO')); continue; }
+      }
+      const e = H.top();
+      await encWait(e, 900);
+      const sick = e.group.some((i) => i.sick);
+      if (!sick) { caption('Este está sano: seguimos buscando.', '4 · prueba de campo'); await encLeave(e); continue; }
+      caption('¡Uno está enfermo! BAG > EXAMINE muestra un síntoma nuevo cada vez; el diagnóstico se estrecha hasta quedar uno.', '4 · diagnosticar');
+      for (let x = 0; x < 6 && e.sickOne() && M.diagnoses(e.sickOne().symptoms).length > 1; x++) {
+        await encMenu(e, 4); await pick('EXAMINE'); await encWait(e, 1500);
+      }
+      const ind = e.sickOne();
+      if (!ind) { await encLeave(e); continue; }
+      disease = ind.sick;
+      const med = MED_FOR[disease], have = (st.items?.[med] || 0) > 0;
+      if (!have) {
+        caption(`Diagnóstico: ${M.DISEASES[disease].name}. No tenemos la medicina: la compramos en la FARMACIA del mercado más cercano.`, '5 · la medicina');
+        await new Promise((r) => setTimeout(r, 4500));
+        await encLeave(e);
+        if (bought) break;
+        // nearest town with a market
+        let best = null;
+        for (let rx = -4; rx <= 4; rx++) for (let ry = -4; ry <= 4; ry++) {
+          const t = o.world.node(Math.floor(p.x / 64) + rx, Math.floor(p.y / 64) + ry)?.town, b = t?.buildings?.find((b) => b.shop);
+          if (b) { const d = Math.hypot(t.x - p.x, t.y - p.y); if (!best || d < best.d) best = { t, b, d }; }
+        }
+        const back = { x: p.x, y: p.y };
+        const shop = await goTo(best.t, best.b, 'market');
+        await H.talk(shop, 'clerk'); await pages();
+        await pick('PHARMACY');
+        await pages(1800);
+        for (let w = 0; w < 30 && !H.top()?.items; w++) await sleep(100);
+        caption(`La farmacia: cada medicina dice qué enfermedad cura y sus síntomas. Compramos dos de la que cura ${M.DISEASES[disease].name}.`, '5 · la medicina');
+        const L = H.top(), j = L.items.findIndex((it) => it?.id === med);
+        for (let n = 0; n < 2; n++) {
+          let s2 = 0; while (L.cursor !== j && s2++ < 20) await H.press(L.cursor < j ? 'down' : 'up', 40, 140);
+          await new Promise((r) => setTimeout(r, 1500));
+          await H.press('a', 60, 500);
+          const L2 = H.top(); if (L2?.items) Object.assign(L, { cursor: L2.cursor });
+        }
+        bought = true;
+        await read(shop, choose('BACK', 'BYE'));
+        await H.leave(shop);
+        caption(`Con la medicina, de vuelta a la zona del brote.`, '5 · la medicina');
+        await H.travelTo(back.x, back.y, 'outbreak');
+        continue;
+      }
+      caption(`Diagnóstico seguro: ${M.DISEASES[disease].name}. BAG > TREAT con la medicina que la cura.`, '6 · curar');
+      await encMenu(e, 4); await pick('TREAT');
+      const R2 = (await import('../src/gen/techdata.js')).RECIPES.find((r) => r.id === med);
+      await pick(R2.name.slice(0, 5));
+      await encWait(e, 1600);
+      await encLeave(e);
+    }
+    caption(`Curados: ${cured()} de 2.`, '4 · prueba de campo');
+    await new Promise((r) => setTimeout(r, 2500));
+  },
+  oath: 'A FEW FIRST', oathText: 'Juramento: un granjero quiere probar una medicina nueva en todo su rebaño a la vez. Aconsejamos POCOS PRIMERO, Y OBSERVAR.',
+  power: 'En el refugio se abre la SALA: llegan criaturas enfermas y estudias los PARÁSITOS que viven en ellas.',
+  end: 'Diagnosticar antes de tratar: cada síntoma descarta enfermedades.' });
+
 // Run one tour from a new game, recorded.
 export async function tour(id, { speed = 2, bitrate = 450000 } = {}) {
   const T0 = TOURS[id];
   if (!T0) throw new Error(`no tour for ${id}`);
   A.state.stopped = false;
+  A.state.quick = true;
   await A.newGame(T0.seed);
   for (let i = 0; i < 10 && g().scenes.length > 1; i++) g().pop();
   start({ speed, bitrate });
   let err = null;
   try { await T0.run(); } catch (e) { err = e.message; console.error(e); }
+  A.state.quick = false;
   const out = await stop(`guild-${id}.webm`);
   return { ...out, err, log: A.state.log.slice(-8) };
 }

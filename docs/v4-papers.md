@@ -51,6 +51,7 @@ solo del modelo ECD.
 | 32 | Wolfram 1983 (autómatas celulares); Cook 2004 (regla 110 universal); Papert 1980 (programar para pensar); Wing 2006 (pensamiento computacional); divulgación responsable de fallas (ISO/IEC 29147); idea del usuario | **Gremio de computación, "ver el código".** La iniciación es un homenaje propio a la de Neo: una pantalla que te llama por tu nombre, un glitch (el mundo repite algo dos veces) y la elección entre la pastilla azul y la roja. Después, con la tecla C, el mapa se ve como los números de los que está hecho; la TERMINAL abre el código fuente real del juego; LEER SU CÓDIGO muestra la función del puzzle sin revelar la regla oculta. La VIDA DIGITAL (autómatas celulares) vive en el código. Desde el nivel 3 se escriben SCRIPTS en JavaScript que hacen experimentos dentro de un encuentro. | `code.js` (nuevo), `guild.js`, `guilds.js`, `professions.js`, `interiors.js`, `species.js`, `sprites.js`, `encounter.js`, `overworld.js`, `input.js`, `farming.js`, `materials.js`, `guilds.html` |
 | 33 | Revisión lógica del código desde cero (4 revisores); Wald 1945 (pruebas secuenciales) para el conteo de fallos | **Corrección de ~45 inconsistencias lógicas** (informe en `docs/revision-logica.md`): el microbiólogo vuelve a nadar; los logros que solo pueden salir bien ya no suben niveles; las variantes se cuentan por individuo (la hipótesis correcta se refutaba 11–14 %, ahora 1–2 %; las falsas caen más); MILK y CELL ya no dan resultados imposibles; misión de replicar, scripts, honestidad en fondos, ADN de ramas, mascotas, pueblos por coordenadas, saber local por especie, acertijos con su propia habilidad, nombres de especie sin repetir, Homo sapiens, materiales con uso, textos y ECD.md al día | `noise.js`, `encounter.js`, `guild.js`, `menu.js`, `model.js`, `community.js`, `stories.js`, `quests.js`, `code.js`, `species.js`, `materials.js`, `techdata.js`, `farming.js`, `pet.js`, `officer.js`, `grants.js`, `journal.js`, `tree.js`, `atlas.js`, `pathspage.js`, `flow.js`, `save.js`, `ECD.md` |
 | 34 | Idea del usuario; Israel 1998 (investigación participativa) | **De mascota a AMIGO, y el espíritu del pueblo.** Las personas nunca se tienen como mascota: un pueblo aliado puede acompañarte con su ESPÍRITU, una lucecita que escucha, recuerda y aprende (sin comida ni juegos). Se queda mientras el pueblo confíe en ti. Los autómatas celulares siguen pudiendo ser amigos | `pet.js`, `community.js`, `guild.js`, `overworld.js`, `surprises.js`, `story.js`, `guilds.html` |
+| 35 | Pedido del usuario (videos); observaciones de juego del usuario | **Videos de los gremios y tres arreglos.** Grabadora de desarrollo (`tools/record.js`, 2x, subtítulos) con un recorrido por gremio desde una partida nueva. Los edificios de gremio ahora muestran su letrero de tienda. Máximo 3 comportamientos por especie, y los no vistos salen primero. La visión de código deja ver el mundo en verde con los números encima. El mar profundo (a más de 25 casillas de la costa) se ve más oscuro | `render.js`, `tools/record.js`, `tools/autopilot.js`, `server.js`, `overworld.js`, `behaviours.js`, `encounter.js`, `code.js` |
 
 ---
 
@@ -1284,3 +1285,31 @@ sus propios textos: aparecen en tu computador de campo y vuelven "al código" al
 - Probé el menú del espíritu (con capturas) y su dibujo en el mapa.
 - Probé las notas que deja en un encuentro, y que se va cuando la confianza llega a cero.
 - Un amigo autómata funciona sin la opción de comer.
+
+
+## Ciclo 35. Videos de los gremios y tres arreglos
+
+**La grabadora** (`tools/record.js`, solo para desarrollo, como el autopiloto):
+- Acelera el juego al doble y escribe subtítulos en español sobre la imagen.
+- Graba el canvas a `.webm`, sin sonido. El servidor local lo guarda en `videos/`, que no se sube a git.
+- Hay un recorrido (`R.tour(id)`) por gremio. Cada uno parte de una partida nueva y muestra cómo un jugador
+  descubre y activa el gremio: el letrero del pueblo, la pista, el acertijo, la prueba de campo, el
+  juramento y el poder nuevo.
+- En los viajes el bot sale rápido de los encuentros del camino y prefiere rutas sin pasto alto.
+
+**Tres arreglos, por lo que vio el usuario al jugar:**
+- **Edificios de gremio.** Eran casas sin letrero, así que no se encontraban. Ahora muestran el nombre
+  de su tienda (REPAIRS, TEAHOUSE, INN…), igual que MARKET o LIBRARY. El gremio sigue siendo secreto:
+  el letrero dice solo la tienda.
+- **Comportamientos.** Una especie podía tener hasta 8 y en cada encuentro se elegía uno al azar, así
+  que algunos casi nunca salían. Ahora hay máximo 3 (2 en los linajes más jóvenes): alimentación más
+  dos elegidos de forma fija por especie. En los encuentros, los que no has visto salen primero.
+- **Visión de código.** Antes mostraba solo números. Ahora el mundo sigue visible, teñido de verde,
+  con los números encima.
+- **Mar profundo.** El mar se oscurece al alejarse de la costa, y desde las 25 casillas (donde los
+  biólogos marinos buscan vida profunda) se ve claramente más oscuro.
+
+**Videos grabados** (todos desde una partida nueva, a 2x): computación 3:25, antropología 4:03,
+entomología 2:07, geología 2:16, botánica 2:33, medicina 1:30, microbiología 2:49, biología marina
+3:07 y veterinaria 5:01. Revisé fotogramas de cada uno: subtítulos legibles, cada paso del gremio
+cumplido y la criatura del gremio al final (en marina no aparece siempre: es al azar).
