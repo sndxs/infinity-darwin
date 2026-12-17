@@ -10,7 +10,7 @@ import { speciesById } from '../species.js';
 import { behaviourFor, behaviourRecord } from '../behaviours.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 import { SHELVES, allBooks, bookById } from '../gen/knowledge.js';
-import { zpdLessons, learnState, LESSONS } from '../gen/lessons.js';
+import { zpdLessons, learnState, LESSONS, reviewDue, recordReview } from '../gen/lessons.js';
 import { SHELF_TOPICS } from '../gen/interiors.js';
 import { ReaderScene } from './reader.js';
 import { ChoiceScene } from './dialog.js';
@@ -200,8 +200,9 @@ export function openTeacher(game, town) {
   const first = !S.met;
   S.met = 1;
   const menu = () => {
-    const picks = zpdLessons(st, 3);
-    const opts = [...picks.map((p) => p.l.title), 'WHAT I LEARNED', 'BYE'];
+    const reviews = reviewDue(st, 1).map((l) => ({ l, review: true, why: `A quick question about something you learned ${ago(st, l)}. Remembering it again is what makes it stick.` }));
+    const picks = [...reviews, ...zpdLessons(st, 3 - reviews.length)];
+    const opts = [...picks.map((p) => (p.review ? `REVIEW: ${p.l.title}` : p.l.title)), 'WHAT I LEARNED', 'BYE'];
     game.push(new ChoiceScene(game, {
       x: 4, y: 4, w: 168, size: 5.5, lineH: 11,
       options: opts,
@@ -212,7 +213,7 @@ export function openTeacher(game, town) {
         ui.wrap(txt, 156, 5).slice(0, 3).forEach((l, k) => ui.text(l, 10, h + 11 + k * 7, { size: 5, color: p ? '#2e7a4a' : MUTED }));
       },
       onSelect: (i) => {
-        if (picks[i]) teach(game, picks[i].l, menu);
+        if (picks[i]) teach(game, picks[i].l, menu, !!picks[i].review);
         else if (i === picks.length) learned(game, menu);
       },
     }));
@@ -226,7 +227,13 @@ export function openTeacher(game, town) {
   else game.say(['Hello again! Here is what I think would help you most right now.'], menu);
 }
 
-function teach(game, l, back) {
+function ago(st, l) {
+  const d = learnState(st).done[l.id];
+  const min = Math.max(1, Math.round(((st.playTime || 0) - (d?.t || 0)) / 60));
+  return min >= 90 ? `${Math.round(min / 60)} hours ago` : `${min} minutes ago`;
+}
+
+function teach(game, l, back, review = false) {
   const st = game.state, S = learnState(st);
   const r = new RNG((Math.random() * 4294967296) >>> 0);
   const order = l.check.options.map((o, k) => k);
@@ -236,24 +243,27 @@ function teach(game, l, back) {
     options: order.map((k) => l.check.options[k]),
     drawExtra: (ui) => {
       ui.box(4, 4, 168, 44);
-      ui.text('QUICK CHECK', 10, 8, { size: 5, color: BLUE });
+      ui.text(review ? 'REVIEW: DO YOU STILL REMEMBER?' : 'QUICK CHECK', 10, 8, { size: 5, color: BLUE });
       ui.wrap(l.check.q, 156, 5.5).slice(0, 4).forEach((t, k) => ui.text(t, 10, 17 + k * 7.5, { size: 5.5 }));
     },
     onSelect: (i) => {
       const ok = order[i] === l.check.a;
       // teaching, not assessment: logged as an event, never scored
-      S.done[l.id] = { ok: ok ? 1 : 0, t: Math.round(st.playTime || 0) };
-      logEvent(st, `Lesson "${l.title}": check ${ok ? 'right' : 'missed'}`);
+      if (review) recordReview(st, l, ok);
+      else S.done[l.id] = { ok: ok ? 1 : 0, t: Math.round(st.playTime || 0), box: 0 };
+      logEvent(st, `${review ? 'Review' : 'Lesson'} "${l.title}": check ${ok ? 'right' : 'missed'}`);
       audio.sfx(ok ? 'confirm' : 'blip');
       const b = l.book && bookById(l.book);
       game.say([
-        ok ? 'Exactly right!' : `Not quite. The answer is: ${l.check.options[l.check.a]}.`,
+        ok ? (review ? 'You remembered! I will ask again in a while, a little later each time.' : 'Exactly right!') : `Not quite. The answer is: ${l.check.options[l.check.a]}.`,
         l.check.why,
+        ...(review && !ok ? ['No problem: forgetting is normal. I will ask you again soon, and it will stick a little better each time.'] : []),
         ...(b ? [`If you want more, read "${b.title}" on the ${shelfName(SHELF_OF[b.id]).toLowerCase()} shelf.`] : []),
       ], back);
     },
   }));
-  game.say([`${l.title.toUpperCase()}`, ...l.pages, 'Let me check it made sense. No pressure: this is not a test.'], ask);
+  if (review) game.say([`Let's see if you remember "${l.title}". Try to recall it before you look at the options.`], ask);
+  else game.say([`${l.title.toUpperCase()}`, ...l.pages, 'Let me check it made sense. No pressure: this is not a test.'], ask);
 }
 
 function learned(game, back) {
@@ -288,6 +298,8 @@ export function restInArmchair(game) {
 
 export function readChalkboard(game) {
   const st = game.state;
+  const rv = reviewDue(st, 1)[0];
+  if (rv) { game.say(['The chalkboard. In the corner, a reminder:', `"REVIEW TODAY: ${rv.title}"`, 'Ask the teacher: remembering it again makes it stick.']); return; }
   const p = zpdLessons(st, 1)[0];
   game.say(p
     ? ['The chalkboard. Today\'s lesson, in Teacher Amara\'s neat handwriting:', `"${p.l.title}"`, 'Talk to the teacher to take it.']

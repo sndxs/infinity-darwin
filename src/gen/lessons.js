@@ -261,3 +261,36 @@ export function zpdLessons(st, n = 3) {
   if (topic && !out.includes(topic)) { out[n - 1] = topic; out.sort((a, b) => b.score - a.score); }
   return out;
 }
+
+// ---------------------------------------------------------------- spaced review
+// Practice testing + distributed practice (Dunlosky et al., 2013): the two
+// "high utility" techniques. A lesson's quick check comes back later, as a
+// retrieval question first (no pages), with feedback. Intervals grow after each
+// right answer (Leitner boxes: 15, 45, 120, 300 minutes of play); a miss puts it
+// back in the first box, like a flashcard to the back of the stack. Reviews mix
+// topics (interleaving). Logged, never scored.
+export const REVIEW_MIN = [15, 45, 120, 300];
+export function reviewDue(st, n = 1) {
+  const S = learnState(st), now = (st.playTime || 0) / 60;
+  const due = [];
+  for (const [id, d] of Object.entries(S.done || {})) {
+    const l = lessonById(id);
+    if (!l || (d.box || 0) >= REVIEW_MIN.length) continue;
+    const at = (d.t || 0) / 60 + REVIEW_MIN[d.box || 0];
+    if (now >= at) due.push({ l, late: now - at });
+  }
+  // the most overdue first, but never two from the same family in a row
+  due.sort((a, b) => b.late - a.late);
+  const fam = (l) => l.cid || l.disc || l.id.split('_')[1];
+  const out = [];
+  for (const x of due) if (out.length < n && !out.some((y) => fam(y.l) === fam(x.l)) && fam(x.l) !== S.lastReview) out.push(x);
+  if (!out.length && due.length) out.push(due[0]);
+  return out.map((x) => x.l);
+}
+export function recordReview(st, l, ok) {
+  const S = learnState(st), d = S.done[l.id] ||= {};
+  d.box = ok ? (d.box || 0) + 1 : 0;
+  d.t = Math.round(st.playTime || 0);
+  d.reviews = (d.reviews || 0) + 1;
+  S.lastReview = l.cid || l.disc || l.id.split('_')[1];
+}

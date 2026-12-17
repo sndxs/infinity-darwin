@@ -84,3 +84,72 @@ con el concepto clave (riesgo = las ideas rivales predicen distinto).
 
 **Prueba:** forcé el estado en el navegador; la pregunta, las opciones y la
 retroalimentación se muestran bien.
+
+---
+
+## Ciclo 3. Repaso espaciado con práctica de recuperación
+
+**Paper:** Dunlosky, Rawson, Marsh, Nathan & Willingham (2013). *Improving
+Students' Learning With Effective Learning Techniques.* Psychological Science
+in the Public Interest 14(1). (Leída la versión de *American Educator*, 2013,
+"Strengthening the Student Toolbox".)
+
+**Qué dice:** de 10 técnicas, solo dos tienen "alta utilidad": **práctica de
+prueba** (recuperar de memoria, con retroalimentación, hasta acertar al menos
+una vez y volver a acertar otro día) y **práctica distribuida** (repartir en
+sesiones; la masiva da fluidez engañosa y se olvida). La **intercalación**
+(mezclar tipos de problemas) es prometedora: en un estudio, 3 veces mejor en el
+test diferido. Releer y subrayar tienen baja utilidad.
+
+**Análisis:** las lecciones de la profesora se daban una vez y nunca volvían:
+justo el patrón "masivo" que se olvida. Encaja bien un repaso espaciado. El
+recuerdo libre sería mejor que el reconocimiento, pero escribir en el juego es
+lento; se pide **recordar antes de ver las opciones** y luego elegir.
+
+**Implementado:**
+- Cada lección tomada entra en "cajas" (Leitner): vuelve como **REVIEW** a los
+  15, 45, 120 y 300 minutos de juego. Acierto → la próxima vez más tarde; error →
+  vuelve a la primera caja ("como una tarjeta al fondo del mazo").
+- El repaso va primero (sin páginas): "Try to recall it before you look at the
+  options". Retroalimentación con la explicación; si falla, "forgetting is
+  normal".
+- Intercalación: el repaso evita repetir la misma familia que el anterior.
+- La pizarra avisa "REVIEW TODAY: ...".
+- No puntúa (solo registro). Código: `reviewDue`, `recordReview` en
+  `src/gen/lessons.js`; `teach(..., review)` en `src/scenes/library.js`.
+
+**Prueba:** con tiempos de juego simulados, el menú mostró `REVIEW: An idea
+that fits ALL your notes` ("you learned 43 minutes ago"); al acertar pasó a la
+caja 1.
+
+---
+
+## Ciclo 4. Guía de indagación que se desvanece
+
+**Paper:** Lazonder & Harmsen (2016). *Meta-analysis of inquiry-based learning:
+Effects of guidance.* Review of Educational Research 86(3). (Leído el resumen
+del Clearing House Unterricht, TU München, con las tablas de efectos.)
+
+**Qué dice:** 72 estudios (5 a 22 años). La guía mejora las actividades de
+indagación (d = 0.66), el éxito al hacerlas (d = 0.71) y el aprendizaje
+(d = 0.50). Tipos, de menos a más específico: restricciones de proceso,
+**informes de estado** (progreso), **indicaciones** (recordar un paso),
+heurísticas (paso + cómo), andamios, explicaciones. Las diferencias entre tipos
+no son significativas: lo clave es que haya guía adecuada, no necesariamente
+la más específica.
+
+**Análisis:** en el encuentro el novato ve "What will you do?" y seis acciones,
+sin un mapa del ciclo. Un informe de estado + indicación cabe en ese recuadro.
+Para no hacer la guía permanente (y no regalar la evaluación), se desvanece con
+el nivel ECD de la disciplina. No cambia ninguna regla de evidencia.
+
+**Implementado:**
+- Nivel 0 (Novice) en la disciplina: el recuadro muestra el ciclo
+  `1 OBSERVE · 2 IDEA · 3 TEST · 4 REVIEW`, con el paso actual resaltado, los
+  hechos marcados, y una pista breve ("TEST where rivals disagree", "TEST
+  another individual"...).
+- Nivel 1: solo los pasos. Nivel 2 o más: "What will you do?" como antes.
+- Código: `guideStep()` y `drawGuide()` en `src/scenes/encounter.js`.
+
+**Prueba:** encuentro de química de un jugador nuevo: aparece `> 1 OBSERVE` y
+"OBSERVE: 3+ notes first" (captura revisada).

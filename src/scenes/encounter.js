@@ -891,8 +891,8 @@ export class EncounterScene {
       this.lines.forEach((l, k) => { ui.text(l.slice(0, Math.max(0, rem)), 8, 101 + k * 12); rem -= l.length; });
     } else if (this.mode === 'menu' || this.mode === 'react') {
       ui.box(0, 96, 176, 48);
-      ui.text('What will', 8, 104, { size: 7 });
-      ui.text('you do?', 8, 116, { size: 7 });
+      if (this.degree <= 1 && !this.plant) this.drawGuide(ui);
+      else { ui.text('What will', 8, 104, { size: 7 }); ui.text('you do?', 8, 116, { size: 7 }); }
       ui.box(66, 96, 110, 48);
       MENU.forEach((m, i) => {
         const x = 80 + (i & 1) * 46, y = 103 + (i >> 1) * 12;
@@ -914,6 +914,28 @@ export class EncounterScene {
       ui.text('B: back', 168, 116, { size: 6, align: 'right' });
       ui.text('costs 1 patience', 168, 128, { size: 5, align: 'right', color: MUTED });
     } else if (theory) this.drawTheory(ui);
+  }
+
+  // Status overview + heuristic (Lazonder & Harmsen 2016: guidance in inquiry
+  // learning, d = 0.50 on outcomes; support matched to the learner). Novices see
+  // the inquiry cycle with the current step and a short "what next"; at the next
+  // level only the steps; from then on the plain prompt (the scaffold fades).
+  guideStep() {
+    const { rec } = this;
+    if (rec.status === 'claim' || rec.status === 'done') return [3, rec.status === 'claim' ? 'Take it to a FIELD STATION' : 'Add individuals: bigger n'];
+    if (!rec.hyp) return rec.obs.length < 3 ? [0, 'OBSERVE: 3+ notes first'] : [1, 'HYPOTHESIS: pick one that fits ALL notes'];
+    if (!(rec.risky >= 1)) return [2, 'TEST where rivals disagree'];
+    if (rec.inds.length < this.indsNeeded) return [2, 'TEST another individual'];
+    return [2, 'TEST: more confirmations'];
+  }
+  drawGuide(ui) {
+    const [cur, hint] = this.guideStep();
+    ['OBSERVE', 'IDEA', 'TEST', 'REVIEW'].forEach((s, k) => {
+      const y = 100 + k * 7.5;
+      const color = k === cur ? '#2e7a4a' : k < cur ? MUTED : '#b8b0a0';
+      ui.text(`${k < cur ? '+' : k === cur ? '>' : ' '} ${k + 1} ${s}`, 6, y, { size: 5, color });
+    });
+    if (this.degree <= 0) ui.wrap(hint, 58, 4).slice(0, 2).forEach((l, k) => ui.text(l, 6, 131 + k * 5, { size: 4, color: '#2e7a4a' }));
   }
 
   drawCreatures(ui) {
