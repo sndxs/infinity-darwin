@@ -8,8 +8,9 @@
 //              light always works" turns up as a rival.
 //   BOUNCING   drop height -> bounce height: restitution (a fixed fraction),
 //              a fixed energy loss, perfectly elastic. Never higher than the drop.
-//   FLOATING   liquid density -> floats or sinks: it floats when the liquid
-//              is at least as dense as its body.
+//   FLOATING   liquid density and a load of pebbles -> floats or sinks: it
+//              floats when the liquid is at least as dense as its body,
+//              and each pebble makes the body denser. Rival: heavy things sink.
 //   COURTSHIP  calls of two suitors: frequency (resonance with its own),
 //              amplitude, tempo.
 import { RNG } from '../rng.js';
@@ -158,47 +159,73 @@ const hunt = {
 };
 
 // ---------------------------------------------------------------- FLOATING (density)
-const DENS_MAX = 12;
+// Weight is not density (Smith, Carey & Wiser 1985): children think heavy
+// things sink. Here the creature can carry pebbles: each one makes its body
+// denser (same volume, more mass), so it needs a denser liquid to float. The
+// rival "heavy things sink, whatever the liquid" fits some notes; the risky
+// test is a heavy load in very dense brine.
+const DENS_MAX = 12, LOAD_MAX = 3, PEBBLE = 2; // a pebble adds 2 steps (0.04 g/mL)
 const dens = (v) => (1 + (v - 1) * 0.02).toFixed(2); // fresh water 1.00 to brine 1.22 g/mL
+const pebbles = (l) => (l === 0 ? 'no pebbles' : l === 1 ? '1 pebble' : `${l} pebbles`);
+function floats(rule, i) {
+  const l = i.l || 0;
+  switch (rule.k) {
+    case 'float': return i.v >= rule.v + PEBBLE * l;
+    case 'hover': return i.v >= rule.lo + PEBBLE * l && i.v <= rule.hi + PEBBLE * l;
+    case 'sinkWrong': return i.v <= rule.v; // "denser liquid pulls it down"
+    case 'weight': return l <= rule.w; // "heavy things sink", whatever the liquid
+    case 'liquid': return i.v >= rule.v; // "only the liquid matters", the load changes nothing
+    default: return false;
+  }
+}
 const habitat = {
   key: 'habitat',
-  pv: PUZZLE_VERSION,
+  pv: 3,
   max: DENS_MAX,
   label: () => 'FLOATING',
   verb: () => 'looking for water to float in',
   makeRule(r, sp, tier) {
-    if (tier >= 2 && r.next() < 0.35) { const v = r.int(3, 10); return { k: 'hover', lo: v - 1, hi: v + 1 }; }
-    return { k: 'float', v: r.int(tier === 0 ? 3 : 2, tier === 0 ? 9 : 11) };
+    if (tier >= 2 && r.next() < 0.35) { const v = r.int(2, 6); return { k: 'hover', lo: v - 1, hi: v + 1 }; }
+    return { k: 'float', v: r.int(tier === 0 ? 2 : 1, tier === 0 ? 6 : 8) };
   },
-  // "heavy liquid pulls it down": floats only in LIGHTER liquid (wrong way round)
+  // rivals that fit the notes but break the idea of density
   wrongRule(r, sp, known) {
-    for (let t = 0; t < 10; t++) {
-      const rule = { k: 'sinkWrong', v: r.int(2, 11), wrong: 1 };
-      if (known.every((o) => habitat.outcome(rule, o.i) === o.o)) return rule;
+    for (let t = 0; t < 16; t++) {
+      const k = r.pick(['weight', 'weight', 'liquid', 'sinkWrong']);
+      const rule = k === 'weight' ? { k, w: r.int(0, 2), wrong: 1 } : { k, v: r.int(2, 11), wrong: 1 };
+      if (known.every((o) => floats(rule, o.i) === o.o)) return rule;
     }
     return null;
   },
-  outcome: (rule, i) => (rule.k === 'float' ? i.v >= rule.v : rule.k === 'hover' ? i.v >= rule.lo && i.v <= rule.hi : i.v <= rule.v),
-  sig: (rule) => Array.from({ length: DENS_MAX }, (_, v) => (habitat.outcome(rule, { v: v + 1 }) ? 1 : 0)).join(''),
-  inputs: () => Array.from({ length: DENS_MAX }, (_, v) => ({ v: v + 1 })),
-  randomInput: (r) => ({ v: r.int(1, DENS_MAX) }),
-  initInput: () => ({ v: 1 }),
-  rows: () => [{ label: 'DENSITY', get: (i) => dens(i.v), step: (i, d) => { i.v = ((i.v - 1 + d + DENS_MAX) % DENS_MAX) + 1; } }],
+  outcome: floats,
+  sig: (rule) => habitat.inputs().map((i) => (floats(rule, i) ? 1 : 0)).join(''),
+  inputs: () => Array.from({ length: (LOAD_MAX + 1) * DENS_MAX }, (_, k) => ({ v: (k % DENS_MAX) + 1, l: Math.floor(k / DENS_MAX) })),
+  randomInput: (r) => ({ v: r.int(1, DENS_MAX), l: r.int(0, LOAD_MAX) }),
+  initInput: () => ({ v: 1, l: 0 }),
+  rows: () => [
+    { label: 'DENSITY', get: (i) => dens(i.v), step: (i, d) => { i.v = ((i.v - 1 + d + DENS_MAX) % DENS_MAX) + 1; } },
+    { label: 'PEBBLES', get: (i) => String(i.l || 0), step: (i, d) => { i.l = ((i.l || 0) + d + LOAD_MAX + 1) % (LOAD_MAX + 1); } },
+  ],
   ruleText(sp, rule) {
-    if (rule.k === 'float') return `Body ${dens(rule.v)} g/mL: floats in liquids at least that dense, sinks in lighter ones`;
-    if (rule.k === 'hover') return `Hovers (neither floats up nor sinks) only between ${dens(rule.lo)} and ${dens(rule.hi)} g/mL`;
+    const per = 'each pebble it carries makes it 0.04 g/mL denser';
+    if (rule.k === 'float') return `Body ${dens(rule.v)} g/mL: floats in liquid at least as dense as its body; ${per}`;
+    if (rule.k === 'hover') return `Hovers only in liquid ${dens(rule.lo)}-${dens(rule.hi)} g/mL; ${per}`;
+    if (rule.k === 'weight') return rule.w === 0 ? 'Floats only when it carries nothing: heavy things sink, whatever the liquid' : `Floats only with ${rule.w} pebble${rule.w > 1 ? 's' : ''} or fewer: heavy things sink, whatever the liquid`;
+    if (rule.k === 'liquid') return `Floats in liquid of ${dens(rule.v)} g/mL or more; the pebbles change nothing`;
     return `Floats only in liquids lighter than ${dens(rule.v + 1)} g/mL (denser liquid pulls it down)`;
   },
-  obsText: (sp, o) => [`${dens(o.i.v)} g/mL`, o.o ? 'FLOATS' : 'SINKS', o.o],
+  obsText: (sp, o) => [`${dens(o.i.v)} g/mL, ${o.i.l || 0} peb`, o.o ? 'FLOATS' : 'SINKS', o.o],
   outText: (sp, o) => (o.o ? 'FLOATS' : 'SINKS'),
-  narrate: (sp, o) => `The pond here is ${o.i.v === 1 ? 'fresh water' : 'salty'} (${dens(o.i.v)} g/mL). It ${o.o ? 'floats happily' : 'sinks and climbs out'}.`,
-  testNarrate: (sp, o) => `You stir salt in until the water is ${dens(o.i.v)} g/mL. ${sp.name} ${o.o ? 'floats happily!' : 'sinks and climbs out.'}`,
-  testHint: () => 'A: adjust',
+  narrate: (sp, o) => `The pond here is ${o.i.v === 1 ? 'fresh water' : 'salty'} (${dens(o.i.v)} g/mL), and it carries ${pebbles(o.i.l || 0)} in its pouch. It ${o.o ? 'floats happily' : 'sinks and climbs out'}.`,
+  testNarrate: (sp, o) => `You make the water ${dens(o.i.v)} g/mL and give it ${pebbles(o.i.l || 0)} to carry. ${sp.name} ${o.o ? 'floats happily!' : 'sinks and climbs out.'}`,
+  testHint: () => 'A: try it',
   draw(g, sp, i) {
     g.fillStyle = '#d8d0c0';
     g.fillRect(122, 66, 46, 14);
     g.fillStyle = `hsl(200,60%,${78 - i.v * 3}%)`;
     g.fillRect(123, 67, 44, 12);
+    g.fillStyle = '#7a7468';
+    for (let k = 0; k < (i.l || 0); k++) g.fillRect(126 + k * 5, 62, 3, 3);
   },
 };
 

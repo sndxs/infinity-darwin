@@ -31,6 +31,7 @@ solo del modelo ECD.
 | 12 | Schwartz & Bransford 1998, casos contrastados | La primera vez en cada puzzle que dos observaciones difieren en UNA sola variable y el resultado cambia: "CONTRAST: ... differ ONLY in food ... So food matters here. Does your idea say why?" Máx. 4 por partida, hasta grado 2. | `encounter.js` |
 | 13 | Zimmerman & Kitsantas 1997; Bandura & Schunk 1981, metas cercanas de proceso | Nueva opción **MY GOAL** con Amara: eliges una meta de proceso (2 tests arriesgados, cambiar una sola cosa 3 veces, 4 casos nuevos, revisar tras un fallo). El progreso se ve en los encuentros ("YOUR GOAL: 2/4"). Tras 2 metas cumplidas se desbloquea una meta de resultado (paper aceptado). | `goals.js`, `library.js`, `encounter.js`, `menu.js` |
 | 14 | Mayer 2009, coherencia (carga cognitiva) | Auditoría con autopiloto: ~1,6 mensajes de ayuda v4 por encuentro, aceptable. Se quitó una redundancia: si tu predicción no coincidía con tu propia idea salían "Careful" y "SURPRISE" juntos; ahora sale solo "Careful". | `encounter.js` |
+| 15 | Smith, Carey & Wiser 1985, peso vs densidad | **Puzzle de física FLOTAR**: nueva variable PEBBLES (piedras que carga). Cada piedra hace su cuerpo más denso, así que flotar depende de la densidad, no del peso. La idea rival "lo pesado se hunde" aparece y se refuta con una carga pesada en salmuera densa. Arreglado: la etiqueta bajo el tanque mostraba el índice crudo. | `physics.js`, `encounter.js` |
 
 ---
 
@@ -525,3 +526,47 @@ exactamente un mensaje de predicción. El autopiloto corrió sin errores.
 
 **Para el futuro:** si se añaden más ayudas al encuentro, repetir esta medición
 y mantener ~2 o menos por encuentro.
+
+---
+
+## Desde el ciclo 15: los puzzles mismos
+
+El usuario pidió centrar las mejoras en los **puzzles** y en que sean más
+representativos de cada ciencia, leyendo papers del contenido. Cada puzzle ya
+se apoya en un concepto real (ver `docs/puzles-por-disciplina.md`). El criterio
+ahora: buscar qué idea **central** del campo falta en cada puzzle, y qué
+**concepción errónea documentada** podría aparecer como hipótesis rival
+(`wrongRule`), de modo que razonar como experto ayude a descartarla.
+
+## Ciclo 15. Física: flotar depende de la densidad, no del peso
+
+**Paper:** Smith, Carey & Wiser (1985). *On differentiation: A case study of
+the development of the concepts of size, weight, and density.* Cognition 21.
+
+**Qué dice:** siguieron a 78 niños de 3 a 9 años. En los pequeños, el
+concepto de peso es "lo que se siente pesado" y la densidad no existe; solo
+hacia los 8-9 años peso y densidad se separan. De ahí viene la idea, muy
+estudiada después, de que "lo pesado se hunde".
+
+**Análisis:** el puzzle FLOTAR tenía una sola variable (la densidad del
+líquido), así que la confusión peso/densidad nunca podía aparecer ni
+refutarse. Para que la densidad sea una **razón** entre dos cosas hace falta
+cambiar la masa del cuerpo sin cambiar su volumen.
+
+**Implementado** (`src/disciplines/physics.js`, `habitat.pv = 3`):
+- Nueva fila **PEBBLES** (0-3 piedras en su bolsa). Cada piedra sube la
+  densidad del cuerpo 0,04 g/mL: flota si el líquido ≥ cuerpo + piedras.
+- Rivales erróneos nuevos: **"heavy things sink, whatever the liquid"** (solo
+  importa la carga) y **"the pebbles change nothing"** (solo importa el
+  líquido). La prueba arriesgada: mucha carga en salmuera densa, o poca carga
+  en agua dulce.
+- La narración y el dibujo muestran las piedras.
+- Las notas abiertas de flotar de partidas anteriores se reinician (por `pv`);
+  los resultados publicados se conservan.
+- Arreglado de paso: bajo el tanque se veía "DENSITY 9" (índice crudo); ahora
+  usa el formato de la fila ("DENSITY 1.16") en todos los puzzles de hábitat.
+
+**Prueba:** 8 especies de física con hábitat. En 160 conjuntos de candidatas
+aparecieron los rivales "heavy things sink" (74), "pebbles change nothing"
+(60) y el antiguo "denser liquid pulls it down" (26), siempre coherentes con
+las notas. En un encuentro, la fila PEBBLES y el dibujo funcionan.

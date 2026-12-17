@@ -1068,7 +1068,7 @@ export class EncounterScene {
       const t = this.B.outText(sp, this.shown);
       ui.text(t, 146, 60, { size: 5, align: 'center', color: this.B.obsText(sp, this.shown)[2] ? YES : NO });
     }
-    if (this.key === 'habitat' && this.mode === 'test') ui.text(`${this.B.rows(sp)[0].label} ${this.shown.i.v}`, 146, 83, { size: 5, align: 'center' });
+    if (this.key === 'habitat' && this.mode === 'test') { const rw = this.B.rows(sp)[0]; ui.text(`${rw.label} ${rw.get(this.shown.i)}`, 146, 83, { size: 5, align: 'center' }); }
   }
 
   drawNotes(ui) {
