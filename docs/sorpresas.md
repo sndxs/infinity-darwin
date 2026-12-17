@@ -376,3 +376,10 @@ Cada una se llena con el mundo y puede ocurrir muchas veces, nunca igual.
   - El filtro `validate` comprueba que nadie aparezca sin presentarse, que el objetivo siga sin resolver, que los nombres no choquen, que no se repitan variantes y que el contexto encaje.
 - `src/scenes/stage.js`: la historia se representa sobre el mismo mapa. Los personajes caminan hasta ti, giras hacia quien habla, aparecen globos de emoción (! ? ♪ ♥), el clima cambia (lluvia y rayos, niebla, noche) y el tono del capítulo tiñe la luz. Ya no aparece el cartel "SURPRISE".
 - Las historias sueltas de antes alternan con las sagas y ahora usan la especie que estudias y el pueblo donde estás.
+
+## Mascota
+
+- Se suma por una historia: la historia corta "The little stray" o el final de una saga, donde una cría de la especie estudiada te sigue desde su hábitat. Puedes adoptarla o dejarla en la naturaleza. El código está en `src/pet.js`.
+- En el mapa te sigue un paso atrás, dando saltitos. No entra al agua.
+- En los encuentros reacciona al llegar, de forma distinta si es su propia especie o una nueva. Al OBSERVAR hace travesuras. Casi la mitad de las veces provoca un experimento natural según la disciplina y el comportamiento, y eso deja una observación real en tu diario.
+- El vínculo crece con cada observación compartida: tímida, curiosa, leal, inseparable.

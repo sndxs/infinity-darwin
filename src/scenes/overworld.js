@@ -2,7 +2,8 @@
 import { TILE, VIEW_W, VIEW_H, CHUNK, REGION, STEP_TIME, RUN_TIME, ENCOUNTER_RATE } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS, OPPOSITE } from '../entities.js';
-import { characterSprite, supplySprite } from '../sprites.js';
+import { characterSprite, supplySprite, specimenSprite } from '../sprites.js';
+import { petSpecies } from '../pet.js';
 import { drawTiles } from '../render.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS } from '../species.js';
@@ -111,6 +112,7 @@ export class OverworldScene {
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
 
     const p = this.player, inp = this.game.input;
+    this.petFollow(dt);
     if (p.moving) {
       if (!p.advance(dt)) return;
       this.onStep();
@@ -160,6 +162,21 @@ export class OverworldScene {
     this.player.dir = 'up';
     audio.sfx('blip');
     this.game.fade(() => this.game.push(new InteriorScene(this.game, this, town, b, playerPal(this.game.state))));
+  }
+
+  // the pet trots one tile behind you
+  petFollow(dt) {
+    const st = this.game.state, p = this.player;
+    if (!st.pet) { this.petM = null; return; }
+    const m = (this.petM ||= new Mover(p.fromX, p.fromY, p.dir));
+    m.advance(dt);
+    if (m.moving) return;
+    const dx = p.fromX - m.x, dy = p.fromY - m.y;
+    if (!dx && !dy) return;
+    if (Math.abs(dx) + Math.abs(dy) === 1) {
+      m.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
+      m.start(dx, dy, p.moving ? p.dur : STEP_TIME);
+    } else m.place(p.fromX, p.fromY);
   }
 
   onStep() {
@@ -397,10 +414,22 @@ export class OverworldScene {
     this.cam = { x: camX, y: camY };
     const ents = this.npcs.map((n) => ({ m: n, pal: n.pal }));
     ents.push({ m: p, pal: playerPal(this.game.state) });
+    const petSp = this.petM && !p.swimming && this.world.tile(this.petM.x, this.petM.y) !== T.WATER && petSpecies(this.game.state);
+    if (petSp) ents.push({ m: this.petM, pet: petSp });
     ents.sort((a, b) => a.m.py() - b.m.py());
     for (const e of ents) {
       const sx = Math.round(e.m.px() - camX), sy = Math.round(e.m.py() - camY) - 2;
       if (sx < -16 || sy < -16 || sx > 176 || sy > 144) continue;
+      if (e.pet) {
+        // small and bouncy; it hops while it walks
+        const hop = e.m.moving ? Math.round(Math.sin(e.m.t * Math.PI) * 2) : (Math.floor(this.time * 2) % 2);
+        const img = specimenSprite(e.pet);
+        g.save();
+        if (e.m.dir === 'left') { g.translate(sx + 16, 0); g.scale(-1, 1); g.drawImage(img, 2, sy + 4 - hop, 12, 12); }
+        else g.drawImage(img, sx + 2, sy + 4 - hop, 12, 12);
+        g.restore();
+        continue;
+      }
       if (e.m === p && p.swimming) {
         // only head and shoulders above the water, with a ripple
         g.drawImage(characterSprite(e.pal, e.m.dir, 0), 0, 0, 16, 10, sx, sy + 4, 16, 10);

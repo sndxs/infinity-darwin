@@ -1,3 +1,4 @@
+import { petMoment } from '../pet.js';
 import { addSlide } from './microscope.js';
 import { rollRemnant } from '../remnants.js';
 import { openClaims, judgeClaims, citeOf } from '../gen/literature.js';
@@ -126,6 +127,7 @@ export class EncounterScene {
       const dom = list[dominantIndex(st.seed, where.x, where.y, this.habitat)];
       intro.push(`Your sensors: here in the ${HABITATS[this.habitat].name} live ${list.map((s) => s.name).join(', ')} (mostly ${dom.name}).`);
     }
+    intro.push(...petMoment(this, 'intro'));
     const first = this.observe(this.naturalInput(), 'natural');
     this.seedObs = [this.shown];
     intro.push(...first);
@@ -426,6 +428,7 @@ export class EncounterScene {
     this.acts++;
     const lines = ['You watch quietly from behind a bush...'];
     for (let i = 0; i < 2; i++) lines.push(...this.observe(this.naturalInput(), 'natural'));
+    lines.push(...petMoment(this, 'watch'));
     // some technology collects cells while you watch
     const ind = this.ind;
     if (this.fx.autoDna && !ind.sick && !this.sampled.has(ind.id) && Math.random() < this.fx.autoDna) {
