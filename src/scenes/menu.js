@@ -19,6 +19,7 @@ import { FeedbackScene } from './feedback.js';
 import { QuestLogScene } from './quests.js';
 import { newIssue, judgeClaims, getIssue } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
+import { goalTick } from '../gen/goals.js';
 import { variantFreq, isVariant } from '../noise.js';
 import { difficultyOf, taskShift } from '../ecd/flow.js';
 import { careerTitle, discTitle, discSummary, summary, LEVELS, THETA, CORE, CONSTRUCT } from '../ecd/model.js';
@@ -259,6 +260,7 @@ export function publishNotes(game, town) {
         const prize = 15 + 5 * difficultyOf(sp); // harder puzzles pay more
         addMoney(st, prize);
         lines.push(`ACCEPTED: ${study} (n=${SAMPLE_TIERS[rec.paper]}). +${prize} ${CURRENCY}.`, ...calibration(st, rec, true));
+        { const g = goalTick(st, 'paper'); if (g) lines.push(g); }
         if (vf > 0) lines.push(`You found the rule despite the variants (about ${Math.round(vf * 100)}% of individuals): a hard-won result.`);
         if (nextSample(rec) && !sampleTip) { sampleTip = true; lines.push(`Bigger samples make stronger papers: reach n=${nextSample(rec)} individuals for a follow-up paper.`); }
         fanfare = true;

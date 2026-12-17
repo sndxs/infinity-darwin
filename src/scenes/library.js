@@ -5,6 +5,7 @@
 //   openShelf: the bookshelves, one topic each (gen/knowledge.js).
 //   openTeacher: lessons for your zone of proximal development (gen/lessons.js).
 //   restInArmchair, readChalkboard: the cozy corners of the reading room.
+import { GOALS, goalOf, goalChoices, setGoal } from '../gen/goals.js';
 import { getIssue, litState, citeOf } from '../gen/literature.js';
 import { speciesById } from '../species.js';
 import { behaviourFor, behaviourRecord } from '../behaviours.js';
@@ -202,19 +203,21 @@ export function openTeacher(game, town) {
   const menu = () => {
     const reviews = reviewDue(st, 1).map((l) => ({ l, review: true, why: `A quick question about something you learned ${ago(st, l)}. Remembering it again is what makes it stick.` }));
     const picks = [...reviews, ...zpdLessons(st, 3 - reviews.length)];
-    const opts = [...picks.map((p) => (p.review ? `REVIEW: ${p.l.title}` : p.l.title)), 'WHAT I LEARNED', 'BYE'];
+    const opts = [...picks.map((p) => (p.review ? `REVIEW: ${p.l.title}` : p.l.title)), 'MY GOAL', 'WHAT I LEARNED', 'BYE'];
     game.push(new ChoiceScene(game, {
       x: 4, y: 4, w: 168, size: 5.5, lineH: 11,
       options: opts,
       drawExtra: (ui, i) => {
         const h = opts.length * 11 + 10, p = picks[i];
         ui.box(4, h + 6, 168, 26);
-        const txt = p ? p.why : i === picks.length ? 'The lessons you have taken, and the books you have read.' : 'See you soon!';
+        const g = goalOf(st);
+        const txt = p ? p.why : i === picks.length ? (g ? `Your goal: ${g.title} (${g.done}/${g.n}).` : 'Choose a small goal for your next trip. You pick it; I will not grade it.') : i === picks.length + 1 ? 'The lessons you have taken, and the books you have read.' : 'See you soon!';
         ui.wrap(txt, 156, 5).slice(0, 3).forEach((l, k) => ui.text(l, 10, h + 11 + k * 7, { size: 5, color: p ? '#2e7a4a' : MUTED }));
       },
       onSelect: (i) => {
         if (picks[i]) teach(game, picks[i].l, menu, !!picks[i].review);
-        else if (i === picks.length) learned(game, menu);
+        else if (i === picks.length) chooseGoal(game, menu);
+        else if (i === picks.length + 1) learned(game, menu);
       },
     }));
   };
@@ -225,6 +228,32 @@ export function openTeacher(game, town) {
     'The bookshelves have more to read on every topic. The fire is lit, the armchairs are soft. Take your time.',
   ], menu);
   else game.say(['Hello again! Here is what I think would help you most right now.'], menu);
+}
+
+function chooseGoal(game, back) {
+  const st = game.state, cur = goalOf(st), list = goalChoices(st);
+  const pick = () => game.push(new ChoiceScene(game, {
+    x: 4, y: 4, w: 168, size: 5.5, lineH: 11, options: [...list.map((x) => x.title), 'NOT NOW'],
+    drawExtra: (ui, i) => {
+      const h = (list.length + 1) * 11 + 10;
+      ui.box(4, h + 6, 168, 26);
+      const txt = list[i] ? list[i].text : 'Maybe later.';
+      ui.wrap(txt, 156, 5).slice(0, 3).forEach((l, k) => ui.text(l, 10, h + 11 + k * 7, { size: 5, color: '#2e7a4a' }));
+    },
+    onSelect: (i) => {
+      if (!list[i]) return back();
+      setGoal(st, list[i].id);
+      game.say([`Good choice: "${list[i].title}". ${list[i].text}`, 'I will keep count for you: you will see your progress during your encounters.'], back);
+    },
+  }));
+  const intro = (st.goals?.met || 0) >= 2 && !cur
+    ? ['Scientists set small goals they can reach soon. You have met a few process goals already, so you can now aim for a result too.']
+    : ['Scientists set small goals they can reach soon, about HOW they work. Pick one for your next trip.'];
+  if (cur) game.say([`Your goal now: ${cur.title} (${cur.done}/${cur.n}). ${cur.text}`, 'Want to change it?'], () => game.push(new ChoiceScene(game, {
+    x: 116, y: 74, w: 56, size: 7, lineH: 12, options: ['KEEP', 'CHANGE'],
+    onSelect: (j) => (j === 0 ? back() : pick()),
+  })));
+  else game.say(intro, pick);
 }
 
 function ago(st, l) {

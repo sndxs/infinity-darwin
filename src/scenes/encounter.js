@@ -1,4 +1,5 @@
 import { petMoment } from '../pet.js';
+import { goalTick } from '../gen/goals.js';
 import { addSlide } from './microscope.js';
 import { rollRemnant } from '../remnants.js';
 import { openClaims, judgeClaims, citeOf } from '../gen/literature.js';
@@ -241,6 +242,7 @@ export class EncounterScene {
   // ---------------------------------------------------------- messages
   // Messages are wrapped and split into pages of up to 3 lines, all the same size.
   say(lines, then) {
+    if (this.goalLines?.length) { lines = [...[].concat(lines), ...this.goalLines]; this.goalLines = []; }
     this.msgQueue = paginate(this.game.ui, lines);
     this.after = then || (() => { if (this.pendingExplain) this.askExplain(); else this.mode = 'menu'; });
     this.nextMsg();
@@ -298,7 +300,11 @@ export class EncounterScene {
     }));
   }
 
-  habit(kind) { (this.habits ||= {})[kind] = (this.habits[kind] || 0) + 1; }
+  habit(kind) {
+    (this.habits ||= {})[kind] = (this.habits[kind] || 0) + 1;
+    const g = goalTick(this.game.state, kind);
+    if (g) (this.goalLines ||= []).push(g);
+  }
   habitLine() {
     const h = this.habits || {};
     const parts = [];

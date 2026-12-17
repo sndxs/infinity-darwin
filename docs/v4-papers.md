@@ -29,6 +29,7 @@ solo del modelo ECD.
 | 10 | Chen & Klahr 1999, control de variables | "THINK": si cambiaste 2 o más variables y el resultado cambió, ¿sabes cuál fue? Máximo 3 veces. **Bug arreglado:** el observable `test_cov` ahora lee las variables reales de cada disciplina. | `encounter.js` |
 | 11 | Dunlosky & Rawson 2012, sobreconfianza | Antes del peer review: "HOW SURE ARE YOU?" sobre una afirmación. El veredicto dice si tu confianza coincidió con el resultado ("Confidence is not evidence..."). | `menu.js`, `interior.js` |
 | 12 | Schwartz & Bransford 1998, casos contrastados | La primera vez en cada puzzle que dos observaciones difieren en UNA sola variable y el resultado cambia: "CONTRAST: ... differ ONLY in food ... So food matters here. Does your idea say why?" Máx. 4 por partida, hasta grado 2. | `encounter.js` |
+| 13 | Zimmerman & Kitsantas 1997; Bandura & Schunk 1981, metas cercanas de proceso | Nueva opción **MY GOAL** con Amara: eliges una meta de proceso (2 tests arriesgados, cambiar una sola cosa 3 veces, 4 casos nuevos, revisar tras un fallo). El progreso se ve en los encuentros ("YOUR GOAL: 2/4"). Tras 2 metas cumplidas se desbloquea una meta de resultado (paper aceptado). | `goals.js`, `library.js`, `encounter.js`, `menu.js` |
 
 ---
 
@@ -454,3 +455,39 @@ No puntúa.
 **Prueba:** cuatro especies. Aparece en "feed" de Biología con el par correcto.
 No aparece en las conductas de una sola variable ni en el cortejo (antes de
 excluirlo, mostraba pares falsos).
+
+---
+
+## Ciclo 13. Metas cercanas que elige el jugador
+
+**Papers:** Zimmerman & Kitsantas (1997). *Developmental phases in
+self-regulation: Shifting from process goals to outcome goals.* Journal of
+Educational Psychology 89(1). Y Bandura & Schunk (1981). *Cultivating
+competence, self-efficacy, and intrinsic interest through proximal
+self-motivation.* JPSP 41(3). (Trabajos clásicos; no releí el texto completo
+en esta sesión.)
+
+**Qué dicen:** las metas **cercanas** (alcanzables pronto) producen más
+progreso, más autoeficacia y más interés que las lejanas. Al aprender una
+habilidad, rinden más las metas de **proceso** ("cómo lo hago") que las de
+resultado; cuando el proceso se automatiza, conviene **pasar** a metas de
+resultado. Registrar uno mismo el progreso potencia el efecto.
+
+**Análisis:** el juego tiene metas lejanas y externas (misiones del tablón,
+títulos), pero ninguna meta de proceso que el jugador **elija** y vea avanzar.
+Los hábitos ya se detectan (ciclo 1: novel, cov, risky, revise), así que la
+medición está hecha; faltaba convertirla en una meta propia.
+
+**Implementado:**
+- `src/gen/goals.js`: metas de proceso y una de resultado (paper aceptado), que
+  se desbloquea al cumplir 2 de proceso.
+- Opción **MY GOAL** en el menú de Amara (`chooseGoal` en `library.js`):
+  eliges, ves tu progreso o la cambias. "You pick it; I will not grade it."
+- En el encuentro, cada avance añade "YOUR GOAL: 4 new cases (2/4)" y al final
+  "GOAL MET: ... You set it and you did it." (`habit()` → `goalTick`).
+- Paper aceptado en la estación cuenta para la meta de resultado (`menu.js`).
+- Solo se registra en el log; no entra en el ECD ni en los títulos.
+
+**Prueba:** elegí "4 new cases" con Amara; en un encuentro, 8 tests mostraron
+1/4, 2/4, 3/4 y GOAL MET. Con 2 metas cumplidas aparece "Get a paper
+accepted", y aceptar un paper la completa.
