@@ -42,8 +42,9 @@ import { summary, CONSTRUCTS } from '/src/ecd/model.js';
 import { behaviourFor, speciesBehaviours } from '/src/behaviours.js';
 
 const g = () => window.game;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const CODES = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', a: 'KeyZ', b: 'KeyX', run: 'ShiftLeft', start: 'Enter' };
+// S.pace > 1 when the game runs faster (tools/record.js): waits shrink to match
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms / (S.pace || 1)));
+const CODES = { up: 'ArrowUp', down: 'ArrowDown', left: 'ArrowLeft', right: 'ArrowRight', a: 'KeyZ', b: 'KeyX', run: 'ShiftLeft', start: 'Enter', code: 'KeyC', map: 'KeyM' };
 const DIRV = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const SWAB_PRICE = 15, RESERVE = 25; // keep enough for a first BIOTECH build
 
@@ -769,6 +770,8 @@ export async function sell() {
 }
 
 export function stop() { S.stopped = true; }
+// The moving parts, for scripted runs (tools/record.js tours).
+export const H = { press, settle, walkTo, enter, talk, leave, face, step, bfs, travelTo, startSwim, sleep, ow, top, planner, encounter, say };
 export function report() {
   const st = g().state;
   return { journey: S.journey, friction: S.friction, stats: S.stats, presses: S.presses, money: money(st), swabs: st.bag.swab, papers: st.papers, published: st.published };

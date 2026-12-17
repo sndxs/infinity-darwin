@@ -358,8 +358,17 @@ export function speciesBehaviours(sp) {
     if (sp.disc === 'Chemistry' && r2.next() < 0.5) sp._behs.push('shift');
     if (sp.disc === 'Math' && r2.next() < 0.5) sp._behs.push('chance');
   }
+  // At most 3 puzzles a species (2 for the youngest lineages), so a study can
+  // be finished: feeding, plus a fixed draw from the rest.
+  const cap = sp.tier === 0 ? 2 : MAX_BEHAVIOURS;
+  if (sp._behs.length > cap) {
+    const rest = sp._behs.slice(1), r3 = new RNG(hash32(sp.seed, sp.family, 9292));
+    for (let i = rest.length - 1; i > 0; i--) { const j = r3.int(0, i); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+    sp._behs = [sp._behs[0], ...rest.slice(0, cap - 1)];
+  }
   return sp._behs;
 }
+export const MAX_BEHAVIOURS = 3;
 
 // The hidden rule is built at the species' puzzle DIFFICULTY (ecd/flow.js),
 // chosen for the player's flow zone; the generation only seeds it.

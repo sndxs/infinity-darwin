@@ -239,7 +239,7 @@ export class EncounterScene {
     const keys = speciesBehaviours(this.sp);
     const w = keys.map((k) => {
       const rec = this.entry.beh?.[k];
-      if (!rec) return 2;
+      if (!rec) return 5; // one you have never seen comes first
       if (rec.status === 'done') return nextSample(rec) ? 1.2 : 0.3;
       if (rec.status === 'claim') return 1;
       return rec.hyp ? 3 : 2;

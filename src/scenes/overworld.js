@@ -27,7 +27,7 @@ import { isOcean, continentAt } from '../gen/geo.js';
 import { stepCommunities } from '../gen/community.js';
 import { guildInteract, canopyStep, canClimb, TREE_TILES, storyTalk, glitchStep, codeLifeStep } from './guild.js';
 import { drawCodeVision, readTile } from './code.js';
-import { isMember } from '../gen/professions.js';
+import { isMember, PROFS } from '../gen/professions.js';
 import { surpriseTick, surpriseMod } from '../gen/surprises.js';
 
 import { playerPal } from '../avatar.js';
@@ -38,7 +38,8 @@ const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
 export const HAB_TILE = { [T.TALL]: 'grass', [T.FERN]: 'forest', [T.SCRUB]: 'desert', [T.WATER]: 'water',
   [T.SNOWBUSH]: 'snow', [T.REEDS]: 'swamp', [T.JUNGLE]: 'jungle', [T.DRYGRASS]: 'grass', [T.KELP]: 'reef' };
 const COVER = new Set([T.TALL, T.FERN, T.SCRUB]);
-const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : '');
+// a guild hides behind an ordinary shop: its sign shows only the shop (the town's sign says the same)
+const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : b.prof ? PROFS[b.prof].front : '');
 
 // An active scent lure for this habitat, if any.
 export function activeLure(st, habitat) {

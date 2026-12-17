@@ -72,20 +72,34 @@ export const tileName = (t) => TNAME[t] || String(t);
 export function drawCodeVision(ui, scene) {
   const p = scene.player, cam = scene.cam;
   if (!cam) return;
-  ui.rect(0, 0, 176, 144, 'rgba(2,16,6,0.86)');
+  // The world stays visible, recoloured in green (so you still know what is
+  // what), with its numbers showing through.
+  const c = ui.ctx;
+  c.save();
+  c.globalCompositeOperation = 'saturation';
+  ui.rect(0, 0, 176, 144, '#808080');
+  c.globalCompositeOperation = 'multiply';
+  ui.rect(0, 0, 176, 144, '#40ff70');
+  c.globalCompositeOperation = 'source-over';
+  ui.rect(0, 0, 176, 144, 'rgba(0,18,6,0.25)');
+  c.restore();
   const t = scene.time || 0;
-  for (let c = 0; c < 22; c++) { // the rain
-    const speed = 18 + ((c * 37) % 23), y0 = ((t * speed + c * 53) % 190) - 40;
-    for (let k = 0; k < 6; k++) ui.text(String.fromCharCode(48 + ((c * 7 + k * 13 + Math.floor(t * 4)) % 42)), c * 8 + 2, y0 + k * 7, { size: 4.5, color: k === 5 ? '#c8ffd8' : DIM });
+  c.save();
+  c.globalAlpha = 0.55;
+  for (let k0 = 0; k0 < 22; k0++) { // the rain
+    const speed = 18 + ((k0 * 37) % 23), y0 = ((t * speed + k0 * 53) % 190) - 40;
+    for (let k = 0; k < 6; k++) ui.text(String.fromCharCode(48 + ((k0 * 7 + k * 13 + Math.floor(t * 4)) % 42)), k0 * 8 + 2, y0 + k * 7, { size: 4.5, color: k === 5 ? '#c8ffd8' : DIM });
   }
+  c.restore();
   const x0 = Math.floor(cam.x / 16), y0 = Math.floor(cam.y / 16);
   for (let y = y0; y <= y0 + 9; y++) for (let x = x0; x <= x0 + 11; x++) {
-    const tile = scene.world.tile(x, y), sx = x * 16 - cam.x + 8, sy = y * 16 - cam.y + 5;
+    const tile = scene.world.tile(x, y), sx = x * 16 - cam.x + 3, sy = y * 16 - cam.y + 1;
     if (sx < -8 || sx > 184 || sy < -8 || sy > 150) continue;
-    ui.text(String(tile), sx, sy, { size: 5, align: 'center', color: isSolid(tile) ? DIM : GREEN });
+    ui.text(String(tile), sx, sy, { size: 4, color: isSolid(tile) ? DIM : GREEN });
   }
-  for (const n of scene.npcs || []) ui.text('NPC', n.x * 16 - cam.x + 8, n.y * 16 - cam.y + 5, { size: 4.5, align: 'center', color: '#c8ffd8' });
-  ui.text('@', p.x * 16 - cam.x + 8, p.y * 16 - cam.y + 4, { size: 7, align: 'center', color: '#ffffff' });
+  for (const n of scene.npcs || []) ui.text('npc', n.x * 16 - cam.x + 8, n.y * 16 - cam.y - 4, { size: 4, align: 'center', color: '#c8ffd8' });
+  ui.text('@you', p.x * 16 - cam.x + 8, p.y * 16 - cam.y - 4, { size: 4, align: 'center', color: '#ffffff' });
+  ui.rect(0, 133, 176, 11, 'rgba(0,12,4,0.8)');
   ui.text('CODE VISION · C to stop · A reads a tile', 88, 136, { size: 4, align: 'center', color: GREEN });
 }
 
