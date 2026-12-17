@@ -519,11 +519,48 @@ export class EncounterScene {
 
   runTest() {
     if (this.tired('test')) return;
+    // Predict before you see (Brod, Hasselhorn & Bunge 2018): the first test of
+    // a working hypothesis in each encounter asks for YOUR prediction first. A
+    // prediction made beforehand can be violated: that surprise drives learning.
+    const { rec, B } = this;
+    if (rec.hyp && rec.status === 'open' && !this.predictedHere) {
+      this.predictedHere = true;
+      const input = clone(this.testInput);
+      const vals = [...new Set([this.truth, ...this.candidates].map((c) => B.outcome(c, input)))];
+      if (vals.length < 2) vals.push(typeof vals[0] === 'boolean' ? !vals[0] : 1 - vals[0]);
+      vals.sort((x, y) => String(x).localeCompare(String(y)));
+      const label = (v) => B.outText(this.sp, { i: input, o: v });
+      this.game.push(new ChoiceScene(this.game, {
+        x: 60, y: 46, w: 112, size: 6, lineH: 12, cancelable: false,
+        options: vals.map(label),
+        drawExtra: (ui) => {
+          ui.box(4, 4, 168, 38);
+          ui.text('PREDICT FIRST', 10, 8, { size: 5, color: '#3a6ec8' });
+          ui.wrap(`Before you look: what does YOUR idea predict? "${B.ruleText(this.sp, rec.hyp)}"`, 156, 5).slice(0, 4).forEach((l, k) => ui.text(l, 10, 16 + k * 6.5, { size: 5 }));
+        },
+        onSelect: (i) => this.doTest(vals[i]),
+      }));
+      return;
+    }
+    this.doTest();
+  }
+  doTest(guess) {
+    const hasGuess = guess !== undefined;
+    const hypSays = hasGuess ? this.B.outcome(this.rec.hyp, this.testInput) : null;
+    const said = (v) => this.B.outText(this.sp, { i: this.testInput, o: v });
     if (this.freeTests > 0) this.freeTests--; else this.patience--;
     this.acts++;
     this.scoreTest(this.testInput);
     const lines = this.observe(this.testInput, 'test');
     const o = this.shown;
+    if (hasGuess) {
+      const pre = [];
+      if (guess !== hypSays) pre.push(`Careful: you predicted "${said(guess)}", but your own idea says "${said(hypSays)}" here. Work out what your idea predicts before testing it.`);
+      if (o.o !== guess) pre.push(`SURPRISE! You expected "${said(guess)}". A broken expectation is the moment to learn something.`);
+      else pre.push('Just as you predicted.');
+      logEvent(this.game.state, `Predicted before testing: ${guess === hypSays ? 'matched own idea' : 'did not match own idea'}, ${o.o === guess ? 'came true' : 'surprise'}`);
+      lines.splice(1, 0, ...pre);
+    }
     if (this.key === 'court') this.testInput.a = this.B.randomInput(this.r).a; // a new rival turns up
     this.showReaction(o, lines);
   }

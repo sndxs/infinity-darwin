@@ -190,3 +190,39 @@ observaciones de puzzles abiertos.
 
 **Prueba:** en el navegador, los dos caminos: regla equivocada (la mascota
 falla con un caso concreto) y regla correcta (acierta, vínculo +2).
+
+---
+
+## Ciclo 6. Predecir antes de ver
+
+**Paper:** Brod, Hasselhorn & Bunge (2018). *When generating a prediction
+boosts learning: The element of surprise.* Learning and Instruction 55. (Leídas
+las páginas 1-2 del PDF: resumen, introducción y diseño.)
+
+**Qué dice:** con tareas de geografía y fútbol, pedir una **predicción antes**
+de ver el resultado mejoró el aprendizaje frente a juzgar "qué habría
+predicho" después. Con pupilometría: solo cuando se predijo antes, un resultado
+inesperado produjo **sorpresa**, y la fuerza de esa sorpresa se relacionó con
+cuánto se aprendió. Condición: retroalimentación inmediata con la respuesta
+correcta.
+
+**Análisis:** en el juego, al testear con una hipótesis, el juego **calcula**
+la predicción por el jugador ("Your hypothesis predicted..."). El jugador nunca
+genera la predicción, y nunca se comprueba si sabe derivarla de su propia idea
+(algo que cuesta de verdad, sobre todo con reglas compuestas). Preguntarlo en
+cada test sería pesado; una vez por encuentro es suficiente para crear el hábito.
+
+**Implementado:**
+- El **primer test** con una hipótesis en cada encuentro abre `PREDICT FIRST`:
+  "Before you look: what does YOUR idea predict?" con los resultados posibles
+  (p. ej. NO / EATS).
+- Después del resultado:
+  - si tu predicción no coincide con lo que dice tu propia idea: "Careful: your
+    own idea says EATS here. Work out what your idea predicts before testing it."
+  - si el resultado rompe tu expectativa: "SURPRISE! ... A broken expectation is
+    the moment to learn something."; si no, "Just as you predicted."
+- Queda en el registro (coincidió con su idea / sorpresa). No puntúa.
+- Código: `runTest()` y `doTest(guess)` en `src/scenes/encounter.js`.
+
+**Prueba:** encuentro con una hipótesis equivocada; predije NO; el juego mostró
+la advertencia de derivación y la sorpresa, en ese orden, tras la observación.
