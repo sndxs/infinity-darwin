@@ -5,7 +5,8 @@
 // assistant. Its bond grows with every creature you watch together.
 import { speciesById } from './species.js';
 import { specimenSprite as specimenSpriteOf } from './sprites.js';
-import { behaviourFor } from './behaviours.js';
+import { behaviourFor, ruleOf, buildCandidates } from './behaviours.js';
+import { RNG } from './rng.js';
 import { logEvent } from './ecd/model.js';
 
 const NAMES = ['Pip', 'Biscuit', 'Noodle', 'Mochi', 'Pebble', 'Sprout', 'Waffle', 'Fig', 'Tofu', 'Bean', 'Comet', 'Pickle'];
@@ -107,7 +108,7 @@ export function openPetMenu(ow, ChoiceScene) {
   if (!pet) return;
   const sp = petSpecies(st), n = pet.name, t = st.playTime || 0;
   const cheer = () => { ow.petJoy = ow.time; };
-  const opts = ['FEED', 'PLAY', 'HOW IS IT?', 'SAY GOODBYE', 'CANCEL'];
+  const opts = ['FEED', 'PLAY', 'TEACH', 'HOW IS IT?', 'SAY GOODBYE', 'CANCEL'];
   g.push(new ChoiceScene(g, {
     x: 96, y: 26, w: 78, size: 6, lineH: 11, options: opts,
     drawExtra: (ui) => {
@@ -141,6 +142,7 @@ export function openPetMenu(ow, ChoiceScene) {
         } else lines.push(`${n} is a bit tired from the last game, but it had fun.`);
         return g.say(lines);
       }
+      if (o === 'TEACH') return teachPet(g, ChoiceScene, cheer);
       if (o === 'HOW IS IT?') {
         const met = Object.keys(pet.met || {}).length;
         const rec = Object.values(st.journal?.[sp.id]?.beh || {}).find((r) => r.status === 'done');
@@ -192,4 +194,55 @@ function playLine(sp, n, t) {
     Physics: [`You toss a pebble; ${n} brings it back. Every throw lands a little shorter. Friction!`, `${n} rolls down a slope, faster and faster, squeaking all the way.`],
     Math: [`You line up pebbles; ${n} adds one more every time. 1, 2, 3...`, `${n} hops in a perfect pattern: two left, one right, repeat.`],
   }[sp.disc] || [`You play with ${n}. It is a very good time.`]);
+}
+
+// ---------------------------------------------------------------- teaching
+// Learning by teaching: the protégé effect (Chase, Chin, Oppezzo & Schwartz,
+// 2009). Students try harder to learn for a character they teach, especially
+// lower achievers; a wrong answer is the protégé's mistake, which softens the
+// blow and invites revising. The pet asks about a rule you have ESTABLISHED;
+// you pick the rule to teach; then it tries a real case. Logged, not scored.
+export function teachPet(g, ChoiceScene, cheer = () => {}) {
+  const st = g.state, pet = st.pet, n = pet.name;
+  const known = [];
+  for (const [id, e] of Object.entries(st.journal || {})) for (const [key, rec] of Object.entries(e.beh || {})) if (rec.status === 'done') known.push({ id, key });
+  if (!known.length) return g.say([`${n} looks up at you, eager to learn.`, 'But you have not established any rule yet. Get one through PEER REVIEW at a FIELD STATION, then come back and teach it.']);
+  pet.taught ||= {};
+  const r = new RNG(Math.floor((st.playTime || 0) * 1000) + known.length);
+  known.sort((a, b) => (pet.taught[`${a.id}:${a.key}`]?.n || 0) - (pet.taught[`${b.id}:${b.key}`]?.n || 0) || r.next() - 0.5);
+  const { id, key } = known[0], k = `${id}:${key}`;
+  const sp = speciesById(st.seed, id), B = behaviourFor(sp, key), truth = ruleOf(sp, key);
+  const opts = buildCandidates(B, sp, truth, [], r, 3);
+  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(r.next() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+  const text = (c) => B.ruleText(sp, c);
+  const obs = (o) => { const [l, rr] = B.obsText(sp, o); return `${l} -> ${rr}`; };
+  const a = /^[AEIOU]/i.test(sp.name) ? 'an' : 'a';
+  g.say([`${n} points at a picture of ${a} ${sp.name} in your journal. "How does its ${B.label(sp).toLowerCase()} work?"`, `Teach ${n} the rule. If you are not sure, your JOURNAL has your notes.`], () => g.push(new ChoiceScene(g, {
+    x: 4, y: 60, w: 168, size: 5, lineH: 11, cancelable: false,
+    options: opts.map((c) => text(c).slice(0, 44)),
+    drawExtra: (ui, i) => {
+      ui.box(4, 4, 168, 52);
+      ui.text(`TEACH ${n.toUpperCase()}: ${sp.name} ${B.label(sp)}`, 10, 8, { size: 5, color: '#3a6ec8' });
+      if (opts[i]) ui.wrap(text(opts[i]), 156, 5.5).slice(0, 4).forEach((l, j) => ui.text(l, 10, 18 + j * 8, { size: 5.5 }));
+    },
+    onSelect: (i) => {
+      const c = opts[i], right = B.ruleText(sp, c) === B.ruleText(sp, truth);
+      // the pet tries a real case; with a wrong rule, one where the two disagree
+      let input = B.randomInput(r, sp, truth);
+      if (!right) for (let t = 0; t < 60 && B.outcome(c, input) === B.outcome(truth, input); t++) input = B.randomInput(r, sp, truth);
+      const actual = { i: input, o: B.outcome(truth, input) }, guess = { i: input, o: B.outcome(c, input) };
+      const T = (pet.taught[k] ||= { n: 0, ok: 0 });
+      T.n++;
+      logEvent(st, `Taught ${n} about ${sp.name} ${B.label(sp).toLowerCase()}: ${right ? 'it worked' : 'it went wrong'}`);
+      if (right) {
+        cheer();
+        const first = !T.ok;
+        T.ok++;
+        if (first) pet.bond += 2;
+        g.say([`${n} runs off and watches ${a} ${sp.name}. It guesses: "${obs(guess)}"...`, `...and that is exactly what happens! ${n} bounces proudly. It learned it from you.`, ...(first ? [`Bond +2 (${bondLabel(pet)}).`] : [])]);
+      } else {
+        g.say([`${n} runs off and watches ${a} ${sp.name}. It guesses: "${obs(guess)}"...`, `...but this one did otherwise: "${obs(actual)}". ${n} looks puzzled.`, `Maybe the rule you taught was not quite right. Check your notes in the JOURNAL and teach ${n} again: that is how teachers learn too.`]);
+      }
+    },
+  })));
 }

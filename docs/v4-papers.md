@@ -153,3 +153,40 @@ el nivel ECD de la disciplina. No cambia ninguna regla de evidencia.
 
 **Prueba:** encuentro de química de un jugador nuevo: aparece `> 1 OBSERVE` y
 "OBSERVE: 3+ notes first" (captura revisada).
+
+---
+
+## Ciclo 5. Aprender enseñando: la mascota como protegida
+
+**Paper:** Chase, Chin, Oppezzo & Schwartz (2009). *Teachable Agents and the
+Protégé Effect: Increasing the Effort Towards Learning.* Journal of Science
+Education and Technology 18(4). (Leído el resumen del repositorio de Stanford;
+el texto completo no estaba accesible.)
+
+**Qué dice:** con *Betty's Brain*, los alumnos que creían estar **enseñando** a
+un agente dedicaron más tiempo a aprender (leer, revisar) y aprendieron más que
+los que aprendían para sí mismos, con el mayor efecto en los de menor
+rendimiento. Explicaciones de los autores: sentido de responsabilidad hacia el
+protegido, un entorno donde el conocimiento se mejora revisando, y un "colchón"
+para el ego: el error es del agente, no tuyo.
+
+**Análisis:** el juego ya tiene mascota (una especie real que se puede criar)
+con alimentar y jugar, pero sin rol de aprendizaje. Convertirla en protegida
+encaja: enseñar una regla obliga a recuperarla (práctica de recuerdo, ciclo 3)
+y, si sale mal, el error se ve en la mascota, lo que invita a revisar las notas.
+Solo se enseñan reglas **ya establecidas**, así la mascota nunca regala
+observaciones de puzzles abiertos.
+
+**Implementado:**
+- Nueva opción **TEACH** en el menú de la mascota. Pregunta por una regla que
+  estableciste (prioriza la menos enseñada): "How does its absorbing work?".
+- Eliges entre la regla verdadera y dos rivales plausibles (puedes mirar el
+  diario antes).
+- La mascota prueba un caso real. Si enseñaste mal, se elige un caso donde tu
+  regla falla, para que se vea: "Bean looks puzzled. Maybe the rule you taught
+  was not quite right... that is how teachers learn too."
+- Si sale bien: vínculo +2 la primera vez. No puntúa en el ECD.
+- Código: `teachPet()` en `src/pet.js`.
+
+**Prueba:** en el navegador, los dos caminos: regla equivocada (la mascota
+falla con un caso concreto) y regla correcta (acierta, vínculo +2).
