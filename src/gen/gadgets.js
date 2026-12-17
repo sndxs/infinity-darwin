@@ -2,7 +2,7 @@
 // content). Three levels, each a different item; built items stay active. This
 // module also aggregates every active effect (fx), runs machines, and mixes
 // essences into special items and medicines.
-import { speciesById, getSpecies, familyHabitat, DISCIPLINES, PLANT_BASE, HABITATS } from '../species.js';
+import { speciesById, getSpecies, familyHabitat, DISCIPLINES, PLANT_BASE, HABITATS, isPlantFamily } from '../species.js';
 import { ANIMAL_LINES, PLANT_LINES, RECIPES, fxText } from './techdata.js';
 
 export { fxText };
@@ -10,7 +10,7 @@ export const MAX_LEVEL = 3;
 
 // ------------------------------------------------------------ lines
 export function lineOf(seed, family) {
-  if (family >= PLANT_BASE) {
+  if (isPlantFamily(family)) {
     const f = family - PLANT_BASE;
     return PLANT_LINES[DISCIPLINES[f % 4]][Math.floor((f % 16) / 4) % 4];
   }

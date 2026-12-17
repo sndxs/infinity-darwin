@@ -3,6 +3,7 @@ import { CHUNK, REGION, CAPITAL } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { townName, TAGLINES } from './names.js';
 import { RNG, hash32 } from '../rng.js';
+import { guildFor, PROFS } from './professions.js';
 
 const HAIR = ['#3a2a1a', '#8a5a2a', '#e0c050', '#c04030', '#303030', '#d0d0d0', '#2a4a8a'];
 const SKIN = ['#f8d0a8', '#e0a878', '#a86a48', '#f0c098', '#7a4a30'];
@@ -52,6 +53,14 @@ export function buildTown(seed, node, r) {
   const br = new RNG(hash32(seed, node.rx, node.ry, 919));
   if (outer.length && (origin || capital || br.next() < 2)) town.buildings[outer.splice(br.int(0, outer.length - 1), 1)[0]].bio = true;
   town.train = town.buildings.some((bd) => bd.train);
+  // v4: a secret guild behind an ordinary shop in some towns (own RNG)
+  const gid = guildFor(seed, node);
+  const homes = town.buildings.filter((bd) => !bd.lab && !bd.test && !bd.shop && !bd.train && !bd.bio && !bd.tower);
+  if (gid && homes.length) {
+    homes[hash32(seed, node.rx, node.ry, 4243) % homes.length].prof = gid;
+    town.guild = gid;
+    town.tagline = PROFS[gid].tagline;
+  }
   const st = town.buildings[lab];
   town.stationFront = { x: st.door.x, y: st.door.y + 1 };
   town.sign = { x: x - 2, y: y - 1 };

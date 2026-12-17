@@ -17,6 +17,8 @@ import { openFunding } from './grants.js';
 import { openTrain } from './train.js';
 import { openCreator } from './creator.js';
 import { openMicroscope } from './microscope.js';
+import { talkGuild, examineClue } from './guild.js';
+import { PROFS } from '../gen/professions.js';
 import { openShelf, openTeacher, restInArmchair, readChalkboard, openLibrarian } from './library.js';
 
 const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
@@ -36,7 +38,7 @@ export class InteriorScene {
     this.time = 0;
     this.turnHold = 0;
     this.justMoved = false;
-    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.bio ? `${town.name} BIOTECH LAB` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} LIBRARY` : `A house in ${town.name}`, t: 2 };
+    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.bio ? `${town.name} BIOTECH LAB` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} LIBRARY` : building.prof ? `${town.name} ${PROFS[building.prof].front}` : `A house in ${town.name}`, t: 2 };
   }
 
   blocked(x, y, self) {
@@ -123,6 +125,7 @@ export class InteriorScene {
         g.say(['Hello, researcher! How can the station help you today?'], menu);
         return;
       }
+      if (npc.role === 'guildmaster') { talkGuild(this.game, this.town, this.building); return; }
       if (npc.role === 'assessor') { openAssessment(this.game); return; }
       if (npc.role === 'librarian') { openLibrarian(this.game, this.town); return; }
       if (npc.role === 'teacher') { openTeacher(this.game, this.town); return; }
@@ -147,6 +150,7 @@ export class InteriorScene {
       this.game.say(npc.lines);
       return;
     }
+    if (this.room.clue && [[p.x + dx, p.y + dy], [fx, fy]].some(([x, y]) => x === this.room.clue.x && y === this.room.clue.y)) { examineClue(this.game, this.building.prof); return; }
     if (this.room.tile(p.x + dx, p.y + dy) === T.MICROSCOPE || this.room.tile(fx, fy) === T.MICROSCOPE) { openMicroscope(this.game); return; }
     const text = this.room.thing(p.x + dx, p.y + dy) || this.room.thing(fx, fy);
     if (text === 'TERMINAL') {

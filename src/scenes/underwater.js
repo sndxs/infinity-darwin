@@ -18,6 +18,8 @@ import { audio } from '../audio.js';
 import { saveGame } from '../save.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 import { addMoney } from './market.js';
+import { deepSea } from './guild.js';
+import { branchSpecies } from '../species.js';
 
 const WRECK = 24; // one possible wreck per 24x24 block of sea floor
 
@@ -117,6 +119,14 @@ export class UnderwaterScene {
     this.air--;
     if (this.air === 15) audio.sfx('blip');
     if (this.air <= 0) { this.surfaceUp('Out of breath! You kick back up to the surface.'); return; }
+    // the deep: far from every shore (only the marine guild knows to look)
+    const deep = deepSea(this, coastDistance(this.seed, p.x, p.y));
+    if (Array.isArray(deep)) { this.game.say(deep); saveGame(st); return; }
+    if (deep === 'deep' && this.tile(p.x, p.y) === T.SEAFLOOR && Math.random() < 0.1) {
+      const sp = branchSpecies(this.seed, 'abyss', p.x, p.y, this.surface.world.origin, new RNG((Math.random() * 4294967296) >>> 0));
+      this.game.say('Far below, a light blinks on in the dark...', () => this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(st), { habitat: 'abyss' })));
+      return;
+    }
     if (this.tile(p.x, p.y) === T.KELP && Math.random() < 0.12) {
       const r = new RNG((Math.random() * 4294967296) >>> 0), focus = st.focus || [];
       const sp = focus.length ? focusedSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, r, focus) : wildSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, r);

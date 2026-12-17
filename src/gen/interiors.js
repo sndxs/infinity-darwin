@@ -3,6 +3,7 @@
 import { RNG, hash32 } from '../rng.js';
 import { T, isSolid } from '../tiles.js';
 import { randomPal } from './towns.js';
+import { PROFS, RUMOURS } from './professions.js';
 
 export const ROOM_W = 10, ROOM_H = 8;
 
@@ -80,6 +81,7 @@ const CREATOR_PAL = { hair: '#2a2a2a', skin: '#d8a878', shirt: '#2a3a5a', pants:
 
 export function buildInterior(seed, town, b) {
   if (b.test) return buildLibrary(seed, town, b);
+  if (b.prof) return buildGuildShop(seed, town, b);
   const r = new RNG(hash32(seed, b.door.x, b.door.y, 555));
   const W = ROOM_W, H = ROOM_H;
   const lab = b.lab || b.bio;
@@ -167,6 +169,57 @@ export function buildInterior(seed, town, b) {
   return room;
 }
 
+// ---------------------------------------------------------------- guild shops
+// An ordinary shop (see gen/professions.js). One detail in it, the CLUE, is
+// odd: it is how a curious player finds the hidden guild.
+const SHOP_DECOR = {
+  ento: { back: [[1, 'GOODS'], [2, 'GOODS'], [7, 'GOODS'], [8, 'GOODS'], [0, 'PLANT'], [9, 'PLANT']], floor: [[0, 5, 'PLANT'], [9, 6, 'PLANT'], [1, 6, 'PLANT'], [0, 4, 'GOODS']], clue: [8, 5, 'PLANT'] },
+  geo: { back: [[1, 'SHELF'], [2, 'SHELF'], [7, 'WORKBENCH'], [8, 'WORKBENCH']], floor: [[2, 5, 'TABLE'], [3, 5, 'TABLE'], [0, 6, 'PLANT']], clue: [9, 5, 'SHELF'] },
+  marine: { back: [[1, 'TANK'], [2, 'GOODS'], [7, 'GOODS'], [8, 'TANK']], floor: [[1, 5, 'BENCH'], [2, 5, 'BENCH'], [0, 6, 'PLANT']], clue: [9, 4, 'RAILMAP'] },
+  vet: { back: [[1, 'SHELF'], [2, 'TANK'], [7, 'SHELF'], [8, 'PLANT']], floor: [[0, 5, 'BED'], [1, 6, 'RUG'], [9, 6, 'PLANT']], clue: [8, 5, 'BED'] },
+  doctor: { back: [[1, 'SHELF'], [2, 'STOVE'], [7, 'SHELF'], [8, 'PLANT']], floor: [[0, 4, 'BED'], [0, 6, 'BED'], [9, 6, 'PLANT'], [7, 5, 'CHAIR']], clue: [8, 5, 'TABLE'] },
+  micro: { back: [[1, 'GOODS'], [2, 'GOODS'], [7, 'GOODS'], [0, 'PLANT']], floor: [[2, 5, 'TABLE'], [3, 5, 'TABLE'], [9, 6, 'PLANT']], clue: [8, 4, 'STOVE'] },
+};
+const SHOP_THINGS = {
+  GOODS: { ento: 'Seed packets, clay pots and twine.', marine: 'Coils of rope, floats and nets.', micro: 'Loaves, rolls and a tray of cinnamon buns.' },
+  SHELF: { geo: 'Chisels, hammers and a ledger of orders.', vet: 'Bags of feed and rolls of bandage.', doctor: 'Clean towels and a few old, heavy books with no titles on the spines.' },
+  TANK: { marine: 'A tank of small striped fish from the harbour.', vet: 'A tank with a recovering newt.' },
+  WORKBENCH: { geo: 'A half-carved millstone and a lot of dust.' },
+  BED: { vet: 'An empty basket with a blanket.', doctor: 'A guest bed, neatly made.' },
+  BENCH: { marine: 'A bench where the fishermen mend nets.' },
+  STOVE: { doctor: 'A pot of soup. It smells of herbs.' },
+  TABLE: { geo: 'A table covered in stone dust.', micro: 'A floury table for kneading dough.' },
+  PLANT: { ento: 'A tray of seedlings.', vet: 'A potted plant, slightly chewed.', doctor: 'A potted plant.', micro: 'A pot of rosemary.', geo: 'A dusty plant.', marine: 'A plant by the window.' },
+  RUG: { vet: 'A rug covered in fur.' }, CHAIR: { doctor: 'A chair by the guest book.' },
+};
+function buildGuildShop(seed, town, b) {
+  const id = b.prof, D = SHOP_DECOR[id], P = PROFS[id];
+  const W = ROOM_W, H = ROOM_H;
+  const t = new Array(W * H).fill(T.FLOOR);
+  const set = (x, y, v) => { t[y * W + x] = v; };
+  const room = {
+    W, H, lab: false, tiles: t, npcs: [], gift: null, guild: id,
+    mat: { x: 4, y: H - 1 },
+    tile(x, y) { return x < 0 || y < 0 || x >= W || y >= H ? T.VOID : t[y * W + x]; },
+    key: `${b.door.x},${b.door.y}`,
+    clue: { x: D.clue[0], y: D.clue[1] },
+  };
+  for (let x = 0; x < W; x++) set(x, 0, T.IWALL);
+  set(4, 0, T.IWINDOW); set(6, 0, T.IWINDOW);
+  for (const [x, k] of D.back) set(x, 1, T[k]);
+  for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+  for (const [x, y, k] of D.floor) set(x, y, T[k]);
+  set(D.clue[0], D.clue[1], T[D.clue[2]]);
+  set(room.mat.x, room.mat.y, T.MAT);
+  room.npcs.push({ x: 4, y: 2, pal: P.owner, role: 'guildmaster', prof: id, fixed: true, dir: 'down' });
+  room.thing = (x, y) => {
+    const k = Object.keys(T).find((n) => T[n] === room.tile(x, y));
+    if (k === 'IWINDOW') return `${P.front}: the sign in the window is hand-painted.`;
+    return SHOP_THINGS[k]?.[id] || null;
+  };
+  return room;
+}
+
 // ---------------------------------------------------------------- the library
 // Every town's library is a big, warm reading room (20 x 14 tiles, the camera
 // follows you): an aisle of bookshelves by topic, a fireplace with armchairs,
@@ -180,6 +233,7 @@ export const SHELF_TOPICS = {
 export const LIBRARIAN_PAL = ASSESSOR_PAL;
 export const TEACHER_PAL = { hair: '#5a3a2a', skin: '#c88a5a', shirt: '#e8d8b0', pants: '#4a3a5a', coat: '#3a6a5a', outfit: 'field' };
 const READER_LINES = [
+  ...RUMOURS,
   ['Shh... I am on the best chapter.', 'The one where the hypothesis survives!'],
   ['I come here when it rains. The fire, the books...', 'And the teacher always knows what I am stuck on.'],
   ['I read about Mendel today. Eight years counting peas!', 'And I complain about counting eight Miriling.'],

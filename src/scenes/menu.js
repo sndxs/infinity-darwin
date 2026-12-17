@@ -1,5 +1,6 @@
 // Start menu, bag, career screen and field-station publishing.
-import { DISCIPLINES, DISC_INFO, speciesById, getSpecies } from '../species.js';
+import { DISCIPLINES, DISC_INFO, speciesById, getSpecies, branchOf } from '../species.js';
+import { PROFS } from '../gen/professions.js';
 import { behaviourFor, counterexample, equivalent, ruleOf, speciesBehaviours, SAMPLE_TIERS, tierFor, paperTier, nextSample, paperPoints } from '../behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName, similarity } from '../genetics.js';
 import { audio } from '../audio.js';
@@ -210,9 +211,13 @@ function calibration(st, rec, ok) {
     : 'You were NOT SURE, and rightly so: trust that feeling and test more before claiming.'];
 }
 
-export function publishNotes(game, town) {
+export function publishNotes(game, town, opts = {}) {
   const st = game.state;
-  const lines = [`Welcome to the ${town.name} FIELD STATION.`];
+  // v4 guilds: a hidden branch is reviewed only by its guild; the guild base
+  // reviews only its branch (and does not run the DNA sequencer)
+  const guild = opts.guild ? PROFS[opts.guild] : null;
+  const held = new Set();
+  const lines = [guild ? `The ${guild.field} GUILD reviews your work.` : `Welcome to the ${town.name} FIELD STATION.`];
   const add = (disc, n) => { st.published[disc] = (st.published[disc] || 0) + n; };
   const hadWork = (st.samples || []).length > 0 || Object.values(st.journal).some((e) => e.beh && Object.values(e.beh).some((r) => r.status === 'claim'));
   if (hadWork) { evidence(st, 'station_use', true, town.name); logEvent(st, `Visited the ${town.name} field station`); }
@@ -228,7 +233,7 @@ export function publishNotes(game, town) {
   };
 
   // 1. DNA sequencing
-  const samples = st.samples || [];
+  const samples = guild ? [] : st.samples || [];
   if (samples.length) {
     const bySp = new Map();
     for (const s of samples) { if (!bySp.has(s.sp)) bySp.set(s.sp, []); bySp.get(s.sp).push(s.ind); }
@@ -272,6 +277,8 @@ export function publishNotes(game, town) {
     const e = st.journal[id];
     if (!e.beh) continue;
     const sp = speciesById(st.seed, id);
+    const br = branchOf(sp);
+    if (guild ? br?.id !== guild.branch : br) { if (br && !guild && Object.values(e.beh).some((r) => r.status === 'claim')) held.add(br.name.toLowerCase()); continue; }
     for (const key of Object.keys(e.beh)) {
       const rec = e.beh[key];
       const B = behaviourFor(sp, key);
@@ -350,6 +357,7 @@ export function publishNotes(game, town) {
     st.notes[disc] = 0;
     notes.push(`${n} ${disc}`);
   }
+  if (held.size) lines.push(`The reviewers frown at your notes on ${[...held].join(' and ')}: "Nobody here studies those. Whoever taught you must know where to publish them."`);
   if (lines.length === 1) lines.push('Nothing to analyse or review yet. Bring DNA samples and well-tested hypotheses!');
   // little left to discover among the species you know: point outward
   const met = Object.keys(st.journal).map((id) => [speciesById(st.seed, id), st.journal[id]]);
@@ -363,7 +371,7 @@ export function publishNotes(game, town) {
     lines.push(`Your journal subscription arrived: ${getIssue(st.seed, vol).journal}, vol ${vol}. Read it under JOURNALS in the menu, or at any town LIBRARY.`);
   }
   if (fanfare) audio.sfx('fanfare');
-  st.lastStation = { ...town.stationFront };
+  if (!guild) st.lastStation = { ...town.stationFront };
   saveGame(st);
   lines.push('Your progress has been saved.');
   game.say(lines);

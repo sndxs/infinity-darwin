@@ -45,6 +45,7 @@ solo del modelo ECD.
 | 26 | Saunders & Rennie 2013; Reiss 1999; Russell & Burch 1959 (3R); curso INTEGRITY; Grinnell et al. 2017; Zeidler et al. 2005 | **Ética de la investigación en el modelo ECD**: noveno constructo ETH con 4 hebras para los 4 campos (honestidad y crédito, cuidado de las criaturas con las 3R, seguridad y ambiente, consecuencias para las personas). 5 observables nuevos, 8 dilemas en el mundo (física, química, biología y matemáticas), ítems de dilema en la prueba de la biblioteca, el libro "Doing Science Right", 4 lecciones (una por nivel) y la progresión de aprendizaje de 8 niveles. Se puntúa la calidad de las RAZONES, no una opinión. | `model.js`, `paths.js`, `items.js`, `surprises.js`, `knowledge.js`, `lessons.js`, `validity.js` |
 | 27 | Curso INTEGRITY; Grinnell et al. 2017 (integridad en ciencia escolar) | **Ética en el acto de publicar**: antes de la revisión por pares, dos decisiones reales de autor. Si tu afirmación usa notas importadas del paper de otro investigador: CITARLAS o no (`eth_credit`). Si algunas de tus notas no encajan con tu idea: REPORTARLAS o dejarlas fuera (`eth_integrity`). Así la evidencia ética sale de lo que el jugador HACE, no solo de dilemas. | `menu.js`, `interior.js` |
 | 28 | Saunders & Rennie 2013 (la ética como conversación) | **Pregunta para pensar después de cada dilema**: "THINK ABOUT IT: ¿quién vive río abajo de tus experimentos?". No se puntúa; queda en el registro para que el docente la retome en clase. | `surprises.js` |
+| 29 | Shaffer 2006 (juegos epistémicos); Gee 2004 (espacios de afinidad); Dolbear 1897; Dodick & Orion 2003; Snow 1855 | **Profesiones secretas**: seis gremios ocultos (entomología, geología, biología marina, veterinaria, medicina, microbiología). Cada uno tiene: un negocio de fachada en algunos pueblos, una iniciación de 3 pasos (fijarse en algo, razonar y probarlo en terreno), un juramento ético, una habilidad, una rama oculta del árbol de la vida, un puzzle propio y una progresión de 6 niveles. Las pistas están fuera del juego (`guilds.html`). | `professions.js`, `guild.js`, `guilds.js`, `species.js`, `towns.js`, `interiors.js`, `overworld.js`, `underwater.js`, `menu.js`, `guilds.html` |
 
 ---
 
@@ -963,4 +964,54 @@ entre perspectivas, guiada por el docente.
 IT" con una pregunta abierta (p. ej. "¿Pueden respetarse a la vez una mirada
 sagrada y una científica de la misma criatura? ¿Cómo?"). No se puntúa; queda en
 el registro de actividad que el docente puede exportar.
+
+---
+
+## Ciclo 29. Profesiones secretas
+
+**Fuentes:**
+- Shaffer (2006), *Epistemic frames for epistemic games*. Una profesión es una
+  forma de conocer: habilidades, conocimiento, valores, identidad y una manera
+  de justificar decisiones. Por eso cada iniciación pide una práctica, un
+  razonamiento y un valor.
+- Gee (2004), espacios de afinidad. Los jugadores aprenden compartiendo lo
+  que saben en sitios fuera del juego. Por eso las pistas viven en
+  `guilds.html`, una libreta de rumores sin enlace desde el juego.
+- Contenido de los puzzles: Dolbear (1897), el canto de grillos y la
+  temperatura; Dodick & Orion (2003), la comprensión del tiempo geológico y la
+  superposición; Snow (1855), el cólera y el pozo; dosis por kg y ventana
+  terapéutica; el crecimiento microbiano por duplicación (las clases de
+  Vanderbilt muestran que a los estudiantes les sorprende la meseta).
+
+**Diseño.** En la mitad de los pueblos (nunca el primero), una casa común
+esconde un negocio de fachada. Solo el letrero del pueblo da una pista
+("Known for its old garden shop.").
+
+| Gremio | Fachada | Pista dentro | Prueba en terreno | Habilidad | Rama | Puzzle |
+|---|---|---|---|---|---|---|
+| Entomología | Garden shop | helecho con escarabajo | mirar en 5 árboles | caminar sobre árboles; insectos en la copa | INSECTS | `chirp`: cantos vs temperatura (lineal con umbral) |
+| Geología | Stonemason | concha en una piedra | acertijo + golpear 3 rocas | estudiar toda roca: ígnea o sedimentaria; fósiles | FOSSILS | `strata`: edad vs profundidad, con hueco (discordancia) |
+| Biología marina | Boathouse | carta náutica con círculo negro | bucear a +25 casillas de la costa | mar profundo | DEEP SEA LIFE | `glow`: brilla si llega poca luz (profundidad Y noche) |
+| Veterinaria | Animal shelter | animal enfermo en canasto | diagnóstico + curar 2 en terreno | SALA: pacientes | PARASITES | `dose`: mg por kg con ventana segura |
+| Medicina | Inn | libro de huéspedes | acertijo de John Snow | CLÍNICA: brotes en el pueblo | HUMAN PATHOGENS | `outbreak`: qué comparten los enfermos; hervir el agua |
+| Microbiología | Bakery | masa madre que burbujea | muestras de pantano y mar con hisopo | muestras + MICROSCOPIO | MICROBES | `growth`: duplicación vs suma, límite de comida, frío |
+
+Al final de cada iniciación hay un juramento: una pregunta ética del oficio
+que registra evidencia ETH. Tras la iniciación, el negocio es la **base del
+gremio**: PUBLICAR, CAMINO DEL GREMIO (la progresión de 6 niveles, según los
+papers publicados de la rama), el servicio propio y el ÁRBOL DE LA VIDA. Las
+notas de una rama oculta solo se publican en su gremio; la estación de campo
+las rechaza con una pista ("Whoever taught you must know where to publish
+them").
+
+**Pruebas:**
+- Los 6 puzzles generan reglas distintas y siempre incluyen un rival.
+- Las 6 iniciaciones se completaron de punta a punta. En geología, la
+  respuesta equivocada al acertijo no avanza.
+- La estación de campo rechazó las notas de insectos y el gremio las aceptó:
+  especie nueva descrita, 1 paper en la rama.
+- La sala, la clínica y el microscopio abren encuentros con `dose`,
+  `outbreak` y `growth`.
+- El entomólogo puede caminar sobre árboles fuera de los pueblos.
+- Autopiloto: 6 encuentros sin fricciones ni errores nuevos.
 

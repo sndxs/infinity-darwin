@@ -14,7 +14,7 @@ export const FAMILIES_PER_DISC = 8;
 // families are PLANT_BASE + c*PLANT_STRIDE + ...  Kind 0 is the home continent.
 export const FAUNA_STRIDE = 32;
 export const PLANT_STRIDE = 16;
-export const faunaOf = (family) => (family >= PLANT_BASE ? Math.floor((family - PLANT_BASE) / PLANT_STRIDE) : Math.floor(family / FAUNA_STRIDE));
+export const faunaOf = (family) => (family >= BRANCH_BASE ? 0 : family >= PLANT_BASE ? Math.floor((family - PLANT_BASE) / PLANT_STRIDE) : Math.floor(family / FAUNA_STRIDE));
 
 export const DISC_INFO = {
   Biology: {
@@ -218,6 +218,11 @@ function baseGenome(seed, family) {
     accent: r.int(0, 359),
   };
 }
+function baseGenomeB(seed, family) {
+  const g = baseGenome(seed, family), bi = branchIndex(family);
+  if (bi >= 0) BRANCH_LOOK[bi](new RNG(hash32(seed, family, 107)), g);
+  return g;
+}
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -248,7 +253,7 @@ export function genomeOf(seed, family, tier) {
   const key = `${seed}:${family}:${tier}`;
   let g = genomeCache.get(key);
   if (g) return g;
-  g = tier <= 0 ? baseGenome(seed, family) : mutate(genomeOf(seed, family, tier - 1), new RNG(hash32(seed, family, tier, 202)));
+  g = tier <= 0 ? baseGenomeB(seed, family) : mutate(genomeOf(seed, family, tier - 1), new RNG(hash32(seed, family, tier, 202)));
   genomeCache.set(key, g);
   return g;
 }
@@ -268,7 +273,7 @@ const rootCache = new Map();
 function familyRoot(seed, family) {
   const key = `${seed}:${family}`;
   if (rootCache.has(key)) return rootCache.get(key);
-  const first = family >= PLANT_BASE ? PLANT_BASE : 0;
+  const first = family >= BRANCH_BASE ? BRANCH_BASE : family >= PLANT_BASE ? PLANT_BASE : 0;
   const taken = new Set();
   for (let f = first; f < family; f++) taken.add(familyRoot(seed, f));
   const r = new RNG(hash32(seed, family, 303));
@@ -287,6 +292,13 @@ function commonName(seed, family, tier) {
 }
 
 // ---------------------------------------------------------------- species
+function branchName(seed, family, tier) {
+  const ends = BRANCHES[branchIndex(family)].ends;
+  let root = familyRoot(seed, family);
+  const end = ends[(hash32(seed, family, 0, 306) + tier * 3) % ends.length];
+  if (VOWELS.includes(root[root.length - 1]) && VOWELS.includes(end[0])) root = root.slice(0, -1);
+  return cap(root + end);
+}
 
 const speciesCache = new Map();
 
@@ -296,6 +308,41 @@ const speciesCache = new Map();
 // every lookup by id works for plants too.
 export const PLANT_BASE = 1000;
 export const PLANT_FAMILIES_PER_DISC = 4;
+
+// ---------------------------------------------------------------- hidden branches
+// v4 (secret professions): six branches of the tree of life that only a guild
+// member can meet. Families start at BRANCH_BASE, BRANCH_STRIDE per branch
+// (discipline = family % 4, as everywhere).
+export const BRANCH_BASE = 3000, BRANCH_STRIDE = 32, BRANCH_FAMILIES = 8;
+export const BRANCHES = [
+  { id: 'insect', name: 'INSECTS', prof: 'ento', habitat: 'canopy', puzzles: ['chirp', 'feed'], ends: ['wing', 'mite', 'fly', 'bug', 'moth', 'hopper'] },
+  { id: 'fossil', name: 'FOSSILS', prof: 'geo', habitat: 'strata', puzzles: ['strata'], ends: ['odon', 'saurus', 'ites', 'ichnus', 'therium'] },
+  { id: 'abyss', name: 'DEEP SEA LIFE', prof: 'marine', habitat: 'abyss', puzzles: ['glow', 'feed'], ends: ['angler', 'gulper', 'lantern', 'eel', 'squid'] },
+  { id: 'parasite', name: 'PARASITES', prof: 'vet', habitat: 'host', puzzles: ['dose'], ends: ['worm', 'fluke', 'tick', 'louse'] },
+  { id: 'germ', name: 'HUMAN PATHOGENS', prof: 'doctor', habitat: 'clinic', puzzles: ['outbreak'], ends: ['coccus', 'virus', 'bacillus', 'vibrio'] },
+  { id: 'microbe', name: 'MICROBES', prof: 'micro', habitat: 'micro', puzzles: ['growth'], ends: ['ella', 'monas', 'spora', 'yeast', 'coccus'] },
+];
+export const branchIndex = (family) => (family >= BRANCH_BASE ? Math.floor((family - BRANCH_BASE) / BRANCH_STRIDE) : -1);
+export const branchOf = (sp) => BRANCHES[branchIndex(sp.family)] || null;
+export const isPlantFamily = (family) => family >= PLANT_BASE && family < BRANCH_BASE;
+// A branch species met at (x, y): the lineage tier comes from the distance to
+// the origin, the family from the region (a few families per region).
+export function branchSpecies(seed, bid, x, y, origin, r) {
+  const b = BRANCHES.findIndex((B) => B.id === bid);
+  const tier = Math.floor(Math.hypot(x - origin.x, y - origin.y) / TIER_DISTANCE);
+  const di = r.int(0, DISCIPLINES.length - 1);
+  const k = hash32(seed, Math.floor(x / 64), Math.floor(y / 64), di, b, 81) % BRANCH_FAMILIES;
+  return getSpecies(seed, BRANCH_BASE + b * BRANCH_STRIDE + di + DISCIPLINES.length * k, tier);
+}
+// How each branch looks: the usual body plan, bent toward its kind.
+const BRANCH_LOOK = [
+  (r, g) => Object.assign(g, { rx: r.int(5, 8), ry: r.int(4, 5), headR: r.int(3, 4), headMode: 1, legs: 4, legLen: r.int(2, 3), legW: 2, ears: r.pick([5, 3]), arms: r.pick([2, 3]) }),
+  (r, g) => Object.assign(g, { sat: r.int(6, 14), lit: r.int(55, 62), hue: r.int(25, 45) }),
+  (r, g) => Object.assign(g, { lit: r.int(24, 34), ears: 3, eyeSize: 2, legs: 0, legLen: 0, arms: r.pick([3, 4]), accent: r.int(150, 200) }),
+  (r, g) => Object.assign(g, { legs: 0, legLen: 0, arms: 4, rx: r.int(10, 12), ry: r.int(3, 4), headR: 3, headMode: 0, ears: 0, pattern: 1 }),
+  (r, g) => Object.assign(g, { legs: 0, legLen: 0, ears: 0, headMode: 0, rx: 8, ry: 8, back: 1, arms: 0, mouth: 0, hue: r.int(300, 360) % 360 }),
+  (r, g) => Object.assign(g, { legs: 0, legLen: 0, ears: 0, headMode: 0, rx: r.int(9, 11), ry: r.int(6, 8), back: 2, arms: 4, mouth: 0, hue: r.int(90, 180) }),
+];
 const PLANT_ENDS = ['wort', 'bloom', 'fern', 'leaf', 'thorn', 'cap', 'vine', 'moss', 'bell', 'reed', 'root', 'petal'];
 
 function basePlantGenome(seed, family) {
@@ -358,14 +405,14 @@ export function getSpecies(seed, family, tier) {
   let sp = speciesCache.get(key);
   if (sp) return sp;
   const disc = DISCIPLINES[family % DISCIPLINES.length];
-  const plant = family >= PLANT_BASE;
+  const plant = isPlantFamily(family);
   const g = plant ? plantGenome(seed, family, tier) : genomeOf(seed, family, tier);
   sp = {
     id: `${family}.${tier}`,
     seed, family, tier, disc,
     kind: plant ? 'plant' : 'animal',
     habitat: familyHabitat(seed, family),
-    name: plant ? plantName(seed, family, tier) : commonName(seed, family, tier),
+    name: plant ? plantName(seed, family, tier) : family >= BRANCH_BASE ? branchName(seed, family, tier) : commonName(seed, family, tier),
     sci: `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
     genome: g,
     rule: makeRule(new RNG(hash32(seed, family, tier, 404)), disc, tier),
@@ -408,6 +455,7 @@ export const HAB_ALL = ['grass', 'forest', 'desert', 'water', 'snow', 'swamp', '
 const HAB_FALLBACK = { snow: 'grass', swamp: 'water', jungle: 'forest', reef: 'water', grass: 'forest', forest: 'grass', desert: 'grass', water: 'grass' };
 
 export function familyHabitat(seed, family) {
+  if (family >= BRANCH_BASE) return BRANCHES[branchIndex(family)]?.habitat || null;
   if (family >= PLANT_BASE) return null;
   const kind = Math.floor(family / FAUNA_STRIDE), k = Math.floor((family % FAUNA_STRIDE) / DISCIPLINES.length);
   if (kind === 0) {

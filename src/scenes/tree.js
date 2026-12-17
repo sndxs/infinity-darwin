@@ -3,7 +3,7 @@
 //   o  seen          ●  described          ◉  DNA sequenced
 //   a thick green link joins two neighbouring generations sequenced with DNA
 //   (a lineage link); a thin line is a relationship you have not confirmed yet.
-import { speciesById, getSpecies, DISCIPLINES, DISC_INFO, PLANT_BASE, TIER_DISTANCE } from '../species.js';
+import { speciesById, getSpecies, DISCIPLINES, DISC_INFO, PLANT_BASE, TIER_DISTANCE, isPlantFamily, branchOf } from '../species.js';
 import { variantFreq } from '../noise.js';
 import { INK, MUTED } from '../ui.js';
 
@@ -27,10 +27,10 @@ export class TreeScene {
     for (const id of Object.keys(st.journal || {})) {
       const sp = speciesById(st.seed, id);
       if (!sp) continue;
-      if (!fams.has(sp.family)) fams.set(sp.family, { family: sp.family, disc: sp.disc, plant: sp.family >= PLANT_BASE, seen: [] });
+      if (!fams.has(sp.family)) fams.set(sp.family, { family: sp.family, disc: sp.disc, plant: isPlantFamily(sp.family), branch: branchOf(sp)?.name || null, seen: [] });
       fams.get(sp.family).seen.push(sp.tier);
     }
-    const order = (f) => DISCIPLINES.indexOf(f.disc) * 10 + (f.plant ? 5 : 0);
+    const order = (f) => (f.branch ? 100 + f.family : DISCIPLINES.indexOf(f.disc) * 10 + (f.plant ? 5 : 0));
     this.rows = [...fams.values()].sort((a, b) => order(a) - order(b) || a.family - b.family);
     for (const r of this.rows) { r.seen.sort((a, b) => a - b); r.max = r.seen[r.seen.length - 1]; }
     this.maxTier = Math.max(0, ...this.rows.map((r) => r.max));
@@ -161,7 +161,7 @@ export class TreeScene {
       ui.text(`Look about ${TIER_DISTANCE * t} tiles from the first town.`, 8, y + 9, { size: 5, color: MUTED });
     } else {
       ui.text(`${sp.name}`, 8, y, { size: 7, color: col });
-      ui.text(`gen ${t} · ${r.disc}${r.plant ? ' plant' : ''}`, 168, y + 1, { size: 5, align: 'right', color: MUTED });
+      ui.text(`gen ${t} · ${r.branch || r.disc}${r.plant ? ' plant' : ''}`, 168, y + 1, { size: 5, align: 'right', color: MUTED });
       const done = Object.values(e.beh || {}).filter((b) => b.status === 'done').length;
       const n = e.dna?.inds?.length || 0;
       const parts = [e.documented ? 'described' : 'seen', `${done} rule${done === 1 ? '' : 's'}`, n ? `DNA n=${n}` : 'no DNA'];

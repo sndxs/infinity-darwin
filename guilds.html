@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes on the hidden guilds</title>
+  <meta name="description" content="A player's notebook of rumours about the hidden guilds of Infinity Darwin.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root { --paper: #f3efe2; --card: #fffdf6; --ink: #1d2b26; --muted: #7a766c; --line: #e2dccb; --accent: #6a4a90; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 28px 24px 60px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    .lead { color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; margin-top: 16px; }
+    h2 { font-size: 17px; margin: 0 0 6px; }
+    .riddle { font-style: italic; white-space: pre-line; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--accent); }
+    ol { margin: 6px 0 0 20px; padding: 0; }
+    .path li { margin: 3px 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Notes on the hidden guilds</h1>
+  <p class="lead">Things heard on the roads of Infinity Darwin. Nobody in the game will tell you any of this. Read the riddles first; open the spoilers only if you are stuck, and if you find something new, tell your classmates.</p>
+  <div id="guilds"></div>
+  <p class="muted">For teachers: each guild is an "epistemic game" (Shaffer 2006): a practice, a way of reasoning and a professional value. Guild puzzles are scored like every other puzzle; the oath at the end of each initiation counts as research-ethics evidence. Clicking the spoilers below changes nothing in the game.</p>
+</div>
+<script type="module">
+  import { PROFS, OATHS } from './src/gen/professions.js';
+  const RIDDLES = {
+    ento: 'Where seeds are sold, a lady of seven spots\nwashes her feelers. Look where others don\'t.\nThen knock on five green houses, and come back.',
+    geo: 'A shell where no sea has been for an age.\nThe man who cuts stone keeps it on his shelf.\nAnswer him well, then knock on three stones.',
+    marine: 'The boatman\'s chart has a black circle.\nGo where the shore is far behind you\nand look down into the dark.',
+    vet: 'A basket by the window. It coughs, it sneezes, it sleeps.\nName what ails it,\nthen heal two out in the wild.',
+    doctor: 'Read the guest book where travellers rest.\nThree fevers, one well.\nAnswer as John Snow would.',
+    micro: 'Something alive bubbles on the baker\'s stove.\nBring her the swamp and the sea,\neach caught on a clean swab.',
+  };
+  const STEPS = {
+    ento: ['Find a town whose sign mentions its GARDEN SHOP.', 'Inside, examine the fern in front of the counter (the one with the beetle).', 'Talk to the owner.', 'Outside, face 5 different trees and press A.', 'Go back and talk to the owner.'],
+    geo: ['Find a town whose sign mentions its STONEMASON.', 'Examine the split stone on the shelf by the right wall.', 'Talk to the mason and explain the shell.', 'Face 3 different rocks on the map and press A.', 'Go back.'],
+    marine: ['Find a town whose sign mentions its BOATHOUSE.', 'Examine the sea chart by the right wall.', 'Talk to the boatman.', 'Swim out to the open sea and SNORKEL more than 25 tiles from any shore.', 'Go back.'],
+    vet: ['Find a town whose sign mentions its SHELTER.', 'Examine the basket by the right wall.', 'Talk to the keeper and diagnose the animal.', 'Cure 2 sick creatures in the wild (EXAMINE, then medicine).', 'Go back.'],
+    doctor: ['Find a town whose sign mentions its INN.', 'Examine the guest book on the table.', 'Talk to the innkeeper and find the cause.', 'Talk again.'],
+    micro: ['Find a town whose sign mentions its BREAD.', 'Examine the jar on the stove.', 'Talk to the baker.', 'With a DNA SWAB in your bag, face mud or reeds and press A; then the open sea.', 'Go back.'],
+  };
+  const el = document.getElementById('guilds');
+  for (const [id, P] of Object.entries(PROFS)) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<h2>${P.field}</h2>
+      <p class="riddle">${RIDDLES[id]}</p>
+      <details><summary>Spoiler: how to join</summary><ol>${STEPS[id].map((s) => `<li>${s}</li>`).join('')}</ol>
+        <p>Last of all, the guild asks a question about how ${/^[AEIOU]/.test(P.title) ? "an" : "a"} ${P.title.toLowerCase()} should act: ${OATHS[id].q.replace(/"/g, '')}</p></details>
+      <details><summary>What you can do once you are in</summary><p>${P.ability}</p></details>
+      <details><summary>The guild path (learning progression)</summary><ol class="path">${P.path.map((s) => `<li>${s}</li>`).join('')}</ol></details>`;
+    el.appendChild(card);
+  }
+</script>
+</body>
+</html>

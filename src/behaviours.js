@@ -22,8 +22,9 @@ import { EQUILIBRIUM } from './disciplines/equilibrium.js';
 import { CHANCE } from './disciplines/chance.js';
 import {
   ALL_STIMULI, COLORS, DISC_INFO, MAX_N, describeStimulus,
-  makeRule as makeFeedRule, ruleText as feedRuleText, signature as feedSig, testRule,
+  makeRule as makeFeedRule, ruleText as feedRuleText, signature as feedSig, testRule, branchOf,
 } from './species.js';
+import { GUILD_PUZZLES } from './disciplines/guilds.js';
 
 // ---------------------------------------------------------------- individuals
 
@@ -313,6 +314,7 @@ export function behaviourFor(sp, key) {
   if (key === 'cross') return GENETICS;
   if (key === 'shift') return EQUILIBRIUM;
   if (key === 'chance') return CHANCE;
+  if (GUILD_PUZZLES[key]) return GUILD_PUZZLES[key];
   return (sp.kind !== 'plant' && BY_DISC[sp.disc]?.[key]) || BEHAVIOURS[key];
 }
 
@@ -337,6 +339,8 @@ export function migratePuzzles(st, speciesById) {
 // Every species feeds; older lineages show more behaviours.
 export function speciesBehaviours(sp) {
   if (sp._behs) return sp._behs;
+  const br = branchOf(sp);
+  if (br) return (sp._behs = br.puzzles.slice());
   const r = new RNG(hash32(sp.seed, sp.family, 909));
   const order = isPlant(sp) ? ['hunt', 'habitat'] : EXTRA.slice();
   for (let i = order.length - 1; i > 0; i--) { const j = r.int(0, i); [order[i], order[j]] = [order[j], order[i]]; }

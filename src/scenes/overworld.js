@@ -24,6 +24,7 @@ import { openStartMenu, toolUsed } from './menu.js';
 import { MapScene } from './map.js';
 import { UnderwaterScene } from './underwater.js';
 import { isOcean, continentAt } from '../gen/geo.js';
+import { guildInteract, canopyStep, canClimb, TREE_TILES } from './guild.js';
 import { surpriseTick, surpriseMod } from '../gen/surprises.js';
 
 import { playerPal } from '../avatar.js';
@@ -95,6 +96,7 @@ export class OverworldScene {
   blocked(x, y, self) {
     const t = this.world.tile(x, y);
     if (t === T.WATER) { if (self !== this.player || !this.player.swimming) return true; }
+    else if (self === this.player && TREE_TILES.has(t) && canClimb(this.game.state) && !this.world.townAtTile(x, y)) { /* the entomologist climbs */ }
     else if (isSolid(t)) return true;
     if (this.world.itemAt(x, y)) return true;
     if (self !== this.player && this.player.x === x && this.player.y === y) return true;
@@ -226,6 +228,7 @@ export class OverworldScene {
       }
     }
     if (++this.stepsSinceSave >= 40) { this.stepsSinceSave = 0; saveGame(st); }
+    if (canopyStep(this, here)) return;
     const hab = HAB_TILE[here];
     if (hab && (hab !== 'water' || p.swimming)) {
       const lure = activeLure(st, hab);
@@ -390,6 +393,7 @@ export class OverworldScene {
     }
     const t = this.world.tile(fx, fy);
     if (t === T.FLORA) { this.studyPlant(fx, fy); return; }
+    if (guildInteract(this, fx, fy, t)) return;
     if (t === T.BOARD_Q) { const town = this.world.townAtTile(fx, fy); if (town) { openBoard(this.game, town); return; } }
     if (t === T.SIGN) {
       const town = this.world.townAtTile(fx, fy);
