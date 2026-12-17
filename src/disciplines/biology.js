@@ -232,9 +232,10 @@ const court = {
   })),
   suitorText: suitor,
   ruleText(sp, rule) {
-    let s = `Chooses ${atomText(rule)}`;
-    if (rule.tie) s += `; if tied, ${atomText(rule.tie)}`;
-    return s;
+    if (!rule.tie) return `Chooses ${atomText(rule)}`;
+    // two conditions: without the explanations in brackets, so it stays readable
+    const bare = (t) => t.replace(/ \([^)]*\)/, '');
+    return `Chooses ${bare(atomText(rule))}; if tied, ${bare(atomText(rule.tie))}`;
   },
   obsText: (sp, o) => [`${suitor(o.i.a)} vs ${suitor(o.i.b)}`, o.o === 0 ? 'LEFT' : o.o === 1 ? 'RIGHT' : 'NONE', o.o >= 0],
   outText: (sp, o) => (o.o === 0 ? 'LEFT' : o.o === 1 ? 'RIGHT' : 'NONE'),

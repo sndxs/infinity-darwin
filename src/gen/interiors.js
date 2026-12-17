@@ -69,6 +69,7 @@ function freeTile(room, r, xs, ys) {
   for (let i = 0; i < 80; i++) {
     const x = r.int(xs[0], xs[1]), y = r.int(ys[0], ys[1]);
     if (!isSolid(room.tile(x, y)) && room.tile(x, y) !== T.MAT && !room.npcs.some((n) => n.x === x && n.y === y)
+      && !(x === 4 && y === 4) // the spot in front of the counter stays free for you
       && !(x === room.mat.x && y === room.mat.y - 1)) return { x, y };
   }
   return null;

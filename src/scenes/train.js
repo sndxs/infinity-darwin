@@ -46,7 +46,13 @@ export function openTrain(game, interior) {
   if (!list.length) { game.say('The tracks are being repaired. No trains today.'); return; }
   const o = game.world.origin;
   const genOf = (t) => Math.floor(Math.hypot(t.x - o.x, t.y - o.y) / TIER_DISTANCE);
-  game.say(['Welcome aboard! Where would you like to go?'], () => game.push(new ChoiceScene(game, {
+  // the end of the line: beyond it, only the sea (and older lineages on other continents)
+  const far = (t) => Math.hypot(t.x - o.x, t.y - o.y);
+  const edge = list.every((f) => far(f.town) <= far(here) + 20);
+  const hello = edge
+    ? ['Welcome aboard! This is as far out as the railway goes.', 'Beyond the coast lie other continents, with more evolved species. The rails do not cross the sea: you will have to SWIM (press A facing the water).', 'Where would you like to go?']
+    : ['Welcome aboard! Where would you like to go?'];
+  game.say(hello, () => game.push(new ChoiceScene(game, {
     x: 4, y: 26, w: 168, size: 6, lineH: 11,
     options: [...list.map((f) => `${f.express ? 'EXPRESS ' : ''}${f.town.name} ${f.dir}`.slice(0, 24)), 'CANCEL'],
     drawExtra: (ui, cur) => {

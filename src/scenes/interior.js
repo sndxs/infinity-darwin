@@ -83,6 +83,8 @@ export class InteriorScene {
     const [dx, dy] = DIRS[n.dir];
     const tx = n.x + dx, ty = n.y + dy;
     if (Math.abs(tx - n.homeX) > 2 || Math.abs(ty - n.homeY) > 2) return;
+    // nobody loiters in front of a counter: that is where you talk to the clerk
+    if (this.room.tile(tx, ty - 1) === T.COUNTER && this.room.npcs.some((m) => m.fixed && m.x === tx && m.y === ty - 2)) return;
     if (!this.blocked(tx, ty, n)) n.start(dx, dy, STEP_TIME * 1.5);
   }
 

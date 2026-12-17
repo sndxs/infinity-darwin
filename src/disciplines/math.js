@@ -219,6 +219,10 @@ const FEAT_TEXT = {
   arith: 'the dance whose steps change by the same amount (an arithmetic pattern)', sym: 'the symmetric dance (first step = last step)',
   rise: 'the dance that keeps rising', sum: 'the dance with the bigger total', evenSum: 'a dance with an even total', prod: 'the dance with the bigger product',
 };
+const TIE_TEXT = {
+  arith: 'the evenly changing dance', sym: 'the symmetric dance', rise: 'the rising dance',
+  sum: 'the bigger total', evenSum: 'an even total', prod: 'the bigger product',
+};
 function score(rule, t) { const x = FEAT[rule.f](t); return rule.min ? -x : x; }
 function pick(rule, a, b) {
   const sa = score(rule, a), sb = score(rule, b);
@@ -275,7 +279,8 @@ const court = {
   suitorText: dance,
   ruleText(sp, rule) {
     let s = `Chooses ${FEAT_TEXT[rule.f]}`;
-    if (rule.tie) s += `; if tied, ${FEAT_TEXT[rule.tie.f]}`;
+    // the tie-breaker is said briefly, without the bracketed explanation
+    if (rule.tie) s = `Chooses ${rule.f === 'arith' ? 'the evenly changing dance (steps change by the same amount)' : FEAT_TEXT[rule.f].replace(/ \([^)]*\)/, '')}; if tied, ${TIE_TEXT[rule.tie.f]}`;
     return s;
   },
   obsText: (sp, o) => [`${dance(o.i.a)} vs ${dance(o.i.b)}`, o.o === 0 ? 'LEFT' : o.o === 1 ? 'RIGHT' : 'NONE', o.o >= 0],

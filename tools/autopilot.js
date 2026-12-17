@@ -35,7 +35,11 @@ import { T } from '/src/tiles.js';
 import { workableFamilies, missing, techLevel, familyKnowledge, RECIPE, MAX_LEVEL, essencePiles, mixResult, essenceKnown } from '/src/gen/gadgets.js';
 import { stewardKnowledge, stewardOf, FARM_COST } from '/src/gen/farming.js';
 import { money } from '/src/scenes/market.js'; // reads START_MONEY (60) on a new game
-import { speciesById } from '/src/species.js';
+import { speciesById, TIER_DISTANCE } from '/src/species.js';
+import { destinations } from '/src/scenes/train.js';
+import { continentAt, isOcean } from '/src/gen/geo.js';
+import { summary, CONSTRUCTS } from '/src/ecd/model.js';
+import { behaviourFor, speciesBehaviours } from '/src/behaviours.js';
 
 const g = () => window.game;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -86,6 +90,19 @@ async function settle(home, pick = exitIndex, limit = 150) {
     const t = top();
     if (g().fading) { await sleep(80); continue; }
     if (t.pages) { capture(); await press('a', 50, 170); continue; }
+    if (t.q) { await notebook(t); continue; }
+    if (name(t) === 'StageScene') {
+      if (t.choice) {
+        // a fairly good scientist: the sound option 3 times in 4; adopts a pet when offered
+        const opts = t.choice.options, good = opts.findIndex((o) => o.good || /^Yes/.test(o.text));
+        const i = good >= 0 && Math.random() < 0.75 ? good : Math.floor(Math.random() * opts.length);
+        (S.stats.stories ||= []).push(`${t.title} / ${t.chapter}: ${opts[i].text.slice(0, 40)}${opts[i].good ? ' (good)' : ''}`);
+        let k = 0; while (t.choice && t.choice.cursor !== i && k++ < 6) await press('down', 40, 90);
+      }
+      await press('a', 50, 120);
+      continue;
+    }
+    if (t.options?.[0] === "LET'S GO") { await press('a', 60, 400); continue; }
     if (t.options) {
       let i = pick(t.options.map(String));
       if (i == null || i < 0) i = exitIndex(t.options);
@@ -201,8 +218,13 @@ async function field(maxClaims = 2, maxEnc = 8) {
     const p = o.player, here = HAB_TILE[o.world.tile(p.x, p.y)];
     if (here && here !== 'water') {
       const ok = Object.values(DIRV).filter(([dx, dy]) => HAB_TILE[o.world.tile(p.x + dx, p.y + dy)] && !o.blocked(p.x + dx, p.y + dy, p));
-      const [dx, dy] = ok[Math.floor(Math.random() * ok.length)] || [0, 1];
-      await step(o, p.x + dx, p.y + dy);
+      if (!ok.length) { // a lone patch: go find a bigger one
+        const x0 = p.x, y0 = p.y;
+        await walkTo((x, y) => { const h = HAB_TILE[o.world.tile(x, y)]; return h && h !== 'water' && Math.abs(x - x0) + Math.abs(y - y0) > 3; }, 'more tall grass');
+        continue;
+      }
+      const [dx, dy] = ok[Math.floor(Math.random() * ok.length)];
+      if (!(await step(o, p.x + dx, p.y + dy))) S.stuck = (S.stuck || 0) + 1;
     } else await walkTo((x, y) => { const h = HAB_TILE[o.world.tile(x, y)]; return h && h !== 'water'; }, 'tall grass');
   }
   ledger('after field');
@@ -252,6 +274,7 @@ async function microscope(room) {
     if (!r) { friction('cannot reach the microscope'); return; }
     for (const [x, y] of r) await step(room, x, y);
     const spot = spots.find((s) => s[0] === room.player.x && s[1] === room.player.y);
+    if (!spot) { friction('microscope: blocked on the way'); return; }
     await face(room, spot[2]);
     const kind = st.cells[0].kind, sure = Math.random() < 0.8;
     const n0 = st.cells.length;
@@ -525,6 +548,189 @@ async function noticeBoard(town) {
   say(`notice board: ${took ? 'took an adventure' : 'nothing taken'}`);
 }
 
+// ---------------------------------------------------------------- long game
+// Darwin's notebook: the bot reads the page like a careful student would.
+// Refutation questions: the new note breaks the idea (NO). Diagnosis: examine
+// until one disease fits every symptom seen, then name it. Otherwise it reads
+// the rows it can check, and guesses the rest (logged as guesses).
+async function notebook(nb) {
+  const q = nb.q;
+  let pick = Math.floor(Math.random() * q.options.length), how = 'guess';
+  if (q.options.join() === 'YES,NO') { pick = 1; how = 'refute'; }
+  const seen = nb.sections.find((x) => x.label === 'SYMPTOMS SEEN')?.rows.map((r) => r.text) || [];
+  const table = nb.sections.find((x) => x.label === 'DISEASES AND THEIR SYMPTOMS')?.rows.map((r) => r.text) || [];
+  const fit = table.map((t, i) => [i, t]).filter(([, t]) => seen.every((s) => t.split(': ')[1].split(', ').includes(s)));
+  if (q.options.join() === 'EXAMINE,DIAGNOSE') { pick = fit.length > 1 ? 0 : 1; how = 'diag'; }
+  else if (table.length && q.options.length === table.length) { pick = fit[0]?.[0] ?? 0; how = 'diag'; }
+  (S.stats.notebook ||= []).push({ q: q.prompt.slice(0, 60), how });
+  let s = 0; while (q.cursor !== pick && s++ < 8) await press('down', 40, 90);
+  await press('a', 60, 350);
+}
+
+async function meetDarwin() {
+  const o = ow(), d = o.darwin;
+  if (!d || top() !== o) return;
+  const st = g().state, D = st.darwin || {};
+  const ok = await walkTo((x, y) => Math.abs(x - d.x) + Math.abs(y - d.y) === 1, 'Darwin');
+  if (!ok || !o.darwin || top() !== o) { await settle(o); return; }
+  await face(o, dirTo(o.player, d.x, d.y));
+  const c0 = (D.challenges?.count ?? 0);
+  await press('a', 60, 400);
+  await settle(o);
+  S.stats.darwin = (S.stats.darwin || 0) + 1;
+  const last = (st.log || []).slice(-4).map((e) => e.text || e).join(' | ');
+  say(`DARWIN: ${last.slice(0, 120)}`);
+}
+
+const genAt = (x, y) => { const o = g().world.origin; return Math.floor(Math.hypot(x - o.x, y - o.y) / TIER_DISTANCE); };
+
+// Take a train to the farthest station we can afford (keeping a reserve).
+async function trainFar(reserve = 30) {
+  const o = ow(), n = nearestTown(o.world, o.player.x, o.player.y), town = n.town;
+  const bd = town.buildings.find((b) => b.train);
+  if (!bd) { friction(`${town.name} has no railway station`); return false; }
+  const st = g().state, list = destinations(g().world, town);
+  const O = g().world.origin, far = (t) => Math.hypot(t.x - O.x, t.y - O.y);
+  const options = list.map((f) => ({ f, gen: genAt(f.town.x, f.town.y), r: far(f.town) })).filter((x) => (st.bag.pass || 0) > 0 || money(st) - x.f.fare >= reserve);
+  if (!options.length) { friction(`cannot afford a train from ${town.name} (${money(st)} cr)`); return false; }
+  options.sort((a, b) => b.r - a.r); // always outward, away from the first outpost
+  if (options[0].r <= far(town) + 20) { say(`no station farther out than ${town.name}`); return 'edge'; }
+  if (options[0].r <= far(town)) say(`no station farther out than ${town.name}: ${list.map((f) => `${f.town.name} ${Math.round(far(f.town))}`).join(', ')} vs ${Math.round(far(town))}`);
+  const want = options[0], label = `${want.f.express ? 'EXPRESS ' : ''}${want.f.town.name} ${want.f.dir}`.slice(0, 24);
+  S.hurry = true;
+  const room = await enter(town, bd, 'railway station');
+  S.hurry = false;
+  if (!room) return false;
+  if (!(await talk(room, 'ticket'))) { await leave(room); return false; }
+  const m0 = money(st);
+  await settle(o, (opts) => { const i = opts.indexOf(label); return i >= 0 ? i : exitIndex(opts); });
+  await sleep(1200); await settle(o);
+  const now = nearestTown(o.world, o.player.x, o.player.y).town;
+  const ok = now.name === want.f.town.name;
+  say(`TRAIN ${town.name} -> ${want.f.town.name} (gen ${want.gen}, ${m0 - money(st)} cr): ${ok ? 'arrived' : 'FAILED'}`);
+  if (!ok) { friction(`train to ${want.f.town.name} failed`); const r = g().scenes.find((x) => name(x) === 'InteriorScene'); if (r) await leave(r); }
+  return ok;
+}
+
+// What the world looks like at this stop: species met here and how hard their rules are.
+function snapshot(label) {
+  const st = g().state, o = ow(), p = o.player;
+  const here = Object.entries(st.journal).map(([id, e]) => ({ sp: speciesById(st.seed, id), e })).filter((x) => x.sp.kind !== 'plant');
+  const tiers = here.map((x) => x.sp.tier);
+  const open = here.flatMap((x) => Object.entries(x.e.beh || {}).map(([k, r]) => ({ sp: x.sp, k, r })));
+  const done = open.filter((x) => x.r.status === 'done');
+  const skills = Object.fromEntries(CONSTRUCTS.map((c) => { const s = summary(st, c.id); return [c.id, s.n >= 3 ? s.label : `(${s.n})`]; }));
+  const row = { label, t: Math.round(st.playTime), gen: genAt(p.x, p.y), town: nearestTown(o.world, p.x, p.y).town.name, money: money(st), farms: (st.farms || []).length,
+    species: here.length, maxTier: Math.max(0, ...tiers), rulesDone: done.length, rulesOpen: open.length - done.length, papers: st.papers || 0,
+    hardest: done.sort((a, b) => b.sp.tier - a.sp.tier)[0] ? `${done[0].sp.name} t${done[0].sp.tier}: ${behaviourFor(done[0].sp, done[0].k).ruleText(done[0].sp, done[0].r.hyp || {})}`.slice(0, 120) : '', skills, trips: st.trips || 0, pet: st.pet?.name || '' };
+  (S.journey ||= []).push(row);
+  say(`STOP ${label}: gen ${row.gen} @${row.town}, ${row.money} cr, rules ${row.rulesDone}/${row.rulesDone + row.rulesOpen}, max tier ${row.maxTier}`);
+  return row;
+}
+
+// ---------------------------------------------------------------- crossing the sea
+const swimPick = (opts) => (opts.includes('SWIM') ? opts.indexOf('SWIM') : opts.includes('SNORKEL') ? opts.indexOf('STAY') : exitIndex(opts));
+async function startSwim(o, d) {
+  await face(o, d);
+  await press('a', 60, 300);
+  await settle(o, swimPick);
+  for (let k = 0; k < 20 && o.player.moving; k++) await sleep(60);
+  return o.player.swimming;
+}
+// Long-distance travel, overland and by swimming, in legs of ~18 tiles.
+async function travelTo(tx, ty, label, until = null, maxLegs = 400) {
+  const t0 = performance.now(), st = g().state;
+  for (let leg = 0; leg < maxLegs && !S.stopped; leg++) {
+    const o = ow();
+    if (top() !== o) { await settle(o, swimPick); continue; }
+    const p = o.player;
+    if (until?.(p.x, p.y) || Math.hypot(tx - p.x, ty - p.y) < 4) { say(`${label}: arrived in ${Math.round((performance.now() - t0) / 1000)}s`); return true; }
+    const dx = tx - p.x, dy = ty - p.y, dist = Math.hypot(dx, dy), k = Math.min(1, 18 / dist);
+    const wx = Math.round(p.x + dx * k), wy = Math.round(p.y + dy * k);
+    const passable = (x, y) => { const t = o.world.tile(x, y); return t === T.WATER ? false : o.blocked(x, y, p); };
+    const r = bfs(p, (x, y) => Math.abs(x - wx) + Math.abs(y - wy) <= 3, (x, y) => (o.world.tile(x, y) === T.WATER ? !!o.npcs.find((n) => n.x === x && n.y === y) : o.blocked(x, y, p)), 5000);
+    if (!r) { friction(`${label}: no way forward at ${p.x},${p.y}`); return false; }
+    for (const [x, y] of r) {
+      if (top() !== o) break;
+      if (o.world.tile(x, y) === T.WATER && !p.swimming) {
+        if (!(await startSwim(o, dirTo(p, x, y)))) { friction(`${label}: could not start swimming`); return false; }
+        S.stats.swims = (S.stats.swims || 0) + 1;
+        if (p.x === x && p.y === y) continue;
+      }
+      if (!(await step(o, x, y))) break;
+      if (until?.(p.x, p.y)) break;
+    }
+    if (leg % 10 === 9) say(`${label}: ${Math.round(Math.hypot(tx - p.x, ty - p.y))} tiles to go (${p.swimming ? 'swimming' : 'on foot'}, ${continentAt(g().world.seed, p.x, p.y).name})`);
+  }
+  friction(`${label}: gave up`);
+  return false;
+}
+
+// Swim to the next continent outward, then walk to its nearest town.
+async function crossSea() {
+  const o = ow(), p = o.player, W = g().world, O = W.origin;
+  const home = continentAt(W.seed, p.x, p.y);
+  let hx = p.x - O.x, hy = p.y - O.y; const n = Math.hypot(hx, hy);
+  if (n < 50) { hx = -1; hy = 0; } else { hx /= n; hy /= n; }
+  const tx = Math.round(p.x + hx * 900), ty = Math.round(p.y + hy * 900);
+  say(`— CROSSING THE SEA from ${home.name} heading ${hx.toFixed(2)},${hy.toFixed(2)} —`);
+  const landed = (x, y) => { const c = continentAt(W.seed, x, y); return c.name !== home.name && !isOcean(W.seed, x, y) && W.tile(x, y) !== T.WATER; };
+  const ok = await travelTo(tx, ty, 'sea crossing', landed, 600);
+  if (!ok) return false;
+  const c = continentAt(W.seed, o.player.x, o.player.y);
+  say(`LANDED on ${c.name} (${c.climate}), gen ${genAt(o.player.x, o.player.y)}`);
+  (S.stats.continents ||= []).push(c.name);
+  const nt = nearestTown(W, o.player.x, o.player.y);
+  if (!nt) { friction(`no town found on ${c.name}`); return true; }
+  const door = nt.town.buildings.find((b) => b.lab)?.door || { x: nt.town.x, y: nt.town.y };
+  await travelTo(door.x, door.y + 2, `walk to ${nt.town.name}`, null, 120);
+  return true;
+}
+
+// FOCUS on the species met most often (2-3 of them), like a player would from the journal.
+function setFocus(n = 3) {
+  const st = g().state;
+  const list = Object.entries(st.journal).map(([id, e]) => ({ sp: speciesById(st.seed, id), e })).filter((x) => x.sp.kind !== 'plant' && !stewardOf(st, x.sp.id));
+  list.sort((a, b) => (b.e.seen || 0) - (a.e.seen || 0));
+  st.focus = list.slice(0, n).map((x) => x.sp.id);
+  say(`FOCUS: ${list.slice(0, n).map((x) => x.sp.name).join(', ')}`);
+}
+
+export async function longRun({ early = 6, hops = 10, fieldsPerStop = 2 } = {}) {
+  S.stopped = false; S.strategy = 'farm';
+  const t0 = performance.now();
+  window.addEventListener('error', (e) => friction('JS error: ' + e.message));
+  window.addEventListener('unhandledrejection', (e) => friction('JS rejection: ' + (e.reason?.message || e.reason)));
+  try {
+    await settle(ow());
+    // EARLY: meet things, focus, farm
+    for (let c = 0; c < early && !S.stopped; c++) {
+      say(`===== EARLY ${c + 1} =====`);
+      await field(2, 8);
+      if (c === 0 || (g().state.focus || []).every((id) => stewardOf(g().state, id))) setFocus(3);
+      await meetDarwin();
+      await townTour(c === 0);
+      snapshot(`early ${c + 1}`);
+      if ((g().state.farms || []).length >= 3) break;
+    }
+    // MID / LATE: travel ever farther
+    for (let h = 0; h < hops && !S.stopped; h++) {
+      say(`===== HOP ${h + 1} =====`);
+      g().state.focus = [];
+      const moved = await trainFar();
+      if (moved === 'edge' || !moved) { if (!(await crossSea())) { await field(2, 8); await townTour(false); continue; } }
+      const town = nearestTown(ow().world, ow().player.x, ow().player.y).town;
+      await noticeBoard(town);
+      for (let k = 0; k < fieldsPerStop && !S.stopped; k++) { await field(2, 8); await meetDarwin(); }
+      await townTour(false);
+      snapshot(`hop ${h + 1}`);
+    }
+  } catch (err) { say('ERROR ' + err.message); friction('ERROR ' + err.message); console.error(err); }
+  S.stats.secs = Math.round((performance.now() - t0) / 1000);
+  S.finished = true;
+  return report();
+}
+
 // ---------------------------------------------------------------- public
 export async function newGame(seed = 4242) {
   localStorage.removeItem('infinity-darwin-save-v3-oceana');
@@ -565,5 +771,5 @@ export async function sell() {
 export function stop() { S.stopped = true; }
 export function report() {
   const st = g().state;
-  return { friction: S.friction, stats: S.stats, presses: S.presses, money: money(st), swabs: st.bag.swab, papers: st.papers, published: st.published };
+  return { journey: S.journey, friction: S.friction, stats: S.stats, presses: S.presses, money: money(st), swabs: st.bag.swab, papers: st.papers, published: st.published };
 }

@@ -115,7 +115,9 @@ export class EncounterScene {
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
       : [`${opts.lured ? `Your lure worked: a ${sp.name}!` : n > 1 ? `${n} wild ${sp.name}, each a little different!` : `A wild ${sp.name}!`} It is ${this.B.verb(sp)}...`];
     if (this.v > 0) {
-      intro.push(`In this far lineage ${noiseWord(this.v)} individuals carry a genetic VARIANT and do not follow the species' rule. One odd case proves little here: look at the proportions, and SAMPLE their DNA to tell variants from typical ones.`);
+      // the full explanation once per species; after that a short reminder
+      if (once(st, `variants:${sp.id}`)) intro.push(`In this far lineage ${noiseWord(this.v)} individuals carry a genetic VARIANT and do not follow the species' rule. One odd case proves little here: look at the proportions, and SAMPLE their DNA to tell variants from typical ones.`);
+      else intro.push(`(${noiseWord(this.v)[0].toUpperCase()}${noiseWord(this.v).slice(1)} ${sp.name}s are VARIANTS: one odd case proves little.)`);
       if (once(st, 'variants:first')) intro.push('(A DNA sample of an individual shows whether it carries the variant. Its notes are then set apart, and a typical individual that breaks your idea refutes it for good.)');
     }
     if (this.techPatience) intro.push(`Your technology keeps it calm: patience +${this.techPatience}.`);
@@ -295,6 +297,12 @@ export class EncounterScene {
     if (this.v > 0 && kv === true) return ['This individual carries the variant (you have its DNA), so this note is set apart from your evidence.'];
     const predicted = B.outcome(rec.hyp, o.i);
     if (predicted === o.o) {
+      // the very same case on the very same individual adds nothing new
+      const caseKey = `${ind.id}|${JSON.stringify(o.i)}`;
+      rec.cases ||= [];
+      if (rec.cases.includes(caseKey)) return [`Same result as before: you already tried exactly this with this ${sp.name}. A repeat on the same individual is not new evidence: try another case, or another individual.`];
+      rec.cases.push(caseKey);
+      if (rec.cases.length > 60) rec.cases.shift();
       rec.conf++;
       if (this.riskyNow) rec.risky = (rec.risky || 0) + 1;
       if (!rec.inds.includes(ind.id)) rec.inds.push(ind.id);
@@ -867,7 +875,12 @@ export class EncounterScene {
       detail = B.ruleText(sp, rec.hyp);
     } else { status = 'NO HYPOTHESIS YET'; color = MUTED; detail = 'Collect data, then pick one under HYPOTHESIS.'; }
     ui.text(status, 6, 76, { size: 5, color });
-    ui.wrap(detail, 102, 5).slice(0, 2).forEach((l, k) => ui.text(l, 6, 83 + k * 6, { size: 5 }));
+    // long rules (far generations combine two conditions) shrink to fit the box
+    // (first without the explanations in brackets, then smaller)
+    const bare = detail.replace(/ \([^)]*\)/g, '');
+    let size = 5, lines = ui.wrap(detail, 102, size);
+    for (const [t, s2] of [[detail, 4.5], [bare, 5], [bare, 4.5]]) if (lines.length > 2) { size = s2; lines = ui.wrap(t, 102, size); }
+    lines.slice(0, 2).forEach((l, k) => ui.text(l, 6, 83 + k * 6, { size }));
   }
 
   drawTheory(ui) {

@@ -185,7 +185,7 @@ const habitat = {
   initInput: () => ({ v: 1 }),
   rows: () => [{ label: 'DENSITY', get: (i) => dens(i.v), step: (i, d) => { i.v = ((i.v - 1 + d + DENS_MAX) % DENS_MAX) + 1; } }],
   ruleText(sp, rule) {
-    if (rule.k === 'float') return `Its body is ${dens(rule.v)} g/mL: it floats in liquids at least that dense and sinks in lighter ones`;
+    if (rule.k === 'float') return `Body ${dens(rule.v)} g/mL: floats in liquids at least that dense, sinks in lighter ones`;
     if (rule.k === 'hover') return `Hovers (neither floats up nor sinks) only between ${dens(rule.lo)} and ${dens(rule.hi)} g/mL`;
     return `Floats only in liquids lighter than ${dens(rule.v + 1)} g/mL (denser liquid pulls it down)`;
   },
