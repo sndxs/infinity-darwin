@@ -113,6 +113,7 @@ const POOLS = {
   germ: ['antigen'],
   microbe: ['yeast', 'lacto', 'penicillium', 'rhizo'],
   flora: ['seeds', 'pollen', 'oil', 'sugar'],
+  automata: ['primes', 'fractal', 'tiles', 'doubling', 'symmetry'],
 };
 // Elements come in pairs per harvest, H and O more often: they are in most compounds.
 export function yieldsOf(sp) {

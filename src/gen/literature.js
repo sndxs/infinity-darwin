@@ -33,7 +33,7 @@ const TITLE = {
   hunt: (sp) => (sp.kind === 'plant' ? `How light shapes the growth of ${sp.name}` : `A numerical response in ${sp.name}`),
   habitat: (sp) => (sp.kind === 'plant' ? `When does ${sp.name} bloom?` : `Habitat preference of ${sp.name}`),
   chance: (sp) => `Counting chances with ${sp.name}`,
-  milk: () => "Milk, ancestry and adult digestion in humans", grow: (sp) => `The limiting resource of ${sp.name}`, chirp: (sp) => `Temperature and song in ${sp.name}`, strata: (sp) => `Dating the beds of ${sp.name}`,
+  cell: (sp) => `The update rule of ${sp.name}`, milk: () => "Milk, ancestry and adult digestion in humans", grow: (sp) => `The limiting resource of ${sp.name}`, chirp: (sp) => `Temperature and song in ${sp.name}`, strata: (sp) => `Dating the beds of ${sp.name}`,
   glow: (sp) => `Bioluminescence in ${sp.name}`, dose: (sp) => `Dosing against ${sp.name}`,
   outbreak: (sp) => `Tracing an outbreak of ${sp.name}`, growth: (sp) => `Growth of ${sp.name}`,
   shift: (sp) => `The pond equilibrium of ${sp.name}`,

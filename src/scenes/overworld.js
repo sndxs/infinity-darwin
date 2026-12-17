@@ -25,7 +25,9 @@ import { MapScene } from './map.js';
 import { UnderwaterScene } from './underwater.js';
 import { isOcean, continentAt } from '../gen/geo.js';
 import { stepCommunities } from '../gen/community.js';
-import { guildInteract, canopyStep, canClimb, TREE_TILES, storyTalk } from './guild.js';
+import { guildInteract, canopyStep, canClimb, TREE_TILES, storyTalk, glitchStep, codeLifeStep } from './guild.js';
+import { drawCodeVision, readTile } from './code.js';
+import { isMember } from '../gen/professions.js';
 import { surpriseTick, surpriseMod } from '../gen/surprises.js';
 
 import { playerPal } from '../avatar.js';
@@ -132,6 +134,12 @@ export class OverworldScene {
     }
     if (inp.pressed('debug')) this.game.debug = !this.game.debug;
     if (inp.pressed('start')) { openStartMenu(this.game, this); return; }
+    if (inp.pressed('code') && isMember(this.game.state, 'cs')) {
+      const st = this.game.state;
+      st.codeVision = !st.codeVision;
+      if (st.codeVision) { logEvent(st, 'Code vision on'); audio.sfx('item'); }
+      return;
+    }
     if (inp.pressed('map')) { toolUsed(this.game.state, 'map'); this.game.push(new MapScene(this.game)); return; }
     if (inp.pressed('a')) { this.interact(); return; }
 
@@ -232,6 +240,7 @@ export class OverworldScene {
     }
     if (++this.stepsSinceSave >= 40) { this.stepsSinceSave = 0; saveGame(st); }
     if (canopyStep(this, here)) return;
+    if (glitchStep(this) || codeLifeStep(this)) return;
     const hab = HAB_TILE[here];
     if (hab && (hab !== 'water' || p.swimming)) {
       const lure = activeLure(st, hab);
@@ -368,6 +377,7 @@ export class OverworldScene {
     const p = this.player, st = this.game.state;
     const [dx, dy] = DIRS[p.dir];
     const fx = p.x + dx, fy = p.y + dy;
+    if (st.codeVision && isMember(st, 'cs')) { this.say(readTile(this, fx, fy)); return; }
     const npc = this.npcs.find((n) => n.x === fx && n.y === fy);
     if (npc?.darwin) { talkToDarwin(this); return; }
     const pm = this.petM;
@@ -487,6 +497,7 @@ export class OverworldScene {
     }
     // illnesses and radars
     const st = this.game.state;
+    if (st.codeVision && isMember(st, 'cs')) { drawCodeVision(ui, this); return; }
     activeStatuses(st).forEach((k, i) => {
       const t = STATUSES[k].name, w = ui.measure(t, 5) + 6;
       ui.rect(172 - w, 4 + i * 9, w, 8, '#b04030');

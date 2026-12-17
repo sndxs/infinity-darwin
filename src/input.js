@@ -5,7 +5,7 @@ const MAP = {
   KeyZ: 'a', Space: 'a', KeyJ: 'a',
   KeyX: 'b', Escape: 'b', Backspace: 'b', KeyK: 'b',
   Enter: 'start', ShiftLeft: 'run', ShiftRight: 'run',
-  KeyM: 'map', KeyN: 'mute', F3: 'debug', Backquote: 'debug',
+  KeyM: 'map', KeyN: 'mute', KeyC: 'code', F3: 'debug', Backquote: 'debug',
 };
 const DIRS = ['up', 'down', 'left', 'right'];
 

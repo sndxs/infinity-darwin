@@ -209,6 +209,16 @@ export function individualSprite(sp, ind) {
   if (c) return c;
   if (spriteCache.size > 300) spriteCache.clear();
   if (sp.kind === 'plant') { c = plantSprite(sp, ind); spriteCache.set(key, c); return c; }
+  if (sp.automaton) { // digital life: a little cellular automaton, run from one ON cell
+    const n = [30, 90, 110, 150, 60, 102, 18, 126][_h(sp.family, 3) % 8], col = `hsl(${_h(sp.family, 5) % 360},70%,${ind ? 35 + (ind.shade || 0) * 4 : 40}%)`;
+    let row = new Array(S).fill(0); row[S >> 1] = 1;
+    const grid = [];
+    for (let y = 0; y < S; y++) {
+      grid.push(row.map((v) => (v ? col : null)));
+      row = row.map((_, x) => (n >> ((row[(x + S - 1) % S] << 2) | (row[x] << 1) | row[(x + 1) % S])) & 1);
+    }
+    c = gridToCanvas(grid); spriteCache.set(key, c); return c;
+  }
   if (sp.human) { // people are drawn as people: every volunteer looks different
     const h = ind ? _h(ind.id, 77) : 5;
     const pal = profilePal({ skin: h % 8, hairColor: (h >> 3) % 9, hairStyle: (h >> 7) % 8, outfit: (h >> 10) % 6, colors: (h >> 13) % 6 });

@@ -1,4 +1,7 @@
 import { petMoment } from '../pet.js';
+import { isMember } from '../gen/professions.js';
+import { canScript } from './guild.js';
+import { CodeScene, creatureCode, editScript, runScript, DEFAULT_SCRIPT } from './code.js';
 import { goalTick } from '../gen/goals.js';
 import { addSlide } from './microscope.js';
 import { rollRemnant } from '../remnants.js';
@@ -767,6 +770,8 @@ export class EncounterScene {
     ];
     if (items.superBait) opts.push({ label: `SUPER BAIT x${items.superBait}`, run: () => this.useSuperBait() });
     if (sick) opts.push({ label: 'EXAMINE', run: () => this.examine() }, { label: 'TREAT', run: () => this.treatMenu() });
+    if (isMember(st, 'cs')) opts.push({ label: 'READ ITS CODE', run: () => this.game.push(new CodeScene(this.game, `${this.B.key}.js`, this.sp.name, creatureCode(this.B, this.sp))) });
+    if (canScript(st)) opts.push({ label: 'SCRIPT', run: () => editScript(this.game, st.scripts?.last || DEFAULT_SCRIPT, (code) => this.say(runScript(this, code))) });
     opts.push({ label: 'BACK', run: () => {} });
     this.game.push(new ChoiceScene(this.game, {
       x: 64, y: 20, w: 112, size: 7, lineH: 12,

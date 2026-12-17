@@ -16,7 +16,7 @@
 // reasoning AND a professional value.
 import { RNG, hash32 } from '../rng.js';
 
-export const PROF_IDS = ['ento', 'geo', 'marine', 'vet', 'doctor', 'micro', 'bot', 'anth'];
+export const PROF_IDS = ['ento', 'geo', 'marine', 'vet', 'doctor', 'micro', 'bot', 'anth', 'cs'];
 
 // Retired scientists keep a field coat under the apron.
 const pal = (hair, skin, shirt, pants, coat) => ({ hair, skin, shirt, pants, coat, outfit: 'field' });
@@ -181,6 +181,32 @@ PROFS.bot = {
     'MASTER BOTANIST: links plants to the people and animals that depend on them, and respects local plant knowledge.',
   ],
 };
+PROFS.cs = {
+  title: 'COMPUTER SCIENTIST', field: 'COMPUTER SCIENCE', branch: 'automata', front: 'REPAIRS', place: 'repair shop',
+  tagline: 'Its repair shop can fix anything with a wire in it.',
+  owner: pal('#1a1a1a', '#c88a5a', '#2a2a2a', '#1a1a1a', '#46e07a'),
+  shopLines: ['Radio? Clock? Music box? Leave it on the counter.'],
+  gift: null, giftLine: '',
+  clue: 'WORKBENCH',
+  // the clue speaks to YOU, by name (see guild.js)
+  clueText: (name) => ['An old computer on the workbench, half taken apart. The screen is dark.', 'Then a cursor blinks. Letters appear, one by one, as if someone were typing:', `"${name.toUpperCase()}. You have spent all this time finding the rules of this world."`, '"Did you ever wonder who WROTE them?"', 'The screen goes dark again.'],
+  ability: 'You can SEE THE CODE: press C anywhere to see the world as the numbers it is made of (A reads a tile). The TERMINAL at your base opens the real source code of the game. DIGITAL LIFE lives in the code: walk with code vision on to meet it. At level 3 you can WRITE SCRIPTS that run your experiments (BAG > SCRIPT in an encounter).',
+  service: 'TERMINAL', service2: 'SCRIPTS',
+  quiz: {
+    q: ['The repair keeper does not look up from a broken radio.', '"A little robot faces north and runs this program: REPEAT 3 TIMES: step forward, turn right."', '"Where does it stop?"'],
+    options: ['BACK AT THE START', 'ONE STEP RIGHT OF IT', 'THREE STEPS AHEAD'], right: 1,
+    yes: '"North, east, south: three sides of a square. It ends one step to the right of where it began, facing west." Now they look up. "You read programs. Good."',
+    no: '"Run it in your head, one line at a time. Draw it if you have to."',
+  },
+  path: [
+    'INITIATE: knows the world runs on rules a computer follows, step by step.',
+    'READER: reads code: follows variables, conditions and loops, line by line.',
+    'DEBUGGER: finds where a program and the world disagree; studies digital life (simple rules, complex behaviour).',
+    'PROGRAMMER: writes scripts that run experiments: loops over cases, keeps the ideas that survive.',
+    'ALGORITHM DESIGNER: writes programs that choose the most informative test, and knows how fast they are.',
+    'MASTER COMPUTER SCIENTIST: knows a program is only as good as its assumptions, has their code reviewed, and uses their power responsibly.',
+  ],
+};
 PROFS.anth = {
   title: 'ANTHROPOLOGIST', field: 'ANTHROPOLOGY', branch: 'human', pubWhat: 'studies of people', front: 'TEAHOUSE',
   tagline: 'Old friends meet at its teahouse.',
@@ -221,6 +247,8 @@ export const OATHS = {
     then: ['"Yes: the town needs to know which well to close, not who was ill. Patients trust us with their secrets."', '"Then nobody will tell a doctor the truth again, and the next outbreak will hide."', '"The town does need help: tell them what protects people, without the names."'] },
   bot: { q: '"You find the last three plants of a rare orchid. A collector offers good money for one."', options: ['LEAVE THEM, TELL', 'SELL ONE', 'DIG ALL TO SAVE'], good: 0, obs: 'eth_care',
     then: ['"Right: record where they grow, tell the reserve, and leave them in the soil that suits them."', '"Then there would be two. And the collector will be back."', '"Moved from their soil and their fungi, they would most likely die."'] },
+  cs: { q: '"Now you can read the code. You find a bug: one line that would give you endless credits. What do you do?"', options: ['REPORT THE BUG', 'USE IT QUIETLY', 'POST IT ONLINE'], good: 0, obs: 'eth_integrity',
+    then: ['"Right. You tell the people who can fix it, privately, and give them time. That is called responsible disclosure."', '"Then the game is lying to you about how good you are. And so are you."', '"Now everyone can break it before anyone can fix it. Tell the makers first, privately."'] },
   anth: { q: '"A storyteller shows you a sacred grove where a rare creature lives. Will you publish where it is?"', options: ['ASK THEM FIRST', 'YES, SCIENCE IS OPEN', 'NEVER MENTION IT'], good: 0, obs: 'eth_society',
     then: ['"Yes. It is their place and their knowledge. Ask what they want shared, and respect the answer."', '"Open science does not mean taking what people trusted you with. Collectors would strip that grove."', '"Kind, but perhaps they WANT it protected and known. Ask them."'] },
   micro: { q: '"Someone brings a swab from a very sick patient. Where do you grow it?"', options: ['IN THE SAFE CABINET', 'NEXT TO THE BREAD', 'TAKE IT HOME'], good: 0, obs: 'eth_safety',
@@ -261,4 +289,6 @@ export const RUMOURS = [
   ['The baker says bread is alive.', 'Well, the bread is not. The jar is.'],
   ['The herbalist presses a flower in her book for every visitor.', 'Mine is on page 212, she says.'],
   ['The old man at the teahouse remembers everyone\'s story.', 'Funny, he never tells his own.'],
+  ['The repair shop fixed my clock. Now it runs a little... too right.', 'I swear the shopkeeper talks to their computer.'],
+  ['Last week I saw a butterfly fly past me twice. Same butterfly, same way.', 'My grandmother says it means nothing. I am not so sure.'],
 ];

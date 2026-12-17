@@ -324,6 +324,7 @@ export const BRANCHES = [
   { id: 'microbe', name: 'MICROBES', prof: 'micro', habitat: 'micro', puzzles: ['growth'], ends: ['ella', 'monas', 'spora', 'yeast', 'coccus'] },
   { id: 'flora', name: 'RARE FLORA', prof: 'bot', habitat: 'meadow', puzzles: ['grow', 'hunt'], ends: ['orchid', 'wort', 'lily', 'sundew', 'fern'], plant: true },
   // Humans are animals too: one living species, Homo sapiens, on its own twig of the primates.
+  { id: 'automata', name: 'DIGITAL LIFE', prof: 'cs', habitat: 'code', puzzles: ['cell'], ends: ['bit', 'glider', 'byte', 'loop', 'ant', 'pixel'], automaton: true },
   { id: 'human', name: 'HUMANS', prof: 'anth', habitat: 'town', puzzles: ['milk'], ends: ['an'], fixed: 'Human' },
 ];
 export const branchIndex = (family) => (family >= BRANCH_BASE ? Math.floor((family - BRANCH_BASE) / BRANCH_STRIDE) : -1);
@@ -348,6 +349,7 @@ const BRANCH_LOOK = [
   (r, g) => Object.assign(g, { legs: 0, legLen: 0, ears: 0, headMode: 0, rx: 8, ry: 8, back: 1, arms: 0, mouth: 0, hue: r.int(300, 360) % 360 }),
   (r, g) => Object.assign(g, { legs: 0, legLen: 0, ears: 0, headMode: 0, rx: r.int(9, 11), ry: r.int(6, 8), back: 2, arms: 4, mouth: 0, hue: r.int(90, 180) }),
   (r, g) => g,
+  (r, g) => g, // digital life is drawn as its own pattern (sprites.js)
   (r, g) => Object.assign(g, { legs: 2, legLen: 4, legW: 2, arms: 2, ears: 0, headMode: 1, headR: 4, rx: 5, ry: 7, pattern: 0, back: 0, hue: r.int(18, 32), sat: r.int(30, 45), lit: r.int(45, 70) }),
 ];
 const PLANT_ENDS = ['wort', 'bloom', 'fern', 'leaf', 'thorn', 'cap', 'vine', 'moss', 'bell', 'reed', 'root', 'petal'];
@@ -420,6 +422,7 @@ export function getSpecies(seed, family, tier) {
     kind: plant ? 'plant' : 'animal',
     habitat: familyHabitat(seed, family),
     ...(BRANCHES[branchIndex(family)]?.fixed ? { human: true } : {}),
+    ...(BRANCHES[branchIndex(family)]?.automaton ? { automaton: true } : {}),
     name: family >= BRANCH_BASE ? branchName(seed, family, tier) : plant ? plantName(seed, family, tier) : commonName(seed, family, tier),
     sci: `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
     genome: g,

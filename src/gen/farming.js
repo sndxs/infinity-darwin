@@ -39,6 +39,7 @@ const TAME_REASONS = [
 export function farmability(sp) {
   if (sp.kind === 'plant') return { farm: true, reason: 'Plants grow from cuttings and seeds: you can keep them in a GARDEN.' };
   const br = branchOf(sp)?.id;
+  if (br === 'automata') return { farm: true, reason: 'It is a program: you can keep it running on a computer, a little SERVER FARM.' };
   if (br === 'human') return { farm: false, never: true, reason: 'People are never kept or farmed. What an anthropologist tends is a PARTNERSHIP with a community (at the teahouse): favours, gifts and knowledge, built on trust.' };
   if (br === 'fossil') return { farm: false, reason: 'It is extinct: you can only protect its fossil bed, and the rocks around it.' };
   if (br === 'germ' || br === 'parasite' || br === 'microbe') return { farm: true, reason: 'It can be grown as a CULTURE, sealed in a safe cabinet at the lab.' };

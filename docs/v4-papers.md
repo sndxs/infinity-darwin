@@ -48,6 +48,7 @@ solo del modelo ECD.
 | 29 | Shaffer 2006 (juegos epistémicos); Gee 2004 (espacios de afinidad); Dolbear 1897; Dodick & Orion 2003; Snow 1855 | **Profesiones secretas**: seis gremios ocultos (entomología, geología, biología marina, veterinaria, medicina, microbiología). Cada uno tiene: un negocio de fachada en algunos pueblos, una iniciación de 3 pasos (fijarse en algo, razonar y probarlo en terreno), un juramento ético, una habilidad, una rama oculta del árbol de la vida, un puzzle propio y una progresión de 6 niveles. Las pistas están fuera del juego (`guilds.html`). | `professions.js`, `guild.js`, `guilds.js`, `species.js`, `towns.js`, `interiors.js`, `overworld.js`, `underwater.js`, `menu.js`, `guilds.html` |
 | 30 | Lavoisier 1789 (conservación de la masa); idea del usuario | **Granjas temáticas y química real**: cada familia da 2 materiales de su campo (elementos de química, componentes de física, patrones de matemática, materiales biológicos, y de los gremios miel, seda, minerales, luciferina, gérmenes debilitados, microbios). En el BANCO del laboratorio se combinan en compuestos reales (H2O, NaCl, NH3, CuSO4...), luego en reacciones más avanzadas (neutralización, fotosíntesis, fermentación, fundición de minerales) y en objetos con sus propiedades reales (pila de Volta, telescopio, vacuna, penicilina, jabón...). La primera vez hay que balancear la ecuación (registrado, sin puntaje). | `materials.js`, `farming.js`, `biotech.js`, `techdata.js`, `menu.js`, `medicine.js`, `catalogue.js` |
 | 31 | Liebig 1840 (ley del mínimo); Berkes 1999 (saber ecológico tradicional); Durham 1991 y Tishkoff 2007 (coevolución gen-cultura: la lactasa); Israel 1998 (investigación participativa); Carroll 2020 (principios CARE); ideas del usuario | **Gremios de botánica y antropología, y los humanos en el árbol de la vida.** Botánica: flora rara escondida en flores, helechos y cactus, con un puzzle sobre el recurso más escaso. Antropología: la gente te cuenta su historia de vida (con consentimiento); su saber sobre las criaturas se vuelve una hipótesis "[told by …]" y al publicar se pide darle crédito. HUMANOS (Homo sapiens) es una rama del árbol, con un puzzle de quién digiere la leche de adulto. A las personas nunca se las cría: lo que se cuida son **alianzas con comunidades**, que dan favores, regalos y saber local según la confianza. | `guilds.js`, `stories.js`, `community.js`, `guild.js`, `species.js`, `professions.js`, `interiors.js`, `encounter.js`, `menu.js`, `farming.js`, `sprites.js`, `remnants.js`, `overworld.js`, `interior.js`, `guilds.html` |
+| 32 | Wolfram 1983 (autómatas celulares); Cook 2004 (regla 110 universal); Papert 1980 (programar para pensar); Wing 2006 (pensamiento computacional); divulgación responsable de fallas (ISO/IEC 29147); idea del usuario | **Gremio de computación, "ver el código".** La iniciación es un homenaje propio a la de Neo: una pantalla que te llama por tu nombre, un glitch (el mundo repite algo dos veces) y una elección entre una llave de bronce y una verde. Después, con la tecla C, el mapa se ve como los números de los que está hecho; la TERMINAL abre el código fuente real del juego; LEER SU CÓDIGO muestra la función del puzzle sin revelar la regla oculta. La VIDA DIGITAL (autómatas celulares) vive en el código. Desde el nivel 3 se escriben SCRIPTS en JavaScript que hacen experimentos dentro de un encuentro. | `code.js` (nuevo), `guild.js`, `guilds.js`, `professions.js`, `interiors.js`, `species.js`, `sprites.js`, `encounter.js`, `overworld.js`, `input.js`, `farming.js`, `materials.js`, `guilds.html` |
 
 ---
 
@@ -1141,4 +1142,71 @@ la comunidad, que puede dar favores, objetos y saber.
   al usar saber sin crédito.
 - Regresión con el autopiloto (semilla 5252): 6 encuentros, 0 fricción y sin
   errores.
+
+---
+
+## Ciclo 32. Computación: ver el código y escribirlo
+
+**Pedido:** un gremio de computación. Sus miembros pueden leer el código
+detrás del juego, como Neo ve la Matrix, y en algún momento de su progresión
+escribir código. La iniciación debe parecerse a la de Neo.
+
+**Derechos de autor:** la iniciación es un homenaje con elementos propios. No
+usa nombres, diálogos ni escenas de la película. Toma tres ideas: un mensaje
+que te habla por tu nombre, un "glitch" cuando el mundo se repite y una
+elección sin vuelta atrás.
+
+**Iniciación (fachada: TALLER DE REPARACIONES).**
+1. La pista es una computadora vieja en el banco de trabajo. Se enciende sola
+   y escribe: "<TU NOMBRE>. Has pasado todo este tiempo descubriendo las reglas
+   de este mundo. ¿Te preguntaste quién las ESCRIBIÓ?"
+2. Acertijo de programación: un robot ejecuta "REPETIR 3 VECES: avanzar, girar
+   a la derecha". Termina un paso a la derecha de donde empezó.
+3. Prueba de campo: caminar hasta ver un GLITCH. Una mariposa azul cruza
+   delante de ti, y luego la MISMA mariposa cruza igual otra vez.
+4. **La elección:** la llave de BRONCE te manda a casa y todo queda como un
+   taller cualquiera (puedes volver). La llave VERDE te deja ver de qué está
+   hecho el mundo, y el taller se vuelve un instante lluvia de números verdes.
+5. Juramento: encuentras una falla que da créditos infinitos. Lo correcto es
+   avisar en privado a quien puede arreglarla (divulgación responsable,
+   `eth_integrity`).
+
+**Ver el código.**
+- **Visión de código (tecla C):** el mapa se vuelve los números de sus
+  casillas, con lluvia de código; tú eres "@" y la gente "NPC". Con A lees lo
+  que dice el programa de una casilla: `world.tile(x, y)`, si es sólida, el
+  bioma y la semilla del mundo.
+- **TERMINAL (en la base):** abre los archivos fuente REALES del juego, línea
+  por línea: el mundo, las especies, la genética, los puzzles, los encuentros,
+  el modelo de evidencia, el azar y el propio visor.
+- **LEER SU CÓDIGO (BOLSA, en un encuentro):** muestra la función del puzzle.
+  La regla oculta es un dato y no aparece, así que leer el código enseña la
+  forma de todas las reglas posibles sin resolver el puzzle.
+
+**Vida digital** (rama nueva del árbol). Con la visión de código encendida
+aparecen criaturas que son autómatas celulares; cada una se dibuja con su
+propia regla. El puzzle CELL consiste en descubrir qué regla (de 256 posibles)
+calcula la fila siguiente a partir de tres celdas. Se puede mantener en una
+"granja de servidores".
+
+**Escribir código (nivel 3: 3 artículos sobre vida digital).**
+- En la base (SCRIPTS) o en un encuentro (BOLSA > SCRIPT) se abre un editor
+  real y se escribe JavaScript con una API pequeña: `cases`, `ideas`
+  (`idea.text`, `idea.predict(c)`), `test(c)` y `log(...)`.
+- El script de ejemplo prueba solo los casos donde las ideas no coinciden, y
+  descarta las que fallan: una búsqueda que enseña a elegir la prueba más
+  informativa.
+- Cada `test()` cuesta paciencia, igual que a mano, y cada bucle tiene un
+  contador para que un bucle infinito se detenga sin congelar el juego.
+- No es un sandbox de seguridad: es tu propio código en tu propio navegador.
+  Las ejecuciones se registran, nunca se puntúan.
+
+**Pruebas:**
+- La iniciación funciona: la pista dice tu nombre, el glitch aparece a los 47
+  pasos, con la llave de bronce no te unes y con la verde sí.
+- Se probó la visión de código en pantalla y el lector con `src/world.js`.
+- En un encuentro con vida digital, el script de ejemplo encontró la regla
+  (Rule 150) en 2 pruebas, y `while (true) {}` se detuvo con un mensaje.
+- El editor se ve bien.
+- El autopiloto corrió sin fricción.
 

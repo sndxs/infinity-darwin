@@ -18,7 +18,7 @@ const PUZZLE = {
   hunt: 'A numeric response: find the function from input to output.',
   habitat: 'A range: find the band of conditions where it says yes.',
   chance: 'Shell dice: in how many ways can a total come up?',
-  milk: '(guild) Which people digest milk as adults?', grow: '(guild) What limits how tall the plant grows?', chirp: '(guild) How does chirping depend on temperature?', strata: '(guild) How old is the layer at each depth?',
+  cell: '(guild) Which rule draws the next row of cells?', milk: '(guild) Which people digest milk as adults?', grow: '(guild) What limits how tall the plant grows?', chirp: '(guild) How does chirping depend on temperature?', strata: '(guild) How old is the layer at each depth?',
   glow: '(guild) When does a deep creature glow?', dose: '(guild) Which dose cures a host of each size?',
   outbreak: '(guild) Who falls ill, and why?', growth: '(guild) How does a colony grow?',
   shift: 'A pond in balance: which way does the reaction shift?',

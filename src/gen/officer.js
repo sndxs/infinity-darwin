@@ -190,8 +190,8 @@ const L = {
 };
 
 const BEH_NAMES = {
-  en: { feed: 'feeding', court: 'courtship', hunt: 'hunting or counting', habitat: 'habitat', factors: 'several causes', balance: 'comparing two sides', repeat: 'a repeating pattern', circuit: 'circuits', cross: 'inheritance', shift: 'equilibrium', chance: 'chance', chirp: 'insect activity', strata: 'rock layers', glow: 'deep-sea light', dose: 'medicine doses', outbreak: 'outbreaks', growth: 'microbial growth', grow: 'plant growth limits', milk: 'human biology and culture' },
-  es: { feed: 'alimentación', court: 'cortejo', hunt: 'caza o conteo', habitat: 'hábitat', factors: 'varias causas', balance: 'comparar dos lados', repeat: 'un patrón que se repite', circuit: 'circuitos', cross: 'herencia', shift: 'equilibrio', chance: 'azar', chirp: 'actividad de insectos', strata: 'capas de roca', glow: 'luz en el mar profundo', dose: 'dosis de medicamentos', outbreak: 'brotes', growth: 'crecimiento microbiano', grow: 'límites del crecimiento vegetal', milk: 'biología y cultura humanas' },
+  en: { feed: 'feeding', court: 'courtship', hunt: 'hunting or counting', habitat: 'habitat', factors: 'several causes', balance: 'comparing two sides', repeat: 'a repeating pattern', circuit: 'circuits', cross: 'inheritance', shift: 'equilibrium', chance: 'chance', chirp: 'insect activity', strata: 'rock layers', glow: 'deep-sea light', dose: 'medicine doses', outbreak: 'outbreaks', growth: 'microbial growth', grow: 'plant growth limits', milk: 'human biology and culture', cell: 'digital life (cellular automata)' },
+  es: { feed: 'alimentación', court: 'cortejo', hunt: 'caza o conteo', habitat: 'hábitat', factors: 'varias causas', balance: 'comparar dos lados', repeat: 'un patrón que se repite', circuit: 'circuitos', cross: 'herencia', shift: 'equilibrio', chance: 'azar', chirp: 'actividad de insectos', strata: 'capas de roca', glow: 'luz en el mar profundo', dose: 'dosis de medicamentos', outbreak: 'brotes', growth: 'crecimiento microbiano', grow: 'límites del crecimiento vegetal', milk: 'biología y cultura humanas', cell: 'vida digital (autómatas celulares)' },
 };
 
 function score(f, funder) {

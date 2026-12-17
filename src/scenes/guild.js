@@ -14,6 +14,8 @@ import { isOcean } from '../gen/geo.js';
 import { askConfidence, askReporting, publishNotes } from './menu.js';
 import { TreeScene } from './tree.js';
 import { lifeStory } from '../gen/stories.js';
+import { CodeScene, SOURCES, editScript, DEFAULT_SCRIPT } from './code.js';
+import { playerName } from '../avatar.js';
 import { candidateTowns, startPartnership, endPartnership, partnerOf, PARTNER_EVERY, STORIES_NEEDED, MAX_PARTNERS } from '../gen/community.js';
 
 const rnd = () => new RNG((Math.random() * 4294967296) >>> 0);
@@ -52,7 +54,7 @@ function giveGift(game, P) {
 export function examineClue(game, id) {
   const st = game.state, P = PROFS[id], g = guildState(st, id);
   if (g.step === 0) { g.step = 1; logEvent(st, `Noticed something odd at the ${P.front.toLowerCase()}`); saveGame(st); }
-  game.say(P.clueText);
+  game.say(typeof P.clueText === 'function' ? P.clueText(playerName(st)) : P.clueText);
 }
 
 const guildPapersOf = (st, bid) => { let n = 0; for (const [sid, e] of Object.entries(st.journal || {})) { if (branchOf(speciesById(st.seed, sid))?.id !== bid) continue; for (const rec of Object.values(e.beh || {})) if (rec.status === 'done') n++; } return n; };
@@ -80,7 +82,7 @@ function join(game, id, town) {
     audio.sfx('fanfare');
     saveGame(st);
     game.say([O.then[i],
-      P.branch ? `"Then welcome. This ${P.front.toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here. The field station reviewers would not know what to do with them."`
+      P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here. The field station reviewers would not know what to do with them."`
         : `"Then welcome. This ${P.front.toLowerCase()} is your base now. Keep your notebook here."`,
       `YOU ARE NOW ${/^[AEIOU]/.test(P.title) ? "AN" : "A"} ${P.title}!`, P.ability,
       'Guild findings are a secret of the trade. Other researchers may find their own way in.']);
@@ -114,7 +116,64 @@ export function talkGuild(game, town, b) {
     if (stepTwoDone(st, id)) { g.step = 3; }
     else { game.say(['"Have you done what I asked?"', ...stepTwo(id).slice(-1)]); return; }
   }
+  if (g.step === 3 && id === 'cs') { chooseKey(game, town); return; }
   if (g.step === 3) game.say(['"So. You came back."'], () => join(game, id, town));
+}
+
+// The computer science initiation ends with a choice you cannot take back.
+function chooseKey(game, town) {
+  const st = game.state, name = playerName(st);
+  game.say(['"You saw it. The glitch."', 'The keeper puts two keys on the counter: one of old BRASS, one that glows faintly GREEN.', '"Take the brass key and you go home. This was a repair shop, I fixed nothing, you remember nothing important."', `"Take the green key, ${name}, and you will see what this world is made of. All of it. There is no going back."`],
+    () => ask(game, 'TWO KEYS', 'Which key do you take?', ['THE BRASS KEY', 'THE GREEN KEY'], (i) => {
+      logEvent(st, `Repair shop: took the ${i ? 'green' : 'brass'} key`);
+      if (i === 0) { game.say(['"Good night, then." The keeper goes back to the radio.', '(You can come back. The green key will wait.)']); return; }
+      game.say(['The key is warm. The shop flickers. The walls, the counter, your own hands: for a moment they are made of tiny green numbers, falling like rain.', 'Then it is a shop again. But now you know.', '"One more thing," says the keeper. "Power to read the code is power. Tell me what you would do with it."'], () => {
+        join(game, 'cs', town);
+        st.codeVision = false;
+      });
+    }));
+}
+
+// The glitch: once you are looking for it, the world repeats itself.
+export function glitchStep(scene) {
+  const st = scene.game.state, g = st.guild?.cs;
+  if (!g || g.step !== 2 || g.glitch) return false;
+  g.walked = (g.walked || 0) + 1;
+  if (g.walked < 40 || Math.random() > 0.06) return false;
+  g.glitch = 1;
+  saveGame(st);
+  scene.say(['A blue butterfly crosses the path in front of you, left to right.', '...', 'A blue butterfly crosses the path in front of you, left to right. The SAME butterfly. The same wingbeat. The same way.', 'The world just did the same thing twice. A GLITCH.', 'The repair shop keeper will want to hear about this.']);
+  return true;
+}
+
+// Digital life lives in the code: with code vision on, sometimes it moves.
+export function codeLifeStep(scene) {
+  const st = scene.game.state;
+  if (!st.codeVision || !isMember(st, 'cs') || Math.random() > 0.07) return false;
+  meet(scene, 'automata', scene.player.x, scene.player.y, 'In the falling numbers, a little pattern keeps redrawing itself, row by row. It is ALIVE...');
+  return true;
+}
+
+// The TERMINAL: the real source code of this game.
+function terminal(game, then) {
+  const opts = [...SOURCES.map((s) => s[0]), 'BACK'];
+  game.push(new ChoiceScene(game, {
+    x: 60, y: 4, w: 112, size: 6, lineH: 11, options: opts,
+    drawExtra: (ui) => { ui.box(4, 100, 168, 40); ui.wrap('The REAL code of this game. Nothing here shows a creature\'s hidden rule: rules are data, chosen when the world was made. The code is only how it works.', 156, 5).forEach((l, k) => ui.text(l, 10, 105 + k * 6.5, { size: 5 })); },
+    onSelect: (i) => {
+      if (i >= SOURCES.length) { then(); return; }
+      const [title, path, what] = SOURCES[i];
+      game.say(`${title}: ${what}`, () => game.push(new CodeScene(game, path, title)));
+    },
+  }));
+}
+
+// SCRIPTS: the editor, outside an encounter (to write and save one).
+export const canScript = (st) => isMember(st, 'cs') && guildRank(st, 'cs', guildPapers(st, 'cs')) >= 2;
+function scripts(game, then) {
+  const st = game.state;
+  if (!canScript(st)) { game.say(['"Read before you write. Publish 3 papers on DIGITAL LIFE first (GUILD PATH, level 3)."'], then); return; }
+  game.say(['"A script is a list of instructions the computer follows for you. Write one here; run it in an encounter (BAG > SCRIPT)."'], () => editScript(game, st.scripts?.last || DEFAULT_SCRIPT, (code) => { st.scripts = { ...(st.scripts || {}), last: code }; saveGame(st); game.say('Script saved. Run it in an encounter: BAG > SCRIPT.', then); }));
 }
 
 // What each guild asks you to prove in the field.
@@ -126,6 +185,7 @@ function stepTwo(id) {
     vet: ['"Good eyes. Now good hands."', '"Cure TWO sick creatures in the wild (EXAMINE, then treat them with medicine). Then come back."'],
     doctor: ['"One more thing before I tell you who I used to be."'],
     bot: ['"Most people see a green blur. A botanist sees a hundred different plants."', '"Look closely at FOUR plants out on the land: flowers, ferns, cacti or scrub. Face one and press A. Then come back."'],
+    cs: ['"Some people feel it: the world is a little TOO regular. As if it were... computed."', '"If you are one of them, you will see a GLITCH sooner or later: the world doing the same thing twice. Walk, and keep your eyes open. When you see it, come back."'],
     anth: ['"Everybody has a story. Most of them are never written down."', '"Listen to THREE people outside and ask for their stories. Ask before you write. Then come back."'],
     micro: ['"Bread rises because of creatures too small to see. They live everywhere."', '"Bring me TWO samples: water from a SWAMP (mud or reeds) and from the SEA. Face it with a DNA SWAB in your bag and press A."'],
   }[id];
@@ -140,6 +200,7 @@ function stepTwoDone(st, id) {
   if (id === 'micro') return !!(g.got?.swamp && g.got?.water);
   if (id === 'bot') return (g.plants || []).length >= 4;
   if (id === 'anth') return (g.heard || []).length >= 3;
+  if (id === 'cs') return !!g.glitch;
   return false;
 }
 
@@ -159,6 +220,8 @@ function guildMenu(game, town, id) {
       else if (o === 'STORIES') notebook(game, menu);
       else if (o === 'SURVEY') survey(game, town);
       else if (o === 'COMMUNITIES') communities(game, menu);
+      else if (o === 'TERMINAL') terminal(game, menu);
+      else if (o === 'SCRIPTS') scripts(game, menu);
     },
   }));
   game.say([`"Welcome back, ${P.title.toLowerCase()}."`], menu);

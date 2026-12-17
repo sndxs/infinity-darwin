@@ -430,7 +430,45 @@ export const MILK = {
   draw(g, sp, i) { g.fillStyle = '#f4f4f0'; g.fillRect(124, 54, 8, 10); g.fillStyle = '#8a8a90'; g.fillRect(124, 54, 8, 1); },
 };
 
-export const GUILD_PUZZLES = { milk: MILK, grow: GROW, chirp: CHIRP, strata: STRATA, glow: GLOW, dose: DOSE, outbreak: OUTBREAK, growth: GROWTH };
+// ---------------------------------------------------------------- cell
+// COMPUTER SCIENCE. Digital life: elementary cellular automata (Wolfram 1983).
+// A row of cells, each ON or OFF; the next row is computed cell by cell from
+// the cell and its two neighbours, by a fixed RULE (a table of 8 answers, so
+// 256 possible rules). Tiny rules make gliders, triangles and even chaos
+// (rule 30) or a universal computer (rule 110, Cook 2004).
+const NBH = [];
+for (let n = 7; n >= 0; n--) NBH.push({ l: (n >> 2) & 1, c: (n >> 1) & 1, r: n & 1 });
+const NICE = [30, 90, 110, 184, 60, 102, 150, 54, 18, 126, 22, 73, 45, 105, 62, 94];
+const cellOut = (rule, i) => (rule.n >> ((i.l << 2) | (i.c << 1) | i.r)) & 1;
+const pat = (i) => `${i.l ? '#' : '.'}${i.c ? '#' : '.'}${i.r ? '#' : '.'}`;
+export const CELL = {
+  key: 'cell', pv: 1,
+  label: () => 'NEXT CELL',
+  verb: () => 'redrawing itself, row by row',
+  makeRule(r, sp, tier) { return { n: tier < 2 ? pick(r, NICE) : r.int(0, 255) }; },
+  outcome: cellOut,
+  sig: (rule) => NBH.map((i) => cellOut(rule, i)).join(''),
+  inputs: () => NBH,
+  randomInput: (r) => ({ l: r.int(0, 1), c: r.int(0, 1), r: r.int(0, 1) }),
+  initInput: () => ({ l: 0, c: 1, r: 0 }),
+  rows: () => [
+    { label: 'LEFT', get: (i) => (i.l ? 'ON #' : 'OFF .'), step: (i) => { i.l = 1 - i.l; } },
+    { label: 'CENTRE', get: (i) => (i.c ? 'ON #' : 'OFF .'), step: (i) => { i.c = 1 - i.c; } },
+    { label: 'RIGHT', get: (i) => (i.r ? 'ON #' : 'OFF .'), step: (i) => { i.r = 1 - i.r; } },
+  ],
+  ruleText: (sp, rule) => `Rule ${rule.n}: ${NBH.map((i) => `${pat(i)}>${cellOut(rule, i) ? '#' : '.'}`).join(' ')}`,
+  obsText: (sp, o) => [`${pat(o.i)} below`, o.o ? 'ON #' : 'OFF .', true],
+  outText: (sp, o) => (o.o ? 'ON' : 'OFF'),
+  narrate: (sp, o) => `Three cells in a row: ${pat(o.i)}. In the next row, the middle one is ${o.o ? 'ON' : 'OFF'}.`,
+  testNarrate: (sp, o) => `You set three cells to ${pat(o.i)} and step the program once: the cell below turns ${o.o ? 'ON' : 'OFF'}!`,
+  testHint: () => 'A: step the program',
+  refuteTip: () => ['TIP: there are only 8 patterns of three cells. Test the ones where your ideas disagree, and the rule is yours.'],
+  draw(g, sp, i) {
+    [i.l, i.c, i.r].forEach((v, k) => { g.fillStyle = v ? '#2a2a2a' : '#e8e8e0'; g.fillRect(118 + k * 7, 52, 6, 6); });
+  },
+};
+
+export const GUILD_PUZZLES = { cell: CELL, milk: MILK, grow: GROW, chirp: CHIRP, strata: STRATA, glow: GLOW, dose: DOSE, outbreak: OUTBREAK, growth: GROWTH };
 
 export function selfTest() {
   const out = {};
