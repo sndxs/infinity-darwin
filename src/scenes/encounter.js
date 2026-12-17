@@ -484,7 +484,7 @@ export class EncounterScene {
         return [said, `In this lineage ${noiseWord(this.v)} individuals are variants, so one miss is not a refutation. Hits so far: ${rec.conf} of ${n}. A DNA sample would tell whether this one is a variant.`];
       } else why = [said, `${rec.miss} misses in ${n} predictions: more than the variants can explain.`];
     }
-    const hypText = B.ruleText(sp, rec.hyp);
+    const hypText = B.ruleText(sp, rec.hyp), oldHyp = rec.hyp;
     rec.hyp = null; rec.conf = 0; rec.miss = 0; rec.inds = []; rec.status = 'open'; rec.risky = 0;
     rec.justRefuted = true;
     this.refutedHere = true;
@@ -494,6 +494,7 @@ export class EncounterScene {
     this.sfxLater = 'refute';
     return [...(why || [`Your hypothesis predicted "${B.outText(sp, { i: o.i, o: predicted })}", but that is not what happened!`]),
       `REFUTED: "${hypText}". A refutation is still knowledge.`,
+      ...(B.refuteTip ? B.refuteTip(sp, oldHyp, rec.obs) : []),
       // feed-forward (Hattie & Timperley 2007): not only how it went, but where to next
       'NEXT STEP: pick an idea that also fits this new case (check your notes), then test where it differs from the one that just failed.'];
   }

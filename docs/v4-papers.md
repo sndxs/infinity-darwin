@@ -34,6 +34,7 @@ solo del modelo ECD.
 | 15 | Smith, Carey & Wiser 1985, peso vs densidad | **Puzzle de física FLOTAR**: nueva variable PEBBLES (piedras que carga). Cada piedra hace su cuerpo más denso, así que flotar depende de la densidad, no del peso. La idea rival "lo pesado se hunde" aparece y se refuta con una carga pesada en salmuera densa. Arreglado: la etiqueta bajo el tanque mostraba el índice crudo. | `physics.js`, `encounter.js` |
 | 16 | Krebs et al. 1977, dieta óptima (carboneros) | **Puzzle de biología CAZAR**: nueva variable BIG PREY AROUND (pocas/muchas). Nueva regla de dieta óptima: con muchas presas grandes ignora las chicas aunque estén cerca. "Más grande siempre es mejor, esté donde esté" pasa de regla verdadera a rival errónea (ignora el costo de la persecución). | `biology.js` |
 | 17 | Gauchon & Méheut 2007, reactivo limitante | **Puzzle de química ELABORAR**: nueva variable CHALK SCOOPS (tiza en la mezcla). El reactivo limitante ahora se ve de verdad: cuando se acaba la tiza, más ácido no da más gas. Química no tenía rivales erróneas; ahora aparecen tres concepciones de estudiantes: "más ácido siempre da más gas", "todo se convierte en gas" y "se acaba lo que pones en menor cantidad". | `chemistry.js` |
+| 18 | Van Dooren et al. 2008, ilusión de linealidad | **Puzzle de matemáticas APILAR**: cuando la torre crece de forma no lineal (cuadrados, triangulares, potencias de 2, Fibonacci), aparece una rival lineal o proporcional que encaja con las notas ("twice the days, twice the stones"). Al refutar una idea lineal, un TIP propio del campo: mirar cuánto crece cada día (tabla de diferencias). Nuevo gancho `refuteTip` para que cada puzzle dé consejos de su disciplina. | `math.js`, `encounter.js` |
 
 ---
 
@@ -647,3 +648,40 @@ era la única disciplina sin rivales erróneas (`wrongRule`).
 **Prueba:** 10 especies de química con este puzzle: en 200 conjuntos de
 candidatas aparecen las tres rivales, siempre coherentes con las notas. En el
 encuentro, 8 gotas con 1 cucharada dan solo 2 burbujas.
+
+---
+
+## Ciclo 18. Matemáticas: la ilusión de linealidad
+
+**Paper:** Van Dooren, De Bock, Janssens & Verschaffel (2008). *The Linear
+Imperative: An Inventory and Conceptual Analysis of Students' Overuse of
+Linearity.* Journal for Research in Mathematics Education 39(3). (Leído el
+resumen y trabajos del mismo grupo en las actas de PME 28 y 29.)
+
+**Qué dice:** los estudiantes aplican modelos lineales o proporcionales donde
+no corresponden: suponen linealidad en situaciones que no lo son, o una
+relación proporcional donde es afín ("el doble de días, el doble de piedras").
+Es muy persistente; entre las causas, cómo se enseña la proporcionalidad y la
+simplicidad intuitiva de lo lineal.
+
+**Análisis:** el puzzle APILAR (sucesiones) tiene patrones lineales y no
+lineales, pero las hipótesis rivales salían al azar, no de este error típico.
+Lo que hace un matemático ante una sucesión es mirar las **diferencias**: si
+la diferencia es constante, es lineal; si crece, no.
+
+**Implementado:**
+- `wrongRule` en `src/disciplines/math.js`: una rival **proporcional** (m
+  piedras por día) o **lineal** que pasa por las notas. Solo aparece cuando el
+  patrón real no es lineal, que es justo la trampa.
+- Nuevo gancho general `refuteTip(sp, hyp, obs)` en los puzzles: al refutar,
+  el puzzle puede añadir una estrategia de su propio campo (`encounter.js`).
+- En APILAR, al refutar una idea lineal: "TIP: put your notes in day order and
+  look at how much the tower GROWS each day. If the growth itself grows, the
+  pattern is not a straight line (think squares, triangles or doubling)."
+- No cambia las reglas verdaderas ni las partidas guardadas.
+
+**Prueba:** 12 especies de matemáticas con APILAR: en las de patrón aritmético
+no aparece rival lineal; en las de cuadrados, triangulares, potencias y
+Fibonacci sí ("day 5 → 10, day 1 → 2 ⇒ Proportional: 2 stones per day"). En un
+encuentro, la idea proporcional se refutó en el día 7 (50 piedras, n² + 1) y
+salió el TIP antes del NEXT STEP.

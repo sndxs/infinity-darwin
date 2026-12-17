@@ -102,6 +102,7 @@ function term(rule, n) {
     case 'tri': return (n * (n + 1)) / 2;
     case 'fib': { let x = rule.a, y = rule.a; for (let i = 2; i < n; i++) [x, y] = [y, x + y]; return n === 1 ? x : y; }
     case 'alt': return n % 2 ? rule.a : rule.b; // alternates
+    case 'prop': return rule.m * n; // rival: proportional (the illusion of linearity)
     default: return n;
   }
 }
@@ -119,6 +120,25 @@ const hunt = {
     if (k === 'alt') { const a = r.int(1, 6); return { k, a, b: a + r.int(2, 5) }; }
     return { k };
   },
+  // The illusion of linearity (Van Dooren, De Bock, Janssens & Verschaffel
+  // 2008): students extend a straight-line pattern where the growth is not
+  // linear. The rival is a proportional or linear rule through the notes so far.
+  wrongRule(r, sp, known) {
+    if (!known.length) return null;
+    const pts = [...known].sort((x, y) => x.i.n - y.i.n);
+    const tries = [];
+    const o = r.pick(pts);
+    if (o.o % o.i.n === 0) tries.push({ k: 'prop', m: o.o / o.i.n, wrong: 1 });
+    if (pts.length >= 2) {
+      const [p, q] = [pts[0], pts[pts.length - 1]];
+      const d = (q.o - p.o) / (q.i.n - p.i.n);
+      if (q.i.n !== p.i.n && Number.isInteger(d) && d > 0) { const a = p.o - d * (p.i.n - 1); if (a >= 1) tries.push({ k: 'arith', a, d, wrong: 1 }); }
+    }
+    return tries.find((t) => known.every((x) => term(t, x.i.n) === x.o)) || null;
+  },
+  refuteTip: (sp, hyp) => (hyp && (hyp.k === 'arith' || hyp.k === 'prop')
+    ? ['TIP: put your notes in day order and look at how much the tower GROWS each day. If the growth itself grows, the pattern is not a straight line (think squares, triangles or doubling).']
+    : []),
   outcome: (rule, i) => term(rule, i.n),
   sig: (rule) => Array.from({ length: DAY_MAX }, (_, n) => term(rule, n + 1)).join(','),
   inputs: () => Array.from({ length: DAY_MAX }, (_, n) => ({ n: n + 1 })),
@@ -133,6 +153,7 @@ const hunt = {
       case 'tri': return 'Triangular: 1, 3, 6, 10... (adds one more stone than the day before)';
       case 'fib': return `Fibonacci: ${rule.a}, ${rule.a}, then each day the sum of the two days before`;
       case 'alt': return `Alternates: ${rule.a} stones on odd days, ${rule.b} on even days`;
+      case 'prop': return `Proportional: ${rule.m} stone${rule.m > 1 ? 's' : ''} per day (twice the days, twice the stones)`;
       default: return '?';
     }
   },
