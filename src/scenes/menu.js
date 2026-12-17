@@ -17,7 +17,7 @@ import { cureStatus, activeStatuses, STATUSES, MED_RANKS, medRank } from '../gen
 import { LibraryScene } from './library.js';
 import { FeedbackScene } from './feedback.js';
 import { QuestLogScene } from './quests.js';
-import { newIssue, judgeClaims, getIssue } from '../gen/literature.js';
+import { newIssue, judgeClaims, getIssue, citeOf } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
 import { goalTick } from '../gen/goals.js';
 import { variantFreq, isVariant } from '../noise.js';
@@ -152,6 +152,52 @@ export function askConfidence(game, then) {
     },
     onSelect: (i) => { pick.rec.sure = i; then(); },
   }));
+}
+// Research ethics in the act of publishing (v4, cycle 27). Two real choices an
+// author makes, scored for ETH: credit the notes you took from other
+// researchers' papers (eth_credit), and report the notes that do not fit your
+// idea (eth_integrity). Asked once per claim, before the review.
+export function askReporting(game, then) {
+  const st = game.state;
+  const steps = [];
+  for (const [id, e] of Object.entries(st.journal || {})) for (const [key, rec] of Object.entries(e.beh || {})) {
+    if (rec.status !== 'claim' || !rec.hyp) continue;
+    const sp = speciesById(st.seed, id), B = behaviourFor(sp, key);
+    const name = `${sp.name} ${B.label(sp).toLowerCase()}`;
+    const borrowed = [...new Set(rec.obs.filter((o) => typeof o.src === 'string' && /^v\d+p\d+$/.test(o.src)).map((o) => o.src))];
+    if (borrowed.length && rec.credit === undefined) {
+      const [, vol, k] = borrowed[0].match(/^v(\d+)p(\d+)$/);
+      const p = getIssue(st.seed, +vol).papers[+k];
+      const who = p ? `${citeOf(p)} (${p.journal}, vol ${p.vol})` : 'another researcher';
+      steps.push({ title: 'WHOSE NOTES?', text: `Your claim on ${name} uses notes from ${who}${borrowed.length > 1 ? ` and ${borrowed.length - 1} more paper${borrowed.length > 2 ? 's' : ''}` : ''}.`,
+        options: ['CITE THEM', 'LEAVE IT OUT'],
+        pick: (i) => { rec.credit = i === 0 ? 1 : 0; evidence(st, 'eth_credit', i === 0, name);
+          return i === 0 ? [`Your paper cites ${who}. Readers can check where every note came from, and the authors get credit for their work.`]
+            : [`A reviewer recognises notes from ${who} in your paper, uncited. Using other people's data without credit is plagiarism, even when your conclusion is right.`]; } });
+    }
+    const misses = rec.obs.filter((o) => !o.src && B.outcome(rec.hyp, o.i) !== o.o).length;
+    if (misses && rec.reported === undefined) {
+      steps.push({ title: 'NOTES THAT DO NOT FIT', text: `${misses} of your notes on ${name} do not fit your idea.`,
+        options: ['REPORT THEM', 'LEAVE THEM OUT'],
+        pick: (i) => { rec.reported = i === 0 ? 1 : 0; evidence(st, 'eth_integrity', i === 0, name);
+          return i === 0 ? ['Honest. Readers can judge for themselves whether those cases are variants or a sign that the idea is wrong.']
+            : ['Leaving out the cases that do not fit makes your paper look stronger than your evidence. If someone finds them later, nobody will trust your other results.']; } });
+    }
+  }
+  const next = (k) => {
+    if (k >= steps.length) return then();
+    const s = steps[k];
+    game.push(new ChoiceScene(game, {
+      x: 96, y: 50, w: 76, size: 6, lineH: 12, cancelable: false, options: s.options,
+      drawExtra: (ui) => {
+        ui.box(4, 4, 168, 42);
+        ui.text(s.title, 10, 8, { size: 5, color: '#3a6ec8' });
+        ui.wrap(s.text, 156, 5).slice(0, 4).forEach((l, n) => ui.text(l, 10, 17 + n * 6.5, { size: 5 }));
+      },
+      onSelect: (i) => game.say(s.pick(i), () => next(k + 1)),
+    }));
+  };
+  next(0);
 }
 function calibration(st, rec, ok) {
   if (rec.sure === undefined) return [];

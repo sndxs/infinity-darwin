@@ -43,6 +43,8 @@ solo del modelo ECD.
 | 24 | Hackling & Garnett 1985, concepciones sobre equilibrio | **Puzzle NUEVO de química "el estanque en equilibrio"** (`shift`): agregar A, agregar B, enfriar o calentar, y ver hacia dónde se DESPLAZA A ⇌ B (Le Chatelier) y con qué fuerza. Cada especie tiene su reacción: el calor la empuja hacia adelante o hacia atrás; en especies avanzadas A es un sólido (agregarlo no cambia nada). Rivales de los estudiantes: "agregar cualquier sustancia la hace avanzar" (tratar cada sustancia por separado), "calentar siempre empuja hacia adelante", "la temperatura no hace nada". | `equilibrium.js` (nuevo), `lessons.js` |
 | 25 | Lecoutre 1992, sesgo de equiprobabilidad | **Puzzle NUEVO de matemáticas "dados de concha"** (`chance`): elegir cuántos dados y un total; la criatura muestra de cuántas FORMAS sale. Lo oculto es cuántas caras tienen sus dados (3 a 6). Rivales: "todo total sale de una sola forma" (el sesgo que Lecoutre halló en más de 1000 estudiantes) y "1+2 y 2+1 son la misma forma" (el error de d'Alembert). | `chance.js` (nuevo), `lessons.js` |
 | 26 | Saunders & Rennie 2013; Reiss 1999; Russell & Burch 1959 (3R); curso INTEGRITY; Grinnell et al. 2017; Zeidler et al. 2005 | **Ética de la investigación en el modelo ECD**: noveno constructo ETH con 4 hebras para los 4 campos (honestidad y crédito, cuidado de las criaturas con las 3R, seguridad y ambiente, consecuencias para las personas). 5 observables nuevos, 8 dilemas en el mundo (física, química, biología y matemáticas), ítems de dilema en la prueba de la biblioteca, el libro "Doing Science Right", 4 lecciones (una por nivel) y la progresión de aprendizaje de 8 niveles. Se puntúa la calidad de las RAZONES, no una opinión. | `model.js`, `paths.js`, `items.js`, `surprises.js`, `knowledge.js`, `lessons.js`, `validity.js` |
+| 27 | Curso INTEGRITY; Grinnell et al. 2017 (integridad en ciencia escolar) | **Ética en el acto de publicar**: antes de la revisión por pares, dos decisiones reales de autor. Si tu afirmación usa notas importadas del paper de otro investigador: CITARLAS o no (`eth_credit`). Si algunas de tus notas no encajan con tu idea: REPORTARLAS o dejarlas fuera (`eth_integrity`). Así la evidencia ética sale de lo que el jugador HACE, no solo de dilemas. | `menu.js`, `interior.js` |
+| 28 | Saunders & Rennie 2013 (la ética como conversación) | **Pregunta para pensar después de cada dilema**: "THINK ABOUT IT: ¿quién vive río abajo de tus experimentos?". No se puntúa; queda en el registro para que el docente la retome en clase. | `surprises.js` |
 
 ---
 
@@ -926,4 +928,39 @@ perspectivas".
 de la biblioteca incluye un ítem ETH. El dilema del estudio de estrés salió en
 escena y registró `eth_care`. Con 3 evidencias ETH el perfil pasa a "Proficient"
 con incertidumbre alta, como corresponde.
+
+---
+
+## Ciclo 27. Ética al publicar: citar y reportar
+
+**Fuentes:** el curso INTEGRITY para secundaria (módulos de plagio, crédito y
+reporte honesto) y Grinnell et al. (2017), que encontró datos inventados ya en
+ferias de ciencia escolares.
+
+**Idea:** el modelo ECD pide evidencia de DESEMPEÑO, no solo de respuestas a
+preguntas. Publicar es donde un científico decide citar a otros y mostrar lo
+que no encaja.
+
+**Implementación:** `askReporting` en `menu.js`, entre "¿qué tan seguro estás?"
+y la revisión. Una vez por afirmación:
+- si alguna nota vino de un paper de la biblioteca: CITE THEM / LEAVE IT OUT
+  (`eth_credit`). Si no citas, un revisor reconoce las notas: plagio.
+- si alguna nota propia no encaja con la idea (pasa en linajes lejanos con
+  variantes): REPORT THEM / LEAVE THEM OUT (`eth_integrity`).
+
+**Prueba:** con una afirmación que usaba notas de "Bello et al. (vol 1)" y una
+nota que no encajaba, salieron las dos preguntas. CITAR registró `eth_credit`
+bueno; DEJAR FUERA registró `eth_integrity` malo, cada una con su razón.
+
+---
+
+## Ciclo 28. Una pregunta para pensar después de cada dilema
+
+**Paper:** Saunders & Rennie (2013): la indagación ética es una conversación
+entre perspectivas, guiada por el docente.
+
+**Implementación:** a los 8 dilemas se les suma una última página "THINK ABOUT
+IT" con una pregunta abierta (p. ej. "¿Pueden respetarse a la vez una mirada
+sagrada y una científica de la misma criatura? ¿Cómo?"). No se puntúa; queda en
+el registro de actividad que el docente puede exportar.
 

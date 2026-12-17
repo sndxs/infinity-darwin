@@ -157,6 +157,32 @@ export const STORIES = [
     ] } }) },
 ];
 
+// v4 (cycle 28): after every ethics dilemma, one open question to think about
+// or to discuss in class (Saunders & Rennie 2013: ethical inquiry is a
+// conversation among several perspectives). Never scored; the log keeps it so a
+// teacher can pick it up.
+const REFLECT = {
+  eth_outlier: 'Who would be hurt if a "cleaned" result were wrong: other scientists, farmers, the creatures?',
+  eth_credit: 'How would you feel if your own summer of counting appeared under someone else\'s name?',
+  eth_capture: 'How would you decide how much harm a question is worth? Who should help decide?',
+  eth_waste: 'Who lives downstream of your experiments, even in your own town?',
+  eth_dualuse: 'Should scientists stop research that could be misused, or keep going and help make rules? Why?',
+  eth_sacred: 'Can two views of the same creature, sacred and scientific, both be respected? How?',
+  eth_fishing: 'Why might someone be tempted to report only the analysis that "worked"? What would stop you?',
+  eth_release: 'Can you think of a real species that was moved to a new place? What happened?',
+};
+for (const s of STORIES) {
+  const q = REFLECT[s.id];
+  if (!q) continue;
+  const run = s.run;
+  s.run = (c) => {
+    const out = run(c);
+    out.choice?.options.forEach((o) => { o.then = [...o.then, `THINK ABOUT IT: ${q}`]; });
+    logEvent(c.st, `Reflection question: ${q}`);
+    return out;
+  };
+}
+
 // Called by the overworld: start a surprise when it is due and the moment is calm.
 export function surpriseTick(scene) {
   const g = scene.game, st = g.state;

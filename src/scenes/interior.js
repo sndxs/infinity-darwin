@@ -7,7 +7,7 @@ import { Mover, DIRS, OPPOSITE } from '../entities.js';
 import { characterSprite } from '../sprites.js';
 import { buildInterior } from '../gen/interiors.js';
 import { npcLines } from '../gen/dialogue.js';
-import { openStartMenu, publishNotes, askConfidence } from './menu.js';
+import { openStartMenu, publishNotes, askConfidence, askReporting } from './menu.js';
 import { TreeScene } from './tree.js';
 import { audio } from '../audio.js';
 import { openAssessment, ProfileScene } from './assessment.js';
@@ -115,7 +115,7 @@ export class InteriorScene {
           x: 60, y: 4, w: 112, size: 7, lineH: 13,
           options: ['PUBLISH', 'TREE OF LIFE', 'FUNDING?', 'BYE'],
           onSelect: (i) => {
-            if (i === 0) g.say(['Let me run your DNA samples and send your hypotheses to peer review.'], () => askConfidence(g, () => publishNotes(g, this.town)));
+            if (i === 0) g.say(['Let me run your DNA samples and send your hypotheses to peer review.'], () => askConfidence(g, () => askReporting(g, () => publishNotes(g, this.town))));
             if (i === 1) g.push(new TreeScene(g));
             if (i === 2) g.say(['Grant applications are online now. Use the GRANTS computer by the door of any town LIBRARY (purple roof).'], menu);
           },

@@ -184,6 +184,7 @@ ETH is the ninth construct. It cuts across all four fields and has four strands:
 | People and society | `eth_society` | dilemmas: the secret buyer (dual use); the sacred grove (consent, pluralism) | 0.8 |
 | (all) | `diag_ETH` | Library test: one dilemma per test, from a random field | 0 |
 | Honesty with funders | `prop_honest` (now EVI 1 + ETH 0.6) | grant proposals, the journalist | 0 |
+| Credit, honesty (in play) | `eth_credit`, `eth_integrity` | publishing (cycle 27): cite notes taken from papers; report notes that do not fit | as above |
 
 **Scoring rule.** Each dilemma has one answer with the best REASONS: it weighs
 harms and benefits, looks for alternatives and respects the people affected.
