@@ -4,6 +4,7 @@
 // and you get one more real observation, so a pet is also a (cheeky) lab
 // assistant. Its bond grows with every creature you watch together.
 import { speciesById } from './species.js';
+import { specimenSprite as specimenSpriteOf } from './sprites.js';
 import { behaviourFor } from './behaviours.js';
 import { logEvent } from './ecd/model.js';
 
@@ -96,3 +97,99 @@ const NUDGE = {
   'Math.hunt': ['knocks over a pile of stones, and the creature rebuilds it.', 'adds a stone to the pile. The creature sighs and continues.'],
   'Math.habitat': ['runs through the group and they regroup.', 'herds a few more of them over.'],
 };
+
+// ---------------------------------------------------------------- the pet menu
+// Face your pet and press A: FEED, PLAY, HOW IS IT?, SAY GOODBYE.
+const FEED_EVERY = 120, PLAY_EVERY = 60; // seconds of play between bond gains
+
+export function openPetMenu(ow, ChoiceScene) {
+  const g = ow.game, st = g.state, pet = st.pet;
+  if (!pet) return;
+  const sp = petSpecies(st), n = pet.name, t = st.playTime || 0;
+  const cheer = () => { ow.petJoy = ow.time; };
+  const opts = ['FEED', 'PLAY', 'HOW IS IT?', 'SAY GOODBYE', 'CANCEL'];
+  g.push(new ChoiceScene(g, {
+    x: 96, y: 26, w: 78, size: 6, lineH: 11, options: opts,
+    drawExtra: (ui) => {
+      ui.box(4, 26, 88, 54);
+      ui.sprite(specimenSpriteOf(sp), 48, 66, 30);
+      ui.text(n, 48, 68, { size: 6, align: 'center' });
+    },
+    onSelect: (k) => {
+      const o = opts[k];
+      if (o === 'FEED') {
+        if ((st.bag.bait || 0) <= 0) return g.say(`You have no BAIT to share. ${n} sniffs your empty pockets, hopefully. (Supply crates and MARKETS have bait.)`);
+        if (t - (pet.fedAt ?? -1e9) < FEED_EVERY) return g.say(`${n} is still full. It sniffs the bait politely and looks away.`);
+        st.bag.bait--;
+        pet.fedAt = t;
+        pet.bond += 2;
+        cheer();
+        return g.say([`You share some BAIT with ${n}. ${feedLine(sp, n)}`, `Bond +2 (${bondLabel(pet)}).`]);
+      }
+      if (o === 'PLAY') {
+        cheer();
+        const lines = [playLine(sp, n, t)];
+        if (t - (pet.playAt ?? -1e9) >= PLAY_EVERY) {
+          pet.playAt = t;
+          pet.bond++;
+          if (Math.random() < 0.25) {
+            const it = Math.random() < 0.5 ? 'swab' : 'bait';
+            st.bag[it] = (st.bag[it] || 0) + 1;
+            lines.push(`While playing, ${n} digs something up: 1 ${it === 'swab' ? 'DNA SWAB' : 'BAIT'}!`);
+          }
+          lines.push(`Bond +1 (${bondLabel(pet)}).`);
+        } else lines.push(`${n} is a bit tired from the last game, but it had fun.`);
+        return g.say(lines);
+      }
+      if (o === 'HOW IS IT?') {
+        const met = Object.keys(pet.met || {}).length;
+        const rec = Object.values(st.journal?.[sp.id]?.beh || {}).find((r) => r.status === 'done');
+        return g.say([
+          `${n}, a ${sp.name} (${sp.disc}). It feels ${bondLabel(pet)} around you (bond ${pet.bond}).`,
+          `Together you have watched ${met} kind${met === 1 ? '' : 's'} of creature.${met ? ` Its favourite moment: ${favourite(st, pet)}.` : ''}`,
+          rec ? `You know how its kind behaves, so you understand ${n} better than most.` : `You still have not cracked how its own kind behaves. ${n} keeps its secrets.`,
+          hungry(pet, t) ? `It looks hungry. A little BAIT would make its day.` : `It looks well fed and content.`,
+        ]);
+      }
+      if (o === 'SAY GOODBYE') {
+        const farmed = (st.farms || []).some((f) => f.sp === sp.id);
+        g.push(new ChoiceScene(g, {
+          x: 96, y: 26, w: 78, size: 6, lineH: 11, options: ['STAY TOGETHER', 'GOODBYE'],
+          drawExtra: (ui) => { ui.box(4, 26, 88, 30); ui.wrap(`Really say goodbye to ${n}?`, 78, 6).forEach((l, i) => ui.text(l, 9, 31 + i * 9, { size: 6 })); },
+          onSelect: (j) => {
+            if (j === 0) { cheer(); return g.say(`${n} wiggles with relief.`); }
+            st.pet = null;
+            ow.petM = null;
+            logEvent(st, `${n} went back ${farmed ? 'to the farm' : 'to the wild'}`);
+            g.say(farmed
+              ? [`You walk ${n} back to your farm. The other ${sp.name}s crowd around it.`, `It looks back at you once. You can always visit.`]
+              : [`You walk ${n} to the edge of the ${sp.habitat === 'water' ? 'water' : 'wild'}. It hesitates... then runs to its own kind.`, `Somewhere out there, a ${sp.name} remembers you.`]);
+          },
+        }));
+      }
+    },
+  }));
+}
+
+const hungry = (pet, t) => t - (pet.fedAt ?? -1e9) > FEED_EVERY * 3;
+function favourite(st, pet) {
+  const [id] = Object.entries(pet.met).sort((a, b) => b[1] - a[1])[0];
+  return `meeting the ${speciesById(st.seed, id).name}s`;
+}
+function feedLine(sp, n) {
+  return {
+    Biology: `${n} gobbles it down and licks its whiskers.`,
+    Chemistry: `${n} sniffs it carefully, as if checking its formula, then eats it.`,
+    Physics: `${n} bounces the bait twice before eating it. Elastic, apparently.`,
+    Math: `${n} counts the crumbs into neat little piles. Then eats them in order.`,
+  }[sp.disc] || `${n} eats happily.`;
+}
+function playLine(sp, n, t) {
+  const pick = (a) => a[Math.floor(t * 7) % a.length];
+  return pick({
+    Biology: [`You play hide-and-seek in the grass. ${n} always hides in the same bush.`, `${n} stalks a leaf, pounces, and proudly brings it to you.`],
+    Chemistry: [`${n} blows bubbles in a puddle. They pop in pretty colours.`, `You play "guess the smell". ${n} wins every round.`],
+    Physics: [`You toss a pebble; ${n} brings it back. Every throw lands a little shorter. Friction!`, `${n} rolls down a slope, faster and faster, squeaking all the way.`],
+    Math: [`You line up pebbles; ${n} adds one more every time. 1, 2, 3...`, `${n} hops in a perfect pattern: two left, one right, repeat.`],
+  }[sp.disc] || [`You play with ${n}. It is a very good time.`]);
+}

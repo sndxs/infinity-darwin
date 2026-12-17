@@ -3,7 +3,7 @@ import { TILE, VIEW_W, VIEW_H, CHUNK, REGION, STEP_TIME, RUN_TIME, ENCOUNTER_RAT
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS, OPPOSITE } from '../entities.js';
 import { characterSprite, supplySprite, specimenSprite } from '../sprites.js';
-import { petSpecies } from '../pet.js';
+import { petSpecies, openPetMenu } from '../pet.js';
 import { drawTiles } from '../render.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS } from '../species.js';
@@ -358,6 +358,8 @@ export class OverworldScene {
     const fx = p.x + dx, fy = p.y + dy;
     const npc = this.npcs.find((n) => n.x === fx && n.y === fy);
     if (npc?.darwin) { talkToDarwin(this); return; }
+    const pm = this.petM;
+    if (pm && st.pet && pm.x === fx && pm.y === fy && !pm.moving) { pm.dir = OPPOSITE[p.dir]; openPetMenu(this, ChoiceScene); return; }
     if (npc) {
       npc.dir = OPPOSITE[p.dir];
       npc.wait = 2;
@@ -422,7 +424,9 @@ export class OverworldScene {
       if (sx < -16 || sy < -16 || sx > 176 || sy > 144) continue;
       if (e.pet) {
         // small and bouncy; it hops while it walks
-        const hop = e.m.moving ? Math.round(Math.sin(e.m.t * Math.PI) * 2) : (Math.floor(this.time * 2) % 2);
+        const joy = this.petJoy != null && this.time - this.petJoy < 1.6;
+        const hop = e.m.moving ? Math.round(Math.sin(e.m.t * Math.PI) * 2) : joy ? Math.round(Math.abs(Math.sin(this.time * 9)) * 4) : (Math.floor(this.time * 2) % 2);
+        if (joy) { g.fillStyle = '#d04050'; const hx = sx + 6, hy = sy - 4 - hop; g.fillRect(hx, hy, 2, 2); g.fillRect(hx + 3, hy, 2, 2); g.fillRect(hx, hy + 1, 5, 2); g.fillRect(hx + 1, hy + 3, 3, 1); g.fillRect(hx + 2, hy + 4, 1, 1); }
         const img = specimenSprite(e.pet);
         g.save();
         if (e.m.dir === 'left') { g.translate(sx + 16, 0); g.scale(-1, 1); g.drawImage(img, 2, sy + 4 - hop, 12, 12); }

@@ -50,7 +50,7 @@ export const STORIES = [
         ? `Something rustles behind you. One of the ${sp.name}s from your farm has slipped out and followed you all the way here!`
         : `Something rustles behind you. A ${sp.name}, the same kind you met before, has been following you for a while.`, `It sits down and looks at your notebook. It seems to like the way you watch things: quietly, carefully.`],
       choice: { q: `Take the ${sp.name} along?`, options: [
-        { text: 'Yes! Welcome to the expedition.', then: [`It hops after you, very pleased with itself. You name it ${petName(sp, c.st.seed)}: it will follow you and watch the creatures with you.`], reward: (st) => adoptPet(st, sp, st.seed) },
+        { text: 'Yes! Welcome to the expedition.', then: [`It hops after you, very pleased with itself. You name it ${petName(sp, c.st.seed)}: it will follow you and watch the creatures with you.`, `(Turn to face it and press A to feed it, play, or check on it.)`], reward: (st) => adoptPet(st, sp, st.seed) },
         { text: from === 'farm' ? 'No: walk it back to the farm.' : 'No: it belongs with its family.', then: [from === 'farm' ? 'You walk it home. It looks back at you twice.' : 'It looks at you, then scampers back into the grass. Maybe you will meet again.'] },
       ] } }; } },
   { id: 'kid', title: 'The curious kid', when: (c) => described(c.st) >= 1,

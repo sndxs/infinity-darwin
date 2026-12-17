@@ -383,3 +383,9 @@ Cada una se llena con el mundo y puede ocurrir muchas veces, nunca igual.
 - En el mapa te sigue un paso atrás, dando saltitos. No entra al agua.
 - En los encuentros reacciona al llegar, de forma distinta si es su propia especie o una nueva. Al OBSERVAR hace travesuras. Casi la mitad de las veces provoca un experimento natural según la disciplina y el comportamiento, y eso deja una observación real en tu diario.
 - El vínculo crece con cada observación compartida: tímida, curiosa, leal, inseparable.
+- Menú de la mascota: mírala y presiona A.
+  - FEED: gasta 1 cebo; vínculo +2, una vez cada 2 min.
+  - PLAY: vínculo +1, una vez por minuto; a veces desentierra un hisopo o un cebo.
+  - HOW IS IT?: muestra su especie, el vínculo, las criaturas vistas juntos y si tiene hambre.
+  - SAY GOODBYE: pide confirmación y la devuelve a la granja o a la naturaleza.
+  - Al alimentarla o jugar con ella, salta y le aparece un corazón.

@@ -311,7 +311,7 @@ export function nextChapter(s, c) {
           ? `Back in town, a familiar face: one of the ${psp.name}s from your farm escaped to welcome you home.`
           : `On the way back, a ${psp.name} (you met its kind before) trotted after you the whole way.` },
         { choice: { q: `Take the ${psp.name} along on your travels?`, options: [
-          { text: 'Yes! It can be my field assistant.', then: [{ who: 'player', emote: '♥', text: `You name it ${nm}! It will follow you and watch the creatures with you.`, effect: () => adoptPet(st, psp, s.seed) }] },
+          { text: 'Yes! It can be my field assistant.', then: [{ who: 'player', emote: '♥', text: `You name it ${nm}! It will follow you and watch the creatures with you.`, effect: () => adoptPet(st, psp, s.seed) }, { who: 'narrator', text: '(Turn to face it and press A to feed it, play, or check on it.)' }] },
           { text: cand.from === 'farm' ? 'No: back to the farm with you.' : 'No: it belongs in the wild.', then: [{ who: 'narrator', text: 'It looks at you for a long moment, then trots off. Maybe another time.' }] },
         ] } },
       );
