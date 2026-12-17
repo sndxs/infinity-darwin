@@ -9,7 +9,8 @@
 // only be protected in a RESERVE: rangers collect what they shed (and a
 // conservation trust pays a small stipend), slower than a farm.
 import { hash32 } from '../rng.js';
-import { speciesById } from '../species.js';
+import { speciesById, branchOf } from '../species.js';
+import { harvest, yieldsOf, MATS } from './materials.js';
 import { speciesBehaviours } from '../behaviours.js';
 import { lineOfSp } from './gadgets.js';
 import { remnantName } from '../remnants.js';
@@ -37,6 +38,10 @@ const TAME_REASONS = [
 // Can this species be farmed, and why (not)?
 export function farmability(sp) {
   if (sp.kind === 'plant') return { farm: true, reason: 'Plants grow from cuttings and seeds: you can keep them in a GARDEN.' };
+  const br = branchOf(sp)?.id;
+  if (br === 'fossil') return { farm: false, reason: 'It is extinct: you can only protect its fossil bed, and the rocks around it.' };
+  if (br === 'germ' || br === 'parasite' || br === 'microbe') return { farm: true, reason: 'It can be grown as a CULTURE, sealed in a safe cabinet at the lab.' };
+  if (br === 'abyss') return { farm: false, reason: 'It lives under crushing pressure in the dark: it would die at the surface.' };
   const h = hash32(sp.seed, sp.family, sp.tier, 6161);
   if (lineOfSp(sp).venomous) return { farm: false, reason: 'It is venomous: far too dangerous to keep, but it can be protected.' };
   if (h % 3 === 0) return { farm: false, reason: WILD_REASONS[(h >>> 4) % WILD_REASONS.length] };
@@ -96,6 +101,7 @@ export function stepFarms(st) {
     st.remnants ||= {};
     (st.remnants[sp.id] ||= []).push(kind);
     out.push(`+1 ${remnantName(sp, kind)}`);
+    out.push(harvest(st, sp, f.n)); // v4: the materials of its own field
     if (f.kind === 'reserve') { st.money = (st.money ?? 0) + STIPEND; out.push(`+${STIPEND} cr`); }
   }
   return out;
@@ -115,6 +121,6 @@ export function stewardNews(st, sp) {
   if (!k.ready) return [];
   e.stewardTold = true;
   return k.farm
-    ? [`You now know the ${sp.name} well enough to keep it. ${k.reason}`, `Open FARMS in the menu to start a ${kindName(sp, 'farm')} (${FARM_COST} cr): it gives its PART and ESSENCE as you travel.`]
+    ? [`You now know the ${sp.name} well enough to keep it. ${k.reason}`, `Open FARMS in the menu to start a ${kindName(sp, 'farm')} (${FARM_COST} cr): it gives its PART and ESSENCE as you travel, and ${yieldsOf(sp).map((id) => MATS[id].name).join(' and ')}.`]
     : [`You know every behaviour of the ${sp.name}, but it cannot be farmed. ${k.reason}`, 'Open FARMS in the menu to protect it in a RESERVE: rangers send you what it sheds, and a trust pays a small stipend.'];
 }

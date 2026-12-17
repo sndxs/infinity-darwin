@@ -25,7 +25,8 @@ import { variantFreq, isVariant } from '../noise.js';
 import { difficultyOf, taskShift } from '../ecd/flow.js';
 import { careerTitle, discTitle, discSummary, summary, LEVELS, THETA, CORE, CONSTRUCT } from '../ecd/model.js';
 import { openFarms } from './farms.js';
-import { stewardNews } from '../gen/farming.js';
+import { stewardNews, nextYield } from '../gen/farming.js';
+import { MATS, matLabel } from '../gen/materials.js';
 
 export function openStartMenu(game) {
   const beacon = techFx(game.state).beacon && game.state.lastStation;
@@ -84,7 +85,7 @@ function openItems(game) {
   }));
 }
 
-function useItem(game, r) {
+export function useItem(game, r) {
   const st = game.state, steps = st.steps || 0;
   const use = (msg) => { st.items[r.id]--; audio.sfx('item'); game.say(msg); };
   if (r.kind === 'medicine') {
@@ -95,11 +96,26 @@ function useItem(game, r) {
     return game.say(r.heals ? `${r.name} is for sick animals: use it in an encounter with BAG > TREAT.` : `You are not ${STATUSES[r.cures]?.name.toLowerCase() || 'ill'}. Keep it for when you need it.`);
   }
   if (r.id === 'superBait') return game.say('Use SUPER BAIT during an encounter (BAG).');
-  if (r.id === 'smoke') { st.buffs ||= {}; st.buffs.smoke = steps + 120; return use('A thick smoke surrounds you: no wild encounters for 120 steps.'); }
-  if (r.id === 'flare') { st.buffs ||= {}; st.buffs.flare = steps + 200; return use('The flare lights up the land: crates and rare plants are marked for 200 steps.'); }
-  if (r.id === 'preserve') { st.preserve = 1; return use('Your products are preserved: your next product sale pays 50% more.'); }
+  // v4 bench products: their own effects, or one borrowed from a mixture
+  if (r.fx === 'money') { addMoney(st, r.price); return use(`You sell the ${r.name} to a trader: +${r.price} ${CURRENCY}.`); }
+  if (r.fx === 'vaccine') { st.buffs ||= {}; st.buffs.vaccine = steps + 1000; return use('A small prick. For 1000 steps your body is ready for the fever germ.'); }
+  if (r.fx === 'reveal') {
+    st.knownEss ||= {};
+    for (const id of Object.keys(st.remnants || {})) st.knownEss[speciesById(st.seed, id).family] = 1;
+    return use('Each essence glows in its own colours under the prism: now you know the properties of every essence you carry.');
+  }
+  if (r.fx === 'farms') {
+    if (!(st.farms || []).length) return game.say('You have no farms or gardens to use it on.');
+    for (const f of st.farms) f.at -= nextYield(st, f) - 1;
+    return use('Your farms and gardens burst with growth: the next harvest arrives with your next step.');
+  }
+  if (r.fx === 'beacon') { if (!st.lastStation) return game.say('You have not used a field station yet.'); st.items[r.id]--; st.beaconAt = -999; return returnToStation(game); }
+  const k = r.as || r.id;
+  if (k === 'smoke') { st.buffs ||= {}; st.buffs.smoke = steps + 120; return use('A thick smoke surrounds you: no wild encounters for 120 steps.'); }
+  if (k === 'flare') { st.buffs ||= {}; st.buffs.flare = steps + 200; return use('The flare lights up the land: crates and rare plants are marked for 200 steps.'); }
+  if (k === 'preserve') { st.preserve = 1; return use('Your products are preserved: your next product sale pays 50% more.'); }
   st.next ||= {};
-  st.next[r.id === 'netGlue' ? 'net' : r.id] = 1;
+  st.next[k === 'netGlue' ? 'net' : k] = 1;
   use(`${r.name} ready: it works in your next encounter.`);
 }
 
@@ -108,7 +124,7 @@ function openBag(game) {
   const nItems = Object.values(game.state.items || {}).reduce((a, b) => a + b, 0);
   game.push(new ChoiceScene(game, {
     x: 76, y: 4, w: 96, size: 7, lineH: 13,
-    options: [`BAIT  x${bag.bait}`, `LENS  x${bag.lens}`, `SWAB  x${bag.swab || 0}`, `PASS  x${bag.pass || 0}`, `ITEMS x${nItems}`, `REMNANTS`, 'BACK'],
+    options: [`BAIT  x${bag.bait}`, `LENS  x${bag.lens}`, `SWAB  x${bag.swab || 0}`, `PASS  x${bag.pass || 0}`, `ITEMS x${nItems}`, `REMNANTS`, 'MATERIALS', 'BACK'],
     drawExtra: (ui) => moneyBox(ui, game.state),
     onSelect: (i) => {
       if (i === 0) game.say('BAIT: toss it during an encounter to give a specimen +3 patience.');
@@ -121,6 +137,11 @@ function openBag(game) {
         const ids = Object.keys(rem).filter((id) => rem[id].length);
         if (!ids.length) game.say('No remnants yet. Sometimes creatures leave things behind when an encounter ends.');
         else game.say(ids.map((id) => { const sp = speciesById(game.state.seed, id); return `${sp.name}: ${Object.entries(rem[id].reduce((m, k) => ((m[k] = (m[k] || 0) + 1), m), {})).map(([k, n]) => `${remnantName(sp, k)}${n > 1 ? ` x${n}` : ''}`).join(', ')}.`; }));
+      }
+      if (i === 6) {
+        const mats = Object.entries(game.state.mats || {}).filter(([, n]) => n > 0);
+        if (!mats.length) game.say(['No materials yet.', 'Farms, gardens and reserves give the materials of their field: elements from chemistry species, components from physics, patterns from math... Combine them at the LAB BENCH of a BIOTECH LAB.']);
+        else game.say(mats.map(([id, n]) => `${MATS[id].name}${MATS[id].f ? ` (${MATS[id].f})` : ''} x${n}: ${MATS[id].props.join(', ')}.`));
       }
     },
   }));

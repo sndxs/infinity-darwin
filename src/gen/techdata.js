@@ -281,6 +281,31 @@ export const RECIPES = [
   { id: 'preserve', name: 'PRESERVATIVE', tags: ['salty', 'sour'], kind: 'next', desc: 'Your next product sale pays 50% more.' },
   { id: 'netGlue', name: 'NET GLUE', tags: ['sticky', 'sweet'], kind: 'next', desc: 'Your next encounter is a group of three.' },
   { id: 'gum', name: 'STAMINA GUM', tags: ['sticky', 'glowing'], kind: 'next', desc: 'In your next encounter, the first 3 TESTS are free.' },
+  // v4: products of the LAB BENCH (gen/materials.js). tags: null = they never
+  // form from essences. `as` borrows an effect above; `fx` is a new effect.
+  { id: 'telescope', name: 'TELESCOPE', tags: null, kind: 'field', as: 'flare', desc: 'Two lenses: see far. For 200 steps, crates and rare plants are marked.' },
+  { id: 'compass', name: 'COMPASS', tags: null, kind: 'field', fx: 'beacon', desc: 'Find your way: takes you back to the last field station.' },
+  { id: 'battery', name: 'BATTERY', tags: null, kind: 'goods', fx: 'money', price: 25, desc: 'Copper, iron and acid: a voltaic cell. Traders pay 25 cr.' },
+  { id: 'dynamo', name: 'DYNAMO', tags: null, kind: 'goods', fx: 'money', price: 60, desc: 'Turns motion into electricity. A mill will pay 60 cr.' },
+  { id: 'spectro', name: 'SPECTROSCOPE', tags: null, kind: 'field', fx: 'reveal', desc: 'Reads the colours of a substance: reveals the properties of every essence you carry.' },
+  { id: 'balance', name: 'SPRING BALANCE', tags: null, kind: 'next', as: 'focus', desc: 'Precise measurements: your next encounter starts with 2 extra observations.' },
+  { id: 'qclock', name: 'QUARTZ CLOCK', tags: null, kind: 'next', as: 'focus', desc: 'Exact timing: your next encounter starts with 2 extra observations.' },
+  { id: 'codebook', name: 'CODEBOOK', tags: null, kind: 'goods', fx: 'money', price: 50, desc: 'A prime-number cipher. The railway company buys it for 50 cr.' },
+  { id: 'sliderule', name: 'SLIDE RULE', tags: null, kind: 'next', as: 'gum', desc: 'Fast calculation: in your next encounter the first 3 TESTS are free.' },
+  { id: 'graph', name: 'GRAPH PAPER', tags: null, kind: 'next', as: 'focus', desc: 'Patterns jump out of a grid: your next encounter starts with 2 extra observations.' },
+  { id: 'survey', name: 'SURVEY MAP', tags: null, kind: 'field', as: 'flare', desc: 'A map at every scale: for 200 steps, crates and rare plants are marked.' },
+  { id: 'planner', name: 'SEED PLANNER', tags: null, kind: 'field', fx: 'farms', desc: 'Golden-angle planting: every farm and garden gives its next harvest now.' },
+  { id: 'soap', name: 'SOAP', tags: null, kind: 'medicine', cures: 'rash', desc: 'Washes the irritant off your skin: cures a rash.' },
+  { id: 'yogurt', name: 'YOGURT', tags: null, kind: 'next', as: 'gum', desc: 'Good food for a long day: in your next encounter the first 3 TESTS are free.' },
+  { id: 'bread', name: 'BREAD', tags: null, kind: 'next', as: 'gum', desc: 'Fresh bread: in your next encounter the first 3 TESTS are free.' },
+  { id: 'penicillin', name: 'PENICILLIN', tags: null, kind: 'medicine', heals: 'injury', desc: 'Kills bacteria: keeps an animal\'s wound from getting infected (heals INJURY). Useless against viruses like flu.' },
+  { id: 'inoculant', name: 'INOCULATED SEEDS', tags: null, kind: 'field', fx: 'farms', desc: 'Nitrogen-fixing bacteria for your gardens: every farm gives its next harvest now.' },
+  { id: 'fertiliser', name: 'FERTILISER', tags: null, kind: 'field', fx: 'farms', desc: 'Nitrogen and potassium: every farm gives its next harvest now.' },
+  { id: 'vaccine', name: 'VACCINE', tags: null, kind: 'field', fx: 'vaccine', desc: 'Your body learns the germ: no FEVER for the next 1000 steps. It prevents; it does not cure.' },
+  { id: 'candle', name: 'BEESWAX CANDLE', tags: null, kind: 'goods', fx: 'money', price: 15, desc: 'Burns clean and long. The inn buys it for 15 cr.' },
+  { id: 'suture', name: 'STERILE SUTURE', tags: null, kind: 'medicine', heals: 'injury', desc: 'Silk thread to close a wound: heals an injured animal.' },
+  { id: 'beebread', name: 'BEE BREAD', tags: null, kind: 'next', as: 'net', desc: 'Creatures smell it from afar: your next encounter is a group of three.' },
+  { id: 'coldlight', name: 'COLD LIGHT', tags: null, kind: 'field', as: 'flare', desc: 'Light without heat: for 200 steps, crates and rare plants are marked.' },
 ];
 
 // ------------------------------------------------------------ medicine

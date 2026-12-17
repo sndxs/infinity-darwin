@@ -200,7 +200,7 @@ export function essencePiles(st) {
 // Which recipes a set of essences (from different families) can form.
 export function mixResult(sps) {
   const tags = new Set(sps.flatMap((sp) => essenceOf(sp).tags));
-  return RECIPES.filter((r) => r.tags.every((t) => tags.has(t)))
+  return RECIPES.filter((r) => r.tags && r.tags.every((t) => tags.has(t)))
     .sort((a, b) => b.tags.length - a.tags.length || RECIPES.indexOf(a) - RECIPES.indexOf(b))
     .slice(0, 2);
 }

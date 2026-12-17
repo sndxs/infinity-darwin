@@ -13,6 +13,7 @@ export const activeStatuses = (st) => Object.keys(STATUSES).filter((k) => hasSta
 // Tries to make the researcher ill. Returns a line to show, or null.
 export function catchStatus(st, kind, chance) {
   if (hasStatus(st, kind) || Math.random() >= chance) return null;
+  if (kind === 'fever' && (st.buffs?.vaccine || 0) > (st.steps || 0)) return null; // vaccinated
   const f = fx(st);
   if (f.immune.has(kind)) return null;
   if (Math.random() < f.resist) return null;

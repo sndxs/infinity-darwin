@@ -46,6 +46,7 @@ solo del modelo ECD.
 | 27 | Curso INTEGRITY; Grinnell et al. 2017 (integridad en ciencia escolar) | **Ética en el acto de publicar**: antes de la revisión por pares, dos decisiones reales de autor. Si tu afirmación usa notas importadas del paper de otro investigador: CITARLAS o no (`eth_credit`). Si algunas de tus notas no encajan con tu idea: REPORTARLAS o dejarlas fuera (`eth_integrity`). Así la evidencia ética sale de lo que el jugador HACE, no solo de dilemas. | `menu.js`, `interior.js` |
 | 28 | Saunders & Rennie 2013 (la ética como conversación) | **Pregunta para pensar después de cada dilema**: "THINK ABOUT IT: ¿quién vive río abajo de tus experimentos?". No se puntúa; queda en el registro para que el docente la retome en clase. | `surprises.js` |
 | 29 | Shaffer 2006 (juegos epistémicos); Gee 2004 (espacios de afinidad); Dolbear 1897; Dodick & Orion 2003; Snow 1855 | **Profesiones secretas**: seis gremios ocultos (entomología, geología, biología marina, veterinaria, medicina, microbiología). Cada uno tiene: un negocio de fachada en algunos pueblos, una iniciación de 3 pasos (fijarse en algo, razonar y probarlo en terreno), un juramento ético, una habilidad, una rama oculta del árbol de la vida, un puzzle propio y una progresión de 6 niveles. Las pistas están fuera del juego (`guilds.html`). | `professions.js`, `guild.js`, `guilds.js`, `species.js`, `towns.js`, `interiors.js`, `overworld.js`, `underwater.js`, `menu.js`, `guilds.html` |
+| 30 | Lavoisier 1789 (conservación de la masa); idea del usuario | **Granjas temáticas y química real**: cada familia da 2 materiales de su campo (elementos de química, componentes de física, patrones de matemática, materiales biológicos, y de los gremios miel, seda, minerales, luciferina, gérmenes debilitados, microbios). En el BANCO del laboratorio se combinan en compuestos reales (H2O, NaCl, NH3, CuSO4...), luego en reacciones más avanzadas (neutralización, fotosíntesis, fermentación, fundición de minerales) y en objetos con sus propiedades reales (pila de Volta, telescopio, vacuna, penicilina, jabón...). La primera vez hay que balancear la ecuación (registrado, sin puntaje). | `materials.js`, `farming.js`, `biotech.js`, `techdata.js`, `menu.js`, `medicine.js`, `catalogue.js` |
 
 ---
 
@@ -1014,4 +1015,56 @@ them").
   `outbreak` y `growth`.
 - El entomólogo puede caminar sobre árboles fuera de los pueblos.
 - Autopiloto: 6 encuentros sin fricciones ni errores nuevos.
+
+---
+
+## Ciclo 30. Granjas temáticas y química real
+
+**Problema (observado por el usuario):** las granjas no eran temáticas. Una
+especie de química daba la misma clase de cosa que cualquier otra: una PARTE y
+una ESENCIA con propiedades inventadas ("salty", "glowing").
+
+**Cambio:** cada familia da además dos **materiales reales de su campo**,
+elegidos por familia, en cada cosecha de granja, jardín o reserva:
+
+| Campo | Materiales |
+|---|---|
+| Química | elementos: H, O, C, N, Na, Cl, Ca, S, Fe, Cu, K, Mg |
+| Física | imán, lente, resorte, cristal de cuarzo, espejo, prisma |
+| Matemática | números primos, Fibonacci, razón áurea, simetría, fractal, teselado, duplicación |
+| Biología | leche, lana, semillas, grasa, polen |
+| Gremios | insectos: miel, seda, cera, quitina. Fósiles (lecho fósil): hematita, calcita, pirita, malaquita, halita, ámbar. Mar profundo: luciferina. Parásitos y patógenos: germen debilitado. Microbios: levadura, bacterias lácticas, penicillium, fijadoras de nitrógeno |
+
+**El BANCO** (nueva opción del BIOTECH LAB) combina materiales:
+- **Elementos → compuestos**, con proporciones reales: 2 H + O → H2O;
+  N + 3 H → NH3; Cu + S + 4 O → CuSO4...
+- **Compuestos → reacciones más avanzadas**: neutralización (HCl + NaOH →
+  NaCl + H2O), bicarbonato con ácido, ácido sobre tiza, fotosíntesis (6 CO2 +
+  6 H2O → C6H12O6 + 6 O2), fermentación.
+- **Minerales de geología → elementos**: fundir hematita con carbono, cobre a
+  partir de malaquita, electrólisis de sal.
+- **Objetos con sus propiedades reales**: pila de Volta (Cu, Fe y ácido),
+  dínamo, telescopio, brújula, espectroscopio (revela las propiedades de las
+  esencias), libro de claves con primos, regla de cálculo, jabón (cura la
+  irritación), yogur, pan, penicilina (mata bacterias; no sirve contra virus),
+  vacuna (previene la fiebre; no cura), fertilizante, sutura de seda, vela.
+
+Las recetas cruzan campos a propósito: la pila necesita cobre (química) y
+ácido; el pan necesita un microbio; la vacuna, un germen del gremio médico.
+
+**Balancear:** la primera vez que haces un compuesto, eliges qué átomos
+entran ("H + O", "2 H + O", "2 H + 2 O"). Si te equivocas, el juego explica la
+conservación de los átomos (Lavoisier, 1789). Es enseñanza: solo se registra,
+no se puntúa.
+
+**Pruebas:**
+- Un script verificó que las 22 reacciones químicas con fórmula están
+  balanceadas.
+- Una granja de química dio S y O.
+- En el banco, la respuesta equivocada al balancear explica el error y la
+  correcta crea H2O.
+- Se probaron el telescopio, la vacuna, la dínamo, el fertilizante, el
+  espectroscopio, el papel cuadriculado y el pan de abeja.
+- Las especies extintas (fósiles) y las del mar profundo solo pueden ir a una
+  reserva. Los microbios y gérmenes se cultivan en el laboratorio.
 

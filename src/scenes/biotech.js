@@ -13,6 +13,7 @@ import { RECIPES } from '../gen/techdata.js';
 import { HABITATS, DISC_INFO, getSpecies, speciesById } from '../species.js';
 import { specimenSprite } from '../sprites.js';
 import { saveGame } from '../save.js';
+import { MATS, knownReactions, has, react, matLabel } from '../gen/materials.js';
 
 const MUTED = '#9a9488', GOOD = '#3a8a3a', BAD = '#b04030', BLUE = '#2a6e9a', INK = '#1d2b26';
 const ROWS = 7;
@@ -74,13 +75,14 @@ export function openBiotech(game) {
     'An item needs the family\'s PARTS and its SCIENCE: established rules, then sequenced DNA, and for the third item parts from two generations of the family.',
     'A built line is also a MACHINE: feed it more PARTS and it makes products the markets buy.',
     'ESSENCES are different: each has two chemical properties. Mix essences from different species and see what forms: medicines, special items...',
+    'MATERIALS are real: farms give the materials of their field (elements, components, patterns, biological materials). Combine them at the BENCH.',
     'The whole list of technologies is in the TECH CATALOGUE on the game\'s website.',
   ];
   const menu = (cursor = 0) => game.push(new ChoiceScene(game, {
     x: 84, y: 4, w: 88, size: 7, lineH: 12, cursor,
-    options: ['BUILD', 'MACHINES', 'MIX', 'LURE', 'MY TECH', 'HOW?', 'BYE'],
+    options: ['BUILD', 'MACHINES', 'MIX', 'LURE', 'MY TECH', 'BENCH', 'HOW?', 'BYE'],
     drawExtra: (ui) => moneyBox(ui, st),
-    onSelect: (i) => [build_, machines, mixer, lures, catalogue, () => game.say(HOW, () => menu(5))][i]?.(),
+    onSelect: (i) => [build_, machines, mixer, lures, catalogue, bench, () => game.say(HOW, () => menu(6))][i]?.(),
   }));
 
   // ---------------------------------------------------------- build
@@ -239,6 +241,58 @@ export function openBiotech(game) {
     }));
   };
 
+  // ---------------------------------------------------------- the bench
+  // Real materials, real reactions. Chemistry reactions must be balanced the
+  // first time (atoms are never created or destroyed): logged, never scored.
+  const bench = (cursor = 0) => {
+    const list = knownReactions(st);
+    if (!list.length) { game.say(['The LAB BENCH combines real MATERIALS.', 'Farms, gardens and reserves give them: elements from chemistry species, components from physics, patterns from math, biological materials... Come back when you have some.'], () => menu(5)); return; }
+    const io = (o) => Object.entries(o).map(([id, n]) => matLabel(id, n)).join(' + ') || '-';
+    game.push(new ListScene(game, {
+      title: 'BENCH (A: combine)', items: list, cursor,
+      row: (r) => {
+        const first = Object.keys(r.out)[0];
+        const name = r.item ? RECIPES.find((x) => x.id === r.item)?.name || r.id : Object.keys(r.out).map((id) => MATS[id].f || MATS[id].name).join('+');
+        const sub = r.item ? r.field : MATS[first].name.toLowerCase();
+        return { name: name.slice(0, 14), sub: `${sub}${st.reacted?.[r.id] ? ' · made' : ''}`.slice(0, 26), subColor: has(st, r.in) ? GOOD : MUTED };
+      },
+      detail: (ui, r) => {
+        let y = wrapTo(ui, st.reacted?.[r.id] || !r.ask ? r.eq : `${io(r.out) === '-' ? '?' : io(r.out)}: balance it!`, 9, 4.5, BLUE);
+        y = wrapTo(ui, 'NEEDS:', y + 3, 4.5, MUTED);
+        for (const [id, n] of Object.entries(r.in)) y = wrapTo(ui, `${matLabel(id, n)} (have ${st.mats?.[id] || 0})`, y, 4.5, (st.mats?.[id] || 0) >= n ? GOOD : BAD);
+        if (r.item) { const it = RECIPES.find((x) => x.id === r.item); y = wrapTo(ui, it.desc, y + 3, 4.5); }
+        else y = wrapTo(ui, Object.keys(r.out).map((id) => `${MATS[id].name}: ${MATS[id].props.join(', ')}`).join('. '), y + 3, 4.5);
+      },
+      onBack: () => menu(5),
+      onSelect: (r, i) => {
+        if (!has(st, r.in)) { game.say(`Not enough materials: ${io(r.in)}.`, () => bench(i)); return; }
+        const done = () => {
+          react(st, r);
+          logEvent(st, `Lab bench: ${r.eq}`);
+          saveGame(st);
+          audio.sfx('fanfare');
+          const it = r.item && RECIPES.find((x) => x.id === r.item);
+          game.say([r.eq, r.text, ...(it ? [`You made ${it.name}! ${it.desc}`, 'Find it in BAG > ITEMS.'] : [`You made ${io(r.out)}.`])], () => bench(i));
+        };
+        if (r.ask && !st.reacted?.[r.id]) {
+          const prod = Object.keys(r.out).map((id) => MATS[id].f).join(' + ');
+          game.push(new ChoiceScene(game, {
+            x: 60, y: 54, w: 112, size: 6, lineH: 12, options: r.ask,
+            drawExtra: (ui) => { ui.box(4, 4, 168, 46); ui.text('BALANCE THE REACTION', 10, 8, { size: 5, color: BLUE }); ui.wrap(`To make ONE ${prod}, which atoms go in? Count the atoms in the formula: none can appear from nowhere or vanish.`, 156, 5).forEach((l, n) => ui.text(l, 10, 17 + n * 6.5, { size: 5 })); },
+            onSelect: (k) => {
+              const ok = k === r.right;
+              logEvent(st, `Balanced ${prod}: ${ok ? 'right' : `tried ${r.ask[k]}`}`);
+              if (ok) done();
+              else game.say([`${r.ask[k]} -> ${prod}? Count again: the formula ${prod} has exactly the atoms you put in, no more, no less.`, 'Atoms are never created or destroyed in a reaction (Lavoisier, 1789).'], () => bench(i));
+            },
+          }));
+          return;
+        }
+        done();
+      },
+    }));
+  };
+
   // ---------------------------------------------------------- my tech
   const catalogue = () => {
     const pages = [];
@@ -247,7 +301,7 @@ export function openBiotech(game) {
       pages.push(`${line.name} (${familyFace(st, Number(fam)).name} family): ${line.items.slice(0, lv).map((it) => `${it.name} - ${fxText(it.fx)}`).join('; ')}.`);
     }
     const found = RECIPES.filter((r) => st.recipes?.[r.id]);
-    if (found.length) pages.push(`Recipes found: ${found.map((r) => `${r.name} (${r.tags.join('+')})`).join(', ')}.`);
+    if (found.length) pages.push(`Recipes found: ${found.map((r) => `${r.name} (${r.tags ? r.tags.join('+') : 'bench'})`).join(', ')}.`);
     if (!pages.length) pages.push('You have not built anything yet.');
     pages.push('Every technology and recipe is listed in the TECH CATALOGUE on the game\'s website (techs.html).');
     game.say(pages, () => menu(4));

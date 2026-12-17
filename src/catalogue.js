@@ -3,6 +3,7 @@ import { ANIMAL_LINES, PLANT_LINES, RECIPES, STATUSES, STATUS_STEPS, DISEASES, M
 import { DISCIPLINES, DISC_INFO, HABITATS, FAMILIES_PER_DISC, PLANT_BASE, PLANT_FAMILIES_PER_DISC, getSpecies } from './species.js';
 import { lineOf, RECIPE } from './gen/gadgets.js';
 import { loadGame } from './save.js';
+import { MATS, REACTIONS } from './gen/materials.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -55,9 +56,15 @@ function render() {
   h += `<h2 id="mix">Mixtures</h2><p class="lead">Mix 2 or 3 essences from different families. A recipe forms when all its properties are in the flask; up to two recipes form per mix (the biggest first). Nothing that fits? Grey sludge.
     You learn an essence's properties by establishing a rule about its family, or by mixing it once.</p>
     <table><tr><th>Item</th><th>Properties</th><th>Kind</th><th>Effect</th></tr>
-    ${RECIPES.map((r) => `<tr><td><b>${r.name}</b></td><td>${r.tags.join(' + ')}</td><td>${r.kind === 'next' ? 'next encounter / sale' : r.kind}</td><td>${esc(r.desc)}</td></tr>`).join('')}</table>
+    ${RECIPES.filter((r) => r.tags).map((r) => `<tr><td><b>${r.name}</b></td><td>${r.tags.join(' + ')}</td><td>${r.kind === 'next' ? 'next encounter / sale' : r.kind}</td><td>${esc(r.desc)}</td></tr>`).join('')}</table>
     <h3>Which essences carry each property</h3><table><tr><th>Property</th><th>Essences</th></tr>
     ${TAGS.map((t) => `<tr><td>${t}</td><td>${allLines().filter((l) => l.essence.tags.includes(t)).map((l) => esc(l.essence.name)).join(', ')}</td></tr>`).join('')}</table>`;
+  const io = (o) => Object.entries(o).map(([id, n]) => `${n > 1 ? `${n} ` : ''}${MATS[id].f && MATS[id].kind === 'element' ? MATS[id].f : MATS[id].name}`).join(' + ');
+  h += `<h2 id="bench">Materials and the lab bench</h2><p class="lead">Farms, gardens and reserves also give the real materials of their field: <b>elements</b> from chemistry species, <b>components</b> from physics, <b>patterns</b> from math, <b>biological materials</b> from biology, and from the hidden guilds honey and silk, minerals, luciferin, weakened germs and microbes. Combine them at the BENCH of a BIOTECH LAB. The first time you make a chemistry compound you must balance it: atoms are never created or destroyed.</p>
+    <table><tr><th>Material</th><th>Field</th><th>Properties</th><th>What it is</th></tr>
+    ${Object.values(MATS).map((m) => `<tr><td><b>${m.name}</b>${m.f ? ` (${m.f})` : ''}</td><td>${m.field}</td><td>${m.props.join(', ')}</td><td>${esc(m.desc)}</td></tr>`).join('')}</table>
+    <h3>Reactions and assemblies</h3><table><tr><th>Field</th><th>In</th><th>Out</th><th>Equation</th><th>Why</th></tr>
+    ${REACTIONS.map((r) => `<tr><td>${r.field}</td><td>${io(r.in)}</td><td>${r.item ? `<b>${RECIPES.find((x) => x.id === r.item)?.name}</b>` : io(r.out)}${r.item && Object.keys(r.out).length ? ` + ${io(r.out)}` : ''}</td><td>${esc(r.eq)}</td><td>${esc(r.text)}</td></tr>`).join('')}</table>`;
   const SYM = [...new Set(Object.values(DISEASES).flatMap((d) => d.symptoms))];
   h += `<h2 id="medicine">Medicine</h2><p class="lead">Some wild individuals are sick (many more during an <b>outbreak</b>). In an encounter, use BAG &gt; EXAMINE to see symptoms and BAG &gt; TREAT to give a medicine. Diseases share symptoms: examine until only one fits.
     A cured animal calms down, can be sampled again, and leaves you an essence. Cures raise your medical rank.</p>
