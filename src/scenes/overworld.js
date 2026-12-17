@@ -3,7 +3,7 @@ import { TILE, VIEW_W, VIEW_H, CHUNK, REGION, STEP_TIME, RUN_TIME, ENCOUNTER_RAT
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS, OPPOSITE } from '../entities.js';
 import { characterSprite, supplySprite, specimenSprite } from '../sprites.js';
-import { petSpecies, openPetMenu } from '../pet.js';
+import { petSpecies, openPetMenu, drawSpirit, spiritHue } from '../pet.js';
 import { drawTiles } from '../render.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS, DISCIPLINES } from '../species.js';
@@ -181,7 +181,7 @@ export class OverworldScene {
     this.game.fade(() => this.game.push(new InteriorScene(this.game, this, town, b, playerPal(this.game.state))));
   }
 
-  // the pet trots one tile behind you
+  // your friend follows one tile behind you
   petFollow(dt) {
     const st = this.game.state, p = this.player;
     if (!st.pet) { this.petM = null; return; }
@@ -440,12 +440,21 @@ export class OverworldScene {
     this.cam = { x: camX, y: camY };
     const ents = this.npcs.map((n) => ({ m: n, pal: n.pal }));
     ents.push({ m: p, pal: playerPal(this.game.state) });
-    const petSp = this.petM && !p.swimming && this.world.tile(this.petM.x, this.petM.y) !== T.WATER && petSpecies(this.game.state);
+    const fr = this.game.state.pet;
+    // a town spirit floats, over water too; a creature friend waits on land
+    if (this.petM && fr?.spirit) ents.push({ m: this.petM, spirit: fr });
+    const petSp = this.petM && !fr?.spirit && !p.swimming && this.world.tile(this.petM.x, this.petM.y) !== T.WATER && petSpecies(this.game.state);
     if (petSp) ents.push({ m: this.petM, pet: petSp });
     ents.sort((a, b) => a.m.py() - b.m.py());
     for (const e of ents) {
       const sx = Math.round(e.m.px() - camX), sy = Math.round(e.m.py() - camY) - 2;
       if (sx < -16 || sy < -16 || sx > 176 || sy > 144) continue;
+      if (e.spirit) {
+        // on your own tile it floats by your shoulder, not over your face
+        const near = e.m.x === p.x && e.m.y === p.y && !e.m.moving;
+        drawSpirit(g, sx + (near ? 10 : 2), sy - (near ? 6 : 2), spiritHue(e.spirit), this.time, 1);
+        continue;
+      }
       if (e.pet) {
         // small and bouncy; it hops while it walks
         const joy = this.petJoy != null && this.time - this.petJoy < 1.6;

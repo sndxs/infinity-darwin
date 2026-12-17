@@ -28,7 +28,7 @@ import { nearestTown } from './wanderers.js';
 import { randomPal } from './towns.js';
 import { evidence, logEvent, summary, CONSTRUCTS } from '../ecd/model.js';
 import { playerName } from '../avatar.js';
-import { adoptPet, petName, petCandidate } from '../pet.js';
+import { adoptPet, petName, petCandidate, FRIEND_HINT } from '../pet.js';
 import { T } from '../tiles.js';
 
 // the same table as the overworld's HAB_TILE (copied: importing it would be circular)
@@ -307,11 +307,13 @@ export function nextChapter(s, c) {
     if (cand) {
       const psp = cand.sp, nm = petName(psp, s.seed);
       script.push(
-        { who: 'narrator', emote: '?', text: cand.from === 'farm'
+        { who: 'narrator', emote: '?', text: psp.automaton
+          ? `Back in town, your field computer flickers: a ${psp.name} pattern has been redrawing itself in a corner of the screen the whole way.`
+          : cand.from === 'farm'
           ? `Back in town, a familiar face: one of the ${psp.name}s from your farm escaped to welcome you home.`
           : `On the way back, a ${psp.name} (you met its kind before) trotted after you the whole way.` },
         { choice: { q: `Take the ${psp.name} along on your travels?`, options: [
-          { text: 'Yes! It can be my field assistant.', then: [{ who: 'player', emote: '♥', text: `You name it ${nm}! It will follow you and watch the creatures with you.`, effect: () => adoptPet(st, psp, s.seed) }, { who: 'narrator', text: '(Turn to face it and press A to feed it, play, or check on it.)' }] },
+          { text: 'Yes! Be my friend.', then: [{ who: 'player', emote: '♥', text: `You name it ${nm}! Your new FRIEND will follow you and watch the creatures with you.`, effect: () => adoptPet(st, psp, s.seed) }, { who: 'narrator', text: FRIEND_HINT }] },
           { text: cand.from === 'farm' ? 'No: back to the farm with you.' : 'No: it belongs in the wild.', then: [{ who: 'narrator', text: 'It looks at you for a long moment, then trots off. Maybe another time.' }] },
         ] } },
       );

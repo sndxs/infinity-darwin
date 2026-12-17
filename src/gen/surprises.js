@@ -5,7 +5,7 @@
 // evidence for the assessment), so the fun keeps the learning on track.
 import { continentAt, isOcean } from './geo.js';
 import { randomPal } from './towns.js';
-import { adoptPet, petName, petCandidate } from '../pet.js';
+import { adoptPet, petName, petCandidate, friendArrives, FRIEND_HINT } from '../pet.js';
 import { wildSpecies, HABITATS, HAB_LIST, DISCIPLINES } from '../species.js';
 import { RNG } from '../rng.js';
 import { evidence, logEvent } from '../ecd/model.js';
@@ -46,12 +46,10 @@ export const STORIES = [
   { id: 'old_naturalist', title: 'The old naturalist', when: (c) => c.st.playTime > 900,
     run: (c) => { give(c.st, 'lens', 1); give(c.st, 'swab', 2); const sp = c.species(); return [`An old naturalist sits by the road. "Fifty years I've studied this land."`, `"Look for ${sp.name} in ${HABITATS[sp.habitat].where}. I never cracked its rule. Maybe you will."`, 'She gives you a LENS and 2 DNA SWABS.']; } },
   { id: 'stray', title: 'The little stray', when: (c) => !c.st.pet && !!petCandidate(c.st),
-    run: (c) => { const { sp, from } = petCandidate(c.st); return { species: sp, pages: [from === 'farm'
-        ? `Something rustles behind you. One of the ${sp.name}s from your farm has slipped out and followed you all the way here!`
-        : `Something rustles behind you. A ${sp.name}, the same kind you met before, has been following you for a while.`, `It sits down and looks at your notebook. It seems to like the way you watch things: quietly, carefully.`],
+    run: (c) => { const { sp, from } = petCandidate(c.st); return { species: sp, pages: [friendArrives(sp, from), sp.automaton ? 'It seems to like the way you watch things: quietly, carefully.' : `It sits down and looks at your notebook. It seems to like the way you watch things: quietly, carefully.`],
       choice: { q: `Take the ${sp.name} along?`, options: [
-        { text: 'Yes! Welcome to the expedition.', then: [`It hops after you, very pleased with itself. You name it ${petName(sp, c.st.seed)}: it will follow you and watch the creatures with you.`, `(Turn to face it and press A to feed it, play, or check on it.)`], reward: (st) => adoptPet(st, sp, st.seed) },
-        { text: from === 'farm' ? 'No: walk it back to the farm.' : 'No: it belongs with its family.', then: [from === 'farm' ? 'You walk it home. It looks back at you twice.' : 'It looks at you, then scampers back into the grass. Maybe you will meet again.'] },
+        { text: 'Yes! Be my friend.', then: [`${sp.automaton ? 'It hops out of the screen and onto the path beside you' : 'It hops after you'}, very pleased with itself. You name it ${petName(sp, c.st.seed)}: your new FRIEND will follow you and watch the creatures with you.`, FRIEND_HINT], reward: (st) => adoptPet(st, sp, st.seed) },
+        { text: sp.automaton ? 'No: it belongs in the code.' : from === 'farm' ? 'No: walk it back to the farm.' : 'No: it belongs with its family.', then: [sp.automaton ? 'It blinks once and redraws itself back into the numbers.' : from === 'farm' ? 'You walk it home. It looks back at you twice.' : 'It looks at you, then scampers back into the grass. Maybe you will meet again.'] },
       ] } }; } },
   { id: 'kid', title: 'The curious kid', when: (c) => described(c.st) >= 1,
     run: (c) => ({ pages: [`A kid runs up to you. "Why does the ${c.species().name} do what it does?"`], choice: { q: 'What do you answer?', options: [

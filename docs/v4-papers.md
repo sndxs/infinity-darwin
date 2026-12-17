@@ -50,6 +50,7 @@ solo del modelo ECD.
 | 31 | Liebig 1840 (ley del mínimo); Berkes 1999 (saber ecológico tradicional); Durham 1991 y Tishkoff 2007 (coevolución gen-cultura: la lactasa); Israel 1998 (investigación participativa); Carroll 2020 (principios CARE); ideas del usuario | **Gremios de botánica y antropología, y los humanos en el árbol de la vida.** Botánica: flora rara escondida en flores, helechos y cactus, con un puzzle sobre el recurso más escaso. Antropología: la gente te cuenta su historia de vida (con consentimiento); su saber sobre las criaturas se vuelve una hipótesis "[told by …]" y al publicar se pide darle crédito. HUMANOS (Homo sapiens) es una rama del árbol, con un puzzle de quién digiere la leche de adulto. A las personas nunca se las cría: lo que se cuida son **alianzas con comunidades**, que dan favores, regalos y saber local según la confianza. | `guilds.js`, `stories.js`, `community.js`, `guild.js`, `species.js`, `professions.js`, `interiors.js`, `encounter.js`, `menu.js`, `farming.js`, `sprites.js`, `remnants.js`, `overworld.js`, `interior.js`, `guilds.html` |
 | 32 | Wolfram 1983 (autómatas celulares); Cook 2004 (regla 110 universal); Papert 1980 (programar para pensar); Wing 2006 (pensamiento computacional); divulgación responsable de fallas (ISO/IEC 29147); idea del usuario | **Gremio de computación, "ver el código".** La iniciación es un homenaje propio a la de Neo: una pantalla que te llama por tu nombre, un glitch (el mundo repite algo dos veces) y la elección entre la pastilla azul y la roja. Después, con la tecla C, el mapa se ve como los números de los que está hecho; la TERMINAL abre el código fuente real del juego; LEER SU CÓDIGO muestra la función del puzzle sin revelar la regla oculta. La VIDA DIGITAL (autómatas celulares) vive en el código. Desde el nivel 3 se escriben SCRIPTS en JavaScript que hacen experimentos dentro de un encuentro. | `code.js` (nuevo), `guild.js`, `guilds.js`, `professions.js`, `interiors.js`, `species.js`, `sprites.js`, `encounter.js`, `overworld.js`, `input.js`, `farming.js`, `materials.js`, `guilds.html` |
 | 33 | Revisión lógica del código desde cero (4 revisores); Wald 1945 (pruebas secuenciales) para el conteo de fallos | **Corrección de ~45 inconsistencias lógicas** (informe en `docs/revision-logica.md`): el microbiólogo vuelve a nadar; los logros que solo pueden salir bien ya no suben niveles; las variantes se cuentan por individuo (la hipótesis correcta se refutaba 11–14 %, ahora 1–2 %; las falsas caen más); MILK y CELL ya no dan resultados imposibles; misión de replicar, scripts, honestidad en fondos, ADN de ramas, mascotas, pueblos por coordenadas, saber local por especie, acertijos con su propia habilidad, nombres de especie sin repetir, Homo sapiens, materiales con uso, textos y ECD.md al día | `noise.js`, `encounter.js`, `guild.js`, `menu.js`, `model.js`, `community.js`, `stories.js`, `quests.js`, `code.js`, `species.js`, `materials.js`, `techdata.js`, `farming.js`, `pet.js`, `officer.js`, `grants.js`, `journal.js`, `tree.js`, `atlas.js`, `pathspage.js`, `flow.js`, `save.js`, `ECD.md` |
+| 34 | Idea del usuario; Israel 1998 (investigación participativa) | **De mascota a AMIGO, y el espíritu del pueblo.** Las personas nunca se tienen como mascota: un pueblo aliado puede acompañarte con su ESPÍRITU, una lucecita que escucha, recuerda y aprende (sin comida ni juegos). Se queda mientras el pueblo confíe en ti. Los autómatas celulares siguen pudiendo ser amigos | `pet.js`, `community.js`, `guild.js`, `overworld.js`, `surprises.js`, `story.js`, `guilds.html` |
 
 ---
 
@@ -1254,3 +1255,32 @@ está en [revision-logica.md](revision-logica.md). En este ciclo se corrigió to
   - historias una vez por persona;
   - ADN de insecto secuenciado solo en su gremio.
 - El autopiloto con la semilla 5252 jugó sin fricción.
+
+
+## Ciclo 34. Amigos y el espíritu del pueblo
+
+Idea del usuario: las comunidades no pueden ser mascotas, pero su espíritu puede acompañarte. Todo
+lo que antes se llamaba "mascota" ahora se llama AMIGO (FRIEND). En la partida guardada se sigue
+llamando `st.pet`, para que las partidas antiguas funcionen.
+
+**El espíritu del pueblo:**
+- **Cómo se consigue.** En COMMUNITIES (la casa de té), un pueblo aliado ofrece WALK WITH SPIRIT.
+  Una anciana enciende una lámpara y la llama se vuelve una lucecita del color de ese pueblo.
+- **Cuándo se va.**
+  - Si la confianza del pueblo llega a cero, el espíritu vuelve a casa y deja un aviso.
+  - Si terminas la alianza, también se va.
+  - Puedes llamarlo de nuevo cuando quieras.
+- **Su menú:** ESCUCHAR (recuerdos y tradiciones del pueblo), ENSEÑAR, ¿CÓMO ESTÁ? y DESPEDIRSE.
+  No tiene comida ni juegos.
+- **En los encuentros** no hace travesuras: a veces muestra un recuerdo de cómo alguien del pueblo
+  observó a la criatura, y eso queda como una nota real.
+- **En el mapa** flota, también sobre el agua. Cuando estás quieto se queda junto a tu hombro.
+
+**Los autómatas celulares siguen pudiendo ser amigos** (idea del usuario). No comen cebo y tienen
+sus propios textos: aparecen en tu computador de campo y vuelven "al código" al despedirse.
+
+**Pruebas realizadas:**
+- El camino completo funciona: casa de té, COMMUNITIES, pueblo, WALK WITH SPIRIT.
+- Probé el menú del espíritu (con capturas) y su dibujo en el mapa.
+- Probé las notas que deja en un encuentro, y que se va cuando la confianza llega a cero.
+- Un amigo autómata funciona sin la opción de comer.

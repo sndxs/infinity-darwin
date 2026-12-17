@@ -17,6 +17,7 @@ import { lifeStory, townId } from '../gen/stories.js';
 import { CodeScene, SOURCES, editScript, DEFAULT_SCRIPT } from './code.js';
 import { playerName } from '../avatar.js';
 import { candidateTowns, startPartnership, endPartnership, partnerOf, PARTNER_EVERY, STORIES_NEEDED, MAX_PARTNERS } from '../gen/community.js';
+import { adoptSpirit } from '../pet.js';
 
 const rnd = () => new RNG((Math.random() * 4294967296) >>> 0);
 export const TREE_TILES = new Set([T.TREE, T.PINE, T.JUNGLE, T.PALM]);
@@ -290,7 +291,20 @@ function communities(game, then) {
       if (opts[i] === 'HOW?') { game.say(['People are never farmed. An anthropologist tends a PARTNERSHIP with a community.', `Every ${PARTNER_EVERY} steps, a partner town shares something: a FAVOUR (a train pass, bait, a swab), a GIFT of what it makes (bread, soap, candles), or KNOWLEDGE (a letter about a creature: a new idea to test).`, 'It runs on TRUST (T): +1 per story kept with permission, +2 when you credit their knowledge in a paper, -3 when you do not. At zero, they stop sharing.', `* marks a partner town. At most ${MAX_PARTNERS}.`], () => communities(game, then)); return; }
       const c = list[i];
       if (c.partner) {
-        ask(game, c.name, `You work with the people of ${c.name} (trust ${c.trust}). End the partnership?`, ['KEEP IT', 'END IT'], (k) => { if (k === 1) { endPartnership(st, c.town); saveGame(st); game.say(`You thank the people of ${c.name} and end the partnership. Your notebook keeps their stories.`, () => communities(game, then)); } else communities(game, then); });
+        const walking = st.pet?.spirit && st.pet.town === c.town;
+        const o2 = ['KEEP IT', walking ? 'SPIRIT: GO HOME' : 'WALK WITH SPIRIT', 'END IT'];
+        ask(game, c.name, `You work with the people of ${c.name} (trust ${c.trust}). Its spirit, the memory and good will of its people, can walk with you as a FRIEND.`, o2, (k) => {
+          if (k === 1) {
+            if (walking) { st.pet = null; saveGame(st); game.say(`The light of ${c.name} drifts home. You can call it again any time.`, () => communities(game, then)); return; }
+            if (st.pet) { game.say([`${st.pet.name} already walks with you: one friend at a time.`, 'Face your friend and press A to say goodbye first.'], () => communities(game, then)); return; }
+            if (c.trust <= 0) { game.say(`The people of ${c.name} are not ready to trust you that far.`, () => communities(game, then)); return; }
+            adoptSpirit(st, c.town, g.towns?.[c.town]);
+            saveGame(st);
+            audio.sfx('fanfare');
+            game.say([`An old woman of ${c.name} lights a small lamp and blows on it. The flame becomes a little LIGHT that floats up and settles beside you.`, `"Our spirit goes with you. Show it the world, and bring our stories back."`, `The SPIRIT OF ${c.name.toUpperCase()} is your FRIEND now. It remembers, it listens, it learns. It stays while ${c.name} trusts you.`], () => communities(game, then));
+            return;
+          }
+          if (k === 2) { endPartnership(st, c.town); saveGame(st); game.say(`You thank the people of ${c.name} and end the partnership. Your notebook keeps their stories.`, () => communities(game, then)); } else communities(game, then); });
         return;
       }
       const err = startPartnership(st, c.town, g.towns?.[c.town]);

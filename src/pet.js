@@ -1,9 +1,15 @@
-// A PET: a young creature that joins you in a story, follows you around the
-// map, and gets into curious situations with the creatures you observe.
-// Sometimes its antics are useful: it nudges something toward the creature
-// and you get one more real observation, so a pet is also a (cheeky) lab
-// assistant. Its bond grows with every creature you watch together.
+// A FRIEND that walks with you (saved as st.pet, the name it had before).
+// Two kinds:
+//   - a young CREATURE that joins you in a story, follows you around the map
+//     and gets into curious situations with the creatures you observe.
+//     Sometimes its antics are useful: it nudges something toward the
+//     creature and you get one more real observation (a cheeky lab assistant).
+//   - the SPIRIT OF A TOWN (anthropology): people are never kept, but a
+//     community you work with can walk with you, as a little light. It has no
+//     use for bait or games: it LISTENS, remembers and tells.
+// The bond grows with every creature you watch together.
 import { speciesById, branchOf } from './species.js';
+import { lifeStory, townName } from './gen/stories.js';
 import { specimenSprite as specimenSpriteOf } from './sprites.js';
 import { behaviourFor, ruleOf, buildCandidates } from './behaviours.js';
 import { RNG } from './rng.js';
@@ -12,22 +18,40 @@ import { logEvent } from './ecd/model.js';
 const NAMES = ['Pip', 'Biscuit', 'Noodle', 'Mochi', 'Pebble', 'Sprout', 'Waffle', 'Fig', 'Tofu', 'Bean', 'Comet', 'Pickle'];
 
 export const petOf = (st) => st.pet || null;
+export const isSpirit = (pet) => !!pet?.spirit;
+// 'Spirit of Ashgate' inside a sentence: 'the spirit of Ashgate'
+export const spiritLc = (name) => String(name).replace(/^Spirit/, 'spirit');
 
 export const petName = (sp, seed = 0) => NAMES[(Math.abs(seed) + sp.name.length) % NAMES.length];
 
 export function adoptPet(st, sp, seed = 0) {
   const name = petName(sp, seed);
   st.pet = { spId: sp.id, name, bond: 0, met: {}, at: st.playTime || 0 };
-  logEvent(st, `${name} the young ${sp.name} joins you`);
+  logEvent(st, `${name} the young ${sp.name} becomes your friend`);
   return st.pet;
+}
+
+// The spirit of a partner town walks with you (anthropology, gen/community.js).
+export function adoptSpirit(st, tid, node) {
+  const name = `Spirit of ${townName(tid)}`;
+  st.pet = { spirit: true, town: tid, rx: node?.rx, ry: node?.ry, name, bond: 0, met: {}, at: st.playTime || 0 };
+  logEvent(st, `The ${spiritLc(name)} walks with you`);
+  return st.pet;
+}
+// A spirit's colour: from its town, so each town's light looks its own.
+export function spiritHue(pet) {
+  let h = 0;
+  for (const c of String(pet.town)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h % 360;
 }
 
 // Which creature can become your pet: one from your farms or reserves first
 // (you already look after it), otherwise one you have met (the most seen).
 export function petCandidate(st) {
-  // a pet is an ordinary animal: never a person, a germ, a fossil, a deep-sea
-  // creature or a program (those have their own guilds and rules)
-  const petable = (sp) => sp.kind !== 'plant' && !branchOf(sp);
+  // a creature friend is never a person (a community walks with you as its
+  // spirit instead), a germ, a fossil or a deep-sea creature. Digital life
+  // can be: a little pattern that keeps redrawing itself beside you.
+  const petable = (sp) => sp.kind !== 'plant' && (!branchOf(sp) || sp.automaton);
   const farmed = (st.farms || []).map((f) => speciesById(st.seed, f.sp)).filter(petable);
   if (farmed.length) return { sp: farmed[(st.steps || 0) % farmed.length], from: 'farm' };
   const seen = Object.entries(st.journal || {}).filter(([, e]) => e.seen > 0)
@@ -36,7 +60,18 @@ export function petCandidate(st) {
   return seen.length ? { sp: seen[0].sp, from: 'seen' } : null;
 }
 
-export function petSpecies(st) { return st.pet ? speciesById(st.seed, st.pet.spId) : null; }
+// How a creature friend first turns up (used by the surprises and stories).
+export function friendArrives(sp, from) {
+  if (sp.automaton) return from === 'farm'
+    ? `A flicker in your field computer: one of the ${sp.name} patterns from your server farm has copied itself along with you!`
+    : `Your field computer beeps. A ${sp.name} pattern, the kind you met in the code, has been redrawing itself in a corner of the screen all day.`;
+  return from === 'farm'
+    ? `Something rustles behind you. One of the ${sp.name}s from your farm has slipped out and followed you all the way here!`
+    : `Something rustles behind you. A ${sp.name}, the same kind you met before, has been following you for a while.`;
+}
+export const FRIEND_HINT = '(Face your friend and press A to spend time with it.)';
+
+export function petSpecies(st) { return st.pet && !st.pet.spirit ? speciesById(st.seed, st.pet.spId) : null; }
 
 const BOND = [[0, 'shy'], [5, 'curious'], [15, 'loyal'], [35, 'inseparable']];
 export const bondLabel = (pet) => BOND.filter(([n]) => pet.bond >= n).pop()[1];
@@ -46,6 +81,7 @@ export const bondLabel = (pet) => BOND.filter(([n]) => pet.bond >= n).pop()[1];
 export function petMoment(enc, when) {
   const st = enc.game.state, pet = st.pet;
   if (!pet || enc.plant) return [];
+  if (pet.spirit) return spiritMoment(enc, when);
   const sp = enc.sp, me = petSpecies(st), n = pet.name, r = enc.r;
   if (when === 'intro') {
     pet.met[sp.id] = (pet.met[sp.id] || 0) + 1;
@@ -84,6 +120,33 @@ export function petMoment(enc, when) {
   ])];
 }
 
+// The town spirit in an encounter: no antics. It remembers how the people of
+// its town watched this creature, and sometimes that memory is a real case.
+function spiritMoment(enc, when) {
+  const st = enc.game.state, pet = st.pet, sp = enc.sp, r = enc.r;
+  const town = townName(pet.town), n = pet.name;
+  if (when === 'intro') {
+    pet.met[sp.id] = (pet.met[sp.id] || 0) + 1;
+    if (sp.human) return [`The ${spiritLc(n)} glows warmly: these are people, like the ones it comes from.`];
+    if (pet.met[sp.id] === 1) return [r.pick([
+      `The ${spiritLc(n)} flickers. Nobody in ${town} ever saw a ${sp.name}: a new story for them.`,
+      `The little light of ${town} drifts closer to the ${sp.name}, curious.`,
+    ])];
+    return r.next() < 0.5 ? [`The ${spiritLc(n)} hums softly. It has seen the ${sp.name}s before, with you.`] : [];
+  }
+  pet.bond++;
+  if (pet.bond === 5 || pet.bond === 15 || pet.bond === 35) logEvent(st, `The ${spiritLc(n)} is now ${bondLabel(pet)}`);
+  if (r.next() < 0.35) {
+    const input = enc.B.randomInput(r, sp, enc.truth);
+    return [`The ${spiritLc(n)} shows you a memory: someone from ${town}, long ago, watching ${/^[AEIOU]/i.test(sp.name) ? 'an' : 'a'} ${sp.name}. You see what it did.`, ...enc.observe(input, 'natural'), `(A real note: a memory of ${town}, kept by its people.)`];
+  }
+  return [r.pick([
+    `The ${spiritLc(n)} hums a song they sing in ${town}. The ${sp.name} goes still to listen.`,
+    `The ${spiritLc(n)} floats over your notebook, as if reading along.`,
+    `The light of ${town} dims while the ${sp.name} is near, then glows again. Shy, both of them.`,
+  ])];
+}
+
 // what the pet does when its antics set up a natural experiment, by behaviour
 const NUDGE = {
   any: ['knocks something toward the creature by accident. You note what happens.'],
@@ -102,16 +165,19 @@ const NUDGE = {
   'Math.habitat': ['runs through the group and they regroup.', 'herds a few more of them over.'],
 };
 
-// ---------------------------------------------------------------- the pet menu
-// Face your pet and press A: FEED, PLAY, HOW IS IT?, SAY GOODBYE.
+// ---------------------------------------------------------------- the friend menu
+// Face your friend and press A: FEED, PLAY, TEACH, HOW IS IT?, SAY GOODBYE.
+// A town spirit has no use for food or games: LISTEN, TEACH, HOW IS IT?, GOODBYE.
 const FEED_EVERY = 120, PLAY_EVERY = 60; // seconds of play between bond gains
 
 export function openPetMenu(ow, ChoiceScene) {
   const g = ow.game, st = g.state, pet = st.pet;
   if (!pet) return;
+  if (pet.spirit) return openSpiritMenu(ow, ChoiceScene);
   const sp = petSpecies(st), n = pet.name, t = st.playTime || 0;
   const cheer = () => { ow.petJoy = ow.time; };
-  const opts = ['FEED', 'PLAY', 'TEACH', 'HOW IS IT?', 'SAY GOODBYE', 'CANCEL'];
+  // a program has no use for bait
+  const opts = [...(sp.automaton ? [] : ['FEED']), 'PLAY', 'TEACH', 'HOW IS IT?', 'SAY GOODBYE', 'CANCEL'];
   g.push(new ChoiceScene(g, {
     x: 96, y: 26, w: 78, size: 6, lineH: 11, options: opts,
     drawExtra: (ui) => {
@@ -139,7 +205,7 @@ export function openPetMenu(ow, ChoiceScene) {
           if (Math.random() < 0.25) {
             const it = Math.random() < 0.5 ? 'swab' : 'bait';
             st.bag[it] = (st.bag[it] || 0) + 1;
-            lines.push(`While playing, ${n} digs something up: 1 ${it === 'swab' ? 'DNA SWAB' : 'BAIT'}!`);
+            lines.push(sp.automaton ? `While playing, ${n} lights up a corner of the map: 1 ${it === 'swab' ? 'DNA SWAB' : 'BAIT'} was lying there!` : `While playing, ${n} digs something up: 1 ${it === 'swab' ? 'DNA SWAB' : 'BAIT'}!`);
           }
           lines.push(`Bond +1 (${bondLabel(pet)}).`);
         } else lines.push(`${n} is a bit tired from the last game, but it had fun.`);
@@ -153,7 +219,7 @@ export function openPetMenu(ow, ChoiceScene) {
           `${n}, a ${sp.name} (${sp.disc}). It feels ${bondLabel(pet)} around you (bond ${pet.bond}).`,
           `Together you have watched ${met} kind${met === 1 ? '' : 's'} of creature.${met ? ` Its favourite moment: ${favourite(st, pet)}.` : ''}`,
           rec ? `You know how its kind behaves, so you understand ${n} better than most.` : `You still have not cracked how its own kind behaves. ${n} keeps its secrets.`,
-          hungry(pet, t) ? `It looks hungry. A little BAIT would make its day.` : `It looks well fed and content.`,
+          sp.automaton ? `It redraws itself, row by row, perfectly content.` : hungry(pet, t) ? `It looks hungry. A little BAIT would make its day.` : `It looks well fed and content.`,
         ]);
       }
       if (o === 'SAY GOODBYE') {
@@ -165,8 +231,10 @@ export function openPetMenu(ow, ChoiceScene) {
             if (j === 0) { cheer(); return g.say(`${n} wiggles with relief.`); }
             st.pet = null;
             ow.petM = null;
-            logEvent(st, `${n} went back ${farmed ? 'to the farm' : 'to the wild'}`);
-            g.say(farmed
+            logEvent(st, `${n} went back ${sp.automaton ? 'into the code' : farmed ? 'to the farm' : 'to the wild'}`);
+            g.say(sp.automaton
+              ? [`You open your field computer and let ${n} go. It slips back into the falling numbers.`, `Somewhere in the code, a little pattern keeps your rule.`]
+              : farmed
               ? [`You walk ${n} back to your farm. The other ${sp.name}s crowd around it.`, `It looks back at you once. You can always visit.`]
               : [`You walk ${n} to the edge of the ${sp.habitat === 'water' ? 'water' : 'wild'}. It hesitates... then runs to its own kind.`, `Somewhere out there, a ${sp.name} remembers you.`]);
           },
@@ -174,6 +242,82 @@ export function openPetMenu(ow, ChoiceScene) {
       }
     },
   }));
+}
+
+const LISTEN_EVERY = 60;
+function openSpiritMenu(ow, ChoiceScene) {
+  const g = ow.game, st = g.state, pet = st.pet, n = pet.name, t = st.playTime || 0;
+  const town = townName(pet.town);
+  const cheer = () => { ow.petJoy = ow.time; };
+  const opts = ['LISTEN', 'TEACH', 'HOW IS IT?', 'SAY GOODBYE', 'CANCEL'];
+  g.push(new ChoiceScene(g, {
+    x: 96, y: 26, w: 78, size: 6, lineH: 11, options: opts,
+    drawExtra: (ui) => {
+      ui.box(4, 26, 88, 54);
+      const c = ui.ctx;
+      c.save(); c.scale(ui.scale, ui.scale);
+      drawSpirit(c, 36, 30, spiritHue(pet), ow.time || 0, 2);
+      c.restore();
+      ui.text(n, 48, 68, { size: 5, align: 'center' });
+    },
+    onSelect: (k) => {
+      const o = opts[k];
+      if (o === 'LISTEN') {
+        cheer();
+        const node = pet.rx != null && ow.world?.node(pet.rx, pet.ry)?.town;
+        pet.heard = (pet.heard || 0) + 1;
+        const S = node ? lifeStory(ow.world, node, `${pet.town}:spirit:${pet.heard}`) : null;
+        const lines = S ? [`The ${spiritLc(n)} glows, and you hear a voice from ${town}:`, S.pages[2], S.pages[3]] : [`The ${spiritLc(n)} hums a tune from ${town}.`];
+        if (t - (pet.listenAt ?? -1e9) >= LISTEN_EVERY) { pet.listenAt = t; pet.bond++; lines.push(`Bond +1 (${bondLabel(pet)}).`); }
+        logEvent(st, `Listened to the ${spiritLc(n)}`);
+        return g.say(lines);
+      }
+      if (o === 'TEACH') return teachPet(g, ChoiceScene, cheer);
+      if (o === 'HOW IS IT?') {
+        const met = Object.keys(pet.met || {}).length;
+        const partner = (st.partners || []).some((p) => p.town === pet.town);
+        return g.say([
+          `The ${spiritLc(n)}: the memory and good will of the people of ${town}, walking with you as a little light. It feels ${bondLabel(pet)} around you (bond ${pet.bond}).`,
+          `Together you have watched ${met} kind${met === 1 ? '' : 's'} of creature. ${partner ? `It stays while ${town} trusts you.` : `${town} is no longer your partner: it will go home soon.`}`,
+        ]);
+      }
+      if (o === 'SAY GOODBYE') {
+        g.push(new ChoiceScene(g, {
+          x: 96, y: 26, w: 78, size: 6, lineH: 11, options: ['STAY TOGETHER', 'GOODBYE'],
+          drawExtra: (ui) => { ui.box(4, 26, 88, 30); ui.wrap(`Let the ${spiritLc(n)} go home?`, 78, 6).forEach((l, i) => ui.text(l, 9, 31 + i * 9, { size: 6 })); },
+          onSelect: (j) => {
+            if (j === 0) { cheer(); return g.say(`The light of ${town} brightens.`); }
+            st.pet = null;
+            ow.petM = null;
+            logEvent(st, `The ${spiritLc(n)} went home`);
+            g.say([`The little light circles you once and drifts off toward ${town}.`, 'The partnership goes on: you can walk with it again from the teahouse.']);
+          },
+        }));
+      }
+    },
+  }));
+}
+
+// A town spirit, drawn as a small light with a flickering tail (pixels).
+export function drawSpirit(g, x, y, hue, time, s = 1) {
+  if (!g) return;
+  const bob = Math.round(Math.sin(time * 3) * 1.5 * s);
+  g.save();
+  g.globalAlpha = 0.35;
+  g.fillStyle = `hsl(${hue},80%,75%)`;
+  g.fillRect(x + 2 * s, y + 2 * s + bob, 8 * s, 8 * s);
+  g.globalAlpha = 0.9;
+  g.fillStyle = `hsl(${hue},90%,85%)`;
+  g.fillRect(x + 4 * s, y + 3 * s + bob, 4 * s, 6 * s);
+  g.fillRect(x + 3 * s, y + 4 * s + bob, 6 * s, 4 * s);
+  g.fillStyle = '#ffffff';
+  g.fillRect(x + 5 * s, y + 5 * s + bob, 2 * s, 2 * s);
+  g.globalAlpha = 0.5;
+  g.fillStyle = `hsl(${hue},80%,70%)`;
+  const w = Math.floor(time * 6) % 2;
+  g.fillRect(x + (5 + w) * s, y + 10 * s + bob, s, 2 * s);
+  g.fillRect(x + (4 + (1 - w) * 2) * s, y + 12 * s + bob, s, s);
+  g.restore();
 }
 
 const hungry = (pet, t) => t - (pet.fedAt ?? -1e9) > FEED_EVERY * 3;
@@ -191,6 +335,7 @@ function feedLine(sp, n) {
 }
 function playLine(sp, n, t) {
   const pick = (a) => a[Math.floor(t * 7) % a.length];
+  if (sp.automaton) return pick([`You flip one cell of ${n}'s first row. A whole new pattern grows from it, row by row.`, `${n} draws a triangle inside a triangle inside a triangle. Then it does it again.`]);
   return pick({
     Biology: [`You play hide-and-seek in the grass. ${n} always hides in the same bush.`, `${n} stalks a leaf, pounces, and proudly brings it to you.`],
     Chemistry: [`${n} blows bubbles in a puddle. They pop in pretty colours.`, `You play "guess the smell". ${n} wins every round.`],
@@ -206,10 +351,12 @@ function playLine(sp, n, t) {
 // blow and invites revising. The pet asks about a rule you have ESTABLISHED;
 // you pick the rule to teach; then it tries a real case. Logged, not scored.
 export function teachPet(g, ChoiceScene, cheer = () => {}) {
-  const st = g.state, pet = st.pet, n = pet.name;
+  const st = g.state, pet = st.pet, n = pet.spirit ? `the ${spiritLc(pet.name)}` : pet.name;
+  const goes = pet.spirit ? 'drifts off' : 'runs off', proud = pet.spirit ? 'glows brighter' : 'bounces proudly', puzzled = pet.spirit ? 'flickers, puzzled' : 'looks puzzled';
+  const N = n.charAt(0).toUpperCase() + n.slice(1);
   const known = [];
   for (const [id, e] of Object.entries(st.journal || {})) for (const [key, rec] of Object.entries(e.beh || {})) if (rec.status === 'done') known.push({ id, key });
-  if (!known.length) return g.say([`${n} looks up at you, eager to learn.`, 'But you have not established any rule yet. Get one through PEER REVIEW at a FIELD STATION, then come back and teach it.']);
+  if (!known.length) return g.say([`${N} turns toward you, eager to learn.`, 'But you have not established any rule yet. Get one through PEER REVIEW at a FIELD STATION, then come back and teach it.']);
   pet.taught ||= {};
   const r = new RNG(Math.floor((st.playTime || 0) * 1000) + known.length);
   known.sort((a, b) => (pet.taught[`${a.id}:${a.key}`]?.n || 0) - (pet.taught[`${b.id}:${b.key}`]?.n || 0) || r.next() - 0.5);
@@ -220,7 +367,7 @@ export function teachPet(g, ChoiceScene, cheer = () => {}) {
   const text = (c) => B.ruleText(sp, c);
   const obs = (o) => { const [l, rr] = B.obsText(sp, o); return `${l} -> ${rr}`; };
   const a = /^[AEIOU]/i.test(sp.name) ? 'an' : 'a';
-  g.say([`${n} points at a picture of ${a} ${sp.name} in your journal. "How does its ${B.label(sp).toLowerCase()} work?"`, `Teach ${n} the rule. If you are not sure, your JOURNAL has your notes.`], () => g.push(new ChoiceScene(g, {
+  g.say([`${N} points at a picture of ${a} ${sp.name} in your journal. "How does its ${B.label(sp).toLowerCase()} work?"`, `Teach ${n} the rule. If you are not sure, your JOURNAL has your notes.`], () => g.push(new ChoiceScene(g, {
     x: 4, y: 60, w: 168, size: 5, lineH: 11, cancelable: false,
     options: opts.map((c) => text(c).slice(0, 44)),
     drawExtra: (ui, i) => {
@@ -242,9 +389,9 @@ export function teachPet(g, ChoiceScene, cheer = () => {}) {
         const first = !T.ok;
         T.ok++;
         if (first) pet.bond += 2;
-        g.say([`${n} runs off and watches ${a} ${sp.name}. It guesses: "${obs(guess)}"...`, `...and that is exactly what happens! ${n} bounces proudly. It learned it from you.`, ...(first ? [`Bond +2 (${bondLabel(pet)}).`] : [])]);
+        g.say([`${N} ${goes} and watches ${a} ${sp.name}. It guesses: "${obs(guess)}"...`, `...and that is exactly what happens! ${N} ${proud}. It learned it from you.`, ...(first ? [`Bond +2 (${bondLabel(pet)}).`] : [])]);
       } else {
-        g.say([`${n} runs off and watches ${a} ${sp.name}. It guesses: "${obs(guess)}"...`, `...but this one did otherwise: "${obs(actual)}". ${n} looks puzzled.`, `Maybe the rule you taught was not quite right. Check your notes in the JOURNAL and teach ${n} again: that is how teachers learn too.`]);
+        g.say([`${N} ${goes} and watches ${a} ${sp.name}. It guesses: "${obs(guess)}"...`, `...but this one did otherwise: "${obs(actual)}". ${N} ${puzzled}.`, `Maybe the rule you taught was not quite right. Check your notes in the JOURNAL and teach ${n} again: that is how teachers learn too.`]);
       }
     },
   })));

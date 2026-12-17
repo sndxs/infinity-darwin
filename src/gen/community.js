@@ -13,6 +13,7 @@
 // and the CARE principles for Indigenous data (Carroll et al. 2020).
 import { RNG, hash32 } from '../rng.js';
 import { lifeStory, townId, townName } from './stories.js';
+const spiritLc = (name) => String(name).replace(/^Spirit/, 'spirit');
 import { speciesById } from '../species.js';
 
 export const MAX_PARTNERS = 3;
@@ -56,11 +57,20 @@ export function startPartnership(st, town, node) {
   (st.partners ||= []).push({ town, name, rx: node?.rx, ry: node?.ry, at: st.steps || 0, n: 0 });
   return null;
 }
-export function endPartnership(st, town) { st.partners = (st.partners || []).filter((p) => p.town !== town); }
+export function endPartnership(st, town) {
+  st.partners = (st.partners || []).filter((p) => p.town !== town);
+  if (st.pet?.spirit && st.pet.town === town) st.pet = null; // its spirit goes home too
+}
 
 // Called every step (with the world, for the stories of new people).
 export function stepCommunities(st, world) {
   const out = [];
+  // a town spirit stays only while its town trusts you
+  if (st.pet?.spirit && (!partnerOf(st, st.pet.town) || trustOf(st, st.pet.town) <= 0)) {
+    out.push(`the ${spiritLc(st.pet.name)} went home`);
+    (st.communityNews ||= []).push(`The ${spiritLc(st.pet.name)} went home: ${townName(st.pet.town)} no longer trusts you. Make it right, and it may walk with you again.`);
+    st.pet = null;
+  }
   for (const p of st.partners || []) {
     const nm = p.name || townName(p.town);
     const t = (st.steps || 0) - p.at;
