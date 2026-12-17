@@ -13,7 +13,7 @@ import { RNG } from '../rng.js';
 import { isOcean } from '../gen/geo.js';
 import { askConfidence, askReporting, publishNotes } from './menu.js';
 import { TreeScene } from './tree.js';
-import { lifeStory } from '../gen/stories.js';
+import { lifeStory, townId } from '../gen/stories.js';
 import { CodeScene, SOURCES, editScript, DEFAULT_SCRIPT } from './code.js';
 import { playerName } from '../avatar.js';
 import { candidateTowns, startPartnership, endPartnership, partnerOf, PARTNER_EVERY, STORIES_NEEDED, MAX_PARTNERS } from '../gen/community.js';
@@ -62,7 +62,8 @@ const guildPapersOf = (st, bid) => { let n = 0; for (const [sid, e] of Object.en
 export function guildPapers(st, id) {
   const bid = PROFS[id].branch;
   // anthropologists climb by stories kept (two per step) and local knowledge tested
-  if (id === 'anth') return guildPapersOf(st, 'human') + Math.floor(((st.guild?.anth?.heard || []).length + (st.folk || []).filter((f) => f.tested).length) / 2);
+  // the three initiation stories open the door; they are not yet a rank
+  if (id === 'anth') return guildPapersOf(st, 'human') + Math.floor((Math.max(0, (st.guild?.anth?.heard || []).length - 3) + (st.folk || []).filter((f) => f.tested).length) / 2);
   let n = 0;
   for (const [sid, e] of Object.entries(st.journal || {})) {
     const sp = speciesById(st.seed, sid);
@@ -82,7 +83,7 @@ function join(game, id, town) {
     audio.sfx('fanfare');
     saveGame(st);
     game.say([O.then[i],
-      P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here. The field station reviewers would not know what to do with them."`
+      P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here, and we sequence their DNA samples. The field station reviewers would not know what to do with them."`
         : `"Then welcome. This ${P.front.toLowerCase()} is your base now. Keep your notebook here."`,
       `YOU ARE NOW ${/^[AEIOU]/.test(P.title) ? "AN" : "A"} ${P.title}!`, P.ability,
       'Guild findings are a secret of the trade. Other researchers may find their own way in.']);
@@ -105,7 +106,9 @@ export function talkGuild(game, town, b) {
     };
     if (P.quiz) {
       game.say(P.quiz.q, () => ask(game, P.front, P.quiz.q[P.quiz.q.length - 1].replace(/"/g, ''), P.quiz.options, (i) => {
-        evidence(st, id === 'vet' ? 'diagnose' : 'sur_cause', i === P.quiz.right, `${P.field.toLowerCase()} riddle`);
+        // each riddle is evidence of its own skill (or none: logged only)
+        if (P.quiz.obs) evidence(st, P.quiz.obs, i === P.quiz.right, `${P.field.toLowerCase()} riddle`);
+        else logEvent(st, `${P.field} riddle: ${i === P.quiz.right ? 'solved' : 'missed'}`);
         if (i === P.quiz.right) game.say(P.quiz.yes, go);
         else game.say(P.quiz.no);
       }));
@@ -159,7 +162,7 @@ function terminal(game, then) {
   const opts = [...SOURCES.map((s) => s[0]), 'BACK'];
   game.push(new ChoiceScene(game, {
     x: 60, y: 4, w: 112, size: 6, lineH: 11, options: opts,
-    drawExtra: (ui) => { ui.box(4, 100, 168, 40); ui.wrap('The REAL code of this game. Nothing here shows a creature\'s hidden rule: rules are data, chosen when the world was made. The code is only how it works.', 156, 5).forEach((l, k) => ui.text(l, 10, 105 + k * 6.5, { size: 5 })); },
+    drawExtra: (ui) => { ui.box(4, 100, 168, 40); ui.wrap('The REAL code of this game. It shows HOW rules are made, not which one each creature got: that is data, fixed when you first met it. Working rules out of the code is reverse-engineering, not science.', 156, 5).forEach((l, k) => ui.text(l, 10, 105 + k * 6.5, { size: 5 })); },
     onSelect: (i) => {
       if (i >= SOURCES.length) { then(); return; }
       const [title, path, what] = SOURCES[i];
@@ -212,7 +215,7 @@ function guildMenu(game, town, id) {
     x: 60, y: 4, w: 112, size: 7, lineH: 13, options: opts,
     onSelect: (i) => {
       const o = opts[i];
-      if (o === 'PUBLISH') game.say([`"Let us see what the ${P.field.toLowerCase()} guild can review."`], () => askConfidence(game, () => askReporting(game, () => publishNotes(game, town, { guild: id }))));
+      if (o === 'PUBLISH') game.say([`"Let us see what the ${P.field.toLowerCase()} guild can review."`], () => askConfidence(game, () => askReporting(game, () => publishNotes(game, town, { guild: id }), { guild: id }), { guild: id }));
       else if (o === 'GUILD PATH') showPath(game, id, menu);
       else if (o === 'TREE OF LIFE') game.push(new TreeScene(game));
       else if (o === 'WARD' || o === 'CLINIC') patient(game, town, id);
@@ -279,7 +282,7 @@ function communities(game, then) {
   const st = game.state, g = guildState(st, 'anth');
   const list = candidateTowns(st);
   if (!list.length) { game.say(['"A partnership starts with listening."', `Keep ${STORIES_NEEDED} stories (with permission) in a town, and its people may want to work with you.`], then); return; }
-  const opts = [...list.map((c) => `${c.partner ? '* ' : ''}${c.town.slice(0, 11)} ${c.stories}st T${c.trust}`), 'HOW?', 'BACK'];
+  const opts = [...list.map((c) => `${c.partner ? '* ' : ''}${c.name.slice(0, 11)} ${c.stories}st T${c.trust}`), 'HOW?', 'BACK'];
   game.push(new ChoiceScene(game, {
     x: 60, y: 4, w: 112, size: 6, lineH: 12, options: opts,
     onSelect: (i) => {
@@ -287,15 +290,16 @@ function communities(game, then) {
       if (opts[i] === 'HOW?') { game.say(['People are never farmed. An anthropologist tends a PARTNERSHIP with a community.', `Every ${PARTNER_EVERY} steps, a partner town shares something: a FAVOUR (a train pass, bait, a swab), a GIFT of what it makes (bread, soap, candles), or KNOWLEDGE (a letter about a creature: a new idea to test).`, 'It runs on TRUST (T): +1 per story kept with permission, +2 when you credit their knowledge in a paper, -3 when you do not. At zero, they stop sharing.', `* marks a partner town. At most ${MAX_PARTNERS}.`], () => communities(game, then)); return; }
       const c = list[i];
       if (c.partner) {
-        ask(game, c.town, `You work with the people of ${c.town} (trust ${c.trust}). End the partnership?`, ['KEEP IT', 'END IT'], (k) => { if (k === 1) { endPartnership(st, c.town); saveGame(st); game.say(`You thank the people of ${c.town} and end the partnership. Your notebook keeps their stories.`, () => communities(game, then)); } else communities(game, then); });
+        ask(game, c.name, `You work with the people of ${c.name} (trust ${c.trust}). End the partnership?`, ['KEEP IT', 'END IT'], (k) => { if (k === 1) { endPartnership(st, c.town); saveGame(st); game.say(`You thank the people of ${c.name} and end the partnership. Your notebook keeps their stories.`, () => communities(game, then)); } else communities(game, then); });
         return;
       }
       const err = startPartnership(st, c.town, g.towns?.[c.town]);
       if (err) { game.say(err, () => communities(game, then)); return; }
-      evidence(st, 'eth_society', true, `partnership with ${c.town}`);
+      // agreeing terms with a community is credited once per community
+      if (once(st, `partner:${c.town}`)) evidence(st, 'eth_society', true, `partnership with ${c.name}`);
       saveGame(st);
       audio.sfx('fanfare');
-      game.say([`You sit down with the people of ${c.town} and agree on how to work together: what you may write, what stays private, and that they read your papers first.`, `PARTNERSHIP with ${c.town}! Every ${PARTNER_EVERY} steps they share a favour, a gift or knowledge, while their trust lasts.`], () => communities(game, then));
+      game.say([`You sit down with the people of ${c.name} and agree on how to work together: what you may write, what stays private, and that they read your papers first.`, `PARTNERSHIP with ${c.name}! Every ${PARTNER_EVERY} steps they share a favour, a gift or knowledge, while their trust lasts.`], () => communities(game, then));
     },
   }));
 }
@@ -319,21 +323,26 @@ function survey(game, town) {
 export function storyTalk(scene, npc, town) {
   const game = scene.game || scene, st = game.state, g = st.guild?.anth;
   if (!g || g.step < 2 || !town) return false;
-  const key = `${town.name}:${npc.lineSeed ?? npc.x * 31 + npc.y}`;
+  const key = `${townId(town)}:${npc.lineSeed ?? npc.x * 31 + npc.y}`;
   const S = lifeStory(scene.world || game.world, town, key);
   g.heard ||= [];
-  if (g.heard.includes(key)) { game.say([`${S.name} smiles. "You already have my story. Did you write it true?"`]); return true; }
+  // each person tells their story once; after that they talk as usual
+  // (directions, tips, the town's motto)
+  g.listened ||= [];
+  if (g.heard.includes(key) || g.listened.includes(key)) return false;
+  g.listened.push(key);
+  if (g.listened.length > 400) g.listened.shift();
   game.say(S.pages, () => ask(game, 'A LIFE STORY', `${S.name} has told you their story. What do you do?`, ['ASK TO WRITE IT', 'WRITE IT DOWN', 'JUST LISTEN'], (i) => {
     if (i === 2) { game.say([`"Thank you for listening," says ${S.name}.`]); return; }
     evidence(st, 'eth_society', i === 0, `life story of ${S.name}`);
     if (i === 1) { game.say([`${S.name} frowns. "Hey. I did not say you could write that down."`, 'A story belongs to the person who lived it. Ask first.']); return; }
     g.heard.push(key);
-    (g.towns ||= {})[town.name] = { rx: town.rx, ry: town.ry };
+    (g.towns ||= {})[townId(town)] = { rx: town.rx, ry: town.ry };
     const lines = [`"Yes, write it. Read it back to me, though." You read it back, and ${S.name} nods.`];
     if (S.folk) {
       st.folk ||= [];
       const sp = speciesById(st.seed, S.folk.sp);
-      if (!st.folk.some((f) => f.family === sp.family && f.key === S.folk.key)) {
+      if (!st.folk.some((f) => f.sp === S.folk.sp && f.key === S.folk.key)) {
         st.folk.push({ ...S.folk, family: sp.family, name: sp.name });
         lines.push(`You also noted what ${S.name} knows about the ${sp.name}. When you study one in the field, their idea will be among your hypotheses: [told by ${S.name}].`);
       }
@@ -414,18 +423,30 @@ export function guildInteract(scene, x, y, t) {
   const hab = SAMPLE_TILES[t];
   if (hab) {
     const g = st.guild?.micro;
-    if (!g || g.step < 2 || scene.player?.swimming && t !== T.WATER) return false;
+    if (!g || g.step < 2) return false;
+    // Water is also where you swim: never take that away. From the shore you
+    // choose; while swimming, A keeps meaning swim/snorkel.
+    if (scene.player?.swimming) return false;
     const sea = hab === 'water' && isOcean(st.seed, x, y);
     const where = hab === 'swamp' ? 'swamp' : sea ? 'sea' : 'fresh water';
     if (!g.joined && where === 'fresh water') return false;
+    if (hab === 'water' && !(st.bag.swab > 0)) return false;
     if (!(st.bag.swab > 0)) { game.say('You need a DNA SWAB to take a clean sample.'); return true; }
-    st.bag.swab--;
-    g.got ||= {};
-    if (where === 'swamp') g.got.swamp = 1;
-    if (where === 'sea') g.got.water = 1;
-    if (g.joined) { (g.samples ||= []).push({ hab: where, x, y }); if (g.samples.length > 8) g.samples.shift(); }
-    audio.sfx('item');
-    game.say([`You take a clean sample of ${where} with a swab and seal it.`, g.joined ? 'Look at it under the MICROSCOPE at the bakery.' : (g.got.swamp && g.got.water ? 'Swamp and sea: the baker asked for both.' : 'The baker asked for a swamp sample AND a sea sample.')]);
+    const take = () => {
+      st.bag.swab--;
+      g.got ||= {};
+      if (where === 'swamp') g.got.swamp = 1;
+      if (where === 'sea') g.got.water = 1;
+      if (g.joined) { (g.samples ||= []).push({ hab: where, x, y }); if (g.samples.length > 8) g.samples.shift(); }
+      audio.sfx('item');
+      game.say([`You take a clean sample of ${where} with a swab and seal it.`, g.joined ? 'Look at it under the MICROSCOPE at the bakery.' : (g.got.swamp && g.got.water ? 'Swamp and sea: the baker asked for both.' : 'The baker asked for a swamp sample AND a sea sample.')]);
+    };
+    if (hab !== 'water') { take(); return true; }
+    game.push(new ChoiceScene(game, {
+      x: 100, y: 60, w: 72, size: 7, lineH: 13, options: ['SAMPLE', 'SWIM', 'STAY'],
+      drawExtra: (ui) => { ui.box(4, 100, 168, 40); ui.wrap(`Take a swab sample of the ${where}, or swim out?`, 154, 6).forEach((l, k) => ui.text(l, 12, 107 + k * 9, { size: 6 })); },
+      onSelect: (i) => { if (i === 0) take(); else if (i === 1) scene.swim(x, y); },
+    }));
     return true;
   }
   return false;

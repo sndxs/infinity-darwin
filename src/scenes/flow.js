@@ -23,6 +23,7 @@ export function newGame(game, seed, profile = defaultProfile(), classCode = null
     classCode,
     player: { x: town.x, y: town.y + 1, dir: 'down' },
     bag: { bait: 3, lens: 1, swab: 5 },
+    money: 60, // START_MONEY (market.js)
     samples: [],
     picked: world.picked,
     journal: {},

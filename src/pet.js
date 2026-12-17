@@ -3,7 +3,7 @@
 // Sometimes its antics are useful: it nudges something toward the creature
 // and you get one more real observation, so a pet is also a (cheeky) lab
 // assistant. Its bond grows with every creature you watch together.
-import { speciesById } from './species.js';
+import { speciesById, branchOf } from './species.js';
 import { specimenSprite as specimenSpriteOf } from './sprites.js';
 import { behaviourFor, ruleOf, buildCandidates } from './behaviours.js';
 import { RNG } from './rng.js';
@@ -25,10 +25,13 @@ export function adoptPet(st, sp, seed = 0) {
 // Which creature can become your pet: one from your farms or reserves first
 // (you already look after it), otherwise one you have met (the most seen).
 export function petCandidate(st) {
-  const farmed = (st.farms || []).map((f) => speciesById(st.seed, f.sp)).filter((sp) => sp.kind !== 'plant');
+  // a pet is an ordinary animal: never a person, a germ, a fossil, a deep-sea
+  // creature or a program (those have their own guilds and rules)
+  const petable = (sp) => sp.kind !== 'plant' && !branchOf(sp);
+  const farmed = (st.farms || []).map((f) => speciesById(st.seed, f.sp)).filter(petable);
   if (farmed.length) return { sp: farmed[(st.steps || 0) % farmed.length], from: 'farm' };
   const seen = Object.entries(st.journal || {}).filter(([, e]) => e.seen > 0)
-    .map(([id, e]) => ({ sp: speciesById(st.seed, id), n: e.seen })).filter((x) => x.sp.kind !== 'plant')
+    .map(([id, e]) => ({ sp: speciesById(st.seed, id), n: e.seen })).filter((x) => petable(x.sp))
     .sort((a, b) => b.n - a.n);
   return seen.length ? { sp: seen[0].sp, from: 'seen' } : null;
 }

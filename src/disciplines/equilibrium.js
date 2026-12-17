@@ -49,7 +49,7 @@ export const EQUILIBRIUM = {
     return null;
   },
   outcome: shift,
-  vary: (o) => 4 - o,
+  vary: (o) => (o === 2 ? 3 : 4 - o), // the other way (a balanced one drifts forward)
   sig: (rule) => INPUTS.map((i) => shift(rule, i)).join(''),
   inputs: () => INPUTS,
   randomInput: (r) => ({ a: r.int(0, 1), b: r.int(0, 1), t: r.int(0, 2) }),

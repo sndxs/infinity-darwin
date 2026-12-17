@@ -5,9 +5,11 @@
 //   - THE TERMINAL: read the REAL source files of this game, line by line.
 //   - SCRIPTS (from level 3): write JavaScript that runs experiments for you
 //     inside an encounter: loops over cases, compares ideas, picks tests.
-// Reading the code never shows a creature's hidden rule: the rule is DATA
-// (numbers chosen when the world was made), the code is only the shape of
-// every possible rule. You still have to do the science.
+// Reading the code does not show a creature's hidden rule: the rule is DATA
+// (numbers drawn from the world's seed and fixed the first time the game needs
+// it, at a difficulty chosen for you, ecd/flow.js); the code is the shape of
+// every possible rule. Someone could re-run the code with the seed and work a
+// rule out: that is reverse-engineering, not science, and the game says so.
 import { INK, MUTED } from '../ui.js';
 import { T, isSolid } from '../tiles.js';
 import { logEvent } from '../ecd/model.js';
@@ -91,7 +93,7 @@ export function drawCodeVision(ui, scene) {
 // never the hidden numbers of this one.
 export function creatureCode(B, sp) {
   const fns = ['outcome', 'sig'].filter((k) => typeof B[k] === 'function').map((k) => `${k}: ${B[k].toString()}`);
-  return `// ${sp.name}: the ${B.label(sp)} puzzle ("${B.key}")\n// The hidden rule is DATA: an object of numbers, chosen\n// when the world was made. Here is what the program DOES\n// with it. Every idea on your list is a different object\n// passed into the same code.\n\n${fns.join('\n\n')}\n`;
+  return `// ${sp.name}: the ${B.label(sp)} puzzle ("${B.key}")\n// The hidden rule is DATA: an object of numbers, drawn\n// from the world's seed when you first needed it. Here is\n// what the program DOES with it. Every idea on your list is a different object\n// passed into the same code.\n\n${fns.join('\n\n')}\n`;
 }
 
 // What the program says about one tile.
@@ -156,7 +158,7 @@ export function editScript(game, initial, onRun) {
 // security sandbox: it is your own code in your own browser.
 export function runScript(enc, code) {
   const st = enc.game.state, B = enc.B, sp = enc.sp;
-  const out = [], results = [];
+  const out = [], results = [], news = [];
   let tests = 0, ticks = 0;
   const cases = (B.inputs(sp) || []).map((c) => JSON.parse(JSON.stringify(c)));
   const ideas = enc.candidates.map((c) => ({ text: B.ruleText(sp, c), predict: (x) => B.outcome(c, x) }));
@@ -165,8 +167,10 @@ export function runScript(enc, code) {
     if (enc.freeTests > 0) enc.freeTests--; else enc.patience--;
     enc.acts++; tests++;
     enc.testInput = JSON.parse(JSON.stringify(c));
-    enc.scoreTest(enc.testInput);
-    enc.observe(enc.testInput, 'test');
+    // scripts are never scored (docs/v4-papers.md, cycle 32): the test is
+    // recorded as data, and what it means (refuted, enough evidence) is reported
+    const said = enc.observe(enc.testInput, 'test').slice(1);
+    for (const l of said) if (/REFUTED|enough evidence|replicates|contradicts|Same result|not new evidence/.test(l) && news.length < 6) news.push(l);
     results.push(enc.shown);
     return enc.shown.o;
   };
@@ -186,6 +190,7 @@ export function runScript(enc, code) {
   if (out.length) pages.push(...chunk(out));
   if (err) pages.push(`ERROR: ${err}`);
   if (results.length) pages.push(`Your notes gained ${results.length} new observation${results.length === 1 ? '' : 's'}.`);
+  pages.push(...news);
   return pages;
 }
 function chunk(lines) {

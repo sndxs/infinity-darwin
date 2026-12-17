@@ -15,7 +15,7 @@ export const ASSESSMENT_ARGUMENT = {
       '# Intended use',
       'LOW-STAKES, FORMATIVE feedback: the coach tips for the player, and conversation material for a teacher. NOT grades, placement or any high-stakes decision.',
       '# How it works',
-      'Evidence-Centered Design: rules turn your actions in play (proposing, testing, sampling, publishing...) into observables, and a Bayesian model updates a 4-level estimate for each construct.',
+      'Evidence-Centered Design: rules turn your actions in play (proposing, testing, sampling, publishing...) into observables, and a Bayesian model updates an 8-level estimate for each construct (Novice to Frontier).',
     ] },
     { name: 'SCORING', lines: [
       '# Inference 1: action -> observable',

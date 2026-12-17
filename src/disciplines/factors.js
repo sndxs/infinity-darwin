@@ -129,7 +129,7 @@ function make(disc) {
       for (let t = 0; t < 30; t++) {
         const base = B.makeRule(r, sp, 1);
         if (myths.length) base.e[r.pick(myths)] = r.int(1, 3);
-        else { const k = r.int(0, n - 1); base.e = base.e.map(() => 0); base.e[k] = r.int(2, 5); base.single = 1; }
+        else { const k = r.int(0, n - 1); base.e = base.e.map(() => 0); base.e[k] = r.int(2, 5); base.single = 1; delete base.x; } // "only this one matters": no interaction either
         base.wrong = 1;
         if (known.every((o) => value(K, base, o.i.f) === o.o)) return base;
       }

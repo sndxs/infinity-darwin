@@ -10,6 +10,12 @@ export function saveGame(state) {
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); return true; } catch (e) { console.warn('save failed', e); return false; }
 }
 export function loadGame() {
-  try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch { return null; }
+  try {
+    const s = localStorage.getItem(SAVE_KEY);
+    const st = s ? JSON.parse(s) : null;
+    if (st && st.money == null) st.money = 60; // older saves: the starting money (market.js START_MONEY)
+    if (st?.ecd) st.ecd.task = null; // a puzzle context belongs to an open encounter, never to a loaded game
+    return st;
+  } catch { return null; }
 }
 export function hasSave() { try { return !!localStorage.getItem(SAVE_KEY); } catch { return false; } }

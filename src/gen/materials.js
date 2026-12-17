@@ -175,7 +175,7 @@ export const REACTIONS = [
   R('battery', 'Physics', { Cu: 1, Fe: 1, hcl: 1 }, {}, 'Cu | acid | Fe -> BATTERY', 'Two different metals in acid: Volta\'s pile (1800). Electrons flow from iron to copper.', { item: 'battery' }),
   R('motor', 'Physics', { magnet: 1, Cu: 2, spring: 1 }, {}, 'MAGNET + COPPER COIL + SPRING -> DYNAMO', 'Spin a coil near a magnet and a current flows (Faraday, 1831).', { item: 'dynamo' }),
   R('spectro', 'Physics', { prism: 1, lens: 1 }, {}, 'PRISM + LENS -> SPECTROSCOPE', 'Every substance shines its own colours: a fingerprint of light.', { item: 'spectro' }),
-  R('scale', 'Physics', { spring: 1, mirror: 1 }, {}, 'SPRING + POINTER -> SPRING BALANCE', 'Weighs things by how far a spring stretches.', { item: 'balance' }),
+  R('scale', 'Physics', { spring: 1, mirror: 1 }, {}, 'SPRING + MIRROR -> SPRING BALANCE', 'Weighs things by how far a spring stretches; a mirror on the spring throws a light beam on a scale, so tiny stretches show.', { item: 'balance' }),
   R('clock', 'Physics', { quartz: 1, battery: 0, Cu: 1 }, {}, 'QUARTZ + COPPER -> QUARTZ CLOCK', 'Quartz ticks 32,768 times a second when a voltage drives it.', { item: 'qclock' }),
   // math tools (items)
   R('cipher', 'Math', { primes: 2 }, {}, 'PRIMES x PRIMES -> CODEBOOK', 'Multiplying two big primes is easy; undoing it is very hard. Internet security works this way.', { item: 'codebook' }),
@@ -197,6 +197,17 @@ export const REACTIONS = [
   R('honeyb', 'Entomology', { honey: 1, pollen: 1 }, {}, 'HONEY + POLLEN -> BEE BREAD', 'What bees feed their larvae. Creatures love it.', { item: 'beebread' }),
   R('glowstick', 'Marine biology', { luciferin: 1, O: 1 }, {}, 'LUCIFERIN + O -> COLD LIGHT', 'Light without heat, as deep-sea animals make it.', { item: 'coldlight' }),
   R('flash', 'Chemistry', { magnesia: 0, Mg: 2, O: 2 }, { magnesia: 2 }, '2 Mg + 2 O -> 2 MgO + LIGHT', 'Old cameras used burning magnesium as a flash.', { item: 'flare' }),
+  // every material has a use (revision 2026-12): wool, chitin, amber and the
+  // products of the chemistry bench go somewhere
+  R('brine', 'Chemistry', { salt: 1, water: 1 }, {}, 'NaCl + H2O -> BRINE', 'Salt draws the water out of microbes: food kept in brine does not spoil.', { item: 'preserve' }),
+  R('burn', 'Chemistry', { methane: 1, O: 4 }, { co2: 1, water: 2 }, 'CH4 + 4 O -> CO2 + 2 H2O + HEAT', 'Burning swamp gas: count the atoms, nothing is lost.'),
+  R('ochre', 'Chemistry', { rust: 1, oil: 1 }, {}, 'Fe2O3 + OIL -> RED PAINT', 'Rust ground in oil: the red of cave paintings, 40,000 years ago.', { item: 'paint' }),
+  R('bordeaux', 'Chemistry', { bluevit: 1, water: 1 }, {}, 'CuSO4 + WATER -> FUNGICIDE SPRAY', 'Copper sulfate in water stops fungi: farmers have sprayed vines with it since 1880.', { item: 'fungicide' }),
+  R('felt', 'Biology', { wool: 2, water: 1 }, {}, 'WOOL + WATER (rubbed) -> FELT', 'Wet wool, rubbed: the tiny scales on each fibre lock together.', { item: 'felt' }),
+  R('chitosan', 'Entomology', { chitin: 1, lye: 1 }, {}, 'CHITIN + NaOH -> CHITOSAN', 'Lye turns insect armour into chitosan, which stops bleeding: it is used in wound dressings.', { item: 'chitosan' }),
+  R('heatpack', 'Chemistry', { cacl2: 1, water: 1 }, {}, 'CaCl2 + H2O -> HEAT PACK', 'Calcium chloride gives off heat as it dissolves: squeeze the pack and it warms your hands.', { item: 'heatpack' }),
+  R('antacid', 'Medicine', { magnesia: 1, water: 1 }, {}, 'MgO + H2O -> MILK OF MAGNESIA', 'Magnesium hydroxide neutralises stomach acid: a base against an acid.', { item: 'antacid' }),
+  R('static', 'Physics', { amber: 1, wool: 1 }, {}, 'AMBER + WOOL (rubbed) -> CHARGED ROD', 'Rubbed amber pulls bits of straw. The Greek for amber, elektron, gave its name to electricity.', { item: 'electroscope' }),
 ].map((r) => ({ ...r, in: Object.fromEntries(Object.entries(r.in).filter(([, n]) => n > 0)) }));
 
 export const reactionById = (id) => REACTIONS.find((r) => r.id === id);
@@ -209,7 +220,7 @@ export function react(st, r) {
   if (!has(st, r.in)) return false;
   for (const [id, n] of Object.entries(r.in)) st.mats[id] -= n;
   for (const [id, n] of Object.entries(r.out)) { st.mats[id] = (st.mats[id] || 0) + n; st.matsSeen[id] = 1; }
-  if (r.item) { st.items ||= {}; st.items[r.item] = (st.items[r.item] || 0) + 1; (st.recipes ||= {})[r.item] = 1; }
+  if (r.item) { st.items ||= {}; st.items[r.item] = (st.items[r.item] || 0) + 1; } // (st.recipes is the MIX book: bench reactions are not mixes)
   (st.reacted ||= {})[r.id] = 1;
   return true;
 }

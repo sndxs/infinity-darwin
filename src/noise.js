@@ -42,17 +42,34 @@ export function allowedMiss(n, v) {
   return n;
 }
 
-// How well a rule fits notes. Notes of individuals known (by DNA) to carry the
-// variant are set apart. `known(o)` returns true/false/null (unknown).
+// How well a rule fits notes. Variants are INDIVIDUALS, not notes: a variant
+// goes against the rule every time it is tested, so the misses that count are
+// the individuals that went against the rule, out of the individuals tested
+// (repeats on one animal are not independent evidence). Notes of individuals
+// known (by DNA) to carry the variant are set apart. `known(o)` returns
+// true/false/null (unknown); a DNA-typical individual that misses refutes.
 export function fitOf(B, rule, obs, v, known = () => null) {
-  let n = 0, hit = 0;
+  const inds = new Map();
+  let k = 0;
   for (const o of obs) {
-    if (known(o) === true) continue;
-    n++;
-    if (B.outcome(rule, o.i) === o.o) hit++;
+    const kv = known(o);
+    if (kv === true) continue;
+    const id = o.ind == null ? `n${k++}` : o.ind;
+    const r = inds.get(id) || { miss: false, typical: kv === false };
+    if (B.outcome(rule, o.i) !== o.o) r.miss = true;
+    inds.set(id, r);
   }
-  const miss = n - hit;
-  return { n, hit, miss, ok: miss <= allowedMiss(n, v) };
+  let n = 0, miss = 0, hard = 0;
+  for (const r of inds.values()) { n++; if (r.miss) { miss++; if (r.typical) hard++; } }
+  return { n, hit: n - miss, miss, ok: hard === 0 && miss <= allowedMiss(n, v) };
+}
+
+// What a hypothesis needs before peer review, given the species' variants:
+// more evidence and one more individual when individuals vary. The encounter
+// and the journal both use this, so they always show the same target.
+export function evidenceGoal(sp, baseNeed, baseInds) {
+  const v = variantFreq(sp);
+  return { need: v > 0 ? baseNeed + Math.ceil(baseNeed * v * 3) : baseNeed, inds: v > 0 ? 3 : baseInds };
 }
 
 export function noiseWord(v) {

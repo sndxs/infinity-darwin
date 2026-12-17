@@ -6,6 +6,7 @@ import { RNG, hash32 } from '../rng.js';
 import { getSpecies, DISCIPLINES, FAMILIES_PER_DISC, PLANT_BASE, PLANT_FAMILIES_PER_DISC } from '../species.js';
 import { behaviourFor, speciesBehaviours, ruleOf, consistent, equivalent } from '../behaviours.js';
 import { variantFreq, isVariant, fitOf } from '../noise.js';
+import { flowEpoch } from '../ecd/flow.js';
 
 export const JOURNALS = [
   'Annals of Endless Zoology',
@@ -49,7 +50,7 @@ const issueCache = new Map();
 // Issue `vol` of the journals (vol 1, 2, 3...). Later volumes cover species from
 // farther away (later generations).
 export function getIssue(seed, vol) {
-  const key = `${seed}:${vol}`;
+  const key = `${seed}:${vol}:${flowEpoch}`;
   if (issueCache.has(key)) return issueCache.get(key);
   const r = new RNG(hash32(seed, vol, 8080));
   const journal = JOURNALS[(vol - 1) % JOURNALS.length];

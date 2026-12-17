@@ -68,7 +68,7 @@ export const CHIRP = {
     if (rule.k === 'lin') return `Silent at ${rule.t0}C or colder; above that, ${rule.a} more chirp${rule.a > 1 ? 's' : ''} for every degree warmer`;
     if (rule.k === 'prop') return `Chirps in proportion to the temperature: double the degrees, double the chirps (${rule.a} per 2 degrees)`;
     if (rule.k === 'const') return `Chirps ${rule.n} times whenever it is warmer than ${rule.t0}C, however warm`;
-    return `Chirps MORE when it is colder: silent at ${rule.t1}C and above`;
+    return `Chirps MORE when it is colder: silent at ${rule.t1}C and above, ${rule.a} more chirp${rule.a > 1 ? 's' : ''} for every degree colder`;
   },
   obsText: (sp, o) => [`${o.i.T}C`, `${o.o} chirps`, true],
   outText: (sp, o) => `${o.o} chirps`,
@@ -406,6 +406,7 @@ export const MILK = {
   makeRule(r) { return { k: 'herd', g: pick(r, [2, 4, 6, 8]) }; },
   wrongRule(r, sp, known) { return firstFit(this, [{ k: 'all', wrong: 1 }, { k: 'kids', wrong: 1 }, { k: 'habit', wrong: 1 }], known, r); },
   outcome: digests,
+  vary: (o) => 1 - o,
   sig: (rule) => MIN.map((i) => digests(rule, i)).join(''),
   inputs: () => MIN,
   randomInput: (r) => ({ ky: pick(r, [0, 2, 4, 6, 8, 10]), adult: r.int(0, 1), drank: r.int(0, 1) }),
@@ -447,6 +448,7 @@ export const CELL = {
   verb: () => 'redrawing itself, row by row',
   makeRule(r, sp, tier) { return { n: tier < 2 ? pick(r, NICE) : r.int(0, 255) }; },
   outcome: cellOut,
+  vary: (o) => 1 - o,
   sig: (rule) => NBH.map((i) => cellOut(rule, i)).join(''),
   inputs: () => NBH,
   randomInput: (r) => ({ l: r.int(0, 1), c: r.int(0, 1), r: r.int(0, 1) }),

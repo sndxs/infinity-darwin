@@ -6,6 +6,7 @@ import { lineOf, RECIPE, fxText } from './gen/gadgets.js';
 import { specimenSprite } from './sprites.js';
 import { farmability, kindName } from './gen/farming.js';
 import { loadGame } from './save.js';
+import { bindFlow, unbindFlow } from './ecd/flow.js';
 
 const $ = (id) => document.getElementById(id);
 const save = loadGame();
@@ -80,6 +81,10 @@ function card(sp, st) {
 
 function render() {
   const seed = Number($('seed').value) >>> 0;
+  // the rules of YOUR world follow the difficulty each species got in your
+  // save (ecd/flow.js); for another seed, the plain generation is shown.
+  // A copy is bound, so the atlas never assigns difficulties in your save.
+  if (save && seed === (save.seed >>> 0)) bindFlow(JSON.parse(JSON.stringify(save))); else unbindFlow();
   const st = save && save.seed === seed ? save : null;
   const gens = Number($('gens').value), disc = $('disc').value, hab = $('hab').value;
   const q = $('q').value.trim().toLowerCase(), mine = $('mine').checked;

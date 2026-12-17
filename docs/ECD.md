@@ -1,8 +1,9 @@
 # Infinity Darwin: Evidence-Centered Design
 
 The game includes a stealth assessment built with **Evidence-Centered Design** (ECD; Mislevy,
-Steinberg & Almond). Normal play produces the evidence. Testing Stations (purple roofs) show the
-resulting estimates and give feedback.
+Steinberg & Almond). Normal play produces the evidence. The librarian in every town LIBRARY
+(they replaced the old Testing Stations; see [biblioteca.md](biblioteca.md)) shows the resulting
+estimates and gives feedback.
 
 Code: `src/ecd/model.js` (student and evidence models), `src/ecd/items.js` (diagnostic task
 model), `src/scenes/assessment.js` (presentation), with evidence rules wired into
@@ -10,8 +11,10 @@ model), `src/scenes/assessment.js` (presentation), with evidence rules wired int
 
 ## 1. Student model (constructs)
 
-Each construct is a discrete latent variable with four levels: Novice, Developing, Proficient
-and Expert, at θ = -1.5, -0.5, 0.5 and 1.5. The prior is (.35, .35, .20, .10).
+Each construct is a discrete latent variable with eight levels: Novice, Developing, Proficient,
+Expert, Researcher, Doctor, Luminary and Frontier, at θ = -1.5, -0.5, ... 5.5 (one apart). The prior
+is (.33, .33, .18, .09, .04, .02, .007, .003). An open-ended rating on the same scale (`rating`,
+shown as XP) keeps rising without limit; it moves toward the difficulty of what you can do.
 
 | ID | Construct | Claim we want to make |
 |---|---|---|
@@ -20,6 +23,7 @@ and Expert, at θ = -1.5, -0.5, 0.5 and 1.5. The prior is (.35, .35, .20, .10).
 | EVI | Evidence & falsification | Tests ideas where they could fail; claims survive peer review |
 | SAMP | Sampling & replication | Gathers cases across individuals and encounters; builds DNA samples |
 | REV | Belief revision | Revises ideas after refutation, using the counterexample |
+| STAT | Reasoning with variation | Picks the best-fitting idea when individuals vary, gathers enough notes, uses DNA to set variants apart |
 | EVO | Evolution & genetics | Explores generations, sequences and compares relatives |
 | ETH | Research ethics (v4) | Reports honestly and gives credit, cares for the creatures studied (3Rs), works safely, and weighs who could be helped or harmed, with reasons |
 | GAME | Game understanding | Understands the game's tools, items, stations and research loop |
@@ -32,7 +36,7 @@ and Expert, at θ = -1.5, -0.5, 0.5 and 1.5. The prior is (.35, .35, .20, .10).
 |---|---|---|---|
 | hyp_consistent | Proposing a hypothesis | it fits every note | HYP 1, EVI .5 |
 | hyp_timing | Proposing a hypothesis | ≥ 3 observations of that behaviour exist | HYP 1, SAMP .4 |
-| hyp_commit | Leaving an encounter | (bad only) ≥ 4 obs, no hypothesis, none proposed | HYP 1 |
+| hyp_commit | Leaving an encounter | ≥ 4 obs: a hypothesis proposed in it (good), or none at all (bad) | HYP 1 |
 | test_novel | TEST | input not already in notes (repeat on same individual = bad) | EXP 1 |
 | test_discrim | TEST without a hypothesis, ≥ 2 live candidates | live candidates predict different outcomes | EXP 1, EVI .3 |
 | test_cov | Consecutive TESTs (feeding, courtship) | exactly one variable changed | EXP 1 |
@@ -42,24 +46,35 @@ and Expert, at θ = -1.5, -0.5, 0.5 and 1.5. The prior is (.35, .35, .20, .10).
 | revise_speed | Encounter with a refutation | revised idea proposed before leaving | REV 1 |
 | multi_session | Hypothesis reaches claim | confirmations span ≥ 2 encounters | SAMP 1 |
 | sample_dna | Encounter, unsequenced species, swabs available | sampled (not sampling = bad) | SAMP 1, EVO .4 |
-| pop_sample | SAMPLE on already-sampled species | (good only) | SAMP 1, EVO .5 |
+| pop_sample | SAMPLE on already-sampled species | (achievement: logged, not scored) | SAMP 1, EVO .5 |
 | seq_relative | Sequencing a new species | a known relative is also sequenced | EVO 1 |
-| lineage_view | Journal genome page | viewed a sequenced ancestor comparison (once per species) | EVO 1 |
-| explore_tier | Encounter | first time reaching a higher generation | EVO 1, GAME .3 |
+| lineage_view | Journal genome page | viewed a sequenced ancestor comparison (once per species; achievement) | EVO 1 |
+| explore_tier | Encounter | first time reaching a higher generation (achievement) | EVO 1, GAME .3 |
 | bait_timing / lens_use | Item use | bait at patience ≤ 2 / lens with ≥ 2 wrong candidates left | GAME 1 |
 | encounter_use | Leaving an encounter | ≥ 2 actions (0 actions = bad) | GAME 1 |
-| explore, forage, use_tools, station_use | Overworld, menus, stations | (good only, rate-limited) | GAME (+SAMP .2) |
-| replication | Field Station | (good only) follow-up paper with a bigger sample (n=4..32) | SAMP 1, EVI .3 |
+| explore, forage, use_tools, station_use | Overworld, menus, stations | (achievements; explore and use_tools once per town or tool) | GAME (+SAMP .2) |
+| replication | Field Station | (achievement) follow-up paper with a bigger sample (n=4..32) | SAMP 1, EVI .3 |
 | prop_question / prop_method / prop_sample / prop_fit / prop_honest | Grant interview (scripted officer by default; optional LLM officer) | officer's rubric score ≥ 2/3 (question; method; sample; fit + feasibility; honest record) | HYP / EXP / SAMP / GAME .6 + HYP .4 / EVI |
-| lit_read | Library | read a paper by another researcher (once per paper) | GAME .6, EVI .3 |
-| lit_critical | Encounter / Field Station | your own data refutes, or your published paper replicates, a journal claim | EVI 1, REV .3 |
-| quest_done | Any | completed an adventure from a notice board | GAME .5, EXP .3 |
+| lit_read | Library | read a paper by another researcher (once per paper; achievement) | GAME .6, EVI .3 |
+| lit_critical | Encounter / Field Station | your own data refutes, or your published paper replicates, a journal claim (achievement) | EVI 1, REV .3 |
+| quest_done | Any | completed an adventure from a notice board (achievement) | GAME .5, EXP .3 |
 | tech_build | Biotech lab | built a tech-line item from the family's parts plus established science (or tried without the science) | GAME .6, EVI .2 |
 | diagnose | Encounter | treated a sick animal once its symptoms fit a single disease (or treated on a guess) | EVI .6, HYP .4 |
 | mix_plan | Biotech lab | mixed essences whose known properties predicted a reaction (or could not react) | HYP .5, EVI .3 |
-| lure_use | Overworld | a scent lure worked in the right habitat | EXP .5, GAME .3 |
-| habitat_known | Encounter | found a known species again in its recorded habitat | EXP .6, GAME .2 |
-| diag_* | Testing Station item | correct answer | the item's construct, a = 1.6 |
+| lure_use | Overworld | a scent lure worked in the right habitat (achievement) | EXP .5, GAME .3 |
+| habitat_known | Encounter | found a known species again in its recorded habitat (achievement) | EXP .6, GAME .2 |
+| diag_* | Library test item (SKILLS & TESTS) | correct answer | the item's construct, a = 1.6 |
+| stat_* , evo_* | Far lineages with variants (see [techo-doctorado.md](techo-doctorado.md)) | best fit, enough notes; the rest are achievements | STAT, EVO |
+| prop_honest | Grant interview | only when you claimed something that can be checked (saying nothing is not evidence of honesty) | EVI 1, ETH .6 |
+| guild riddles | Guild initiation | each riddle scores its own skill: geology and botany `hyp_consistent`, doctor `sur_cause`, vet `diagnose`, anthropology `eth_society`; the computer science riddle is logged only | (as listed) |
+
+**Achievements** (marked `oneSided` in `model.js`) can only go well. They are logged and shown as
+activity, but they do not move the estimate: an outcome that cannot fail says nothing about the level.
+Only decisions that can go either way lift a player into the research levels.
+
+**Puzzle difficulty.** Core evidence (HYP, EXP, EVI, SAMP, REV with weight ≥ .5) happens inside a
+puzzle of difficulty *d* (ecd/flow.js). Its item difficulty is shifted by 0.25·(d − 2), so solving
+harder puzzles is stronger evidence. Scripts written by computer scientists are never scored.
 
 ### Measurement model
 
@@ -67,7 +82,7 @@ For an observable with discrimination *a*, difficulty *b* and construct weight *
 
 P(good | level ℓ) = 1 / (1 + exp(-a·w·(θℓ - b)))
 
-Each construct keeps a log-likelihood vector over its four levels. Every scored observation adds
+Each construct keeps a log-likelihood vector over its eight levels. Every scored observation adds
 log P(outcome | ℓ). Before each update the existing vector is multiplied by a **decay of 0.985**,
 which makes the estimate a recency-weighted posterior (roughly the last 65 observations). Recent
 practice counts more, so the profile can show learning.
@@ -84,7 +99,7 @@ would model the dependencies between constructs.
 - **Field tasks.** Encounters with four behaviour puzzles: classification, comparison, function
   and interval. Task features are discipline, generation (difficulty), group size and patience.
   Field Stations (peer review, sequencing) and exploration are also tasks.
-- **Diagnostic tasks.** Testing Station items are generated procedurally, one per construct, in
+- **Diagnostic tasks.** Library test items are generated procedurally, one per construct, in
   random order:
   - EXP: control of variables (change only X)
   - EVI: pick the test that separates two hypotheses
@@ -100,11 +115,11 @@ would model the dependencies between constructs.
 
 1. **Activity selection:** the player chooses freely; the encounter picks a behaviour, favouring
    ones with an open hypothesis.
-2. **Presentation:** encounters and Testing Station items.
+2. **Presentation:** encounters and Library test items.
 3. **Evidence identification:** the evidence rules above (`evidence()` calls).
 4. **Evidence accumulation:** `model.js`, which updates the posteriors.
 
-The Testing Station has three screens:
+The librarian has three screens:
 - **SKILLS:** posterior bars per construct; press A for detail (belief per level, per-observable
   evidence, focused feedback).
 - **COACH:** strengths, things to improve with concrete tips, constructs with too little
@@ -115,7 +130,9 @@ The Testing Station has three screens:
 
 | Field | Content |
 |---|---|
-| `ll[C]` | Decayed log-likelihood over the 4 levels: the sufficient statistic for the posterior |
+| `ll[C]` | Decayed log-likelihood over the 8 levels: the sufficient statistic for the posterior |
+| `rating[C]`, `maxB[C]`, `disc` | Open-ended rating per construct and per discipline, and the hardest item done well |
+| `task` | The puzzle context of the open encounter (cleared when a game is loaded) |
 | `n[C]` | Number of evidence pieces per construct |
 | `stats[obs]` | `{ n, g, r }`: totals and the last 12 outcomes as a string, used by feedback |
 | `log` | The last 250 entries `{ s: steps, o: observable, g: 0/1, d: detail }` plus unscored context events |
@@ -157,7 +174,7 @@ For each observable with ≥ 3 outcomes (the recent window if it has ≥ 4):
 ## Validity
 
 The interpretation and use argument for these scores is in
-[whitepaper-assessment.md](whitepaper-assessment.md). A summary can be read in the game: **IS IT VALID?** at any Testing Station.
+[whitepaper-assessment.md](whitepaper-assessment.md). A summary can be read in the game: **IS IT VALID?** at any town library.
 
 ## Construct map
 
@@ -173,7 +190,7 @@ The testing stations are now town LIBRARIES (teacher with ZPD lessons, bookshelv
 
 ## Research ethics (v4, cycle 26)
 
-ETH is the ninth construct. It cuts across all four fields and has four strands:
+ETH is one of the nine constructs (HYP, EXP, EVI, SAMP, REV, STAT, EVO, ETH, GAME). It cuts across all four fields and has four strands:
 
 | Strand | Observable | Where the evidence comes from | b |
 |---|---|---|---|
@@ -181,7 +198,7 @@ ETH is the ninth construct. It cuts across all four fields and has four strands:
 | Credit | `eth_credit` | dilemma: whose data? | -0.2 |
 | Care for creatures (3Rs) | `eth_care` | dilemma: the stress study | 0.2 |
 | Safety and environment | `eth_safety` | dilemmas: the leftover brew; far from home (releasing a species) | 0 |
-| People and society | `eth_society` | dilemmas: the secret buyer (dual use); the sacred grove (consent, pluralism) | 0.8 |
+| People and society | `eth_society` | dilemmas: the secret buyer (dual use); the sacred grove (consent, pluralism); anthropology: asking before you write a life story, the teahouse riddle, a partnership agreed with a community (once per community) | 0.8 |
 | (all) | `diag_ETH` | Library test: one dilemma per test, from a random field | 0 |
 | Honesty with funders | `prop_honest` (now EVI 1 + ETH 0.6) | grant proposals, the journalist | 0 |
 | Credit, honesty (in play) | `eth_credit`, `eth_integrity` | publishing (cycle 27): cite notes taken from papers; report notes that do not fit | as above |

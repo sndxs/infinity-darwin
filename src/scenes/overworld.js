@@ -248,10 +248,10 @@ export class OverworldScene {
       let rate = hab === 'water' ? ENCOUNTER_RATE * (F.swim >= 2 ? 1.2 : 0.8) : ENCOUNTER_RATE;
       rate *= F.attract[hab] || 1;
       if (this.running) rate *= 0.4; // travelling in a hurry: SHIFT through cover meets fewer creatures
-      if ((st.buffs?.smoke || 0) > st.steps) rate = 0; // SMOKE CLOUD
       const M = surpriseMod(st);
       if (M?.rate) rate *= M.rate;
       if (lure) rate = 0.3;
+      if ((st.buffs?.smoke || 0) > st.steps) rate = 0; // SMOKE CLOUD: nothing comes near, lure or not
       if (Math.random() < rate) this.startEncounter(hab, lure, Math.min(0.9, (F.rare || 0) + (M?.rare || 0)));
     }
   }

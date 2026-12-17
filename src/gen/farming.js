@@ -57,8 +57,10 @@ export function stewardKnowledge(st, sp) {
   const done = behs.filter((k) => e?.beh?.[k]?.status === 'done').length;
   const dna = !!e?.dna?.inds?.length;
   const f = farmability(sp);
-  const ready = !f.never && done === behs.length && (dna || !f.farm);
-  return { done, total: behs.length, dna, needDna: f.farm, ready, ...f };
+  // digital life has no DNA: its code is all there is to know
+  const needDna = f.farm && !sp.automaton && branchOf(sp)?.id !== 'automata';
+  const ready = !f.never && done === behs.length && (dna || !needDna);
+  return { done, total: behs.length, dna, needDna, ready, ...f };
 }
 
 export const stewardOf = (st, spId) => (st.farms || []).find((f) => f.sp === spId);
@@ -87,7 +89,8 @@ export function release(st, spId) {
 }
 
 // Farms give part, essence, part, essence...; reserves mostly parts (what
-// animals shed: feathers, scales, old shells) and sometimes an essence.
+// animals shed: feathers, scales, old shells) and sometimes an essence
+// (fossil beds: none, only their minerals).
 const RESERVE_CYCLE = ['part', 'essence', 'part', 'part', 'essence'];
 export const yieldEvery = (kind) => (kind === 'farm' ? FARM_EVERY : RESERVE_EVERY);
 
@@ -101,9 +104,13 @@ export function stepFarms(st) {
     const sp = speciesById(st.seed, f.sp);
     const kind = f.kind === 'farm' ? (f.n % 2 ? 'essence' : 'part') : RESERVE_CYCLE[f.n % RESERVE_CYCLE.length];
     f.n++;
-    st.remnants ||= {};
-    (st.remnants[sp.id] ||= []).push(kind);
-    out.push(`+1 ${remnantName(sp, kind)}`);
+    // an extinct species sheds nothing: a protected fossil bed gives only its
+    // rocks and minerals (and the stipend)
+    if (branchOf(sp)?.id !== 'fossil') {
+      st.remnants ||= {};
+      (st.remnants[sp.id] ||= []).push(kind);
+      out.push(`+1 ${remnantName(sp, kind)}`);
+    }
     out.push(harvest(st, sp, f.n)); // v4: the materials of its own field
     if (f.kind === 'reserve') { st.money = (st.money ?? 0) + STIPEND; out.push(`+${STIPEND} cr`); }
   }

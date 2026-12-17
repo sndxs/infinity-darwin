@@ -12,7 +12,7 @@
 // Inspiration: community-based participatory research (Israel et al. 1998),
 // and the CARE principles for Indigenous data (Carroll et al. 2020).
 import { RNG, hash32 } from '../rng.js';
-import { lifeStory } from './stories.js';
+import { lifeStory, townId, townName } from './stories.js';
 import { speciesById } from '../species.js';
 
 export const MAX_PARTNERS = 3;
@@ -26,10 +26,10 @@ const FAVOURS = [
   ['swab', 'The healer gives you a clean DNA SWAB.'],
 ];
 
-const townKey = (name) => name;
 export const storiesIn = (st, town) => (st.guild?.anth?.heard || []).filter((k) => k.split(':')[0] === town).length;
 export const partnerOf = (st, town) => (st.partners || []).find((p) => p.town === town);
 
+// A town is identified by townId (name@rx,ry): names repeat across the world.
 // Trust with a town: earned by consent and credit, lost by taking without credit.
 export function trustOf(st, town) {
   let t = storiesIn(st, town);
@@ -44,15 +44,16 @@ export function trustOf(st, town) {
 // The towns where you could start a partnership.
 export function candidateTowns(st) {
   const towns = new Set((st.guild?.anth?.heard || []).map((k) => k.split(':')[0]));
-  return [...towns].map((t) => ({ town: t, stories: storiesIn(st, t), partner: !!partnerOf(st, t), trust: trustOf(st, t) }));
+  return [...towns].map((t) => ({ town: t, name: townName(t), stories: storiesIn(st, t), partner: !!partnerOf(st, t), trust: trustOf(st, t) }));
 }
 
 export function startPartnership(st, town, node) {
   if (!st.guild?.anth?.joined) return 'Only an anthropologist can do this.';
-  if (partnerOf(st, town)) return `You already work with the people of ${town}.`;
-  if (storiesIn(st, town) < STORIES_NEEDED) return `People in ${town} barely know you yet: keep ${STORIES_NEEDED} of their stories (with permission) first.`;
+  const name = townName(town);
+  if (partnerOf(st, town)) return `You already work with the people of ${name}.`;
+  if (storiesIn(st, town) < STORIES_NEEDED) return `People in ${name} barely know you yet: keep ${STORIES_NEEDED} of their stories (with permission) first.`;
   if ((st.partners || []).length >= MAX_PARTNERS) return `You can keep at most ${MAX_PARTNERS} partnerships well. End one first.`;
-  (st.partners ||= []).push({ town: townKey(town), rx: node?.rx, ry: node?.ry, at: st.steps || 0, n: 0 });
+  (st.partners ||= []).push({ town, name, rx: node?.rx, ry: node?.ry, at: st.steps || 0, n: 0 });
   return null;
 }
 export function endPartnership(st, town) { st.partners = (st.partners || []).filter((p) => p.town !== town); }
@@ -61,33 +62,34 @@ export function endPartnership(st, town) { st.partners = (st.partners || []).fil
 export function stepCommunities(st, world) {
   const out = [];
   for (const p of st.partners || []) {
+    const nm = p.name || townName(p.town);
     const t = (st.steps || 0) - p.at;
     if (t <= 0 || t % PARTNER_EVERY) continue;
-    if (trustOf(st, p.town) <= 0) { out.push(`${p.town}: nothing (they have not forgotten)`); continue; }
+    if (trustOf(st, p.town) <= 0) { out.push(`${nm}: nothing (they have not forgotten)`); continue; }
     const kind = ['favour', 'item', 'knowledge'][p.n % 3];
-    const r = new RNG(hash32(st.seed, p.n, p.town.length, 4242));
+    const r = new RNG(hash32(st.seed, p.n, String(p.town).length, 4242));
     p.n++;
     if (kind === 'favour') {
       const [k, line] = FAVOURS[r.int(0, FAVOURS.length - 1)];
       st.bag[k] = (st.bag[k] || 0) + (k === 'bait' ? 2 : 1);
       (st.communityNews ||= []).push(line);
-      out.push(`${p.town}: a favour (${k})`);
+      out.push(`${nm}: a favour (${k})`);
     } else if (kind === 'item') {
       const id = CRAFTS[r.int(0, CRAFTS.length - 1)];
       (st.items ||= {})[id] = (st.items[id] || 0) + 1;
-      out.push(`${p.town}: a gift (${id})`);
+      out.push(`${nm}: a gift (${id})`);
     } else {
       const town = world && findTown(world, p);
-      if (!town) { out.push(`${p.town}: a letter`); continue; }
+      if (!town) { out.push(`${nm}: a letter`); continue; }
       let S = null;
       for (let k = 0; k < 6 && !S?.folk; k++) S = lifeStory(world, town, `${p.town}:gift${p.n}:${k}`);
       if (S.folk) {
         const sp = speciesById(st.seed, S.folk.sp);
         st.folk ||= [];
-        if (!st.folk.some((f) => f.family === sp.family && f.key === S.folk.key)) st.folk.push({ ...S.folk, family: sp.family, name: sp.name });
-        (st.communityNews ||= []).push(`A letter from ${S.name} of ${p.town}: "About the ${sp.name}: ${S.folk.text.charAt(0).toLowerCase()}${S.folk.text.slice(1)}."`);
-        out.push(`${p.town}: knowledge (${sp.name})`);
-      } else out.push(`${p.town}: a letter`);
+        if (!st.folk.some((f) => f.sp === S.folk.sp && f.key === S.folk.key)) st.folk.push({ ...S.folk, family: sp.family, name: sp.name });
+        (st.communityNews ||= []).push(`A letter from ${S.name} of ${nm}: "About the ${sp.name}: ${S.folk.text.charAt(0).toLowerCase()}${S.folk.text.slice(1)}."`);
+        out.push(`${nm}: knowledge (${sp.name})`);
+      } else out.push(`${nm}: a letter`);
     }
     if ((st.communityNews || []).length > 6) st.communityNews.shift();
   }
@@ -95,6 +97,6 @@ export function stepCommunities(st, world) {
 }
 
 function findTown(world, p) {
-  if (p.rx != null) { const n = world.node(p.rx, p.ry); if (n?.town?.name === p.town) return n.town; }
+  if (p.rx != null) { const n = world.node(p.rx, p.ry); if (n?.town && (townId(n.town) === p.town || n.town.name === p.town)) return n.town; }
   return null;
 }

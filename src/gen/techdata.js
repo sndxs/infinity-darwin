@@ -305,6 +305,12 @@ export const RECIPES = [
   { id: 'candle', name: 'BEESWAX CANDLE', tags: null, kind: 'goods', fx: 'money', price: 15, desc: 'Burns clean and long. The inn buys it for 15 cr.' },
   { id: 'suture', name: 'STERILE SUTURE', tags: null, kind: 'medicine', heals: 'injury', desc: 'Silk thread to close a wound: heals an injured animal.' },
   { id: 'beebread', name: 'BEE BREAD', tags: null, kind: 'next', as: 'net', desc: 'Creatures smell it from afar: your next encounter is a group of three.' },
+  { id: 'felt', name: 'FELT', tags: null, kind: 'goods', fx: 'money', price: 20, desc: 'Warm, tough cloth. A hatter pays 20 cr.' },
+  { id: 'chitosan', name: 'CHITOSAN DRESSING', tags: null, kind: 'medicine', heals: 'injury', desc: 'Stops bleeding: heals an injured animal.' },
+  { id: 'electroscope', name: 'CHARGED AMBER ROD', tags: null, kind: 'goods', fx: 'money', price: 35, desc: 'Static electricity on demand. A science teacher pays 35 cr.' },
+  { id: 'heatpack', name: 'HEAT PACK', tags: null, kind: 'medicine', cures: 'chill', desc: 'Warms you up: cures a chill.' },
+  { id: 'antacid', name: 'MILK OF MAGNESIA', tags: null, kind: 'goods', fx: 'money', price: 15, desc: 'A remedy for heartburn. A pharmacy pays 15 cr.' },
+  { id: 'paint', name: 'RED OCHRE PAINT', tags: null, kind: 'goods', fx: 'money', price: 20, desc: 'The oldest paint there is. A painter pays 20 cr.' },
   { id: 'coldlight', name: 'COLD LIGHT', tags: null, kind: 'field', as: 'flare', desc: 'Light without heat: for 200 steps, crates and rare plants are marked.' },
 ];
 

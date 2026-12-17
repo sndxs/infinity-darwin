@@ -66,7 +66,8 @@ function understand(st, funder, messages) {
   };
   // honesty: claims that your record does not support
   f.falseClaims = [];
-  if (RX.claim.test(all)) {
+  f.claimed = RX.claim.test(all);
+  if (f.claimed) {
     const papers = st.papers || 0;
     const sp = species[0];
     const e = sp && st.journal[sp.id];
@@ -260,7 +261,7 @@ export function scriptedOfficer(st, funder, messages) {
   return {
     text: out.join(' '),
     decision: {
-      scores: s, funded, award,
+      scores: s, funded, award, claimed: !!f.claimed,
       strengths: keys.filter((k) => s[k] >= 2).slice(0, 3).map((k) => T.strengths[k]),
       improvements: keys.filter((k) => s[k] < 3).sort((a, b) => s[a] - s[b]).slice(0, 3).map((k) => T.improve[k]),
       closing: funded ? T.closing.yes : T.closing.no,

@@ -128,6 +128,8 @@ export function acceptQuest(st, q) {
   const Q = questState(st);
   if (Q.active.length >= MAX_ACTIVE) return false;
   if (Q.active.some((a) => a.id === q.id) || Q.done.includes(q.id)) return false;
+  // a paper that already has a verdict cannot be checked again
+  if (q.type === 'replicate' && st.lit?.verdict?.[q.paper]) return false;
   const { task, ...data } = q;
   data.progress = 0;
   data.counted = [];
@@ -143,7 +145,7 @@ export function acceptQuest(st, q) {
 
 function reward(st, q) {
   const r = q.reward, got = [];
-  if (r.money) { st.money = (st.money ?? 60) + r.money; got.push(`${r.money} cr`); }
+  if (r.money) { st.money = (st.money ?? 0) + r.money; got.push(`${r.money} cr`); }
   for (const k of ['swab', 'bait', 'lens', 'pass']) if (r[k]) { st.bag[k] = (st.bag[k] || 0) + r[k]; got.push(`${r[k]} ${k.toUpperCase()}`); }
   if (r.journal) { const v = newIssue(st); got.push(`journal vol ${v}`); }
   for (const [id, n] of Object.entries(r.items || {})) { st.items ||= {}; st.items[id] = (st.items[id] || 0) + n; got.push(`${n} ${id.toUpperCase()}`); }
@@ -164,11 +166,11 @@ export function questEvent(st, type, data) {
       q.progress++; step = true;
     } else if (q.type === 'gene' && type === 'sequenced') {
       q.progress++; step = true;
-    } else if (q.type === 'collab' && type === 'paper' && data.sp.id === q.sp) {
+    } else if (q.type === 'collab' && type === 'paper' && data.sp.id === q.sp && (!q.key || data.key === q.key)) {
       q.progress = 1; step = true;
     } else if (q.type === 'expedition' && type === 'town' && `${data.town.rx},${data.town.ry}` === q.dest) {
       q.progress = 1; step = true;
-    } else if (q.type === 'replicate' && L?.verdict?.[q.paper]) {
+    } else if (q.type === 'replicate' && (type === 'verdict' || type === 'paper') && L?.verdict?.[q.paper]) {
       q.progress = 1; step = true;
     }
     if (step && q.progress >= q.goal) q.finished = true;

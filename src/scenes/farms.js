@@ -5,7 +5,7 @@ import { ListScene, wrapTo } from './biotech.js';
 import { audio } from '../audio.js';
 import { logEvent } from '../ecd/model.js';
 import { saveGame } from '../save.js';
-import { speciesById } from '../species.js';
+import { speciesById, branchOf } from '../species.js';
 import { remnantName } from '../remnants.js';
 import { stewardKnowledge, stewardOf, establish, release, kindName, countKind, nextYield, yieldEvery,
   MAX_FARMS, MAX_RESERVES, FARM_COST, STIPEND } from '../gen/farming.js';
@@ -51,7 +51,7 @@ export function openFarms(game) {
         y = wrapTo(ui, k.reason, y + 1, 4.5);
         y += 2;
         if (on) {
-          const kinds = on.kind === 'farm' ? `${remnantName(sp, 'part')} and ${remnantName(sp, 'essence')}` : `mostly ${remnantName(sp, 'part')}, +${STIPEND} cr`;
+          const kinds = on.kind === 'farm' ? `${remnantName(sp, 'part')} or ${remnantName(sp, 'essence')}, in turn` : branchOf(sp)?.id === 'fossil' ? `minerals, +${STIPEND} cr` : `mostly ${remnantName(sp, 'part')}, +${STIPEND} cr`;
           y = wrapTo(ui, `Your ${kindName(sp, on.kind).toLowerCase()} gives ${kinds} every ${yieldEvery(on.kind)} steps.`, y, 4.5, BLUE);
           wrapTo(ui, `Given so far: ${on.n}. A: release`, y + 1, 4.5, MUTED);
           return;

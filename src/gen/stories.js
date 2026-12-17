@@ -55,6 +55,10 @@ const VIEW = [
 
 const NEAR = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
+// Towns are told apart by place, not name (names repeat across the world).
+export const townId = (town) => `${town.name}@${town.rx},${town.ry}`;
+export const townName = (id) => String(id).split('@')[0];
+
 // The story of one person: pages, and maybe a piece of local knowledge.
 export function lifeStory(world, town, key) {
   let h = 2166136261;
@@ -82,7 +86,7 @@ export function lifeStory(world, town, key) {
     if (r.next() < 0.3) {
       for (let i = 0; i < 20; i++) { const c = B.makeRule(new RNG(r.int(1, 1e9)), sp, sp.tier); if (B.sig(c) !== B.sig(truth)) { rule = c; right = false; break; } }
     }
-    folk = { sp: sp.id, key: k, rule, right, who: name, town: town.name, text: B.ruleText(sp, rule) };
+    folk = { sp: sp.id, key: k, rule, right, who: name, town: town.name, tid: townId(town), text: B.ruleText(sp, rule) };
     pages.push(`"The ${sp.name}? ${r.pick(['My grandmother taught me', 'Every child here knows', 'The old fishers say', 'I learned it the hard way'])}: ${B.ruleText(sp, rule).charAt(0).toLowerCase()}${B.ruleText(sp, rule).slice(1)}."`);
   }
   pages.push(`"${r.pick(VIEW)}"`);

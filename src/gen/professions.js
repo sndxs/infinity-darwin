@@ -1,4 +1,4 @@
-// SECRET PROFESSIONS (v4). Six fields that do not come right away. Each one
+// SECRET PROFESSIONS (v4). Nine fields that do not come right away. Each one
 // hides behind an ordinary-looking business in SOME towns (a garden shop, a
 // stonemason, a boathouse, an animal shelter, an inn, a bakery). The owner is
 // a retired scientist. A player who NOTICES the odd detail in the shop, talks
@@ -15,6 +15,7 @@
 // values, identity), so each initiation asks for a practice, a piece of
 // reasoning AND a professional value.
 import { RNG, hash32 } from '../rng.js';
+import { CAPITAL } from '../config.js';
 
 export const PROF_IDS = ['ento', 'geo', 'marine', 'vet', 'doctor', 'micro', 'bot', 'anth', 'cs'];
 
@@ -51,7 +52,7 @@ export const PROFS = {
     clueText: 'On the shelf, a stone split in two. Inside: a spiral sea shell, turned to stone. A label: "From the TOP of the quarry, 300 m above the sea".',
     ability: 'Every rock on the map can be studied: face a rock and press A. Sedimentary rock may hold FOSSILS.',
     service: null,
-    quiz: {
+    quiz: { obs: 'hyp_consistent', // what the riddle is evidence of (null: logged only)
       q: ['The mason taps the stone.', '"A sea shell, inside a rock, on top of a hill. How did it get there?"'],
       options: ['OLD SEA MUD, LIFTED', 'A BIRD DROPPED IT', 'ROCKS GROW SHELLS'], right: 0,
       yes: '"Yes! Mud settled on an old sea floor, layer on layer, became rock, and was pushed up into hills. Every rock tells a story."',
@@ -93,9 +94,9 @@ export const PROFS = {
     gift: 'swab', giftLine: 'Take a swab. If you find a sick creature out there, a sample helps.',
     clue: 'BED',
     clueText: 'In a basket, a young creature coughs, sneezes and sleeps all day. Its water bowl is untouched.',
-    ability: 'At the shelter, the WARD: sick creatures arrive and you study the PARASITES and germs that live in them.',
+    ability: 'At the shelter, the WARD: sick creatures arrive and you study the PARASITES that live in them.',
     service: 'WARD',
-    quiz: {
+    quiz: { obs: 'diagnose', // what the riddle is evidence of (null: logged only)
       q: ['"Coughing, sneezing, and it just sleeps. What do you think it has?"'],
       options: ['FLU', 'AN INJURY', 'PARASITES'], right: 0,
       yes: '"That is what I think too: the signs fit flu, and nothing else fits all three. Now, can you help creatures out there?"',
@@ -120,7 +121,7 @@ export const PROFS = {
     clueText: 'The guest book lies open. Next to three names someone has written "fever" in neat red ink. Below: "East well? Ask."',
     ability: 'At the inn, the CLINIC: when people fall ill, you track down the HUMAN PATHOGEN like a detective.',
     service: 'CLINIC',
-    quiz: {
+    quiz: { obs: 'sur_cause', // what the riddle is evidence of (null: logged only)
       q: ['"Three guests had fever. All three drank from the EAST well. Five healthy guests drank from the WEST well. Everyone ate my soup."', '"What would you look at first?"'],
       options: ['THE EAST WELL', 'THE SOUP', 'BAD LUCK'], right: 0,
       yes: '"Right: the soup was the same for the sick and the healthy, so it cannot explain the difference. The well can. That is how John Snow stopped cholera in London."',
@@ -166,7 +167,7 @@ PROFS.bot = {
   clueText: 'A thick book of pressed plants. Each one has a date, a place and a Latin name in tiny writing. The last page is blank and labelled: "Yours?"',
   ability: 'Rare plants hide among ordinary ones: face flowers, ferns, cacti or scrub and press A to search for RARE FLORA.',
   service: null,
-  quiz: {
+  quiz: { obs: 'hyp_consistent', // what the riddle is evidence of (null: logged only)
     q: ['"Two seedlings. One by the window, never watered. One watered every day, in the dark cupboard. Both are tiny."', '"Which needs what?"'],
     options: ['EACH LACKS ONE THING', 'THE WINDOW ONE IS FINE', 'PLANTS NEED NOTHING'], right: 0,
     yes: '"Yes. One has light but no water, the other water but no light. A plant can only grow as far as its scarcest need allows."',
@@ -190,9 +191,9 @@ PROFS.cs = {
   clue: 'WORKBENCH',
   // the clue speaks to YOU, by name (see guild.js)
   clueText: (name) => ['An old computer on the workbench, half taken apart. The screen is dark.', 'Then a cursor blinks. Letters appear, one by one, as if someone were typing:', `"${name.toUpperCase()}. You have spent all this time finding the rules of this world."`, '"Did you ever wonder who WROTE them?"', 'The screen goes dark again.'],
-  ability: 'You can SEE THE CODE: press C anywhere to see the world as the numbers it is made of (A reads a tile). The TERMINAL at your base opens the real source code of the game. DIGITAL LIFE lives in the code: walk with code vision on to meet it. At level 3 you can WRITE SCRIPTS that run your experiments (BAG > SCRIPT in an encounter).',
+  ability: 'You can SEE THE CODE: press C out in the world to see it as the numbers it is made of (A reads a tile). The TERMINAL at your base opens the real source code of the game. DIGITAL LIFE lives in the code: walk with code vision on to meet it. At level 3 you can WRITE SCRIPTS that run your experiments (BAG > SCRIPT in an encounter).',
   service: 'TERMINAL', service2: 'SCRIPTS',
-  quiz: {
+  quiz: { obs: null, // what the riddle is evidence of (null: logged only)
     q: ['The repair keeper does not look up from a broken radio.', '"A little robot faces north and runs this program: REPEAT 3 TIMES: step forward, turn right."', '"Where does it stop?"'],
     options: ['BACK AT THE START', 'ONE STEP RIGHT OF IT', 'THREE STEPS AHEAD'], right: 1,
     yes: '"North, east, south: three sides of a square. It ends one step to the right of where it began, facing west." Now they look up. "You read programs. Good."',
@@ -215,9 +216,9 @@ PROFS.anth = {
   gift: null, giftLine: '',
   clue: 'SHELF',
   clueText: 'A shelf of worn notebooks, one for each town. Inside, pages and pages of people\'s stories in a careful hand. Each one ends: "Read back to the teller. Approved."',
-  ability: 'People open up to you: talk to anyone and they tell you their STORY. Ask before you write it down. Their knowledge of the creatures can become one of your ideas in the field.',
+  ability: 'People open up to you: townsfolk and people in their homes tell you their STORY (once each). Ask before you write it down. Their knowledge of the creatures can become one of your ideas in the field.',
   service: 'STORIES', service2: 'SURVEY',
-  quiz: {
+  quiz: { obs: 'eth_society', // what the riddle is evidence of (null: logged only)
     q: ['"I read every story back to the person who told it before I keep it."', '"Why do you think I do that?"'],
     options: ['SO THEY AGREE', 'TO PRACTISE READING', 'IT IS JUST POLITE'], right: 0,
     yes: '"Yes. It is THEIR story. They decide what is true and what may be kept. That is consent."',
@@ -266,6 +267,7 @@ export const memberships = (st) => PROF_IDS.filter((id) => isMember(st, id));
 // Which towns hide a guild: half of the towns (never the first one), one each.
 export function guildFor(seed, node) {
   if (node.rx === 0 && node.ry === 0) return null;
+  if (node.rx === CAPITAL.rx && node.ry === CAPITAL.ry) return null; // the capital keeps its Darwin Tower motto
   const r = new RNG(hash32(seed, node.rx, node.ry, 4242));
   if (r.next() >= 0.5) return null;
   return PROF_IDS[r.int(0, PROF_IDS.length - 1)];

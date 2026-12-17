@@ -61,7 +61,13 @@ export const GENETICS = {
     return null;
   },
   outcome: cross,
-  vary: (o) => o.split('-').reverse().join('-'), // a rare chick colour mix-up
+  // a rare chick colour mix-up (a symmetric brood loses one middle chick to a side)
+  vary: (o) => {
+    const r = o.split('-').reverse().join('-');
+    if (r !== o) return r;
+    const [a, b, c] = o.split('-').map(Number);
+    return (b > 0 ? [a + 1, b - 1, c] : [a - 1, b + 1, c]).join('-');
+  },
   sig: (rule) => INPUTS.map((i) => cross(rule, i)).join(','),
   inputs: () => INPUTS,
   randomInput: (r) => ({ m: r.int(0, 2), f: r.int(0, 2) }),
@@ -71,8 +77,10 @@ export const GENETICS = {
     { label: 'FATHER', get: (i) => LINES[i.f], step: (i, d = 1) => { i.f = (i.f + d + 30) % 3; } },
   ],
   ruleText(sp, rule) {
-    if (rule.k === 'blend') return 'Chicks are a BLEND of their parents\' looks';
-    if (rule.k === 'mother') return 'Chicks look like their mother';
+    // the base says how a MIXED parent looks: without it, different rules read the same
+    const mixed = { domD: 'dark', domP: 'pale', incomplete: 'medium' }[rule.base] || 'medium';
+    if (rule.k === 'blend') return `Chicks are a BLEND of their parents' looks (a MIXED parent looks ${mixed})`;
+    if (rule.k === 'mother') return `Chicks look like their mother (a MIXED mother looks ${mixed})`;
     if (rule.k === 'domD') return 'Dark wins: one dark copy is enough (a mixed bird is dark)';
     if (rule.k === 'domP') return 'Pale wins: a chick is dark only with two dark copies';
     return 'Neither wins: one dark copy gives a medium chick';

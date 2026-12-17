@@ -4,12 +4,15 @@ import { boardQuests, acceptQuest, questState, taskText, abandonQuest, MAX_ACTIV
 import { audio } from '../audio.js';
 import { INK, MUTED } from '../ui.js';
 
-const rewardText = (r) => Object.entries(r).map(([k, v]) => (k === 'money' ? `${v} cr` : k === 'journal' ? 'a journal issue' : `${v} ${k}`)).join(', ');
+const rewardText = (r) => Object.entries(r).map(([k, v]) => (k === 'money' ? `${v} cr`
+  : k === 'journal' ? 'a journal issue'
+  : k === 'items' ? Object.entries(v).map(([id, n]) => `${n} ${id}`).join(', ')
+  : `${v} ${k}`)).join(', ');
 
 export function openBoard(game, town) {
   const st = game.state;
   const Q = questState(st);
-  const list = boardQuests(game.world, town, st.steps).filter((q) => !Q.done.includes(q.id));
+  const list = boardQuests(game.world, town, st.steps).filter((q) => !Q.done.includes(q.id) && !(q.type === 'replicate' && st.lit?.verdict?.[q.paper] && !Q.active.some((a) => a.id === q.id)));
   if (!list.length) { game.say('The notice board is empty. Come back later: new adventures are posted as time passes.'); return; }
   const pick = (cursor = 0) => game.push(new ChoiceScene(game, {
     x: 4, y: 4, w: 168, size: 6, lineH: 11, cursor,

@@ -4,8 +4,9 @@
 // a genetic variant, how much evidence peer review asks for) are built at a
 // DIFFICULTY d on the old generation scale (0 = first outpost, 5+ = variants,
 // no upper limit). The difficulty is not taken from the distance travelled:
-// it is chosen when the player first meets the species, to sit in the player's
-// flow zone in that discipline: not so easy that it bores, not so hard that it
+// it is chosen the first time the game needs the species' rule (meeting it,
+// or hearing or reading about it: a story, a journal paper), to sit in the
+// player's flow zone in that discipline: not so easy that it bores, not so hard that it
 // frustrates. Once chosen it is fixed, so the science of the world stays
 // consistent (literature, replications, other researchers' claims).
 //
@@ -51,7 +52,9 @@ export function flowSkill(st, disc) {
 
 // Bind a game state: from now on species difficulties come from it. Species
 // already studied in an older save keep the difficulty they were built with.
+export let flowEpoch = 0; // changes when another game state is bound (caches key on it)
 export function bindFlow(st, speciesById) {
+  if (bound !== st) flowEpoch++;
   bound = st;
   const f = flow(st);
   if (!f.migrated && speciesById) {

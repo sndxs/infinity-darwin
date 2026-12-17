@@ -245,7 +245,9 @@ export class GrantChatScene {
     evidence(st, 'prop_method', d.scores.method >= 2, f.name);
     evidence(st, 'prop_sample', d.scores.sample >= 2, f.name);
     evidence(st, 'prop_fit', d.scores.fit >= 2 && d.scores.feasibility >= 2, f.name);
-    evidence(st, 'prop_honest', d.scores.evidence >= 2, f.name);
+    // honesty is only evidence when you claimed something that could be checked
+    // (saying nothing is not honesty); an outside officer gives no flag: it decides
+    if (d.claimed !== false) evidence(st, 'prop_honest', d.scores.evidence >= 2, f.name);
     logEvent(st, `Grant interview with ${f.name}: ${total}/18 ${got ? 'FUNDED' : 'declined'}`);
     audio.sfx(got ? 'fanfare' : 'no');
     saveGame(st);

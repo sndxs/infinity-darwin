@@ -1,5 +1,6 @@
 // The Learning Paths page, built from the game's assessment model.
-import { CONSTRUCTS, LEVELS, THETA, OBSERVABLES, summary, ensureEcd } from './ecd/model.js';
+import { CONSTRUCTS, LEVELS, THETA, OBSERVABLES, summary, ensureEcd, CORE } from './ecd/model.js';
+import { taskShift, D_MAX } from './ecd/flow.js';
 import { PATHS, BANDS, VARIABLE } from './ecd/paths.js';
 import { variantFreq } from './noise.js';
 import { loadGame } from './save.js';
@@ -27,7 +28,12 @@ function evidenceFor(cid) {
       const lv = [1, 2, 3].map((l) => OBSERVABLES[`${base}@${l}`].b);
       out.push({ id: base, o, w, kind: 'challenge', b: lv[1], levels: lv });
     } else if (VARIABLE[id]) out.push({ id, o, w, kind: 'variable', b: VARIABLE[id].from, v: VARIABLE[id] });
-    else out.push({ id, o, w, kind: o.diag ? 'test' : o.oneSided ? 'achievement' : 'field', b: o.b });
+    else {
+      // core field evidence gets harder with the puzzle's difficulty (ecd/model.js
+      // evidence(): the task shift), up to the hardest puzzle
+      const core = !o.diag && !o.oneSided && Object.entries(o.c).some(([k, x]) => CORE.includes(k) && x >= 0.5);
+      out.push({ id, o, w, kind: o.diag ? 'test' : o.oneSided ? 'achievement' : 'field', b: o.b, top: core ? o.b + taskShift(D_MAX) : o.b });
+    }
   }
   return out.sort((a, b) => a.b - b.b);
 }
@@ -37,7 +43,7 @@ function evidenceFor(cid) {
 function ceiling(ev) {
   const counts = ev.filter((e) => e.w >= 0.5 && e.kind !== 'achievement');
   if (counts.some((e) => e.kind === 'variable')) return { open: true, level: NL - 1 };
-  const maxB = Math.max(...counts.map((e) => (e.levels ? Math.max(...e.levels) : e.b)));
+  const maxB = Math.max(...counts.map((e) => (e.levels ? Math.max(...e.levels) : e.top ?? e.b)));
   const level = Math.max(3, THETA.findLastIndex((t) => t <= maxB + 1));
   return { open: false, level, maxB };
 }

@@ -268,17 +268,23 @@ const VOWELS = 'aeiouy';
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 const rootCache = new Map();
-// Each family gets its own root: a later family that would repeat an earlier
-// family's root (of the same kind) draws again.
+// Each family gets its own root. Names drop the root's last vowel before a
+// vowel ending, so roots are compared by their STEM (without that vowel):
+// two families with the same stem could share a name. There are fewer
+// two-syllable stems than families, so a family that cannot find a free one
+// takes a third syllable.
+const stemOf = (root) => (VOWELS.includes(root[root.length - 1]) ? root.slice(0, -1) : root);
 function familyRoot(seed, family) {
   const key = `${seed}:${family}`;
   if (rootCache.has(key)) return rootCache.get(key);
   const first = family >= BRANCH_BASE ? BRANCH_BASE : family >= PLANT_BASE ? PLANT_BASE : 0;
   const taken = new Set();
-  for (let f = first; f < family; f++) taken.add(familyRoot(seed, f));
+  for (let f = first; f < family; f++) { const t = familyRoot(seed, f); taken.add(stemOf(t)); taken.add(t); }
   const r = new RNG(hash32(seed, family, 303));
+  const free = (x) => !taken.has(stemOf(x)) && !taken.has(x);
   let root = r.pick(ROOT_A) + r.pick(ROOT_B);
-  for (let i = 0; i < 50 && taken.has(root); i++) root = r.pick(ROOT_A) + r.pick(ROOT_B);
+  for (let i = 0; i < 50 && !free(root); i++) root = r.pick(ROOT_A) + r.pick(ROOT_B);
+  for (let i = 0; i < 400 && !free(root); i++) root = r.pick(ROOT_A) + r.pick(ROOT_B) + r.pick(ROOT_B);
   rootCache.set(key, root);
   return root;
 }
@@ -311,7 +317,7 @@ export const PLANT_BASE = 1000;
 export const PLANT_FAMILIES_PER_DISC = 4;
 
 // ---------------------------------------------------------------- hidden branches
-// v4 (secret professions): six branches of the tree of life that only a guild
+// v4 (secret professions): nine branches of the tree of life that only a guild
 // member can meet. Families start at BRANCH_BASE, BRANCH_STRIDE per branch
 // (discipline = family % 4, as everywhere).
 export const BRANCH_BASE = 3000, BRANCH_STRIDE = 32, BRANCH_FAMILIES = 8;
@@ -325,7 +331,7 @@ export const BRANCHES = [
   { id: 'flora', name: 'RARE FLORA', prof: 'bot', habitat: 'meadow', puzzles: ['grow', 'hunt'], ends: ['orchid', 'wort', 'lily', 'sundew', 'fern'], plant: true },
   // Humans are animals too: one living species, Homo sapiens, on its own twig of the primates.
   { id: 'automata', name: 'DIGITAL LIFE', prof: 'cs', habitat: 'code', puzzles: ['cell'], ends: ['bit', 'glider', 'byte', 'loop', 'ant', 'pixel'], automaton: true },
-  { id: 'human', name: 'HUMANS', prof: 'anth', habitat: 'town', puzzles: ['milk'], ends: ['an'], fixed: 'Human' },
+  { id: 'human', name: 'HUMANS', prof: 'anth', habitat: 'town', puzzles: ['milk'], ends: ['an'], fixed: 'Human', sci: 'Homo sapiens' },
 ];
 export const branchIndex = (family) => (family >= BRANCH_BASE ? Math.floor((family - BRANCH_BASE) / BRANCH_STRIDE) : -1);
 export const branchOf = (sp) => BRANCHES[branchIndex(sp.family)] || null;
@@ -424,7 +430,7 @@ export function getSpecies(seed, family, tier) {
     ...(BRANCHES[branchIndex(family)]?.fixed ? { human: true } : {}),
     ...(BRANCHES[branchIndex(family)]?.automaton ? { automaton: true } : {}),
     name: family >= BRANCH_BASE ? branchName(seed, family, tier) : plant ? plantName(seed, family, tier) : commonName(seed, family, tier),
-    sci: `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
+    sci: BRANCHES[branchIndex(family)]?.sci || `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
     genome: g,
     rule: makeRule(new RNG(hash32(seed, family, tier, 404)), disc, tier),
     color: `hsl(${g.hue},${g.sat}%,${g.lit}%)`,

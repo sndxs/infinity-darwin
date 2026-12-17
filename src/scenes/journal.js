@@ -5,6 +5,7 @@ import { behaviourFor, INDIVIDUALS_NEEDED, evidenceNeeded, ruleOf, speciesBehavi
 import { geneticsOf, chromosomeCount, ploidyName, similarity, diversityOf, BASES_4, BASES_6 } from '../genetics.js';
 import { specimenSprite, silhouette } from '../sprites.js';
 import { discSummary } from '../ecd/model.js';
+import { evidenceGoal } from '../noise.js';
 import { MUTED, INK } from '../ui.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 
@@ -116,7 +117,7 @@ export class JournalScene {
       ui.text(where, 168, 60, { size: 5, align: 'right', color: hab ? '#2a6e9a' : MUTED });
     }
     const degree = discSummary(st, sp.disc).level;
-    const need = evidenceNeeded(sp, degree);
+    const { need, inds: indsNeed } = evidenceGoal(sp, evidenceNeeded(sp, degree), INDIVIDUALS_NEEDED);
     let y = 68;
     for (const key of speciesBehaviours(sp)) {
       const B = behaviourFor(sp, key), rec = e.beh?.[key];
@@ -128,7 +129,7 @@ export class JournalScene {
         color = GREEN; text = B.ruleText(sp, ruleOf(sp, key));
       }
       else if (rec.status === 'claim') { status = 'AWAITING PEER REVIEW'; color = '#3d7fd6'; text = B.ruleText(sp, rec.hyp); }
-      else if (rec.hyp) { status = `HYPOTHESIS ${Math.min(rec.conf, need)}/${need} · inds ${rec.inds.length}/${INDIVIDUALS_NEEDED}`; color = INK; text = B.ruleText(sp, rec.hyp); }
+      else if (rec.hyp) { status = `HYPOTHESIS ${Math.min(rec.conf, need)}/${need} · inds ${rec.inds.length}/${indsNeed}`; color = INK; text = B.ruleText(sp, rec.hyp); }
       else { status = `${rec.obs.length} observations`; text = 'No hypothesis yet.'; }
       ui.text(status === '???' ? '???' : B.label(sp), 8, y, { size: 6 });
       if (status !== '???') ui.text(status, 168, y + 1, { size: 5, align: 'right', color });

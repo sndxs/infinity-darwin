@@ -49,6 +49,7 @@ solo del modelo ECD.
 | 30 | Lavoisier 1789 (conservación de la masa); idea del usuario | **Granjas temáticas y química real**: cada familia da 2 materiales de su campo (elementos de química, componentes de física, patrones de matemática, materiales biológicos, y de los gremios miel, seda, minerales, luciferina, gérmenes debilitados, microbios). En el BANCO del laboratorio se combinan en compuestos reales (H2O, NaCl, NH3, CuSO4...), luego en reacciones más avanzadas (neutralización, fotosíntesis, fermentación, fundición de minerales) y en objetos con sus propiedades reales (pila de Volta, telescopio, vacuna, penicilina, jabón...). La primera vez hay que balancear la ecuación (registrado, sin puntaje). | `materials.js`, `farming.js`, `biotech.js`, `techdata.js`, `menu.js`, `medicine.js`, `catalogue.js` |
 | 31 | Liebig 1840 (ley del mínimo); Berkes 1999 (saber ecológico tradicional); Durham 1991 y Tishkoff 2007 (coevolución gen-cultura: la lactasa); Israel 1998 (investigación participativa); Carroll 2020 (principios CARE); ideas del usuario | **Gremios de botánica y antropología, y los humanos en el árbol de la vida.** Botánica: flora rara escondida en flores, helechos y cactus, con un puzzle sobre el recurso más escaso. Antropología: la gente te cuenta su historia de vida (con consentimiento); su saber sobre las criaturas se vuelve una hipótesis "[told by …]" y al publicar se pide darle crédito. HUMANOS (Homo sapiens) es una rama del árbol, con un puzzle de quién digiere la leche de adulto. A las personas nunca se las cría: lo que se cuida son **alianzas con comunidades**, que dan favores, regalos y saber local según la confianza. | `guilds.js`, `stories.js`, `community.js`, `guild.js`, `species.js`, `professions.js`, `interiors.js`, `encounter.js`, `menu.js`, `farming.js`, `sprites.js`, `remnants.js`, `overworld.js`, `interior.js`, `guilds.html` |
 | 32 | Wolfram 1983 (autómatas celulares); Cook 2004 (regla 110 universal); Papert 1980 (programar para pensar); Wing 2006 (pensamiento computacional); divulgación responsable de fallas (ISO/IEC 29147); idea del usuario | **Gremio de computación, "ver el código".** La iniciación es un homenaje propio a la de Neo: una pantalla que te llama por tu nombre, un glitch (el mundo repite algo dos veces) y la elección entre la pastilla azul y la roja. Después, con la tecla C, el mapa se ve como los números de los que está hecho; la TERMINAL abre el código fuente real del juego; LEER SU CÓDIGO muestra la función del puzzle sin revelar la regla oculta. La VIDA DIGITAL (autómatas celulares) vive en el código. Desde el nivel 3 se escriben SCRIPTS en JavaScript que hacen experimentos dentro de un encuentro. | `code.js` (nuevo), `guild.js`, `guilds.js`, `professions.js`, `interiors.js`, `species.js`, `sprites.js`, `encounter.js`, `overworld.js`, `input.js`, `farming.js`, `materials.js`, `guilds.html` |
+| 33 | Revisión lógica del código desde cero (4 revisores); Wald 1945 (pruebas secuenciales) para el conteo de fallos | **Corrección de ~45 inconsistencias lógicas** (informe en `docs/revision-logica.md`): el microbiólogo vuelve a nadar; los logros que solo pueden salir bien ya no suben niveles; las variantes se cuentan por individuo (la hipótesis correcta se refutaba 11–14 %, ahora 1–2 %; las falsas caen más); MILK y CELL ya no dan resultados imposibles; misión de replicar, scripts, honestidad en fondos, ADN de ramas, mascotas, pueblos por coordenadas, saber local por especie, acertijos con su propia habilidad, nombres de especie sin repetir, Homo sapiens, materiales con uso, textos y ECD.md al día | `noise.js`, `encounter.js`, `guild.js`, `menu.js`, `model.js`, `community.js`, `stories.js`, `quests.js`, `code.js`, `species.js`, `materials.js`, `techdata.js`, `farming.js`, `pet.js`, `officer.js`, `grants.js`, `journal.js`, `tree.js`, `atlas.js`, `pathspage.js`, `flow.js`, `save.js`, `ECD.md` |
 
 ---
 
@@ -1214,3 +1215,42 @@ calcula la fila siguiente a partir de tres celdas. Se puede mantener en una
 - El editor se ve bien.
 - El autopiloto corrió sin fricción.
 
+
+
+## Ciclo 33. Revisión lógica desde cero
+
+Cuatro revisores independientes leyeron el código entero, cada uno en un área: el ciclo científico,
+la economía, el mundo y los gremios, y la evaluación con las partidas guardadas. El informe completo
+está en [revision-logica.md](revision-logica.md). En este ciclo se corrigió todo lo que encontraron.
+
+**Lo más importante:**
+- **Fallos por individuo.** Una variante es un individuo, no una nota. Antes cada nota contaba como
+  un ensayo independiente, y repetir una prueba con el mismo animal variante acumulaba fallos. Ahora
+  cuenta cuántos individuos fueron contra la idea, entre los individuos probados. Repetir con el
+  mismo individuo no suma, y un individuo típico por ADN que falla refuta.
+  - Simulación con la regla verdadera: antes se refutaba el 11–14 % de las veces, ahora el 1–2 %.
+  - Las ideas falsas caen más que antes: el 52 % frente al 30 %, con variantes al 20 %.
+- **Logros que no puntúan.** Trece observables que solo pueden salir bien (muestrear de nuevo, el
+  hábitat, replicar, leer, explorar...) ahora son "logros": se registran, pero no mueven el nivel.
+  Antes, 40 muestreos daban "Doctor".
+- **El microbiólogo vuelve a nadar.** Frente al agua se elige entre MUESTRA, NADAR o QUEDARSE.
+- **Pueblos por lugar.** Las historias, la confianza y las alianzas usan "nombre@coordenadas",
+  porque los nombres de pueblo se repiten.
+- **Saber local por especie.** El saber de los pueblos se asocia a la especie exacta, no a la familia.
+- **Nombres de especie únicos.** Antes había 153 choques en la semilla 12345, ahora 0. Algunas
+  especies de partidas antiguas cambian de nombre.
+
+**Pruebas realizadas:**
+- Todos los módulos cargan, y las páginas del atlas y de las progresiones no dan errores.
+- Pruebas directas de cada arreglo:
+  - nado y muestra;
+  - variantes de MILK, CELL, genética y equilibrio;
+  - los logros no mueven el nivel;
+  - mascotas;
+  - misión de replicar;
+  - fallos repetidos;
+  - TEST con pruebas gratis;
+  - los scripts no puntúan y avisan de la refutación;
+  - historias una vez por persona;
+  - ADN de insecto secuenciado solo en su gremio.
+- El autopiloto con la semilla 5252 jugó sin fricción.

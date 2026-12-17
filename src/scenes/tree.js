@@ -27,12 +27,12 @@ export class TreeScene {
     for (const id of Object.keys(st.journal || {})) {
       const sp = speciesById(st.seed, id);
       if (!sp) continue;
-      if (!fams.has(sp.family)) fams.set(sp.family, { family: sp.family, disc: sp.disc, plant: isPlantFamily(sp.family), branch: branchOf(sp)?.name || null, seen: [] });
+      if (!fams.has(sp.family)) fams.set(sp.family, { family: sp.family, disc: sp.disc, plant: isPlantFamily(sp.family), branch: branchOf(sp)?.name || null, fixed: !!branchOf(sp)?.fixed, seen: [] });
       fams.get(sp.family).seen.push(sp.tier);
     }
     const order = (f) => (f.branch ? 100 + f.family : DISCIPLINES.indexOf(f.disc) * 10 + (f.plant ? 5 : 0));
     this.rows = [...fams.values()].sort((a, b) => order(a) - order(b) || a.family - b.family);
-    for (const r of this.rows) { r.seen.sort((a, b) => a - b); r.max = r.seen[r.seen.length - 1]; }
+    for (const r of this.rows) { r.seen.sort((a, b) => a - b); r.max = r.seen[r.seen.length - 1]; r.last = r.fixed ? r.max : r.max + 1; } // one species (humans): no later generation
     this.maxTier = Math.max(0, ...this.rows.map((r) => r.max));
     const seqd = (f, t) => !!st.journal[getSpecies(st.seed, f, t).id]?.dna?.inds?.length;
     this.seqd = seqd;
@@ -48,8 +48,8 @@ export class TreeScene {
     if (inp.pressed('down')) this.row = (this.row + 1) % n;
     const r = this.rows[this.row];
     if (inp.pressed('left')) this.tier = Math.max(0, this.tier - 1);
-    if (inp.pressed('right')) this.tier = Math.min(r.max + 1, this.tier + 1);
-    this.tier = Math.min(this.tier, r.max + 1);
+    if (inp.pressed('right')) this.tier = Math.min(r.last, this.tier + 1);
+    this.tier = Math.min(this.tier, r.last);
     if (this.row < this.top) this.top = this.row;
     if (this.row >= this.top + ROWS) this.top = this.row - ROWS + 1;
     if (this.tier < this.left) this.left = this.tier;

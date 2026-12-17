@@ -61,8 +61,10 @@ export function toolUsed(st, tool) {
 }
 
 // Technology with a beacon takes you back to the last field station you used.
-function returnToStation(game) {
+// (a COMPASS is used up instead: it does not touch the beacon's recharge)
+function returnToStation(game, compass = false) {
   const st = game.state, ow = game.scenes.find((s) => s.teleport);
+  if (compass) { game.say('You follow the compass needle back to the field station.', () => game.fade(() => ow.teleport(st.lastStation.x, st.lastStation.y))); return; }
   if ((st.steps || 0) - (st.beaconAt ?? -999) < 200) { game.say(`Your beacon is recharging: ${200 - ((st.steps || 0) - st.beaconAt)} more steps.`); return; }
   st.beaconAt = st.steps || 0;
   game.say('Your beacon hums... and carries you back to the field station.', () => game.fade(() => ow.teleport(st.lastStation.x, st.lastStation.y)));
@@ -105,11 +107,13 @@ export function useItem(game, r) {
     return use('Each essence glows in its own colours under the prism: now you know the properties of every essence you carry.');
   }
   if (r.fx === 'farms') {
-    if (!(st.farms || []).length) return game.say('You have no farms or gardens to use it on.');
-    for (const f of st.farms) f.at -= nextYield(st, f) - 1;
+    // it feeds what grows: farms and gardens, not wild reserves
+    const grown = (st.farms || []).filter((f) => f.kind !== 'reserve');
+    if (!grown.length) return game.say('You have no farms or gardens to use it on (reserves are left wild).');
+    for (const f of grown) f.at -= nextYield(st, f) - 1;
     return use('Your farms and gardens burst with growth: the next harvest arrives with your next step.');
   }
-  if (r.fx === 'beacon') { if (!st.lastStation) return game.say('You have not used a field station yet.'); st.items[r.id]--; st.beaconAt = -999; return returnToStation(game); }
+  if (r.fx === 'beacon') { if (!st.lastStation) return game.say('You have not used a field station yet.'); st.items[r.id]--; return returnToStation(game, true); }
   const k = r.as || r.id;
   if (k === 'smoke') { st.buffs ||= {}; st.buffs.smoke = steps + 120; return use('A thick smoke surrounds you: no wild encounters for 120 steps.'); }
   if (k === 'flare') { st.buffs ||= {}; st.buffs.flare = steps + 200; return use('The flare lights up the land: crates and rare plants are marked for 200 steps.'); }
@@ -159,10 +163,14 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 // too early. Before peer review, say how sure you are about one claim; the
 // verdict then tells you whether your confidence matched the result. Logged only.
 const SURE = ['NOT SURE', 'FAIRLY SURE', 'VERY SURE'];
-export function askConfidence(game, then) {
+// Is this species reviewed here? A field station reviews the open tree of
+// life; a guild base, only its own branch (opts.guild = guild id).
+const reviewedHere = (sp, opts = {}) => (opts.guild ? branchOf(sp)?.id === PROFS[opts.guild]?.branch : !branchOf(sp));
+
+export function askConfidence(game, then, opts = {}) {
   const st = game.state;
   let pick = null;
-  for (const [id, e] of Object.entries(st.journal || {})) for (const [key, rec] of Object.entries(e.beh || {})) if (!pick && rec.status === 'claim') pick = { sp: speciesById(st.seed, id), key, rec };
+  for (const [id, e] of Object.entries(st.journal || {})) for (const [key, rec] of Object.entries(e.beh || {})) if (!pick && rec.status === 'claim' && reviewedHere(speciesById(st.seed, id), opts)) pick = { sp: speciesById(st.seed, id), key, rec };
   if (!pick) return then();
   const B = behaviourFor(pick.sp, pick.key);
   game.push(new ChoiceScene(game, {
@@ -179,12 +187,13 @@ export function askConfidence(game, then) {
 // author makes, scored for ETH: credit the notes you took from other
 // researchers' papers (eth_credit), and report the notes that do not fit your
 // idea (eth_integrity). Asked once per claim, before the review.
-export function askReporting(game, then) {
+export function askReporting(game, then, opts = {}) {
   const st = game.state;
   const steps = [];
   for (const [id, e] of Object.entries(st.journal || {})) for (const [key, rec] of Object.entries(e.beh || {})) {
     if (rec.status !== 'claim' || !rec.hyp) continue;
     const sp = speciesById(st.seed, id), B = behaviourFor(sp, key);
+    if (!reviewedHere(sp, opts)) continue; // only what is published here
     const name = `${sp.name} ${B.label(sp).toLowerCase()}`;
     const borrowed = [...new Set(rec.obs.filter((o) => typeof o.src === 'string' && /^v\d+p\d+$/.test(o.src)).map((o) => o.src))];
     if (borrowed.length && rec.credit === undefined) {
@@ -197,15 +206,17 @@ export function askReporting(game, then) {
           return i === 0 ? [`Your paper cites ${who}. Readers can check where every note came from, and the authors get credit for their work.`]
             : [`A reviewer recognises notes from ${who} in your paper, uncited. Using other people's data without credit is plagiarism, even when your conclusion is right.`]; } });
     }
-    const folk = (st.folk || []).find((f) => f.family === sp.family && f.key === key && sameRule(B, f.rule, rec.hyp));
+    const folk = (st.folk || []).find((f) => f.sp === sp.id && f.key === key && sameRule(B, f.rule, rec.hyp));
     if (folk && rec.folkCredit === undefined) {
       steps.push({ title: 'WHOSE KNOWLEDGE?', text: `Your idea about the ${name} is what ${folk.who} of ${folk.town} told you. You tested it; they knew it first.`,
         options: ['CREDIT THEM', 'LEAVE IT OUT'],
-        pick: (i) => { rec.folkCredit = i === 0 ? 1 : 0; rec.folkTown = folk.town; evidence(st, 'eth_credit', i === 0, `local knowledge: ${name}`);
+        pick: (i) => { rec.folkCredit = i === 0 ? 1 : 0; rec.folkTown = folk.tid || folk.town; evidence(st, 'eth_credit', i === 0, `local knowledge: ${name}`);
           return i === 0 ? [`Your paper says: "first described to the author by ${folk.who}, of ${folk.town}". Local knowledge is knowledge: the people who hold it deserve the credit.`]
             : [`People in ${folk.town} read your paper. "That is what ${folk.who} told them!" Taking knowledge from a community without credit has happened many times in science. It should not happen again.`]; } });
     }
-    const misses = rec.obs.filter((o) => !o.src && B.outcome(rec.hyp, o.i) !== o.o).length;
+    // notes of individuals whose DNA shows the variant are already set apart
+    const dna = new Set(e.dna?.inds || []);
+    const misses = rec.obs.filter((o) => !o.src && !(o.ind != null && dna.has(o.ind) && isVariant(sp, o.ind)) && B.outcome(rec.hyp, o.i) !== o.o).length;
     if (misses && rec.reported === undefined) {
       steps.push({ title: 'NOTES THAT DO NOT FIT', text: `${misses} of your notes on ${name} do not fit your idea.`,
         options: ['REPORT THEM', 'LEAVE THEM OUT'],
@@ -248,7 +259,7 @@ export function publishNotes(game, town, opts = {}) {
   const held = new Set();
   const lines = [guild ? `The ${guild.field} GUILD reviews your work.` : `Welcome to the ${town.name} FIELD STATION.`];
   const add = (disc, n) => { st.published[disc] = (st.published[disc] || 0) + n; };
-  const hadWork = (st.samples || []).length > 0 || Object.values(st.journal).some((e) => e.beh && Object.values(e.beh).some((r) => r.status === 'claim'));
+  const hadWork = (st.samples || []).some((s) => (guild ? branchOf(speciesById(st.seed, s.sp))?.id === guild.branch : !branchOf(speciesById(st.seed, s.sp)))) || Object.values(st.journal).some((e) => e.beh && Object.values(e.beh).some((r) => r.status === 'claim'));
   if (hadWork) { evidence(st, 'station_use', true, town.name); logEvent(st, `Visited the ${town.name} field station`); }
   let fanfare = false;
   // a long visit is summed up: one line per paper, and repeated news grouped
@@ -262,7 +273,10 @@ export function publishNotes(game, town, opts = {}) {
   };
 
   // 1. DNA sequencing
-  const samples = guild ? [] : st.samples || [];
+  // a field station sequences the open tree of life; a guild base, only its
+  // own branch. Other samples wait in your bag for the right place.
+  const brOf = (s) => branchOf(speciesById(st.seed, s.sp))?.id || null;
+  const samples = (st.samples || []).filter((s) => (guild ? brOf(s) === guild.branch : !brOf(s)));
   if (samples.length) {
     const bySp = new Map();
     for (const s of samples) { if (!bySp.has(s.sp)) bySp.set(s.sp, []); bySp.get(s.sp).push(s.ind); }
@@ -297,7 +311,7 @@ export function publishNotes(game, town, opts = {}) {
       checkMonograph(st, sp, e, lines, add);
       news(sp);
     }
-    st.samples = [];
+    st.samples = (st.samples || []).filter((s) => !samples.includes(s));
     if (popStudy.length) lines.push(`More samples for your population studies: ${popStudy.join(', ')}.`);
   }
 
@@ -361,13 +375,16 @@ export function publishNotes(game, town, opts = {}) {
         const ce = counterexample(B, rec.hyp, truth);
         const o = { i: ce, o: B.outcome(truth, ce) };
         const had = { conf: rec.conf || 0, risky: rec.risky || 0, inds: (rec.inds || []).length };
+        const sawIt = rec.obs.some((x) => !x.src && JSON.stringify(x.i) === JSON.stringify(ce) && x.o === o.o);
         rec.obs.push(o);
-        rec.hyp = null; rec.conf = 0; rec.inds = []; rec.status = 'open';
+        rec.hyp = null; rec.conf = 0; rec.miss = 0; rec.missInds = []; rec.missCases = []; rec.inds = []; rec.status = 'open';
+        // the paper was not published: its author choices start over next time
+        delete rec.credit; delete rec.folkCredit; delete rec.folkTown; delete rec.reported;
         const [l, r] = B.obsText(sp, o);
         // feedback in three parts (Hattie & Timperley 2007): where you were going,
         // how it went, and where to next
         lines.push(`Peer review of your ${study}...`, `REJECTED. A reviewer found a counterexample: ${l} -> ${r}.`,
-          `HOW IT WENT: ${had.conf} confirmation${had.conf === 1 ? '' : 's'} (${had.risky} risky) on ${had.inds} individual${had.inds === 1 ? '' : 's'} supported it, but none of them tried a case like this one. Your evidence only tested cases where the idea happened to work.`,
+          `HOW IT WENT: ${had.conf} confirmation${had.conf === 1 ? '' : 's'} (${had.risky} risky) on ${had.inds} individual${had.inds === 1 ? '' : 's'} supported it, ${sawIt ? 'and your notes even had a case like this one: you set it aside as a variant, but it was the rule.' : 'but none of them tried a case like this one. Your evidence only tested cases where the idea happened to work.'}`,
           ...calibration(st, rec, false),
           'NEXT STEP: the counterexample is now in your notes. Find an idea that fits ALL your notes, and test it where it differs from your old idea before you claim again.');
       }
