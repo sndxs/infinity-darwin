@@ -272,8 +272,15 @@ const pGood = (o, w, l) => 1 / (1 + Math.exp(-o.a * w * (THETA[l] - o.b)));
 export function evidence(st, id, good, detail = '', opts = {}) {
   const base = OBSERVABLES[id];
   if (!base || !st) return;
-  const o = opts.b == null || base.oneSided ? base : { ...base, b: opts.b };
   const e = ensureEcd(st);
+  // the task context: a puzzle in some discipline, of some difficulty. Doing
+  // well on a harder puzzle is stronger evidence (its items are harder), so
+  // the research levels are reached by solving hard puzzles, wherever they are.
+  const task = opts.task || e.task;
+  const core = !base.oneSided && !base.challenge && Object.entries(base.c).some(([cid, w]) => CORE.includes(cid) && w >= 0.5);
+  const shift = core && task?.shift ? task.shift : 0;
+  const bb = (opts.b ?? base.b) + shift;
+  const o = bb === base.b || base.oneSided ? base : { ...base, b: bb };
   // achievements that cannot go wrong carry no information about the level:
   // they are logged (feedback, activity) but do not move the estimate
   if (!base.oneSided) for (const [cid, w] of Object.entries(o.c)) {
@@ -288,6 +295,20 @@ export function evidence(st, id, good, detail = '', opts = {}) {
     const r = e.rating[cid] ?? 0;
     const pr = 1 / (1 + Math.exp(-o.a * w * (r - o.b)));
     e.rating[cid] = Math.min(r + 0.35 * w * ((good ? 1 : 0) - pr), Math.max(r, (e.maxB[cid] ?? 0) + 1));
+  }
+  // the same evidence also builds the estimate for the discipline it happened in
+  const disc = task?.disc;
+  if (disc && core) {
+    const w = Math.max(...Object.entries(o.c).filter(([cid]) => CORE.includes(cid)).map(([, v]) => v));
+    const d = discRec(e, disc);
+    for (let l = 0; l < NL; l++) {
+      const p = pGood(o, w, l);
+      d.ll[l] = d.ll[l] * DECAY + Math.log(good ? p : 1 - p);
+    }
+    d.n++;
+    if (good && w >= 0.5) d.maxB = Math.max(d.maxB ?? -Infinity, o.b);
+    const pr = 1 / (1 + Math.exp(-o.a * w * (d.rating - o.b)));
+    d.rating = Math.min(d.rating + 0.35 * w * ((good ? 1 : 0) - pr), Math.max(d.rating, (d.maxB ?? 0) + 1));
   }
   const s = e.stats[id] || (e.stats[id] = { n: 0, g: 0, r: '' });
   s.n++;
@@ -315,7 +336,13 @@ export function once(st, key) {
 // ---------------------------------------------------------------- inference
 
 export function posterior(st, cid) {
-  const ll = ensureEcd(st).ll[cid];
+  return normalise(ensureEcd(st).ll[cid]);
+}
+
+// Open-ended skill rating on the theta scale (Expert is about 1.5, Doctor 3.5).
+export const ratingOf = (st, cid) => ensureEcd(st).rating[cid] ?? 0;
+
+function normalise(ll) {
   const lp = ll.map((v, l) => v + Math.log(PRIOR[l]));
   const m = Math.max(...lp);
   const p = lp.map((v) => Math.exp(v - m));
@@ -323,21 +350,113 @@ export function posterior(st, cid) {
   return p.map((v) => v / z);
 }
 
-// Open-ended skill rating on the theta scale (Expert is about 1.5, Doctor 3.5).
-export const ratingOf = (st, cid) => ensureEcd(st).rating[cid] ?? 0;
+// The most likely level. Research levels need a body of evidence (12+), and
+// nobody is placed in them more than one level above the hardest task they
+// have done well.
+function levelOf(p, n, maxB) {
+  let level = 0;
+  const top = n < 12 ? 3 : Math.max(3, THETA.findLastIndex((t) => t <= (maxB ?? -Infinity) + 1));
+  for (let l = 1; l <= top; l++) if (p[l] > p[level]) level = l;
+  return n < 3 ? 0 : level;
+}
 
 export function summary(st, cid) {
   const p = posterior(st, cid);
   const eap = p.reduce((s, v, l) => s + v * THETA[l], 0);
-  let level = 0;
   const e = ensureEcd(st), n = e.n[cid] || 0;
-  // research levels need a body of evidence (12+), and nobody is placed in
-  // them more than one level above the hardest task they have done well
-  const top = n < 12 ? 3 : Math.max(3, THETA.findLastIndex((t) => t <= (e.maxB[cid] ?? -Infinity) + 1));
-  for (let l = 1; l <= top; l++) if (p[l] > p[level]) level = l;
+  const level = levelOf(p, n, e.maxB[cid]);
   const rating = ratingOf(st, cid);
   const label = n < 3 ? 'Not enough data' : level === NL - 1 ? `Frontier ${rating.toFixed(1)}` : LEVELS[level];
   return { p, eap, level, conf: p[level], n, label, rating };
+}
+
+// ---------------------------------------------------------------- titles
+// Titles come only from the student model: no points, no prizes.
+//   The SCIENTIST title is the level that 4 of the 5 core inquiry skills have
+//   reached (one skill may lag behind).
+//   A DISCIPLINE title is the level of the same skills shown inside that
+//   discipline's puzzles (evidence gathered while studying its species).
+export const CORE = ['HYP', 'EXP', 'EVI', 'SAMP', 'REV'];
+export const TITLES = ['Student', 'Student', 'Undergraduate', 'B.Sc.', 'M.Sc.', 'Ph.D.', 'Professor', 'Laureate'];
+
+function discRec(e, disc) {
+  e.disc ||= {};
+  return (e.disc[disc] ||= { ll: new Array(NL).fill(0), n: 0, maxB: null, rating: 0 });
+}
+
+// A title needs confidence: the model must be 70% sure you are AT LEAST at
+// that level (and the research levels need hard tasks done well, as above).
+const SURE = 0.7;
+function secureLevel(p, n, maxB) {
+  const cap = levelOf(p, n, maxB) + 1; // never above one level past the best estimate's ceiling
+  const top = n < 12 ? 3 : Math.max(3, THETA.findLastIndex((t) => t <= (maxB ?? -Infinity) + 1));
+  let L = 0;
+  for (let l = 1; l <= Math.min(top, cap); l++) if (p.slice(l).reduce((a, b) => a + b, 0) >= SURE) L = l;
+  return n < 3 ? 0 : L;
+}
+
+export function careerLevel(st) {
+  const e = ensureEcd(st);
+  const lv = CORE.map((cid) => secureLevel(posterior(st, cid), e.n[cid] || 0, e.maxB[cid])).sort((a, b) => b - a);
+  return lv[3];
+}
+
+export function discSummary(st, disc) {
+  const d = discRec(ensureEcd(st), disc);
+  const p = normalise(d.ll);
+  const level = levelOf(p, d.n, d.maxB);
+  return { p, level, secure: secureLevel(p, d.n, d.maxB), n: d.n, rating: d.rating, label: d.n < 3 ? 'Not enough data' : LEVELS[level] };
+}
+
+// Titles, once earned, are kept (like a real diploma); the current levels are
+// shown next to them and can go up and down with the evidence.
+const earned = (st) => (ensureEcd(st).earned ||= { career: 0, disc: {} });
+export function careerTitle(st) {
+  const E = earned(st);
+  E.career = Math.max(E.career, careerLevel(st));
+  return TITLES[E.career];
+}
+export function discTitle(st, disc) {
+  const E = earned(st);
+  E.disc[disc] = Math.max(E.disc[disc] || 0, discSummary(st, disc).secure);
+  return TITLES[E.disc[disc]];
+}
+
+// The puzzle the player is working on (set by encounters; null outside them).
+export function setTask(st, task) { ensureEcd(st).task = task; }
+
+// ---------------------------------------------------------------- progress news
+// XP is the open-ended skill rating x 100. Only meaningful gains are announced
+// (15+ XP above the best already announced), plus new levels and new titles.
+export const XP_STEP = 0.15;
+export const xpOf = (st, cid) => Math.max(0, Math.round(100 * (ratingOf(st, cid) + 1.5)));
+
+export function progressNews(st, disciplines = []) {
+  const e = ensureEcd(st);
+  const seen = (e.seen ||= { xp: {}, lv: {}, title: null, disc: {} });
+  const first = seen.title == null; // an older save: start from where it is, no flood of news
+  const out = [];
+  const gains = [];
+  for (const c of CONSTRUCTS) {
+    const r = ratingOf(st, c.id);
+    if (first || seen.xp[c.id] == null) seen.xp[c.id] = r;
+    else if (r - seen.xp[c.id] >= XP_STEP) { gains.push(`+${Math.round(100 * (r - seen.xp[c.id]))} XP ${c.name}`); seen.xp[c.id] = r; }
+    const lv = summary(st, c.id).level;
+    if (!first && lv > (seen.lv[c.id] ?? 0)) out.push(`Your ${c.short} skill reached ${LEVELS[lv]} level!`);
+    seen.lv[c.id] = Math.max(seen.lv[c.id] ?? 0, lv);
+  }
+  if (gains.length) out.unshift(`You gained ${gains.join(', ')}.`);
+  careerTitle(st);
+  const t = earned(st).career;
+  if (!first && t > seen.title && TITLES[t] !== TITLES[seen.title]) out.push(`NEW TITLE: ${TITLES[t]} in Science! Four of your five core research skills are at ${LEVELS[t]} level or above.`);
+  seen.title = Math.max(seen.title ?? 0, t);
+  for (const d of disciplines) {
+    discTitle(st, d);
+    const lv = earned(st).disc[d] || 0;
+    if (!first && seen.disc[d] != null && lv > seen.disc[d] && TITLES[lv] !== TITLES[seen.disc[d]]) out.push(`NEW TITLE: ${TITLES[lv]} in ${d}, earned by how you research its species.`);
+    seen.disc[d] = Math.max(seen.disc[d] ?? 0, lv);
+  }
+  return out;
 }
 
 function rateOf(s) {

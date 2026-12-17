@@ -5,16 +5,19 @@
 // statistics, bigger samples and DNA. A DNA sample tells whether an individual
 // carries the variant, so its notes can be set apart. See docs/techo-doctorado.md.
 import { rand01 } from './rng.js';
+import { difficultyOf } from './ecd/flow.js';
 
 export const NOISE_TIER = 5; // first generation with variants
 
 // Fraction of individuals that carry the variant (0 near the origin).
+// It follows the species' puzzle difficulty (see ecd/flow.js), not the distance.
 export function variantFreq(sp) {
-  if (!sp || sp.tier < NOISE_TIER) return 0;
-  return 0.5 * (1 - Math.exp(-(sp.tier - NOISE_TIER + 1) / 12));
+  const d = difficultyOf(sp);
+  if (!sp || d < NOISE_TIER) return 0;
+  return 0.5 * (1 - Math.exp(-(d - NOISE_TIER + 1) / 12));
 }
 
-export const isVariant = (sp, indId) => variantFreq(sp) > 0 && rand01(sp.seed, sp.family, sp.tier, indId >>> 0, 5151) < variantFreq(sp);
+export const isVariant = (sp, indId) => variantFreq(sp) > 0 && rand01(sp.seed, sp.family, sp.genTier ?? sp.tier, indId >>> 0, 5151) < variantFreq(sp);
 
 // What a variant individual does instead: the opposite choice (or one more).
 export function outcomeFor(B, rule, input, variant) {

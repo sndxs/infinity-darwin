@@ -1,5 +1,5 @@
 // Start menu, bag, career screen and field-station publishing.
-import { DISCIPLINES, DISC_INFO, DEGREES, degreeIndex, speciesById, getSpecies } from '../species.js';
+import { DISCIPLINES, DISC_INFO, speciesById, getSpecies } from '../species.js';
 import { behaviourFor, counterexample, equivalent, ruleOf, speciesBehaviours, SAMPLE_TIERS, tierFor, paperTier, nextSample, paperPoints } from '../behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName, similarity } from '../genetics.js';
 import { audio } from '../audio.js';
@@ -20,6 +20,8 @@ import { QuestLogScene } from './quests.js';
 import { newIssue, judgeClaims, getIssue } from '../gen/literature.js';
 import { questEvent } from '../gen/quests.js';
 import { variantFreq, isVariant } from '../noise.js';
+import { difficultyOf, taskShift } from '../ecd/flow.js';
+import { careerTitle, discTitle, discSummary, summary, LEVELS, THETA, CORE, CONSTRUCT } from '../ecd/model.js';
 import { openFarms } from './farms.js';
 import { stewardNews } from '../gen/farming.js';
 
@@ -122,22 +124,17 @@ function openBag(game) {
   }));
 }
 
-function perkLines(disc, deg) {
-  const out = [`With ${disc} specimens you now have +${deg} patience.`];
-  if (deg === 1) out.push('Your trained eye now crosses out hypotheses that contradict your notes.');
-  if (deg === 2) out.push('Your reputation grows: hypotheses need one fewer confirmation.');
-  if (deg === 3) out.push('You now notice an extra observation at the start of each encounter.');
-  return out;
-}
+
+// peer review is evidence about the puzzle it closes: its discipline and difficulty
+const taskOf = (sp) => ({ disc: sp.disc, shift: taskShift(difficultyOf(sp)) });
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 // At a field station: sequence DNA samples, send claims to peer review,
-// then publish everything. Degrees are awarded on published points.
+// then publish everything. Titles come from the ECD model (see ecd/model.js).
 export function publishNotes(game, town) {
   const st = game.state;
   const lines = [`Welcome to the ${town.name} FIELD STATION.`];
-  const before = Object.fromEntries(DISCIPLINES.map((d) => [d, degreeIndex(st.published[d] || 0)]));
   const add = (disc, n) => { st.published[disc] = (st.published[disc] || 0) + n; };
   const hadWork = (st.samples || []).length > 0 || Object.values(st.journal).some((e) => e.beh && Object.values(e.beh).some((r) => r.status === 'claim'));
   if (hadWork) { evidence(st, 'station_use', true, town.name); logEvent(st, `Visited the ${town.name} field station`); }
@@ -177,7 +174,7 @@ export function publishNotes(game, town) {
         else if (relSeen.length) evidence(st, 'seq_relative', false, `${relSeen[0].name} not sequenced`);
         pts += 12 + 4 * sp.tier;
         questEvent(st, 'sequenced', { sp });
-        lines.push(`${sp.name}: ${chromosomeCount(g)} chromosomes (${ploidyName(g)}), ${g.helix} helix. Trait: ${g.features[0]}. +${pts} Biology (genetics) points.`);
+        lines.push(`${sp.name}: ${chromosomeCount(g)} chromosomes (${ploidyName(g)}), ${g.helix} helix. Trait: ${g.features[0]}.`);
         if (sp.tier > 0) {
           const anc = getSpecies(st.seed, sp.family, sp.tier - 1);
           if (st.journal[anc.id]?.dna?.inds?.length) lines.push(`Its DNA is ${similarity(g, geneticsOf(anc))}% identical to its ancestor ${anc.name}. Evolution confirmed!`);
@@ -189,7 +186,7 @@ export function publishNotes(game, town) {
       news(sp);
     }
     st.samples = [];
-    if (popStudy.length) lines.push(`More samples for your population studies: ${popStudy.join(', ')}. +${popPts} Biology (genetics) points.`);
+    if (popStudy.length) lines.push(`More samples for your population studies: ${popStudy.join(', ')}.`);
   }
 
   // 2. Peer review
@@ -210,8 +207,8 @@ export function publishNotes(game, town) {
           st.papers = (st.papers || 0) + 1;
           const prize = 10 + 5 * i;
           addMoney(st, prize);
-          evidence(st, 'replication', true, `${sp.name} n=${SAMPLE_TIERS[i]}`);
-          lines.push(`REPLICATION ACCEPTED: ${sp.name} ${B.label(sp).toLowerCase()} holds with n=${SAMPLE_TIERS[i]}. +${pts} ${sp.disc} points, ${prize} ${CURRENCY}.${nextSample(rec) ? ` Next: n=${nextSample(rec)}.` : ''}`);
+          evidence(st, 'replication', true, `${sp.name} n=${SAMPLE_TIERS[i]}`, { task: taskOf(sp) });
+          lines.push(`REPLICATION ACCEPTED: ${sp.name} ${B.label(sp).toLowerCase()} holds with n=${SAMPLE_TIERS[i]}. +${prize} ${CURRENCY}.${nextSample(rec) ? ` Next: n=${nextSample(rec)}.` : ''}`);
           fanfare = true;
         }
         continue;
@@ -220,7 +217,7 @@ export function publishNotes(game, town) {
       const truth = ruleOf(sp, key);
       const study = `${sp.name} ${B.label(sp).toLowerCase()}: "${B.ruleText(sp, rec.hyp)}"`;
       if (equivalent(B, rec.hyp, truth)) {
-        evidence(st, 'peer_review', true, `${sp.name} ${B.label(sp).toLowerCase()}`);
+        evidence(st, 'peer_review', true, `${sp.name} ${B.label(sp).toLowerCase()}`, { task: taskOf(sp) });
         rec.status = 'done';
         rec.hyp = truth;
         rec.paper = Math.max(0, tierFor(rec.inds.length));
@@ -228,10 +225,10 @@ export function publishNotes(game, town) {
         const pts = Math.round(paperPoints(sp, rec.paper) * (1 + 3 * vf)); // a rule found through the noise is worth more
         add(sp.disc, pts);
         st.papers = (st.papers || 0) + 1;
-        const prize = 15 + 5 * sp.tier;
+        const prize = 15 + 5 * difficultyOf(sp); // harder puzzles pay more
         addMoney(st, prize);
-        lines.push(`ACCEPTED: ${study} (n=${SAMPLE_TIERS[rec.paper]}). +${pts} ${sp.disc} points, ${prize} ${CURRENCY}.`);
-        if (vf > 0) lines.push(`You found the rule despite the variants (about ${Math.round(vf * 100)}% of individuals): a hard-won result, worth ${Math.round(3 * vf * 100)}% more.`);
+        lines.push(`ACCEPTED: ${study} (n=${SAMPLE_TIERS[rec.paper]}). +${prize} ${CURRENCY}.`);
+        if (vf > 0) lines.push(`You found the rule despite the variants (about ${Math.round(vf * 100)}% of individuals): a hard-won result.`);
         if (nextSample(rec) && !sampleTip) { sampleTip = true; lines.push(`Bigger samples make stronger papers: reach n=${nextSample(rec)} individuals for a follow-up paper.`); }
         fanfare = true;
         if (!e.documented) {
@@ -245,7 +242,7 @@ export function publishNotes(game, town) {
         lines.push(...judgeClaims(st, sp, key, rec));
         questEvent(st, 'paper', { sp, key });
       } else {
-        evidence(st, 'peer_review', false, `${sp.name} ${B.label(sp).toLowerCase()}`);
+        evidence(st, 'peer_review', false, `${sp.name} ${B.label(sp).toLowerCase()}`, { task: taskOf(sp) });
         const ce = counterexample(B, rec.hyp, truth);
         const o = { i: ce, o: B.outcome(truth, ce) };
         rec.obs.push(o);
@@ -256,7 +253,7 @@ export function publishNotes(game, town) {
     }
   }
 
-  if (described.length) lines.push(`NEW SPECIES DESCRIBED: ${described.join(', ')}! +20 points each.`);
+  if (described.length) lines.push(`NEW SPECIES DESCRIBED: ${described.join(', ')}!`);
   if (keep.length) lines.push(`You can now keep ${keep.join(', ')}: open FARMS in the menu.`);
 
   // 3. Field notes
@@ -268,21 +265,12 @@ export function publishNotes(game, town) {
     st.notes[disc] = 0;
     notes.push(`${n} ${disc}`);
   }
-  if (notes.length) lines.push(`Field notes published: ${notes.join(', ')} points.`);
   if (lines.length === 1) lines.push('Nothing to analyse or review yet. Bring DNA samples and well-tested hypotheses!');
   // little left to discover among the species you know: point outward
   const met = Object.keys(st.journal).map((id) => [speciesById(st.seed, id), st.journal[id]]);
   const left = met.reduce((n, [sp, e]) => n + speciesBehaviours(sp).filter((k) => e.beh?.[k]?.status !== 'done').length, 0);
   if (met.length >= 2 && left <= 1) lines.push('You know the species you have met almost completely. New species, with bigger papers and prizes, live in other habitats and near other towns (M opens the map).');
 
-  for (const disc of DISCIPLINES) {
-    const after = degreeIndex(st.published[disc] || 0);
-    if (after > before[disc]) {
-      fanfare = true;
-      lines.push(`Congratulations! You earned a ${DEGREES[after].name} in ${disc}!`);
-      lines.push(...perkLines(disc, after));
-    }
-  }
   // the journal subscription: every visit with a new paper brings a new issue
   if ((st.papers || 0) > (st.papersAtLastIssue || 0)) {
     st.papersAtLastIssue = st.papers;
@@ -307,7 +295,7 @@ function evolutionRewards(st, sp, e, first, bySp, lines, add) {
     const rel = [sp.tier > 0 ? getSpecies(st.seed, sp.family, sp.tier - 1) : null, getSpecies(st.seed, sp.family, sp.tier + 1)].filter((x) => x && seqd(x.id));
     if (rel.length) {
       evo.links = (evo.links || 0) + rel.length;
-      const prize = 15 + 5 * sp.tier;
+      const prize = 15 + 5 * difficultyOf(sp); // harder puzzles pay more
       addMoney(st, prize);
       evidence(st, 'evo_link', true, sp.name, { b: 0.6 + 0.1 * sp.tier });
       lines.push(`LINEAGE LINK! ${sp.name} and ${rel.map((x) => x.name).join(' and ')} are now joined in your tree of life. The Royal Society sends ${prize} ${CURRENCY}.`);
@@ -326,7 +314,7 @@ function evolutionRewards(st, sp, e, first, bySp, lines, add) {
       addMoney(st, prize);
       st.papers = (st.papers || 0) + 1;
       evidence(st, 'evo_chain', true, `${len} generations`, { b: 0.8 + 0.3 * len });
-      lines.push(`EVOLUTION PAPER: you traced the lineage of ${sp.name} across ${len} generations (gen ${lo} to ${hi}) with DNA! +${pts} Biology points and ${prize} ${CURRENCY}.`);
+      lines.push(`EVOLUTION PAPER: you traced the lineage of ${sp.name} across ${len} generations (gen ${lo} to ${hi}) with DNA! +${prize} ${CURRENCY}.`);
       lines.push(`Sequence gen ${hi + 1}${lo > 0 ? ` or gen ${lo - 1}` : ''} to extend it: longer lineages make bigger papers.`);
     }
   }
@@ -343,7 +331,7 @@ function evolutionRewards(st, sp, e, first, bySp, lines, add) {
     st.papers = (st.papers || 0) + 1;
     evo.popgen = (evo.popgen || 0) + 1;
     evidence(st, 'evo_popgen', true, `${sp.name} n=${n}`, { b: 1.2 + 0.15 * (sp.tier - 5) + 0.3 * i });
-    lines.push(`POPULATION GENETICS PAPER: ${carriers} of ${n} ${sp.name} carry the variant (about ${Math.round((100 * carriers) / n)}%). +${pts} Biology points.`);
+    lines.push(`POPULATION GENETICS PAPER: ${carriers} of ${n} ${sp.name} carry the variant (about ${Math.round((100 * carriers) / n)}%).`);
     if (i + 1 < POPGEN_N.length) lines.push(`With n=${POPGEN_N[i + 1]} sequenced individuals the estimate would be sharper, and the paper bigger.`);
   }
 }
@@ -354,7 +342,7 @@ function checkMonograph(st, sp, e, lines, add) {
   if (!speciesBehaviours(sp).every((k) => e.beh?.[k]?.status === 'done')) return;
   e.mono = true;
   add(sp.disc, 30);
-  lines.push(`COMPLETE MONOGRAPH of ${sp.name}: every behaviour and its genome! +30 ${sp.disc} points.`);
+  lines.push(`COMPLETE MONOGRAPH of ${sp.name}: every behaviour and its genome!`);
 }
 
 export class CareerScene {
@@ -371,18 +359,24 @@ export class CareerScene {
     const entries = Object.values(st.journal);
     const docs = entries.filter((e) => e.documented).length;
     ui.text(`Described: ${docs}  seen: ${entries.length}  papers: ${st.papers || 0}  ${money(st)} ${CURRENCY}`, 8, 17, { size: 6, color: MUTED });
+    // titles come only from the ECD student model (see ecd/model.js)
+    const ct = careerTitle(st), cl = ensureEcd(st).earned.career;
+    ui.text('SCIENCE', 8, 27, { size: 7 });
+    ui.text(ct, 168, 27, { size: 7, align: 'right' });
+    CORE.forEach((cid, k) => {
+      const s2 = summary(st, cid), x = 8 + k * 33;
+      ui.text(CONSTRUCT[cid].short.slice(0, 6), x, 36, { size: 5, color: MUTED });
+      ui.text(s2.n < 3 ? '-' : LEVELS[s2.level].slice(0, 6), x, 42, { size: 5, color: s2.level >= cl ? '#2e7a4a' : MUTED });
+    });
+    ui.text('Title: when 4 of these 5 skills are surely (70%) at a level.', 8, 49, { size: 5, color: MUTED });
     DISCIPLINES.forEach((disc, i) => {
-      const y = 28 + i * 24;
-      const pub = st.published[disc] || 0;
-      const d = degreeIndex(pub);
-      const next = DEGREES[d + 1];
-      ui.text(disc.toUpperCase(), 8, y, { size: 7, color: DISC_INFO[disc].color });
-      ui.text(DEGREES[d].name, 168, y, { size: 7, align: 'right' });
-      const base = DEGREES[d].at;
-      ui.bar(8, y + 10, 110, next ? (pub - base) / (next.at - base) : 1, DISC_INFO[disc].color);
-      ui.text(next ? `${pub}/${next.at}` : `${pub}`, 168, y + 9, { size: 6, align: 'right' });
-      const un = st.notes[disc] || 0;
-      if (un) ui.text(`+${un} unpublished`, 8, y + 17, { size: 5, color: MUTED });
+      const y = 58 + i * 15;
+      const ds = discSummary(st, disc);
+      ui.text(disc.toUpperCase(), 8, y, { size: 6, color: DISC_INFO[disc].color });
+      ui.text(ds.n < 3 ? 'not enough data' : `${discTitle(st, disc)} · now ${LEVELS[ds.level]}`, 168, y, { size: 6, align: 'right', color: ds.n < 3 ? MUTED : undefined });
+      // progress inside the level: the open rating between this level and the next
+      const lo = THETA[ds.level] - 0.5, frac = Math.max(0, Math.min(1, ds.rating - lo));
+      ui.bar(8, y + 8, 160, ds.n < 3 ? 0 : frac, DISC_INFO[disc].color);
     });
     const evo = st.evo || {};
     ui.text(`EVOLUTION: ${evo.links || 0} links · lineage ${evo.longest || 0} gen · ${evo.variants || 0} variants · ${evo.popgen || 0} pop.gen`, 8, 122, { size: 5, color: '#2e7a4a' });

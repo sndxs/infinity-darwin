@@ -316,7 +316,7 @@ export function nextChapter(s, c) {
         ] } },
       );
     }
-    script.push({ who: 'narrator', text: `THE END. You earn ${prize} cr and the respect of ${s.townName}. (+5 ${sp.disc} notes)`, effect: () => { st.money = (st.money || 0) + prize; st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 5; } });
+    script.push({ who: 'narrator', text: `THE END. You earn ${prize} cr and the respect of ${s.townName}.`, effect: () => { st.money = (st.money || 0) + prize; st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 5; } });
   } else {
     // pick a variant the filter accepts (MENTOR, THRESHOLD, ORDEAL)
     if (stage === 'ORDEAL') s.wrongClaim = wrongClaim(s, c, r);
@@ -388,7 +388,7 @@ function buildTrial(s, c, r) {
       then: [
         ...(i === good ? [] : [{ who: 'narrator', text: `On that test both ideas predict the same. Whatever happens, nothing is settled. The one that splits them: ${label(good)}.` }]),
         { who: 'species', emote: '!', text: `You try ${label(good)}: ${out}.`, effect: () => { rec?.obs.push({ i: good, o: result, src: 'story' }); } },
-        { who: 'narrator', text: `"${B.ruleText(sp, survivor)}" survives, for now. The note is in your journal.${i === good ? ` (+4 ${sp.disc} notes)` : ''}`, effect: () => { if (i === good) st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 4; } },
+        { who: 'narrator', text: `"${B.ruleText(sp, survivor)}" survives, for now. The note is in your journal.`, effect: () => { if (i === good) st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 4; } },
       ],
     })) } },
   ];

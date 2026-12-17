@@ -4,7 +4,7 @@ import { DISC_INFO, speciesById, getSpecies } from '../species.js';
 import { behaviourFor, INDIVIDUALS_NEEDED, evidenceNeeded, ruleOf, speciesBehaviours, nextSample, paperTier, SAMPLE_TIERS } from '../behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName, similarity, diversityOf, BASES_4, BASES_6 } from '../genetics.js';
 import { specimenSprite, silhouette } from '../sprites.js';
-import { degreeIndex } from '../species.js';
+import { discSummary } from '../ecd/model.js';
 import { MUTED, INK } from '../ui.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 
@@ -115,7 +115,7 @@ export class JournalScene {
       const where = hab ? `Lives in ${HABITATS[hab].name}${e.places?.length ? ` · near ${e.places.slice(-2).join(', ')}` : ''}` : 'Habitat: not recorded yet';
       ui.text(where, 168, 60, { size: 5, align: 'right', color: hab ? '#2a6e9a' : MUTED });
     }
-    const degree = degreeIndex(st.published[sp.disc] || 0);
+    const degree = discSummary(st, sp.disc).level;
     const need = evidenceNeeded(sp, degree);
     let y = 68;
     for (const key of speciesBehaviours(sp)) {

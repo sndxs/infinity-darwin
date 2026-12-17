@@ -88,7 +88,7 @@ class MicroscopeScene {
     if (kindOk && proofOk) {
       audio.sfx('item');
       st.notes.Biology = (st.notes.Biology || 0) + 3;
-      lines = [`Right! It is ${what}.`, `${why} (+3 Biology notes)`];
+      lines = [`Right! It is ${what}.`, `${why}`];
     } else if (kindOk) {
       lines = [`It is indeed ${what}, but that structure does not prove it.`, `What settles it: ${whyLow}`];
     } else {

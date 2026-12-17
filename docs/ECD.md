@@ -163,3 +163,7 @@ The interpretation and use argument for these scores is in
 How each construct develops from a complete beginner to an expert, the disciplinary content of the
 puzzles, links to standards (NGSS, PISA 2025, Common Core, Chilean curriculum) and the gaps found are in
 [mapa-constructos.md](mapa-constructos.md) (in Spanish).
+
+## Titles and flow (2026-12-17)
+
+Titles now come only from this model, and puzzle difficulty follows a flow model instead of distance: see [flujo.md](flujo.md).

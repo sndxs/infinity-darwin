@@ -13,7 +13,7 @@ export function npcLines(world, npc) {
     ['Wild specimens hide in tall grass.', 'Watch how they react, form a hypothesis, then test it!'],
     ['The farther you travel from the first outpost, the more the species have evolved.', 'Their ancestors live closer to home.'],
     ['They say the roads never end.', 'Nobody has ever found the edge of the world.'],
-    ['The building with the teal roof is a FIELD STATION.', 'Publish your notes there to earn your degrees.'],
+    ['The building with the teal roof is a FIELD STATION.', 'Peer review there decides what gets published.'],
     ['Purple roofs are TESTING STATIONS.', 'They keep a record of how you do science, and tell you how to get better.'],
     ['A good experiment changes only one thing at a time.', 'That is what my old professor used to say.'],
     ['If two hypotheses both fit your notes, find a test where they disagree!'],

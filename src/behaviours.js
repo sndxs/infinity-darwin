@@ -8,6 +8,7 @@
 // A behaviour is only established after a hypothesis survives several
 // predictions on at least two individuals, and then passes peer review.
 import { RNG, hash32 } from './rng.js';
+import { difficultyOf } from './ecd/flow.js';
 import { CHEMISTRY } from './disciplines/chemistry.js';
 import { PHYSICS } from './disciplines/physics.js';
 import { BIOLOGY } from './disciplines/biology.js';
@@ -330,15 +331,19 @@ export function speciesBehaviours(sp) {
   return sp._behs;
 }
 
+// The hidden rule is built at the species' puzzle DIFFICULTY (ecd/flow.js),
+// chosen for the player's flow zone; the generation only seeds it.
 export function ruleOf(sp, key) {
   sp._rules = sp._rules || {};
-  if (!sp._rules[key]) {
+  const gen = sp.genTier ?? sp.tier, d = difficultyOf(sp);
+  const k = `${key}@${d}`;
+  if (!sp._rules[k]) {
     const B = behaviourFor(sp, key);
-    sp._rules[key] = key === 'feed' && B === BEHAVIOURS.feed
-      ? sp.rule
-      : B.makeRule(new RNG(hash32(sp.seed, sp.family, sp.tier, 404 + EXTRA.indexOf(key) + 1)), sp, sp.tier);
+    sp._rules[k] = key === 'feed' && B === BEHAVIOURS.feed
+      ? (d === gen ? sp.rule : makeFeedRule(new RNG(hash32(sp.seed, sp.family, gen, 404)), sp.disc, d))
+      : B.makeRule(new RNG(hash32(sp.seed, sp.family, gen, 404 + EXTRA.indexOf(key) + 1)), sp, d);
   }
-  return sp._rules[key];
+  return sp._rules[k];
 }
 
 export const consistent = (B, rule, obs) => obs.every((o) => B.outcome(rule, o.i) === o.o);
@@ -355,9 +360,10 @@ export const equivalent = (B, a, b) => counterexample(B, a, b) === null;
 export function buildCandidates(B, sp, truth, known, r, count = 4, include = null) {
   const out = [truth];
   const seen = new Set([B.sig(truth)]);
+  const dl = difficultyOf(sp);
   if (include && !seen.has(B.sig(include))) { out.push(include); seen.add(B.sig(include)); }
   for (let i = 0; i < 500 && out.length < count; i++) {
-    const tier = Math.max(0, sp.tier - 1 + r.int(0, 2) + (i > 250 ? 2 : 0));
+    const tier = Math.max(0, dl - 1 + r.int(0, 2) + (i > 250 ? 2 : 0));
     // some disciplines add rivals that fit the notes but break what the
     // science knows (a bounce higher than the drop): knowledge rules them out
     const d = B.wrongRule && i % 4 === 0 && !out.some((c) => c.wrong) ? B.wrongRule(r, sp, known) : B.makeRule(r, sp, tier);
@@ -369,7 +375,7 @@ export function buildCandidates(B, sp, truth, known, r, count = 4, include = nul
   }
   // Small rule spaces: top up with honest distractors your notes can rule out.
   for (let i = 0; i < 300 && out.length < Math.min(count, 3); i++) {
-    const d = B.makeRule(r, sp, sp.tier + r.int(0, 3));
+    const d = B.makeRule(r, sp, dl + r.int(0, 3));
     const s = B.sig(d);
     if (seen.has(s)) continue;
     seen.add(s);
@@ -380,8 +386,10 @@ export function buildCandidates(B, sp, truth, known, r, count = 4, include = nul
 }
 
 // How many confirmed predictions a hypothesis needs before peer review.
-export function evidenceNeeded(sp, degree) {
-  return 4 + Math.min(3, Math.floor(sp.tier / 2)) - (degree >= 2 ? 1 : 0);
+// `level` is the player's ECD level in the discipline: an Expert (3+) is
+// trusted with one confirmation less.
+export function evidenceNeeded(sp, level = 0) {
+  return 4 + Math.min(3, Math.floor(difficultyOf(sp) / 2)) - (level >= 3 ? 1 : 0);
 }
 export const INDIVIDUALS_NEEDED = 2;
 
@@ -395,7 +403,7 @@ export function tierFor(n) {
 }
 export const paperTier = (rec) => (rec.paper ?? (rec.status === 'done' ? 0 : -1));
 export const nextSample = (rec) => SAMPLE_TIERS[paperTier(rec) + 1];
-export const paperPoints = (sp, i) => Math.round((25 + 10 * sp.tier) * (1 + 0.5 * i));
+export const paperPoints = (sp, i) => Math.round((25 + 10 * difficultyOf(sp)) * (1 + 0.5 * i));
 
 export function behaviourRecord(entry, key, pv) {
   entry.beh = entry.beh || {};

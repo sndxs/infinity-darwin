@@ -5,7 +5,8 @@
 import { ChoiceScene } from './dialog.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent } from '../ecd/model.js';
-import { speciesById, DISCIPLINES, DEGREES, degreeIndex } from '../species.js';
+import { speciesById, DISCIPLINES } from '../species.js';
+import { careerTitle, discTitle } from '../ecd/model.js';
 import { behaviourFor, SAMPLE_TIERS, paperTier } from '../behaviours.js';
 import { addMoney, moneyBox, money, CURRENCY } from './market.js';
 import { saveGame } from '../save.js';
@@ -43,8 +44,8 @@ const CRIT_NAMES = {
 export function researchContext(st) {
   const out = [];
   out.push(`Papers published: ${st.papers || 0}. Money: ${money(st)} ${CURRENCY}. Steps of fieldwork: ${st.steps}.`);
-  const degs = DISCIPLINES.map((d) => `${d} ${DEGREES[degreeIndex(st.published[d] || 0)]?.name || 'none'}`);
-  out.push(`Degrees: ${degs.join(', ')}.`);
+  const degs = DISCIPLINES.map((d) => `${d} ${discTitle(st, d)}`);
+  out.push(`Titles (from assessed research skills): ${careerTitle(st)} in Science; ${degs.join(', ')}.`);
   out.push(`Supplies: ${st.bag.swab || 0} swabs, ${st.bag.bait || 0} bait, ${st.bag.lens || 0} lenses. Unsequenced DNA samples: ${(st.samples || []).length}.`);
   const ids = Object.keys(st.journal || {});
   if (!ids.length) out.push('Species met: none yet.');

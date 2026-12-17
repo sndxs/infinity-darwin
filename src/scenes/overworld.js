@@ -6,7 +6,7 @@ import { characterSprite, supplySprite, specimenSprite } from '../sprites.js';
 import { petSpecies, openPetMenu } from '../pet.js';
 import { drawTiles } from '../render.js';
 import { RNG, hash32 } from '../rng.js';
-import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS } from '../species.js';
+import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS, DISCIPLINES } from '../species.js';
 import { ChoiceScene } from './dialog.js';
 import { fx as techFx, stepTech } from '../gen/gadgets.js';
 import { stepFarms } from '../gen/farming.js';
@@ -19,7 +19,7 @@ import { InteriorScene } from './interior.js';
 import { saveGame } from '../save.js';
 import { EncounterScene } from './encounter.js';
 import { audio } from '../audio.js';
-import { evidence, once, logEvent } from '../ecd/model.js';
+import { evidence, once, logEvent, progressNews } from '../ecd/model.js';
 import { openStartMenu, toolUsed } from './menu.js';
 import { MapScene } from './map.js';
 import { UnderwaterScene } from './underwater.js';
@@ -121,6 +121,12 @@ export class OverworldScene {
     // finished adventures announce themselves once you are back in control
     const Q = this.game.state.quests;
     if (Q?.msgs?.length) { const m = Q.msgs.splice(0); audio.sfx('fanfare'); this.game.say(m); saveGame(this.game.state); return; }
+    // meaningful changes in the ECD assessment: XP gained, new levels, new titles
+    if ((this.newsAt = (this.newsAt || 0) - dt) <= 0) {
+      this.newsAt = 0.5;
+      const news = progressNews(this.game.state, DISCIPLINES);
+      if (news.length) { audio.sfx(news.some((l) => l.startsWith('NEW TITLE')) ? 'fanfare' : 'confirm'); this.game.say(news); saveGame(this.game.state); return; }
+    }
     if (inp.pressed('debug')) this.game.debug = !this.game.debug;
     if (inp.pressed('start')) { openStartMenu(this.game, this); return; }
     if (inp.pressed('map')) { toolUsed(this.game.state, 'map'); this.game.push(new MapScene(this.game)); return; }

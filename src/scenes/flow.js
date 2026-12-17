@@ -8,6 +8,7 @@ import { OverworldScene } from './overworld.js';
 import { defaultProfile } from '../avatar.js';
 import { normalizeRemnants } from '../remnants.js';
 import { placeFirstMeeting } from '../darwin.js';
+import { bindFlow } from '../ecd/flow.js';
 
 function freshStats() { return Object.fromEntries(DISCIPLINES.map((d) => [d, 0])); }
 
@@ -31,6 +32,7 @@ export function newGame(game, seed, profile = defaultProfile(), classCode = null
     steps: 0,
     playTime: 0,
   };
+  bindFlow(game.state, speciesById); // puzzle difficulty follows the player's flow zone
   placeFirstMeeting(world, game.state, town);
   game.scenes = [];
   game.push(new OverworldScene(game));
@@ -50,6 +52,7 @@ export function continueGame(game) {
   const state = loadGame();
   if (!state) return false;
   migrate(state);
+  bindFlow(state, speciesById); // before any rule is built: studied species keep theirs
   migratePuzzles(state, speciesById);
   game.state = state;
   game.world = new World(state.seed, state.picked);

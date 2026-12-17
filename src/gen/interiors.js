@@ -45,7 +45,7 @@ const LAB_THINGS = {
   [T.SEQUENCER]: ['The DNA SEQUENCER hums. The scientist runs your samples through it.'],
   [T.TANK]: ['A specimen tank. Something orange and very calm floats inside.'],
   [T.MICROSCOPE]: ['A microscope. On the slide: cells with three strands of DNA!', 'A microscope. Someone left a slide of crystal-lattice shell.'],
-  [T.BOARD]: ['A whiteboard: "HYPOTHESIS -> PREDICTION -> TEST -> REPEAT".', 'A chart of degrees: B.Sc., M.Sc., Ph.D., Professor, Laureate.'],
+  [T.BOARD]: ['A whiteboard: "HYPOTHESIS -> PREDICTION -> TEST -> REPEAT".', 'A chart of titles: B.Sc., M.Sc., Ph.D., Professor, Laureate. "Earned by how you do research, not by what you collect."'],
   [T.PLANT]: ['A lab plant. Its label reads: "Do not feed to specimens".'],
 };
 

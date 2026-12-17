@@ -14,7 +14,7 @@ import { REGION } from '../config.js';
 // its predictions. A hypothesis needs several confirmed predictions from at
 // least two individuals before it can go to peer review at a field station.
 import { RNG } from '../rng.js';
-import { COLOR_HEX, DISC_INFO, degreeIndex } from '../species.js';
+import { COLOR_HEX, DISC_INFO } from '../species.js';
 import {
   behaviourFor, INDIVIDUALS_NEEDED, behaviourRecord, buildCandidates, evidenceNeeded, consistent, nextSample, paperTier, SAMPLE_TIERS,
   makeIndividual, individualFromTraits, ruleOf, sameRule, speciesBehaviours, HABITAT_MAX,
@@ -24,7 +24,8 @@ import { ChoiceScene, paginate } from './dialog.js';
 import { nearestTown } from '../gen/wanderers.js';
 import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
-import { evidence, logEvent, ensureEcd, once } from '../ecd/model.js';
+import { evidence, logEvent, ensureEcd, once, discSummary, setTask } from '../ecd/model.js';
+import { difficultyOf, taskShift, flowEncounter, flowSolved } from '../ecd/flow.js';
 import { variantFreq, isVariant, outcomeFor, allowedMiss, fitOf, noiseWord } from '../noise.js';
 
 const MENU = ['OBSERVE', 'TEST', 'SAMPLE', 'HYPOTHESIS', 'BAG', 'LEAVE'];
@@ -43,17 +44,19 @@ export class EncounterScene {
     this.onEnd = onEnd;
     const r = (this.r = new RNG((Math.random() * 4294967296) >>> 0));
     const st = game.state;
-    this.degree = degreeIndex(st.published[sp.disc] || 0);
+    // the player's ECD level in this discipline (not points): Developing+ gives
+    // a little more patience, Proficient+ the automatic strike, and so on
+    this.degree = discSummary(st, sp.disc).level;
     const F = (this.fx = techFx(st));
     this.habitat = opts.habitat || sp.habitat || 'grass';
     this.techPatience = patienceBonus(F, sp, this.habitat);
     this.illPatience = (hasStatus(st, 'poison') ? 2 : 0) + (hasStatus(st, 'chill') ? 1 : 0);
-    this.patience = Math.max(2, 6 + this.degree + this.techPatience - this.illPatience);
+    this.patience = Math.max(2, 6 + Math.min(4, Math.max(0, this.degree - 1)) + this.techPatience - this.illPatience);
     this.next = st.next || {};
     st.next = {}; // one-encounter boosts are used up now
     this.freeTests = F.freeTest + (this.next.gum ? 3 : 0);
     this.freeWatches = F.freeWatch;
-    this.autoStrike = this.degree >= 1;
+    this.autoStrike = this.degree >= 2;
     this.entry = st.journal[sp.id] || (st.journal[sp.id] = { seen: 0, documented: false, inds: 0 });
     this.revisit = !!opts.revisit;
     if (!this.revisit) this.entry.seen++;
@@ -100,6 +103,10 @@ export class EncounterScene {
     this.truth = ruleOf(sp, this.key);
     this.rec = behaviourRecord(this.entry, this.key, this.B.pv);
     this.need = evidenceNeeded(sp, this.degree);
+    // flow model: this puzzle's difficulty, and the ECD task context it sets
+    this.d = difficultyOf(sp);
+    setTask(st, { disc: sp.disc, shift: taskShift(this.d), d: this.d });
+    this.flowStart = { conf: this.rec.conf, status: this.rec.status, obs: this.rec.obs.length };
     // individual variation: far lineages carry a variant; DNA tells who has it
     this.v = variantFreq(sp);
     this.indsNeeded = this.v > 0 ? 3 : INDIVIDUALS_NEEDED;
@@ -133,7 +140,7 @@ export class EncounterScene {
     const first = this.observe(this.naturalInput(), 'natural');
     this.seedObs = [this.shown];
     intro.push(...first);
-    const extra = (this.degree >= 3 ? 1 : 0) + F.extraObs + (this.next.focus ? 2 : 0);
+    const extra = (this.degree >= 4 ? 1 : 0) + F.extraObs + (this.next.focus ? 2 : 0);
     for (let k = 0; k < extra; k++) {
       intro.push(k ? 'And another:' : 'You catch more details:', ...this.observe(this.B.randomInput(r, sp, this.truth), 'natural'));
       this.seedObs.push(this.shown);
@@ -228,6 +235,13 @@ export class EncounterScene {
     if (this.refutedHere && rec.justRefuted) evidence(st, 'revise_speed', false);
     if (this.ended) return;
     this.ended = true;
+    // flow model: did this encounter move the puzzle forward?
+    const f0 = this.flowStart;
+    if (f0 && f0.status === 'open') {
+      const progress = rec.conf > f0.conf || rec.status !== 'open' || this.proposedHere || (this.refutedHere && !!rec.hyp);
+      flowEncounter(st, this.sp, progress);
+    }
+    setTask(st, null);
     const finish = () => { this.game.pop(); this.onEnd?.(result); };
     // sometimes the creature leaves something behind
     const found = rollRemnant(st, this.sp, this.group, { force: this.healedHere ? 'essence' : null });
@@ -310,6 +324,7 @@ export class EncounterScene {
       if (!rec.encs.includes(this.encId)) rec.encs.push(this.encId);
       if (rec.status === 'open' && rec.conf >= this.need && rec.inds.length >= this.indsNeeded && (rec.risky || 0) >= 1) {
         rec.status = 'claim';
+        flowSolved(this.game.state, sp);
         evidence(this.game.state, 'multi_session', rec.encs.length >= 2, `${rec.encs.length} encounter${rec.encs.length > 1 ? 's' : ''}`);
         logEvent(this.game.state, `Hypothesis ready for review: ${sp.name} ${this.label.toLowerCase()}`);
         this.sfxLater = 'confirm';
@@ -348,7 +363,7 @@ export class EncounterScene {
     st.notes[sp.disc] = (st.notes[sp.disc] || 0) + 2;
     this.sfxLater = 'refute';
     return [...(why || [`Your hypothesis predicted "${B.outText(sp, { i: o.i, o: predicted })}", but that is not what happened!`]),
-      `REFUTED: "${hypText}". A refutation is still knowledge. (+2 notes)`];
+      `REFUTED: "${hypText}". A refutation is still knowledge.`];
   }
 
   struck(i) {
@@ -364,7 +379,7 @@ export class EncounterScene {
   }
   fit(rule) { return fitOf(this.B, rule, this.rec.obs, this.v, (o) => this.known(o)); }
   // difficulty of statistical evidence grows with the variant frequency, without limit
-  statB() { return { b: 0.6 + 0.12 * (this.sp.tier - 5) }; }
+  statB() { return { b: 0.6 + 0.12 * (this.d - 5) }; }
 
   tired(kind) {
     if (kind === 'test' && this.freeTests > 0) return false;
@@ -484,7 +499,7 @@ export class EncounterScene {
         evo.variants = (evo.variants || 0) + 1;
         st.notes.Biology = (st.notes.Biology || 0) + 6 + this.sp.tier;
         logEvent(st, `Discovered a genetic variant in ${this.sp.name}`);
-        geno.push(`DISCOVERY! A genetic variant in ${this.sp.name} explains why some individuals break the rule. (+${6 + this.sp.tier} Biology notes)`);
+        geno.push(`DISCOVERY! A genetic variant in ${this.sp.name} explains why some individuals break the rule.`);
       }
     }
     if (this.sp.disc === 'Biology') {
@@ -772,7 +787,7 @@ export class EncounterScene {
     // header
     if (!theory) {
       ui.text(sp.name, 4, 3);
-      ui.text(`${sp.disc.toUpperCase()}  GEN ${sp.tier}`, 4, 13, { size: 5, color: this.info.color });
+      ui.text(`${sp.disc.toUpperCase()}  GEN ${sp.tier}  ·  CHALLENGE ${this.d}`, 4, 13, { size: 5, color: this.info.color });
       const ind = this.ind;
       const who = `${ind.sex === 'F' ? 'F' : 'M'} size${ind.size} shade${ind.shade} marks${ind.marks}`;
       ui.text(this.group.length > 1 ? `#${this.focus + 1}/${this.group.length} ${who}` : who, 4, 20, { size: 5, color: MUTED });

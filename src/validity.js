@@ -75,7 +75,7 @@ export const SYSTEM_ARGUMENT = {
       '# Is the design correct?',
       'A design is correct if an artifact built to it, used according to its use plan, would realise the function.',
       '+ Inquiry: every encounter is a small experiment with a hidden rule; ideas must fit ALL data and survive risky tests.',
-      '+ Gameful: an open, endless world (autonomy), degrees and papers (competence), townsfolk, collaborators and other researchers (relatedness).',
+      '+ Gameful: an open, endless world (autonomy), titles earned from the assessed skills, and papers (competence), townsfolk, collaborators and other researchers (relatedness).',
       '+ Assessment: Evidence-Centered Design turns play into formative feedback.',
       '? Expert review against science standards (NGSS practices) and gameful design theory.',
       '! The design could be fun without being educational, or educational without being fun.',
