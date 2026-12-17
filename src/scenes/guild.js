@@ -123,11 +123,11 @@ export function talkGuild(game, town, b) {
 // The computer science initiation ends with a choice you cannot take back.
 function chooseKey(game, town) {
   const st = game.state, name = playerName(st);
-  game.say(['"You saw it. The glitch."', 'The keeper puts two keys on the counter: one of old BRASS, one that glows faintly GREEN.', '"Take the brass key and you go home. This was a repair shop, I fixed nothing, you remember nothing important."', `"Take the green key, ${name}, and you will see what this world is made of. All of it. There is no going back."`],
-    () => ask(game, 'TWO KEYS', 'Which key do you take?', ['THE BRASS KEY', 'THE GREEN KEY'], (i) => {
-      logEvent(st, `Repair shop: took the ${i ? 'green' : 'brass'} key`);
-      if (i === 0) { game.say(['"Good night, then." The keeper goes back to the radio.', '(You can come back. The green key will wait.)']); return; }
-      game.say(['The key is warm. The shop flickers. The walls, the counter, your own hands: for a moment they are made of tiny green numbers, falling like rain.', 'Then it is a shop again. But now you know.', '"One more thing," says the keeper. "Power to read the code is power. Tell me what you would do with it."'], () => {
+  game.say(['"You saw it. The glitch."', 'The keeper opens a hand. Two pills: one BLUE, one RED.', '"Sugar, both of them. The pill does nothing. The CHOICE does everything."', '"Blue, and you go home. This was a repair shop, I fixed a radio, nothing happened here."', `"Red, ${name}, and you see what this world is made of. All of it. There is no going back."`],
+    () => ask(game, 'TWO PILLS', 'Which pill do you take?', ['THE BLUE PILL', 'THE RED PILL'], (i) => {
+      logEvent(st, `Repair shop: took the ${i ? 'red' : 'blue'} pill`);
+      if (i === 0) { game.say(['"Sweet dreams, then." The keeper goes back to the radio.', '(You can come back. The red pill will wait.)']); return; }
+      game.say(['It tastes of sugar. Then the shop flickers. The walls, the counter, your own hands: for a moment they are made of tiny green numbers, falling like rain.', 'Then it is a shop again. But now you know.', '"One more thing," says the keeper. "Power to read the code is power. Tell me what you would do with it."'], () => {
         join(game, 'cs', town);
         st.codeVision = false;
       });
