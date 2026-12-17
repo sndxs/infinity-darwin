@@ -30,6 +30,7 @@ solo del modelo ECD.
 | 11 | Dunlosky & Rawson 2012, sobreconfianza | Antes del peer review: "HOW SURE ARE YOU?" sobre una afirmación. El veredicto dice si tu confianza coincidió con el resultado ("Confidence is not evidence..."). | `menu.js`, `interior.js` |
 | 12 | Schwartz & Bransford 1998, casos contrastados | La primera vez en cada puzzle que dos observaciones difieren en UNA sola variable y el resultado cambia: "CONTRAST: ... differ ONLY in food ... So food matters here. Does your idea say why?" Máx. 4 por partida, hasta grado 2. | `encounter.js` |
 | 13 | Zimmerman & Kitsantas 1997; Bandura & Schunk 1981, metas cercanas de proceso | Nueva opción **MY GOAL** con Amara: eliges una meta de proceso (2 tests arriesgados, cambiar una sola cosa 3 veces, 4 casos nuevos, revisar tras un fallo). El progreso se ve en los encuentros ("YOUR GOAL: 2/4"). Tras 2 metas cumplidas se desbloquea una meta de resultado (paper aceptado). | `goals.js`, `library.js`, `encounter.js`, `menu.js` |
+| 14 | Mayer 2009, coherencia (carga cognitiva) | Auditoría con autopiloto: ~1,6 mensajes de ayuda v4 por encuentro, aceptable. Se quitó una redundancia: si tu predicción no coincidía con tu propia idea salían "Careful" y "SURPRISE" juntos; ahora sale solo "Careful". | `encounter.js` |
 
 ---
 
@@ -491,3 +492,36 @@ medición está hecha; faltaba convertirla en una meta propia.
 **Prueba:** elegí "4 new cases" con Amara; en un encuentro, 8 tests mostraron
 1/4, 2/4, 3/4 y GOAL MET. Con 2 metas cumplidas aparece "Get a paper
 accepted", y aceptar un paper la completa.
+
+---
+
+## Ciclo 14. Auditoría de carga: ¿demasiados mensajes?
+
+**Paper:** Mayer (2009). *Multimedia Learning* (2.ª ed.), principio de
+**coherencia**: se aprende mejor cuando se quita el material que no hace falta
+(y Sweller, teoría de la carga cognitiva: la memoria de trabajo es limitada).
+(Principio conocido; no leí un texto nuevo en esta sesión.)
+
+**Por qué ahora:** los ciclos 6, 7, 8, 10, 12 y 13 añadieron mensajes al
+encuentro. Cada uno se justifica solo, pero juntos podían saturar. Antes de
+añadir más, había que medir.
+
+**Medición:** autopiloto, 6 encuentros, partida nueva. El autopiloto registra
+cada texto dos veces; corregido eso, unas 10 líneas de ayuda v4 en 6 encuentros
+(~1,6 por encuentro), frente a ~80 líneas totales. Carga aceptable, y la mayoría
+de ayudas se desvanecen solas (ejemplo resuelto: 2 encuentros; THINK: 3 veces;
+CONTRAST: 4 veces; guía: hasta grado 1).
+
+**Problema encontrado:** al predecir algo distinto de lo que dice tu propia
+idea, salían dos mensajes seguidos ("Careful..." y "SURPRISE!..."). La sorpresa
+ahí no tiene sentido: el error es de lectura de tu idea, no de expectativa.
+
+**Implementado:** un solo mensaje. "Careful" tiene prioridad; "SURPRISE" solo
+si tu predicción sí era la de tu idea y el mundo la rompió (`doTest` en
+`encounter.js`).
+
+**Prueba:** forzando predicciones distintas de la idea, cada test muestra
+exactamente un mensaje de predicción. El autopiloto corrió sin errores.
+
+**Para el futuro:** si se añaden más ayudas al encuentro, repetir esta medición
+y mantener ~2 o menos por encuentro.

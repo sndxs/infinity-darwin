@@ -617,8 +617,10 @@ export class EncounterScene {
     }
     if (hasGuess) {
       const pre = [];
+      // one message, not two (coherence: Mayer 2009). Misreading your own idea
+      // is the thing to fix first, so it wins over the surprise.
       if (guess !== hypSays) pre.push(`Careful: you predicted "${said(guess)}", but your own idea says "${said(hypSays)}" here. Work out what your idea predicts before testing it.`);
-      if (o.o !== guess) pre.push(`SURPRISE! You expected "${said(guess)}". A broken expectation is the moment to learn something.`);
+      else if (o.o !== guess) pre.push(`SURPRISE! You expected "${said(guess)}". A broken expectation is the moment to learn something.`);
       else pre.push('Just as you predicted.');
       logEvent(this.game.state, `Predicted before testing: ${guess === hypSays ? 'matched own idea' : 'did not match own idea'}, ${o.o === guess ? 'came true' : 'surprise'}`);
       lines.splice(1, 0, ...pre);
