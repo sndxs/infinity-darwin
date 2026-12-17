@@ -32,6 +32,7 @@ solo del modelo ECD.
 | 13 | Zimmerman & Kitsantas 1997; Bandura & Schunk 1981, metas cercanas de proceso | Nueva opción **MY GOAL** con Amara: eliges una meta de proceso (2 tests arriesgados, cambiar una sola cosa 3 veces, 4 casos nuevos, revisar tras un fallo). El progreso se ve en los encuentros ("YOUR GOAL: 2/4"). Tras 2 metas cumplidas se desbloquea una meta de resultado (paper aceptado). | `goals.js`, `library.js`, `encounter.js`, `menu.js` |
 | 14 | Mayer 2009, coherencia (carga cognitiva) | Auditoría con autopiloto: ~1,6 mensajes de ayuda v4 por encuentro, aceptable. Se quitó una redundancia: si tu predicción no coincidía con tu propia idea salían "Careful" y "SURPRISE" juntos; ahora sale solo "Careful". | `encounter.js` |
 | 15 | Smith, Carey & Wiser 1985, peso vs densidad | **Puzzle de física FLOTAR**: nueva variable PEBBLES (piedras que carga). Cada piedra hace su cuerpo más denso, así que flotar depende de la densidad, no del peso. La idea rival "lo pesado se hunde" aparece y se refuta con una carga pesada en salmuera densa. Arreglado: la etiqueta bajo el tanque mostraba el índice crudo. | `physics.js`, `encounter.js` |
+| 16 | Krebs et al. 1977, dieta óptima (carboneros) | **Puzzle de biología CAZAR**: nueva variable BIG PREY AROUND (pocas/muchas). Nueva regla de dieta óptima: con muchas presas grandes ignora las chicas aunque estén cerca. "Más grande siempre es mejor, esté donde esté" pasa de regla verdadera a rival errónea (ignora el costo de la persecución). | `biology.js` |
 
 ---
 
@@ -570,3 +571,39 @@ cambiar la masa del cuerpo sin cambiar su volumen.
 aparecieron los rivales "heavy things sink" (74), "pebbles change nothing"
 (60) y el antiguo "denser liquid pulls it down" (26), siempre coherentes con
 las notas. En un encuentro, la fila PEBBLES y el dibujo funcionan.
+
+---
+
+## Ciclo 16. Biología: la dieta óptima
+
+**Paper:** Krebs, Erichsen, Webber & Charnov (1977). *Optimal prey selection in
+the great tit (Parus major).* Animal Behaviour 25(1).
+
+**Qué dice:** cinco carboneros cautivos elegían entre presas rentables y poco
+rentables que pasaban en una cinta. Cuando ambas eran raras, comían las dos.
+Cuando las presas rentables se volvían frecuentes, **ignoraban las poco
+rentables, sin importar lo frecuentes que fueran ellas**, tal como predice el
+modelo de dieta óptima (la transición fue gradual, no de golpe: los pájaros
+dedicaban tiempo a muestrear).
+
+**Análisis:** el puzzle CAZAR ya usaba forrajeo óptimo (tamaño × k ≥
+distancia), pero le faltaba la predicción más característica del campo: la
+decisión sobre una presa depende de **qué otras presas hay**. Además, una de
+las reglas verdaderas era "persigue presas de tamaño ≥ n, por lejos que estén",
+que contradice el costo de la persecución: un biólogo la descartaría.
+
+**Implementado** (`src/disciplines/biology.js`, `hunt.pv = 3`):
+- Nueva fila **BIG PREY AROUND** (FEW / MANY); se ve en la narración y en el
+  dibujo (presas grandes al fondo).
+- Nueva regla **diet**: persigue si vale la carrera y, cuando hay MANY presas
+  grandes, ignora las menores que s. Es la regla más frecuente desde el nivel 1.
+- "Bigger is always better, however far" pasa a **rival errónea**, junto con
+  "hunts only when big prey are MANY" (confundir abundancia con decisión).
+- En las reglas que no dependen de la abundancia, la nueva variable es
+  irrelevante: descubrirlo también es razonamiento científico (y el sondeo del
+  ciclo 10 ayuda).
+
+**Prueba:** 10 especies de biología con caza: reglas verdaderas diet (6), near
+(3), ratio (1). En 200 conjuntos de candidatas aparecen las rivales "bigger is
+better" (95) y "only when plentiful" (51), siempre coherentes con las notas.
+El encuentro muestra las tres filas y el dibujo.

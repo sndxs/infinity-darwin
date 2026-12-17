@@ -4,9 +4,10 @@
 //   FEEDING   foods of different kinds, colours and sizes: trophic guilds
 //             (herbivore, insectivore, frugivore...), aposematism (it avoids
 //             prey in warning colours), gape limits (nothing bigger than k).
-//   HUNTING   prey size and distance -> does it give chase? Optimal
-//             foraging: it chases when the energy gained beats the cost
-//             of the chase (size x k >= distance).
+//   HUNTING   prey size, distance and how many big prey are around -> does
+//             it give chase? Optimal foraging (size x k >= distance) and
+//             the optimal diet: with big prey plentiful, small ones are
+//             ignored. Rival: bigger is always better, however far.
 //   COURTSHIP two suitors: size, plumage brightness, symmetry. Honest
 //             signals (symmetry, brightness), stabilising preference.
 //   NESTING   temperature (deg C): its thermal tolerance range.
@@ -109,58 +110,80 @@ const feed = {
 };
 
 // ---------------------------------------------------------------- HUNTING (optimal foraging)
+// Optimal diet (Krebs, Erichsen, Webber & Charnov 1977, great tits): a prey is
+// worth chasing when its energy beats the cost of the chase; and when big,
+// profitable prey are PLENTIFUL, small prey are ignored, however close. When
+// big prey are scarce, any prey worth the run is taken. "Bigger is always
+// better, however far" ignores the cost: it is a rival idea, not a rule.
 const PREY_MAX = 6, DIST_MAX = 9;
+const worth = (rule, i) => i.n * rule.a >= i.d;
 function chases(rule, i) {
+  const p = i.p || 0;
   switch (rule.k) {
-    case 'ratio': return i.n * rule.a >= i.d; // gain (prey size) worth the cost (distance)
-    case 'near': return i.d <= rule.d; // only short chases
-    case 'big': return i.n >= rule.n; // only big prey
-    case 'ratioMin': return i.n * rule.a >= i.d && i.n >= rule.n;
+    case 'ratio': return worth(rule, i); // gain (prey size) worth the cost (distance)
+    case 'near': return i.d <= rule.d; // a sit-and-wait hunter: only short lunges
+    case 'diet': return worth(rule, i) && (p === 0 || i.n >= rule.s); // the optimal diet
+    case 'ratioMin': return worth(rule, i) && i.n >= rule.n;
+    case 'big': return i.n >= rule.n; // rival: bigger is always better, however far
+    case 'plenty': return worth(rule, i) && p === 1; // rival: hunts only when prey is plentiful
     case 'any': return true; // a rival only
     default: return false;
   }
 }
 const ALL_HUNT = [];
-for (let n = 1; n <= PREY_MAX; n++) for (let d = 1; d <= DIST_MAX; d++) ALL_HUNT.push({ n, d });
+for (let p = 0; p <= 1; p++) for (let n = 1; n <= PREY_MAX; n++) for (let d = 1; d <= DIST_MAX; d++) ALL_HUNT.push({ n, d, p });
 const hunt = {
   key: 'hunt',
-  pv: PUZZLE_VERSION,
+  pv: 3,
   label: () => 'HUNTING',
   verb: () => 'stalking prey',
   makeRule(r, sp, tier) {
-    const k = tier === 0 ? r.pick(['ratio', 'near', 'big']) : weighted(r, { ratio: 4, near: 1, big: 1, ...(tier >= 2 ? { ratioMin: 2 } : {}) });
+    const k = tier === 0 ? r.pick(['ratio', 'ratio', 'near']) : weighted(r, { ratio: 2, diet: 4, near: 1, ...(tier >= 2 ? { ratioMin: 2 } : {}) });
     if (k === 'ratio') return { k, a: r.int(1, 2) };
     if (k === 'near') return { k, d: r.int(3, 6) };
-    if (k === 'big') return { k, n: r.int(3, 5) };
+    if (k === 'diet') return { k, a: r.int(1, 2), s: r.int(3, 4) };
     return { k, a: r.int(1, 2), n: r.int(2, 3) };
+  },
+  // rivals that fit the notes but go against foraging economics
+  wrongRule(r, sp, known) {
+    for (let t = 0; t < 16; t++) {
+      const k = r.pick(['big', 'big', 'plenty']);
+      const rule = k === 'big' ? { k, n: r.int(2, 5), wrong: 1 } : { k, a: r.int(1, 2), wrong: 1 };
+      if (known.every((o) => chases(rule, o.i) === o.o)) return rule;
+    }
+    return null;
   },
   outcome: chases,
   sig: (rule) => ALL_HUNT.map((i) => (chases(rule, i) ? 1 : 0)).join(''),
   inputs: () => ALL_HUNT,
-  randomInput: (r) => ({ n: r.int(1, PREY_MAX), d: r.int(1, DIST_MAX) }),
-  initInput: () => ({ n: 2, d: 4 }),
-  dims: [(i) => i.n, (i) => i.d],
+  randomInput: (r) => ({ n: r.int(1, PREY_MAX), d: r.int(1, DIST_MAX), p: r.int(0, 1) }),
+  initInput: () => ({ n: 2, d: 4, p: 0 }),
   rows: () => [
     { label: 'PREY SIZE', get: (i) => String(i.n), step: (i, d) => { i.n = ((i.n - 1 + d + PREY_MAX) % PREY_MAX) + 1; } },
     { label: 'DISTANCE', get: (i) => `${i.d} m`, step: (i, d) => { i.d = ((i.d - 1 + d + DIST_MAX) % DIST_MAX) + 1; } },
+    { label: 'BIG PREY AROUND', get: (i) => (i.p ? 'MANY' : 'FEW'), step: (i) => { i.p = i.p ? 0 : 1; } },
   ],
   ruleText(sp, rule) {
+    const run = (a) => `prey size${a > 1 ? ` x ${a}` : ''} at least the distance`;
     switch (rule.k) {
-      case 'ratio': return `Chases when the meal is worth the run: prey size${rule.a > 1 ? ` x ${rule.a}` : ''} at least the distance (optimal foraging)`;
-      case 'near': return `Chases only prey within ${rule.d} m, whatever its size`;
-      case 'big': return `Chases only prey of size ${rule.n} or more, however far`;
-      case 'ratioMin': return `Chases when prey size${rule.a > 1 ? ` x ${rule.a}` : ''} is at least the distance, and never prey smaller than ${rule.n}`;
+      case 'ratio': return `Chases when the meal is worth the run: ${run(rule.a)} (optimal foraging)`;
+      case 'near': return `Chases only prey within ${rule.d} m, whatever its size (a sit-and-wait hunter)`;
+      case 'diet': return `Chases prey worth the run (${run(rule.a)}); when big prey are MANY, it ignores prey smaller than ${rule.s} (optimal diet)`;
+      case 'ratioMin': return `Chases when ${run(rule.a)}, and never prey smaller than ${rule.n}`;
+      case 'big': return `Chases any prey of size ${rule.n} or more, however far: bigger is always better`;
+      case 'plenty': return `Hunts only when big prey are MANY, and then chases prey worth the run (${run(rule.a)})`;
       default: return 'Chases everything';
     }
   },
-  obsText: (sp, o) => [`size ${o.i.n} at ${o.i.d} m`, o.o ? 'CHASES' : 'IGNORES', o.o],
+  obsText: (sp, o) => [`size ${o.i.n} at ${o.i.d} m, ${o.i.p ? 'many' : 'few'} big`, o.o ? 'CHASES' : 'IGNORES', o.o],
   outText: (sp, o) => (o.o ? 'CHASES' : 'IGNORES'),
-  narrate: (sp, o) => `A prey of size ${o.i.n} moves ${o.i.d} m away. ${o.o ? 'It gives chase!' : 'It does not bother.'}`,
-  testNarrate: (sp, o) => `You release a decoy prey of size ${o.i.n} at ${o.i.d} m. ${sp.name} ${o.o ? 'gives chase!' : 'does not bother.'}`,
+  narrate: (sp, o) => `${o.i.p ? 'Big prey are everywhere today.' : 'Big prey are scarce today.'} A prey of size ${o.i.n} moves ${o.i.d} m away. ${o.o ? 'It gives chase!' : 'It does not bother.'}`,
+  testNarrate: (sp, o) => `With ${o.i.p ? 'many' : 'few'} big prey around, you release a decoy prey of size ${o.i.n} at ${o.i.d} m. ${sp.name} ${o.o ? 'gives chase!' : 'does not bother.'}`,
   testHint: () => 'A: release',
   draw(g, sp, i) {
     g.fillStyle = '#9a9488';
     for (let k = 0; k < DIST_MAX; k++) g.fillRect(118 + k * 5, 80, 3, 1);
+    if (i.p) for (let k = 0; k < 3; k++) g.fillRect(150 + k * 7, 60, 5, 5); // big prey in the distance
     g.fillStyle = INK;
     const x = 118 + (i.d - 1) * 5, s = 1 + i.n;
     g.fillRect(x, 79 - s, s, s);
