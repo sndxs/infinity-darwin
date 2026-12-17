@@ -33,6 +33,15 @@ const YES = '#2e9a46', NO = '#d04040';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const MAX_OBS = 40;
 
+// After a puzzle is solved: effort-and-challenge framing (Dweck). A puzzle
+// solved at first try did not stretch you, so the flow model will raise the
+// challenge; one that took many visits is credited to persistence.
+function solvedNote(encounters) {
+  if (encounters <= 1) return ['That one did not make you struggle much. The next puzzles will stretch you more.'];
+  if (encounters >= 4) return [`It took ${encounters} encounters of patient work. Your persistence paid off.`];
+  return [];
+}
+
 export class EncounterScene {
   constructor(game, sp, where, onEnd, opts = {}) {
     this.game = game;
@@ -215,7 +224,7 @@ export class EncounterScene {
   // Messages are wrapped and split into pages of up to 3 lines, all the same size.
   say(lines, then) {
     this.msgQueue = paginate(this.game.ui, lines);
-    this.after = then || (() => { this.mode = 'menu'; });
+    this.after = then || (() => { if (this.pendingExplain) this.askExplain(); else this.mode = 'menu'; });
     this.nextMsg();
   }
   nextMsg() {
@@ -225,6 +234,68 @@ export class EncounterScene {
     this.chars = 0;
     this.mode = 'msg';
   }
+  // Growth-mindset feedback (O'Rourke et al., CHI 2014, "Brain Points"):
+  // notice and name good research PROCESS (new cases, risky tests, one change
+  // at a time, revising after a refutation), never talent. No points: titles
+  // stay with the ECD model.
+  // Focused self-explanation (McLaren et al., ICLS 2022; Johnson & Mayer 2010):
+  // right after a claim, the player picks which of THEIR OWN tests could have
+  // proved the idea wrong, then reads why. Taught, not scored.
+  explainQuestion() {
+    const { rec } = this;
+    const hk = this.B.ruleText(this.sp, rec.hyp);
+    const tests = rec.obs.filter((o) => o.r != null && o.hk === hk);
+    const risky = tests.filter((o) => o.r && o.rv);
+    const safe = tests.filter((o) => !o.r);
+    if (!risky.length || !safe.length) return null;
+    const r = new RNG(rec.obs.length * 7919 + 17);
+    const shuffle = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(r.next() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+    return shuffle([r.pick(risky), ...shuffle([...safe]).slice(0, 2)]);
+  }
+  askExplain() {
+    const opts = this.pendingExplain;
+    this.pendingExplain = null;
+    const { B, sp, rec } = this, st = this.game.state;
+    const text = (o) => B.obsText(sp, o).slice(0, 2).join(' -> ');
+    this.lines = []; this.msg = '';
+    this.game.push(new ChoiceScene(this.game, {
+      x: 4, y: 60, w: 168, size: 5.5, lineH: 12, cancelable: false,
+      options: opts.map((o) => text(o).slice(0, 40)),
+      drawExtra: (ui) => {
+        ui.box(4, 4, 168, 52);
+        ui.text('EXPLAIN IT TO YOURSELF', 10, 8, { size: 5, color: '#3a6ec8' });
+        ui.wrap('Which of your tests could have proved your idea WRONG? (The others could not fail: every idea still standing agreed.)', 156, 5.5).slice(0, 4).forEach((l, k) => ui.text(l, 10, 18 + k * 8, { size: 5.5, color: INK }));
+      },
+      onSelect: (i) => {
+        const o = opts[i], best = opts.find((x) => x.r);
+        const ok = !!o.r;
+        logEvent(st, `Self-explanation (${sp.name}): ${ok ? 'picked a risky test' : 'picked a safe test'}`);
+        audio.sfx(ok ? 'confirm' : 'blip');
+        const rival = B.ruleText(sp, best.rv), mine = B.ruleText(sp, rec.hyp);
+        this.say([
+          ok ? 'Yes! That test could have failed.' : 'Not that one: there, every idea still standing predicted the same result, so it could not fail.',
+          `In "${text(best)}", your idea ("${mine}") and the rival "${rival}" predicted different things. Only a test like that can tell ideas apart.`,
+        ]);
+      },
+    }));
+  }
+
+  habit(kind) { (this.habits ||= {})[kind] = (this.habits[kind] || 0) + 1; }
+  habitLine() {
+    const h = this.habits || {};
+    const parts = [];
+    if (h.novel) parts.push(`${h.novel} new case${h.novel > 1 ? 's' : ''}`);
+    if (h.cov) parts.push(`${h.cov} test${h.cov > 1 ? 's' : ''} changing one thing`);
+    if (h.risky) parts.push(`${h.risky} risky test${h.risky > 1 ? 's' : ''}`);
+    if (h.revise) parts.push('a revised idea');
+    // like Brain Points, it takes two kinds of good moves, so mashing one button does not count
+    if (Object.keys(h).length < 2) return null;
+    const praise = h.revise ? 'You kept going after being wrong: that is how ideas get better.'
+      : h.risky ? 'You gave your idea a real chance to fail. That is what makes a test worth it.'
+        : 'Careful, varied tests: that is what makes the evidence strong.';
+    return `GOOD PROCESS: ${parts.join(', ')}. ${praise}`;
+  }
+
   end(result) {
     // evidence rules that look at the encounter as a whole
     const st = this.game.state, rec = this.rec;
@@ -245,11 +316,14 @@ export class EncounterScene {
     const finish = () => { this.game.pop(); this.onEnd?.(result); };
     // sometimes the creature leaves something behind
     const found = rollRemnant(st, this.sp, this.group, { force: this.healedHere ? 'essence' : null });
+    const habit = this.habitLine();
+    if (habit) logEvent(st, habit);
     if (found) {
       audio.sfx('item');
       logEvent(st, `Found a remnant of ${this.sp.name}`);
-      this.say(found, finish);
-    } else finish();
+      this.say([...(habit ? [habit] : []), ...found], finish);
+    } else if (habit) this.say([habit], finish);
+    else finish();
   }
 
   // ---------------------------------------------------------- science
@@ -278,6 +352,13 @@ export class EncounterScene {
     const ind = this.ind;
     this.riskyNow = this.candidates ? this.isRisky(input) : false;
     const o = { i: clone(input), o: outcomeFor(B, this.truth, input, isVariant(sp, ind.id)), ind: ind.id };
+    // for the self-explanation after a claim: was this a test of the idea, and could it have failed?
+    if (this.rec.hyp && this.candidates) {
+      o.r = this.riskyNow ? 1 : 0;
+      o.hk = B.ruleText(sp, this.rec.hyp);
+      const rival = this.candidates.find((c) => !sameRule(B, c, this.rec.hyp) && this.fit(c).ok && B.outcome(c, input) !== B.outcome(this.rec.hyp, input));
+      if (rival) o.rv = clone(rival);
+    }
     this.rec.obs.push(o);
     if (this.rec.obs.length > MAX_OBS) this.rec.obs.shift();
     this.shown = o;
@@ -324,12 +405,14 @@ export class EncounterScene {
       if (!rec.encs.includes(this.encId)) rec.encs.push(this.encId);
       if (rec.status === 'open' && rec.conf >= this.need && rec.inds.length >= this.indsNeeded && (rec.risky || 0) >= 1) {
         rec.status = 'claim';
-        flowSolved(this.game.state, sp);
+        const took = flowSolved(this.game.state, sp);
+        this.pendingExplain = this.explainQuestion();
         evidence(this.game.state, 'multi_session', rec.encs.length >= 2, `${rec.encs.length} encounter${rec.encs.length > 1 ? 's' : ''}`);
         logEvent(this.game.state, `Hypothesis ready for review: ${sp.name} ${this.label.toLowerCase()}`);
         this.sfxLater = 'confirm';
         return [`Prediction confirmed! That makes ${rec.conf} confirmations from ${rec.inds.length} individuals.`,
-          `That is enough evidence! Take your hypothesis to ${this.stationHint()} for peer review.`];
+          `That is enough evidence! Take your hypothesis to ${this.stationHint()} for peer review.`,
+          ...solvedNote(took)];
       }
       if (rec.status === 'claim') return ['As predicted.'];
       const more = [];
@@ -415,7 +498,7 @@ export class EncounterScene {
     const sameInd = (this.testedHere || []).some((t) => same(t.i, input) && t.ind === this.ind.id);
     if (this.v > 0 && seenBefore && !sameInd) evidence(st, 'stat_replicate', true, this.sp.name, this.statB());
     else if (sameInd || (seenBefore && !rec.hyp)) evidence(st, 'test_novel', false, 'repeated test');
-    else if (!seenBefore) evidence(st, 'test_novel', true);
+    else if (!seenBefore) { evidence(st, 'test_novel', true); this.habit('novel'); }
     (this.testedHere = this.testedHere || []).push({ i: clone(input), ind: this.ind.id });
 
     const live = this.candidates.filter((c) => this.fit(c).ok);
@@ -423,13 +506,13 @@ export class EncounterScene {
       if (live.length >= 2) evidence(st, 'test_discrim', new Set(live.map((c) => B.outcome(c, input))).size > 1);
     } else {
       const alts = live.filter((c) => !sameRule(B, c, rec.hyp));
-      if (alts.length) evidence(st, 'test_risky', alts.some((c) => B.outcome(c, input) !== B.outcome(rec.hyp, input)));
+      if (alts.length) { const risky = alts.some((c) => B.outcome(c, input) !== B.outcome(rec.hyp, input)); evidence(st, 'test_risky', risky); if (risky) this.habit('risky'); }
     }
     // control of variables: compare with the previous experiment in this encounter
     const dims = this.B.dims || (this.key === 'feed' ? ['n', 'c', 'f'].map((k) => (x) => x[k]) : this.key === 'court' ? [0, 1, 2].map((k) => (x) => x.b[k]) : null);
     if (dims && this.lastTest) {
       const changed = dims.filter((f) => f(this.lastTest) !== f(input)).length;
-      if (changed >= 1) evidence(st, 'test_cov', changed === 1, `${changed} change${changed > 1 ? 's' : ''}`);
+      if (changed >= 1) { evidence(st, 'test_cov', changed === 1, `${changed} change${changed > 1 ? 's' : ''}`); if (changed === 1) this.habit('cov'); }
     }
     this.lastTest = clone(input);
   }
@@ -545,6 +628,7 @@ export class EncounterScene {
     evidence(st, 'hyp_timing', rec.obs.length >= 3, `${rec.obs.length} obs`);
     if (rec.justRefuted) {
       evidence(st, 'revise', true);
+      this.habit('revise');
       if (this.refutedHere) evidence(st, 'revise_speed', true);
       rec.justRefuted = false;
     }

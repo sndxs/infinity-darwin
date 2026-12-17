@@ -128,6 +128,7 @@ export function flowSolved(st, sp) {
   if (d > F) delta += 0.3 * (d - F);
   nudge(st, sp.disc, delta, `${sp.name} solved at d${d} in ${enc} encounter${enc > 1 ? 's' : ''}`);
   t.enc = 0; t.idle = 0;
+  return enc;
 }
 
 // The flow profile for the Library (SKILLS & TESTS computer) and for diagnostics.

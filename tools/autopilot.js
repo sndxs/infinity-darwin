@@ -733,7 +733,7 @@ export async function longRun({ early = 6, hops = 10, fieldsPerStop = 2 } = {}) 
 
 // ---------------------------------------------------------------- public
 export async function newGame(seed = 4242) {
-  localStorage.removeItem('infinity-darwin-save-v3-oceana');
+  localStorage.removeItem('infinity-darwin-save-v4-papers');
   const f = await import('/src/scenes/flow.js');
   f.newGame(g(), seed);
   await sleep(400);

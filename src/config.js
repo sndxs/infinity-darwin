@@ -3,7 +3,7 @@ export const GAME_TITLE = 'INFINITY DARWIN';
 // Version 3 (OCEANA): seas, ports, ship voyages, islands, libraries and the
 // flow model. Its saves use their own key: v1 saves stay in the browser but
 // are not loaded, because the world and the ECD model changed too much.
-export const GAME_VERSION = 'v3 OCEANA';
+export const GAME_VERSION = 'v4 SELF-IMPROVEMENT VIA PAPERS';
 
 export const TILE = 16;            // pixels per tile
 export const VIEW_W = 11;          // tiles visible horizontally
@@ -18,7 +18,10 @@ export const REGION = 64;  // tiles per region side (each region has one road no
 // server (needs API credentials, see README).
 export const OFFICER_MODE = 'scripted';
 
-export const SAVE_KEY = 'infinity-darwin-save-v3-oceana';
+// Branch v4-papers keeps its own saves; on first run it starts from a COPY of
+// your v3 save (the v3 save itself is never changed).
+export const SAVE_KEY = 'infinity-darwin-save-v4-papers';
+export const PREV_SAVE_KEY = 'infinity-darwin-save-v3-oceana';
 
 export const STEP_TIME = 0.22; // seconds per tile when walking
 export const RUN_TIME = 0.12;  // seconds per tile when running (hold Shift)
