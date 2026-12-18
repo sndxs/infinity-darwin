@@ -104,6 +104,7 @@ solo del modelo ECD.
 | 85 | Prueba de regresión (sin paper nuevo: control de calidad después de 31 ciclos) | **Partida automática larga** con el mundo 2027, texto instantáneo: unos 2,5 minutos, 109 pasos, 10 encuentros, 1 paper aceptado, y visitas a la estación de campo, el mercado, el laboratorio de biotecnología y la estación de pruebas. **Cero errores** en la consola. | (ninguno) |
 | 86 | Wood & Wood 1999 (tutoría contingente: ayudar solo lo necesario); Aleven, Stahl, Schworm, Fischer & Wallace 2003, *Review of Educational Research* (búsqueda de ayuda en entornos de aprendizaje) | **PISTA a pedido.** En la pantalla de hipótesis, START da una pista que cada vez dice un poco más: (1) cuántas ideas siguen en pie y qué prueba las haría discrepar; (2) dos ideas concretas para comparar; (3) un caso que las separa. Nunca cuenta en contra. | `encounter.js` |
 | 87 | Nielsen 1994 (heurística 6: reconocer antes que recordar; heurística 10: ayuda y documentación); Game Accessibility Guidelines («detallar todos los controles») | **CONTROLS al día.** La tarjeta de controles del ciclo 69 suma las teclas de los ciclos 72, 83 y 86: START da una PISTA (hipótesis) o pone MARCAS (mapa), y ◀▶ muestra las notas como TABLA. El interlineado se ajusta para que todo quepa en una pantalla. | `menu.js` |
+| 88 | Zimmerman 2002 (fase de autorreflexión del aprendizaje autorregulado); Bannert & Reimann 2012 (indicaciones de reflexión); Di Stefano, Gino, Pisano & Staats 2016 (reflexionar después de practicar mejora el rendimiento) | **«THIS SITTING».** Al GUARDAR, una línea con lo que hiciste desde que te sentaste a jugar (especies nuevas, notas nuevas, papers aceptados) y una pregunta: ¿qué probarías primero la próxima vez? Solo cuentas reales; si no hubo avance, no aparece. | `save.js`, `menu.js`, `overworld.js` |
 
 ---
 
@@ -2516,6 +2517,19 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Problema:** los ciclos 72 (marcas en el mapa), 83 (tabla de notas) y 86 (pistas) agregaron teclas que solo se anunciaban en su propia pantalla. La tarjeta CONTROLS del ciclo 69, que promete «todo en un lugar», ya no estaba completa.
 - **Cambio:** nueva línea «ON SOME SCREENS: START gives a HINT (hypotheses) or places PINS (map). LEFT/RIGHT shows your notes as a TABLE.». El espacio entre bloques baja de 3 a 2 px para que la tarjeta siga cabiendo en una sola pantalla.
 - **Verificación:** captura de la tarjeta con las seis secciones; «A or B: close» no se tapa.
+
+## Ciclo 88: mirar atrás antes de parar (2026-12-18)
+
+- **Fuentes:**
+  - Zimmerman 2002: el aprendizaje autorregulado tiene tres fases (planificar, actuar y reflexionar), y la reflexión alimenta el plan siguiente;
+  - Bannert & Reimann 2012: las indicaciones breves de reflexión mejoran el aprendizaje en entornos abiertos;
+  - Di Stefano, Gino, Pisano & Staats 2016: unos minutos de reflexión después de practicar mejoraron el rendimiento más que practicar ese mismo tiempo.
+  - El plan del ciclo 67 cubre el «planificar» y el regreso del ciclo 82 el «retomar»; faltaba cerrar la sesión.
+- **Cambio:**
+  - **`save.js`:** `sittingStart(game)` toma una foto (especies, notas, papers) la primera vez que se crea el mapa en esta sesión. `sittingSummary(game)` compara con ella.
+  - **SAVE del menú:** después de «Your journey has been saved.» agrega, por ejemplo, «THIS SITTING: 1 new species, 3 new notes, 1 paper accepted. Before you stop, think: what would you test first next time?».
+  - Si no hubo avance, no dice nada. El guardado automático no la muestra.
+- **Verificación:** sin avance devuelve [], y con una especie, 3 notas y un paper, el texto de arriba.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

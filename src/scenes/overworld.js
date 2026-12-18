@@ -23,7 +23,7 @@ import { npcLines } from '../gen/dialogue.js';
 import { wanderersOf, wandererTalk } from '../gen/wanderers.js';
 import { darwinTick, idleDarwin, talkToDarwin } from '../darwin.js';
 import { InteriorScene } from './interior.js';
-import { saveGame, savedAt, SAVE_FAILED } from '../save.js';
+import { saveGame, savedAt, SAVE_FAILED, sittingStart } from '../save.js';
 import { breakDue } from '../breaks.js';
 import { personName } from '../gen/people.js';
 import { EncounterScene } from './encounter.js';
@@ -62,6 +62,7 @@ export class OverworldScene {
   constructor(game) {
     this.game = game;
     this.opaque = true;
+    sittingStart(game); // for the THIS SITTING summary on SAVE (cycle 88)
     // music changes with the place: each town and each continent has its own
     // songs; cold and rainy continents play in minor, the open sea is ambient
     this.music = () => {
