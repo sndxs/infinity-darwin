@@ -1,5 +1,5 @@
 // Text box and generic choice list. Both are overlay scenes (drawn over the scene below).
-import { textSpeed, getPrefs } from '../prefs.js';
+import { textSpeed, getPrefs, speak, hush } from '../prefs.js';
 
 // LARGE TEXT (cycle 61): bigger letters help readers with dyslexia and low
 // vision more than any font change (Rello, Pielot & Marcos 2016, "Make it
@@ -50,18 +50,20 @@ export class DialogScene {
     this.i = 0;
     this.chars = 0;
     this.t = 0;
+    this.spoken = -1; // which page was last read aloud (cycle 84)
   }
   update(dt) {
     this.t += dt;
     const inp = this.game.input;
     const total = this.pages[this.i].join('').length;
+    if (this.spoken !== this.i) { this.spoken = this.i; speak(this.pages[this.i].join(' ')); }
     if (this.chars < total) {
       this.chars += dt * textSpeed(); // the player's text speed (prefs.js)
       if (inp.pressed('a') || inp.pressed('b')) this.chars = total;
     } else if (inp.pressed('a') || inp.pressed('b')) {
       this.i++;
       this.chars = 0;
-      if (this.i >= this.pages.length) { this.game.pop(); this.onDone?.(); }
+      if (this.i >= this.pages.length) { hush(); this.game.pop(); this.onDone?.(); }
     }
   }
   drawUI(ui) {

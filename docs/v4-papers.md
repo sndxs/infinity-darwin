@@ -100,6 +100,7 @@ solo del modelo ECD.
 | 81 | Mayer 2009/2021 (coherencia y segmentación); Flesch-Kincaid como medida gruesa; Plain Language guidelines (frases de una idea) | **Auditoría de legibilidad.** Se midieron 3.333 frases del juego: 10,1 palabras por frase, grado Flesch-Kincaid 5,1 (adecuado para 12+). Las seis frases más largas (31 a 38 palabras), que mezclaban dos o tres ideas, se partieron en frases de una idea. | `encounter.js`, `guild.js`, `knowledge.js`, `remnants.js` |
 | 82 | Altmann & Trafton 2002 (memoria de metas: retomar una tarea necesita una pista); Iqbal & Horvitz 2007, CHI (recuperarse de interrupciones); Game Accessibility Guidelines («recordar el objetivo actual») | **«WELCOME BACK».** Al CONTINUAR una partida, una página resume lo que habías dejado abierto: la idea que estabas probando, las afirmaciones listas para revisión y tu plan. Si no hay nada abierto, no aparece. | `flow.js` |
 | 83 | Ainsworth 2006, *Learning and Instruction* (marco DeFT: funciones de las representaciones múltiples); Tabak & Reiser 2008 y Lehrer & Schauble 2004 (organizar datos para ver patrones) | **Las notas en TABLA.** En la pantalla de hipótesis, ◀▶ cambia entre la lista (las 10 últimas notas) y una tabla con TODAS las notas agrupadas por caso, con su cuenta («EATS x2») y los casos con resultados que chocan arriba. | `encounter.js` |
+| 84 | Wood, Moxley, Tighe & Wagner 2018, *Journal of Learning Disabilities* (metaanálisis de texto a voz, d ≈ 0,35 en comprensión); Game Accessibility Guidelines («salida de voz del texto en pantalla») | **READ ALOUD.** Nueva opción (apagada por defecto): cada página de diálogo se lee con la voz del propio navegador. Las palabras en MAYÚSCULAS de énfasis se dicen como palabras, no letra por letra, y el ritmo sigue la velocidad de texto. Nada sale del dispositivo. | `prefs.js`, `dialog.js`, `menu.js` |
 
 ---
 
@@ -2464,6 +2465,21 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - La pista «<>: table» aparece arriba a la derecha.
   - Si el nombre del caso choca con los resultados, se escribe con letra más chica.
 - **Verificación:** captura con 20 notas, 16 casos y un caso contradictorio arriba; los resultados no se tapan.
+
+## Ciclo 84: leer en voz alta (2026-12-18)
+
+- **Fuentes:**
+  - Wood, Moxley, Tighe & Wagner 2018: metaanálisis de 22 estudios. El texto a voz mejora la comprensión lectora de estudiantes con dificultades de lectura (d ≈ 0,35);
+  - las Game Accessibility Guidelines piden ofrecer salida de voz para el texto en pantalla.
+  - El juego es casi todo texto, así que la lectura era la barrera más grande que quedaba. El texto grande del ciclo 61 ayuda, pero no basta.
+- **Cambio:**
+  - **`prefs.js`:** pref `speak` (apagada por defecto) y las funciones `canSpeak()`, `speak(text)` y `hush()`, que usan la Web Speech API del navegador, local, sin enviar nada.
+    - Las palabras de 4 letras o más en MAYÚSCULAS (el énfasis del ciclo 54) se pasan a minúsculas para que la voz no las deletree. Las siglas cortas como DNA se mantienen.
+    - Se quitan los símbolos ▲▼◀▶✓.
+    - El ritmo sigue la velocidad de texto (0,85 a 1,3).
+  - **`dialog.js`:** lee cada página una vez al aparecer y calla al cerrar el diálogo.
+  - **OPTIONS:** nueva fila READ ALOUD. Si el navegador no tiene voz, lo explica y sugiere el lector de pantalla del dispositivo. El menú sube 6 px para que entren las 9 filas.
+- **Verificación:** con `speechSynthesis.speak` interceptado, la página se dice una sola vez como «Take your notes to a field station. The DNA swab is ready.». Captura de OPTIONS con las 9 filas dentro del recuadro.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
