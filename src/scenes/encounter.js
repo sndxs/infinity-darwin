@@ -164,6 +164,22 @@ export class EncounterScene {
       const dom = list[dominantIndex(st.seed, where.x, where.y, this.habitat)];
       intro.push(`Your sensors: here in the ${HABITATS[this.habitat].name} live ${list.map((s) => s.name).join(', ')} (mostly ${dom.name}).`);
     }
+    // HYPERCORRECTION (cycle 77): an error made with high confidence is
+    // corrected best when it is met again after feedback (Butterfield &
+    // Metcalfe 2001; Metcalfe 2017, Annual Review of Psychology). The case
+    // that broke a FAIRLY or VERY SURE claim comes back once, as a question
+    // on one page and the answer on the next: think before you press A.
+    if (this.rec.retest) {
+      const t = this.rec.retest;
+      try {
+        const [l, right] = this.B.obsText(sp, { i: t.i, o: t.o });
+        const [, wrong] = this.B.obsText(sp, { i: t.i, o: t.w });
+        intro.push(`REMEMBER? Last time you were sure, but a reviewer found this case: ${l}. What did the ${sp.name} do? (Think first, then press A.)`,
+          `It was: ${right}. Your old idea said: ${wrong}. A case that surprised you is worth remembering.`);
+        logEvent(st, `Retest of a confident error: ${sp.name}`);
+      } catch { /* an old save with a different puzzle version */ }
+      delete this.rec.retest;
+    }
     intro.push(...petMoment(this, 'intro'));
     const first = this.observe(this.naturalInput(), 'natural');
     this.seedObs = [this.shown];

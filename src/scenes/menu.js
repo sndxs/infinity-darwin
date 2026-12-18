@@ -503,10 +503,13 @@ export function publishNotes(game, town, opts = {}) {
         evidence(st, 'peer_review', false, `${sp.name} ${B.label(sp).toLowerCase()}`, { task: taskOf(sp) });
         const ce = counterexample(B, rec.hyp, truth);
         const o = { i: ce, o: B.outcome(truth, ce) };
+        // a confident error is remembered for a later retest (cycle 77)
+        const wasSure = rec.sure ?? -1, wrongO = B.outcome(rec.hyp, ce);
         const had = { conf: rec.conf || 0, risky: rec.risky || 0, inds: (rec.inds || []).length };
         const sawIt = rec.obs.some((x) => !x.src && JSON.stringify(x.i) === JSON.stringify(ce) && x.o === o.o);
         rec.obs.push(o);
         rec.hyp = null; rec.conf = 0; rec.miss = 0; rec.missInds = []; rec.missCases = []; rec.inds = []; rec.status = 'open';
+        if (wasSure >= 1 && wrongO !== o.o) rec.retest = { i: ce, o: o.o, w: wrongO };
         // the paper was not published: its author choices start over next time
         delete rec.credit; delete rec.folkCredit; delete rec.folkTown; delete rec.reported;
         const [l, r] = B.obsText(sp, o);

@@ -93,6 +93,7 @@ solo del modelo ECD.
 | 74 | ICO 2020, *Age Appropriate Design Code*, estándar 8 (minimizar datos); COPPA (16 CFR 312: el correo y el teléfono de un niño son datos personales) | **Privacidad en FEEDBACK.** Antes de que el mensaje salga del dispositivo (y también en la copia local) se borra lo que parece un correo, un teléfono o un enlace, salvo el número de mundo. La opción pública de GitHub ahora dice que es PÚBLICA y que requiere cuenta (13 años o más). | `feedback.js` |
 | 75 | Andersen et al. 2012, CHI («The impact of tutorials on games of varying complexity»); principio de preentrenamiento de Mayer | **Ayuda justo a tiempo en el menú.** La primera vez que abres JOURNAL, QUESTIONS, JOURNALS, QUESTS, CAREER o FARMS, una sola línea explica para qué sirve esa pantalla (por ejemplo, que JOURNALS son papers de OTROS investigadores y no tu diario). | `menu.js` |
 | 76 | Game Accessibility Guidelines («ninguna información esencial solo por sonido»); WCAG 1.1/1.3.3 (no depender de un solo sentido); ICO 2020, estándar 8 | **Nunca solo sonido.** Auditoría de los 85 efectos de sonido: solo uno avisaba un error únicamente con un pitido (el nombre vacío al crear personaje). Ahora también lo dice en pantalla. Esa pantalla agrega «A nickname is fine!»: no hace falta el nombre real. | `create.js` |
+| 77 | Butterfield & Metcalfe 2001 (efecto de hipercorrección); Metcalfe 2017, *Annual Review of Psychology* («Learning from errors») | **«REMEMBER?»** Cuando la revisión rechaza una afirmación hecha con FAIRLY o VERY SURE, el contraejemplo se guarda. La próxima vez que te encuentras con esa especie en ese puzzle, vuelve una sola vez: la pregunta en una página y la respuesta en la siguiente. | `menu.js`, `encounter.js` |
 
 ---
 
@@ -2349,6 +2350,18 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - con el nombre vacío ahora aparece en bermellón «Type at least one letter first.»;
   - la misma pantalla dice «A nickname is fine!» (minimización de datos, ciclo 74): no hace falta escribir el nombre real.
 - **Verificación:** captura con el aviso tras enviar un nombre vacío.
+
+## Ciclo 77: volver al error del que estabas seguro (2026-12-18)
+
+- **Fuentes:**
+  - Butterfield & Metcalfe 2001: los errores cometidos con mucha confianza se corrigen MEJOR que los dudosos, si después hay retroalimentación (efecto de hipercorrección);
+  - Metcalfe 2017, «Learning from errors» (*Annual Review of Psychology*): equivocarse y corregirse ayuda a aprender, siempre que el error se vuelva a ver.
+  - El ciclo 11 ya comparaba la confianza con el resultado; faltaba volver al caso.
+- **Cambio:**
+  - **En el rechazo:** si la confianza declarada era FAIRLY o VERY SURE, se guarda `rec.retest`: el caso, lo que pasó y lo que decía la idea vieja.
+  - **En el próximo encuentro** con esa especie en ese puzzle, la introducción agrega en una página «REMEMBER? Last time you were sure, but a reviewer found this case: green berry 1. What did the Pavar do? (Think first, then press A.)». En la página siguiente: «It was: EATS. Your old idea said: NO.»
+  - Sale una sola vez, sin puntaje, y queda en el registro.
+- **Verificación:** con una afirmación equivocada marcada VERY SURE, la revisión guarda el caso. En el siguiente encuentro con el Pavar (alimentación), pregunta y respuesta quedan en páginas separadas y después el caso se borra.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
