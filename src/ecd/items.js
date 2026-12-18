@@ -169,9 +169,9 @@ function itemEVO(r, seed) {
       'One pair fewer plus an extra-long chromosome is the signature of a chromosome fusion.');
   }
   return shuffleItem(r,
-    `You want to find the evolved descendants of the ${sp.name}. Where should you look?`,
+    `You want to find a newer relative of the ${sp.name} (a lineage that branched off later). Where should you look?`,
     'Farther away from the first outpost', ['Closer to the first outpost', 'Only inside field stations', 'In the same patch of grass'], 'EVO',
-    'In this world each generation lives farther from the first outpost than its ancestor.');
+    'In this world, lineages that branched off later live farther from the first outpost.');
 }
 
 // Game understanding.
@@ -181,7 +181,7 @@ const GAME_Q = [
   ['When is a hypothesis ready for peer review?', 'After enough confirmed predictions from 2+ individuals', ['As soon as you propose it', 'After one confirmation', 'When the specimen falls asleep'], 'You need several confirmations, from at least two individuals.'],
   ['Which observations count as evidence for your hypothesis?', 'Only those made AFTER you proposed it', ['All your notes, old and new', 'Only the first one', 'Only DNA samples'], 'Evidence must be a prediction that could have failed.'],
   ['How do you collect DNA?', 'Choose SAMPLE in an encounter (needs a swab)', ['Talk to a resident', 'Read a book', 'Use BAIT twice'], 'Swab during an encounter, then sequence at a field station.'],
-  ['Near the first outpost, what happens when one prediction fails?', 'The hypothesis is refuted and you need a new one', ['Nothing, if most predictions worked', 'The specimen evolves', 'You lose all your notes'], 'One clear counterexample is enough to reject a hypothesis.'],
+  ['For a species whose individuals all follow the rule, what happens when one prediction fails?', 'The hypothesis is refuted and you need a new one', ['Nothing, if most predictions worked', 'The specimen evolves', 'You lose all your notes'], 'One clear counterexample is enough to reject a hypothesis.'],
 ];
 function itemGAME(r) {
   const [q, a, w, ex] = r.pick(GAME_Q);

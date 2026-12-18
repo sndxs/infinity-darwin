@@ -59,6 +59,7 @@ solo del modelo ECD.
 | 40 | Comentario del usuario sobre el ciclo 39: las vías deben ir aparte de los caminos, la estación debe mostrar cómo uno sube, los puertos deben estar en el mar y los barcos no deben entrar a tierra | **Ferrocarril propio, andén y muelles.** Las vías son líneas aparte (`gen/rails.js`): unen cruces junto a cada pueblo y no tocan pueblos, puertos ni mar; donde cruzan un camino hay paso a nivel y sobre ríos un puente. Cada estación tiene un ramal que sale por su pared lateral. Por dentro, la estación es un andén: el tren llega, caminas a la puerta, subes y parte; al llegar bajas en el andén del otro pueblo. Los puertos tienen un muelle que sale hacia el mar (en cualquier dirección) y un ferry amarrado al final; caminas por el muelle, subes y el barco (visto de lado, con cabina y bandera) navega solo por agua abierta, lejos de la costa | `gen/rails.js` (nuevo), `gen/pipeline.js`, `tiles.js`, `render.js`, `gen/towns.js`, `gen/interiors.js`, `scenes/interior.js`, `scenes/overworld.js`, `scenes/train.js`, `tools/autopilot.js` |
 | 41 | Decisiones del usuario sobre las inconsistencias: mundo 1, 2, 3 y 8, e historia H4 | **Pueblos coherentes con su lugar.** Cada pueblo mira su bioma dominante y si tiene la costa cerca (`gen/land.js`). Su suelo, sus árboles, sus flores y su anillo usan los materiales del bioma (nieve y pinos, arena y cactus, ceniza y basalto...). El nombre se arma con partes del lugar (Frostholm, Dunewell, Saltport). El lema dice algo verdadero del pueblo. Cada gremio se instala donde está su ciencia. Cada continente tiene una oficina de su SCIENCE FUND (en casa, en el pueblo inicial), que reemplaza a la «Royal Society» | `gen/land.js` y `gen/fund.js` (nuevos), `gen/names.js`, `gen/towns.js`, `gen/professions.js`, `gen/nodes.js`, `gen/geo.js`, `gen/interiors.js`, `scenes/interior.js`, `scenes/overworld.js`, `scenes/menu.js`, `darwin.js` |
 | 42 | Decisiones del usuario sobre la historia: H1, H3, H6, H7, H8, H9, H10 y las tres menores; quitar «más evolucionadas» (mundo 6, texto) | **Textos y ética.** Parientes en vez de ancestros: nada está «más evolucionado», y la feria de ciencia premia el mejor árbol familiar respaldado por ADN. Los lugareños usan nombres locales («quick green scuttler»); el nombre científico aparece en el diario cuando tú describes la especie. Las decisiones éticas y de razonamiento ya no dan puntos ni dinero: tienen consecuencias en la historia, y ECD sigue registrando la evidencia. El té amargo ya no cura veneno (eso lo hace el hospital). Las monedas antiguas se pueden registrar y llevar al museo, o vender: es una señal de ética (`eth_heritage`) sin premio visible. Sin plazos largos («un mes», «todo el verano»). Cada personaje con nombre muestra su pronombre. La rival publica una retractación. El pueblo busca a la persona perdida. Las reservas son zonas protegidas de un parque nacional con su guardaparques y sus reglas | `gen/pronouns.js` (nuevo), `species.js`, `gen/story.js`, `gen/surprises.js`, `gen/dialogue.js`, `gen/wanderers.js`, `gen/quests.js`, `gen/interiors.js`, `gen/knowledge.js`, `gen/professions.js`, `gen/techdata.js`, `ecd/model.js`, `ecd/items.js`, `disciplines/guilds.js`, `scenes/guild.js`, `scenes/farms.js`, `scenes/journal.js`, `scenes/menu.js`, `scenes/quests.js`, `scenes/train.js`, `darwin.js` |
+| 43 | Decisión del usuario, mundo 6: la complejidad de las especies la decide el modelo de flow | **Quién aparece según tu zona de flow.** La dificultad de cada especie ya se fijaba con el flow (`ecd/flow.js`) la primera vez que la encontrabas. Ahora además los encuentros se inclinan hacia las especies que encajan con tu zona: cuando las reglas fáciles ya no te desafían, aparecen más las de reglas difíciles, en cualquier lugar; cuando te cuesta, las que están sobre tu zona retroceden. Las especies dominadas siguen apareciendo, menos. Los puntos por secuenciar y por genética de poblaciones siguen la dificultad, no la generación. Los textos ya no atan la dificultad ni las variantes a la distancia | `ecd/flow.js`, `species.js`, `scenes/overworld.js`, `scenes/underwater.js`, `scenes/menu.js`, `ecd/items.js`, `gen/wanderers.js` |
 
 ---
 
@@ -1708,6 +1709,41 @@ propuesta mala del dilema, no tiempo que pasó.
   pueblo y la retractación.
 - Feria: con 0 vínculos explica cómo participar; con 3 vínculos paga 45 cr.
 - Ningún error nuevo en la consola. Se limpió localStorage.
+
+## Ciclo 43: la complejidad la decide el flow
+
+Decisión del usuario (mundo 6): las especies con reglas más difíciles aparecen en cualquier parte
+cuando tu habilidad muestra que las fáciles ya no te desafían, y las más fáciles cuando te cuesta.
+No hay especies «más evolucionadas».
+
+**Lo que ya existía.** `ecd/flow.js` fija la dificultad del puzzle de cada especie (sus reglas, sus
+variantes, lo que pide la revisión de pares) la primera vez que se necesita, en tu zona de flow F
+de esa disciplina. F sube cuando resuelves rápido y baja cuando te estancas. La generación (la
+distancia) solo decide el linaje y la novedad.
+
+**Lo nuevo: quién aparece** (`flowWeight` en `ecd/flow.js`).
+- Cada región sigue teniendo sus familias (la dominante, 40 %). Ahora ese reparto se multiplica por
+  lo bien que cada especie encaja con tu F.
+- Especie sin dificultad asignada: peso 1 (se construirá en tu F al encontrarla).
+- Especie asignada: peso máximo un poco por encima de F (gap ≈ +0,5); cae si está muy por debajo
+  (aburre) o muy por encima (frustra). Mínimo 0,12: nada desaparece.
+- Especie dominada (descrita y con todas sus conductas resueltas): peso 0,3. Vive ahí, pero sale
+  menos.
+- Vale en tierra (`overworld.js`) y bajo el mar (`underwater.js`). El FOCUS del diario y los
+  señuelos siguen mandando sobre esto.
+
+**Prueba** (semilla 286, 4000 encuentros en una región con dos especies d1 y dos d6):
+- F = 1: 85 % d1, 15 % d6.
+- F = 3,5: 19 % d1, 81 % d6.
+- F = 6: 8 % d1, 92 % d6.
+
+**Otros cambios.**
+- Los puntos por secuenciar ADN y por genética de poblaciones usan la dificultad del puzzle, no la
+  generación.
+- Textos: la pregunta de evolución habla de «un pariente más nuevo», no de «descendientes
+  evolucionados». La pregunta sobre refutar ya no dice «cerca del primer pueblo». El viajero
+  investigador ya no dice que las variantes están «lejos»: dice que la naturaleza parece saber para
+  qué estás listo.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

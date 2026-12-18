@@ -3,6 +3,7 @@
 // salvage. You can stay down while your breath lasts; then you surface where
 // you are. The underwater map shares the surface coordinates, so the coastline
 // above is the wall of rock below.
+import { flowWeight } from '../ecd/flow.js';
 import { TILE, STEP_TIME } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS } from '../entities.js';
@@ -129,7 +130,7 @@ export class UnderwaterScene {
     }
     if (this.tile(p.x, p.y) === T.KELP && Math.random() < 0.12) {
       const r = new RNG((Math.random() * 4294967296) >>> 0), focus = st.focus || [];
-      const sp = focus.length ? focusedSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, r, focus) : wildSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, r);
+      const sp = focus.length ? focusedSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, r, focus) : wildSpecies(this.seed, p.x, p.y, 'reef', this.surface.world.origin, r, 0, (s) => flowWeight(st, s));
       if (sp) this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(st), { habitat: 'reef' }));
     }
   }

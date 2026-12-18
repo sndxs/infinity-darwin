@@ -96,8 +96,6 @@ export function wandererTalk(world, st, w) {
   const sp = wildSpecies(world.seed, w.homeX, w.homeY, r.pick(HAB_LIST), world.origin, r);
   const where = HABITATS[sp.habitat].where;
   const near = nearestTown(world, w.x, w.y);
-  const dist = Math.hypot(w.x - world.origin.x, w.y - world.origin.y);
-  const far = Math.floor(dist / TIER_DISTANCE) >= 5;
   const toTown = near ? `${near.town.name} is about ${near.d} steps ${near.dir} of here.` : 'There is no town near here. Follow the roads.';
   const opts = {
     researcher: [
@@ -105,7 +103,7 @@ export function wandererTalk(world, st, w) {
       ['I write down WHERE I saw every animal. Half of field science is remembering where.'],
       ['A rule that survives a test it could have failed is worth more than ten safe tests.'],
       ['Have you sequenced relatives? When a species and its parent generation are both sequenced, the field station calls it a lineage link.', 'Three generations in a row make a whole paper.'],
-      far ? ['Out here some individuals carry a VARIANT and break their species\' rule.', 'I swab the odd ones before I believe them.'] : ['Near the first town every individual follows its rule. Farther out... not always.'],
+      ['In some species a few individuals carry a VARIANT and break the rule.', 'I swab the odd ones before I believe them. And the trickier a creature\'s rules, the more of them I meet: the wild seems to know what I am ready for.'],
     ],
     farmer: [
       [`The ${localName(sp)}s come to my fields. That is what we call them here. You scientists will give them a proper name.`, 'If you work out what they want, the whole valley will thank you.'],

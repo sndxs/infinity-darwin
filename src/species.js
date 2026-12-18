@@ -532,10 +532,19 @@ export const TIER_DISTANCE = 140; // tiles from the origin per evolutionary step
 
 // Which species lives here? Depends on biome, region (each region hosts a few
 // families) and distance from the origin (which sets the lineage tier).
-export function wildSpecies(seed, x, y, habitat, origin, r, rare = 0) {
+export function wildSpecies(seed, x, y, habitat, origin, r, rare = 0, weight = null) {
   if (!HABITATS[habitat]) habitat = 'grass';
   const list = regionSpecies(seed, x, y, habitat, origin);
   const dom = dominantIndex(seed, x, y, habitat);
+  if (weight) {
+    // encounters (v4): the region's mix (dominant 40%) times how well each
+    // species fits the player's flow zone (ecd/flow.js flowWeight)
+    const rareNow = rare && r.next() < rare;
+    const w = list.map((sp, i) => (i === dom ? (rareNow ? 0 : 0.4) : 0.6 / Math.max(1, list.length - 1)) * weight(sp));
+    let t = r.next() * w.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < list.length; i++) { t -= w[i]; if (t <= 0 && w[i] > 0) return list[i]; }
+    return list[list.length - 1];
+  }
   if (rare && r.next() < rare) { const others = list.filter((_, i) => i !== dom); return others[r.int(0, others.length - 1)]; }
   // the region's dominant species turns up 40% of the time; the rest share
   // the other 60% equally (each discipline averages 25% across regions)

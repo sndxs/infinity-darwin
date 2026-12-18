@@ -89,6 +89,29 @@ export function puzzleSpecies(sp) {
   return d === sp.tier ? sp : { ...sp, tier: d, genTier: sp.tier };
 }
 
+// ---------------------------------------------------------------- who shows up
+// v4 (user decision, world 6): complexity follows the flow model, not the map.
+// Every region hosts its families; which of them you MEET leans toward the
+// ones whose puzzles fit your flow zone right now. When easy rules no longer
+// challenge you (F has risen), species with harder rules show up more, here
+// or anywhere; when you are stuck, the ones above your zone step back and
+// easier (or still unassigned) ones step forward. Mastered species still
+// appear (they live there), just less often.
+export function flowWeight(st, sp) {
+  if (!st || !sp?.id) return 1;
+  const f = flow(st);
+  const e = st.journal?.[sp.id];
+  const recs = Object.values(e?.beh || {});
+  const mastered = e?.documented && recs.length && recs.every((r) => r.status === 'done');
+  if (mastered) return 0.3;
+  const d = f.assign[sp.id];
+  if (d == null) return 1;                      // will be built at F when met: fits
+  const gap = d - flowSkill(st, sp.disc);
+  // a bit above the flow point is the sweet spot; far below bores, far above frustrates
+  const x = gap - 0.5;
+  return Math.max(0.12, Math.exp(-(x * x) / 4.5));
+}
+
 // ECD task context for a puzzle of difficulty d: harder puzzles carry harder
 // evidence items (a shift of the item difficulty b on the theta scale).
 export const taskShift = (d) => 0.25 * (d - 2);

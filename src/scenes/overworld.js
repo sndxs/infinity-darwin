@@ -1,4 +1,5 @@
 // Walking around the infinite world.
+import { flowWeight } from '../ecd/flow.js';
 import { TILE, VIEW_W, VIEW_H, CHUNK, REGION, STEP_TIME, RUN_TIME, ENCOUNTER_RATE } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS, OPPOSITE } from '../entities.js';
@@ -291,11 +292,12 @@ export class OverworldScene {
       this.game.push(new EncounterScene(this.game, f, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat }));
       return;
     }
-    let sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare);
+    const fit = (s) => flowWeight(this.game.state, s);
+    let sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare, fit);
     // variety: the same species at most twice in a row (a lure still brings its species)
     const recent = (this.recentSp ||= []);
     for (let k = 0; !lure && k < 4 && recent.length >= 2 && recent.every((id) => id === sp.id); k++)
-      sp = wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare);
+      sp = wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare, fit);
     recent.push(sp.id);
     if (recent.length > 2) recent.shift();
     if (lure) { this.game.state.lure = null; evidence(this.game.state, 'lure_use', true, lure.name); } // used up when it works

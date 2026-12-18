@@ -299,7 +299,7 @@ export function publishNotes(game, town, opts = {}) {
         const relSeq = relSeen.filter((x) => st.journal[x.id]?.dna?.inds?.length || bySp.has(x.id));
         if (relSeq.length) evidence(st, 'seq_relative', true, sp.name);
         else if (relSeen.length) evidence(st, 'seq_relative', false, `${relSeen[0].name} not sequenced`);
-        pts += 12 + 4 * sp.tier;
+        pts += 12 + 4 * difficultyOf(sp); // the puzzle's challenge, not how far away it lives
         questEvent(st, 'sequenced', { sp });
         lines.push(`${sp.name}: ${chromosomeCount(g)} chromosomes (${ploidyName(g)}), ${g.helix} helix. Trait: ${g.features[0]}.`);
         if (sp.tier > 0) {
@@ -466,7 +466,7 @@ function evolutionRewards(st, sp, e, first, bySp, lines, add) {
     while (i + 1 < POPGEN_N.length && n >= POPGEN_N[i + 1]) i++;
     e.popgen = i;
     const carriers = e.dna.inds.filter((id) => isVariant(sp, id)).length;
-    const pts = Math.round((20 + 6 * sp.tier) * (1 + 0.5 * i));
+    const pts = Math.round((20 + 6 * difficultyOf(sp)) * (1 + 0.5 * i));
     add('Biology', pts);
     st.papers = (st.papers || 0) + 1;
     evo.popgen = (evo.popgen || 0) + 1;
