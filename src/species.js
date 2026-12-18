@@ -443,6 +443,23 @@ export function getSpecies(seed, family, tier) {
   return sp;
 }
 
+// The LOCAL NAME: what the people who live with a creature call it, from what
+// it looks like and where it lives ("the spotted green hopper"). Locals have
+// always known these creatures; what is new is describing them for science,
+// which gives them their scientific name.
+const HUE_WORDS = [[15, 'red'], [40, 'orange'], [65, 'yellow'], [150, 'green'], [190, 'teal'], [250, 'blue'], [290, 'violet'], [335, 'pink'], [361, 'red']];
+const LOCAL_ANIMAL = { grass: 'hopper', forest: 'creeper', desert: 'scuttler', water: 'swimmer', snow: 'snowrunner', swamp: 'wader', jungle: 'climber', reef: 'finner' };
+const LOCAL_PLANT = { grass: 'herb', forest: 'fern', desert: 'thornbush', water: 'reed', snow: 'snowcap', swamp: 'rush', jungle: 'vine', reef: 'weed' };
+const LOCAL_ADJ = ['spotted', 'little', 'long-tailed', 'striped', 'big-eyed', 'quick', 'shy', 'noisy', 'round', 'crested', 'whiskered', 'slow'];
+export function localName(sp) {
+  if (sp.human || sp.automaton) return sp.name;
+  const hue = ((sp.genome?.hue ?? 0) % 360 + 360) % 360;
+  const colour = HUE_WORDS.find(([h]) => hue < h)[1];
+  const noun = (sp.kind === 'plant' ? LOCAL_PLANT : LOCAL_ANIMAL)[sp.habitat] || (sp.kind === 'plant' ? 'herb' : 'critter');
+  const adj = LOCAL_ADJ[hash32(sp.seed, sp.family, sp.tier, 777) % LOCAL_ADJ.length];
+  return `${adj} ${colour} ${noun}`;
+}
+
 export function speciesById(seed, id) {
   const [family, tier] = id.split('.').map(Number);
   return getSpecies(seed, family, tier);

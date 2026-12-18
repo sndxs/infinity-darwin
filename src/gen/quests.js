@@ -5,7 +5,7 @@
 // queue a message that the overworld shows.
 import { RNG, hash32 } from '../rng.js';
 import { REGION } from '../config.js';
-import { wildSpecies, plantAt, DISCIPLINES, TIER_DISTANCE, HABITATS, HAB_LIST } from '../species.js';
+import { wildSpecies, plantAt, DISCIPLINES, TIER_DISTANCE, HABITATS, HAB_LIST, localName } from '../species.js';
 import { biomeAt } from './terrain.js';
 import { behaviourFor, speciesBehaviours } from '../behaviours.js';
 import { researcherName } from './literature.js';
@@ -64,7 +64,7 @@ export function boardQuests(world, town, steps) {
       const key = r.pick(speciesBehaviours(sp));
       Object.assign(q, { sp: sp.id, spName: sp.name, key, goal: 1,
         title: `Co-author: ${sp.name}`,
-        text: `Dr. ${giver.name}: "I have been studying ${sp.name} for years. Shall we write a paper together on its ${behaviourFor(sp, key).label(sp).toLowerCase()}?"`,
+        text: `Dr. ${giver.name}: "I have been watching what people here call the ${localName(sp)} for years, but nobody has described it for science. You know it as ${sp.name}. Shall we write a paper together on its ${behaviourFor(sp, key).label(sp).toLowerCase()}?"`,
         task: () => `Publish a paper on the ${behaviourFor(sp, key).label(sp).toLowerCase()} of ${sp.name} (peer review at a Field Station).`,
         reward: { money: 60 + 15 * sp.tier, journal: 1 } });
     } else if (type === 'replicate') {
@@ -98,7 +98,7 @@ export function boardQuests(world, town, steps) {
       const dir = `${dy < -REGION / 2 ? 'north' : dy > REGION / 2 ? 'south' : ''}${dx < -REGION / 2 ? 'west' : dx > REGION / 2 ? 'east' : ''}`;
       Object.assign(q, { dest: `${dest.rx},${dest.ry}`, destName: dest.name, goal: 1,
         title: `Expedition to ${dest.name}`,
-        text: `${giver.name}, ${giver.role}: "My cousin in ${dest.name} (${dir || 'nearby'}) saw strange creatures there. Will you go and see? Species farther out are more evolved (GEN ${Math.floor(Math.hypot(dest.x - origin.x, dest.y - origin.y) / TIER_DISTANCE)} there; here GEN ${tierFar})."`,
+        text: `${giver.name}, ${giver.role}: "My cousin in ${dest.name} (${dir || 'nearby'}) saw strange creatures there. Will you go and see? Species farther out come from later branches of the tree of life (GEN ${Math.floor(Math.hypot(dest.x - origin.x, dest.y - origin.y) / TIER_DISTANCE)} there; here GEN ${tierFar})."`,
         task: () => `Travel to ${dest.name}.`,
         reward: { money: 30, pass: 1 } });
     }

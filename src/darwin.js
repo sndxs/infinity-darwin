@@ -24,7 +24,7 @@ function tip(st) {
     [!(Object.values(st.journal || {}).some((e) => e.dna)), 'Tip: SAMPLE a creature with a DNA swab and have it sequenced at a FIELD STATION. Relatives share more DNA.'],
     [!techs, 'Tip: creatures leave PARTS behind. Bring them to a BIOTECH LAB (red roofs) together with what you know about the family to build its technology.'],
     [!cures, 'Tip: some animals are sick. EXAMINE them until only one disease fits the symptoms, then TREAT them. Mix medicines from ESSENCES, or buy them at a HOSPITAL (for people) or an ANIMAL SHELTER (for animals).'],
-    [!(st.evo?.links), 'Tip: sequence a species AND its ancestor or descendant. Each LINEAGE LINK earns a prize from this continent\'s SCIENCE FUND, and three generations in a row make an EVOLUTION PAPER.'],
+    [!(st.evo?.links), 'Tip: sequence a species AND its older or newer relative (cousins, never grandparents: both are alive today). Each LINEAGE LINK earns a prize from this continent\'s SCIENCE FUND, and three generations in a row make an EVOLUTION PAPER.'],
     [(st.ecd?.maxTier || 0) >= 5 && !(st.evo?.variants), 'Tip: far from here, some individuals carry a VARIANT and break their species\' rule. SAMPLE them: DNA tells variants from typical ones.'],
     [!(st.farms || []).length, 'Tip: publish EVERY behaviour of a species and you know enough to keep it. Tame ones can be FARMED; wild ones protected in a RESERVE. Both send you their remnants as you walk.'],
     [!st.lure, 'Tip: once you know what a species eats, a BIOTECH LAB can mix a scent lure that draws it out of its habitat.'],
@@ -114,7 +114,7 @@ export function talkToDarwin(ow) {
     challengeState(D);
     pages = [
       'Ah, hello there! Careful, you nearly stepped on a beetle.',
-      `${name}, you say? A pleasure. My name is Charles. Charles Darwin. I am a naturalist: I study living things.`,
+      `${name}, you say? A pleasure. My name is Charles. Charles Darwin, he/him. I am a naturalist: I study living things.`,
       'Is this not extraordinary? This land seems to go on forever, and every creature in it is new to science. We are going to be friends, I can tell. A naturalist needs friends.',
       'Let me tell you how I work. When I was young I sailed around the world for five years. My most important tool was not a microscope: it was my notebook.',
       'Watch a creature patiently. Write down what it does. Then make a guess, a HYPOTHESIS, about the rule behind it, and test it where it could fail.',

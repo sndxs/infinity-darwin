@@ -374,7 +374,7 @@ export const GROW = {
   obsText: (sp, o) => [`light ${o.i.L}, water ${o.i.W}`, `${o.o} cm`, true],
   outText: (sp, o) => `${o.o} cm`,
   narrate: (sp, o) => `This one grew with light ${o.i.L} and water ${o.i.W}: ${o.o} cm tall.`,
-  testNarrate: (sp, o) => `You grow a cutting with light ${o.i.L} and water ${o.i.W} for a week: ${o.o} cm!`,
+  testNarrate: (sp, o) => `You grow a cutting under light ${o.i.L} and water ${o.i.W} in the greenhouse: it reaches ${o.o} cm!`,
   testHint: () => 'A: grow a cutting',
   refuteTip: () => ['TIP: keep the water low and add more and more light. Does the plant keep growing, or does it stop? A barrel only holds water up to its SHORTEST stave.'],
   draw(g, sp, i) {

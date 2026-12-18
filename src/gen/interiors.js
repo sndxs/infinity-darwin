@@ -52,7 +52,7 @@ const LAB_THINGS = {
 
 const HOUSE_LINES = [
   ['I used to be a field researcher, like you.', 'My knees retired before I did.'],
-  ['My grandmother swore the beasts near the first outpost were the ancestors of all the others.', 'Funny how they look a bit alike.'],
+  ['My grandmother swore the beasts near the first outpost were the ancestors of all the others.', 'Funny how they look a bit alike. My teacher says they are cousins, not grandparents: the real ancestors died out long ago.'],
   ['When I was little I thought one sighting was enough to know a creature.', 'Then I met its cousin. Completely different habits!'],
   ['I collect DNA swabs in case a researcher passes by.', 'Science should be shared.'],
   ['Make yourself at home. Just do not touch the specimen jars.'],

@@ -55,7 +55,7 @@ export function openTrain(game, interior) {
   const far = (t) => Math.hypot(t.x - o.x, t.y - o.y);
   const edge = list.every((f) => far(f.town) <= far(here) + 20);
   const hello = edge
-    ? ['Welcome aboard! This is as far out as the railway goes.', 'Beyond the coast lie other continents, with more evolved species. The rails do not cross the sea: take the FERRY from a HARBOUR on the coast.', 'Where would you like to go?']
+    ? ['Welcome aboard! This is as far out as the railway goes.', 'Beyond the coast lie other continents, with whole families of creatures you have never seen. The rails do not cross the sea: take the FERRY from a HARBOUR on the coast.', 'Where would you like to go?']
     : ['Welcome aboard! Where would you like to go?'];
   game.say(hello, () => game.push(new ChoiceScene(game, {
     x: 4, y: 26, w: 168, size: 6, lineH: 11,

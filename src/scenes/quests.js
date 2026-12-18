@@ -1,4 +1,5 @@
 // The town notice board (take adventures) and your adventure log.
+import { withPronoun } from '../gen/pronouns.js';
 import { ChoiceScene } from './dialog.js';
 import { boardQuests, acceptQuest, questState, taskText, abandonQuest, MAX_ACTIVE } from '../gen/quests.js';
 import { audio } from '../audio.js';
@@ -70,7 +71,7 @@ export class QuestLogScene {
     Q.active.forEach((q, i) => {
       if (i === this.cursor) ui.cursor(3, y);
       ui.text(q.title.slice(0, 32), 10, y, { size: 6, color: INK });
-      ui.text(`from ${q.giver.name} (${q.town})`.slice(0, 44), 10, y + 8, { size: 4, color: MUTED });
+      ui.text(`from ${withPronoun(q.giver.name)}, ${q.town}`.slice(0, 48), 10, y + 8, { size: 4, color: MUTED });
       ui.wrap(taskText(q), 156, 5).slice(0, 2).forEach((l, k) => ui.text(l, 10, y + 15 + k * 7, { size: 5, color: '#3a6ec8' }));
       ui.text(`${Math.min(q.progress, q.goal)}/${q.goal}`, 170, y, { size: 6, align: 'right', color: '#2e8a4a' });
       y += 38;

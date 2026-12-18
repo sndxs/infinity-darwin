@@ -278,7 +278,8 @@ export const RECIPES = [
   { id: 'teaCalm', name: 'CALMING TEA', tags: null, kind: 'tea', as: 'calm', disc: 'Biology', desc: 'Brewed from a BIOLOGY plant. Calm and patient: +2 patience in your next encounter.' },
   { id: 'teaFocus', name: 'FOCUS TEA', tags: null, kind: 'tea', as: 'gum', disc: 'Math', desc: 'Brewed from a MATH plant. A clear head: 3 free TESTs in your next encounter.' },
   { id: 'teaWarm', name: 'WARMING TEA', tags: null, kind: 'tea', cures: 'chill', disc: 'Physics', desc: 'Brewed from a PHYSICS plant. Warms you through: cures a chill.' },
-  { id: 'teaBitter', name: 'BITTER TEA', tags: null, kind: 'tea', cures: 'poison', disc: 'Chemistry', desc: 'Brewed from a CHEMISTRY plant. Bitter enough to clear poison from your body.' },
+  // (no tea cures poison: herbal teas comfort, they do not treat. Poison is for a doctor.)
+  { id: 'teaBitter', name: 'BITTER TEA', tags: null, kind: 'tea', as: 'focus', disc: 'Chemistry', desc: 'Brewed from a CHEMISTRY plant. Bitter and bracing: 2 extra observations in your next encounter. It does NOT treat poison: for that, see a HOSPITAL doctor.' },
   { id: 'superBait', name: 'SUPER BAIT', tags: ['sweet', 'fragrant'], kind: 'encounter', desc: 'In an encounter: patience +6.' },
   { id: 'smoke', name: 'SMOKE CLOUD', tags: ['fizzy', 'bitter'], kind: 'field', desc: 'No wild encounters for 120 steps: travel in peace.' },
   { id: 'flare', name: 'GLOW FLARE', tags: ['glowing', 'fizzy'], kind: 'field', desc: 'For 200 steps, points to crates and rare plants.' },

@@ -1,7 +1,7 @@
 // What townsfolk say. Generated lazily (when you talk), so it can reference
 // neighbouring towns and local species without recursive generation.
 import { RNG, hash32 } from '../rng.js';
-import { wildSpecies, DISC_INFO, HABITATS, HAB_LIST } from '../species.js';
+import { wildSpecies, DISC_INFO, HABITATS, HAB_LIST, localName } from '../species.js';
 
 const DIRS = [[1, 0, 'east'], [-1, 0, 'west'], [0, 1, 'south'], [0, -1, 'north']];
 
@@ -11,7 +11,7 @@ export function npcLines(world, npc) {
   const opts = [
     [`Welcome to ${town.name}!`, town.tagline],
     ['Wild specimens hide in tall grass.', 'Watch how they react, form a hypothesis, then test it!'],
-    ['The farther you travel from the first outpost, the more the species have evolved.', 'Their ancestors live closer to home.'],
+    ['No creature is "more evolved" than another: every one has been evolving for just as long.', 'Out here the lineages branched off later. Their older relatives live closer to home: cousins, not ancestors.'],
     ['They say the roads never end.', 'Nobody has ever found the edge of the world.'],
     ['The building with the teal roof is a FIELD STATION.', 'Peer review there decides what gets published.'],
     ['Purple roofs are LIBRARIES.', 'Books by the fire, a teacher who knows what you need next, and computers for your skills profile and grant applications.'],
@@ -26,7 +26,7 @@ export function npcLines(world, npc) {
   }
   const sp = wildSpecies(world.seed, town.x + 12, town.y + 12, r.pick(HAB_LIST), world.origin, r);
   const info = DISC_INFO[sp.disc];
-  opts.push([`I saw a ${sp.name} in ${HABITATS[sp.habitat].where} near town the other day.`, `Strange creature. It seems to care a lot about ${info.tool}.`]);
+  opts.push([`I saw a ${localName(sp)} in ${HABITATS[sp.habitat].where} near town the other day. That is what we call it here.`, `It seems to care a lot about ${info.tool}. You scientists will want to give it a proper name.`]);
   opts.push(['Each kind of ground has its own creatures: tall grass, forest ferns, desert scrub and open water.', 'You can swim out into lakes: face the water and press A.']);
   opts.push(['The BIOTECH LAB engineers build instruments from remnants... but only if you bring the science too.']);
   return r.pick(opts);

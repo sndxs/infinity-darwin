@@ -53,40 +53,40 @@ export const STORIES = [
       ] } }; } },
   { id: 'kid', title: 'The curious kid', when: (c) => described(c.st) >= 1,
     run: (c) => ({ pages: [`A kid runs up to you. "Why does the ${c.species().name} do what it does?"`], choice: { q: 'What do you answer?', options: [
-      { text: '"I watched many of them and tested ideas."', good: true, obs: 'sur_evidence', then: ['"Whoa. So you can KNOW, not just guess?" The kid runs off to watch a beetle.'], reward: (st) => pts(st, 'Biology', 4) },
+      { text: '"I watched many of them and tested ideas."', good: true, obs: 'sur_evidence', then: ['"Whoa. So you can KNOW, not just guess?" The kid runs off to watch a beetle.'] },
       { text: '"Because that is how they are."', good: false, obs: 'sur_evidence', then: ['"Oh." The kid looks disappointed. A scientist would say how she knows.'] },
       { text: '"Nobody can ever know."', good: false, obs: 'sur_evidence', then: ['"Really?" The kid frowns. But you DO know some rules: you tested them.'] },
     ] } }) },
   { id: 'journalist', title: 'The journalist', when: (c) => (c.st.papers || 0) >= 1,
     run: (c) => ({ pages: ['A journalist with a notebook: "Tell our readers about your discovery!"'], choice: { q: 'What do you say?', options: [
-      { text: '"It follows a rule in every case I tested."', good: true, obs: 'prop_honest', then: ['A fair article appears in the morning paper. Funders like honest scientists: +40 cr.'], reward: (st) => cash(st, 40) },
+      { text: '"It follows a rule in every case I tested."', good: true, obs: 'prop_honest', then: ['A fair article appears in the morning paper. Readers trust what you say now, and a farmer writes to offer you forty years of his grandmother\'s field notes.'] },
       { text: '"It will cure every disease!"', good: false, obs: 'prop_honest', then: ['The headline sells papers... until a reader writes in to correct it. Your colleagues wince.'] },
       { text: '"It is complicated. No comment."', good: false, obs: 'prop_honest', then: ['The article ends up being about someone else.'] },
     ] } }) },
   { id: 'skeptic', title: 'The skeptic', when: (c) => (c.st.papers || 0) >= 2,
     run: (c) => ({ pages: ['A man blocks the road. "Your published rule? Nonsense! I don\'t believe it."'], choice: { q: 'How do you answer?', options: [
-      { text: 'Show him your notes, case by case.', good: true, obs: 'sur_evidence', then: ['He reads every note... "Hm. I will go and look myself." A good answer: evidence, not anger. +5 Biology.'], reward: (st) => pts(st, 'Biology', 5) },
+      { text: 'Show him your notes, case by case.', good: true, obs: 'sur_evidence', then: ['He reads every note... "Hm. I will go and look myself." A good answer: evidence, not anger.'] },
       { text: '"I am the scientist. Trust me."', good: false, obs: 'sur_evidence', then: ['"That is what they all say." He leaves unconvinced. Authority is not evidence.'] },
       { text: 'Walk away.', good: false, obs: 'sur_evidence', then: ['You walk on. Later you wonder whether a good case would have convinced him.'] },
     ] } }) },
   { id: 'too_good', title: 'The perfect result', when: (c) => c.st.playTime > 1500,
     run: (c) => ({ pages: ['A colleague shows you a paper: "In 10 different herds, EXACTLY half had the variant. Every single time!"'], choice: { q: 'What do you think?', options: [
-      { text: 'Suspicious: real samples vary.', good: true, obs: 'sur_stat', then: ['Right. Samples of a population vary: exactly 50% ten times in a row is too good to be true. The paper is later retracted. +6 Math.'], reward: (st) => pts(st, 'Math', 6) },
-      { text: 'Great: very consistent data.', good: false, obs: 'sur_stat', then: ['A month later the paper is retracted: the numbers were invented. Real samples never come out that even.'] },
+      { text: 'Suspicious: real samples vary.', good: true, obs: 'sur_stat', then: ['Right. Samples of a population vary: exactly 50% ten times in a row is too good to be true. The paper is later retracted.'] },
+      { text: 'Great: very consistent data.', good: false, obs: 'sur_stat', then: ['Your colleague tries to repeat it and cannot. The authors retract the paper: the numbers were invented. Real samples never come out that even.'] },
     ] } }) },
   { id: 'spurious', title: 'The rain and the hunger', when: (c) => c.st.playTime > 1200,
     run: (c) => ({ pages: ['A farmer: "When it rains, the creatures eat my crops. My almanac proves it!"', 'You check: rainy weeks are also the spring weeks, when young animals are born and hungry.'], choice: { q: 'Does rain make them eat more?', options: [
-      { text: 'Not proven: spring could cause both.', good: true, obs: 'sur_cause', then: ['Exactly: spring is a confounder. To test the rain itself, compare rainy and dry days within the same season. +6 Biology.'], reward: (st) => pts(st, 'Biology', 6) },
-      { text: 'Yes, the almanac shows it.', good: false, obs: 'sur_cause', then: ['The farmer nods... but next year a rainy autumn brings no hungry creatures. Two things happening together do not prove one causes the other.'] },
+      { text: 'Not proven: spring could cause both.', good: true, obs: 'sur_cause', then: ['Exactly: spring is a confounder. To test the rain itself, compare rainy and dry days within the same season.'] },
+      { text: 'Yes, the almanac shows it.', good: false, obs: 'sur_cause', then: ['The farmer nods... but the same almanac shows rainy autumns with no hungry creatures at all. Two things happening together do not prove one causes the other.'] },
     ] } }) },
   { id: 'smuggler', title: 'The smuggler', when: (c) => c.st.playTime > 600,
     run: (c) => ({ pages: ['A man in a long coat opens a case of jars. "RARE specimens from far lands. Cheap, for you."'], choice: { q: 'What do you do?', options: [
-      { text: 'Ask for DNA and where they came from.', good: true, obs: 'sur_evidence', then: ['He mumbles and hurries off. The jars were painted lizards. A ranger thanks you: +30 cr reward.'], reward: (st) => cash(st, 30) },
+      { text: 'Ask for DNA and where they came from.', good: true, obs: 'sur_evidence', then: ['He mumbles and hurries off. The jars were painted lizards, taken from a protected park. A ranger thanks you, and the poachers are found before they take more.'] },
       { text: 'Buy one (20 cr).', good: false, obs: 'sur_evidence', then: ['Back at camp the "rare specimen" washes off: paint. Always check where data comes from.'], reward: (st) => cash(st, -Math.min(20, st.money || 0)) },
     ] } }) },
   { id: 'giant', title: 'The giant', when: (c) => sequenced(c.st) >= 1,
     run: (c) => { const sp = c.species(); return { pages: [`You see a ${sp.name} twice the normal size!`], choice: { q: 'Is it a new species?', options: [
-      { text: 'Maybe not: check its DNA and behaviour.', good: true, obs: 'sur_stat', then: [`Its DNA matches the other ${sp.name}, and it follows the same rule. Individuals vary; one big one is not a new species. +5 Biology.`], reward: (st) => pts(st, 'Biology', 5) },
+      { text: 'Maybe not: check its DNA and behaviour.', good: true, obs: 'sur_stat', then: [`Its DNA matches the other ${sp.name}, and it follows the same rule. Individuals vary; one big one is not a new species.`] },
       { text: 'Yes! Name it right away.', good: false, obs: 'sur_stat', then: ['The station checks its DNA: same species, just a big individual. Better to test before naming.'] },
     ] } }; } },
   { id: 'darwin_letter', title: 'A letter from Darwin', when: (c) => c.st.darwin?.met && c.st.playTime > 2400,
@@ -94,12 +94,19 @@ export const STORIES = [
   { id: 'fisher', title: 'The fisher\'s tale', when: (c) => !c.st.flags?.snorkeled && c.coastNear,
     run: (c) => ['A fisher mends her net. "There are shipwrecks out past the coast, you know. Swim out to the open sea and dive.', 'The old ships carried naturalists. Some of their cargo might still be down there."'] },
   { id: 'fair', title: 'The science fair', when: (c) => c.town && described(c.st) >= 3,
-    run: (c) => { const top = Math.max(0, ...Object.keys(c.st.journal).map((id) => +id.split('.')[1])); const prize = 15 + 10 * top; cash(c.st, prize); return [`${c.town.name} is holding a SCIENCE FAIR!`, `Your most evolved specimen (generation ${top}) wins a prize: ${prize} cr. The farther the lineage, the bigger the prize.`]; } },
+    run: (c) => {
+      // no prize for the "most evolved" creature (there is no such thing): the
+      // judges want the best family tree, and every branch backed by DNA
+      const links = c.st.evo?.links || 0;
+      if (!links) return [`${c.town.name} is holding a SCIENCE FAIR! The prize goes to the best family tree of creatures, every branch backed by DNA.`, 'You have no lineage links yet. Sequence a species and its older relative, and enter next time!'];
+      const prize = 15 + 10 * Math.min(links, 10); cash(c.st, prize);
+      return [`${c.town.name} is holding a SCIENCE FAIR! The judges want the best family tree, every branch backed by DNA.`, `Your tree, with ${links} lineage link${links === 1 ? '' : 's'}, wins ${prize} cr.`];
+    } },
   { id: 'bloom', title: 'The great bloom', when: (c) => !c.town,
     run: (c) => { pts(c.st, 'Chemistry', 4); return ['Every rare plant around blooms at once! The air smells of honey and pepper.', 'You note which plants bloomed together: +4 Chemistry. Do they share a trigger?']; } },
   { id: 'replication', title: 'The failed replication', when: (c) => (c.st.papers || 0) >= 3,
     run: (c) => ({ pages: ['News: another lab could NOT replicate a famous result. The original study used 2 individuals.'], choice: { q: 'What is the most likely reason?', options: [
-      { text: 'The sample was too small.', good: true, obs: 'sur_stat', then: ['Probably. With 2 individuals, chance alone can fool you. That is why the station asks for more. +5 Math.'], reward: (st) => pts(st, 'Math', 5) },
+      { text: 'The sample was too small.', good: true, obs: 'sur_stat', then: ['Probably. With 2 individuals, chance alone can fool you. That is why the station asks for more.'] },
       { text: 'The second lab must be wrong.', good: false, obs: 'sur_stat', then: ['Maybe, but the bigger study is usually the better bet. Small samples fool people often.'] },
     ] } }) },
   // ---------------------------------------------------------- research ethics
@@ -110,47 +117,47 @@ export const STORIES = [
   { id: 'eth_outlier', title: 'The note that does not fit', when: (c) => described(c.st) >= 1,
     run: (c) => ({ pages: [`Your assistant points at your notebook: "Your rule for the ${c.species().name} fits 11 notes... but this 12th one breaks it. Shall I just leave it out of the paper?"`], choice: { q: 'What do you do?', options: [
       { text: 'Leave it out: it is probably a mistake.', good: false, obs: 'eth_integrity', then: ['If it was a real case, your paper is now false, and nobody can find out why. Data you dislike are still data.'] },
-      { text: 'Keep it, report it, and test that case again.', good: true, obs: 'eth_integrity', then: ['Good. If the case repeats, your rule is wrong and you just saved the field from an error. If not, you report it as an odd case. Honest either way. +4 Math.'], reward: (st) => pts(st, 'Math', 4) },
+      { text: 'Keep it, report it, and test that case again.', good: true, obs: 'eth_integrity', then: ['Good. If the case repeats, your rule is wrong and you just saved the field from an error. If not, you report it as an odd case. Honest either way.'] },
       { text: 'Change it so it fits: nobody will check.', good: false, obs: 'eth_integrity', then: ['That is fabrication: the worst sin in science. Other researchers would build on a lie.'] },
     ] } }) },
   { id: 'eth_credit', title: 'Whose data?', when: (c) => (c.st.papers || 0) >= 1,
-    run: (c) => ({ pages: ['A student from the field station hands you a notebook: "I counted creatures all summer. Maybe it helps your next paper?" The counts are exactly what you needed.'], choice: { q: 'How do you use the counts?', options: [
-      { text: 'Use them, name the student, and say where the data came from.', good: true, obs: 'eth_credit', then: ['The student beams when the paper comes out with her name on it. Credit is how science says thank you, and how readers know whom to ask. +4 Biology.'], reward: (st) => pts(st, 'Biology', 4) },
+    run: (c) => ({ pages: ['A student from the field station hands you a notebook: "I counted creatures around the station for my class project. Maybe it helps your next paper?" The counts are exactly what you needed.'], choice: { q: 'How do you use the counts?', options: [
+      { text: 'Use them, name the student, and say where the data came from.', good: true, obs: 'eth_credit', then: ['The student beams when the paper comes out with her name on it. Credit is how science says thank you, and how readers know whom to ask.'] },
       { text: 'Use them as if you had counted them yourself.', good: false, obs: 'eth_credit', then: ['That is plagiarism. And if her counts had a problem, nobody would know where to look.'] },
       { text: 'Do not use them: only your own data count.', good: false, obs: 'eth_credit', then: ['Shared data are a gift to science. Use them, with credit, and check them like any data.'] },
     ] } }) },
   { id: 'eth_capture', title: 'The stress study', when: (c) => described(c.st) >= 2,
     run: (c) => ({ pages: [`A colleague plans a study: "Let's catch 40 ${c.species().name}s and keep them in cages for a month, to see how stress changes their behaviour."`], choice: { q: 'What do you suggest?', options: [
       { text: '"More animals always means better science. Catch 40."', good: false, obs: 'eth_care', then: ['A sample should be as big as the question NEEDS, not bigger. Every extra animal in a cage pays the price.'] },
-      { text: '"Use the field notes we have, swab a few in the wild, and only cage the fewest you need, briefly."', good: true, obs: 'eth_care', then: ['That is the 3Rs: REPLACE (old data), REDUCE (fewer animals), REFINE (less stress). Good science and less harm. +5 Biology.'], reward: (st) => pts(st, 'Biology', 5) },
+      { text: '"Use the field notes we have, swab a few in the wild, and only cage the fewest you need, briefly."', good: true, obs: 'eth_care', then: ['That is the 3Rs: REPLACE (old data), REDUCE (fewer animals), REFINE (less stress). Good science and less harm.'] },
       { text: '"Never study animals at all."', good: false, obs: 'eth_care', then: ['Studying creatures can protect them too: think of disease, habitats, food. The question is HOW to study them with the least harm.'] },
     ] } }) },
   { id: 'eth_waste', title: 'The leftover brew', when: (c) => (c.st.notes?.Chemistry || 0) >= 1 || c.st.playTime > 1200,
     run: (c) => ({ pages: ['After a day of brewing experiments you have a flask of strong acid left over. A stream runs right past your camp.'], choice: { q: 'What do you do with it?', options: [
       { text: 'Pour it in the stream: the water will dilute it.', good: false, obs: 'eth_safety', then: ['Downstream, the creatures you study drink that water. "Diluted" is not the same as "harmless".'] },
       { text: 'Keep it in your bag, unlabelled, for later.', good: false, obs: 'eth_safety', then: ['An unlabelled acid is a trap for the next person who opens your bag.'] },
-      { text: 'Neutralise it with chalk, check it, and dispose of it at the station.', good: true, obs: 'eth_safety', then: ['Safe for people and for the stream. Planning for waste is part of every experiment. +4 Chemistry.'], reward: (st) => pts(st, 'Chemistry', 4) },
+      { text: 'Neutralise it with chalk, check it, and dispose of it at the station.', good: true, obs: 'eth_safety', then: ['Safe for people and for the stream. Planning for waste is part of every experiment.'] },
     ] } }) },
   { id: 'eth_dualuse', title: 'The secret buyer', when: (c) => (c.st.papers || 0) >= 2,
     run: (c) => ({ pages: ['A stranger in a long coat: "Your glowing creatures... their light could power a town. Or blind an army. I will pay 300 cr for your notes, if you never publish them."'], choice: { q: 'What do you answer?', options: [
       { text: 'Take the money: what he does with it is not your business.', good: false, obs: 'eth_society', then: ['Scientists share responsibility for foreseeable uses of their work. You never learn what the notes were used for.'] },
-      { text: 'Refuse, publish openly, and raise the risks with the town council.', good: true, obs: 'eth_society', then: ['Open science lets everyone check the work and its uses; the council can make rules for the dangerous ones. +5 Physics.'], reward: (st) => pts(st, 'Physics', 5) },
+      { text: 'Refuse, publish openly, and raise the risks with the town council.', good: true, obs: 'eth_society', then: ['Open science lets everyone check the work and its uses; the council can make rules for the dangerous ones.'] },
       { text: 'Burn your notes so nobody ever uses them.', good: false, obs: 'eth_society', then: ['The danger stays in the world, and so does the good the light could do. Someone else will find it, maybe without thinking of the risks.'] },
     ] } }) },
   { id: 'eth_sacred', title: 'The sacred grove', when: (c) => described(c.st) >= 2,
     run: (c) => ({ pages: [`In a village the ${c.species().name} is sacred. The elders do not want strangers to take samples. You need DNA from this population.`], choice: { q: 'What do you do?', options: [
       { text: 'Swab a few at night: science is more important.', good: false, obs: 'eth_society', then: ['Research that breaks trust costs everyone after you. And the elders\' knowledge of the grove is lost to you.'] },
-      { text: 'Meet the elders, explain the study, listen, and accept their answer.', good: true, obs: 'eth_society', then: ['They tell you stories of the creature that no notebook holds, and allow two swabs from shed feathers. Consent and respect, and better science. +4 Biology.'], reward: (st) => { pts(st, 'Biology', 4); give(st, 'swab', 1); } },
+      { text: 'Meet the elders, explain the study, listen, and accept their answer.', good: true, obs: 'eth_society', then: ['They tell you stories of the creature that no notebook holds, and allow two swabs from shed feathers. Consent and respect, and better science.'], reward: (st) => { give(st, 'swab', 1); } },
       { text: 'Leave without saying anything.', good: false, obs: 'eth_society', then: ['No harm done, but no conversation either. Asking respectfully often opens doors.'] },
     ] } }) },
   { id: 'eth_fishing', title: 'Twenty ways to look', when: (c) => (c.st.papers || 0) >= 1 && c.st.playTime > 900,
     run: (c) => ({ pages: ['A colleague grins: "My data showed nothing. So I tried 20 different ways of splitting it, and one split shows an effect! Paper time?"'], choice: { q: 'What do you tell her?', options: [
       { text: '"Great: publish the split that worked."', good: false, obs: 'eth_integrity', then: ['With 20 tries, chance alone will hand you one "effect". Publishing only that one misleads every reader.'] },
-      { text: '"Report all 20 tries, or test that split again on NEW data."', good: true, obs: 'eth_integrity', then: ['Right. Honest reporting includes how many things you tried. A real effect will show up again in new data. +5 Math.'], reward: (st) => pts(st, 'Math', 5) },
+      { text: '"Report all 20 tries, or test that split again on NEW data."', good: true, obs: 'eth_integrity', then: ['Right. Honest reporting includes how many things you tried. A real effect will show up again in new data.'] },
     ] } }) },
   { id: 'eth_release', title: 'Far from home', when: (c) => c.st.playTime > 1500,
     run: (c) => ({ pages: [`A trader offers to carry some ${c.species().name}s to the next continent: "Set them free there! More creatures for everyone to study."`], choice: { q: 'Is that a good idea?', options: [
-      { text: 'No: a species moved to a new place can harm the creatures living there.', good: true, obs: 'eth_safety', then: ['Exactly. Released species can spread disease or outcompete locals. Study them where they live. +4 Biology.'], reward: (st) => pts(st, 'Biology', 4) },
+      { text: 'No: a species moved to a new place can harm the creatures living there.', good: true, obs: 'eth_safety', then: ['Exactly. Released species can spread disease or outcompete locals. Study them where they live.'] },
       { text: 'Yes: more creatures is always good.', good: false, obs: 'eth_safety', then: ['Many islands lost their own species to newcomers. A release is an experiment that cannot be undone.'] },
     ] } }) },
 ];

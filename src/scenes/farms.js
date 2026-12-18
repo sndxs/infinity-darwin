@@ -5,6 +5,8 @@ import { ListScene, wrapTo } from './biotech.js';
 import { audio } from '../audio.js';
 import { logEvent } from '../ecd/model.js';
 import { saveGame } from '../save.js';
+import { withPronoun } from '../gen/pronouns.js';
+import { hash32 } from '../rng.js';
 import { speciesById, branchOf } from '../species.js';
 import { remnantName } from '../remnants.js';
 import { stewardKnowledge, stewardOf, establish, release, kindName, countKind, nextYield, yieldEvery,
@@ -14,10 +16,14 @@ const MUTED = '#9a9488', GOOD = '#3a8a3a', BAD = '#b04030', BLUE = '#2a6e9a';
 
 const HOW = [
   'Once you have published every behaviour of a species, you know what it eats, how it courts and where it settles: enough to look after it.',
-  'Some species can be FARMED (plants in a GARDEN). They breed in your care and give their PART and ESSENCE while you travel. Breeding also needs their sequenced DNA.',
-  'Others are WILD ONLY: dangerous, too shy, or in need of a big territory. You can protect them in a RESERVE. Rangers send you what they shed, and a trust pays a stipend.',
+  'Some species can be FARMED (plants in a GARDEN). They breed in your care and give their PART and ESSENCE while you travel. Breeding also needs their sequenced DNA. Farm stock is bred in care: never taken from the wild.',
+  'Wild creatures live in protected zones of the NATIONAL PARKS. WILD ONLY species (dangerous, too shy, or in need of a big territory) can only be looked after there, as a RESERVE, with a park RANGER and by the park\'s rules: no captures, no cages; they breed wild, the ranger counts them, and you only receive what they shed.',
   `You can keep ${MAX_FARMS} farms or gardens and ${MAX_RESERVES} reserves. RELEASE one to make room.`,
 ];
+
+// The park ranger who watches a reserve (one per species, always the same).
+const RANGERS = ['Ama', 'Bodhi', 'Celia', 'Dov', 'Esi', 'Farid', 'Greta', 'Hemi', 'Ilse', 'Jonas', 'Kiri', 'Luca', 'Mele', 'Noor', 'Oren', 'Paz'];
+export const rangerOf = (st, sp) => `Ranger ${RANGERS[hash32(st.seed, sp.family, sp.tier, 5151) % RANGERS.length]}`;
 
 export function openFarms(game) {
   const st = game.state;
@@ -77,7 +83,9 @@ export function openFarms(game) {
         saveGame(st);
         game.say(on2.kind === 'farm'
           ? [`You set up a ${kindName(sp, 'farm').toLowerCase()} for the ${sp.name}, using everything you know about what it eats and where it settles.`, `Every ${yieldEvery('farm')} steps it gives you ${remnantName(sp, 'part')} or ${remnantName(sp, 'essence')}, wherever you are.`]
-          : [`The ${sp.name}'s home is now a protected RESERVE. Rangers will watch over it.`, `Every ${yieldEvery('reserve')} steps they send you what it sheds, and the conservation trust pays you ${STIPEND} cr.`], () => open(j));
+          : [`The ${sp.name}'s home becomes a protected zone of the national park. Its ranger, ${withPronoun(rangerOf(st, sp))}, meets you there.`,
+            branchOf(sp)?.id === 'fossil' ? '"Park rules: nothing leaves the fossil bed without a record of where it lay. I keep the collectors out."' : '"Park rules: no captures and no cages. They breed wild, here, in their own time. I count them and keep poachers out."',
+            `"Every ${yieldEvery('reserve')} steps I will send you what they shed (for a fossil bed, the loose rocks around it). And the park trust pays you ${STIPEND} cr for the counts."`], () => open(j));
       },
     }));
   };

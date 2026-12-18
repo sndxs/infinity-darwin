@@ -281,7 +281,7 @@ export const SHELVES = {
         '+ That is why sequencing a species and its relatives reveals its history.',
       ] },
       { name: 'IN THE FIELD', lines: [
-        '+ Sequence a species AND its ancestor or descendant: lineage links tell how it evolved.',
+        '+ Sequence a species AND its older or newer relative: lineage links tell how they evolved apart.',
       ] },
     ]),
     book('sexsel', 'Peacocks and Honest Signals', 'Sexual selection', [

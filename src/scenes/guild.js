@@ -525,11 +525,30 @@ export function findHidden(scene, h) {
   scene.justMoved = false;
   if (h.kind !== 'dig') {
     takeHidden(w, h);
-    if (h.kind === 'coins') st.money = (st.money ?? 0) + h.n;
-    else st.bag[h.kind] = (st.bag[h.kind] || 0) + 1;
     evidence(st, 'forage', true, 'something buried');
     audio.sfx('item');
-    game.say(['The ground here is a little loose. You dig with your hands...', h.kind === 'coins' ? `A pouch of old coins: +${h.n} cr!` : `Buried here: ${HID_NAMES[h.kind]}!`]);
+    if (h.kind === 'coins') {
+      // very old coins: a piece of the past. Yours to decide (an ethics signal,
+      // with nothing shown for it)
+      const town = townsNear(w, h.x, h.y, 2)[0];
+      const museum = town ? `the ${town.name} museum` : 'the nearest museum';
+      game.say(['The ground here is a little loose. You dig with your hands...', 'A pouch of VERY old coins, green with age. Nobody has touched them for centuries.'], () => ask(game, 'OLD COINS',
+        'Who traded here, and with whom? Coins can tell, but only together with where they lay. What do you do?', ['RECORD, TO MUSEUM', 'KEEP THEM'], (i) => {
+          if (i === 0) {
+            evidence(st, 'eth_heritage', true, 'old coins');
+            logEvent(st, `Gave old coins to ${museum}`);
+            game.say(['You note the exact spot and how deep they lay, and sketch each coin.', `At ${museum} the curator turns them over slowly. "Minted far away... so people here traded across the sea, long ago. Thank you: now everyone can learn from them."`]);
+          } else {
+            evidence(st, 'eth_heritage', false, 'old coins');
+            st.money = (st.money ?? 0) + h.n;
+            game.say([`You sell them for ${h.n} cr.`, 'Whatever they could have told about the people who lived here is gone with them.']);
+          }
+          saveGame(st);
+        }));
+      return;
+    }
+    st.bag[h.kind] = (st.bag[h.kind] || 0) + 1;
+    game.say(['The ground here is a little loose. You dig with your hands...', `Buried here: ${HID_NAMES[h.kind]}!`]);
     return;
   }
   const g = st.guild?.anth;

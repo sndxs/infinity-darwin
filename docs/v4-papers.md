@@ -58,6 +58,7 @@ solo del modelo ECD.
 | 39 | Pedido del usuario: ver el tren y los barcos avanzar por el mapa | **Vías, puertos y viajes visibles.** Todos los caminos fuera de los pueblos llevan una vía de tren (dibujada encima, con rectas, curvas y cruces). El tren sale de la estación, recorre la calle principal y sigue las vías de nodo en nodo por la ruta más corta en tierra, con locomotora, dos carros y humo; la cámara lo sigue (B: más rápido). Cada pueblo a menos de 40 casillas de la costa tiene un PUERTO en la orilla con FERRY a los puertos cercanos de la costa y de otros continentes; el barco navega por una ruta de mar (búsqueda en el océano). El tren ya no dice que hay que cruzar el mar nadando | `render.js`, `scenes/train.js`, `scenes/overworld.js`, `gen/towns.js`, `gen/interiors.js`, `scenes/interior.js`, `gen/surprises.js`, `tools/autopilot.js` |
 | 40 | Comentario del usuario sobre el ciclo 39: las vías deben ir aparte de los caminos, la estación debe mostrar cómo uno sube, los puertos deben estar en el mar y los barcos no deben entrar a tierra | **Ferrocarril propio, andén y muelles.** Las vías son líneas aparte (`gen/rails.js`): unen cruces junto a cada pueblo y no tocan pueblos, puertos ni mar; donde cruzan un camino hay paso a nivel y sobre ríos un puente. Cada estación tiene un ramal que sale por su pared lateral. Por dentro, la estación es un andén: el tren llega, caminas a la puerta, subes y parte; al llegar bajas en el andén del otro pueblo. Los puertos tienen un muelle que sale hacia el mar (en cualquier dirección) y un ferry amarrado al final; caminas por el muelle, subes y el barco (visto de lado, con cabina y bandera) navega solo por agua abierta, lejos de la costa | `gen/rails.js` (nuevo), `gen/pipeline.js`, `tiles.js`, `render.js`, `gen/towns.js`, `gen/interiors.js`, `scenes/interior.js`, `scenes/overworld.js`, `scenes/train.js`, `tools/autopilot.js` |
 | 41 | Decisiones del usuario sobre las inconsistencias: mundo 1, 2, 3 y 8, e historia H4 | **Pueblos coherentes con su lugar.** Cada pueblo mira su bioma dominante y si tiene la costa cerca (`gen/land.js`). Su suelo, sus árboles, sus flores y su anillo usan los materiales del bioma (nieve y pinos, arena y cactus, ceniza y basalto...). El nombre se arma con partes del lugar (Frostholm, Dunewell, Saltport). El lema dice algo verdadero del pueblo. Cada gremio se instala donde está su ciencia. Cada continente tiene una oficina de su SCIENCE FUND (en casa, en el pueblo inicial), que reemplaza a la «Royal Society» | `gen/land.js` y `gen/fund.js` (nuevos), `gen/names.js`, `gen/towns.js`, `gen/professions.js`, `gen/nodes.js`, `gen/geo.js`, `gen/interiors.js`, `scenes/interior.js`, `scenes/overworld.js`, `scenes/menu.js`, `darwin.js` |
+| 42 | Decisiones del usuario sobre la historia: H1, H3, H6, H7, H8, H9, H10 y las tres menores; quitar «más evolucionadas» (mundo 6, texto) | **Textos y ética.** Parientes en vez de ancestros: nada está «más evolucionado», y la feria de ciencia premia el mejor árbol familiar respaldado por ADN. Los lugareños usan nombres locales («quick green scuttler»); el nombre científico aparece en el diario cuando tú describes la especie. Las decisiones éticas y de razonamiento ya no dan puntos ni dinero: tienen consecuencias en la historia, y ECD sigue registrando la evidencia. El té amargo ya no cura veneno (eso lo hace el hospital). Las monedas antiguas se pueden registrar y llevar al museo, o vender: es una señal de ética (`eth_heritage`) sin premio visible. Sin plazos largos («un mes», «todo el verano»). Cada personaje con nombre muestra su pronombre. La rival publica una retractación. El pueblo busca a la persona perdida. Las reservas son zonas protegidas de un parque nacional con su guardaparques y sus reglas | `gen/pronouns.js` (nuevo), `species.js`, `gen/story.js`, `gen/surprises.js`, `gen/dialogue.js`, `gen/wanderers.js`, `gen/quests.js`, `gen/interiors.js`, `gen/knowledge.js`, `gen/professions.js`, `gen/techdata.js`, `ecd/model.js`, `ecd/items.js`, `disciplines/guilds.js`, `scenes/guild.js`, `scenes/farms.js`, `scenes/journal.js`, `scenes/menu.js`, `scenes/quests.js`, `scenes/train.js`, `darwin.js` |
 
 ---
 
@@ -1640,6 +1641,73 @@ en las calles.
 - No hubo errores nuevos en la consola.
 - Detalle menor que queda: el letrero y el tablón de anuncios del pueblo tienen el pasto verde
   dibujado como fondo.
+
+## Ciclo 42: textos y ética
+
+Este ciclo aplica las decisiones del usuario sobre la historia (ver «Pendientes» más abajo).
+
+**H1 y «más evolucionadas».**
+- Ninguna criatura está «más evolucionada» que otra: todas llevan evolucionando el mismo tiempo. Los
+  textos ahora hablan de linajes que se separaron antes o después, de parientes más antiguos o más
+  nuevos, de primos y no de abuelos.
+- Cambiaron el diario («Older relative / Newer relative»), las pistas de ECD, los consejos de
+  Darwin, los diálogos de pueblo, viajeros y misiones, y el texto del tren.
+- La feria de ciencia ya no premia «tu espécimen más evolucionado». Premia el mejor árbol familiar,
+  con cada rama respaldada por ADN: paga según tus vínculos de linaje (máximo 10).
+
+**H3: nombres locales.**
+- `localName(sp)` en `species.js` arma el nombre que usa la gente: adjetivo, color y forma de vida
+  según el hábitat («striped green swimmer», «little orange scuttler»).
+- Granjeros, guardaparques, viajeros y vecinos usan ese nombre y dicen que los científicos le
+  pondrán uno propio.
+- En el diario, el nombre científico aparece solo cuando la especie está descrita (un paper
+  publicado). Antes se ve «locals: ...».
+
+**H6: consecuencias, no pagos.**
+- Las 16 decisiones de `surprises.js` ya no dan puntos de disciplina ni dinero cuando eliges bien.
+  ECD sigue registrando la evidencia (sin mostrarla como premio).
+- La periodista: ya no hay «+40 cr». La nota justa hace que la gente confíe, y un granjero te ofrece
+  las notas de su abuela.
+- El contrabandista: ya no hay «+30 cr». La guardaparques atrapa a los cazadores furtivos.
+- Comprar el frasco falso sigue costando dinero: es el precio del engaño, no un castigo de ECD.
+
+**H7: el veneno.** El té amargo ya no cura veneno. Ahora da 2 observaciones extra en el siguiente
+encuentro y su descripción dice que el veneno lo trata un doctor del HOSPITAL. El té calmante no
+cambió.
+
+**H8: monedas antiguas.**
+- Al desenterrar monedas eliges: REGISTRAR Y LLEVAR AL MUSEO (anotas el lugar y la profundidad; la
+  curadora cuenta lo que dicen) o QUEDÁRTELAS (las vendes, y lo que podían contar se pierde).
+- Es una señal nueva de ECD, `eth_heritage` (ética), sin pago ni puntos por la opción buena.
+
+**H9: plazos.** Se reescribieron los textos con tiempos largos: «a month later», «next year», «all
+summer», «for a week». Los planes de estudio («enjaular 40 durante un mes») quedan, porque son la
+propuesta mala del dilema, no tiempo que pasó.
+
+**H10: pronombres** (`gen/pronouns.js`).
+- Cada personaje con nombre tiene pronombre (she/her, he/him o they/them, en proporción 2:2:1),
+  sacado de su nombre, así que no cambia y las partidas guardadas no necesitan nada.
+- Se ve junto al nombre: en la etiqueta de quien habla en la historia, en la presentación («I am
+  Nell Quill, they/them»), en los viajeros y en quienes dan misiones. Darwin se presenta «he/him».
+- Las manías de la mentora se escriben para cualquier pronombre, con concordancia verbal («They
+  collect a spoon...»). Las sagas guardadas antes siguen funcionando.
+
+**Las tres menores.**
+- La rival ya no rompe su paper: esa noche envía una RETRACTACIÓN a la revista.
+- La persona perdida: la gente del pueblo la busca con faroles y tus notas les dicen dónde mirar.
+  Se torció el tobillo, comió bayas y siguió escribiendo.
+- Parques nacionales: las criaturas salvajes viven en zonas protegidas. Una RESERVA es una zona del
+  parque con su guardaparques con nombre (`rangerOf`), que explica las reglas: sin capturas ni
+  jaulas, se reproducen en libertad, y tú solo recibes lo que sueltan. Las granjas solo crían
+  animales nacidos en cuidado, nunca sacados de lo salvaje.
+
+**Pruebas (semilla 286).**
+- Todos los módulos cargan.
+- Monedas: la opción del museo no paga y registra `eth_heritage`.
+- Las tres plantillas de historia muestran pronombres, la manía con concordancia, la búsqueda del
+  pueblo y la retractación.
+- Feria: con 0 vínculos explica cómo participar; con 3 vínculos paga 45 cr.
+- Ningún error nuevo en la consola. Se limpió localStorage.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

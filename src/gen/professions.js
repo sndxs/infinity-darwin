@@ -307,7 +307,7 @@ export const RUMOURS = [
   ['The head doctor at the hospital never forgets a patient.', 'Ask about the ward board, if you dare.'],
   ['The woman with the microscopes at the field station says everything is alive.', 'Well, not everything. But a lot more than you think.'],
   ['The gardener presses a flower in her book for every visitor.', 'Mine is on page 212, she says.'],
-  ['My grandfather buried his lucky coin somewhere by the road. Never found it again.', 'The world is full of things nobody can see. Unless you know how to look.'],
+  ['My grandfather lost his lucky tin of bait somewhere by the road. Never found it again.', 'The world is full of things nobody can see. Unless you know how to look.'],
   ['The old man at the teahouse remembers everyone\'s story.', 'Funny, he never tells his own.'],
   ['The repair shop fixed my clock. Now it runs a little... too right.', 'I swear the shopkeeper talks to their computer.'],
   ['Last week I saw a butterfly fly past me twice. Same butterfly, same way.', 'My grandmother says it means nothing. I am not so sure.'],

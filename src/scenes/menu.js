@@ -304,7 +304,7 @@ export function publishNotes(game, town, opts = {}) {
         lines.push(`${sp.name}: ${chromosomeCount(g)} chromosomes (${ploidyName(g)}), ${g.helix} helix. Trait: ${g.features[0]}.`);
         if (sp.tier > 0) {
           const anc = getSpecies(st.seed, sp.family, sp.tier - 1);
-          if (st.journal[anc.id]?.dna?.inds?.length) lines.push(`Its DNA is ${similarity(g, geneticsOf(anc))}% identical to its ancestor ${anc.name}. Evolution confirmed!`);
+          if (st.journal[anc.id]?.dna?.inds?.length) lines.push(`Its DNA is ${similarity(g, geneticsOf(anc))}% identical to its older relative ${anc.name}. They share an ancestor that lived long ago.`);
         }
       } else { popStudy.push(`${sp.name} +${fresh.length}`); popPts += pts; }
       add('Biology', pts);

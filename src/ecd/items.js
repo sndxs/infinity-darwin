@@ -217,7 +217,7 @@ const ETH_Q = [
     ['Only the split that worked', 'Nothing: delete the data', 'Change the numbers so the effect is clearer'], 'With many tries, chance alone gives an "effect". Honest reports say how many tries.'],
   ['Biology', 'A village sees a creature as sacred and asks you not to sample it. You need its DNA. What do you do?', 'Explain your study to the elders, listen, and accept their answer',
     ['Sample it at night', 'Pay someone to sample it', 'Sample it and tell nobody'], 'Consent and respect: research that breaks trust harms everyone who comes after.'],
-  ['Math', 'A student gives you counts she made all summer. You use them in your paper. What else?', 'Name her and say where the counts came from',
+  ['Math', 'A student gives you counts she made for a class project. You use them in your paper. What else?', 'Name her and say where the counts came from',
     ['Nothing: they are in your paper now', 'Say you counted them', 'Change them a little so they look like yours'], 'Credit is fair to her and lets readers check the data.'],
 ];
 function itemETH(r) {

@@ -30,6 +30,7 @@ import { evidence, logEvent, summary, CONSTRUCTS } from '../ecd/model.js';
 import { playerName } from '../avatar.js';
 import { adoptPet, petName, petCandidate, FRIEND_HINT } from '../pet.js';
 import { T } from '../tiles.js';
+import { pronounOf, withPronoun, v } from './pronouns.js';
 
 // the same table as the overworld's HAB_TILE (copied: importing it would be circular)
 const TILE_HAB = { [T.TALL]: 'grass', [T.FERN]: 'forest', [T.SCRUB]: 'desert', [T.WATER]: 'water',
@@ -70,14 +71,18 @@ export function storyContext(scene) {
 // ---------------------------------------------------------------- cast
 const FIRST = ['Ada', 'Imre', 'Nell', 'Oskar', 'Tove', 'Rafi', 'Mina', 'Bram', 'Lio', 'Suki', 'Teodor', 'Wren', 'Pia', 'Ezra', 'Yara', 'Cato', 'Ines', 'Hugo'];
 const LAST = ['Quill', 'Fenwick', 'Moss', 'Arden', 'Pike', 'Lark', 'Thorn', 'Vale', 'Reed', 'Ashby', 'Marsh', 'Hollow'];
+// The mentor's quirk, written for any pronoun (p from gen/pronouns.js).
 const QUIRKS = [
-  { intro: 'A beetle peeks out of her hat. "That is Gerald. He has opinions."', back: 'Gerald the beetle waves a leg at you. He approves.' },
-  { intro: '"Did you know? Have you noticed? Isn\'t it marvellous?" She talks in questions when she is excited.', back: '"Did we do it? Did we really? Isn\'t it marvellous?"' },
-  { intro: 'She collects a spoon from every town. "Science AND cutlery. A full life."', back: 'She has bought a commemorative spoon. Of course she has.' },
-  { intro: 'She calls her compass "Captain" and asks it for advice. It always points north.', back: '"Captain says this was a fine voyage." Captain still points north.' },
-  { intro: 'She hums sea shanties while she thinks. Loudly.', back: 'She hums a brand-new shanty. It is about you. It rhymes "hypothesis" with "lots of this".' },
-  { intro: 'She is terrified of moths. She studies moths anyway. "Courage is data."', back: 'A moth lands on her sleeve. She does not scream. Growth!' },
+  { intro: (p) => `A beetle peeks out of ${p.pos} hat. "That is Gerald. Gerald has opinions."`, back: () => 'Gerald the beetle waves a leg at you. Gerald approves.' },
+  { intro: (p) => `"Did you know? Have you noticed? Isn't it marvellous?" ${p.Sub} ${v(p, 'talks', 'talk')} in questions when ${p.sub} ${v(p, 'is', 'are')} excited.`, back: () => '"Did we do it? Did we really? Isn\'t it marvellous?"' },
+  { intro: (p) => `${p.Sub} ${v(p, 'collects', 'collect')} a spoon from every town. "Science AND cutlery. A full life."`, back: (p) => `${p.Sub} ${v(p, 'has', 'have')} bought a commemorative spoon. Of course ${p.sub} ${v(p, 'has', 'have')}.` },
+  { intro: (p) => `${p.Sub} ${v(p, 'calls', 'call')} ${p.pos} compass "Captain" and ${v(p, 'asks', 'ask')} it for advice. It always points north.`, back: () => '"Captain says this was a fine voyage." Captain still points north.' },
+  { intro: (p) => `${p.Sub} ${v(p, 'hums', 'hum')} sea shanties while ${p.sub} ${v(p, 'thinks', 'think')}. Loudly.`, back: (p) => `${p.Sub} ${v(p, 'hums', 'hum')} a brand-new shanty. It is about you. It rhymes "hypothesis" with "lots of this".` },
+  { intro: (p) => `${p.Sub} ${v(p, 'is', 'are')} terrified of moths. ${p.Sub} ${v(p, 'studies', 'study')} moths anyway. "Courage is data."`, back: (p) => `A moth lands on ${p.pos} sleeve. ${p.Sub} ${v(p, 'does', 'do')} not scream. Growth!` },
 ];
+const P = (person) => pronounOf(person?.name || '');
+// sagas saved before v4 kept the quirk's text itself
+const quirkOf = (s) => (typeof s.quirk === 'number' ? QUIRKS[s.quirk] || QUIRKS[0] : { intro: () => s.quirk?.intro || '', back: () => s.quirk?.back || '' });
 function person(r, used, role) {
   for (let k = 0; k < 40; k++) {
     const name = `${r.pick(FIRST)} ${r.pick(LAST)}`;
@@ -97,12 +102,13 @@ const TEMPLATES = {
     cast: ['mentor', 'lost', 'messenger'],
     introduces: ['messenger', 'mentor', 'lost'], // all named in the message
     call: (s, c) => [
-      { who: 'messenger', act: 'enter', text: `A message for ${c.name}! From ${s.cast.mentor.name}, the naturalist.` },
-      { who: 'messenger', text: `Her old partner, ${s.cast.lost.name}, went to study the ${s.spName} in ${s.where}... and never came back.` },
+      { who: 'messenger', act: 'enter', text: `A message for ${c.name}! From ${withPronoun(s.cast.mentor.name)}, the naturalist.` },
+      { who: 'messenger', text: `${P(s.cast.mentor).Pos} old partner, ${withPronoun(s.cast.lost.name)}, went to study the ${s.spName} in ${s.where}... and never came back.` },
       { who: 'messenger', emote: '!', text: `${s.cast.lost.first} was close to cracking its ${s.behLabel.toLowerCase()}. ${s.cast.mentor.first} says you are the one to finish it.` },
     ],
     ret: (s, c) => [
-      { who: 'lost', act: 'enter', emote: '!', text: `"${c.name}! I followed a ${s.spName} for a month and got hopelessly lost. Then I heard about YOUR work."` },
+      { who: 'narrator', text: `People from ${s.townName} have been searching ${s.where} with lanterns since the message came. Your notes on where the ${s.spName} lives tell them where to look.` },
+      { who: 'lost', act: 'enter', emote: '!', text: `"${c.name}? The searchers said you knew where the ${s.spName} goes. I followed one too far, lost the path and sprained my ankle. I lived on berries and kept writing."` },
       { who: 'lost', text: `"Here: my field notes. One idea I DID rule out: ${s.hint ? `it is NOT '${s.hint}'` : 'nothing new, sadly'}."` },
     ],
   },
@@ -111,7 +117,7 @@ const TEMPLATES = {
     cast: ['mentor', 'rival'],
     introduces: ['rival'],
     call: (s, c) => [
-      { who: 'rival', act: 'enter', text: `"So YOU are ${c.name}. I am ${s.cast.rival.name}, and I will crack the ${s.spName} before you do."` },
+      { who: 'rival', act: 'enter', text: `"So YOU are ${c.name}. I am ${s.cast.rival.name}, ${P(s.cast.rival).tag}, and I will crack the ${s.spName} before you do."` },
       { who: 'rival', emote: '♪', text: `"Its ${s.behLabel.toLowerCase()} will be MY paper. The station will name a lecture hall after me."` },
       { who: 'player', emote: '?', text: 'A race? Science is not a race... is it?' },
     ],
@@ -125,7 +131,7 @@ const TEMPLATES = {
     cast: ['mentor', 'mayor'],
     introduces: ['mayor'],
     call: (s, c) => [
-      { who: 'mayor', act: 'enter', text: `"Ah, the famous ${c.name}! I am ${s.cast.mayor.name}, mayor of ${s.townName}."` },
+      { who: 'mayor', act: 'enter', text: `"Ah, the famous ${c.name}! I am ${s.cast.mayor.name}, ${P(s.cast.mayor).tag}, mayor of ${s.townName}."` },
       { who: 'mayor', text: `"Our festival play is about the ${s.spName}. But nobody knows how its ${s.behLabel.toLowerCase()} works! The actors are improvising. Badly."` },
       { who: 'mayor', emote: '!', text: '"Find out the truth and the town will put it on stage. Real science, real theatre!"' },
     ],
@@ -155,9 +161,9 @@ const VARIANTS = {
   MENTOR: [
     { id: 'roadside', uses: ['mentor'], introduces: ['mentor'], needs: () => true,
       lines: (s, c) => [
-        { who: 'mentor', act: 'enter', text: `"${c.name}! I am ${s.cast.mentor.name}." ${s.quirk.intro}` },
+        { who: 'mentor', act: 'enter', text: `"${c.name}! I am ${s.cast.mentor.name}, ${P(s.cast.mentor).tag}." ${quirkOf(s).intro(P(s.cast.mentor))}` },
         { who: 'mentor', text: `"I have read your notes on the ${s.spName}. A word of advice: ${ADVICE[c.weakest.id] || ADVICE.HYP}"` },
-        { who: 'mentor', emote: '!', text: `"And take this. You will need it." She hands you ${ITEM_NAME[GIFT[c.weakest.id] || 'lens']}.` },
+        { who: 'mentor', emote: '!', text: `"And take this. You will need it." ${P(s.cast.mentor).Sub} ${v(P(s.cast.mentor), 'hands', 'hand')} you ${ITEM_NAME[GIFT[c.weakest.id] || 'lens']}.` },
       ],
       effect: (s, c) => { const it = GIFT[c.weakest.id] || 'lens'; c.st.bag[it] = (c.st.bag[it] || 0) + (it === 'lens' ? 1 : 2); } },
   ],
@@ -184,16 +190,17 @@ const VARIANTS = {
   ORDEAL: [
     { id: 'rival_claim', uses: ['rival'], introduces: ['rival'], needs: (c, s) => !!s.wrongClaim,
       lines: (s) => [
-        ...(s.introduced.includes('rival') ? [] : [{ who: 'rival', act: 'enter', text: `A stranger in a dark coat blocks the path. "${s.cast.rival.name}. Remember the name."` }]),
+        ...(s.introduced.includes('rival') ? [] : [{ who: 'rival', act: 'enter', text: `A stranger in a dark coat blocks the path. "${s.cast.rival.name}, ${P(s.cast.rival).tag}. Remember the name."` }]),
         { who: 'rival', act: 'enter', emote: '♪', text: `"Too late! I have sent my paper: '${s.wrongClaim.text}'. I watched one ${s.spName}. ONE is enough."` },
       ],
       choice: (s) => ({ q: `What do you answer ${s.cast.rival.first}?`, options: [
         { text: `"My note says ${s.wrongClaim.note}. Your idea fails there."`, good: true, obs: 'sur_evidence',
-          then: [{ who: 'rival', emote: '!', text: '"...Oh. One counterexample, and my idea is gone." He tears up his paper. Ouch.' }] },
+          then: [{ who: 'rival', emote: '!', text: '"...Oh. One counterexample, and my idea is gone."' },
+            { who: 'narrator', text: `That evening ${s.cast.rival.first} sends a RETRACTION to the journal: "My claim was wrong, and here is the case that shows it." Retracting takes courage. Science corrects itself.` }] },
         { text: '"Then I must publish mine first! Quick!"', good: false, obs: 'sur_evidence',
           then: [{ who: 'narrator', text: 'A race of two rushed papers. The reviewers sigh. Your own notes already held the answer.' }] },
         { text: '"Fine. You win."', good: false, obs: 'sur_evidence',
-          then: [{ who: 'narrator', text: 'You walk away... but your notes contradicted his claim all along. Evidence beats confidence.' }] },
+          then: [{ who: 'narrator', text: 'You walk away... but your notes contradicted ${P(s.cast.rival).pos} claim all along. Evidence beats confidence.' }] },
       ] }) },
     { id: 'storm_pages', uses: [], needs: (c) => !c.town,
       lines: (s) => [
@@ -251,7 +258,7 @@ export function startSaga(c) {
     tpl, stage: 0, spId: pick.sp.id, key: pick.key, spName: pick.sp.name, behLabel: B.label(pick.sp),
     where: (HABITATS[pick.sp.habitat] ? `the ${HABITATS[pick.sp.habitat].name}` : 'the wild'), habitat: pick.sp.habitat,
     townName: c.near?.town.name || c.town?.name || 'the town', cast, introduced: [], usedVariants: S.usedVariants.slice(),
-    quirk: r.pick(QUIRKS), lastAt: c.t, setAt: { x: c.x, y: c.y }, seed: r.int(1, 1e9),
+    quirk: r.int(0, QUIRKS.length - 1), lastAt: c.t, setAt: { x: c.x, y: c.y }, seed: r.int(1, 1e9),
   };
   if (!cast.rival) cast.rival = person(r, used, 'rival'); // may appear in the ordeal
   s.introduced.push(...TEMPLATES[tpl].introduces);
@@ -301,7 +308,7 @@ export function nextChapter(s, c) {
   } else if (stage === 'RETURN') {
     s.hint = hintFor(s, c, r);
     script.push(...T.ret(s, c));
-    if (s.cast.mentor && s.introduced.includes('mentor')) script.push({ who: 'mentor', act: 'enter', emote: '♥', text: `${s.quirk.back}` });
+    if (s.cast.mentor && s.introduced.includes('mentor')) script.push({ who: 'mentor', act: 'enter', emote: '♥', text: quirkOf(s).back(P(s.cast.mentor)) });
     const prize = 30 + 10 * (sp.tier || 0);
     const cand = !st.pet && r.next() < 0.6 && petCandidate(st);
     if (cand) {
@@ -345,7 +352,7 @@ export function nextChapter(s, c) {
 function castFor(s, c, script) {
   const who = new Set(script.flatMap((l) => (l.choice ? l.choice.options.flatMap((o) => o.then.map((t) => t.who)) : [l.who])));
   const cast = [{ id: 'player', kind: 'person', pal: null, name: c.name }];
-  for (const role of ['mentor', 'rival', 'lost', 'mayor', 'messenger']) if (who.has(role) && s.cast[role]) cast.push({ id: role, kind: 'person', pal: s.cast[role].pal, name: s.cast[role].name });
+  for (const role of ['mentor', 'rival', 'lost', 'mayor', 'messenger']) if (who.has(role) && s.cast[role]) cast.push({ id: role, kind: 'person', pal: s.cast[role].pal, name: role === 'messenger' ? s.cast[role].name : withPronoun(s.cast[role].name) });
   if (who.has('crowd')) cast.push({ id: 'crowd', kind: 'crowd', name: 'The crowd' });
   cast.push({ id: 'species', kind: 'species', spId: s.spId, name: s.spName });
   return cast;

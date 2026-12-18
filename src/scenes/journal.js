@@ -1,5 +1,5 @@
 // The field journal: every species seen, its behaviours, lineage and genome.
-import { HABITATS } from '../species.js';
+import { HABITATS, localName } from '../species.js';
 import { DISC_INFO, speciesById, getSpecies } from '../species.js';
 import { behaviourFor, INDIVIDUALS_NEEDED, evidenceNeeded, ruleOf, speciesBehaviours, nextSample, paperTier, SAMPLE_TIERS } from '../behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName, similarity, diversityOf, BASES_4, BASES_6 } from '../genetics.js';
@@ -101,13 +101,15 @@ export class JournalScene {
     const st = this.game.state;
     ui.sprite(e.documented ? specimenSprite(sp) : silhouette(sp), 32, 54, 48);
     ui.text(sp.name, 64, 7);
-    ui.text(sp.sci, 64, 18, { size: 5, color: MUTED });
+    // the scientific name exists once YOU describe it (a published paper);
+    // before that, only what the locals call it
+    ui.text(e.documented ? sp.sci : `locals: "${localName(sp)}"`, 64, 18, { size: 5, color: MUTED });
     ui.text(`${sp.disc.toUpperCase()} · GEN ${sp.tier}`, 64, 26, { size: 6, color: DISC_INFO[sp.disc].color });
     ui.text(`Seen ${e.seen}x · ${e.inds || e.seen} individuals`, 64, 35, { size: 5 });
     const anc = sp.tier > 0 ? getSpecies(st.seed, sp.family, sp.tier - 1) : null;
     const desc = getSpecies(st.seed, sp.family, sp.tier + 1);
-    ui.text(`From: ${anc ? (st.journal[anc.id] ? anc.name : '???') : 'ancestral root'}`, 64, 42, { size: 5, color: MUTED });
-    ui.text(`To: ${st.journal[desc.id] ? desc.name : '??? (look farther away)'}`, 64, 49, { size: 5, color: MUTED });
+    ui.text(`Older relative: ${anc ? (st.journal[anc.id] ? anc.name : '???') : 'none known'}`, 64, 42, { size: 5, color: MUTED });
+    ui.text(`Newer relative: ${st.journal[desc.id] ? desc.name : '??? (look farther away)'}`, 64, 49, { size: 5, color: MUTED });
 
     ui.text('BEHAVIOURS', 8, 60, { size: 5, color: MUTED });
     // where to find it: the habitat it lives in and towns near sightings
@@ -163,9 +165,9 @@ export class JournalScene {
     if (sp.tier > 0) {
       const anc = getSpecies(st.seed, sp.family, sp.tier - 1);
       if (st.journal[anc.id]?.dna?.inds?.length) {
-        ui.text(`vs ancestor ${anc.name}: ${similarity(g, geneticsOf(anc))}% identical`, 8, y, { size: 5, color: '#3d7fd6' });
+        ui.text(`vs older relative ${anc.name}: ${similarity(g, geneticsOf(anc))}% identical`, 8, y, { size: 5, color: '#3d7fd6' });
         ui.wrap(`Changes: ${g.events.join(', ')}`, 158, 5).slice(0, 2).forEach((l, k) => ui.text(l, 8, y + 7 + k * 6, { size: 5 }));
-      } else ui.text('Sequence its ancestor to compare genomes.', 8, y, { size: 5, color: MUTED });
+      } else ui.text('Sequence its older relative to compare genomes.', 8, y, { size: 5, color: MUTED });
     } else ui.text('Ancestral genome: the root of this family.', 8, y, { size: 5, color: MUTED });
   }
 }
