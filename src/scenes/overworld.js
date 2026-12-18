@@ -7,6 +7,8 @@ import { Mover, DIRS, OPPOSITE } from '../entities.js';
 import { characterSprite, supplySprite, specimenSprite } from '../sprites.js';
 import { petSpecies, openPetMenu, drawSpirit, spiritHue, petHealth } from '../pet.js';
 import { drawTiles } from '../render.js';
+import { drawArchitecture } from '../architecture.js';
+import { cultureOfContinent } from '../gen/culture.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS, DISCIPLINES } from '../species.js';
 import { ChoiceScene } from './dialog.js';
@@ -231,7 +233,7 @@ export class OverworldScene {
         if (!cont.home && once(st, `continent:${cont.i},${cont.j}`)) {
           logEvent(st, `Reached the continent of ${cont.name}`);
           evidence(st, 'explore', true, cont.name);
-          this.say([`LAND HO! You reach ${cont.name}, a ${cont.climate} continent.`, 'Its plants and animals are not the ones from home: a whole new tree of life for science to map.',
+          this.say([`LAND HO! You reach ${cont.name}, a ${cont.climate} continent.`, 'Its plants and animals are not the ones from home: a whole new tree of life for science to map.', cultureOfContinent(this.world.seed, cont).describe,
             ...(once(st, 'continent:people') ? [`People have lived on ${cont.name} for thousands of years. Among themselves they speak their own language and call the creatures by their own names; with travellers they use the trade tongue of the harbours, as you do.`] : [])]);
         }
       }
@@ -503,6 +505,7 @@ export class OverworldScene {
     const frame = Math.floor(this.time * 1.5) % 2;
     const ts = seasonTileset(this.game.tileset, localSeason(this.game.state).si);
     drawTiles(g, this.world, ts, camX, camY, frame);
+    drawArchitecture(g, this.world, ts, camX, camY, localSeason(this.game.state).si); // each continent builds its own way
 
     const tx0 = Math.floor(camX / TILE), ty0 = Math.floor(camY / TILE);
     for (let cy = Math.floor(ty0 / CHUNK); cy <= Math.floor((ty0 + VIEW_H) / CHUNK); cy++) {

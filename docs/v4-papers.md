@@ -67,6 +67,7 @@ solo del modelo ECD.
 | 48 | Segunda lista, linaje y premios (11-13, 29-31) | **SPLIT en vez de GEN.** El nivel de un linaje se llama SPLIT (cuántas veces se dividió la familia desde el primer pueblo); se explica por qué las especies cambian con la distancia (poblaciones que se separan, como los pinzones); la feria premia explicar el árbol, no vuelve a pagar los vínculos; los consejos de Darwin y la estación ya no atan variantes ni premios a la distancia. Detalle en `docs/registro-inconsistencias.md` | `scenes/encounter.js`, `scenes/menu.js`, `gen/surprises.js`, `darwin.js`, `gen/knowledge.js` y textos en 15 archivos |
 | 49 | Segunda lista, qué mundo es este (14-16, 32-42, 48) | **Un mundo modelo, dicho una vez.** El creador responde «WHAT IS THIS WORLD?»: un modelo para hacer ciencia, con criaturas inventadas y biología real, gente que vive ahí hace milenios, la historia de la Tierra en las bibliotecas y Charles como retrato de Darwin. El espíritu del pueblo es una lámpara con historias escritas; biología solo real (doble hélice); papers ajenos usan el nombre local; Charles cruza el mar en ferry; el continente de casa tiene nombre; monedas al museo más cercano. Detalle en `docs/registro-inconsistencias.md` | `scenes/creator.js`, `darwin.js`, `pet.js`, `scenes/guild.js`, `genetics.js`, `scenes/library.js`, `gen/geo.js`, `gen/fund.js`, `gen/interiors.js`, `scenes/overworld.js` y otros |
 | 50 | Segunda lista, ciencia, tecnología, instituciones y presentación (43-47, 49-52) | **Sin atajos mágicos.** La lupa y la tecnología descartan ideas con una observación real que entra a tus notas; objetos médicos como barreras e higiene, no «la sangre aprende»; ingresos pasivos como regalías por tus diseños; gremios con publicación abierta y revisión por especialistas; becas del fondo del continente; errores de conexión dichos dentro del mundo; A = Z y B = X explicado; los 8 hábitats nombrados. Detalle en `docs/registro-inconsistencias.md` | `scenes/encounter.js`, `gen/techdata.js`, `gen/gadgets.js`, `scenes/guild.js`, `scenes/menu.js`, `scenes/grants.js`, `gen/officer.js`, `scenes/flow.js`, `darwin.js`, `gen/dialogue.js`, `scenes/creator.js` |
+| 51 | Culturas por continente (pedido del usuario) | **Cada continente construye y se viste a su manera.** Motor `gen/culture.js`: 12 tradiciones (11 inspiradas en tradiciones humanas reales y 2 inventadas, más la de casa) elegidas según el clima, mezcladas con un socio comercial; `architecture.js` pinta techos, muros, ventanas, puertas, bases y adornos; la ropa (prendas, sombreros, tramas) en `sprites.js`. |
 
 ---
 
@@ -1860,6 +1861,57 @@ saber la respuesta por ti.** Por eso la lupa y la tecnología ya no descartan id
 secreto: hacen una observación real, que queda en tus notas, y esa observación es la que
 descarta. El resto son textos y nombres que ahora concuerdan con el mundo del ciclo 49.
 Con esto la segunda lista queda completa (registro en `docs/registro-inconsistencias.md`).
+
+## Ciclo 51: culturas por continente (2026-12-18)
+
+Pedido: expresar la cultura de cada continente en la arquitectura de las casas y en la ropa de la gente, con un motor que genere culturas propias, inspiradas en culturas humanas, mezcladas o nuevas.
+
+**El motor (`src/gen/culture.js`).** Una cultura parte de una *tradición* y la mezcla con otra:
+
+- Hay 12 tradiciones. Una es la de casa (el aspecto de siempre). Nueve se inspiran en tradiciones reales:
+  - entramado de madera (Europa central);
+  - casas encaladas con cúpulas (islas del Egeo);
+  - muros de tierra con vigas (Sahel y suroeste norteamericano);
+  - aleros curvos y ventanas de celosía (Asia oriental);
+  - palafitos de paja (Sudeste asiático y Pacífico);
+  - techos de pasto vivo (el norte lejano);
+  - muros pintados con geometría (sur de África);
+  - casas redondas de fieltro (estepa de Asia central);
+  - ladrillo y arcadas (Asia del Sur y Mesoamérica).
+- Dos son inventadas:
+  - bóvedas de vidrio y cobre llenas de plantas;
+  - casas escalonadas de piedra de arrecife.
+- La tradición se elige según el clima del continente: una que le calza es diez veces más probable.
+- Un *socio comercial* al otro lado del mar presta ventanas, puertas, adornos y ropa (35 % por rasgo). Nunca presta el techo ni los muros, porque esos los dicta el clima.
+- Los colores derivan un poco, así que dos continentes con la misma tradición no se ven iguales.
+- Cada pueblo se describe en una frase («The Zanandians build turf-roofed houses of stone…»), que aparece al desembarcar en un continente nuevo.
+
+**Arquitectura (`src/architecture.js`).**
+- Pinta cada edificio de 4×3 sobre sus tiles. Las colisiones y las puertas no cambian.
+- Elementos:
+  - techos: a dos aguas, a cuatro aguas, alero curvo, pasto, paja, plano con almenas, cúpula, bóveda y escalonado;
+  - muros: 9 tipos;
+  - ventanas: cuadrada, con postigos, en arco, redonda y de celosía;
+  - puertas: cuadrada, en arco, cortina y redonda;
+  - base: zócalo o palafitos con escalera;
+  - adornos: chimenea, jardineras, faroles, banderines, estandarte, tallas, macetas, vigas, cántaros y conchas.
+- Los edificios de servicio mantienen su color (estación verde azulado, mercado naranja…) con la forma local. En techos de pasto o paja, el color va en una tabla del alero.
+- En invierno, la nieve se acumula sobre los techos.
+- La casa no cambia. Hospitales, torre, museos, invernaderos y embarcaderos tampoco.
+
+**Ropa (`sprites.js`).**
+- Prendas nuevas: túnica con cinturón, abrigo largo y falda envuelta (sarong), sumadas a las que ya había.
+- Sombreros: ala ancha, cono de paja, gorro tejido, turbante, cintillo y gorra.
+- Tramas: rayas, cuadros, puntos, zigzag y guarda.
+- Visten a la manera local la gente de los pueblos, los visitantes y residentes de los interiores, y los caminantes. El personal con uniforme conserva su ropa.
+- **La cultura es lo que la gente hace y viste, nunca cómo es:** piel y pelo siguen tan variados como en casa.
+
+**Verificación (semilla 286).**
+- Pueblos de fieltro, pasto, ladrillo y aleros visitados con capturas.
+- Galería de las 12 tradiciones (casa y estación) con 8 personas cada una.
+- Nieve sobre pasto en un continente helado.
+- Los NPC de interiores visten la ropa local.
+- Sin errores de consola.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

@@ -9,6 +9,7 @@ import { RNG, hash32 } from '../rng.js';
 import { guildFor, PROFS } from './professions.js';
 import { coastDistance, isOcean } from './geo.js';
 import { spurInTown } from './rails.js';
+import { cultureAt, dressPal } from './culture.js';
 
 const HAIR = ['#3a2a1a', '#8a5a2a', '#e0c050', '#c04030', '#303030', '#d0d0d0', '#2a4a8a'];
 const SKIN = ['#f8d0a8', '#e0a878', '#a86a48', '#f0c098', '#7a4a30'];
@@ -129,6 +130,7 @@ export function buildTown(seed, node, r) {
     if (PLACE_LINES[town.style.kind] && (green || town.style.kind === 'plaza')) facts.push(...PLACE_LINES[town.style.kind]);
     town.tagline = origin ? 'Where your fieldwork begins.' : facts[hash32(seed, node.rx, node.ry, 6161) % facts.length];
   }
+  town.culture = cultureAt(seed, x, y); // how people here build and dress (gen/culture.js)
   town.npcDefs = [];
   const want = r.int(2, 4);
   for (let tries = 0; tries < 60 && town.npcDefs.length < want; tries++) {
@@ -137,7 +139,7 @@ export function buildTown(seed, node, r) {
     if (nx === x && (ny === y + 1 || ny === y)) continue;
     if (town.npcDefs.some((d) => d.x === nx && d.y === ny)) continue;
     if (town.buildings.some((b) => b.door.x === nx && b.door.y + 1 === ny)) continue;
-    town.npcDefs.push({ x: nx, y: ny, pal: randomPal(r), lineSeed: r.int(0, 1e9) });
+    town.npcDefs.push({ x: nx, y: ny, pal: dressPal(randomPal(r), town.culture, nx * 7 + ny), lineSeed: r.int(0, 1e9) });
   }
   return town;
 }

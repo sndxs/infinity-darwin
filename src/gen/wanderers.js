@@ -3,6 +3,7 @@
 // generated per region node (deterministic for the world seed), wander near
 // their spot, share local news and tips, and some give you a small gift the
 // first time you talk to them.
+import { cultureAt, dressPal } from './culture.js';
 import { REGION } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { RNG, hash32 } from '../rng.js';
@@ -55,7 +56,7 @@ export function wanderersOf(world, node) {
       spot = { x, y };
     }
     if (!spot) continue;
-    const pal = randomPal(r);
+    const pal = dressPal(randomPal(r), cultureAt(world.seed, spot.x, spot.y), spot.x + spot.y * 3); // the local dress
     const R = ROLES[role];
     if (R.shirt) pal.shirt = R.shirt;
     if (R.pants) pal.pants = R.pants;

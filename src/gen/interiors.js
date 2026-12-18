@@ -1,5 +1,6 @@
 // Building interiors: one small room per building, generated from its door
 // position, so every house in the infinite world has its own furniture.
+import { cultureAt, dressPal } from './culture.js';
 import { RNG, hash32 } from '../rng.js';
 import { T, isSolid } from '../tiles.js';
 import { randomPal } from './towns.js';
@@ -79,7 +80,16 @@ function freeTile(room, r, xs, ys) {
 const ENGINEER_PAL = { hair: '#c04030', skin: '#e0a878', shirt: '#e0a030', pants: '#404858', coat: '#f4f4ee', outfit: 'field' };
 const CREATOR_PAL = { hair: '#2a2a2a', skin: '#d8a878', shirt: '#2a3a5a', pants: '#303038', coat: '#e8e8e8', hairStyle: 'short', outfit: 'field' };
 
+// v4 cultures: the townsfolk met indoors wear the local dress (staff in
+// uniform, who have fixed palettes, keep them)
 export function buildInterior(seed, town, b) {
+  const room = buildRoom(seed, town, b);
+  const cult = town.culture || (town.culture = cultureAt(seed, town.x, town.y));
+  for (const n of room.npcs) if ((n.role === 'visitor' || n.role === 'resident') && n.pal && !n.pal.outfit) n.pal = dressPal(n.pal, cult, (n.x || 0) * 13 + (n.y || 0) + b.door.x);
+  return room;
+}
+
+function buildRoom(seed, town, b) {
   if (b.test) return buildLibrary(seed, town, b);
   if (b.hospital) return buildHospital(seed, town, b);
   if (b.shelter) return buildShelter(seed, town, b);

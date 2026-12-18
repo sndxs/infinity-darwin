@@ -6,6 +6,12 @@ import { profilePal } from './avatar.js';
 
 const INK = C.ink;
 
+function shadeHex(hex, f) {
+  if (!hex || hex[0] !== '#') return hex;
+  const n = parseInt(hex.slice(1), 16), c = (v) => Math.max(0, Math.min(255, Math.round(v * (1 + f))));
+  return `#${((1 << 24) | (c(n >> 16) << 16) | (c((n >> 8) & 255) << 8) | c(n & 255)).toString(16).slice(1)}`;
+}
+
 function blank(w, h) { return Array.from({ length: h }, () => Array(w).fill(null)); }
 
 function gridToCanvas(grid, outline = true) {
@@ -35,7 +41,7 @@ function gridToCanvas(grid, outline = true) {
 const charCache = new Map();
 
 export function characterSprite(pal, dir, step) {
-  const key = `${pal.hair}${pal.skin}${pal.shirt}${pal.pants}${pal.acc}${pal.hairStyle}${pal.outfit}|${dir}|${step}`;
+  const key = `${pal.hair}${pal.skin}${pal.shirt}${pal.pants}${pal.acc}${pal.hairStyle}${pal.outfit}${pal.head}${pal.headCol}${pal.pattern}|${dir}|${step}`;
   let c = charCache.get(key);
   if (c) return c;
   const g = blank(16, 16);
@@ -43,7 +49,7 @@ export function characterSprite(pal, dir, step) {
   const P = (x, y, col) => { if (g[y] && x >= 0 && x < 16) g[y][x] = col; };
   const side = dir === 'left' || dir === 'right';
   const outfit = pal.outfit || 'field', acc = pal.acc || pal.shirt, hs = pal.hairStyle || 'short';
-  const longWear = outfit === 'robe' || outfit === 'thobe';
+  const longWear = outfit === 'robe' || outfit === 'thobe' || outfit === 'sarong' || outfit === 'longcoat';
   const gold = '#e8c040';
   // legs (robes cover them)
   const legCol = longWear ? pal.shirt : pal.pants;
@@ -85,6 +91,29 @@ export function characterSprite(pal, dir, step) {
     case 'thobe':
       if (!side) { P(7, 9, acc); P(7, 10, acc); }
       break;
+    // cultures (gen/culture.js)
+    case 'tunic': // belted, to the hip
+      R(4, 13, 11, 13, pal.shirt); R(4, 11, 11, 11, acc); if (!side) P(7, 11, gold);
+      break;
+    case 'longcoat': // to the shins, buttoned
+      if (!side) { for (let y = 9; y <= 14; y++) P(7, y, acc); P(8, 10, gold); P(8, 12, gold); }
+      R(4, 9, 11, 9, acc);
+      break;
+    case 'sarong': // a shirt above, a wrapped skirt below in another cloth
+      for (let y = 13; y <= 14; y++) for (let x = 4; x <= 11; x++) if (g[y][x]) g[y][x] = (x + y) % 3 ? acc : pal.pants;
+      R(4, 12, 11, 12, acc);
+      break;
+  }
+  // the woven pattern of the cloth
+  const pat = pal.pattern;
+  if (pat && pat !== 'plain') {
+    const alt = acc === pal.shirt ? '#f4f4ee' : acc;
+    for (let y = 9; y <= 14; y++) for (let x = 2; x <= 13; x++) {
+      if (g[y][x] !== pal.shirt) continue;
+      const on = pat === 'stripes' ? y % 2 === 0 : pat === 'checks' ? ((x >> 1) + (y >> 1)) % 2 === 0 : pat === 'dots' ? (x + y * 2) % 4 === 0 && y % 2 === 1
+        : pat === 'zigzag' ? (y - 9) % 3 === Math.abs((x % 4) - 2) % 3 : pat === 'border' ? y === 12 || y === 14 : false;
+      if (on) g[y][x] = alt;
+    }
   }
   // head
   R(4, 3, 11, 8, pal.skin);
@@ -122,6 +151,17 @@ export function characterSprite(pal, dir, step) {
     }
     if (hs !== 'curly' && hs !== 'bun') { P(4, 1, hs === 'long' && dir === 'up' ? H : null); P(11, 1, hs === 'long' && dir === 'up' ? H : null); }
     face();
+  }
+  // headwear (cultures)
+  const hw = pal.head, hc = pal.headCol || acc;
+  if (hw && hw !== 'none' && hs !== 'covered') {
+    const hd = shadeHex(hc, -0.3);
+    if (hw === 'brim') { R(1, 3, 14, 3, hc); R(4, 0, 11, 2, hc); R(4, 2, 11, 2, hd); }
+    else if (hw === 'cone') { R(1, 3, 14, 3, hc); R(3, 2, 12, 2, hc); R(5, 1, 10, 1, hc); R(7, 0, 8, 0, hc); R(1, 3, 14, 3, hd); }
+    else if (hw === 'knit') { R(4, 0, 11, 3, hc); R(4, 3, 11, 3, hd); R(7, -1, 8, -1, '#f4f4ee'); for (let x = 4; x <= 11; x += 2) P(x, 1, hd); }
+    else if (hw === 'wrap') { R(3, 0, 12, 3, hc); for (let x = 3; x <= 12; x++) P(x, (x % 3) === 0 ? 1 : 2, hd); if (dir === 'up' || side) R(9, 4, 11, 5, hc); }
+    else if (hw === 'band') { R(4, 3, 11, 3, hc); if (dir === 'up') R(7, 4, 8, 6, hc); }
+    else if (hw === 'cap') { R(5, 0, 10, 2, hc); R(5, 2, 10, 2, hd); }
   }
   if (dir === 'right') for (const row of g) row.reverse();
   c = gridToCanvas(g);
