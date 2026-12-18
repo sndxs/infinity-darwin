@@ -267,6 +267,22 @@ export const SHELVES = {
   ],
 
   biology: [
+    book('mcclintock', 'Genes That Jump', 'Barbara McClintock, 1902-1992', [
+      { name: 'SPOTTED CORN', lines: [
+        '# Patience with maize',
+        'Barbara McClintock studied maize (corn), whose kernels can be speckled with colour. For years she grew plants, crossed them, and looked at their chromosomes under the microscope.',
+        'In the 1940s she found that some pieces of DNA can MOVE to a new place in the chromosomes, switching nearby genes on or off. That explained the speckles.',
+      ] },
+      { name: 'IGNORED', lines: [
+        '# Too strange to believe',
+        'When she presented her "jumping genes" in 1951, many listeners did not understand or accept the idea.',
+        'Decades later, other scientists found jumping genes in bacteria, animals and people. In 1983 she received the Nobel Prize, alone.',
+      ] },
+      { name: 'LESSON', lines: [
+        '+ Careful, patient observation of VARIATION can reveal a whole new mechanism.',
+        '! Being rejected is not the same as being wrong. Evidence wins in the end, but it can take time.',
+      ] },
+    ]),
     book('selection', 'Natural Selection in Four Steps', 'Evolution made simple', [
       { name: 'FOUR STEPS', lines: [
         '# Variation, inheritance, struggle, selection',
@@ -425,6 +441,41 @@ export const SHELVES = {
   ],
 
   physics: [
+    // cycle 66: counter-stereotypical scientists (Miller, Nolla, Eagly & Uttal
+    // 2018, Draw-a-Scientist meta-analysis; Dasgupta & Asgari 2004)
+    book('wu', 'Is the Mirror Fair?', 'Chien-Shiung Wu, 1912-1997', [
+      { name: 'A LAW', lines: [
+        '# Left and right',
+        'For a long time physicists took it for granted that the laws of nature do not care about left and right: a process and its mirror image should happen in the same way.',
+        'In 1956 the theorists Tsung-Dao Lee and Chen-Ning Yang pointed out that nobody had actually TESTED this for one of nature\'s forces, the weak force.',
+      ] },
+      { name: 'THE TEST', lines: [
+        '# Cold cobalt',
+        'Chien-Shiung Wu, already famous for very careful experiments, designed the test: atoms of radioactive cobalt, cooled to near absolute zero and lined up by a magnet.',
+        'Early in 1957 her team reported that the particles flew out more in one direction than in its mirror image. The "law" was broken.',
+        'Lee and Yang won the Nobel Prize that year. Wu did not, although her experiment had settled the question; she later received many other honours.',
+      ] },
+      { name: 'LESSON', lines: [
+        '+ Even an idea that EVERYONE believes is a hypothesis until someone tests it.',
+        '+ A careful experiment can overturn a law.',
+      ] },
+    ]),
+    book('haytham', 'The Dark Room', 'Ibn al-Haytham, about 965-1040', [
+      { name: 'TWO IDEAS', lines: [
+        '# How do we see?',
+        'Some ancient thinkers believed that the eye sends out rays that touch the things we see. Others believed something enters the eye.',
+        'Ibn al-Haytham, working in Cairo about a thousand years ago, decided to settle it with experiments rather than with arguments.',
+      ] },
+      { name: 'THE TESTS', lines: [
+        '# Light in a dark room',
+        'He studied light passing through a small hole into a dark room, and showed that light travels in straight lines and that we see when light from an object enters the eye.',
+        'His Book of Optics was translated into Latin and read by European scientists for centuries.',
+        'He advised readers to question what they read, even from authors they admired, and to check it for themselves.',
+      ] },
+      { name: 'LESSON', lines: [
+        '+ When two ideas disagree, design a test that only one of them can pass.',
+      ] },
+    ]),
     book('density', 'Why Things Float', 'Density and buoyancy', [
       { name: 'DENSITY', lines: [
         '# Mass in a volume',
@@ -486,6 +537,37 @@ export const SHELVES = {
   ],
 
   math: [
+    book('nightingale', 'The Rose Diagram', 'Florence Nightingale, 1820-1910', [
+      { name: 'COUNTING', lines: [
+        '# Data in a war hospital',
+        'Florence Nightingale is remembered as a nurse, but she was also a pioneering statistician.',
+        'In the military hospitals of the Crimean War (1854-1856) she and others kept careful records of how soldiers died.',
+      ] },
+      { name: 'THE PICTURE', lines: [
+        '# Showing the numbers',
+        'The records showed that far more soldiers died from diseases such as cholera and typhus than from wounds. After a sanitary commission cleaned drains and improved ventilation in 1855, the death rate fell sharply.',
+        'To persuade the government, she drew the data as a "rose" (polar area) diagram, in which each slice of the circle is a month. In 1858 she became the first woman elected to the Royal Statistical Society.',
+      ] },
+      { name: 'LESSON', lines: [
+        '+ A clear picture of honest data can change what people decide.',
+        '? Which of your notes would make a good chart?',
+      ] },
+    ]),
+    book('johnson', 'Check the Machine', 'Katherine Johnson, 1918-2020', [
+      { name: 'COMPUTERS', lines: [
+        '# People who computed',
+        'Before electronic computers were trusted, "computers" were people who did calculations by hand. Katherine Johnson was one of them at NASA\'s Langley centre, where Black women worked in a separate, segregated group at first.',
+        'She calculated the paths of spacecraft: where they would go and how to bring them safely home.',
+      ] },
+      { name: 'ONE MORE CHECK', lines: [
+        '# 1962',
+        'Before John Glenn became the first American to orbit the Earth in 1962, the orbit was calculated by a new electronic computer. Glenn asked for Katherine Johnson to check the numbers by hand.',
+        'She did, and they agreed. In 2015 she received the Presidential Medal of Freedom.',
+      ] },
+      { name: 'LESSON', lines: [
+        '+ An independent check of a result, by another method, is how we come to trust it: that is REPLICATION.',
+      ] },
+    ]),
     book('divis', 'Multiples, Factors and Remainders', 'Number sense for naturalists', [
       { name: 'MULTIPLES', lines: [
         '# Counting in steps',

@@ -82,6 +82,7 @@ solo del modelo ECD.
 | 63 | Nielsen 1994 (heurística 1: visibilidad del estado del sistema); Shneiderman, *Designing the User Interface* (las 8 reglas de oro: retroalimentación informativa) | **«SAVED ✓» visible.** El juego se guardaba solo cada 40 pasos sin decirlo. Ahora, junto a la fecha, aparece «SAVED ✓» durante 2 segundos (como mucho una vez por minuto), para que se sepa que se puede parar en cualquier momento. | `save.js`, `overworld.js` |
 | 64 | Shneiderman (reglas de oro: permitir deshacer, prevenir errores); Norman 2013, *The Design of Everyday Things* (los «deslices»); Nielsen 1994 (heurística 5: prevenir errores) | **Auditoría de acciones irreversibles.** Empezar un mundo nuevo, abandonar un encargo, vender y soltar una granja ya pedían confirmación. Solo el diálogo de soltar granja dejaba el cursor sobre la opción destructiva; ahora KEEP va primero, como en los demás. | `farms.js` |
 | 65 | Rhodes, Leslie, Yee & Saunders 2019, *Psychological Science* («hacer ciencia» y no «ser científico»); Lei et al. 2019; Mueller & Dweck 1998 (elogiar el proceso, no la capacidad) | **Lenguaje de acción.** Auditoría de los textos: «My daughter wants to be a scientist» pasa a «has started doing experiments of her own», y Darwin ya no dice «You have a naturalist's eye» (capacidad) sino «You looked closely before you answered» (proceso). | `dialogue.js`, `darwin.js` |
+| 66 | Miller, Nolla, Eagly & Uttal 2018, *Child Development* (metaanálisis Draw-a-Scientist, 78 estudios); Dasgupta & Asgari 2004 (modelos contraestereotípicos) | **Cinco libros nuevos de historia de la ciencia.** De unos 17 científicos nombrados, solo 2 eran mujeres y casi todos europeos. Se agregan Chien-Shiung Wu y Ibn al-Haytham (física), Barbara McClintock (biología), y Florence Nightingale y Katherine Johnson (matemática), cada uno con su lección de método. | `knowledge.js` |
 
 ---
 
@@ -2166,6 +2167,22 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - una frase del ciclo 57: «My daughter wants to be a scientist now» pasa a «My daughter has started doing experiments of her own…»;
   - el elogio de Darwin «You have a naturalist's eye» pasa a «You looked closely before you answered: that is how naturalists work».
 - **Verificación:** la búsqueda no encuentra más casos; `node --check`.
+
+## Ciclo 66: quién hace ciencia en los libros (2026-12-18)
+
+- **Fuentes:**
+  - Miller, Nolla, Eagly & Uttal 2018, *Child Development*: metaanálisis de 78 estudios «dibuja a un científico» de cinco décadas. Los niños dibujan cada vez más científicas, siguiendo lo que ven en los medios, y el estereotipo masculino se fortalece con la edad.
+  - Dasgupta & Asgari 2004: ver modelos femeninos contraestereotípicos reduce el estereotipo automático.
+- **Auditoría:** las bibliotecas nombraban a unos 17 científicos reales. Solo 2 eran mujeres (Rosalind Franklin y Marie-Anne Paulze Lavoisier) y casi todos eran europeos.
+- **Cambio:** cinco libros nuevos. Cada uno enseña un paso del método del juego, no solo una biografía:
+  - **Física:** *Is the Mirror Fair?*, Chien-Shiung Wu. En 1957 su experimento con cobalto rompió una «ley» que todos daban por cierta; Lee y Yang ganaron el Nobel y ella no. Lección: hasta lo que todos creen es una hipótesis.
+  - **Física:** *The Dark Room*, Ibn al-Haytham. En El Cairo, hace mil años, decidió con experimentos de luz en un cuarto oscuro cómo vemos. Lección: diseñar una prueba que solo una idea puede pasar.
+  - **Biología:** *Genes That Jump*, Barbara McClintock. Descubrió los transposones en el maíz, fue incomprendida en 1951 y recibió el Nobel en 1983. Lección: la VARIACIÓN revela mecanismos; ser rechazado no es estar equivocado (enlaza con el ciclo 62).
+  - **Matemática:** *The Rose Diagram*, Florence Nightingale. Registros de muertes en Crimea y el diagrama de área polar; primera mujer elegida en la Royal Statistical Society (1858). Lección: un gráfico honesto cambia decisiones.
+  - **Matemática:** *Check the Machine*, Katherine Johnson. Calculista de la NASA, en un grupo segregado al principio. En 1962 John Glenn pidió que ella verificara a mano los números de la computadora. Lección: la verificación independiente es REPLICACIÓN.
+- Van en los estantes de su disciplina y no en el de historia, porque con ocho libros la lista de historia se salía de la pantalla.
+- **Exactitud:** fechas y hechos verificados. Se evitan citas textuales y las leyendas dudosas (por ejemplo, la locura fingida de al-Haytham).
+- **Verificación:** captura del estante de matemática (6 libros, cabe) y del libro de Wu en el lector.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
