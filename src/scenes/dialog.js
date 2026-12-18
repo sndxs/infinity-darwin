@@ -55,8 +55,14 @@ export class DialogScene {
     const page = this.pages[Math.min(this.i, this.pages.length - 1)];
     ui.box(0, 96, 176, 48);
     let rem = Math.floor(this.chars);
+    // signaling only works when it is rare: a page that is mostly capitals
+    // (a heading, a sign) is drawn plain
+    const words = page.join(' ').split(/\s+/).filter(Boolean);
+    const caps = words.filter((w) => /^[^a-z]*[A-Z]{2,}[^a-z]*$/.test(w)).length;
+    const mark = caps <= Math.max(1, words.length * 0.3);
     page.forEach((line, k) => {
-      ui.text(line.slice(0, Math.max(0, rem)), 8, 101 + k * 12);
+      const vis = line.slice(0, Math.max(0, rem));
+      if (mark) ui.textMarked(vis, 8, 101 + k * 12); else ui.text(vis, 8, 101 + k * 12);
       rem -= line.length;
     });
     if (this.chars >= page.join('').length && Math.floor(this.t * 3) % 2 === 0) {

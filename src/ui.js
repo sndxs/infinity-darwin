@@ -3,6 +3,7 @@
 export const INK = '#1d2b26';
 export const PAPER = '#f8f4e8';
 export const MUTED = '#9a9488';
+export const ACCENT = '#1f5fa8'; // key words in dialog (signaling)
 const FAMILY = '"Consolas", "Lucida Console", "Courier New", monospace';
 
 export class UI {
@@ -31,6 +32,22 @@ export class UI {
     c.textAlign = align;
     c.textBaseline = 'top';
     c.fillText(str, Math.round(x * this.scale), Math.round(y * this.scale));
+  }
+
+  // SIGNALING (cycle 54): words in CAPITALS are the key terms of a message
+  // (KEY STEPS, buttons, names of tools); they are drawn in an accent colour
+  // so the eye finds them first (Mayer 2009; Richter, Scheiter & Eitel 2016;
+  // Alpizar, Adesope & Wong 2020). Monospace, so every part keeps its place.
+  textMarked(str, x, y, opts = {}) {
+    const { color = INK, mark = ACCENT, size = 8 } = opts;
+    const parts = String(str).split(/(\b[A-Z][A-Z0-9'-]*[A-Z0-9]\b)/);
+    let dx = 0;
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i];
+      if (!p) continue;
+      this.text(p, x + dx, y, { color: i % 2 ? mark : color, size });
+      dx += this.measure(p, size);
+    }
   }
 
   measure(str, size = 8) { this.font(size); return this.ctx.measureText(str).width / this.scale; }

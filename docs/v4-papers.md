@@ -70,6 +70,7 @@ solo del modelo ECD.
 | 51 | Culturas por continente (pedido del usuario) | **Cada continente construye y se viste a su manera.** Motor `gen/culture.js`: 12 tradiciones (11 inspiradas en tradiciones humanas reales y 2 inventadas, más la de casa) elegidas según el clima, mezcladas con un socio comercial; `architecture.js` pinta techos, muros, ventanas, puertas, bases y adornos; la ropa (prendas, sombreros, tramas) en `sprites.js`. |
 | 52 | NPC que bloquean caminos y puertas (pedido del usuario) | **La gente deja libre el paso.** Regla única `clearway.js`; ubicación inicial y movimiento la respetan; abren paso si chocas con ellos y vuelven a casa por el camino más corto. |
 | 53 | Kornell & Bjork 2008; Brunmair & Richter 2019; Firth et al. 2021 (intercalar) · Loewenstein 1994 vía To et al. 2016; Kang et al. 2009; Gruber et al. 2014 (curiosidad) · Garris et al. 2002; Crookall 2010, 2014; Roungas et al. 2018 (debriefing) · Yuan et al. 2011; Porter & Kientz 2013 (accesibilidad) | **Cuatro ideas con varios estudios detrás:** disciplinas intercaladas en los encuentros; OPEN QUESTIONS en el menú; un debrief del día al atardecer (sin puntaje); OPTIONS de accesibilidad (velocidad del texto, efectos del clima, correr con un toque). | `overworld.js`, `debrief.js`, `prefs.js`, `menu.js`, `dialog.js`, `input.js` |
+| 54 | Mayer 2009 (principio de señalización); Richter, Scheiter & Eitel 2016; Alpizar, Adesope & Wong 2020 (metaanálisis, d ≈ 0,38) | **Palabras clave resaltadas.** En los diálogos, las palabras en MAYÚSCULAS (pasos, botones, herramientas) se dibujan en azul; si la página es casi toda mayúsculas, no se resalta nada (señalar poco para que sirva). | `ui.js`, `dialog.js` |
 
 ---
 
@@ -1995,6 +1996,16 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - El modo de correr alterna con un toque.
 - Sin lluvia cuando WEATHER FX está apagado.
 - Sin errores nuevos en la consola.
+
+## Ciclo 54: señalización de palabras clave (2026-12-18)
+
+- **Fuentes:**
+  - el principio de señalización de Mayer (2009): destacar lo esencial guía la atención y baja la carga extraña;
+  - metaanálisis de Richter, Scheiter & Eitel (2016);
+  - metaanálisis de Alpizar, Adesope & Wong (2020), *ETR&D*: 29 estudios, d ≈ 0,38.
+- **Cambio:** el juego ya escribía en MAYÚSCULAS los términos clave (FOCUS, TEST, JOURNAL, PEER REVIEW…). Ahora el cuadro de diálogo los dibuja en azul (`ui.textMarked`).
+- **Señalar poco:** si más del 30 % de las palabras de una página están en mayúsculas (un título, un letrero), la página se dibuja sin resaltar, porque si todo se destaca nada se destaca.
+- **Verificación:** captura del cuadro con «FOCUS» en azul; sin errores.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
