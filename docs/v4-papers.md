@@ -119,6 +119,7 @@ solo del modelo ECD.
 | 100 | Auditoría de cobertura de READ ALOUD y LARGE TEXT (después de los ciclos 84 y 89 a 99) | **Lo que falta, por escrito.** Se listaron las pantallas que dibujan texto propio sin pasar por el diálogo, los menús ni el lector. Siguen sin voz ni letra grande el diario, el mapa, el árbol de familias, la creación de personaje, el formulario de opinión, los desafíos de Darwin y el escenario de historias. Quedan anotadas como trabajo pendiente. | `docs/v4-papers.md` |
 | 101 | Las del ciclo 84; primer punto de la lista pendiente del ciclo 100 | **El diario, con voz.** Con READ ALOUD, el diario describe con palabras lo que muestra. En la lista: nombre y veces visto. En la ficha: cada comportamiento con su estado (establecido y la regla, en revisión, tu hipótesis, o cuántas observaciones). En el genoma: cuántas muestras de ADN. | `journal.js` |
 | 102 | Las del ciclo 84; Darken & Sibert 1996 (orientarse con puntos de referencia, ciclo 72); segundo punto de la lista del ciclo 100 | **El mapa, con voz.** Con READ ALOUD, al abrir el mapa o cambiar el zoom se dice el zoom y el pueblo más cercano, con la distancia en pasos y la dirección («Nearest town: Heronford, about 69 steps south-west»), o «You are in …» si estás en él. | `map.js` |
+| 103 | Las de los ciclos 84 y 92 (WCAG 4.1.2: nombre y valor); tercer punto de la lista del ciclo 100 | **Creación de personaje con voz.** Con READ ALOUD, cada fila de la creación de personaje dice su nombre y su valor al cambiar («pronouns: he/him», «skin tone: 2 / 8»). La casilla del nombre ya es un campo de texto real, que los lectores de pantalla anuncian solos. | `create.js` |
 
 ---
 
@@ -2686,6 +2687,15 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Sin pueblos a la vista, dice «No town in view.».
 - **Pendiente actualizado:** quedan el árbol, la creación de personaje, el formulario de opinión, los desafíos de Darwin y el escenario.
 - **Verificación:** se oyó «Map, zoom 2. You are in Heronford.». Tras mover al jugador 40 pasos al este y 30 al norte: «Map, zoom 2. Nearest town: Heronford, about 69 steps south-west.»
+
+## Ciclo 103: crear el personaje de oído (2026-12-18)
+
+- **Fuentes:** las de los ciclos 84 y 92, sobre todo WCAG 4.1.2, que pide exponer el nombre y el valor de cada control. Es el tercer punto pendiente del ciclo 100.
+- **Cambio:** `CreateScene.update` dice «FILA: valor» cada vez que cambia la fila o su valor. Las filas sin valor solo dicen su nombre («SURPRISE ME», «START!»).
+  - El paso del nombre ya es un `<input>` real del navegador, que los lectores de pantalla del sistema anuncian; no hizo falta tocarlo.
+- **Límite conocido:** READ ALOUD se prende desde OPTIONS, dentro del juego, así que durante la primera creación de personaje todavía está apagado; sirve al crear otro personaje después. Una mejora futura es ofrecer la voz en la pantalla de título.
+- **Pendiente actualizado:** quedan el árbol, el formulario de opinión, los desafíos de Darwin y el escenario.
+- **Verificación:** se oyó «pronouns: she/her», luego «pronouns: he/him» (derecha) y luego «skin tone: 2 / 8» (abajo).
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

@@ -5,6 +5,7 @@ import {
   PRONOUNS, SKINS, HAIR_COLORS, HAIR_STYLES, OUTFITS, OUTFIT_COLORS, defaultProfile, profilePal,
 } from '../avatar.js';
 import { INK, MUTED } from '../ui.js';
+import { speak } from '../prefs.js';
 
 const ROWS = [
   { key: 'pronoun', label: 'PRONOUNS', n: PRONOUNS.length, show: (p) => PRONOUNS[p.pronoun] },
@@ -71,6 +72,10 @@ export class CreateScene {
       return;
     }
     const inp = this.game.input, row = ROWS[this.cursor];
+    // READ ALOUD (cycle 103): the row and its value (the name box is a real
+    // text field, which screen readers already announce)
+    const said = `${row.label}${row.show ? `: ${row.show(this.p)}` : ''}`;
+    if (this.said !== said) { speak(said); this.said = said; }
     if (inp.pressed('up')) { this.cursor = (this.cursor + ROWS.length - 1) % ROWS.length; audio.sfx('blip'); }
     if (inp.pressed('down')) { this.cursor = (this.cursor + 1) % ROWS.length; audio.sfx('blip'); }
     const d = inp.pressed('left') ? -1 : inp.pressed('right') ? 1 : 0;
