@@ -5,7 +5,7 @@ import { textSpeed, getPrefs, speak, hush } from '../prefs.js';
 // vision more than any font change (Rello, Pielot & Marcos 2016, "Make it
 // big!", CHI; Rello & Baeza-Yates 2013), and the BBC/Ubisoft game
 // accessibility guidelines put text size first. Two bigger rows per page.
-const LOOK = () => (getPrefs().big ? { size: 10, rows: 2, lineH: 16, y: 102 } : { size: 8, rows: 3, lineH: 12, y: 101 });
+export const LOOK = () => (getPrefs().big ? { size: 10, rows: 2, lineH: 16, y: 102 } : { size: 8, rows: 3, lineH: 12, y: 101 });
 
 // Split messages into pages of up to `rows` lines. Pages end at a sentence when
 // possible (no sentence cut in half unless it is longer than a page), and short

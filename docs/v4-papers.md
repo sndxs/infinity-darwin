@@ -114,6 +114,7 @@ solo del modelo ECD.
 | 95 | WCAG 1.3.1 (información y relaciones: lo que la pantalla muestra con el formato debe estar también en el texto); Game Accessibility Guidelines (identificar quién habla en los subtítulos) | **La voz dice quién habla.** La pestaña con el nombre del hablante (ciclo 70) era solo visual. Ahora READ ALOUD empieza la primera página con «Raler, Nether Suncross: …» o «Charles Darwin: …». | `dialog.js` |
 | 96 | WCAG 2.2.1 (tiempo suficiente) y 4.1.3 (mensajes de estado); Game Accessibility Guidelines | **Los avisos breves también se oyen.** Los carteles del mapa (nombre del pueblo al entrar, amanecer, estación nueva, «Your plan…», mejoras de tecnología) duran 2,5 s y eran solo visuales. Con READ ALOUD ahora se dicen. | `overworld.js` |
 | 97 | Prueba de regresión con READ ALOUD prendido (control de calidad de los ciclos 84 y 89 a 96) | **Partida automática con voz** (voz interceptada; mundo 7777, texto instantáneo): unos 90 s, 43 pasos, 6 encuentros (alimentación y la tecla misteriosa REPEAT), 191 frases dichas. **Cero errores.** | (ninguno) |
+| 98 | Las del ciclo 61 (Rello, Pielot & Marcos 2016; WCAG 1.4.4, cambiar el tamaño del texto); auditoría de cobertura como en el ciclo 91 | **LARGE TEXT en los encuentros.** El recuadro de mensajes del encuentro tenía su propio formato fijo (letra 8, 3 renglones) e ignoraba la opción LARGE TEXT. Ahora usa el mismo `LOOK()` del diálogo: letra 10 en 2 renglones, paginada igual. | `dialog.js`, `encounter.js` |
 
 ---
 
@@ -2619,6 +2620,18 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - unos 90 s de juego, 43 pasos y 6 encuentros: alimentación, y el puzzle de la tecla misteriosa REPEAT, que no había salido en las pruebas anteriores;
   - 191 frases enviadas a la voz;
   - **0 errores** en la consola.
+
+## Ciclo 98: texto grande donde más se lee (2026-12-18)
+
+- **Fuentes:**
+  - las del ciclo 61: Rello, Pielot & Marcos 2016, la letra más grande mejora la lectura con dislexia;
+  - WCAG 1.4.4: el texto debe poder agrandarse.
+  - La misma lección del ciclo 91: el encuentro tiene su propio recuadro de mensajes y por eso quedaba fuera de la opción.
+- **Cambio:**
+  - `dialog.js` exporta `LOOK()`.
+  - `encounter.js` pagina sus mensajes con el tamaño y los renglones de `LOOK()` y los dibuja con su tamaño, interlineado y altura.
+  - Con LARGE TEXT apagado, todo queda igual que antes: letra 8, 3 renglones de 12 px.
+- **Verificación:** con LARGE TEXT prendido, el encuentro con el Pavar usó letra 10 en 2 renglones y ninguna página pasó de 2 renglones. En la captura, «A wild Pavar! It is raising chicks...» se ve grande y dentro del recuadro.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

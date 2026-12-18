@@ -25,7 +25,7 @@ import {
   makeIndividual, individualFromTraits, ruleOf, sameRule, speciesBehaviours, HABITAT_MAX,
 } from '../behaviours.js';
 import { individualSprite, sizeScale, drawStimulus, drawForm } from '../sprites.js';
-import { ChoiceScene, paginate } from './dialog.js';
+import { ChoiceScene, paginate, LOOK } from './dialog.js';
 import { nearestTown } from '../gen/wanderers.js';
 import { INK, MUTED, PAPER } from '../ui.js';
 import { speak } from '../prefs.js';
@@ -291,7 +291,8 @@ export class EncounterScene {
   // Messages are wrapped and split into pages of up to 3 lines, all the same size.
   say(lines, then) {
     if (this.goalLines?.length) { lines = [...[].concat(lines), ...this.goalLines]; this.goalLines = []; }
-    this.msgQueue = paginate(this.game.ui, lines);
+    this.look = LOOK(); // LARGE TEXT reaches the encounter too (cycle 98)
+    this.msgQueue = paginate(this.game.ui, lines, 158, this.look.rows, this.look.size);
     this.after = then || (() => { if (this.pendingExplain) this.askExplain(); else this.mode = 'menu'; });
     this.nextMsg();
   }
@@ -1110,7 +1111,8 @@ export class EncounterScene {
     if (this.mode === 'msg') {
       ui.box(0, 96, 176, 48);
       let rem = Math.floor(this.chars);
-      this.lines.forEach((l, k) => { ui.text(l.slice(0, Math.max(0, rem)), 8, 101 + k * 12); rem -= l.length; });
+      const L = this.look || LOOK();
+      this.lines.forEach((l, k) => { ui.text(l.slice(0, Math.max(0, rem)), 8, L.y + k * L.lineH, { size: L.size }); rem -= l.length; });
     } else if (this.mode === 'menu' || this.mode === 'react') {
       ui.box(0, 96, 176, 48);
       if (this.degree <= 1 && !this.plant) this.drawGuide(ui);
