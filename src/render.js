@@ -7,6 +7,12 @@ export function drawTiles(g, world, tileset, camX, camY, frame) {
   for (let ty = ty0; ty <= ty0 + VIEW_H; ty++) {
     for (let tx = tx0; tx <= tx0 + VIEW_W; tx++) {
       const t = world.tile(tx, ty);
+      // signs and notice boards stand on whatever ground the town has (snow,
+      // sand, ash...): draw that ground first, from a neighbouring tile
+      if (ON_GROUND.has(t)) {
+        const under = [[0, 1], [-1, 0], [1, 0], [0, -1]].map(([dx, dy]) => world.tile(tx + dx, ty + dy)).find((n) => GROUND.has(n)) ?? T.GRASS;
+        g.drawImage(tileset, under * TILE, 0, TILE, TILE, tx * TILE - camX, ty * TILE - camY, TILE, TILE);
+      }
       g.drawImage(tileset, t * TILE, frame * TILE, TILE, TILE, tx * TILE - camX, ty * TILE - camY, TILE, TILE);
       if (TRACK.has(t)) drawRail(g, world, tx, ty, tx * TILE - camX, ty * TILE - camY);
       // the open sea darkens with depth; past 25 tiles from any shore (the deep
@@ -21,6 +27,9 @@ export function drawTiles(g, world, tileset, camX, camY, frame) {
     }
   }
 }
+
+const ON_GROUND = new Set([T.SIGN, T.BOARD_Q]);
+const GROUND = new Set([T.GRASS, T.SAND, T.SNOW, T.DIRT, T.ASH, T.MUD, T.PATH, T.FLOWER]);
 
 // RAILS: the railway's own lines (gen/rails.js). Each rail tile lays the
 // sleepers and rails toward the neighbouring rail tiles, so straights,

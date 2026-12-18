@@ -1,7 +1,8 @@
 // Towns (research outposts) — generated per road node, then stamped into chunks.
 import { CHUNK, REGION, CAPITAL } from '../config.js';
 import { T, isSolid } from '../tiles.js';
-import { townName, LAND_LINES, PLACE_LINES } from './names.js';
+import { townName, uniqueTownName, LAND_LINES, PLACE_LINES } from './names.js';
+import { nodeSpot } from './nodes.js';
 import { townLand, lookOf } from './land.js';
 import { isFundSeat } from './fund.js';
 import { RNG, hash32 } from '../rng.js';
@@ -27,6 +28,9 @@ export function buildTown(seed, node, r) {
     rx: node.rx, ry: node.ry, x, y, land, look: lookOf(land),
     name: townName(r, land), tagline: '',
   };
+  // (townName above only keeps the random draws as they were; the name itself
+  // is chosen so that no nearby town shares it)
+  town.name = uniqueTownName(seed, node.rx, node.ry, land, (rx, ry) => (nodeSpot(seed, rx, ry).town ? townLand(seed, { ...nodeSpot(seed, rx, ry), rx, ry }) : null));
   r.next(); // (the draw the old random tagline used: keeps the rest of the town as it was)
   // The four inner slots are the original layout; the outer four were added
   // later for markets and railway stations (and more houses).

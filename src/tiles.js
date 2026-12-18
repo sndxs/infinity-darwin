@@ -268,7 +268,7 @@ const DRAW = {
       if ((x >= 3 && x <= 6 && y >= 4 && y <= 8) || (x >= 9 && x <= 12 && y >= 4 && y <= 7)) return (y === 5 || y === 7) && x % 2 ? '#a0a0a0' : '#f4f0e0';
       return C.wood;
     }
-    return grass(x, y);
+    return null; // see-through: render.js lays the ground around it underneath
   },
   // the railway: a bed of gravel (render.js lays the sleepers and the rails
   // on top, joined toward the neighbouring rail tiles)
@@ -344,7 +344,7 @@ const DRAW = {
       return C.woodL;
     }
     if (x >= 7 && x <= 8 && y >= 10) return x === 7 ? C.woodD : C.wood;
-    return grass(x, y);
+    return null; // see-through: render.js lays the ground around it underneath
   },
 };
 

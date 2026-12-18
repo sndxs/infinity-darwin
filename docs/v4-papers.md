@@ -61,6 +61,7 @@ solo del modelo ECD.
 | 42 | Decisiones del usuario sobre la historia: H1, H3, H6, H7, H8, H9, H10 y las tres menores; quitar «más evolucionadas» (mundo 6, texto) | **Textos y ética.** Parientes en vez de ancestros: nada está «más evolucionado», y la feria de ciencia premia el mejor árbol familiar respaldado por ADN. Los lugareños usan nombres locales («quick green scuttler»); el nombre científico aparece en el diario cuando tú describes la especie. Las decisiones éticas y de razonamiento ya no dan puntos ni dinero: tienen consecuencias en la historia, y ECD sigue registrando la evidencia. El té amargo ya no cura veneno (eso lo hace el hospital). Las monedas antiguas se pueden registrar y llevar al museo, o vender: es una señal de ética (`eth_heritage`) sin premio visible. Sin plazos largos («un mes», «todo el verano»). Cada personaje con nombre muestra su pronombre. La rival publica una retractación. El pueblo busca a la persona perdida. Las reservas son zonas protegidas de un parque nacional con su guardaparques y sus reglas | `gen/pronouns.js` (nuevo), `species.js`, `gen/story.js`, `gen/surprises.js`, `gen/dialogue.js`, `gen/wanderers.js`, `gen/quests.js`, `gen/interiors.js`, `gen/knowledge.js`, `gen/professions.js`, `gen/techdata.js`, `ecd/model.js`, `ecd/items.js`, `disciplines/guilds.js`, `scenes/guild.js`, `scenes/farms.js`, `scenes/journal.js`, `scenes/menu.js`, `scenes/quests.js`, `scenes/train.js`, `darwin.js` |
 | 43 | Decisión del usuario, mundo 6: la complejidad de las especies la decide el modelo de flow | **Quién aparece según tu zona de flow.** La dificultad de cada especie ya se fijaba con el flow (`ecd/flow.js`) la primera vez que la encontrabas. Ahora además los encuentros se inclinan hacia las especies que encajan con tu zona: cuando las reglas fáciles ya no te desafían, aparecen más las de reglas difíciles, en cualquier lugar; cuando te cuesta, las que están sobre tu zona retroceden. Las especies dominadas siguen apareciendo, menos. Los puntos por secuenciar y por genética de poblaciones siguen la dificultad, no la generación. Los textos ya no atan la dificultad ni las variantes a la distancia | `ecd/flow.js`, `species.js`, `scenes/overworld.js`, `scenes/underwater.js`, `scenes/menu.js`, `ecd/items.js`, `gen/wanderers.js` |
 | 44 | Decisión del usuario, mundo 10: día/noche y estaciones (vegetación, migraciones) | **Reloj del mundo.** El tiempo avanza con tus pasos y con los viajes (un día = 360 pasos; una estación = 4 días). Amanecer, día, atardecer y noche oscurecen el mapa, y de noche las ventanas brillan. La vegetación templada cambia: verde fresco con flores en primavera, dorada en otoño, escarchada en invierno. Cada especie animal tiene su horario (de día, de noche o al amanecer y atardecer) y algunas son migrantes que pasan el invierno lejos. De noche puedes descansar en cualquier edificio hasta el amanecer. La fecha y la hora se ven abajo a la derecha | `clock.js` (nuevo), `scenes/overworld.js`, `scenes/interior.js`, `scenes/encounter.js`, `scenes/underwater.js`, `tools/autopilot.js` |
+| 45 | Dos detalles menores del ciclo 41 | **Letreros sobre el suelo del pueblo y nombres sin repetir cerca.** El letrero y el tablón de anuncios ya no traen pasto pintado: se dibujan sobre el suelo vecino (nieve, arena, ceniza...). Los nombres de pueblo no se repiten dentro de 7 regiones en ninguna dirección, y lejos llevan un prefijo por bloque (New, Old, Upper...): un nombre solo vuelve a 21 regiones o más | `tiles.js`, `render.js`, `gen/names.js`, `gen/towns.js` |
 
 ---
 
@@ -1788,6 +1789,29 @@ REST TILL DAWN adelanta el reloj al amanecer del día siguiente. El autopiloto a
 - De 24 familias: 13 de día, 5 de noche, 6 al amanecer y atardecer; 6 migrantes.
 - Sin errores nuevos del juego en la consola (los de `characterSprite` venían de la prueba, que
   abrió un edificio sin paleta de jugador). Se limpió localStorage.
+
+## Ciclo 45: letreros y nombres repetidos
+
+**Letreros.** SIGN y BOARD_Q tenían pasto dibujado de fondo, también en la nieve y el desierto. Ahora
+su fondo es transparente y `drawTiles` dibuja antes el suelo de una casilla vecina (abajo,
+izquierda, derecha o arriba: pasto, arena, nieve, tierra, ceniza, barro, camino o flores).
+
+**Nombres** (`uniqueTownName` en `gen/names.js`).
+- Cada región tiene un casillero (rx mod 7, ry mod 7). Dos pueblos a menos de 7 regiones en ambas
+  direcciones tienen casilleros distintos, y cada casillero toma un nombre distinto de la lista de
+  su tierra (todas las combinaciones de primera y segunda mitad, barajadas con la semilla). Se
+  agrandaron las listas de segundas mitades para que alcancen (49 casilleros).
+- Tierras distintas pueden compartir una primera mitad (Willow, Moss...): si un vecino con
+  casillero menor tiene el mismo nombre, el pueblo toma su segundo nombre.
+- Más lejos el patrón se repite, así que cada bloque de 7×7 regiones, en grupos de 3×3 bloques,
+  agrega una palabra: ninguna en el bloque de casa, y New, Old, Upper, Lower, Great, Little, Far o
+  Nether en los demás. Un nombre solo puede volver a aparecer a 21 regiones o más.
+- `townName` se sigue llamando para gastar los mismos números al azar: el resto del pueblo no
+  cambia. Los nombres sí cambian: el pueblo inicial ahora es Ironfall.
+
+**Pruebas (semilla 286).** En 29×29 regiones hay 311 pueblos y 289 nombres distintos; los 20
+repetidos están a 21 regiones o más. Captura del letrero y el tablón en Redstead (desierto),
+sobre arena.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
