@@ -115,6 +115,7 @@ solo del modelo ECD.
 | 96 | WCAG 2.2.1 (tiempo suficiente) y 4.1.3 (mensajes de estado); Game Accessibility Guidelines | **Los avisos breves también se oyen.** Los carteles del mapa (nombre del pueblo al entrar, amanecer, estación nueva, «Your plan…», mejoras de tecnología) duran 2,5 s y eran solo visuales. Con READ ALOUD ahora se dicen. | `overworld.js` |
 | 97 | Prueba de regresión con READ ALOUD prendido (control de calidad de los ciclos 84 y 89 a 96) | **Partida automática con voz** (voz interceptada; mundo 7777, texto instantáneo): unos 90 s, 43 pasos, 6 encuentros (alimentación y la tecla misteriosa REPEAT), 191 frases dichas. **Cero errores.** | (ninguno) |
 | 98 | Las del ciclo 61 (Rello, Pielot & Marcos 2016; WCAG 1.4.4, cambiar el tamaño del texto); auditoría de cobertura como en el ciclo 91 | **LARGE TEXT en los encuentros.** El recuadro de mensajes del encuentro tenía su propio formato fijo (letra 8, 3 renglones) e ignoraba la opción LARGE TEXT. Ahora usa el mismo `LOOK()` del diálogo: letra 10 en 2 renglones, paginada igual. | `dialog.js`, `encounter.js` |
+| 99 | Las de los ciclos 61 y 98 (Rello, Pielot & Marcos 2016; WCAG 1.4.4) | **LARGE TEXT en los libros.** El lector de libros y documentos usaba letra fija de 5. Con LARGE TEXT, ahora todo se agranda 1,3 veces (cuerpo, títulos y viñetas) y el interlineado y las líneas por pantalla se ajustan. Se sigue desplazando con ↑↓. | `reader.js` |
 
 ---
 
@@ -2632,6 +2633,15 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - `encounter.js` pagina sus mensajes con el tamaño y los renglones de `LOOK()` y los dibuja con su tamaño, interlineado y altura.
   - Con LARGE TEXT apagado, todo queda igual que antes: letra 8, 3 renglones de 12 px.
 - **Verificación:** con LARGE TEXT prendido, el encuentro con el Pavar usó letra 10 en 2 renglones y ninguna página pasó de 2 renglones. En la captura, «A wild Pavar! It is raising chicks...» se ve grande y dentro del recuadro.
+
+## Ciclo 99: libros que se pueden agrandar (2026-12-18)
+
+- **Fuentes:** las de los ciclos 61 y 98. Los libros de la biblioteca son el texto más largo del juego (biografías, glosario y lecciones), así que es donde más pesa una letra chica.
+- **Cambio:** en `reader.js`, un factor `K()`: 1,3 con LARGE TEXT y 1 sin ella.
+  - Multiplica el tamaño de cada estilo de línea; el ajuste de renglones usa ese tamaño.
+  - El interlineado pasa de 7 a 9 px y las líneas por pantalla se calculan con el alto disponible (105 px): 15 líneas normales, 11 grandes.
+  - Con la opción apagada no cambia nada.
+- **Verificación:** captura del libro de Wu con LARGE TEXT: el texto entra a lo ancho y queda dentro del recuadro, con la indicación «v more» para seguir.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

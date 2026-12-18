@@ -2,7 +2,9 @@
 // LEFT/RIGHT change section, UP/DOWN scroll, B closes.
 import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
-import { speak, hush } from '../prefs.js';
+import { speak, hush, getPrefs } from '../prefs.js';
+// LARGE TEXT (cycles 61, 98) for books too (cycle 99)
+const K = () => (getPrefs().big ? 1.3 : 1);
 
 const STYLE = {
   '#': { color: '#3a6ec8', size: 5.5, bullet: '' },
@@ -40,7 +42,7 @@ export class ReaderScene {
     for (const raw of this.doc.sections[this.sec].lines) {
       const st = STYLE[raw[0]];
       const text = st ? raw.slice(raw[1] === ' ' ? 2 : 1) : raw;
-      const size = st ? st.size : 5;
+      const size = (st ? st.size : 5) * K();
       if (raw[0] === '#' && rows.length) rows.push({ t: '', size: 3 });
       const prefix = st ? st.bullet : '';
       ui.wrap(prefix + text, 158, size).forEach((l, k) => rows.push({ t: k && prefix ? '  ' + l : l, size, color: st ? st.color : INK }));
@@ -59,7 +61,7 @@ export class ReaderScene {
     });
     ui.rect(4, 22, 168, 0.5, MUTED);
     this.rows ||= this.layout(ui);
-    const lh = 7, top = 26, fit = 15;
+    const lh = Math.round(7 * K()), top = 26, fit = Math.floor(105 / lh);
     this.scroll = Math.min(this.scroll, Math.max(0, this.rows.length - fit));
     let y = top;
     // body text signals its key terms in CAPITALS (cycle 54 signaling, cycle 73 glossary)
