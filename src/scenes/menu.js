@@ -7,6 +7,7 @@ import { sameRule, behaviourFor, counterexample, equivalent, ruleOf, speciesBeha
 import { geneticsOf, chromosomeCount, ploidyName, similarity } from '../genetics.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd, once } from '../ecd/model.js';
+import { atHome } from '../gen/athome.js';
 import { saveGame } from '../save.js';
 import { getPrefs, setPref } from '../prefs.js';
 import { openQuestions } from '../debrief.js';
@@ -435,6 +436,7 @@ export function publishNotes(game, town, opts = {}) {
         news(sp);
         lines.push(...judgeClaims(st, sp, key, rec));
         lines.push(...sameShape(st, sp, key, B));
+        lines.push(...atHome(st, key, sp.disc));
         // the news travels (gen/dialogue.js newsLine)
         st.news ||= [];
         st.news.push({ id: (st.papers || 0), what: `the rule behind the ${sp.name}'s ${B.label(sp).toLowerCase()}`, x: town.x, y: town.y, t: ticks(st) });

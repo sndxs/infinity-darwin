@@ -74,6 +74,7 @@ solo del modelo ECD.
 | 55 | Gentner, Loewenstein & Thompson 2003 (codificación analógica); Alfieri, Nokes-Malach & Schunn 2013 (metaanálisis de comparación de casos, d ≈ 0,50) | **«SAME SHAPE!»: la misma ley en dos disciplinas.** Cuando la revisión por pares acepta una regla de tipo «varias causas», «comparar dos lados» o «REPEAT» y ya publicaste una del mismo tipo en OTRA disciplina, el juego las pone lado a lado y nombra el patrón común (una vez por par). | `menu.js` |
 | 56 | Okabe & Ito 2002 (paleta segura para daltonismo); WCAG 2.x, criterio 1.4.1 (no usar solo el color); Yuan, Folmer & Harris 2011 | **Nunca solo el color.** Auditoría: todas las notas ya dicen su resultado con palabras. Verde y rojo pasan a verde azulado y bermellón (seguros para daltonismo), y en el cortejo el pretendiente elegido lleva además una marca ▲. | `encounter.js`, `assessment.js`, `journal.js` |
 | 57 | Ryan, Rigby & Przybylski 2006; Przybylski, Rigby & Ryan 2010 (autodeterminación en juegos: relación con otros) | **La gente se entera de tu trabajo.** Cada paper aceptado se vuelve noticia: los pueblos cerca de la estación la saben al instante; los demás, dos días después. Los habitantes la comentan, con tu nombre, una vez cada uno. | `dialogue.js`, `menu.js`, `overworld.js`, `interior.js` |
+| 58 | Bennett, Lubben & Hogarth 2007 (síntesis de 17 experimentos: enseñanza en contexto); Hulleman & Harackiewicz 2009, *Science* (valor de utilidad generado por el alumno) | **«TRY IT AT HOME» y «WHERE ELSE?».** La primera vez que publicas una regla de cada tipo y disciplina, el veredicto agrega un experimento seguro de cocina (siempre con un adulto) y una pregunta para que pienses dónde importa eso en tu vida, con un ejemplo después. | `gen/athome.js`, `menu.js` |
 
 ---
 
@@ -2051,6 +2052,20 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Verificación:**
   - el pueblo cercano comenta la noticia y no la repite;
   - un pueblo lejano no la sabe al principio y sí dos días después.
+
+## Ciclo 58: de vuelta al mundo real (2026-12-18)
+
+- **Fuentes:**
+  - Bennett, Lubben & Hogarth 2007, *Science Education*: síntesis de 17 experimentos de 8 países. Enseñar ciencia desde contextos reales mejora la actitud hacia la ciencia y achica la brecha de género en esa actitud, sin perder comprensión.
+  - Hulleman & Harackiewicz 2009, *Science*: ensayo aleatorio en clases de secundaria. Escribir sobre para qué le sirve a uno un tema subió el interés y las notas, sobre todo en quienes dudaban de sí mismos, y funciona mejor cuando el alumno encuentra la utilidad POR SÍ MISMO.
+- **Cambio:** nuevo `gen/athome.js` con 18 actividades, una por combinación de tipo de puzzle y disciplina. La primera vez que la revisión por pares acepta una regla de esa combinación, el veredicto agrega:
+  - **TRY IT AT HOME (ask an adult first):** la versión de cocina del mismo experimento (péndulo con llaves, azúcar en agua fría y tibia, regla con monedas, dados, cochinillas en una bandeja…);
+  - **WHERE ELSE?:** «piensa en un lugar de tu vida donde esto importe», y recién después un ejemplo. Así el jugador genera su propia respuesta antes de leer una.
+- **Seguridad:**
+  - solo cosas de cocina, siempre con un adulto;
+  - nada caliente, cortante ni enchufado a la pared;
+  - a los animales solo se los observa, y se devuelven donde estaban.
+- **Verificación:** la actividad sale una sola vez; las combinaciones sin actividad no muestran nada; captura del diálogo.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
