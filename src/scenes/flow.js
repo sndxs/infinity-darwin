@@ -9,6 +9,7 @@ import { defaultProfile } from '../avatar.js';
 import { normalizeRemnants } from '../remnants.js';
 import { placeFirstMeeting } from '../darwin.js';
 import { bindFlow } from '../ecd/flow.js';
+import { behaviourFor } from '../behaviours.js';
 
 function freshStats() { return Object.fromEntries(DISCIPLINES.map((d) => [d, 0])); }
 
@@ -60,7 +61,35 @@ export function continueGame(game) {
   state.picked = game.world.picked;
   game.scenes = [];
   game.push(new OverworldScene(game));
+  const back = welcomeBack(state);
+  if (back.length) game.say(back);
   return true;
+}
+
+// WHERE WAS I? (cycle 82) After a break, people resume a task faster and
+// with fewer errors when they get a cue to the goal they left open
+// (Altmann & Trafton 2002, memory for goals; Iqbal & Horvitz 2007,
+// CHI; Game Accessibility Guidelines: remind players of their current
+// objective). On CONTINUE: what you were working on, in one page.
+export function welcomeBack(st) {
+  const open = [], waiting = [];
+  for (const [id, e] of Object.entries(st.journal || {})) {
+    for (const [key, rec] of Object.entries(e.beh || {})) {
+      const sp = speciesById(st.seed, id);
+      if (!sp) continue;
+      let label;
+      try { label = behaviourFor(sp, key).label(sp).toLowerCase(); } catch { continue; }
+      if (rec.status === 'claim') waiting.push(`${sp.name} ${label}`);
+      else if (rec.status !== 'done' && rec.hyp) open.push(`${sp.name} ${label}`);
+    }
+  }
+  const bits = [];
+  if (open.length) bits.push(`you were testing an idea about the ${open.slice(-2).join(' and the ')}`);
+  if (waiting.length) bits.push(`${waiting.length === 1 ? `your claim on the ${waiting[0]} is` : `${waiting.length} claims are`} ready for a FIELD STATION`);
+  if (st.plan && !st.plan.met) bits.push(`your plan was to look for a ${st.plan.name}`);
+  if (!bits.length) return [];
+  const s = bits.join('; ');
+  return [`WELCOME BACK. Last time ${s}. (Your JOURNAL has the details.)`];
 }
 
 // Version 1 saves only knew the feeding rule.

@@ -98,6 +98,7 @@ solo del modelo ECD.
 | 79 | WCAG 2.x, criterio 1.4.3 (contraste mínimo de 4,5:1 para texto); Game Accessibility Guidelines («contraste suficiente») | **Auditoría de contraste.** El gris de las pistas (MUTED) tenía 2,74:1 sobre el papel crema, muy por debajo de 4,5:1. Pasa a #736e62 (4,6:1). Otros seis colores de texto que estaban entre 3,7 y 4,2 se oscurecieron manteniendo el tono, hasta unos 4,6:1. | `ui.js` y 16 escenas |
 | 80 | Nielsen 1994 (heurística 9: ayudar a reconocer, diagnosticar y recuperarse de los errores); Shneiderman (manejo simple de errores) | **Errores que explican y ayudan.** «Saving failed!» pasa a decir qué pasó, por qué puede pasar (ventana privada, almacenamiento lleno) y qué hacer. Antes, si el autoguardado fallaba, solo quedaba en la consola; ahora se avisa una vez por sesión. | `save.js`, `menu.js`, `overworld.js` |
 | 81 | Mayer 2009/2021 (coherencia y segmentación); Flesch-Kincaid como medida gruesa; Plain Language guidelines (frases de una idea) | **Auditoría de legibilidad.** Se midieron 3.333 frases del juego: 10,1 palabras por frase, grado Flesch-Kincaid 5,1 (adecuado para 12+). Las seis frases más largas (31 a 38 palabras), que mezclaban dos o tres ideas, se partieron en frases de una idea. | `encounter.js`, `guild.js`, `knowledge.js`, `remnants.js` |
+| 82 | Altmann & Trafton 2002 (memoria de metas: retomar una tarea necesita una pista); Iqbal & Horvitz 2007, CHI (recuperarse de interrupciones); Game Accessibility Guidelines («recordar el objetivo actual») | **«WELCOME BACK».** Al CONTINUAR una partida, una página resume lo que habías dejado abierto: la idea que estabas probando, las afirmaciones listas para revisión y tu plan. Si no hay nada abierto, no aparece. | `flow.js` |
 
 ---
 
@@ -2433,6 +2434,21 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - el ADN humano solo con estudio consentido;
   - qué son PARTES y ESENCIAS.
 - **Verificación:** `node --check` pasa en los archivos tocados.
+
+## Ciclo 82: ¿dónde estaba? (2026-12-18)
+
+- **Fuentes:**
+  - Altmann & Trafton 2002 («Memory for goals»): las metas que dejamos abiertas decaen en la memoria, y retomar una tarea interrumpida es más rápido y con menos errores si hay una pista de la meta;
+  - Iqbal & Horvitz 2007 (CHI): después de una interrupción la gente tarda mucho en volver, y las pistas para retomar ayudan;
+  - Game Accessibility Guidelines: ofrecer un recordatorio del objetivo actual, sobre todo para jugadores que juegan en sesiones cortas o con dificultades de memoria.
+  - Con los recordatorios de descanso del ciclo 59, que invitan a parar, hace falta también ayudar a volver.
+- **Cambio:** nueva función `welcomeBack(st)` en `flow.js`, que se llama al CONTINUAR. Arma una página con:
+  - las ideas en prueba (hasta dos);
+  - las afirmaciones listas para una FIELD STATION;
+  - el plan del ciclo 67, si sigue pendiente.
+
+  Termina con «(Your JOURNAL has the details.)». Si no hay nada abierto, no dice nada.
+- **Verificación:** con una idea abierta, una afirmación y un plan, al continuar aparece «WELCOME BACK. Last time you were testing an idea about the Pavar feeding; your claim on the Wasanut feeding is ready for a FIELD STATION; your plan was to look for a Pavar.» En una partida sin nada abierto no aparece.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
