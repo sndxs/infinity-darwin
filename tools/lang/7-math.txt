@@ -1,0 +1,104 @@
+# Stage 2f: Math puzzles (disciplines/math.js).
+# English ||| Spanish ||| Chinese
+
+# --- feeding (numbered seeds)
+picking numbered seeds ||| escogiendo semillas numeradas ||| 挑选编号的种子
+SEED NUMBER ||| NÚMERO DE SEMILLA ||| 种子编号
+seed {0} ||| semilla {0} ||| 种子 {0}
+Eats {0} that are also {1} ||| Come {0} que además son {1} ||| 吃同时也是{1}的{0}
+Eats {0} that also {1} ||| Come {0} que además {1} ||| 吃同时也{1}的{0}
+Eats {0}, and also {1} ||| Come {0}, y también {1} ||| 吃{0}，也吃{1}
+even numbers ||| números pares ||| 偶数
+odd numbers ||| números impares ||| 奇数
+prime numbers ||| números primos ||| 质数
+composite numbers (not prime, not 1) ||| números compuestos (ni primos ni 1) ||| 合数（不是质数，也不是 1）
+perfect squares ||| cuadrados perfectos ||| 完全平方数
+multiples of 3 ||| múltiplos de 3 ||| 3 的倍数
+multiples of 4 ||| múltiplos de 4 ||| 4 的倍数
+multiples of 5 ||| múltiplos de 5 ||| 5 的倍数
+divisors of 24 ||| divisores de 24 ||| 24 的约数
+divisors of 30 ||| divisores de 30 ||| 30 的约数
+triangular numbers (1, 3, 6, 10...) ||| números triangulares (1, 3, 6, 10...) ||| 三角形数（1、3、6、10……）
+Fibonacci numbers ||| números de Fibonacci ||| 斐波那契数
+numbers above 15 ||| números mayores que 15 ||| 大于 15 的数
+numbers up to 10 ||| números hasta el 10 ||| 不超过 10 的数
+even ||| pares ||| 偶数
+odd ||| impares ||| 奇数
+prime ||| primos ||| 质数
+composite ||| compuestos ||| 合数
+triangular ||| triangulares ||| 三角形数
+above 15 ||| mayores que 15 ||| 大于 15
+10 or less ||| 10 o menos ||| 不超过 10
+divide 24 ||| dividen a 24 ||| 能整除 24
+divide 30 ||| dividen a 30 ||| 能整除 30
+It finds a seed marked {0}. ||| Encuentra una semilla marcada con el {0}. ||| 它发现了一颗标着 {0} 的种子。
+It pushes it away. ||| La aparta. ||| 它把它推开了。
+You offer a seed marked {0}. ||| Ofreces una semilla marcada con el {0}. ||| 你递上一颗标着 {0} 的种子。
+{0} pushes it away. ||| {0} la aparta. ||| {0}把它推开了。
+
+# --- stacking (sequences)
+STACKING ||| APILAR ||| 堆叠
+building its stone tower ||| construyendo su torre de piedras ||| 搭它的石塔
+DAY ||| DÍA ||| 天
+A: count ||| A: contar ||| A：数一数
+day {0} ||| día {0} ||| 第 {0} 天
+{0} stones ||| {0} piedras ||| {0} 块石头
+Arithmetic: {0} stones on day 1, {1} more each day ({2}, {3}, {4}...) ||| Aritmética: {0} piedras el día 1, {1} más cada día ({2}, {3}, {4}...) ||| 等差：第 1 天 {0} 块，每天多 {1} 块（{2}、{3}、{4}……）
+Arithmetic: 1 stone on day 1, {0} more each day ({1}, {2}, {3}...) ||| Aritmética: 1 piedra el día 1, {0} más cada día ({1}, {2}, {3}...) ||| 等差：第 1 天 1 块，每天多 {0} 块（{1}、{2}、{3}……）
+Geometric: {0} stones on day 1, doubling each day ({1}, {2}, {3}...) ||| Geométrica: {0} piedras el día 1, el doble cada día ({1}, {2}, {3}...) ||| 等比：第 1 天 {0} 块，每天翻倍（{1}、{2}、{3}……）
+Geometric: 1 stone on day 1, doubling each day ({0}, {1}, {2}...) ||| Geométrica: 1 piedra el día 1, el doble cada día ({0}, {1}, {2}...) ||| 等比：第 1 天 1 块，每天翻倍（{0}、{1}、{2}……）
+Day squared plus {0} (n x n + {1}) ||| El día al cuadrado más {0} (n x n + {1}) ||| 天数的平方加 {0}（n × n + {1}）
+Day squared (1, 4, 9, 16...) ||| El día al cuadrado (1, 4, 9, 16...) ||| 天数的平方（1、4、9、16……）
+Triangular: 1, 3, 6, 10... (adds one more stone than the day before) ||| Triangular: 1, 3, 6, 10... (añade una piedra más que el día anterior) ||| 三角形数：1、3、6、10……（每天比前一天多加一块）
+Fibonacci: {0}, {1}, then each day the sum of the two days before ||| Fibonacci: {0}, {1}, y luego cada día la suma de los dos días anteriores ||| 斐波那契：{0}、{1}，之后每天是前两天之和
+Alternates: {0} stones on odd days, {1} on even days ||| Alterna: {0} piedras los días impares, {1} los días pares ||| 交替：奇数天 {0} 块，偶数天 {1} 块
+Proportional: {0} stones per day (twice the days, twice the stones) ||| Proporcional: {0} piedras por día (el doble de días, el doble de piedras) ||| 成正比：每天 {0} 块（天数加倍，石头也加倍）
+Proportional: 1 stone per day (twice the days, twice the stones) ||| Proporcional: 1 piedra por día (el doble de días, el doble de piedras) ||| 成正比：每天 1 块（天数加倍，石头也加倍）
+On day {0} of its tower it stacks {1} stones. ||| El día {0} de su torre apila {1} piedras. ||| 搭塔的第 {0} 天，它堆了 {1} 块石头。
+On day {0} of its tower it stacks 1 stone. ||| El día {0} de su torre apila 1 piedra. ||| 搭塔的第 {0} 天，它堆了 1 块石头。
+You count its stones on day {0}: {1}! ||| Cuentas sus piedras el día {0}: ¡{1}! ||| 你在第 {0} 天数它的石头：{1} 块！
+
+# --- flocking (divisibility)
+FLOCKING ||| BANDADA ||| 结群
+looking for a flock ||| buscando una bandada ||| 寻找鸟群
+FLOCK SIZE ||| TAMAÑO DE BANDADA ||| 鸟群大小
+JOINS ||| SE UNE ||| 加入
+KEEPS AWAY ||| SE ALEJA ||| 远离
+A: gather ||| A: reunir ||| A：聚集
+flock of {0} ||| bandada de {0} ||| {0} 只的鸟群
+Joins flocks that split evenly into groups of {0} (multiples of {1}) ||| Se une a bandadas que se reparten justo en grupos de {0} (múltiplos de {1}) ||| 加入能平均分成每组 {0} 只的鸟群（{1} 的倍数）
+Joins flocks that leave {0} over when split into groups of {1} ||| Se une a bandadas que, repartidas en grupos de {1}, dejan {0} de sobra ||| 加入分成每组 {1} 只后余 {0} 只的鸟群
+Joins flocks whose size divides {0} exactly ||| Se une a bandadas cuyo tamaño divide exactamente a {0} ||| 加入大小能整除 {0} 的鸟群
+Joins only flocks of a prime size ||| Solo se une a bandadas de tamaño primo ||| 只加入大小为质数的鸟群
+Joins only flocks that form a square (1, 4, 9, 16) ||| Solo se une a bandadas que forman un cuadrado (1, 4, 9, 16) ||| 只加入能排成正方形的鸟群（1、4、9、16）
+Joins flocks that are multiples of {0}, up to {1} birds ||| Se une a bandadas que son múltiplos de {0}, hasta {1} aves ||| 加入 {0} 的倍数大小、最多 {1} 只的鸟群
+A flock of {0} passes by. ||| Pasa una bandada de {0}. ||| 一群 {0} 只的鸟飞过。
+It joins them. ||| Se une a ellas. ||| 它加入了它们。
+It keeps away. ||| Se mantiene aparte. ||| 它保持距离。
+You gather a flock of {0} decoys. ||| Reúnes una bandada de {0} señuelos. ||| 你聚集了一群 {0} 只的诱饵。
+{0} joins them! ||| ¡{0} se une a ellas! ||| {0}加入了它们！
+{0} keeps away. ||| {0} se mantiene aparte. ||| {0}保持距离。
+
+# --- courtship (dances)
+watching dances ||| mirando bailes ||| 观看舞蹈
+DECOY STEP {0} ||| PASO SEÑUELO {0} ||| 诱饵舞步 {0}
+the dance whose steps change by the same amount (an arithmetic pattern) ||| el baile cuyos pasos cambian siempre en la misma cantidad (un patrón aritmético) ||| 舞步每次变化相同的舞（等差规律）
+the dance whose steps change by the same amount ||| el baile cuyos pasos cambian siempre en la misma cantidad ||| 舞步每次变化相同的舞
+the symmetric dance (first step = last step) ||| el baile simétrico (primer paso = último paso) ||| 对称的舞（第一步 = 最后一步）
+the dance that keeps rising ||| el baile que no deja de subir ||| 一直上升的舞
+the dance with the bigger total ||| el baile con el total mayor ||| 总和更大的舞
+a dance with an even total ||| un baile con total par ||| 总和为偶数的舞
+the dance with the bigger product ||| el baile con el producto mayor ||| 乘积更大的舞
+the evenly changing dance (steps change by the same amount) ||| el baile de cambio uniforme (los pasos cambian en la misma cantidad) ||| 均匀变化的舞（舞步每次变化相同）
+the evenly changing dance ||| el baile de cambio uniforme ||| 均匀变化的舞
+the symmetric dance ||| el baile simétrico ||| 对称的舞
+the rising dance ||| el baile que sube ||| 上升的舞
+the bigger total ||| el total mayor ||| 总和更大的
+an even total ||| un total par ||| 总和为偶数的
+the bigger product ||| el producto mayor ||| 乘积更大的
+Two suitors dance: {0} and {1}. ||| Dos pretendientes bailan: {0} y {1}. ||| 两个追求者跳舞：{0} 和 {1}。
+It ignores both. ||| No hace caso a ninguno. ||| 它两个都不理。
+{0} chooses your decoy's dance ({1})! ||| ¡{0} elige el baile de tu señuelo ({1})! ||| {0}选了你的诱饵的舞（{1}）！
+{0} prefers the rival's dance ({1}). ||| {0} prefiere el baile del rival ({1}). ||| {0}更喜欢对手的舞（{1}）。
+{0} ignores both dances. ||| {0} no hace caso a ningún baile. ||| {0}两支舞都不理。
+A: dance ||| A: bailar ||| A：跳舞

@@ -129,6 +129,7 @@ solo del modelo ECD.
 | 110 | Pedido del usuario (2026-12-18): crear los formularios y dejar el juego listo para el público | **Formularios conectados.** Se crearon en la cuenta del creador «Infinity Darwin - Research logs» (con una hoja de cálculo vinculada) y «Infinity Darwin - New players» (con aviso por correo en cada respuesta). El juego no envía nada desde localhost. Quien apaga los registros ve su código para pedir que se borren. Los errores de los scripts del jugador ya no se registran | `config.js`, `research.js`, `menu.js`, `code.js` |
 | 111 | Pedido del usuario: «seguir buscando desbordes» | **Detector más completo.** El detector ahora dibuja los cuadros por su cuenta y revisa también el borde inferior. `tools/screens.js` recorre unas 80 pantallas en EN/ES/ZH. Se corrigieron tres desbordes | `tools/overflow.js`, `tools/screens.js`, `assessment.js`, `market.js`, `encounter.js` |
 | 112 | Pedido del usuario: «páginas con catálogos… y cualquier página extra necesaria para que el juego tenga éxito», y publicarlo | **Páginas para el lanzamiento.** Nuevas: Guía, Objetos, Biblioteca, Docentes y Privacidad (EN/ES/中文). Una barra común en todas las páginas. README corregido. Versión pública «v4 · DECEMBER 2026» | `guide.html`, `items.html`, `library.html`, `teachers.html`, `privacy.html`, `src/site.js`, `src/pages.css`, `src/itemspage.js`, `src/librarypage.js`, `README.md`, `index.html`, `config.js` |
+| 113 | Pedido del usuario: «Start translating» (etapa 2: encuentros y diálogos del pueblo, ES/中文) | **El juego entero en tres idiomas.** El motor de traducción ahora separa los mensajes por oraciones, no deja que patrones sueltos se traguen párrafos enteros, y no traduce dos veces lo ya paginado. Diccionarios nuevos: marco del encuentro, plantas, biología, química, física, matemáticas, los rompecabezas nuevos, pueblo y mundo, la gente y las habilidades (≈2.000 entradas). Los nombres locales de las criaturas se arman en cada idioma | `src/i18n.js`, `src/ui.js`, `src/scenes/dialog.js`, `src/species.js`, `src/disciplines/{factors,repeat,equilibrium}.js`, `src/scenes/overworld.js`, `tools/lang/2…11-*.txt`, `tools/lang/extract.py` |
 
 ---
 
@@ -2869,6 +2870,35 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - `GAME_VERSION` pasa a «v4 · DECEMBER 2026», traducida;
   - `<title>` pasa a «Infinity Darwin»;
   - metadatos Open Graph, `aria-label` en el canvas y `<noscript>` con un enlace a la guía.
+
+## Ciclo 113: traducción de encuentros y diálogos (2026-12-18)
+
+- **Motor (`src/i18n.js`):**
+  - los mensajes de varias oraciones se traducen oración por oración, si ninguna entrada los cubre enteros (en chino, sin espacios entre oraciones);
+  - un patrón de una sola oración ya no se aplica a un mensaje de varias: antes, una entrada genérica como `{0}: {1}` podía tragarse un párrafo y dejarlo a medio traducir (esa entrada se quitó);
+  - una clave cuya oración siguiente empieza con un hueco (`GOOD PROCESS: {0}. {1}`) ahora cuenta como de varias oraciones;
+  - `ui.text(..., { raw: true })`: el diálogo pagina el texto ya traducido y no lo vuelve a traducir;
+  - `globalThis.__i18nMiss` (solo para desarrollo) junta lo que quedó sin traducir, para encontrarlo jugando.
+- **Diccionarios nuevos** (`tools/lang/`, inglés ||| español ||| chino):
+  - `2-encounter`: menú, estado, ejemplo resuelto, pistas, evidencia, reloj, informe y metas;
+  - `3-plants`, `4-biology`, `5-chemistry`, `6-physics`, `7-math`, `8-puzzles`: todas las conductas y rompecabezas, con entradas aparte para singular y plural;
+  - `9-town`: edificios, ventanas, descanso, estación de campo y fondo científico, estaciones del año, clima;
+  - `10-people`: vecinos, caminantes y colaboraciones;
+  - `11-skills`: qué es cada habilidad, y las fortalezas, «a mejorar» y consejos del informe y de la carrera.
+  - `tools/lang/extract.py` lista los textos de un archivo que todavía no están en los diccionarios.
+- **Cambios en el código para que se pueda traducir:**
+  - **nombres locales** («spotted green hopper»): se arman con palabras de cada idioma y su orden («saltón verde moteado», «斑点绿跳虫»), con plural propio;
+  - las notas de los rompecabezas de repetición (grave, medio, agudo, aro) se traducen una por una;
+  - `factors.js` traduce cada parte de su regla, porque la frase completa quedaba fuera del alcance del diccionario;
+  - el resultado «BACK» del equilibrio pasa a llamarse «BACKWARD», para no chocar con «BACK» (VOLVER) del menú;
+  - los letreros de los edificios crecen un poco con letras chinas, que son más altas.
+- **Español neutro en cuanto al género:** «¡Hola, colega!», «quien investiga», «Cátedra» y «Eminencia» como títulos, y oficios como campo («agricultura», «investigación de campo»).
+- **Verificación:**
+  - piloto automático en español (semillas 2027 y 77) y en chino (501 y 9): 0 errores de JavaScript;
+  - en chino, el único texto que quedó en inglés fue la regla de «varios factores», ya corregida;
+  - en español, todo lo que quedó sin traducir eran oraciones ya en español que volvían a pasar por el traductor, algo inofensivo;
+  - el detector de desbordes encontró tres letreros en chino 1 a 2 px más altos que su recuadro, ya corregidos.
+- **Pendiente para la etapa 3:** los textos de cultura y tradiciones (`gen/culture.js`), las cartas de las colaboraciones, los gremios y las profesiones.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

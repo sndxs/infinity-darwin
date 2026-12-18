@@ -1,0 +1,163 @@
+# Stage 2b: plant behaviours (behaviours.js, species.js). Every plant has
+# a discipline, so its stimuli use all twelve forms.
+# English ||| Spanish ||| Chinese
+
+red ||| rojo ||| 红色
+green ||| verde ||| 绿色
+blue ||| azul ||| 蓝色
+RED ||| ROJO ||| 红
+GREEN ||| VERDE ||| 绿
+BLUE ||| AZUL ||| 蓝
+NUTRIENTS ||| NUTRIENTES ||| 养分
+drawing water from the soil ||| sacando agua del suelo ||| 从土壤中吸水
+AMOUNT ||| CANTIDAD ||| 数量
+COLOR ||| COLOR ||| 颜色
+FORM ||| FORMA ||| 形状
+THRIVES ||| PROSPERA ||| 茁壮
+YES ||| SÍ ||| 是
+You find {0} among its roots. ||| Encuentras {0} entre sus raíces. ||| 你在它的根旁发现了{0}。
+Its leaves perk up! ||| ¡Sus hojas se animan! ||| 它的叶子挺立起来了！
+Its leaves droop. ||| Sus hojas se caen. ||| 它的叶子耷拉下来。
+You bury {0} by its roots. ||| Entierras {0} junto a sus raíces. ||| 你把{0}埋在它的根旁。
+{0} perks up and thrives! ||| ¡{0} se anima y prospera! ||| {0}挺立起来，长得很好！
+{0} droops a little. ||| {0} se marchita un poco. ||| {0}有点蔫了。
+A: bury ||| A: enterrar ||| A：埋下
+Likes {0} AND {1} ||| Le gusta: {0} Y {1} ||| 喜欢：{0}并且{1}
+Likes {0} OR {1} ||| Le gusta: {0} O {1} ||| 喜欢：{0}或者{1}
+Likes anything {0} ||| Le gusta todo lo de color {0} ||| 喜欢所有{0}的东西
+Dislikes anything {0} ||| No le gusta nada de color {0} ||| 不喜欢任何{0}的东西
+not {0} ||| no de color {0} ||| 不是{0}
+Likes even amounts ||| Le gustan las cantidades pares ||| 喜欢偶数个
+Likes odd amounts ||| Le gustan las cantidades impares ||| 喜欢奇数个
+Likes {0} or more ||| Le gustan {0} o más ||| 喜欢 {0} 个或更多
+Likes {0} or fewer ||| Le gustan {0} o menos ||| 喜欢 {0} 个或更少
+Likes prime amounts (2,3,5) ||| Le gustan las cantidades primas (2,3,5) ||| 喜欢质数个（2、3、5）
+Likes amounts of 3 or 6 ||| Le gustan las cantidades de 3 o 6 ||| 喜欢 3 个或 6 个
+Likes exactly {0} ||| Le gustan exactamente {0} ||| 正好喜欢 {0} 个
+even amount ||| cantidad par ||| 偶数个
+odd amount ||| cantidad impar ||| 奇数个
+{0} or more ||| {0} o más ||| {0} 个或更多
+{0} or fewer ||| {0} o menos ||| {0} 个或更少
+prime amount ||| cantidad prima ||| 质数个
+3 or 6 ||| 3 o 6 ||| 3 或 6
+exactly {0} ||| exactamente {0} ||| 正好 {0} 个
+GROWTH ||| CRECIMIENTO ||| 生长
+growth ||| crecimiento ||| 生长
+LIGHT HRS ||| HORAS DE LUZ ||| 光照时数
+light ||| luz ||| 光照
+{0} hours of light ||| {0} horas de luz ||| {0} 小时光照
+1 hour of light ||| 1 hora de luz ||| 1 小时光照
+After {0}, it unfolds {1} new leaves. ||| Tras {0}, despliega {1} hojas nuevas. ||| 经过{0}，它长出 {1} 片新叶。
+After {0}, it unfolds 1 new leaf. ||| Tras {0}, despliega 1 hoja nueva. ||| 经过{0}，它长出 1 片新叶。
+You shade it to get {0}. {1} unfolds {2} new leaves! ||| Le das sombra para que reciba {0}. ¡{1} despliega {2} hojas nuevas! ||| 你给它遮阴，让它得到{0}。{1}长出了 {2} 片新叶！
+You shade it to get {0}. ||| Le das sombra para que reciba {0}. ||| 你给它遮阴，让它得到{0}。
+{0} unfolds {1} new leaves! ||| ¡{0} despliega {1} hojas nuevas! ||| {0}长出了 {1} 片新叶！
+{0} unfolds 1 new leaf! ||| ¡{0} despliega 1 hoja nueva! ||| {0}长出了 1 片新叶！
+light {0} ||| luz {0} ||| 光照 {0}
+{0} leaves ||| {0} hojas ||| {0} 片叶
+1 leaf ||| 1 hoja ||| 1 片叶
+leaves = {0} ||| hojas = {0} ||| 叶 = {0}
+leaves = half the light, rounded up{0} ||| hojas = la mitad de la luz, redondeada hacia arriba{0} ||| 叶 = 光照的一半，向上取整{0}
+leaves = half the light, rounded up ||| hojas = la mitad de la luz, redondeada hacia arriba ||| 叶 = 光照的一半，向上取整
+leaves = remainder of light / {0}{1} ||| hojas = resto de luz / {0}{1} ||| 叶 = 光照 ÷ {0} 的余数{1}
+leaves = remainder of light / {0} ||| hojas = resto de luz / {0} ||| 叶 = 光照 ÷ {0} 的余数
+leaves = {0}, but never more than {1} ||| hojas = {0}, pero nunca más de {1} ||| 叶 = {0}，但不超过 {1}
+BLOOMING ||| FLORACIÓN ||| 开花
+TEMP ||| TEMP ||| 温度
+temperature ||| temperatura ||| 温度
+looking for a place ({0}) ||| buscando un sitio ({0}) ||| 寻找合适的地方（{0}）
+opens its blooms ||| abre sus flores ||| 开花了
+keeps its buds shut ||| mantiene cerrados sus capullos ||| 花苞紧闭
+temperature {0} ||| temperatura {0} ||| 温度 {0}
+The temperature here is {0}. It opens its blooms. ||| Aquí la temperatura es {0}. Abre sus flores. ||| 这里的温度是 {0}。它开花了。
+The temperature here is {0}. It keeps its buds shut. ||| Aquí la temperatura es {0}. Mantiene cerrados sus capullos. ||| 这里的温度是 {0}。它的花苞紧闭。
+You set the temperature to {0}. {1} opens its blooms! ||| Pones la temperatura en {0}. ¡{1} abre sus flores! ||| 你把温度调到 {0}。{1}开花了！
+You set the temperature to {0}. {1} keeps its buds shut. ||| Pones la temperatura en {0}. {1} mantiene cerrados sus capullos. ||| 你把温度调到 {0}。{1}的花苞紧闭。
+Settles only at temperature {0}-{1} ||| Solo florece a temperatura {0}-{1} ||| 只在温度 {0}-{1} 时开花
+Avoids temperature {0}-{1}, settles anywhere else ||| Evita la temperatura {0}-{1}; florece con cualquier otra ||| 避开温度 {0}-{1}，其他都行
+STAYS ||| SE QUEDA ||| 留下
+LEAVES ||| SE VA ||| 离开
+1 {0} berry ||| 1 baya de color {0} ||| 1 个{0}浆果
+{0} {1} berries ||| {0} bayas de color {1} ||| {0} 个{1}浆果
+berries ||| bayas ||| 浆果
+no berries ||| sin bayas ||| 不要浆果
+Likes only berries ||| Solo le gustan las bayas ||| 只喜欢浆果
+Dislikes berries ||| No le gustan las bayas ||| 不喜欢浆果
+BERRY ||| BAYA ||| 浆果
+1 {0} leaf ||| 1 hoja de color {0} ||| 1 个{0}叶子
+{0} {1} leaves ||| {0} hojas de color {1} ||| {0} 个{1}叶子
+leaves ||| hojas ||| 叶子
+no leaves ||| sin hojas ||| 不要叶子
+Likes only leaves ||| Solo le gustan las hojas ||| 只喜欢叶子
+Dislikes leaves ||| No le gustan las hojas ||| 不喜欢叶子
+LEAF ||| HOJA ||| 叶子
+1 {0} beetle ||| 1 escarabajo de color {0} ||| 1 个{0}甲虫
+{0} {1} beetles ||| {0} escarabajos de color {1} ||| {0} 个{1}甲虫
+beetles ||| escarabajos ||| 甲虫
+no beetles ||| sin escarabajos ||| 不要甲虫
+Likes only beetles ||| Solo le gustan los escarabajos ||| 只喜欢甲虫
+Dislikes beetles ||| No le gustan los escarabajos ||| 不喜欢甲虫
+BEETLE ||| ESCARABAJO ||| 甲虫
+1 {0} circle ||| 1 círculo de color {0} ||| 1 个{0}圆
+{0} {1} circles ||| {0} círculos de color {1} ||| {0} 个{1}圆
+circles ||| círculos ||| 圆
+no circles ||| sin círculos ||| 不要圆
+Likes only circles ||| Solo le gustan los círculos ||| 只喜欢圆
+Dislikes circles ||| No le gustan los círculos ||| 不喜欢圆
+CIRCLE ||| CÍRCULO ||| 圆
+1 {0} square ||| 1 cuadrado de color {0} ||| 1 个{0}方块
+{0} {1} squares ||| {0} cuadrados de color {1} ||| {0} 个{1}方块
+squares ||| cuadrados ||| 方块
+no squares ||| sin cuadrados ||| 不要方块
+Likes only squares ||| Solo le gustan los cuadrados ||| 只喜欢方块
+Dislikes squares ||| No le gustan los cuadrados ||| 不喜欢方块
+SQUARE ||| CUADRADO ||| 方块
+1 {0} triangle ||| 1 triángulo de color {0} ||| 1 个{0}三角
+{0} {1} triangles ||| {0} triángulos de color {1} ||| {0} 个{1}三角
+triangles ||| triángulos ||| 三角
+no triangles ||| sin triángulos ||| 不要三角
+Likes only triangles ||| Solo le gustan los triángulos ||| 只喜欢三角
+Dislikes triangles ||| No le gustan los triángulos ||| 不喜欢三角
+TRIANGLE ||| TRIÁNGULO ||| 三角
+1 {0} wave ||| 1 onda de color {0} ||| 1 个{0}波
+{0} {1} waves ||| {0} ondas de color {1} ||| {0} 个{1}波
+waves ||| ondas ||| 波
+no waves ||| sin ondas ||| 不要波
+Likes only waves ||| Solo le gustan las ondas ||| 只喜欢波
+Dislikes waves ||| No le gustan las ondas ||| 不喜欢波
+WAVE ||| ONDA ||| 波
+1 {0} beam ||| 1 haz de color {0} ||| 1 个{0}光束
+{0} {1} beams ||| {0} haces de color {1} ||| {0} 个{1}光束
+beams ||| haces ||| 光束
+no beams ||| sin haces ||| 不要光束
+Likes only beams ||| Solo le gustan los haces ||| 只喜欢光束
+Dislikes beams ||| No le gustan los haces ||| 不喜欢光束
+BEAM ||| HAZ ||| 光束
+1 {0} spark ||| 1 chispa de color {0} ||| 1 个{0}火花
+{0} {1} sparks ||| {0} chispas de color {1} ||| {0} 个{1}火花
+sparks ||| chispas ||| 火花
+no sparks ||| sin chispas ||| 不要火花
+Likes only sparks ||| Solo le gustan las chispas ||| 只喜欢火花
+Dislikes sparks ||| No le gustan las chispas ||| 不喜欢火花
+SPARK ||| CHISPA ||| 火花
+1 {0} crystal ||| 1 cristal de color {0} ||| 1 个{0}晶体
+{0} {1} crystals ||| {0} cristales de color {1} ||| {0} 个{1}晶体
+crystals ||| cristales ||| 晶体
+no crystals ||| sin cristales ||| 不要晶体
+Likes only crystals ||| Solo le gustan los cristales ||| 只喜欢晶体
+Dislikes crystals ||| No le gustan los cristales ||| 不喜欢晶体
+CRYSTAL ||| CRISTAL ||| 晶体
+1 {0} droplet ||| 1 gotita de color {0} ||| 1 个{0}液滴
+{0} {1} droplets ||| {0} gotitas de color {1} ||| {0} 个{1}液滴
+droplets ||| gotitas ||| 液滴
+no droplets ||| sin gotitas ||| 不要液滴
+Likes only droplets ||| Solo le gustan las gotitas ||| 只喜欢液滴
+Dislikes droplets ||| No le gustan las gotitas ||| 不喜欢液滴
+DROPLET ||| GOTITA ||| 液滴
+1 {0} vapor ||| 1 vapor de color {0} ||| 1 个{0}蒸汽
+{0} {1} vapors ||| {0} vapores de color {1} ||| {0} 个{1}蒸汽
+vapors ||| vapores ||| 蒸汽
+no vapors ||| sin vapores ||| 不要蒸汽
+Likes only vapors ||| Solo le gustan los vapores ||| 只喜欢蒸汽
+Dislikes vapors ||| No le gustan los vapores ||| 不喜欢蒸汽
+VAPOR ||| VAPOR ||| 蒸汽

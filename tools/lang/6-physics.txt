@@ -1,0 +1,107 @@
+# Stage 2e: Physics puzzles (disciplines/physics.js).
+# English ||| Spanish ||| Chinese
+
+# --- absorbing light
+ABSORBING ||| ABSORCIÓN ||| 吸收
+soaking up light ||| absorbiendo luz ||| 吸收光
+BRIGHTNESS ||| BRILLO ||| 亮度
+orange ||| naranja ||| 橙色
+yellow ||| amarillo ||| 黄色
+violet ||| violeta ||| 紫色
+ultraviolet ||| ultravioleta ||| 紫外线
+ORANGE ||| NARANJA ||| 橙
+YELLOW ||| AMARILLO ||| 黄
+VIOLET ||| VIOLETA ||| 紫
+ULTRAVIOLET ||| ULTRAVIOLETA ||| 紫外
+red light ||| luz roja ||| 红光
+orange light ||| luz naranja ||| 橙光
+yellow light ||| luz amarilla ||| 黄光
+green light ||| luz verde ||| 绿光
+blue light ||| luz azul ||| 蓝光
+violet light ||| luz violeta ||| 紫光
+{0} x{1} ||| {0} x{1} ||| {0} ×{1}
+Absorbs light from {0} up (a frequency threshold), however dim ||| Absorbe la luz desde el {0} hacia arriba (un umbral de frecuencia), por tenue que sea ||| 吸收{0}及以上频率的光（频率阈值），再暗也行
+Absorbs only {0} to {1} light (resonance band), any brightness ||| Solo absorbe luz del {0} al {1} (banda de resonancia), con cualquier brillo ||| 只吸收{0}到{1}的光（共振带），亮度不限
+Absorbs only {0} (resonance), any brightness ||| Solo absorbe {0} (resonancia), con cualquier brillo ||| 只吸收{0}（共振），亮度不限
+Absorbs light from {0} up, but only at brightness {1} or more ||| Absorbe la luz desde el {0} hacia arriba, pero solo con brillo {1} o más ||| 吸收{0}及以上频率的光，但亮度需达 {1} 以上
+Absorbs any light of brightness {0} or more, whatever the colour ||| Absorbe cualquier luz de brillo {0} o más, sea del color que sea ||| 吸收任何亮度 {0} 以上的光，不论颜色
+Absorbs light from {0} down (redder light has more energy) ||| Absorbe la luz desde el {0} hacia abajo (la luz más roja tiene más energía) ||| 吸收{0}及以下频率的光（越红的光能量越高）
+A ray of {0} (brightness {1}) falls on it. ||| Un rayo de {0} (brillo {1}) cae sobre él. ||| 一束{0}（亮度 {1}）照在它身上。
+It glows, charged with energy! ||| ¡Brilla, cargado de energía! ||| 它发光了，充满能量！
+Nothing happens. ||| No pasa nada. ||| 什么也没发生。
+You shine {0} at brightness {1}. ||| Iluminas con {0} a brillo {1}. ||| 你用亮度 {1} 的{0}照射。
+{0} glows, charged with energy! ||| ¡{0} brilla, cargado de energía! ||| {0}发光了，充满能量！
+
+# --- bouncing
+BOUNCING ||| REBOTE ||| 弹跳
+bouncing ||| rebotando ||| 弹跳
+DROP HEIGHT ||| ALTURA DE CAÍDA ||| 落下高度
+A: drop ||| A: soltar ||| A：放下
+drop {0} ||| caída {0} ||| 落下 {0}
+bounce {0} ||| rebote {0} ||| 弹起 {0}
+Bounces back to {0}/{1} of the drop height, rounded down (it keeps that share of its energy) ||| Rebota hasta {0}/{1} de la altura de caída, redondeando hacia abajo (conserva esa parte de su energía) ||| 弹回落下高度的 {0}/{1}，向下取整（保留这部分能量）
+Bounces {0} lower than it fell (a fixed energy loss) ||| Rebota {0} más bajo de lo que cayó (una pérdida fija de energía) ||| 比落下时低 {0}（固定的能量损失）
+Bounces back to the same height (perfectly elastic) ||| Rebota hasta la misma altura (perfectamente elástico) ||| 弹回同样的高度（完全弹性）
+Bounces to {0}/{1} of the drop height, rounded down, minus 1 ||| Rebota hasta {0}/{1} de la altura de caída, redondeando hacia abajo, menos 1 ||| 弹到落下高度的 {0}/{1}，向下取整，再减 1
+Bounce = {0} x drop + {1} ||| Rebote = {0} x caída + {1} ||| 弹起 = {0} × 落下 + {1}
+Bounce = {0} x drop - {1} ||| Rebote = {0} x caída - {1} ||| 弹起 = {0} × 落下 - {1}
+It drops from height {0} and bounces back up to {1}. ||| Cae desde la altura {0} y rebota hasta {1}. ||| 它从高度 {0} 落下，弹回到 {1}。
+You lift it to height {0} and let go. ||| Lo subes a la altura {0} y lo sueltas. ||| 你把它举到高度 {0} 然后松手。
+{0} bounces back up to {1}! ||| ¡{0} rebota hasta {1}! ||| {0}弹回到 {1}！
+
+# --- floating
+FLOATING ||| FLOTACIÓN ||| 漂浮
+looking for water to float in ||| buscando agua donde flotar ||| 寻找能漂浮的水
+DENSITY ||| DENSIDAD ||| 密度
+PEBBLES ||| PIEDRITAS ||| 石子
+FLOATS ||| FLOTA ||| 浮
+SINKS ||| SE HUNDE ||| 沉
+each pebble it carries makes it 0.04 g/mL denser ||| cada piedrita que lleva lo hace 0,04 g/mL más denso ||| 每带一颗石子，密度增加 0.04 g/mL
+Body {0} g/mL: floats in liquid at least as dense as its body; {1} ||| Cuerpo de {0} g/mL: flota en líquidos al menos tan densos como su cuerpo; {1} ||| 身体密度 {0} g/mL：在至少和身体一样密的液体中漂浮；{1}
+Hovers only in liquid {0}-{1} g/mL; {2} ||| Solo queda suspendido en líquidos de {0}-{1} g/mL; {2} ||| 只在 {0}-{1} g/mL 的液体中悬浮；{2}
+Floats only when it carries nothing: heavy things sink, whatever the liquid ||| Solo flota cuando no lleva nada: lo pesado se hunde, sea cual sea el líquido ||| 只有什么都不带时才浮：重的东西不论在什么液体里都会沉
+Floats only with {0} pebbles or fewer: heavy things sink, whatever the liquid ||| Solo flota con {0} piedritas o menos: lo pesado se hunde, sea cual sea el líquido ||| 只在带 {0} 颗或更少石子时漂浮：重的东西不论在什么液体里都会沉
+Floats only with 1 pebble or fewer: heavy things sink, whatever the liquid ||| Solo flota con 1 piedrita o menos: lo pesado se hunde, sea cual sea el líquido ||| 只在带 1 颗或更少石子时漂浮：重的东西不论在什么液体里都会沉
+Floats in liquid of {0} g/mL or more; the pebbles change nothing ||| Flota en líquidos de {0} g/mL o más; las piedritas no cambian nada ||| 在 {0} g/mL 及以上的液体中漂浮；石子不影响
+Floats only in liquids lighter than {0} g/mL (denser liquid pulls it down) ||| Solo flota en líquidos más ligeros que {0} g/mL (un líquido más denso lo arrastra hacia abajo) ||| 只在比 {0} g/mL 轻的液体中漂浮（更密的液体会把它往下拉）
+{0} g/mL, {1} peb ||| {0} g/mL, {1} pied ||| {0} g/mL，{1} 颗石子
+{0} g/mL ||| {0} g/mL ||| {0} g/mL
+no pebbles ||| ninguna piedrita ||| 不带石子
+1 pebble ||| 1 piedrita ||| 1 颗石子
+{0} pebbles ||| {0} piedritas ||| {0} 颗石子
+fresh water ||| de agua dulce ||| 淡水
+salty ||| salado ||| 咸水
+The pond here is {0} ({1} g/mL), and it carries {2} in its pouch. ||| Aquí el estanque es {0} ({1} g/mL), y lleva {2} en su bolsa. ||| 这里的池塘是{0}（{1} g/mL），它的囊袋里带着{2}。
+It floats happily. ||| Flota contento. ||| 它开心地漂着。
+It sinks and climbs out. ||| Se hunde y sale del agua. ||| 它沉下去又爬了出来。
+You make the water {0} g/mL and give it {1} to carry. ||| Pones el agua a {0} g/mL y le das {1} para llevar. ||| 你把水调到 {0} g/mL，给它带上{1}。
+{0} floats happily! ||| ¡{0} flota contento! ||| {0}开心地漂着！
+{0} sinks and climbs out. ||| {0} se hunde y sale del agua. ||| {0}沉下去又爬了出来。
+{0} floats happily. ||| {0} flota contento. ||| {0}开心地漂着。
+
+# --- courtship (calls)
+listening for a mate ||| escuchando a una pareja ||| 倾听配偶的叫声
+DECOY FREQUENCY ||| FRECUENCIA SEÑUELO ||| 诱饵频率
+DECOY AMPLITUDE ||| AMPLITUD SEÑUELO ||| 诱饵振幅
+DECOY TEMPO ||| TEMPO SEÑUELO ||| 诱饵节奏
+the call closest to its own frequency, f{0} (resonance) ||| el canto más cercano a su propia frecuencia, f{0} (resonancia) ||| 最接近它自身频率 f{0} 的叫声（共振）
+the call closest to its own frequency, f{0} ||| el canto más cercano a su propia frecuencia, f{0} ||| 最接近它自身频率 f{0} 的叫声
+the frequency closest to {0} ||| la frecuencia más cercana a {0} ||| 频率最接近 {0}
+the amplitude (loudness) closest to {0} ||| la amplitud (volumen) más cercana a {0} ||| 振幅（响度）最接近 {0}
+the amplitude closest to {0} ||| la amplitud más cercana a {0} ||| 振幅最接近 {0}
+the tempo closest to {0} ||| el tempo más cercano a {0} ||| 节奏最接近 {0}
+the higher-pitched call ||| el canto más agudo ||| 音调更高的叫声
+the lower-pitched call ||| el canto más grave ||| 音调更低的叫声
+the louder call (bigger amplitude) ||| el canto más fuerte (mayor amplitud) ||| 更响的叫声（振幅更大）
+the louder call ||| el canto más fuerte ||| 更响的叫声
+the softer call ||| el canto más suave ||| 更轻的叫声
+the faster call ||| el canto más rápido ||| 更快的叫声
+the slower call ||| el canto más lento ||| 更慢的叫声
+Two suitors call: {0} and {1} (frequency, amplitude, tempo). ||| Dos pretendientes cantan: {0} y {1} (frecuencia, amplitud, tempo). ||| 两个追求者鸣叫：{0} 和 {1}（频率、振幅、节奏）。
+It answers the one on the left. ||| Responde al de la izquierda. ||| 它回应了左边的。
+It answers the one on the right. ||| Responde al de la derecha. ||| 它回应了右边的。
+It answers neither. ||| No responde a ninguno. ||| 它谁都没回应。
+{0} answers your decoy call ({1})! ||| ¡{0} responde a tu canto señuelo ({1})! ||| {0}回应了你的诱饵叫声（{1}）！
+{0} answers the rival ({1}). ||| {0} responde al rival ({1}). ||| {0}回应了对手（{1}）。
+{0} answers neither call. ||| {0} no responde a ningún canto. ||| {0}两个叫声都没回应。
+A: play call ||| A: reproducir canto ||| A：播放叫声

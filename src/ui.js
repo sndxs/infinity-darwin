@@ -27,7 +27,7 @@ export class UI {
   }
 
   // every text is shown in the player's language (i18n.js)
-  text(str, x, y, opts = {}) { this.draw(T(str), x, y, opts); }
+  text(str, x, y, opts = {}) { this.draw(opts.raw ? str : T(str), x, y, opts); } // raw: already translated
   draw(str, x, y, opts = {}) {
     const { color = INK, size = 8, align = 'left' } = opts;
     const c = this.ctx;
@@ -44,7 +44,7 @@ export class UI {
   // Alpizar, Adesope & Wong 2020). Monospace, so every part keeps its place.
   textMarked(str, x, y, opts = {}) {
     const { color = INK, mark = ACCENT, size = 8 } = opts;
-    const parts = String(T(str)).split(/(\b[A-Z][A-Z0-9'-]*[A-Z0-9]\b)/);
+    const parts = String(opts.raw ? str : T(str)).split(/(\b[A-Z][A-Z0-9'-]*[A-Z0-9]\b)/);
     let dx = 0;
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];

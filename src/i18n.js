@@ -27,6 +27,8 @@ export const langInfo = () => LANGS.find((l) => l.code === lang()) || LANGS[0];
 export function setLang(code) { setPref('lang', code); cache.clear(); }
 export function nextLang() { const i = LANGS.findIndex((l) => l.code === lang()); setLang(LANGS[(i + 1) % LANGS.length].code); }
 
+// where one sentence ends and the next begins
+const SENT = /(?<=[.!?…])\s+(?=[A-Z0-9"'(¿¡{])/; // { : a key whose next sentence is a placeholder
 const esc = (s) => s.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
 function compile(dict) {
   const exact = new Map(), pats = [];
@@ -34,7 +36,7 @@ function compile(dict) {
     if (/\{\d\}/.test(k)) {
       const order = [...k.matchAll(/\{(\d)\}/g)].map((m) => +m[1]);
       const re = new RegExp(`^${esc(k).replace(/\{\d\}/g, '([\\s\\S]+?)')}$`);
-      pats.push({ re, order, v, fixed: k.replace(/\{\d\}/g, '').length });
+      pats.push({ re, order, v, fixed: k.replace(/\{\d\}/g, '').length, multi: k.split(SENT).length > 1 });
     } else exact.set(k, v);
   }
   pats.sort((a, b) => b.fixed - a.fixed); // the most specific pattern first
@@ -57,13 +59,28 @@ function lookup(d, s, depth) {
   // a key without its final full stop, or with different outer spaces
   const trimmed = s.trim();
   if (trimmed !== s) { const t = lookup(d, trimmed, depth); return t === trimmed ? s : s.replace(trimmed, t); }
+  // a message of several sentences only matches keys of several sentences
+  // (a loose key like "{0} and {1}" must not swallow a whole paragraph)
+  const multi = depth === 0 && s.split(SENT).length > 1;
   for (const p of d.pats) {
+    if (multi && !p.multi) continue;
     const m = p.re.exec(s);
     if (!m) continue;
     const parts = [];
     p.order.forEach((n, k) => { parts[n] = depth < 2 ? piece(d, m[k + 1], depth + 1) : m[k + 1]; });
     return p.v.replace(/\{(\d)\}/g, (_, n) => parts[+n] ?? '');
   }
+  // a message of several sentences: each sentence on its own, so the
+  // dictionary only needs sentences (Chinese joins them without spaces)
+  if (depth === 0) {
+    const ss = s.split(SENT);
+    if (ss.length > 1) {
+      const zh = d === DICTS.zh;
+      const out = ss.map((x) => lookup(d, x, 0));
+      if (out.some((x, i) => x !== ss[i])) return out.reduce((a, x) => (a && !(zh && CJK.test(x) && CJK.test(a)) ? `${a} ${x}` : a + x), '');
+    }
+  }
+  if (globalThis.__i18nMiss && depth === 0) globalThis.__i18nMiss.add(s); // dev: tools collect untranslated text
   return s;
 }
 

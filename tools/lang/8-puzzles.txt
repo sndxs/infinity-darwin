@@ -1,0 +1,388 @@
+# Stage 2g: the newer puzzles: seesaw/proportions (balance.js), several
+# factors (factors.js), dice (chance.js), circuits, equilibrium, breeding
+# (genetics.js) and repeat loops (repeat.js).
+# English ||| Spanish ||| Chinese
+
+TIP: several things can matter at once. Find each factor's effect with tests that change only that factor, then ADD the effects up to predict. ||| CONSEJO: varias cosas pueden importar a la vez. Encuentra el efecto de cada factor con pruebas que cambien solo ese factor, y luego SUMA los efectos para predecir. ||| 提示：可能有几个因素同时起作用。用只改变一个因素的测试找出各自的效果，再把效果相加来预测。
+
+# --- balance.js
+SEESAW ||| BALANCÍN ||| 跷跷板
+playing on a seesaw ||| jugando en un balancín ||| 玩跷跷板
+WEIGHTS ||| PESAS ||| 砝码
+{0} weights at {1} steps ||| {0} pesas a {1} pasos ||| {0} 个砝码，距离 {1} 格
+{0} weights at 1 step ||| {0} pesas a 1 paso ||| {0} 个砝码，距离 1 格
+1 weight at {0} steps ||| 1 pesa a {0} pasos ||| 1 个砝码，距离 {0} 格
+1 weight at 1 step ||| 1 pesa a 1 paso ||| 1 个砝码，距离 1 格
+it tips LEFT ||| se inclina a la IZQUIERDA ||| 向左倾斜
+it tips RIGHT ||| se inclina a la DERECHA ||| 向右倾斜
+it stays LEVEL ||| queda NIVELADO ||| 保持平衡
+The seesaw ||| El balancín ||| 跷跷板
+weights x distance (the turning effect) ||| pesas x distancia (el efecto de giro) ||| 砝码 × 距离（力矩）
+turning effects ||| efectos de giro ||| 力矩
+TIP: try a CONFLICT case: more weights on one side, but farther out on the other side. ||| CONSEJO: prueba un caso de CONFLICTO: más pesas en un lado, pero más lejos en el otro. ||| 提示：试一个冲突的情况：一边砝码多，另一边却放得更远。
+NEUTRAL ||| NEUTRALIZAR ||| 中和
+neutralising chalk ||| neutralizando tiza ||| 中和白垩
+STRENGTH ||| FUERZA ||| 浓度
+CUPS ||| TAZAS ||| 杯数
+{0} cups of strength-{1} acid ||| {0} tazas de ácido de fuerza {1} ||| {0} 杯浓度 {1} 的酸
+1 cup of strength-{0} acid ||| 1 taza de ácido de fuerza {0} ||| 1 杯浓度 {0} 的酸
+LEFT eats more chalk ||| la IZQUIERDA disuelve más tiza ||| 左边溶掉的白垩更多
+RIGHT eats more chalk ||| la DERECHA disuelve más tiza ||| 右边溶掉的白垩更多
+both eat the SAME ||| las dos disuelven LO MISMO ||| 两边一样多
+It pours both beakers on chalk ||| Vierte los dos vasos sobre tiza ||| 它把两个烧杯都倒在白垩上
+strength x cups (the amount of acid) ||| fuerza x tazas (la cantidad de ácido) ||| 浓度 × 杯数（酸的总量）
+amounts of acid ||| cantidades de ácido ||| 酸的量
+TIP: try a case where one beaker is STRONGER but the other has MORE cups. ||| CONSEJO: prueba un caso en que un vaso sea MÁS FUERTE pero el otro tenga MÁS tazas. ||| 提示：试一个一杯更浓、另一杯更多的情况。
+PONDS ||| ESTANQUES ||| 池塘
+choosing a pond ||| eligiendo un estanque ||| 挑选池塘
+FISH ||| PECES ||| 鱼
+{0} food, {1} fish ||| {0} comida, {1} peces ||| {0} 份食物，{1} 条鱼
+it joins LEFT ||| va a la IZQUIERDA ||| 去了左边
+it joins RIGHT ||| va a la DERECHA ||| 去了右边
+it cannot decide ||| no se decide ||| 拿不定主意
+It looks at two ponds ||| Mira dos estanques ||| 它看着两个池塘
+food per fish ||| comida por pez ||| 每条鱼的食物
+TIP: try a pond with MORE food but also MORE fish. Does the food alone decide? ||| CONSEJO: prueba un estanque con MÁS comida pero también MÁS peces. ¿Decide solo la comida? ||| 提示：试一个食物更多、鱼也更多的池塘。只看食物能决定吗？
+JUICE ||| JUGO ||| 果汁
+tasting juice ||| probando jugo ||| 品尝果汁
+{0} juice + {1} water ||| {0} jugo + {1} agua ||| {0} 份果汁 + {1} 份水
+LEFT tastes stronger ||| la IZQUIERDA sabe más fuerte ||| 左边味道更浓
+RIGHT tastes stronger ||| la DERECHA sabe más fuerte ||| 右边味道更浓
+they taste the SAME ||| saben IGUAL ||| 味道一样
+It tastes two jugs ||| Prueba dos jarras ||| 它尝了两壶
+juice / (juice + water), the share of juice ||| jugo / (jugo + agua), la proporción de jugo ||| 果汁 ÷（果汁 + 水），果汁的比例
+TIP: compare SHARES, not differences: 2 juice + 1 water and 4 juice + 2 water taste the same. ||| CONSEJO: compara PROPORCIONES, no diferencias: 2 de jugo + 1 de agua y 4 de jugo + 2 de agua saben igual. ||| 提示：比较比例，而不是差值：2 份果汁 + 1 份水和 4 份果汁 + 2 份水味道一样。
+weights ||| pesas ||| 砝码
+distance ||| distancia ||| 距离
+strength ||| fuerza ||| 浓度
+cups ||| tazas ||| 杯数
+food ||| comida ||| 食物
+fish already there ||| peces que ya hay ||| 已有的鱼
+juice ||| jugo ||| 果汁
+water ||| agua ||| 水
+Food ||| Comida ||| 食物
+Juice ||| Jugo ||| 果汁
+Only look at the {0}: more wins ||| Solo mira {0}: gana más ||| 只看{0}：多的赢
+Only look at the {0}: fewer wins ||| Solo mira {0}: gana menos ||| 只看{0}：少的赢
+Look at the {0} first; the {1} only break a tie ||| Mira primero {0}; {1} solo desempata ||| 先看{0}；{1}只用来打破平局
+Add {0} and {1}; the bigger sum wins ||| Suma {0} y {1}; gana la suma mayor ||| 把{0}和{1}相加；和大的赢
+{0} MINUS {1}; the bigger difference wins ||| {0} MENOS {1}; gana la diferencia mayor ||| {0}减去{1}；差大的赢
+Compares {0} ||| Compara {0} ||| 比较{0}
+Compares {0}; calls it even when the {1} differ by less than {2} ||| Compara {0}; lo da por igual cuando {1} difieren en menos de {2} ||| 比较{0}；当{1}相差不到 {2} 时算作相等
+Compares {0}; only notices clear differences ||| Compara {0}; solo nota las diferencias claras ||| 比较{0}；只注意到明显的差别
+Compares {0}; only notices big differences ||| Compara {0}; solo nota las diferencias grandes ||| 比较{0}；只注意到很大的差别
+EVEN ||| IGUAL ||| 相等
+{0}: {1} on the left, {2} on the right: {3}. ||| {0}: {1} a la izquierda, {2} a la derecha: {3}. ||| {0}：左边{1}，右边{2}：{3}。
+You set it up: {0} on the left, {1} on the right: {2}! ||| Lo preparas: {0} a la izquierda, {1} a la derecha: ¡{2}! ||| 你摆好了：左边{0}，右边{1}：{2}！
+
+# --- factors.js
+SWINGING ||| BALANCEO ||| 荡秋千
+swinging from a vine ||| balanceándose en un bejuco ||| 在藤上荡
+DISSOLVING ||| DISOLVER ||| 溶解
+dissolving its fizzy pebbles ||| disolviendo sus pastillas efervescentes ||| 溶解它的泡腾片
+GROWING ||| CRECER ||| 生长
+feeding its chick ||| alimentando a su cría ||| 喂养雏鸟
+SCORING ||| PUNTOS ||| 计分
+playing its card game ||| jugando a su juego de cartas ||| 玩它的纸牌游戏
+{0} ticks ||| {0} tics ||| {0} 拍
+1 tick ||| 1 tic ||| 1 拍
+{0} s ||| {0} s ||| {0} 秒
+{0} g ||| {0} g ||| {0} 克
+{0} pts ||| {0} ptos ||| {0} 分
+1 pt ||| 1 pto ||| 1 分
+none ||| nada ||| 无
+long ||| largo ||| 长
+heavy ||| pesado ||| 重
+push ||| empuje ||| 推
+hot ||| caliente ||| 热
+powder ||| polvo ||| 粉
+stir ||| removido ||| 搅
+warm ||| cálido ||| 暖
+days ||| días ||| 天数
+song ||| canto ||| 歌
+{0}+{1} ||| {0}+{1} ||| {0}+{1}
+{0}+{1}+{2} ||| {0}+{1}+{2} ||| {0}+{1}+{2}
+{0} adds {1} ||| {0} suma {1} ||| {0}增加 {1}
+{0} takes off {1} ||| {0} resta {1} ||| {0}减少 {1}
+{0} together with {1} adds {2} more ||| {0} junto con {1} suma {2} más ||| {0}和{1}同时出现时再增加 {2}
+{0} together with {1} takes off {2} more ||| {0} junto con {1} resta {2} más ||| {0}和{1}同时出现时再减少 {2}
+nothing changes it ||| nada lo cambia ||| 什么都不影响它
+{0} changes nothing ||| {0} no cambia nada ||| {0}不影响
+{0} and {1} change nothing ||| {0} y {1} no cambian nada ||| {0}和{1}都不影响
+{0} and {1} and {2} change nothing ||| {0}, {1} y {2} no cambian nada ||| {0}、{1}和{2}都不影响
+Starts at {0}; {1} ||| Empieza en {0}; {1} ||| 从 {0} 开始；{1}
+It swings from a vine ({0}): {1}. ||| Se balancea en un bejuco ({0}): {1}. ||| 它在藤上荡（{0}）：{1}。
+You set up its vine ({0}): {1}! ||| Preparas su bejuco ({0}): ¡{1}! ||| 你布置好它的藤（{0}）：{1}！
+It drops a fizzy pebble in water ({0}): {1}. ||| Echa una pastilla efervescente al agua ({0}): {1}. ||| 它把泡腾片丢进水里（{0}）：{1}。
+You prepare its pebble and water ({0}): {1}! ||| Preparas su pastilla y el agua ({0}): ¡{1}! ||| 你准备好药片和水（{0}）：{1}！
+Its chick grows for a day ({0}): {1}. ||| Su cría crece durante un día ({0}): {1}. ||| 它的雏鸟长了一天（{0}）：{1}。
+You set up the nest ({0}): {1}! ||| Preparas el nido ({0}): ¡{1}! ||| 你布置好巢（{0}）：{1}！
+It plays a hand ({0}): {1}. ||| Juega una mano ({0}): {1}. ||| 它打了一手牌（{0}）：{1}。
+It plays a hand with no cards: {0}. ||| Juega una mano sin cartas: {0}. ||| 它打了一手没有牌的牌：{0}。
+You deal it a hand ({0}): {1}! ||| Le repartes una mano ({0}): ¡{1}! ||| 你给它发了一手牌（{0}）：{1}！
+one swing takes {0} ticks ||| cada balanceo dura {0} tics ||| 荡一次要 {0} 拍
+one swing takes 1 tick ||| cada balanceo dura 1 tic ||| 荡一次要 1 拍
+it fizzes away in {0} s ||| se disuelve en {0} s ||| {0} 秒溶完
+the chick gains {0} g ||| la cría gana {0} g ||| 雏鸟长了 {0} 克
+it scores {0} points ||| hace {0} puntos ||| 得了 {0} 分
+it scores 1 point ||| hace 1 punto ||| 得了 1 分
+
+# --- chance.js
+SHELL DICE ||| DADOS DE CONCHA ||| 贝壳骰子
+throwing shells ||| tirando conchas ||| 掷贝壳
+DICE ||| DADOS ||| 骰子数
+TOTAL ||| TOTAL ||| 总和
+A: ask it ||| A: preguntar ||| A：问它
+Its dice have {0} faces; every total it can make comes up just ONE way ||| Sus dados tienen {0} caras; cada total posible sale de UNA sola manera ||| 它的骰子有 {0} 面；每个可能的总和都只有一种方式
+Its dice have {0} faces; 1+2 and 2+1 count as the SAME way ||| Sus dados tienen {0} caras; 1+2 y 2+1 cuentan como LA MISMA manera ||| 它的骰子有 {0} 面；1+2 和 2+1 算同一种方式
+Its dice have {0} faces; every die counts on its own (1+2 and 2+1 are two ways) ||| Sus dados tienen {0} caras; cada dado cuenta por separado (1+2 y 2+1 son dos maneras) ||| 它的骰子有 {0} 面；每颗骰子单独计算（1+2 和 2+1 是两种方式）
+{0} dice, total {1} ||| {0} dados, total {1} ||| {0} 颗骰子，总和 {1}
+{0} ways ||| {0} maneras ||| {0} 种方式
+1 way ||| 1 manera ||| 1 种方式
+It lays out every way {0} shells can land: total {1} comes up {2} ways. ||| Coloca todas las maneras en que pueden caer {0} conchas: el total {1} sale de {2} maneras. ||| 它摆出 {0} 个贝壳落地的所有方式：总和 {1} 出现 {2} 种。
+It lays out every way {0} shells can land: total {1} comes up 1 way. ||| Coloca todas las maneras en que pueden caer {0} conchas: el total {1} sale de 1 manera. ||| 它摆出 {0} 个贝壳落地的所有方式：总和 {1} 出现 1 种。
+It lays out every way 1 shell can land: total {0} comes up {1} ways. ||| Coloca todas las maneras en que puede caer 1 concha: el total {0} sale de {1} maneras. ||| 它摆出 1 个贝壳落地的所有方式：总和 {0} 出现 {1} 种。
+It lays out every way 1 shell can land: total {0} comes up 1 way. ||| Coloca todas las maneras en que puede caer 1 concha: el total {0} sale de 1 manera. ||| 它摆出 1 个贝壳落地的所有方式：总和 {0} 出现 1 种。
+You ask it about {0} shells and a total of {1}: it finds {2} ways! ||| Le preguntas por {0} conchas y un total de {1}: ¡encuentra {2} maneras! ||| 你问它 {0} 个贝壳、总和 {1}：它找到了 {2} 种方式！
+You ask it about {0} shells and a total of {1}: it finds 1 way! ||| Le preguntas por {0} conchas y un total de {1}: ¡encuentra 1 manera! ||| 你问它 {0} 个贝壳、总和 {1}：它找到了 1 种方式！
+You ask it about 1 shell and a total of {0}: it finds {1} ways! ||| Le preguntas por 1 concha y un total de {0}: ¡encuentra {1} maneras! ||| 你问它 1 个贝壳、总和 {0}：它找到了 {1} 种方式！
+You ask it about 1 shell and a total of {0}: it finds 1 way! ||| Le preguntas por 1 concha y un total de {0}: ¡encuentra 1 manera! ||| 你问它 1 个贝壳、总和 {0}：它找到了 1 种方式！
+TIP: with ONE die you learn how many faces it has (the biggest total). With two dice, count the middle totals: are 1+2 and 2+1 different? ||| CONSEJO: con UN dado sabes cuántas caras tiene (el total más alto). Con dos dados, cuenta los totales del medio: ¿son distintos 1+2 y 2+1? ||| 提示：用一颗骰子就能知道它有几面（最大的总和）。用两颗骰子时，数中间的总和：1+2 和 2+1 算不同吗？
+
+# --- circuits.js
+GLOWING ||| BRILLO ||| 发光
+glowing ||| brillando ||| 发光
+IN A ROW ||| EN FILA ||| 串联
+ROWS ||| FILAS ||| 并联排数
+CELLS ||| PILAS ||| 电池
+The cell gives a fixed current: rows side by side share it and dim; bulbs in a row do not dim ||| La pila da una corriente fija: las filas en paralelo se la reparten y se atenúan; las bombillas en fila no se atenúan ||| 电池提供固定电流：并排的几排分享电流而变暗；串联的灯泡不变暗
+Every bulb gets an equal share: twice the bulbs, half the glow ||| Cada bombilla recibe una parte igual: el doble de bombillas, la mitad de brillo ||| 每个灯泡分得一样多：灯泡加倍，亮度减半
+Bulbs in a row share the voltage and dim a lot ||| Las bombillas en fila se reparten el voltaje y se atenúan mucho ||| 串联的灯泡分享电压，变暗很多
+{0}; extra rows dim them a little (the cell itself resists) ||| {0}; las filas extra las atenúan un poco (la propia pila tiene resistencia) ||| {0}；多加几排会让它们稍微变暗（电池本身有电阻）
+{0}; extra rows dim them more (the cell itself resists) ||| {0}; las filas extra las atenúan más (la propia pila tiene resistencia) ||| {0}；多加几排会让它们更暗（电池本身有电阻）
+{0}; extra rows do not dim them ||| {0}; las filas extra no las atenúan ||| {0}；多加几排不会让它们变暗
+{0} x {1}, {2} cells ||| {0} x {1}, {2} pilas ||| {0} × {1}，{2} 节电池
+{0} x {1}, 1 cell ||| {0} x {1}, 1 pila ||| {0} × {1}，1 节电池
+glow {0} ||| brillo {0} ||| 亮度 {0}
+It lights up with {0} bulbs in a row, {1} rows side by side, on {2} cells: each bulb glows {3}. ||| Se enciende con {0} bombillas en fila, {1} filas en paralelo, con {2} pilas: cada bombilla brilla {3}. ||| 它点亮了：每排串联 {0} 个灯泡，并排 {1} 排，{2} 节电池：每个灯泡亮度 {3}。
+It lights up with {0} bulbs in a row, {1} rows side by side, on 1 cell: each bulb glows {2}. ||| Se enciende con {0} bombillas en fila, {1} filas en paralelo, con 1 pila: cada bombilla brilla {2}. ||| 它点亮了：每排串联 {0} 个灯泡，并排 {1} 排，1 节电池：每个灯泡亮度 {2}。
+It lights up with {0} bulbs in a row, 1 row side by side, on {1} cells: each bulb glows {2}. ||| Se enciende con {0} bombillas en fila, 1 fila, con {1} pilas: cada bombilla brilla {2}. ||| 它点亮了：每排串联 {0} 个灯泡，1 排，{1} 节电池：每个灯泡亮度 {2}。
+It lights up with {0} bulbs in a row, 1 row side by side, on 1 cell: each bulb glows {1}. ||| Se enciende con {0} bombillas en fila, 1 fila, con 1 pila: cada bombilla brilla {1}. ||| 它点亮了：每排串联 {0} 个灯泡，1 排，1 节电池：每个灯泡亮度 {1}。
+It lights up with 1 bulb in a row, {0} rows side by side, on {1} cells: each bulb glows {2}. ||| Se enciende con 1 bombilla por fila, {0} filas en paralelo, con {1} pilas: cada bombilla brilla {2}. ||| 它点亮了：每排 1 个灯泡，并排 {0} 排，{1} 节电池：每个灯泡亮度 {2}。
+It lights up with 1 bulb in a row, {0} rows side by side, on 1 cell: each bulb glows {1}. ||| Se enciende con 1 bombilla por fila, {0} filas en paralelo, con 1 pila: cada bombilla brilla {1}. ||| 它点亮了：每排 1 个灯泡，并排 {0} 排，1 节电池：每个灯泡亮度 {1}。
+It lights up with 1 bulb in a row, 1 row side by side, on {0} cells: each bulb glows {1}. ||| Se enciende con 1 bombilla, 1 fila, con {0} pilas: cada bombilla brilla {1}. ||| 它点亮了：1 个灯泡，1 排，{0} 节电池：每个灯泡亮度 {1}。
+It lights up with 1 bulb in a row, 1 row side by side, on 1 cell: each bulb glows {0}. ||| Se enciende con 1 bombilla, 1 fila, con 1 pila: cada bombilla brilla {0}. ||| 它点亮了：1 个灯泡，1 排，1 节电池：每个灯泡亮度 {0}。
+You wire {0} in a row, {1} rows, {2} cells: each bulb glows {3}! ||| Conectas {0} en fila, {1} filas, {2} pilas: ¡cada bombilla brilla {3}! ||| 你接了每排 {0} 个，{1} 排，{2} 节电池：每个灯泡亮度 {3}！
+You wire {0} in a row, {1} rows, 1 cell: each bulb glows {2}! ||| Conectas {0} en fila, {1} filas, 1 pila: ¡cada bombilla brilla {2}! ||| 你接了每排 {0} 个，{1} 排，1 节电池：每个灯泡亮度 {2}！
+You wire {0} in a row, 1 row, {1} cells: each bulb glows {2}! ||| Conectas {0} en fila, 1 fila, {1} pilas: ¡cada bombilla brilla {2}! ||| 你接了每排 {0} 个，1 排，{1} 节电池：每个灯泡亮度 {2}！
+You wire {0} in a row, 1 row, 1 cell: each bulb glows {1}! ||| Conectas {0} en fila, 1 fila, 1 pila: ¡cada bombilla brilla {1}! ||| 你接了每排 {0} 个，1 排，1 节电池：每个灯泡亮度 {1}！
+TIP: a cell keeps its PUSH (voltage), not its current. Compare 1 row with 2 rows, then 1 bulb in a row with 2. ||| CONSEJO: una pila mantiene su EMPUJE (voltaje), no su corriente. Compara 1 fila con 2 filas, y luego 1 bombilla en fila con 2. ||| 提示：电池保持的是推力（电压），不是电流。比较 1 排和 2 排，再比较每排 1 个灯泡和 2 个。
+
+# --- equilibrium.js
+POND ||| ESTANQUE ||| 池塘
+tending its pond ||| cuidando su estanque ||| 照料它的池塘
+ADD A ||| AÑADIR A ||| 加 A
+ADD B ||| AÑADIR B ||| 加 B
+COOL ||| ENFRIAR ||| 降温
+SAME ||| IGUAL ||| 不变
+HEAT ||| CALENTAR ||| 加热
+strongly BACK ||| muy HACIA ATRÁS ||| 强烈向后
+BACKWARD ||| HACIA ATRÁS ||| 向后
+does not shift ||| no se desplaza ||| 不移动
+FORWARD ||| HACIA ADELANTE ||| 向前
+strongly FORWARD ||| muy HACIA ADELANTE ||| 强烈向前
+cool ||| frío ||| 降温
+heat ||| calor ||| 加热
+nothing ||| nada ||| 无
+heat pushes it forward, cold back ||| el calor lo empuja hacia adelante, el frío hacia atrás ||| 加热使它向前，降温使它向后
+heat pushes it back, cold forward ||| el calor lo empuja hacia atrás, el frío hacia adelante ||| 加热使它向后，降温使它向前
+Adding A OR B makes it go forward; {0} ||| Añadir A O B lo hace avanzar; {0} ||| 加 A 或 B 都使它向前；{0}
+More A forward, more B back; heating always pushes it forward ||| Más A hacia adelante, más B hacia atrás; calentar siempre lo empuja hacia adelante ||| A 多向前，B 多向后；加热总是使它向前
+More A forward, more B back; temperature does nothing ||| Más A hacia adelante, más B hacia atrás; la temperatura no hace nada ||| A 多向前，B 多向后；温度没有作用
+A is a solid: more A does nothing ||| A es un sólido: más A no hace nada ||| A 是固体：多加 A 没有作用
+More A pushes it forward ||| Más A lo empuja hacia adelante ||| 多加 A 使它向前
+{0}; more B pushes it back; {1} ||| {0}; más B lo empuja hacia atrás; {1} ||| {0}；多加 B 使它向后；{1}
+Some A washes into its pond ||| Un poco de A cae en su estanque ||| 一些 A 流进了它的池塘
+Some B washes into its pond ||| Un poco de B cae en su estanque ||| 一些 B 流进了它的池塘
+Some A and B washes into its pond ||| Un poco de A y de B cae en su estanque ||| 一些 A 和 B 流进了它的池塘
+Nothing washes into its pond ||| No cae nada en su estanque ||| 没有东西流进它的池塘
+{0} as the sun heats it: the reaction {1}. ||| {0} mientras el sol lo calienta: la reacción {1}. ||| {0}，太阳晒热了它：反应{1}。
+{0} as night cools it: the reaction {1}. ||| {0} mientras la noche lo enfría: la reacción {1}. ||| {0}，夜晚使它变凉：反应{1}。
+{0}: the reaction {1}. ||| {0}: la reacción {1}. ||| {0}：反应{1}。
+shifts {0} ||| se desplaza {0} ||| {0}移动
+You {0}: the reaction {1}! ||| Tú: {0}. La reacción {1}. ||| 你{0}：反应{1}！
+add A ||| añades A ||| 加 A
+add B ||| añades B ||| 加 B
+warm the pond ||| calientas el estanque ||| 加热池塘
+cool the pond ||| enfrías el estanque ||| 冷却池塘
+change nothing ||| no cambias nada ||| 什么都不改变
+TIP: the balance pushes BACK against each change. Test each change alone: add A only, add B only, heat only. ||| CONSEJO: el equilibrio EMPUJA EN CONTRA de cada cambio. Prueba cada cambio por separado: solo A, solo B, solo calor. ||| 提示：平衡会抵抗每一个改变。分别单独测试：只加 A、只加 B、只加热。
+
+# --- genetics.js
+BREEDING ||| CRÍA ||| 繁育
+raising chicks ||| criando polluelos ||| 养育雏鸟
+MOTHER ||| MADRE ||| 母亲
+FATHER ||| PADRE ||| 父亲
+DARK ||| OSCURA ||| 深色
+MIXED ||| MIXTA ||| 混合
+PALE ||| CLARA ||| 浅色
+dark ||| oscuro ||| 深色
+medium ||| intermedio ||| 中间色
+pale ||| claro ||| 浅色
+{0} dark ||| {0} oscuros ||| {0} 只深色
+{0} medium ||| {0} intermedios ||| {0} 只中间色
+{0} pale ||| {0} claros ||| {0} 只浅色
+1 dark ||| 1 oscuro ||| 1 只深色
+1 medium ||| 1 intermedio ||| 1 只中间色
+1 pale ||| 1 claro ||| 1 只浅色
+{0} x {1} ||| {0} x {1} ||| {0} × {1}
+Chicks are a BLEND of their parents' looks (a MIXED parent looks {0}) ||| Los polluelos son una MEZCLA del aspecto de sus padres (un progenitor MIXTO se ve {0}) ||| 雏鸟的样子是父母的混合（混合型的亲鸟看起来是{0}）
+Chicks look like their mother (a MIXED mother looks {0}) ||| Los polluelos se parecen a su madre (una madre MIXTA se ve {0}) ||| 雏鸟像母亲（混合型的母亲看起来是{0}）
+Dark wins: one dark copy is enough (a mixed bird is dark) ||| Gana lo oscuro: basta una copia oscura (un ave mixta es oscura) ||| 深色显性：一个深色拷贝就够了（混合型的鸟是深色）
+Pale wins: a chick is dark only with two dark copies ||| Gana lo claro: un polluelo solo es oscuro con dos copias oscuras ||| 浅色显性：雏鸟要有两个深色拷贝才是深色
+Neither wins: one dark copy gives a medium chick ||| Ninguno gana: una copia oscura da un polluelo intermedio ||| 都不显性：一个深色拷贝产生中间色的雏鸟
+A dark-line mother and a dark-line father raise 4 chicks: {0}. ||| Una madre de línea oscura y un padre de línea oscura crían 4 polluelos: {0}. ||| 深色系母亲和深色系父亲养了 4 只雏鸟：{0}。
+A {0}-line mother and a {1}-line father raise 4 chicks: {2}. ||| Una madre de línea {0} y un padre de línea {1} crían 4 polluelos: {2}. ||| {0}系母亲和{1}系父亲养了 4 只雏鸟：{2}。
+You pair a {0} mother with a {1} father. Their 4 chicks: {2}! ||| Emparejas una madre {0} con un padre {1}. Sus 4 polluelos: ¡{2}! ||| 你让{0}母亲和{1}父亲配对。它们的 4 只雏鸟：{2}！
+You pair a {0} mother with a {1} father. ||| Emparejas una madre {0} con un padre {1}. ||| 你让{0}母亲和{1}父亲配对。
+Their 4 chicks: {0}! ||| Sus 4 polluelos: ¡{0}! ||| 它们的 4 只雏鸟：{0}！
+mixed ||| mixta ||| 混合
+A: pair them ||| A: emparejar ||| A：配对
+TIP: cross two MIXED birds. Blending says every chick is in-between; separate copies (Mendel) can bring back the hidden look. ||| CONSEJO: cruza dos aves MIXTAS. La mezcla dice que todos los polluelos son intermedios; las copias separadas (Mendel) pueden hacer reaparecer el aspecto oculto. ||| 提示：让两只混合型的鸟杂交。混合说每只雏鸟都是中间色；分离的拷贝（孟德尔）能让隐藏的样子重新出现。
+
+# --- repeat.js (the notes themselves are translated in the code)
+SONG ||| CANTO ||| 歌
+singing ||| cantando ||| 唱歌
+PHRASES ||| FRASES ||| 乐句
+It sings ||| Canta ||| 它唱
+DRUM ||| TAMBOR ||| 鼓
+drumming ||| tamborileando ||| 打鼓
+BEATS ||| GOLPES ||| 拍
+It drums ||| Toca ||| 它敲
+CHAIN ||| CADENA ||| 链
+building a chain ||| armando una cadena ||| 搭一条链
+MONOMERS ||| MONÓMEROS ||| 单体
+It links ||| Enlaza ||| 它连接
+DIGITS ||| DÍGITOS ||| 数字
+writing digits ||| escribiendo dígitos ||| 写数字
+It writes ||| Escribe ||| 它写
+REPEAT ||| REPETIR ||| 重复
+chirp ||| pío ||| 啾
+trill ||| trino ||| 颤
+buzz ||| zumbido ||| 嗡
+whistle ||| silbido ||| 哨
+low ||| grave ||| 低
+mid ||| medio ||| 中
+high ||| agudo ||| 高
+rim ||| aro ||| 边
+REPEAT n plays the whole sequence n times in all ||| REPETIR n toca la secuencia entera n veces en total ||| 重复 n 会把整段一共播放 n 次
+REPEAT n plays the last n steps once more (all, if n is bigger) ||| REPETIR n vuelve a tocar los últimos n pasos (todos, si n es mayor) ||| 重复 n 会把最后 n 步再播放一次（n 更大时全部）
+REPEAT n plays the last step n more times ||| REPETIR n toca el último paso n veces más ||| 重复 n 会把最后一步再播放 n 次
+REPEAT n plays step number n once more (the last step, if n is too big) ||| REPETIR n vuelve a tocar el paso número n (el último, si n es demasiado grande) ||| 重复 n 会把第 n 步再播放一次（n 太大时播放最后一步）
+REPEAT n plays step number n once more (nothing, if n is too big) ||| REPETIR n vuelve a tocar el paso número n (nada, si n es demasiado grande) ||| 重复 n 会把第 n 步再播放一次（n 太大时什么都不放）
+{0} then R{1} ||| {0} luego R{1} ||| {0} 然后 R{1}
+It sings {0} phrases and then REPEAT {1}: {2}. ||| Canta {0} frases y luego REPETIR {1}: {2}. ||| 它唱了 {0} 个乐句，然后重复 {1}：{2}。
+It sings 1 phrase and then REPEAT {0}: {1}. ||| Canta 1 frase y luego REPETIR {0}: {1}. ||| 它唱了 1 个乐句，然后重复 {0}：{1}。
+It drums {0} beats and then REPEAT {1}: {2}. ||| Toca {0} golpes y luego REPETIR {1}: {2}. ||| 它敲了 {0} 拍，然后重复 {1}：{2}。
+It drums 1 beat and then REPEAT {0}: {1}. ||| Toca 1 golpe y luego REPETIR {0}: {1}. ||| 它敲了 1 拍，然后重复 {0}：{1}。
+It links {0} monomers and then REPEAT {1}: {2}. ||| Enlaza {0} monómeros y luego REPETIR {1}: {2}. ||| 它连接了 {0} 个单体，然后重复 {1}：{2}。
+It links 1 monomer and then REPEAT {0}: {1}. ||| Enlaza 1 monómero y luego REPETIR {0}: {1}. ||| 它连接了 1 个单体，然后重复 {0}：{1}。
+It writes {0} digits and then REPEAT {1}: {2}. ||| Escribe {0} dígitos y luego REPETIR {1}: {2}. ||| 它写了 {0} 个数字，然后重复 {1}：{2}。
+It writes 1 digit and then REPEAT {0}: {1}. ||| Escribe 1 dígito y luego REPETIR {0}: {1}. ||| 它写了 1 个数字，然后重复 {0}：{1}。
+You teach it {0} phrases and press REPEAT {1}: {2}! ||| Le enseñas {0} frases y pulsas REPETIR {1}: ¡{2}! ||| 你教它 {0} 个乐句，按下重复 {1}：{2}！
+You teach it 1 phrase and press REPEAT {0}: {1}! ||| Le enseñas 1 frase y pulsas REPETIR {0}: ¡{1}! ||| 你教它 1 个乐句，按下重复 {0}：{1}！
+You teach it {0} beats and press REPEAT {1}: {2}! ||| Le enseñas {0} golpes y pulsas REPETIR {1}: ¡{2}! ||| 你教它 {0} 拍，按下重复 {1}：{2}！
+You teach it 1 beat and press REPEAT {0}: {1}! ||| Le enseñas 1 golpe y pulsas REPETIR {0}: ¡{1}! ||| 你教它 1 拍，按下重复 {0}：{1}！
+You teach it {0} monomers and press REPEAT {1}: {2}! ||| Le enseñas {0} monómeros y pulsas REPETIR {1}: ¡{2}! ||| 你教它 {0} 个单体，按下重复 {1}：{2}！
+You teach it 1 monomer and press REPEAT {0}: {1}! ||| Le enseñas 1 monómero y pulsas REPETIR {0}: ¡{1}! ||| 你教它 1 个单体，按下重复 {0}：{1}！
+You teach it {0} digits and press REPEAT {1}: {2}! ||| Le enseñas {0} dígitos y pulsas REPETIR {1}: ¡{2}! ||| 你教它 {0} 个数字，按下重复 {1}：{2}！
+You teach it 1 digit and press REPEAT {0}: {1}! ||| Le enseñas 1 dígito y pulsas REPETIR {0}: ¡{1}! ||| 你教它 1 个数字，按下重复 {0}：{1}！
+TIP: try REPEAT with n SMALLER than the length, then BIGGER. Ideas that agree on one kind of case often split on the other. ||| CONSEJO: prueba REPETIR con n MENOR que la longitud, y luego MAYOR. Las ideas que coinciden en un tipo de caso suelen separarse en el otro. ||| 提示：先试 n 比长度小的重复，再试 n 更大的。在一类情况下一致的想法，常在另一类情况下分歧。
+ROPE ||| BEJUCO ||| 绳子
+SHORT ||| CORTO ||| 短
+rope short ||| bejuco corto ||| 绳子短
+LONG ||| LARGO ||| 长
+rope long ||| bejuco largo ||| 绳子长
+ROPE LONG ||| BEJUCO LARGO ||| 绳子长
+rope ||| bejuco ||| 绳子
+LOAD ||| PESO ||| 负重
+LIGHT ||| LIGERO ||| 轻
+load light ||| peso ligero ||| 负重轻
+HEAVY ||| PESADO ||| 重
+load heavy ||| peso pesado ||| 负重重
+LOAD HEAVY ||| PESO PESADO ||| 负重重
+load ||| peso ||| 负重
+PUSH ||| EMPUJE ||| 推力
+SMALL ||| PEQUEÑO ||| 小
+push small ||| empuje pequeño ||| 推力小
+BIG ||| GRANDE ||| 大
+push big ||| empuje grande ||| 推力大
+PUSH BIG ||| EMPUJE GRANDE ||| 推力大
+push ||| empuje ||| 推力
+WATER ||| AGUA ||| 水
+COLD ||| FRÍA ||| 冷
+water cold ||| agua fría ||| 水冷
+HOT ||| CALIENTE ||| 热
+water hot ||| agua caliente ||| 水热
+WATER HOT ||| AGUA CALIENTE ||| 水热
+water ||| agua ||| 水
+PEBBLE ||| PASTILLA ||| 药片
+WHOLE ||| ENTERA ||| 整颗
+pebble whole ||| pastilla entera ||| 药片整颗
+POWDER ||| EN POLVO ||| 粉末
+pebble powder ||| pastilla en polvo ||| 药片粉末
+PEBBLE POWDER ||| PASTILLA EN POLVO ||| 药片粉末
+pebble ||| pastilla ||| 药片
+STIRRED ||| REMOVIDO ||| 搅拌
+NO ||| NO ||| 否
+stirred no ||| removido no ||| 无搅拌
+YES ||| SÍ ||| 是
+stirred yes ||| removido sí ||| 有搅拌
+STIRRED YES ||| REMOVIDO SÍ ||| 有搅拌
+stirred ||| removido ||| 搅拌
+FLASK ||| MATRAZ ||| 烧瓶
+CLEAR ||| TRANSPARENTE ||| 透明
+flask clear ||| matraz transparente ||| 烧瓶透明
+BLUE ||| AZUL ||| 蓝
+flask blue ||| matraz azul ||| 烧瓶蓝
+FLASK BLUE ||| MATRAZ AZUL ||| 烧瓶蓝
+flask ||| matraz ||| 烧瓶
+NEST ||| NIDO ||| 巢
+COOL ||| FRESCO ||| 凉
+nest cool ||| nido fresco ||| 巢凉
+WARM ||| CÁLIDO ||| 暖
+nest warm ||| nido cálido ||| 巢暖
+NEST WARM ||| NIDO CÁLIDO ||| 巢暖
+nest ||| nido ||| 巢
+FOOD ||| COMIDA ||| 食物
+USUAL ||| NORMAL ||| 平常
+food usual ||| comida normal ||| 食物平常
+EXTRA ||| EXTRA ||| 加量
+food extra ||| comida extra ||| 食物加量
+FOOD EXTRA ||| COMIDA EXTRA ||| 食物加量
+food ||| comida ||| 食物
+DAYS ||| DÍA ||| 白天
+days short ||| día corto ||| 白天短
+days long ||| día largo ||| 白天长
+DAYS LONG ||| DÍA LARGO ||| 白天长
+days ||| día ||| 白天
+SONG ||| CANTO ||| 歌声
+song no ||| canto no ||| 无歌声
+song yes ||| canto sí ||| 有歌声
+SONG YES ||| CANTO SÍ ||| 有歌声
+song ||| canto ||| 歌声
+RED CARD ||| CARTA ROJA ||| 红牌
+red card no ||| carta roja no ||| 无红牌
+red card yes ||| carta roja sí ||| 有红牌
+RED CARD YES ||| CARTA ROJA SÍ ||| 有红牌
+red card ||| carta roja ||| 红牌
+BLUE CARD ||| CARTA AZUL ||| 蓝牌
+blue card no ||| carta azul no ||| 无蓝牌
+blue card yes ||| carta azul sí ||| 有蓝牌
+BLUE CARD YES ||| CARTA AZUL SÍ ||| 有蓝牌
+blue card ||| carta azul ||| 蓝牌
+GREEN CARD ||| CARTA VERDE ||| 绿牌
+green card no ||| carta verde no ||| 无绿牌
+green card yes ||| carta verde sí ||| 有绿牌
+GREEN CARD YES ||| CARTA VERDE SÍ ||| 有绿牌
+green card ||| carta verde ||| 绿牌

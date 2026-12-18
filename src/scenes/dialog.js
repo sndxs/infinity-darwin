@@ -86,7 +86,7 @@ export class DialogScene {
     page.forEach((line, k) => {
       const vis = line.slice(0, Math.max(0, rem));
       const { size, lineH, y } = this.look;
-      if (mark) ui.textMarked(vis, 8, y + k * lineH, { size }); else ui.text(vis, 8, y + k * lineH, { size });
+      if (mark) ui.textMarked(vis, 8, y + k * lineH, { size, raw: true }); else ui.text(vis, 8, y + k * lineH, { size, raw: true });
       rem -= line.length;
     });
     if (this.chars >= page.join('').length && (getPrefs().calm || Math.floor(this.t * 3) % 2 === 0)) {

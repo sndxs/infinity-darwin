@@ -1,0 +1,429 @@
+# Stage 2a: the encounter (scenes/encounter.js) and what surrounds it:
+# the clock, remnants, the end-of-day debrief and goals.
+# English ||| Spanish ||| Chinese
+
+# --- menu and status
+OBSERVE ||| OBSERVAR ||| 观察
+TEST ||| PROBAR ||| 测试
+SAMPLE ||| MUESTRA ||| 采样
+HYPOTHESIS ||| HIPÓTESIS ||| 假设
+LEAVE ||| IRSE ||| 离开
+IDEA ||| IDEA ||| 想法
+REVIEW ||| REVISIÓN ||| 评审
+PATIENCE ||| PACIENCIA ||| 耐心
+DAYLIGHT ||| LUZ DEL DÍA ||| 日光
+What will ||| ¿Qué vas ||| 你要
+you do? ||| a hacer? ||| 做什么？
+B: back ||| B: volver ||| B：返回
+A: adjust ||| A: ajustar ||| A：调整
+A: offer ||| A: ofrecer ||| A：提供
+A: try it ||| A: probar ||| A：试试
+A: shine ||| A: iluminar ||| A：照射
+costs 1 patience ||| cuesta 1 de paciencia ||| 消耗 1 点耐心
+rival: {0} ||| rival: {0} ||| 对手：{0}
+Take it to a FIELD STATION ||| Llévala a una ESTACIÓN DE CAMPO ||| 带去野外站
+Add individuals: bigger n ||| Suma individuos: n mayor ||| 增加个体：扩大 n
+OBSERVE: 3+ notes first ||| OBSERVAR: primero 3+ notas ||| 观察：先记 3 条以上
+HYPOTHESIS: pick one that fits ALL notes ||| HIPÓTESIS: elige una que encaje con TODAS las notas ||| 假设：选一个符合全部记录的
+TEST where rivals disagree ||| PRUEBA donde las rivales discrepan ||| 在对手想法分歧处测试
+TEST another individual ||| PRUEBA otro individuo ||| 测试另一个个体
+TEST: more confirmations ||| PRUEBA: más confirmaciones ||| 测试：更多确认
+SICK{0} ||| ENFERMO{0} ||| 生病{0}
+SICK ||| ENFERMO ||| 生病
+DECOY ||| SEÑUELO ||| 诱饵
+{0} NOTES ||| NOTAS: {0} ||| {0}记录
+{0} NOTES ({1}){2} ||| NOTAS: {0} ({1}){2} ||| {0}记录（{1}）{2}
+{0} NOTES ({1}) ||| NOTAS: {0} ({1}) ||| {0}记录（{1}）
+NOTES ({0}) · {1} CASES{2} ||| NOTAS ({0}) · {1} CASOS{2} ||| 记录（{0}）· {1} 个情况{2}
+NOTES ({0}) · {1} CASES ||| NOTAS ({0}) · {1} CASOS ||| 记录（{0}）· {1} 个情况
+{0} obs ||| {0} obs ||| {0} 条观察
+{0} notes ||| {0} notas ||| {0} 条记录
+n={0} PAPER · n={1} READY! ||| ARTÍCULO n={0} · ¡n={1} LISTO! ||| n={0} 论文 · n={1} 就绪！
+n={0} PAPER · next n={1}: {2}/{3} ||| ARTÍCULO n={0} · próximo n={1}: {2}/{3} ||| n={0} 论文 · 下一个 n={1}：{2}/{3}
+ESTABLISHED · n={0} ||| ESTABLECIDA · n={0} ||| 已确立 · n={0}
+READY FOR PEER REVIEW ||| LISTA PARA REVISIÓN POR PARES ||| 可以同行评审
+HYP  evid {0}/{1}  inds {2}/{3}{4} ||| HIP  evid {0}/{1}  inds {2}/{3}{4} ||| 假设 证据 {0}/{1} 个体 {2}/{3}{4}
+HYP  evid {0}/{1}  inds {2}/{3} ||| HIP  evid {0}/{1}  inds {2}/{3} ||| 假设 证据 {0}/{1} 个体 {2}/{3}
+NO HYPOTHESIS YET ||| AÚN SIN HIPÓTESIS ||| 还没有假设
+Collect data, then pick one under HYPOTHESIS. ||| Reúne datos y luego elige una en HIPÓTESIS. ||| 先收集数据，再到「假设」里选一个。
+PICK A HYPOTHESIS   A: propose  B: back  START: hint ||| ELIGE UNA HIPÓTESIS  A: proponer  B: volver  START: pista ||| 选择假设  A：提出  B：返回  START：提示
+fits {0}/{1} ||| encaja {0}/{1} ||| 符合 {0}/{1}
+<>: table ||| <>: tabla ||| <>：表格
+{0}  SPLIT {1}  ·  CHALLENGE {2} ||| {0}  DIVISIÓN {1}  ·  RETO {2} ||| {0}  分化 {1}  ·  挑战 {2}
+{0} size{1} shade{2} marks{3} ||| {0} tam{1} tono{2} marcas{3} ||| {0} 体型{1} 色调{2} 斑纹{3}
+BIOLOGY ||| BIOLOGÍA ||| 生物
+CHEMISTRY ||| QUÍMICA ||| 化学
+PHYSICS ||| FÍSICA ||| 物理
+MATH ||| MATEMÁTICAS ||| 数学
+Biology ||| Biología ||| 生物
+Chemistry ||| Química ||| 化学
+Physics ||| Física ||| 物理
+Math ||| Matemáticas ||| 数学
+BAIT  x{0} ||| CEBO  x{0} ||| 诱饵  x{0}
+LENS  x{0} ||| LUPA  x{0} ||| 放大镜  x{0}
+SUPER BAIT x{0} ||| SUPERCEBO x{0} ||| 超级诱饵 x{0}
+EXAMINE ||| EXAMINAR ||| 检查
+TREAT ||| TRATAR ||| 治疗
+READ ITS CODE ||| LEER SU CÓDIGO ||| 读它的代码
+SCRIPT ||| SCRIPT ||| 脚本
+patience {0} ||| paciencia {0} ||| 耐心 {0}
+PREDICT FIRST ||| PRIMERO PREDICE ||| 先预测
+EXPLAIN IT TO YOURSELF ||| EXPLÍCATELO ||| 向自己解释
+REFUTED ||| REFUTADA ||| 被推翻
+SURPRISE! ||| ¡SORPRESA! ||| 意外！
+Design your test. {0} ||| Diseña tu prueba. {0} ||| 设计你的测试。{0}
+Design your test. ||| Diseña tu prueba. ||| 设计你的测试。
+
+# --- meeting it
+A wild {0}! ||| ¡Un {0} salvaje! ||| 一只野生的{0}！
+{0} wild {1}, each a little different! ||| ¡{0} {1} salvajes, cada uno un poco distinto! ||| {0} 只野生{1}，每只都有点不同！
+Your lure worked: a {0}! ||| ¡Tu señuelo funcionó: un {0}! ||| 你的诱饵起作用了：一只{0}！
+It is {0}... ||| Está {0}... ||| 它正在{0}……
+{0} volunteers from {1} sit down at the table. {2}... ||| {0} personas voluntarias de {1} se sientan a la mesa. {2}... ||| 来自{1}的 {0} 名志愿者在桌边坐下。{2}……
+A volunteer from {0} sits down at the table. {1}... ||| Una persona voluntaria de {0} se sienta a la mesa. {1}... ||| 一名来自{0}的志愿者在桌边坐下。{1}……
+You kneel by a wild {0} and tie a small tag on it (#{1}). ||| Te arrodillas junto a un {0} silvestre y le atas una pequeña etiqueta (#{1}). ||| 你跪在一株野生{0}旁，给它系上小标签（#{1}）。
+The same {0} you tagged here before (plant #{1}). Same individual: it does not grow your sample. ||| El mismo {0} que etiquetaste aquí antes (planta #{1}). Mismo individuo: no agranda tu muestra. ||| 这是你之前在这里标记过的那株{0}（植株 #{1}）。同一个体不会扩大你的样本。
+Each plant is one individual and always grows in the same spot: study different plants to build a sample. ||| Cada planta es un individuo y siempre crece en el mismo sitio: estudia plantas distintas para reunir una muestra. ||| 每株植物是一个个体，总长在同一个地方：研究不同的植株才能组成样本。
+SPLIT {0}: on the way out from the first town this family split {0} times. Groups that spread into new land stop meeting the ones at home and change in their own way, so the farther you go, the more its species differ from their relatives at home. ||| DIVISIÓN {0}: desde el primer pueblo hasta aquí, esta familia se dividió {0} veces. Los grupos que se extienden a tierras nuevas dejan de encontrarse con los de casa y cambian a su manera; por eso, cuanto más lejos vas, más se diferencian sus especies de sus parientes de casa. ||| 分化 {0}：从第一个城镇到这里，这个家族分化了 {0} 次。迁入新土地的群体不再与家乡的同类相遇，各自演变；所以你走得越远，它的物种与家乡亲戚的差别就越大。
+SPLIT {0}: on the way out from the first town this family split {0} time. Groups that spread into new land stop meeting the ones at home and change in their own way, so the farther you go, the more its species differ from their relatives at home. ||| DIVISIÓN {0}: desde el primer pueblo hasta aquí, esta familia se dividió {0} vez. Los grupos que se extienden a tierras nuevas dejan de encontrarse con los de casa y cambian a su manera; por eso, cuanto más lejos vas, más se diferencian sus especies de sus parientes de casa. ||| 分化 {0}：从第一个城镇到这里，这个家族分化了 {0} 次。迁入新土地的群体不再与家乡的同类相遇，各自演变；所以你走得越远，它的物种与家乡亲戚的差别就越大。
+In this species {0} individuals carry a genetic VARIANT and do not follow the species' rule. One odd case proves little here: look at the proportions, and SAMPLE their DNA to tell variants from typical ones. ||| En esta especie, {0} individuos llevan una VARIANTE genética y no siguen la regla de la especie. Un caso raro aquí demuestra poco: fíjate en las proporciones y toma MUESTRAS de ADN para distinguir las variantes de los típicos. ||| 这个物种中有{0}个体携带遗传变异，不遵循物种的规律。一个反常的例子在这里说明不了什么：看比例，并采集 DNA 样本来区分变异个体和典型个体。
+a few ||| unos pocos ||| 少数
+some ||| algunos ||| 一些
+many ||| muchos ||| 许多
+(A DNA sample of an individual shows whether it carries the variant. Its notes are then set apart, and a typical individual that breaks your idea refutes it for good.) ||| (Una muestra de ADN de un individuo muestra si lleva la variante. Entonces sus notas se apartan, y un individuo típico que contradice tu idea la refuta del todo.) ||| （一个个体的 DNA 样本能显示它是否携带变异。之后它的记录会被单独放开，而一个违背你想法的典型个体就能彻底推翻它。）
+Field note: the {0} is {1}. ||| Nota de campo: el {0} está {1}. ||| 野外笔记：{0}{1}。
+active by day ||| activo de día ||| 白天活动
+active at night ||| activo de noche ||| 夜间活动
+active at dawn and dusk ||| activo al amanecer y al anochecer ||| 在黎明和黄昏活动
+a MIGRANT that leaves in the lean season (winter, or the dry season in warm lands) ||| un MIGRANTE que se va en la época de escasez (el invierno, o la estación seca en tierras cálidas) ||| 一种候鸟式的迁徙者，在食物匮乏的季节离开（冬季，或温暖地区的旱季）
+active by day, and a MIGRANT that leaves in the lean season (winter, or the dry season in warm lands) ||| activo de día, y es un MIGRANTE que se va en la época de escasez (el invierno, o la estación seca en tierras cálidas) ||| 白天活动，而且是迁徙者，会在食物匮乏的季节离开（冬季，或温暖地区的旱季）
+active at night, and a MIGRANT that leaves in the lean season (winter, or the dry season in warm lands) ||| activo de noche, y es un MIGRANTE que se va en la época de escasez (el invierno, o la estación seca en tierras cálidas) ||| 夜间活动，而且是迁徙者，会在食物匮乏的季节离开（冬季，或温暖地区的旱季）
+active at dawn and dusk, and a MIGRANT that leaves in the lean season (winter, or the dry season in warm lands) ||| activo al amanecer y al anochecer, y es un MIGRANTE que se va en la época de escasez (el invierno, o la estación seca en tierras cálidas) ||| 在黎明和黄昏活动，而且是迁徙者，会在食物匮乏的季节离开（冬季，或温暖地区的旱季）
+Your technology keeps it calm: patience +{0}. ||| Tu tecnología lo mantiene en calma: paciencia +{0}. ||| 你的技术让它保持平静：耐心 +{0}。
+You feel ill, and it notices: patience -{0}. ||| Te sientes mal y lo nota: paciencia -{0}. ||| 你身体不适，它察觉到了：耐心 -{0}。
+It looks sick. Use BAG > EXAMINE to find out what it has, then TREAT it. ||| Parece enfermo. Usa BOLSA > EXAMINAR para saber qué tiene y luego TRÁTALO. ||| 它看起来病了。用「背包 > 检查」查明病因，然后治疗它。
+One of them looks sick. Use BAG > EXAMINE to find out what it has, then TREAT it. ||| Uno parece enfermo. Usa BOLSA > EXAMINAR para saber qué tiene y luego TRÁTALO. ||| 其中一只看起来病了。用「背包 > 检查」查明病因，然后治疗它。
+{0} of them look sick. Use BAG > EXAMINE to find out what it has, then TREAT it. ||| {0} parecen enfermos. Usa BOLSA > EXAMINAR para saber qué tienen y luego TRÁTALOS. ||| 其中 {0} 只看起来病了。用「背包 > 检查」查明病因，然后治疗。
+Your sensors: here in the {0} live {1} (mostly {2}). ||| Tus sensores: aquí, en {0}, viven {1} (sobre todo {2}). ||| 你的传感器：这片{0}里生活着{1}（大多是{2}）。
+REMEMBER? Last time you were sure, but a reviewer found this case: {0}. What did the {1} do? (Think first, then press A.) ||| ¿RECUERDAS? La última vez estabas seguro, pero un revisor encontró este caso: {0}. ¿Qué hizo el {1}? (Piénsalo y luego pulsa A.) ||| 还记得吗？上次你很确定，但一位评审找到了这个情况：{0}。{1}当时怎么做的？（先想一想，再按 A。）
+It was: {0}. Your old idea said: {1}. A case that surprised you is worth remembering. ||| Fue: {0}. Tu idea anterior decía: {1}. Vale la pena recordar un caso que te sorprendió. ||| 结果是：{0}。你原来的想法说：{1}。让你意外的情况值得记住。
+And another: ||| Y otro: ||| 还有一个：
+You catch more details: ||| Captas más detalles: ||| 你注意到更多细节：
+Already established: "{0}". ||| Ya establecida: «{0}». ||| 已经确立：“{0}”。
+Your n={0} follow-up paper is ready for {1}. ||| Tu artículo de seguimiento con n={0} está listo para {1}. ||| 你的 n={0} 后续论文可以交给{1}了。
+Every new individual grows your sample ({0}/{1}). ||| Cada individuo nuevo agranda tu muestra ({0}/{1}). ||| 每个新个体都会扩大你的样本（{0}/{1}）。
+Your hypothesis "{0}" is ready: take it to {1}. ||| Tu hipótesis «{0}» está lista: llévala a {1}. ||| 你的假设“{0}”准备好了：把它带到{1}。
+Your working hypothesis: "{0}". Test it! ||| Tu hipótesis de trabajo: «{0}». ¡Ponla a prueba! ||| 你的工作假设：“{0}”。去测试它！
+{0} ({1}, n={2}) claims: "{3}". Does it hold? ||| {0} ({1}, n={2}) afirma: «{3}». ¿Se cumple? ||| {0}（{1}，n={2}）声称：“{3}”。成立吗？
+Does it hold? ||| ¿Se cumple? ||| 成立吗？
+Their conclusion does not hold. ||| Su conclusión no se sostiene. ||| 他们的结论不成立。
+told by {0} ||| según {0} ||| {0}说的
+{0} of {1} told you: "{2}". Local knowledge: does it hold here? ||| {0}, de {1}, te dijo: «{2}». Saber local: ¿se cumple aquí? ||| {1}的{0}告诉你：“{2}”。当地的知识：在这里成立吗？
+
+# --- the worked example
+WORKED EXAMPLE: how a scientist starts. 1) Two ideas fit what you saw: "{0}" and "{1}". ||| EJEMPLO RESUELTO: así empieza una científica o un científico. 1) Dos ideas encajan con lo que viste: «{0}» y «{1}». ||| 示例：科学家这样开始。1）有两个想法符合你看到的：“{0}”和“{1}”。
+EXAMPLE, YOUR TURN: how a scientist starts. 1) Two ideas fit what you saw: "{0}" and "{1}". ||| EJEMPLO, TE TOCA: así empieza una científica o un científico. 1) Dos ideas encajan con lo que viste: «{0}» y «{1}». ||| 示例，轮到你了：科学家这样开始。1）有两个想法符合你看到的：“{0}”和“{1}”。
+2) Your turn: find a case where these two ideas DISAGREE, and TEST it. Whatever happens, one of them is out. ||| 2) Te toca: busca un caso en el que estas dos ideas DISCREPEN y PRUÉBALO. Pase lo que pase, una queda fuera. ||| 2）轮到你了：找一个这两个想法有分歧的情况，测试它。无论结果如何，总有一个会被淘汰。
+2) They disagree on {0}: the first says {1}, the second says {2}. ||| 2) Discrepan en {0}: la primera dice {1}, la segunda dice {2}. ||| 2）它们在{0}上有分歧：第一个说{1}，第二个说{2}。
+3) So a scientist tests {0}: whatever happens, one idea is out. Choose a hypothesis, then try it. ||| 3) Así que se prueba {0}: pase lo que pase, una idea queda fuera. Elige una hipótesis y luego pruébala. ||| 3）所以科学家会测试{0}：无论结果如何，总有一个想法被淘汰。选一个假设，然后试试。
+Your technology recorded {0} cases that break a wrong idea. ||| Tu tecnología registró {0} casos que descartan una idea equivocada. ||| 你的技术记录了 {0} 个能推翻错误想法的情况。
+Your technology recorded {0} case that breaks a wrong idea. ||| Tu tecnología registró {0} caso que descarta una idea equivocada. ||| 你的技术记录了 {0} 个能推翻错误想法的情况。
+Your first {0} TESTS cost no patience. ||| Tus primeras {0} PRUEBAS no cuestan paciencia. ||| 你的前 {0} 次测试不消耗耐心。
+Your first {0} TEST cost no patience. ||| Tu primera PRUEBA no cuesta paciencia. ||| 你的第一次测试不消耗耐心。
+
+# --- after an encounter
+That one did not make you struggle much. The next puzzles will stretch you more. ||| Este no te costó mucho. Los próximos acertijos te exigirán más. ||| 这个没让你太费劲。接下来的谜题会更有挑战。
+It took {0} encounters of patient work. Your persistence paid off. ||| Hicieron falta {0} encuentros de trabajo paciente. Tu constancia dio fruto. ||| 经过 {0} 次耐心的研究，你的坚持得到了回报。
+Which of your tests could have proved your idea WRONG? (The others could not fail: every idea still standing agreed.) ||| ¿Cuál de tus pruebas podría haber demostrado que tu idea era INCORRECTA? (Las demás no podían fallar: todas las ideas que seguían en pie coincidían.) ||| 你的哪次测试本可能证明你的想法是错的？（其他测试不可能失败：所有剩下的想法都一致。）
+Yes! That test could have failed. ||| ¡Sí! Esa prueba podría haber fallado. ||| 对！那次测试本可能失败。
+Not that one: there, every idea still standing predicted the same result, so it could not fail. ||| Esa no: ahí todas las ideas en pie predecían lo mismo, así que no podía fallar. ||| 不是那次：那里所有剩下的想法预测的结果都一样，所以它不可能失败。
+In "{0}", your idea ("{1}") and the rival "{2}" predicted different things. Only a test like that can tell ideas apart. ||| En «{0}», tu idea («{1}») y la rival «{2}» predecían cosas distintas. Solo una prueba así puede distinguir ideas. ||| 在“{0}”中，你的想法（“{1}”）和对手“{2}”预测的结果不同。只有这样的测试才能区分想法。
+GOOD PROCESS: {0}. {1} ||| BUEN PROCESO: {0}. {1} ||| 好的过程：{0}。{1}
+{0} new cases ||| {0} casos nuevos ||| {0} 个新情况
+1 new case ||| 1 caso nuevo ||| 1 个新情况
+{0} tests changing one thing ||| {0} pruebas cambiando una sola cosa ||| {0} 次只改一个因素的测试
+1 test changing one thing ||| 1 prueba cambiando una sola cosa ||| 1 次只改一个因素的测试
+{0} risky tests ||| {0} pruebas arriesgadas ||| {0} 次冒险测试
+1 risky test ||| 1 prueba arriesgada ||| 1 次冒险测试
+a revised idea ||| una idea revisada ||| 一次修正想法
+You kept going after being wrong: that is how ideas get better. ||| Seguiste después de equivocarte: así mejoran las ideas. ||| 你出错后继续前进：想法就是这样变好的。
+You gave your idea a real chance to fail. That is what makes a test worth it. ||| Le diste a tu idea una oportunidad real de fallar. Eso es lo que hace que una prueba valga la pena. ||| 你给了你的想法真正失败的机会。这才是有价值的测试。
+Careful, varied tests: that is what makes the evidence strong. ||| Pruebas cuidadosas y variadas: eso hace fuerte la evidencia. ||| 仔细而多样的测试：这才让证据有力。
+the FIELD STATION of any town (press M for the map) ||| la ESTACIÓN DE CAMPO de cualquier pueblo (pulsa M para ver el mapa) ||| 任何城镇的野外站（按 M 看地图）
+the FIELD STATION here in {0} ||| la ESTACIÓN DE CAMPO de aquí, en {0} ||| {0}这里的野外站
+the FIELD STATION in {0}, about {1} steps {2} ||| la ESTACIÓN DE CAMPO de {0}, a unos {1} pasos al {2} ||| {0}的野外站，往{2}约 {1} 步
+north ||| norte ||| 北
+south ||| sur ||| 南
+east ||| este ||| 东
+west ||| oeste ||| 西
+northeast ||| noreste ||| 东北
+northwest ||| noroeste ||| 西北
+southeast ||| sureste ||| 东南
+southwest ||| suroeste ||| 西南
+
+# --- evidence
+CONTRAST: "{0}" and "{1}" differ ONLY in {2}, and the result changed. So {3} matters here. Does your idea say why? ||| CONTRASTE: «{0}» y «{1}» solo difieren en {2}, y el resultado cambió. Así que {3} importa aquí. ¿Tu idea explica por qué? ||| 对比：“{0}”和“{1}”只在{2}上不同，而结果变了。所以{3}在这里起作用。你的想法能解释原因吗？
+Sample size n={0} reached! A follow-up paper is ready for a FIELD STATION. ||| ¡Tamaño de muestra n={0} alcanzado! Hay un artículo de seguimiento listo para una ESTACIÓN DE CAMPO. ||| 样本量达到 n={0}！一篇后续论文可以交给野外站了。
+New individual added: n={0}. (n={1} paper ready; next milestone n={2}.) ||| Individuo nuevo añadido: n={0}. (Artículo n={1} listo; próxima meta n={2}.) ||| 新增个体：n={0}。（n={1} 论文就绪；下一个目标 n={2}。）
+New individual added: n={0}. (n={1} paper ready.) ||| Individuo nuevo añadido: n={0}. (Artículo n={1} listo.) ||| 新增个体：n={0}。（n={1} 论文就绪。）
+New individual added to your sample: {0}/{1}. ||| Individuo nuevo añadido a tu muestra: {0}/{1}. ||| 样本新增一个个体：{0}/{1}。
+This individual carries the variant (you have its DNA), so this note is set apart from your evidence. ||| Este individuo lleva la variante (tienes su ADN), así que esta nota se aparta de tu evidencia. ||| 这个个体携带变异（你有它的 DNA），所以这条记录不计入你的证据。
+Same result as before: you already tried exactly this with this {0}. A repeat on the same individual is not new evidence: try another case, or another individual. ||| El mismo resultado de antes: ya probaste exactamente esto con este {0}. Repetir con el mismo individuo no es evidencia nueva: prueba otro caso u otro individuo. ||| 和之前结果一样：你已经对这只{0}做过完全相同的测试。对同一个体重复不是新证据：试试别的情况或别的个体。
+Hypothesis ready for review: {0} {1} ||| Hipótesis lista para revisión: {0} {1} ||| 假设可送评审：{0} {1}
+Prediction confirmed! That makes {0} confirmations from {1} individuals. ||| ¡Predicción confirmada! Ya son {0} confirmaciones de {1} individuos. ||| 预测被证实！已有来自 {1} 个个体的 {0} 次确认。
+That is enough evidence! Take your hypothesis to {0} for peer review. ||| ¡Ya hay evidencia suficiente! Lleva tu hipótesis a {0} para la revisión por pares. ||| 证据足够了！把你的假设带到{0}接受同行评审。
+As predicted. ||| Como se predijo. ||| 正如预测。
+Just as you predicted. ||| Tal como predijiste. ||| 和你预测的一样。
+{0} more ||| {0} más ||| 还要 {0} 次
+another individual ||| otro individuo ||| 另一个个体
+a RISKY test ||| una prueba ARRIESGADA ||| 一次冒险测试
+Prediction confirmed! ||| ¡Predicción confirmada! ||| 预测被证实！
+Evidence {0}/{1}, individuals {2}/{3}. ||| Evidencia {0}/{1}, individuos {2}/{3}. ||| 证据 {0}/{1}，个体 {2}/{3}。
+Still needed: {0}. ||| Aún falta: {0}. ||| 还需要：{0}。
+Prediction confirmed! Evidence {0}/{1}, individuals {2}/{3}. Still needed: {4}. ||| ¡Predicción confirmada! Evidencia {0}/{1}, individuos {2}/{3}. Aún falta: {4}. ||| 预测被证实！证据 {0}/{1}，个体 {2}/{3}。还需要：{4}。
+{0} and {1} ||| {0} y {1} ||| {0}和{1}
+{0} and {1} and {2} ||| {0}, {1} y {2} ||| {0}、{1}和{2}
+Confirmed again, but still no RISKY test: one where your rival ideas predict something different. ||| Confirmada otra vez, pero aún sin prueba ARRIESGADA: una en la que tus ideas rivales predigan algo distinto. ||| 又被确认了，但还没有冒险测试：即对手想法预测结果不同的测试。
+Prediction confirmed ({0} so far)... but every test was one where your rival ideas predict the SAME thing. ||| Predicción confirmada ({0} hasta ahora)... pero en todas las pruebas tus ideas rivales predecían LO MISMO. ||| 预测被证实（目前 {0} 次）……但每次测试中你的对手想法预测的都一样。
+That cannot tell them apart. Test a case where your hypothesis predicts something DIFFERENT from the other ideas in the HYPOTHESIS list. ||| Eso no permite distinguirlas. Prueba un caso en el que tu hipótesis prediga algo DISTINTO de las otras ideas de la lista de HIPÓTESIS. ||| 这样无法区分它们。测试一个你的假设与「假设」列表中其他想法预测不同的情况。
+Your hypothesis predicted "{0}", but it did otherwise. ||| Tu hipótesis predecía «{0}», pero hizo otra cosa. ||| 你的假设预测“{0}”，但它的表现不同。
+You already saw this {0} do exactly this. A repeat on the same individual is not new evidence. ||| Ya viste a este {0} hacer exactamente esto. Repetir con el mismo individuo no es evidencia nueva. ||| 你已经看过这只{0}做完全一样的事。对同一个体重复不是新证据。
+This individual already went against your idea. If it is a variant it will do so every time, so it still counts as ONE possible variant. Test other individuals. ||| Este individuo ya contradijo tu idea. Si es una variante lo hará siempre, así que sigue contando como UNA posible variante. Prueba con otros individuos. ||| 这个个体已经违背过你的想法。如果它是变异个体，每次都会如此，所以仍只算一个可能的变异。测试其他个体吧。
+Its DNA shows this individual is TYPICAL, not a variant: the miss counts in full. ||| Su ADN muestra que este individuo es TÍPICO, no una variante: el fallo cuenta del todo. ||| 它的 DNA 显示这是典型个体，不是变异：这次不符完全算数。
+In this lineage {0} individuals are variants, so one contrary individual is not a refutation. Individuals that fit so far: {1} of {2}. A DNA sample would tell whether this one is a variant. ||| En este linaje, {0} individuos son variantes, así que un individuo en contra no es una refutación. Individuos que encajan hasta ahora: {1} de {2}. Una muestra de ADN diría si este es una variante. ||| 这个谱系中有{0}个体是变异个体，所以一个相反的个体不算推翻。目前符合的个体：{2} 个中有 {1} 个。DNA 样本能判断这个是不是变异。
+{0} of {1} individuals went against it: more than the variants can explain. ||| {0} de {1} individuos la contradijeron: más de lo que las variantes pueden explicar. ||| {1} 个个体中有 {0} 个违背它：变异无法解释这么多。
+Refuted: "{0}" ||| Refutada: «{0}» ||| 被推翻：“{0}”
+Your hypothesis predicted "{0}", but that is not what happened! ||| Tu hipótesis predecía «{0}», ¡pero no es lo que pasó! ||| 你的假设预测“{0}”，但结果不是这样！
+REFUTED: "{0}". A refutation is still knowledge. ||| REFUTADA: «{0}». Una refutación también es conocimiento. ||| 被推翻：“{0}”。推翻也是知识。
+A refutation is still knowledge. ||| Una refutación también es conocimiento. ||| 推翻也是知识。
+NEXT STEP: pick an idea that also fits this new case (check your notes), then test where it differs from the one that just failed. ||| SIGUIENTE PASO: elige una idea que también encaje con este caso nuevo (revisa tus notas) y pruébala donde difiera de la que acaba de fallar. ||| 下一步：选一个也符合这个新情况的想法（看看你的记录），然后在它与刚失败的想法不同的地方测试。
+SURPRISE! You expected "{0}". A broken expectation is the moment to learn something. ||| ¡SORPRESA! Esperabas «{0}». Una expectativa rota es el momento de aprender algo. ||| 意外！你预期的是“{0}”。预期落空正是学习的时机。
+You expected "{0}". ||| Esperabas «{0}». ||| 你预期的是“{0}”。
+A broken expectation is the moment to learn something. ||| Una expectativa rota es el momento de aprender algo. ||| 预期落空正是学习的时机。
+Careful: you predicted "{0}", but your own idea says "{1}" here. Work out what your idea predicts before testing it. ||| Cuidado: predijiste «{0}», pero tu propia idea dice «{1}» aquí. Averigua qué predice tu idea antes de probarla. ||| 注意：你预测的是“{0}”，但你自己的想法在这里说“{1}”。测试之前先弄清你的想法预测什么。
+THINK: since your last test you changed {0} at once, and the result changed. Can you tell for sure WHICH change did it? Change one thing at a time and the answer is clear. ||| PIENSA: desde tu última prueba cambiaste {0} a la vez, y el resultado cambió. ¿Puedes saber con seguridad QUÉ cambio lo causó? Cambia una cosa cada vez y la respuesta será clara. ||| 想一想：自上次测试以来，你同时改变了{0}，结果也变了。你能确定是哪个改变造成的吗？一次只改一个因素，答案就清楚了。
+{0} things ||| {0} cosas ||| {0} 个因素
+Before you look: what does YOUR idea predict? "{0}" ||| Antes de mirar: ¿qué predice TU idea? «{0}» ||| 看之前：你的想法预测什么？“{0}”
+
+# --- hints
+HINT: only one idea still fits all your notes. Now test it where the crossed-out ideas would have said something else, on new individuals. ||| PISTA: solo una idea encaja todavía con todas tus notas. Ahora pruébala, con individuos nuevos, donde las ideas tachadas habrían dicho otra cosa. ||| 提示：只有一个想法仍符合你所有的记录。现在在被划掉的想法会给出不同结果的地方，用新个体测试它。
+HINT: no idea on this list fits every note. Are some notes from VARIANTS? A DNA sample tells. ||| PISTA: ninguna idea de la lista encaja con todas las notas. ¿Algunas notas son de VARIANTES? Una muestra de ADN lo dice. ||| 提示：列表中没有想法符合全部记录。有些记录来自变异个体吗？DNA 样本能告诉你。
+HINT: {0} ideas still fit all your notes. Which test would make them DISAGREE? (START again for more help.) ||| PISTA: {0} ideas encajan todavía con todas tus notas. ¿Qué prueba las haría DISCREPAR? (START otra vez para más ayuda.) ||| 提示：仍有 {0} 个想法符合你所有的记录。哪种测试会让它们产生分歧？（再按 START 获得更多帮助。）
+HINT: compare these two. "{0}" and "{1}". Think of a case where one says one thing and the other says another. (START again for more help.) ||| PISTA: compara estas dos. «{0}» y «{1}». Piensa en un caso en que una diga una cosa y la otra, otra. (START otra vez para más ayuda.) ||| 提示：比较这两个：“{0}”和“{1}”。想一个它们说法不同的情况。（再按 START 获得更多帮助。）
+HINT: these ideas agree on every case: either one will do. ||| PISTA: estas ideas coinciden en todos los casos: cualquiera sirve. ||| 提示：这些想法在所有情况下都一致：选哪个都行。
+HINT: try {0}. The first idea says {1}, the second says {2}. Whatever happens, one of them falls. ||| PISTA: prueba {0}. La primera idea dice {1}, la segunda dice {2}. Pase lo que pase, una cae. ||| 提示：试试{0}。第一个想法说{1}，第二个说{2}。无论结果如何，总有一个会被淘汰。
+
+# --- patience runs out
+You have handled this plant enough for one visit: any more and you would damage it. You can still choose a HYPOTHESIS, or LEAVE. ||| Ya manipulaste bastante esta planta por hoy: más la dañaría. Aún puedes elegir una HIPÓTESIS o IRTE. ||| 这次你已经碰这株植物够多了：再碰会伤到它。你仍可以选择假设，或离开。
+The volunteers have to get home now: thank them for their time. You can still choose a HYPOTHESIS, or LEAVE. ||| Las personas voluntarias tienen que volver a casa: agradéceles su tiempo. Aún puedes elegir una HIPÓTESIS o IRTE. ||| 志愿者们要回家了：感谢他们的时间。你仍可以选择假设，或离开。
+{0} won't sit still any longer. You can still choose a HYPOTHESIS, or LEAVE. ||| {0} ya no se queda quieto. Aún puedes elegir una HIPÓTESIS o IRTE. ||| {0}再也待不住了。你仍可以选择假设，或离开。
+The plant is wilting a little from all the handling... ||| La planta se marchita un poco de tanto manipularla... ||| 植物被碰得有点蔫了……
+The volunteers glance at the clock... ||| Las personas voluntarias miran el reloj... ||| 志愿者们看了看钟……
+{0} is getting restless... ||| {0} se está inquietando... ||| {0}开始不安了……
+The sun is going down! ||| ¡Se está poniendo el sol! ||| 太阳要落山了！
+{0} is losing interest! ||| ¡{0} está perdiendo el interés! ||| {0}快失去兴趣了！
+{0} wanders off. Test your idea next time you meet one. ||| {0} se aleja. Prueba tu idea la próxima vez que encuentres uno. ||| {0}走开了。下次遇到时再测试你的想法吧。
+You quietly step away. ||| Te alejas en silencio. ||| 你悄悄离开了。
+
+# --- observing and sampling
+You watch quietly from behind a bush... ||| Observas en silencio desde detrás de un arbusto... ||| 你躲在灌木丛后静静观察……
+Your technology picked up some shed cells: a free DNA sample! ||| Tu tecnología recogió algunas células sueltas: ¡una muestra de ADN gratis! ||| 你的技术收集到一些脱落的细胞：免费的 DNA 样本！
+You have no DNA swabs left. Supply crates hold them (the radar shows the nearest), MARKETS sell them for 15 cr, and grants send them. ||| No te quedan hisopos de ADN. Los hay en las cajas de suministros (el radar muestra la más cercana), los MERCADOS los venden a 15 cr y las becas los envían. ||| 你没有 DNA 拭子了。补给箱里有（雷达会显示最近的），市场 15 cr 一个，资助也会寄来。
+It has no DNA to swab: it is a program. Its "genome" is its rule, written in code. ||| No tiene ADN que tomar: es un programa. Su «genoma» es su regla, escrita en código. ||| 它没有 DNA 可采：它是一个程序。它的“基因组”就是它的规则，用代码写成。
+A swab of a person's DNA is medical data: it needs its own consent and a clinic, not a field swab. Not today. ||| El ADN de una persona es un dato médico: necesita su propio consentimiento y una clínica, no un hisopo de campo. Hoy no. ||| 一个人的 DNA 属于医疗数据：需要本人专门同意并在诊所采集，不是野外拭子。今天不行。
+Your hands itch too much with that RASH to take a sample. Cure it or wait. ||| Te pican demasiado las manos por ese SARPULLIDO para tomar una muestra. Cúralo o espera. ||| 你手上的皮疹太痒，没法采样。先治好或等一等。
+It is too weak to be sampled. TREAT it first (BAG > TREAT). ||| Está demasiado débil para tomarle una muestra. Primero TRÁTALO (BOLSA > TRATAR). ||| 它太虚弱了，不能采样。先治疗它（背包 > 治疗）。
+You already sampled this one. ||| Ya tomaste una muestra de este. ||| 你已经采过这个的样了。
+Your field kit reads the key gene: this one carries the VARIANT. Its notes are set apart. ||| Tu equipo de campo lee el gen clave: este lleva la VARIANTE. Sus notas se apartan. ||| 你的野外工具读出了关键基因：这个携带变异。它的记录被单独放开。
+Your field kit reads the key gene: this one is TYPICAL. Its notes count in full. ||| Tu equipo de campo lee el gen clave: este es TÍPICO. Sus notas cuentan del todo. ||| 你的野外工具读出了关键基因：这个是典型个体。它的记录完全算数。
+Discovered a genetic variant in {0} ||| Descubriste una variante genética en {0} ||| 在{0}中发现了遗传变异
+DISCOVERY! A genetic variant in {0} explains why some individuals break the rule. ||| ¡DESCUBRIMIENTO! Una variante genética en {0} explica por qué algunos individuos rompen la regla. ||| 发现！{0}中的一个遗传变异解释了为什么有些个体不守规律。
+You also smear a few cells on a glass slide (1 slide). Look at them under a MICROSCOPE at a field station. ||| También extiendes unas células en un portaobjetos (1 portaobjetos). Míralas con un MICROSCOPIO en una estación de campo. ||| 你还把一些细胞涂在载玻片上（1 片）。去野外站用显微镜看看。
+You also smear a few cells on a glass slide ({0} slides). Look at them under a MICROSCOPE at a field station. ||| También extiendes unas células en un portaobjetos ({0} portaobjetos). Míralas con un MICROSCOPIO en una estación de campo. ||| 你还把一些细胞涂在载玻片上（{0} 片）。去野外站用显微镜看看。
+You snip a tiny leaf from the female-flowered {0}. ||| Cortas una hojita del {0} de flores femeninas. ||| 你从开雌花的{0}上剪下一小片叶子。
+You snip a tiny leaf from the male-flowered {0}. ||| Cortas una hojita del {0} de flores masculinas. ||| 你从开雄花的{0}上剪下一小片叶子。
+You gently swab a few cells from the female {0}. ||| Tomas con cuidado unas células de la hembra de {0}. ||| 你轻轻从雌性{0}身上采了一些细胞。
+You gently swab a few cells from the male {0}. ||| Tomas con cuidado unas células del macho de {0}. ||| 你轻轻从雄性{0}身上采了一些细胞。
+Your technology picked up the cells: no swab used! ||| Tu tecnología recogió las células: ¡sin gastar hisopo! ||| 你的技术收集到了细胞：没用拭子！
+DNA sample stored ({0} swabs left). Analyse it at a FIELD STATION. ||| Muestra de ADN guardada (te quedan {0} hisopos). Analízala en una ESTACIÓN DE CAMPO. ||| DNA 样本已保存（剩 {0} 个拭子）。到野外站分析它。
+DNA sample stored ({0} swab left). Analyse it at a FIELD STATION. ||| Muestra de ADN guardada (te queda {0} hisopo). Analízala en una ESTACIÓN DE CAMPO. ||| DNA 样本已保存（剩 {0} 个拭子）。到野外站分析它。
+DNA sample stored (0 swabs left). Analyse it at a FIELD STATION. That was your last swab: crates and MARKETS have more. ||| Muestra de ADN guardada (no te quedan hisopos). Analízala en una ESTACIÓN DE CAMPO. Era tu último hisopo: hay más en las cajas y los MERCADOS. ||| DNA 样本已保存（没有拭子了）。到野外站分析它。这是最后一个拭子：补给箱和市场还有。
+Ouch! It is venomous. {0} ||| ¡Ay! Es venenoso. {0} ||| 哎哟！它有毒。{0}
+Ouch! It stings. {0} ||| ¡Ay! Pica. {0} ||| 哎哟！它会蜇人。{0}
+
+# --- picking a hypothesis
+That is already your working hypothesis. Go test it! ||| Esa ya es tu hipótesis de trabajo. ¡Ve a probarla! ||| 那已经是你的工作假设了。去测试它吧！
+Wait... that idea is contradicted by {0} of the {1} individuals in your notes, for example {2} -> {3}. ||| Espera... esa idea la contradicen {0} de los {1} individuos de tus notas, por ejemplo {2} -> {3}. ||| 等等……你记录中的 {1} 个个体里有 {0} 个与这个想法矛盾，例如 {2} -> {3}。
+Variants explain a few misses, not that many. ||| Las variantes explican unos pocos fallos, no tantos. ||| 变异能解释少数不符，不能解释这么多。
+Wait... your own notes contradict that: {0} -> {1}. ||| Espera... tus propias notas lo contradicen: {0} -> {1}. ||| 等等……你自己的记录与之矛盾：{0} -> {1}。
+A good hypothesis must fit ALL of your observations. ||| Una buena hipótesis debe encajar con TODAS tus observaciones. ||| 好的假设必须符合你所有的观察。
+Proposed: "{0}" ||| Propuesta: «{0}» ||| 已提出：“{0}”
+New working hypothesis: "{0}". ||| Nueva hipótesis de trabajo: «{0}». ||| 新的工作假设：“{0}”。
+You drop your old idea. New working hypothesis: "{0}". ||| Dejas tu idea anterior. Nueva hipótesis de trabajo: «{0}». ||| 你放弃了原来的想法。新的工作假设：“{0}”。
+You drop your old idea. ||| Dejas tu idea anterior. ||| 你放弃了原来的想法。
+To establish it you need {0} confirmed predictions from at least {1} individuals. You also need at least one RISKY test: a case where your idea predicts something different from the rival ideas. ||| Para establecerla necesitas {0} predicciones confirmadas de al menos {1} individuos. También necesitas al menos una prueba ARRIESGADA: un caso en el que tu idea prediga algo distinto que las ideas rivales. ||| 要确立它，你需要来自至少 {1} 个个体的 {0} 次被证实的预测。还需要至少一次冒险测试：即你的想法与对手想法预测不同的情况。
+To establish it you need {0} confirmed predictions from at least {1} individuals. ||| Para establecerla necesitas {0} predicciones confirmadas de al menos {1} individuos. ||| 要确立它，你需要来自至少 {1} 个个体的 {0} 次被证实的预测。
+You also need at least one RISKY test: a case where your idea predicts something different from the rival ideas. ||| También necesitas al menos una prueba ARRIESGADA: un caso en el que tu idea prediga algo distinto que las ideas rivales. ||| 还需要至少一次冒险测试：即你的想法与对手想法预测不同的情况。
+Only observations made AFTER proposing it count as evidence. Use TEST and OBSERVE! ||| Solo cuentan como evidencia las observaciones hechas DESPUÉS de proponerla. ¡Usa PROBAR y OBSERVAR! ||| 只有提出假设之后的观察才算证据。使用测试和观察！
+Only observations made AFTER proposing it count as evidence. ||| Solo cuentan como evidencia las observaciones hechas DESPUÉS de proponerla. ||| 只有提出假设之后的观察才算证据。
+Use TEST and OBSERVE! ||| ¡Usa PROBAR y OBSERVAR! ||| 使用测试和观察！
+That case breaks "{0}": ruled out by what you saw. ||| Ese caso contradice «{0}»: descartada por lo que viste. ||| 那个情况推翻了“{0}”：被你看到的结果排除。
+Crossed out: ||| Tachadas: ||| 已划掉：
+You already established this: "{0}". ||| Ya estableciste esto: «{0}». ||| 你已经确立了这个：“{0}”。
+
+# --- bag
+You don't have any bait. ||| No tienes cebo. ||| 你没有诱饵。
+You put the kettle on and share some snacks. The volunteers are happy to stay a little longer. ||| Pones agua a hervir y compartes algo de comer. Las personas voluntarias se quedan un rato más con gusto. ||| 你烧上水，分享了些零食。志愿者们很乐意多待一会儿。
+Patience +3! ||| ¡Paciencia +3! ||| 耐心 +3！
+Patience +6! ||| ¡Paciencia +6! ||| 耐心 +6！
+You toss some bait. {0} settles down. ||| Lanzas un poco de cebo. {0} se calma. ||| 你撒了些诱饵。{0}安静下来了。
+You bring out a proper lunch for everyone. The volunteers are delighted. ||| Sacas un buen almuerzo para todos. Las personas voluntarias están encantadas. ||| 你给大家拿出一顿像样的午餐。志愿者们很高兴。
+You open the SUPER BAIT. {0} is delighted. ||| Abres el SUPERCEBO. {0} está encantado. ||| 你打开超级诱饵。{0}很开心。
+You don't have a lens. ||| No tienes lupa. ||| 你没有放大镜。
+Your lens shows nothing new. ||| Tu lupa no muestra nada nuevo. ||| 放大镜没发现新东西。
+You study it closely through the lens... ||| Lo estudias de cerca con la lupa... ||| 你用放大镜仔细观察……
+You see nothing that settles anything this time. ||| Esta vez no ves nada que resuelva algo. ||| 这次没看到能下定论的东西。
+Nobody here is sick any more. ||| Aquí ya nadie está enfermo. ||| 这里没有生病的了。
+You examine it closely: {0}. ||| Lo examinas de cerca: {0}. ||| 你仔细检查：{0}。
+You find no new symptoms. ||| No encuentras síntomas nuevos. ||| 你没发现新症状。
+Symptoms so far: {0}. ||| Síntomas hasta ahora: {0}. ||| 目前的症状：{0}。
+Only one disease fits: {0} ({1}). ||| Solo encaja una enfermedad: {0} ({1}). ||| 只有一种病符合：{0}（{1}）。
+Could be: {0}. Examine more to be sure. ||| Podría ser: {0}. Examina más para estar seguro. ||| 可能是：{0}。再检查一下确认。
+It is contagious! {0} ||| ¡Es contagioso! {0} ||| 会传染！{0}
+You have no medicines for animals. ||| No tienes medicinas para animales. ||| 你没有动物用药。
+Mix ESSENCES from different species at a BIOTECH LAB to make them. ||| Mezcla ESENCIAS de especies distintas en un LABORATORIO BIOTECNOLÓGICO para hacerlas. ||| 在生物技术实验室混合不同物种的精华来制作。
+Cured {0} of {1} ||| Curaste a {0} de {1} ||| 治好了{0}的{1}
+You give it the {0}... it works! The {1} is cured of {2}. ||| Le das {0}... ¡funciona! El {1} se curó de {2}. ||| 你给它用了{0}……有效！{1}的{2}治好了。
+Grateful and calm: patience +3. It will leave you an ESSENCE. ||| Agradecido y tranquilo: paciencia +3. Te dejará una ESENCIA. ||| 它感激又平静：耐心 +3。它会留给你一份精华。
+Your technique saved the medicine. ||| Tu técnica ahorró la medicina. ||| 你的技巧省下了药。
+You give it the {0}... nothing changes. That was not the right medicine. ||| Le das {0}... nada cambia. No era la medicina correcta. ||| 你给它用了{0}……没有变化。不是对的药。
+Your diagnosis pointed elsewhere. ||| Tu diagnóstico apuntaba a otra cosa. ||| 你的诊断指向别的病。
+Examine it more before treating: which disease fits all the symptoms? ||| Examínalo más antes de tratarlo: ¿qué enfermedad encaja con todos los síntomas? ||| 治疗前再检查一下：哪种病符合所有症状？
+
+# --- remnants
+As it leaves, the {0} leaves something behind... {1} {2}! ||| Al irse, el {0} deja algo atrás... ¡{2}! ||| {0}离开时留下了东西……{2}！
+Before you go, you collect something from the {0}... {1} {2}! ||| Antes de irte, recoges algo del {0}... ¡{2}! ||| 离开前，你从{0}那里收集到了东西……{2}！
+A PART: the BIOTECH LAB builds technology from it. ||| Una PIEZA: el LABORATORIO BIOTECNOLÓGICO fabrica tecnología con ella. ||| 一个部件：生物技术实验室能用它制造技术。
+An ESSENCE: mix it with other species' essences at the BIOTECH LAB. ||| Una ESENCIA: mézclala con esencias de otras especies en el LABORATORIO BIOTECNOLÓGICO. ||| 一份精华：在生物技术实验室把它和其他物种的精华混合。
+Nothing is ever taken from a living creature. PARTS are things they shed or leave behind (moults, sheaths, fallen petals). ESSENCES come from those, or from scent marks and nectar. ||| Nunca se le quita nada a un ser vivo. Las PIEZAS son cosas que sueltan o dejan atrás (mudas, fundas, pétalos caídos). Las ESENCIAS salen de ellas, o de marcas de olor y néctar. ||| 绝不从活着的生物身上取任何东西。部件是它们脱落或留下的东西（蜕皮、外鞘、落下的花瓣）。精华来自这些，或来自气味标记和花蜜。
+It carries DNA: a free sample for the sequencer at a FIELD STATION. ||| Lleva ADN: una muestra gratis para el secuenciador de una ESTACIÓN DE CAMPO. ||| 它带有 DNA：可以免费交给野外站的测序仪。
+
+# --- the clock
+SPRING ||| PRIMAVERA ||| 春
+SUMMER ||| VERANO ||| 夏
+AUTUMN ||| OTOÑO ||| 秋
+WINTER ||| INVIERNO ||| 冬
+DAWN ||| ALBA ||| 黎明
+DAY ||| DÍA ||| 白天
+DUSK ||| OCASO ||| 黄昏
+NIGHT ||| NOCHE ||| 夜晚
+WET SEASON ||| ESTACIÓN HÚMEDA ||| 雨季
+DRY SEASON ||| ESTACIÓN SECA ||| 旱季
+{0} {1} · {2} ||| {0} {1} · {2} ||| {0} {1} · {2}
+about {0} hours ||| unas {0} horas ||| 约 {0} 小时
+about 1 hour ||| una hora ||| 约 1 小时
+about {0} days ||| unos {0} días ||| 约 {0} 天
+about 1 day ||| un día ||| 约 1 天
+Dawn ||| Amanecer ||| 黎明
+Dusk ||| Anochecer ||| 黄昏
+Night falls ||| Cae la noche ||| 夜幕降临
+Night falls. ||| Cae la noche. ||| 夜幕降临。
+Different creatures come out in the dark: some species are only active at NIGHT, others at dawn and dusk. ||| En la oscuridad salen otras criaturas: algunas especies solo están activas de NOCHE, otras al amanecer y al anochecer. ||| 黑暗中会出现不同的生物：有些物种只在夜间活动，有些在黎明和黄昏活动。
+Town windows glow. ||| Brillan las ventanas del pueblo. ||| 城镇的窗户亮了。
+Markets, stations and hospitals keep a NIGHT SHIFT, and you can rest in any building until it gets light. ||| Los mercados, las estaciones y los hospitales tienen TURNO DE NOCHE, y puedes descansar en cualquier edificio hasta que amanezca. ||| 市场、野外站和医院都有夜班，你可以在任何建筑里休息到天亮。
+
+# --- the end of the day
+You have seen the {0}, but what does it do? Nobody has studied it yet. ||| Has visto el {0}, pero ¿qué hace? Nadie lo ha estudiado todavía. ||| 你见过{0}，但它会做什么？还没有人研究过它。
+The {0}'s {1}: your idea holds up so far. Will other researchers agree? (peer review at a field station) ||| {1} del {0}: tu idea se sostiene por ahora. ¿Estarán de acuerdo otras personas investigadoras? (revisión por pares en una estación de campo) ||| {0}的{1}：你的想法目前站得住。其他研究者会同意吗？（到野外站进行同行评审）
+The {0}'s {1}: you have an idea. What test could prove it WRONG? ||| {1} del {0}: tienes una idea. ¿Qué prueba podría demostrar que es INCORRECTA? ||| {0}的{1}：你有一个想法。什么测试能证明它是错的？
+The {0}'s {1}: {2} notes, no idea yet. What do the cases where it happens have in common? ||| {1} del {0}: {2} notas, aún sin idea. ¿Qué tienen en común los casos en que ocurre? ||| {0}的{1}：{2} 条记录，还没有想法。发生的那些情况有什么共同点？
+The {0}'s {1}: 1 note, no idea yet. What do the cases where it happens have in common? ||| {1} del {0}: 1 nota, aún sin idea. ¿Qué tienen en común los casos en que ocurre? ||| {0}的{1}：1 条记录，还没有想法。发生的那些情况有什么共同点？
+What rules the {0}'s {1}? ||| ¿Qué regla sigue {1} del {0}? ||| 什么规律支配着{0}的{1}？
+Which test today told you the MOST? Why that one, and not the others? ||| ¿Qué prueba de hoy te dijo MÁS? ¿Por qué esa y no las otras? ||| 今天哪次测试告诉你的最多？为什么是那次而不是别的？
+Was one of your ideas wrong today? What did being wrong teach you? ||| ¿Alguna de tus ideas resultó incorrecta hoy? ¿Qué te enseñó equivocarte? ||| 今天你的某个想法错了吗？出错教会了你什么？
+Where near your real home could you watch something like what you studied today? ||| ¿Dónde, cerca de tu casa de verdad, podrías observar algo parecido a lo que estudiaste hoy? ||| 在你真实的家附近，哪里能看到类似你今天研究的东西？
+If you could start today again, what would you test first, and why? ||| Si pudieras empezar el día otra vez, ¿qué probarías primero y por qué? ||| 如果今天可以重来，你会先测试什么？为什么？
+What surprised you today? What did you expect instead? ||| ¿Qué te sorprendió hoy? ¿Qué esperabas en su lugar? ||| 今天什么让你意外？你原本预期的是什么？
+Which of today's notes would you show a friend, to convince them of your idea? ||| ¿Qué nota de hoy le mostrarías a una amistad para convencerla de tu idea? ||| 你会给朋友看今天的哪条记录，来说服他们相信你的想法？
+Did you change only ONE thing at a time today? When was that hard? ||| ¿Cambiaste solo UNA cosa cada vez hoy? ¿Cuándo te costó? ||| 今天你每次只改一个因素吗？什么时候很难做到？
+met {0} creatures{1} ||| encontraste {0} criaturas{1} ||| 遇到了 {0} 只生物{1}
+met 1 creature{0} ||| encontraste 1 criatura{0} ||| 遇到了 1 只生物{0}
+met {0} creatures ||| encontraste {0} criaturas ||| 遇到了 {0} 只生物
+met 1 creature ||| encontraste 1 criatura ||| 遇到了 1 只生物
+took {0} notes ||| tomaste {0} notas ||| 记了 {0} 条记录
+took 1 note ||| tomaste 1 nota ||| 记了 1 条记录
+settled {0} rules ||| resolviste {0} reglas ||| 确定了 {0} 条规律
+settled 1 rule ||| resolviste 1 regla ||| 确定了 1 条规律
+Today you met {0} creatures ({1} new to your journal) and took {2} notes. ||| Hoy encontraste {0} criaturas ({1} nuevas en tu diario) y tomaste {2} notas. ||| 今天你遇到了 {0} 只生物（{1} 只是日志里新增的），记了 {2} 条记录。
+Today you met 1 creature ({0} new to your journal) and took {1} notes. ||| Hoy encontraste 1 criatura ({0} nueva en tu diario) y tomaste {1} notas. ||| 今天你遇到了 1 只生物（{0} 只是日志里新增的），记了 {1} 条记录。
+FIELD DAY {0}: the sun sets. Today you {1}. ||| DÍA DE CAMPO {0}: se pone el sol. Hoy {1}. ||| 野外第 {0} 天：太阳落山了。今天你{1}。
+LOOKING BACK: {0} (Nothing to answer here: think it over, or talk it over with someone.) ||| MIRANDO ATRÁS: {0} (No hay que responder aquí: piénsalo, o háblalo con alguien.) ||| 回顾：{0}（这里不用回答：想一想，或和别人聊聊。）
+LOOKING BACK: ||| MIRANDO ATRÁS: ||| 回顾：
+(Nothing to answer here: think it over, or talk it over with someone.) ||| (No hay que responder aquí: piénsalo, o háblalo con alguien.) ||| （这里不用回答：想一想，或和别人聊聊。）
+STILL OPEN: {0} ||| AÚN ABIERTO: {0} ||| 尚未解决：{0}
+STILL OPEN: ||| AÚN ABIERTO: ||| 尚未解决：
+What do the cases where it happens have in common? ||| ¿Qué tienen en común los casos en que ocurre? ||| 发生的那些情况有什么共同点？
+Would their test tell two ideas apart? ||| ¿Su prueba distinguiría dos ideas? ||| 他们的测试能区分两个想法吗？
+TALK ABOUT IT: tonight, describe the {0} to someone at home and ask them to guess its rule. Then tell them how you would TEST their guess. ||| HABLA DE ELLO: esta noche, describe el {0} a alguien de tu casa y pídele que adivine su regla. Luego cuéntale cómo PROBARÍAS su respuesta. ||| 聊一聊：今晚向家里人描述{0}，让他们猜它的规律。然后告诉他们你会怎么测试他们的猜测。
+TALK ABOUT IT: ask someone at home what THEY would test first about the {0}. Would their test tell two ideas apart? ||| HABLA DE ELLO: pregunta a alguien de tu casa qué probaría primero sobre el {0}. ¿Su prueba distinguiría dos ideas? ||| 聊一聊：问问家里人，关于{0}他们会先测试什么。他们的测试能区分两个想法吗？
+TALK ABOUT IT: explain to someone at home one thing you noticed about the {0} today, and one thing you still do not know. ||| HABLA DE ELLO: explica a alguien de tu casa una cosa que notaste hoy del {0} y una que todavía no sabes. ||| 聊一聊：向家里人讲一件你今天注意到的关于{0}的事，以及一件你还不知道的事。
+test it where your idea and a rival idea DISAGREE ||| pruébala donde tu idea y una idea rival DISCREPEN ||| 在你的想法与对手想法有分歧的地方测试
+look at what the cases where it happens have in common, and pick an idea ||| fíjate en qué tienen en común los casos en que ocurre, y elige una idea ||| 看看发生的那些情况有什么共同点，然后选一个想法
+collect a few notes, changing ONE thing at a time ||| reúne unas notas cambiando UNA cosa cada vez ||| 收集几条记录，每次只改一个因素
+Plan for tomorrow: {0} {1} ||| Plan para mañana: {0} {1} ||| 明天的计划：{0} {1}
+TODAY'S PLAN: WHEN you meet a {0}, THEN {1} (its {2}). ||| PLAN DE HOY: CUANDO encuentres un {0}, ENTONCES {1} ({2}). ||| 今天的计划：遇到{0}时，就{1}（它的{2}）。
+Plan met: {0} ||| Plan cumplido: {0} ||| 计划完成：{0}
+A PLAN FOR TOMORROW? ||| ¿UN PLAN PARA MAÑANA? ||| 明天有计划吗？
+Choose what to study next, or no plan. ||| Elige qué estudiar después, o ningún plan. ||| 选择接下来研究什么，或不定计划。
+NO PLAN ||| SIN PLAN ||| 不定计划
+Plan made: WHEN you meet a {0}, THEN {1}. ||| Plan hecho: CUANDO encuentres un {0}, ENTONCES {1}. ||| 计划已定：遇到{0}时，就{1}。
+You will be reminded at dawn. ||| Te lo recordaremos al amanecer. ||| 黎明时会提醒你。
+
+# --- goals
+2 RISKY tests ||| 2 pruebas ARRIESGADAS ||| 2 次冒险测试
+Run 2 RISKY tests: cases where your idea and a rival idea predict different things. ||| Haz 2 pruebas ARRIESGADAS: casos en los que tu idea y una rival predigan cosas distintas. ||| 做 2 次冒险测试：你的想法与对手想法预测不同的情况。
+Change ONE thing, 3 times ||| Cambia UNA cosa, 3 veces ||| 只改一个因素，3 次
+Three times, change only ONE thing between one test and the next. ||| Tres veces, cambia solo UNA cosa entre una prueba y la siguiente. ||| 三次在前后两次测试之间只改变一个因素。
+4 new cases ||| 4 casos nuevos ||| 4 个新情况
+Try 4 cases you have never tested before. ||| Prueba 4 casos que nunca hayas probado. ||| 试 4 个从没测过的情况。
+Revise after a failure ||| Revisa tras un fallo ||| 失败后修正
+When an idea fails, pick a new one that fits all your notes. ||| Cuando una idea falle, elige otra que encaje con todas tus notas. ||| 想法失败时，选一个符合你所有记录的新想法。
+Get a paper accepted ||| Consigue que acepten un artículo ||| 让一篇论文被接受
+Take a well-tested idea to a FIELD STATION and get it accepted. ||| Lleva una idea bien probada a una ESTACIÓN DE CAMPO y consigue que la acepten. ||| 把一个充分测试的想法带到野外站并获得接受。
+Set a goal: {0} ||| Meta fijada: {0} ||| 设定目标：{0}
+YOUR GOAL: {0} ({1}/{2}). ||| TU META: {0} ({1}/{2}). ||| 你的目标：{0}（{1}/{2}）。
+Goal met: {0} ||| Meta cumplida: {0} ||| 目标达成：{0}
+GOAL MET: {0}! You set it and you did it. Choose your next goal with the teacher at any LIBRARY. ||| ¡META CUMPLIDA: {0}! Te la propusiste y lo lograste. Elige tu próxima meta con la profesora o el profesor de cualquier BIBLIOTECA. ||| 目标达成：{0}！你定下目标并做到了。到任何图书馆和老师一起选下一个目标。
+
+# --- skills and experience
+You gained {0}. ||| Ganaste {0}. ||| 你获得了{0}。
++{0} XP {1} ||| +{0} XP {1} ||| +{0} 经验 {1}
+Your {0} skill reached {1} level! ||| ¡Tu habilidad {0} llegó al nivel {1}! ||| 你的{0}技能达到了{1}级！
+Hypothesis forming ||| Formulación de hipótesis ||| 形成假设
+Experimental design ||| Diseño experimental ||| 实验设计
+Evidence & falsification ||| Evidencia y falsación ||| 证据与证伪
+Sampling & replication ||| Muestreo y replicación ||| 抽样与重复
+Belief revision ||| Revisión de creencias ||| 修正信念
+Reasoning with variation ||| Razonar con variación ||| 处理变异的推理
+Evolution & genetics ||| Evolución y genética ||| 进化与遗传
+Research ethics ||| Ética de la investigación ||| 研究伦理
+Game understanding ||| Comprensión del juego ||| 游戏理解
+HYPOTHESES ||| HIPÓTESIS ||| 假设
+EXPERIMENTS ||| EXPERIMENTOS ||| 实验
+EVIDENCE ||| EVIDENCIA ||| 证据
+SAMPLING ||| MUESTREO ||| 抽样
+REVISION ||| REVISIÓN ||| 修正
+STATISTICS ||| ESTADÍSTICA ||| 统计
+EVOLUTION ||| EVOLUCIÓN ||| 进化
+ETHICS ||| ÉTICA ||| 伦理
+GAME SENSE ||| SENTIDO DEL JUEGO ||| 游戏感
+Novice ||| Novato ||| 新手
+Developing ||| En desarrollo ||| 发展中
+Proficient ||| Competente ||| 熟练
+Expert ||| Experto ||| 专家
+Researcher ||| Investigador ||| 研究员
+Doctor ||| Doctorado ||| 博士
+Luminary ||| Eminencia ||| 泰斗
+Not enough data ||| Faltan datos ||| 数据不足
+Frontier {0} ||| Frontera {0} ||| 前沿 {0}
+Frontier ||| Frontera ||| 前沿

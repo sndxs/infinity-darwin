@@ -5,6 +5,7 @@
 // farther away. Every species also has a hidden rule: a predicate over stimuli
 // (amount, colour, form). Encounters are about discovering that rule.
 import { RNG, hash32 } from './rng.js';
+import { lang } from './i18n.js';
 import { continentAt } from './gen/geo.js';
 
 export const DISCIPLINES = ['Biology', 'Math', 'Physics', 'Chemistry'];
@@ -451,13 +452,37 @@ const HUE_WORDS = [[15, 'red'], [40, 'orange'], [65, 'yellow'], [150, 'green'], 
 const LOCAL_ANIMAL = { grass: 'hopper', forest: 'creeper', desert: 'scuttler', water: 'swimmer', snow: 'snowrunner', swamp: 'wader', jungle: 'climber', reef: 'finner' };
 const LOCAL_PLANT = { grass: 'herb', forest: 'fern', desert: 'thornbush', water: 'reed', snow: 'snowcap', swamp: 'rush', jungle: 'vine', reef: 'weed' };
 const LOCAL_ADJ = ['spotted', 'little', 'long-tailed', 'striped', 'big-eyed', 'quick', 'shy', 'noisy', 'round', 'crested', 'whiskered', 'slow'];
-export function localName(sp) {
+// The local name in the player's language, built from words (Spanish: noun,
+// colour, adjective, all masculine so they agree; Chinese: no plural).
+const LOCAL_ES = {
+  red: ['rojo', 'rojos'], orange: ['naranja', 'naranjas'], yellow: ['amarillo', 'amarillos'], green: ['verde', 'verdes'], teal: ['turquesa', 'turquesas'],
+  blue: ['azul', 'azules'], violet: ['violeta', 'violetas'], pink: ['rosado', 'rosados'],
+  spotted: ['moteado', 'moteados'], little: ['pequeño', 'pequeños'], 'long-tailed': ['de cola larga', 'de cola larga'], striped: ['rayado', 'rayados'],
+  'big-eyed': ['ojón', 'ojones'], quick: ['veloz', 'veloces'], shy: ['tímido', 'tímidos'], noisy: ['ruidoso', 'ruidosos'], round: ['redondo', 'redondos'],
+  crested: ['crestado', 'crestados'], whiskered: ['bigotudo', 'bigotudos'], slow: ['lento', 'lentos'],
+  hopper: ['saltón', 'saltones'], creeper: ['trepador', 'trepadores'], scuttler: ['corredor', 'corredores'], swimmer: ['nadador', 'nadadores'],
+  snowrunner: ['correnieves', 'correnieves'], wader: ['vadeador', 'vadeadores'], climber: ['escalador', 'escaladores'], finner: ['aletudo', 'aletudos'],
+  herb: ['pasto', 'pastos'], fern: ['helecho', 'helechos'], thornbush: ['espino', 'espinos'], reed: ['junco', 'juncos'], snowcap: ['nevadillo', 'nevadillos'],
+  rush: ['carrizo', 'carrizos'], vine: ['bejuco', 'bejucos'], weed: ['sargazo', 'sargazos'], critter: ['bicho', 'bichos'],
+};
+const LOCAL_ZH = {
+  red: '红', orange: '橙', yellow: '黄', green: '绿', teal: '青', blue: '蓝', violet: '紫', pink: '粉',
+  spotted: '斑点', little: '小', 'long-tailed': '长尾', striped: '条纹', 'big-eyed': '大眼', quick: '快腿', shy: '怯生', noisy: '吵闹', round: '圆',
+  crested: '冠羽', whiskered: '长须', slow: '慢',
+  hopper: '跳虫', creeper: '爬虫', scuttler: '窜虫', swimmer: '游鱼', snowrunner: '雪奔兽', wader: '涉水兽', climber: '攀爬兽', finner: '鳍鱼',
+  herb: '草', fern: '蕨', thornbush: '刺灌', reed: '苇', snowcap: '雪帽草', rush: '灯心草', vine: '藤', weed: '海草', critter: '小兽',
+};
+// plural: 'spotted green hoppers' (the English sentences that need it ask).
+export function localName(sp, plural = false) {
   if (sp.human || sp.automaton) return sp.name;
   const hue = ((sp.genome?.hue ?? 0) % 360 + 360) % 360;
   const colour = HUE_WORDS.find(([h]) => hue < h)[1];
   const noun = (sp.kind === 'plant' ? LOCAL_PLANT : LOCAL_ANIMAL)[sp.habitat] || (sp.kind === 'plant' ? 'herb' : 'critter');
   const adj = LOCAL_ADJ[hash32(sp.seed, sp.family, sp.tier, 777) % LOCAL_ADJ.length];
-  return `${adj} ${colour} ${noun}`;
+  const L = lang(), n = plural ? 1 : 0;
+  if (L === 'es') return `${LOCAL_ES[noun][n]} ${LOCAL_ES[colour][n]} ${LOCAL_ES[adj][n]}`;
+  if (L === 'zh') return `${LOCAL_ZH[adj]}${LOCAL_ZH[colour]}${LOCAL_ZH[noun]}`;
+  return `${adj} ${colour} ${noun}${plural ? 's' : ''}`;
 }
 
 export function speciesById(seed, id) {

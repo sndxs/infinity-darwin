@@ -112,7 +112,7 @@ export function wandererTalk(world, st, w) {
       ['In some species a few individuals carry a VARIANT and break the rule.', 'I swab the odd ones before I believe them. And the trickier a creature\'s rules, the more of them I meet: the wild seems to know what I am ready for.'],
     ],
     farmer: [
-      [`The ${localName(sp)}s come to my fields. That is what we call them here. You scientists will give them a proper name.`, 'If you work out what they want, the whole valley will thank you.'],
+      [`The ${localName(sp, true)} come to my fields. That is what we call them here. You scientists will give them a proper name.`, 'If you work out what they want, the whole valley will thank you.'],
       ['Researchers can run their own FARMS, you know. Look for FARMS in your menu.'],
       [toTown, 'I sell my harvest at the market there.'],
       ['My grandmother kept notes on every animal that crossed this field. Forty years of notes!', 'She said one season tells you nothing. Many seasons tell you everything.'],
@@ -120,7 +120,7 @@ export function wandererTalk(world, st, w) {
     ranger: [
       [toTown, 'Every town has a field station, a library, a market, a railway station and a biotech lab.'],
       ['Supply crates turn up along the roads. Rangers leave them for researchers like you.'],
-      [`Watch the ${where.split(' in ')[0]} around here: the ${localName(sp)}s live there.`, 'Rangers have known them for generations. Writing down their rules for science is your job.'],
+      [`Watch the ${where.split(' in ')[0]} around here: the ${localName(sp, true)} live there.`, 'Rangers have known them for generations. Writing down their rules for science is your job.'],
       ['Lost? Press M for the map. The railway goes to the capital from every station.'],
     ],
     traveller: [

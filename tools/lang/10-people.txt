@@ -1,0 +1,128 @@
+# Stage 2i: what people say: townsfolk (gen/dialogue.js), wanderers on the
+# roads (gen/wanderers.js) and community partnerships (gen/community.js).
+# English ||| Spanish ||| Chinese
+
+# --- shared words
+the researcher ||| quien investiga ||| 那位研究员
+south ||| sur ||| 南
+east ||| este ||| 东
+west ||| oeste ||| 西
+northeast ||| noreste ||| 东北
+northwest ||| noroeste ||| 西北
+southeast ||| sureste ||| 东南
+southwest ||| suroeste ||| 西南
+right here ||| justo aquí ||| 就在这里
+tokens ||| fichas ||| 代币
+pulses ||| pulsos ||| 脉冲
+reagents ||| reactivos ||| 试剂
+tall grass in meadows and highlands ||| la hierba alta de praderas y tierras altas ||| 草地和高地的高草丛
+the ferns of the forests ||| los helechos de los bosques ||| 森林里的蕨丛
+dry scrub in the deserts ||| el matorral seco de los desiertos ||| 沙漠里的干灌丛
+lakes and seas (swim!) ||| lagos y mares (¡a nadar!) ||| 湖泊和海洋（游泳！）
+the snowy brush of the tundra ||| los matorrales nevados de la tundra ||| 苔原上积雪的灌丛
+the reeds of the swamps ||| los juncos de los pantanos ||| 沼泽里的芦苇
+the undergrowth of hot jungles ||| la maleza de las selvas cálidas ||| 炎热丛林的林下灌丛
+the kelp forests under the sea (snorkel!) ||| los bosques de algas bajo el mar (¡a bucear!) ||| 海底的海藻森林（浮潜！）
+tall grass ||| la hierba alta ||| 高草丛
+dry scrub ||| el matorral seco ||| 干灌丛
+lakes and seas (swim!) ||| lagos y mares (¡a nadar!) ||| 湖泊和海洋（游泳！）
+field researcher ||| investigación de campo ||| 野外研究员
+farmer ||| agricultura ||| 农民
+ranger ||| guardaparques ||| 护林员
+traveller ||| viajes ||| 旅人
+student ||| estudiante ||| 学生
+{0} the {1}: {2} ||| {0} · {1}: {2} ||| {1}{0}：{2}
+{0} gives you a {1}. "Take it. Good luck out there!" ||| {0} te da: {1}. "Tómalo. ¡Suerte allá afuera!" ||| {0}给了你一个{1}。“拿着吧。在外面好运！”
+
+# --- townsfolk (gen/dialogue.js)
+Are you {0}? You are the one who worked out {1}! ||| ¿Eres {0}? ¡Eres quien descubrió {1}! ||| 你是{0}吗？就是你弄明白了{1}！
+My cousin read your paper at the field station. Now the whole street is checking for themselves. ||| Mi prima leyó tu artículo en la estación de campo. Ahora toda la calle lo está comprobando por su cuenta. ||| 我表姐在考察站读了你的论文。现在整条街的人都在自己验证。
+{0}! I heard about your paper: {1}. ||| ¡{0}! Supe de tu artículo: {1}. ||| {0}！我听说了你的论文：{1}。
+I always wondered about that. I never thought of TESTING it. ||| Siempre me lo pregunté. Nunca se me ocurrió PONERLO A PRUEBA. ||| 我一直对这个很好奇。从没想过去测试它。
+Everyone at the market is talking about {0}. ||| En el mercado todo el mundo habla de {0}. ||| 市场上大家都在谈论{0}。
+They say a researcher called {0} found it. One careful test at a time, I suppose? ||| Dicen que lo descubrió alguien llamado {0}. Una prueba cuidadosa tras otra, ¿no? ||| 听说是一位叫{0}的研究员发现的。一次一个仔细的测试，对吧？
+My daughter has started doing experiments of her own, after hearing how you worked out {0}. ||| Mi hija empezó a hacer sus propios experimentos después de oír cómo descubriste {0}. ||| 听说你是怎么弄明白{0}之后，我女儿开始自己做实验了。
+She keeps a notebook now. She writes down what she sees BEFORE she guesses why. ||| Ahora lleva un cuaderno. Anota lo que ve ANTES de adivinar por qué. ||| 她现在有个笔记本。她先记下看到的，再去猜为什么。
+Welcome to {0}! ||| ¡Te damos la bienvenida a {0}! ||| 欢迎来到{0}！
+Wild specimens hide in tall grass. ||| Los ejemplares salvajes se esconden en la hierba alta. ||| 野生标本藏在高草丛里。
+Watch how they react, form a hypothesis, then test it! ||| ¡Mira cómo reaccionan, formula una hipótesis y luego ponla a prueba! ||| 观察它们的反应，提出假说，然后验证它！
+No creature is "more evolved" than another: every one has been evolving for just as long. ||| Ninguna criatura está "más evolucionada" que otra: todas llevan evolucionando el mismo tiempo. ||| 没有哪种生物比别的“更进化”：每一种都进化了同样长的时间。
+Out here the lineages branched off later. Their older relatives live closer to home: cousins, not ancestors. ||| Por aquí los linajes se separaron más tarde. Sus parientes más antiguos viven más cerca de casa: primos, no antepasados. ||| 这里的谱系分化得更晚。它们更古老的亲戚住得离家更近：是表亲，不是祖先。
+They say the roads never end. ||| Dicen que los caminos nunca terminan. ||| 听说路永远没有尽头。
+Nobody has ever found the edge of the world. ||| Nadie ha encontrado nunca el borde del mundo. ||| 从来没有人找到过世界的边缘。
+The building with the teal roof is a FIELD STATION. ||| El edificio de techo turquesa es una ESTACIÓN DE CAMPO. ||| 青色屋顶的建筑是野外考察站。
+Peer review there decides what gets published. ||| Allí la revisión por pares decide qué se publica. ||| 那里的同行评审决定什么能发表。
+Purple roofs are LIBRARIES. ||| Los techos morados son BIBLIOTECAS. ||| 紫色屋顶的是图书馆。
+Books by the fire, a teacher who knows what you need next, and computers for your skills profile and grant applications. ||| Libros junto al fuego, un/a docente que sabe qué necesitas aprender después, y computadoras para tu perfil de habilidades y tus solicitudes de subvención. ||| 炉火边的书、知道你下一步需要什么的老师，还有查看技能档案和申请经费的电脑。
+A good experiment changes only one thing at a time. ||| Un buen experimento cambia una sola cosa a la vez. ||| 好的实验一次只改变一件事。
+That is what my old professor used to say. ||| Eso decía mi antigua profesora. ||| 我以前的教授常这么说。
+If two hypotheses both fit your notes, find a test where they disagree! ||| Si dos hipótesis encajan con tus notas, ¡busca una prueba en la que no coincidan! ||| 如果两个假说都符合你的笔记，就找一个能让它们分歧的测试！
+Specimens lose patience with you. Bait buys you a little more time. ||| Los ejemplares pierden la paciencia contigo. El cebo te da un poco más de tiempo. ||| 标本会对你失去耐心。诱饵能为你多争取一点时间。
+Hold SHIFT to run. ENTER opens your menu. M shows the map. ||| Mantén SHIFT para correr. ENTER abre tu menú. M muestra el mapa. ||| 按住 SHIFT 奔跑。ENTER 打开菜单。M 显示地图。
+Follow the road {0} and you will reach {1}. ||| Sigue el camino hacia el {0} y llegarás a {1}. ||| 沿着路往{0}走，你会到达{1}。
+I saw a {0} in {1} near town the other day. That is what we call it here. ||| El otro día vi un {0} en {1}, cerca del pueblo. Así lo llamamos aquí. ||| 前几天我在镇子附近的{1}看到一只{0}。我们这里是这么叫它的。
+I saw a {0} in {1} near town the other day. ||| El otro día vi un {0} en {1}, cerca del pueblo. ||| 前几天我在镇子附近的{1}看到一只{0}。
+That is what we call it here. ||| Así lo llamamos aquí. ||| 我们这里是这么叫它的。
+It seems to care a lot about {0}. You scientists will want to give it a proper name. ||| Parece que le importa mucho {0}. La gente de ciencia querrá darle un nombre propio. ||| 它似乎很在意{0}。你们科学家会想给它起个正式的名字。
+It seems to care a lot about {0}. ||| Parece que le importa mucho {0}. ||| 它似乎很在意{0}。
+You scientists will want to give it a proper name. ||| La gente de ciencia querrá darle un nombre propio. ||| 你们科学家会想给它起个正式的名字。
+Each kind of ground has its own creatures: tall grass, forest ferns, reeds, jungle, desert scrub, snowy brush, open water, and the kelp under the sea. ||| Cada tipo de terreno tiene sus propias criaturas: hierba alta, helechos del bosque, juncos, selva, matorral del desierto, matorral nevado, aguas abiertas y las algas bajo el mar. ||| 每种地面都有自己的生物：高草丛、森林蕨丛、芦苇、丛林、沙漠灌丛、雪地灌丛、开阔水域，还有海底的海藻。
+You can swim out into lakes: face the water and press A. ||| Puedes nadar en los lagos: mira hacia el agua y pulsa A. ||| 你可以游进湖里：面对水面按 A。
+The BIOTECH LAB engineers build instruments from remnants... but only if you bring the science too. ||| Quienes trabajan en el LAB. BIOTEC. construyen instrumentos con restos... pero solo si tú aportas también la ciencia. ||| 生物技术实验室的工程师能用遗留物造仪器……但前提是你也带来科学。
+The door is locked. ||| La puerta está cerrada con llave. ||| 门锁着。
+Nobody answers. You hear snoring inside. ||| Nadie responde. Se oyen ronquidos adentro. ||| 没人应门。你听到里面有鼾声。
+A note on the door says: "Gone collecting samples!" ||| Una nota en la puerta dice: "¡Salí a recoger muestras!" ||| 门上的纸条写着：“出去采样了！”
+Someone inside shouts: "Come back after my experiment!" ||| Alguien grita desde adentro: "¡Vuelve después de mi experimento!" ||| 里面有人喊：“等我做完实验再来！”
+It smells like burnt toast and chemistry in there. ||| Ahí dentro huele a pan quemado y a química. ||| 里面有股烤焦面包和化学品的味道。
+
+# --- wanderers (gen/wanderers.js)
+{0} is about {1} steps {2} of here. ||| {0} está a unos {1} pasos al {2} de aquí. ||| {0}在这里往{2}大约 {1} 步。
+{0} is about {1} steps right here of here. ||| {0} está justo aquí. ||| {0}就在这里。
+There is no town near here. Follow the roads. ||| No hay ningún pueblo cerca. Sigue los caminos. ||| 这附近没有城镇。沿着路走吧。
+I'm tracking {0} in {1}. ||| Estoy rastreando {0} en {1}. ||| 我在{1}追踪{0}。
+This one is SPLIT {0}: its family split {1} times on the way out here, and its older relatives live closer to the first town. Cousins, not grandparents! ||| Esta es de DIVISIÓN {0}: su familia se dividió {1} veces en el camino hasta aquí, y sus parientes más antiguos viven más cerca del primer pueblo. ¡Primos, no abuelos! ||| 这是分化 {0} 级：它的家族在来这里的路上分化了 {1} 次，它更古老的亲戚住在离第一个镇更近的地方。是表亲，不是祖辈！
+This one is SPLIT {0}: its family split 1 time on the way out here, and its older relatives live closer to the first town. Cousins, not grandparents! ||| Esta es de DIVISIÓN {0}: su familia se dividió 1 vez en el camino hasta aquí, y sus parientes más antiguos viven más cerca del primer pueblo. ¡Primos, no abuelos! ||| 这是分化 {0} 级：它的家族在来这里的路上分化了 1 次，它更古老的亲戚住在离第一个镇更近的地方。是表亲，不是祖辈！
+I write down WHERE I saw every animal. Half of field science is remembering where. ||| Anoto DÓNDE vi cada animal. La mitad de la ciencia de campo es recordar dónde. ||| 我会记下每只动物是在哪里看到的。野外科学一半就是记住地点。
+A rule that survives a test it could have failed is worth more than ten safe tests. ||| Una regla que sobrevive a una prueba que podría haber fallado vale más que diez pruebas seguras. ||| 一条规则经受住了本可能失败的测试，比十次稳妥的测试更有价值。
+Have you sequenced relatives? When a species and its older relative are both sequenced, the field station calls it a lineage link. ||| ¿Has secuenciado parientes? Cuando una especie y su pariente más antiguo están secuenciados, la estación de campo lo llama un enlace de linaje. ||| 你测过亲缘物种的序列吗？当一个物种和它更古老的亲戚都测序了，考察站就称之为谱系连接。
+Three relatives in a row make a whole paper. ||| Tres parientes seguidos dan para un artículo entero. ||| 连续三个亲戚就能写成一整篇论文。
+In some species a few individuals carry a VARIANT and break the rule. ||| En algunas especies unos pocos individuos llevan una VARIANTE y rompen la regla. ||| 有些物种里，少数个体带有变异，会打破规则。
+I swab the odd ones before I believe them. And the trickier a creature's rules, the more of them I meet: the wild seems to know what I am ready for. ||| Tomo muestras de los raros antes de creérmelo. Y cuanto más difíciles son las reglas de una criatura, más me encuentro: la naturaleza parece saber para qué estoy lista. ||| 遇到古怪的个体，我会先取样再相信。生物的规则越难，我遇到的就越多：野外好像知道我准备好了什么。
+The {0} come to my fields. That is what we call them here. You scientists will give them a proper name. ||| Los {0} vienen a mis campos. Así los llamamos aquí. La gente de ciencia les dará un nombre propio. ||| {0}常来我的田里。我们这里是这么叫它们的。你们科学家会给它们起个正式的名字。
+If you work out what they want, the whole valley will thank you. ||| Si descubres qué quieren, todo el valle te lo agradecerá. ||| 如果你弄明白它们想要什么，整个山谷都会感谢你。
+Researchers can run their own FARMS, you know. Look for FARMS in your menu. ||| Sabes que quienes investigan pueden tener sus propias GRANJAS. Busca GRANJAS en tu menú. ||| 研究员也可以经营自己的农场哦。在菜单里找“农场”。
+I sell my harvest at the market there. ||| Vendo mi cosecha en el mercado de allá. ||| 我在那边的市场卖我的收成。
+My grandmother kept notes on every animal that crossed this field. Forty years of notes! ||| Mi abuela tomaba notas de cada animal que cruzaba este campo. ¡Cuarenta años de notas! ||| 我奶奶记录了每一只穿过这片田的动物。四十年的笔记！
+She said one season tells you nothing. Many seasons tell you everything. ||| Decía que una estación no te dice nada. Muchas estaciones te lo dicen todo. ||| 她说一个季节什么也说明不了。很多个季节能说明一切。
+Every town has a field station, a library, a market, a railway station and a biotech lab. ||| Cada pueblo tiene una estación de campo, una biblioteca, un mercado, una estación de tren y un laboratorio biotecnológico. ||| 每个镇都有野外考察站、图书馆、市场、火车站和生物技术实验室。
+Supply crates turn up along the roads. Rangers leave them for researchers like you. ||| Aparecen cajas de suministros junto a los caminos. El personal guardaparques las deja para gente que investiga, como tú. ||| 路边会出现补给箱。护林员把它们留给像你这样的研究员。
+Watch the {0} around here: the {1} live there. ||| Fíjate en {0} por aquí: ahí viven los {1}. ||| 留意这附近的{0}：{1}就住在那里。
+Rangers have known them for generations. Writing down their rules for science is your job. ||| El personal guardaparques los conoce desde hace generaciones. Escribir sus reglas para la ciencia es tu trabajo. ||| 护林员世世代代都认识它们。为科学写下它们的规则是你的工作。
+Lost? Press M for the map. The railway goes to the capital from every station. ||| ¿Te perdiste? Pulsa M para ver el mapa. El tren va a la capital desde cada estación. ||| 迷路了？按 M 打开地图。每个车站都有通往首都的火车。
+I'm walking to {0}. {1} more steps, if my feet hold. ||| Voy caminando a {0}. {1} pasos más, si mis pies aguantan. ||| 我正走去{0}。还有 {1} 步，但愿我的脚撑得住。
+I have been walking for days. The roads never end. ||| Llevo días caminando. Los caminos nunca terminan. ||| 我已经走了好几天。路永远没有尽头。
+I took the EXPRESS train once. Fell asleep and woke up somewhere with creatures I had never seen. ||| Una vez tomé el tren EXPRESO. Me dormí y desperté en un lugar con criaturas que nunca había visto. ||| 我坐过一次特快列车。睡着了，醒来时到了一个满是我从没见过的生物的地方。
+They say nobody has ever found the edge of the world. ||| Dicen que nadie ha encontrado nunca el borde del mundo. ||| 听说从来没有人找到过世界的边缘。
+On the road I saw a {0}, as folk call it here. ||| En el camino vi un {0}, como lo llaman por aquí. ||| 路上我看到一只{0}，这里的人都这么叫它。
+Strange is good, right? Strange is how you learn. ||| Lo raro es bueno, ¿no? Lo raro es como se aprende. ||| 奇怪是好事，对吧？奇怪才能学到东西。
+My professor says one case that breaks a rule is enough to refute it... ||| Mi profesora dice que un solo caso que rompe una regla basta para refutarla... ||| 我的教授说，一个违反规则的例子就足以推翻它……
+But what if the animal was just having a bad day? ||| ¿Pero y si el animal solo estaba teniendo un mal día? ||| 可要是那只动物只是那天心情不好呢？
+I'm counting {0}. I'm at three. Is that enough? ||| Estoy contando {0}. Voy por tres. ¿Es suficiente? ||| 我在数{0}。数到三了。够了吗？
+...Probably not. ||| ...Seguramente no. ||| ……大概不够。
+I am testing whether the creatures here prefer the morning. I changed the bait AND the time AND the place. ||| Estoy probando si las criaturas de aquí prefieren la mañana. Cambié el cebo Y la hora Y el lugar. ||| 我在测试这里的生物是不是更喜欢早晨。我同时换了诱饵、时间和地点。
+Wait. That was a mistake, wasn't it? ||| Espera. Eso fue un error, ¿verdad? ||| 等等。这是个错误，对吧？
+I want to be a Doctor of Biology one day. How many papers did it take you? ||| Algún día quiero doctorarme en Biología. ¿Cuántos artículos te llevó a ti? ||| 我想有一天成为生物学博士。你花了多少篇论文？
+
+# --- community partnerships (gen/community.js)
+A neighbour who drives the train gives you a TRAIN PASS. ||| Una vecina que conduce el tren te da un PASE DE TREN. ||| 一位开火车的邻居给了你一张火车通行证。
+The fishers share their best BAIT with you (+2). ||| Las familias pescadoras comparten contigo su mejor CEBO (+2). ||| 渔民们和你分享了他们最好的诱饵（+2）。
+The healer gives you a clean DNA SWAB. ||| La persona sanadora te da un HISOPO DE ADN limpio. ||| 医者给了你一个干净的 DNA 拭子。
+Only an anthropologist can do this. ||| Solo alguien de antropología puede hacer esto. ||| 只有人类学家才能做这件事。
+You already work with the people of {0}. ||| Ya trabajas con la gente de {0}. ||| 你已经在和{0}的人们合作了。
+People in {0} barely know you yet: keep {1} of their stories (with permission) first. ||| En {0} apenas te conocen: primero guarda {1} de sus historias (con permiso). ||| {0}的人们还不太认识你：先（经允许）记录他们的 {1} 个故事。
+You can keep at most {0} partnerships well. End one first. ||| Solo puedes mantener bien {0} colaboraciones como máximo. Termina una primero. ||| 你最多只能好好维持 {0} 个合作关系。先结束一个。
+{0}: nothing (they have not forgotten) ||| {0}: nada (no lo han olvidado) ||| {0}：什么也没有（他们没有忘记）
+{0}: a favour ({1}) ||| {0}: un favor ({1}) ||| {0}：一个帮忙（{1}）
+{0}: a gift ({1}) ||| {0}: un regalo ({1}) ||| {0}：一份礼物（{1}）
+{0}: a letter ||| {0}: una carta ||| {0}：一封信
+{0}: knowledge ({1}) ||| {0}: conocimiento ({1}) ||| {0}：知识（{1}）

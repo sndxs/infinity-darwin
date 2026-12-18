@@ -16,7 +16,7 @@
 import { RNG } from '../rng.js';
 
 const T = ['COOL', 'SAME', 'HEAT'];
-const WORD = ['strongly BACK', 'BACK', 'does not shift', 'FORWARD', 'strongly FORWARD'];
+const WORD = ['strongly BACK', 'BACKWARD', 'does not shift', 'FORWARD', 'strongly FORWARD']; // BACKWARD: 'BACK' is the menu's word (i18n)
 const SHORT = ['<<', '<', '=', '>', '>>'];
 
 function shift(rule, i) {

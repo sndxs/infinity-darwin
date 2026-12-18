@@ -23,6 +23,7 @@
 // A factor marked `myth` never matters in the true rule; it turns up in rival
 // ideas, so knowing the science lets you rule those out before testing.
 import { RNG } from '../rng.js';
+import { T } from '../i18n.js';
 
 const KINDS = {
   Physics: {
@@ -146,10 +147,11 @@ function make(disc) {
     ruleText(sp, rule) {
       const parts = [];
       const nm = (k) => `${K.factors[k].name} ${K.factors[k].on}`;
-      rule.e.forEach((e, k) => { if (e) parts.push(`${nm(k)} ${K.sign > 0 ? 'adds' : 'takes off'} ${K.out(e)}`); });
-      if (rule.x) parts.push(`${nm(rule.x.i)} together with ${nm(rule.x.j)} ${K.sign > 0 ? 'adds' : 'takes off'} ${K.out(rule.x.v)} more`);
+      // each part is translated here: nested three deep, the whole sentence is past the dictionary's reach
+      rule.e.forEach((e, k) => { if (e) parts.push(T(`${nm(k)} ${K.sign > 0 ? 'adds' : 'takes off'} ${K.out(e)}`)); });
+      if (rule.x) parts.push(T(`${nm(rule.x.i)} together with ${nm(rule.x.j)} ${K.sign > 0 ? 'adds' : 'takes off'} ${K.out(rule.x.v)} more`));
       const none = K.factors.filter((F, k) => !rule.e[k]).map((F) => F.name.toLowerCase());
-      return `Starts at ${K.out(rule.b)}; ${parts.join('; ') || 'nothing changes it'}${none.length ? `; ${none.join(' and ')} change${none.length === 1 ? 's' : ''} nothing` : ''}`;
+      return `Starts at ${K.out(rule.b)}; ${parts.join('; ') || 'nothing changes it'}${none.length ? `; ${T(`${none.join(' and ')} change${none.length === 1 ? 's' : ''} nothing`)}` : ''}`;
     },
     obsText(sp, o) {
       const on = K.factors.filter((F, k) => o.i.f[k]).map((F) => F.tag);

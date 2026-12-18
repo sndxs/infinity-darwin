@@ -1,0 +1,168 @@
+# Stage 2h: the overworld and buildings: banners, the clock and weather,
+# window views, resting, the field station and the science fund.
+# English ||| Spanish ||| Chinese
+
+# --- building names (town name first in English)
+{0}: DARWIN TOWER PENTHOUSE ||| {0}: ÁTICO DE LA TORRE DARWIN ||| {0}：达尔文塔顶层
+{0} MARKET ||| MERCADO DE {0} ||| {0}市场
+{0} RAILWAY STATION ||| ESTACIÓN DE TREN DE {0} ||| {0}火车站
+{0} BIOTECH LAB ||| LAB. BIOTEC. DE {0} ||| {0}生物技术实验室
+{0} FIELD STATION ||| ESTACIÓN DE CAMPO DE {0} ||| {0}野外考察站
+{0} LIBRARY ||| BIBLIOTECA DE {0} ||| {0}图书馆
+{0} HOSPITAL ||| HOSPITAL DE {0} ||| {0}医院
+{0} ANIMAL SHELTER ||| REFUGIO ANIMAL DE {0} ||| {0}动物收容所
+{0} MUSEUM ||| MUSEO DE {0} ||| {0}博物馆
+{0} HARBOUR ||| PUERTO DE {0} ||| {0}港口
+{0} GARDEN ||| JARDÍN DE {0} ||| {0}花园
+{0} REPAIRS ||| TALLER DE {0} ||| {0}修理铺
+{0} TEAHOUSE ||| CASA DE TÉ DE {0} ||| {0}茶馆
+{0} BOATHOUSE ||| CASETA DE BOTES DE {0} ||| {0}船屋
+THE BOATHOUSE ||| LA CASETA DE BOTES ||| 船屋
+A house in {0} ||| Una casa en {0} ||| {0}的一户人家
+{0} SCIENCE FUND ||| FONDO CIENTÍFICO DE {0} ||| {0}科学基金
+{0} Science Fund ||| Fondo Científico de {0} ||| {0}科学基金
+FIELD STATION ||| ESTACIÓN DE CAMPO ||| 野外考察站
+LIBRARY ||| BIBLIOTECA ||| 图书馆
+MARKET ||| MERCADO ||| 市场
+RAILWAY ||| TREN ||| 铁路
+DARWIN TOWER ||| TORRE DARWIN ||| 达尔文塔
+BIOTECH LAB ||| LAB. BIOTEC. ||| 生物技术实验室
+HOSPITAL ||| HOSPITAL ||| 医院
+ANIMAL SHELTER ||| REFUGIO ANIMAL ||| 动物收容所
+MUSEUM ||| MUSEO ||| 博物馆
+SCIENCE FUND ||| FONDO CIENTÍFICO ||| 科学基金
+HARBOUR ||| PUERTO ||| 港口
+GARDEN ||| JARDÍN ||| 花园
+REPAIRS ||| TALLER ||| 修理铺
+TEAHOUSE ||| CASA DE TÉ ||| 茶馆
+BOATHOUSE ||| CASETA DE BOTES ||| 船屋
+TERMINAL ||| TERMINAL ||| 终端
+SHELF ||| ESTANTE ||| 书架
+ARMCHAIR ||| SILLÓN ||| 扶手椅
+CHALK ||| PIZARRA ||| 黑板
+CRATE ||| CAJA ||| 箱子
+PLANT ||| PLANTA ||| 植物
+BAIT ||| CEBO ||| 诱饵
+LENS ||| LUPA ||| 放大镜
+DNA SWAB ||| HISOPO DE ADN ||| DNA 拭子
+
+# --- window views
+meadows rolling away ||| praderas que se pierden a lo lejos ||| 绵延的草地
+the tall trees around town ||| los árboles altos alrededor del pueblo ||| 镇子周围的高树
+the sea beyond the roofs ||| el mar más allá de los tejados ||| 屋顶那边的大海
+the jungle pressing up to the houses ||| la selva que llega hasta las casas ||| 紧挨着房子的丛林
+reeds and still water ||| juncos y agua quieta ||| 芦苇和静水
+hills under a wide sky ||| colinas bajo un cielo amplio ||| 辽阔天空下的山丘
+snowfields to the horizon ||| campos de nieve hasta el horizonte ||| 一直延伸到天边的雪原
+dunes shimmering in the heat ||| dunas que tiemblan con el calor ||| 热气中闪烁的沙丘
+golden plains ||| llanuras doradas ||| 金色的平原
+black lava fields, smoking a little ||| campos de lava negra, que humean un poco ||| 冒着轻烟的黑色熔岩地
+the road going on and on ||| el camino que sigue y sigue ||| 一直延伸的道路
+In the dawn light you can see {0}. ||| A la luz del amanecer se ve {0}. ||| 晨光中你能看到{0}。
+In the evening light you can see {0}. ||| A la luz del atardecer se ve {0}. ||| 暮色中你能看到{0}。
+Outside you can see {0}. ||| Afuera se ve {0}. ||| 窗外你能看到{0}。
+Rain streams down the glass. ||| La lluvia corre por el vidrio. ||| 雨水顺着玻璃流下。
+Snow is falling. ||| Está nevando. ||| 正在下雪。
+Mist hangs over everything. ||| La niebla lo cubre todo. ||| 雾气笼罩着一切。
+The leaves have turned gold. ||| Las hojas se han vuelto doradas. ||| 树叶变成了金色。
+Frost whitens the ground. ||| La escarcha blanquea el suelo. ||| 霜把地面染白了。
+Rain taps on the dark glass. Lamps glow in the windows across the street. ||| La lluvia golpea el vidrio oscuro. Las lámparas brillan en las ventanas de enfrente. ||| 雨点敲打着漆黑的玻璃。街对面的窗户亮着灯。
+It is dark outside. Lamps glow in the windows across the street, and the stars are out. ||| Afuera está oscuro. Las lámparas brillan en las ventanas de enfrente, y han salido las estrellas. ||| 外面天黑了。街对面的窗户亮着灯，星星也出来了。
+
+# --- resting
+REST TILL DAWN ||| DESCANSAR HASTA EL ALBA ||| 休息到天亮
+NOT NOW ||| AHORA NO ||| 现在不
+It is night. The people of {0} offer you a corner to sleep in. ||| Es de noche. La gente de {0} te ofrece un rincón para dormir. ||| 天黑了。{0}的人们给你一个角落睡觉。
+It is getting dark. The people of {0} offer you a corner to sleep in. ||| Está oscureciendo. La gente de {0} te ofrece un rincón para dormir. ||| 天快黑了。{0}的人们给你一个角落睡觉。
+You sleep well. When you wake up, the sun is rising. ||| Duermes bien. Cuando despiertas, el sol está saliendo. ||| 你睡得很好。醒来时，太阳正在升起。
+{0} {1}: a new day of fieldwork. ||| {0} {1}: un nuevo día de trabajo de campo. ||| {0} 第 {1} 天：新的一天野外工作。
+
+# --- field station and science fund
+PUBLISH ||| PUBLICAR ||| 发表
+TREE OF LIFE ||| ÁRBOL DE LA VIDA ||| 生命之树
+FUNDING? ||| ¿FINANCIACIÓN? ||| 经费？
+BYE ||| ADIÓS ||| 再见
+Hello, researcher! ||| ¡Hola, colega! ||| 你好，研究员！
+How can the station help you today? ||| ¿En qué puede ayudarte hoy la estación? ||| 今天考察站能帮你什么？
+Let me run your DNA samples and send your hypotheses to peer review. ||| Analizaré tus muestras de ADN y enviaré tus hipótesis a revisión por pares. ||| 我来分析你的 DNA 样本，并把你的假说送去同行评审。
+Grant applications are online now. Use the GRANTS computer by the door of any town LIBRARY (purple roof). ||| Las solicitudes de subvención ahora son en línea. Usa la computadora de SUBVENCIONES junto a la puerta de cualquier BIBLIOTECA (techo morado). ||| 经费申请现在在线办理。请使用任何镇上图书馆（紫色屋顶）门边的经费电脑。
+Welcome to the {0}. ||| Te damos la bienvenida al {0}. ||| 欢迎来到{0}。
+We are the public agency that pays for research on this continent. ||| Somos la agencia pública que financia la investigación en este continente. ||| 我们是资助这片大陆科研的公共机构。
+Welcome to the {0}. We are the public agency that pays for research on this continent. ||| Te damos la bienvenida al {0}. Somos la agencia pública que financia la investigación en este continente. ||| 欢迎来到{0}。我们是资助这片大陆科研的公共机构。
+The prizes for your published papers and lineage links come from us, paid by the people of every town here. ||| Los premios por tus artículos publicados y tus enlaces de linaje salen de aquí, pagados por la gente de cada pueblo. ||| 你发表论文和谱系连接的奖金都来自我们，由这里每个镇的人们支付。
+You can apply for a grant right here, or at any LIBRARY computer. ||| Puedes solicitar una subvención aquí mismo, o en cualquier computadora de BIBLIOTECA. ||| 你可以就在这里申请经费，也可以在任何图书馆的电脑上申请。
+"Here, take this for your research." You received 1 {0}! ||| "Toma, esto es para tu investigación." ¡Recibiste 1 {0}! ||| “拿着，用在你的研究上吧。”你得到了 1 个{0}！
+GRANTS COMPUTER. Choose a funder, then video-call their program officer about your research plan. ||| COMPUTADORA DE SUBVENCIONES. Elige un financiador y luego haz una videollamada a su responsable de programa sobre tu plan de investigación. ||| 经费电脑。选择一个资助方，然后与其项目官员视频通话，介绍你的研究计划。
+
+# --- overworld banners and messages
+NEW TITLE ||| NUEVO TÍTULO ||| 新称号
+Code vision on ||| Visión de código activada ||| 代码视觉已开启
+Back on land ||| De vuelta en tierra ||| 回到陆地
+Your tech: {0} ||| Tu tecnología: {0} ||| 你的技术：{0}
+Farms: {0} ||| Granjas: {0} ||| 农场：{0}
+Community: {0} ||| Comunidad: {0} ||| 社区：{0}
+{0} wore off ||| {0} se te pasó ||| {0}消退了
+POISONED ||| ENVENENAMIENTO ||| 中毒
+FEVER ||| FIEBRE ||| 发烧
+RASH ||| SARPULLIDO ||| 皮疹
+CHILLED ||| HIPOTERMIA ||| 受寒
+The water is cold... ||| El agua está fría... ||| 水好冷……
+{0} (home) ||| {0} (hogar) ||| {0}（家乡）
+{0} (temperate) ||| {0} (templado) ||| {0}（温带）
+{0} (cold) ||| {0} (frío) ||| {0}（寒冷）
+{0} (tropical) ||| {0} (tropical) ||| {0}（热带）
+{0} (dry) ||| {0} (seco) ||| {0}（干燥）
+{0} (rainy) ||| {0} (lluvioso) ||| {0}（多雨）
+{0} (frozen) ||| {0} (helado) ||| {0}（冰封）
+temperate ||| templado ||| 温带
+cold ||| frío ||| 寒冷
+tropical ||| tropical ||| 热带
+dry ||| seco ||| 干燥
+rainy ||| lluvioso ||| 多雨
+frozen ||| helado ||| 冰封
+Reached the continent of {0} ||| Llegaste al continente de {0} ||| 到达了{0}大陆
+LAND HO! You reach {0}, a {1} continent. ||| ¡TIERRA A LA VISTA! Llegas a {0}, un continente {1}. ||| 看到陆地了！你到达了{0}，一片{1}大陆。
+Its plants and animals are not the ones from home: a whole new tree of life for science to map. ||| Sus plantas y animales no son los de casa: todo un nuevo árbol de la vida para que la ciencia lo trace. ||| 这里的动植物和家乡的不一样：一整棵新的生命之树等待科学去描绘。
+People have lived on {0} for thousands of years. Among themselves they speak their own language and call the creatures by their own names; with travellers they use the trade tongue of the harbours, as you do. ||| Hay gente viviendo en {0} desde hace miles de años. Entre sí hablan su propia lengua y llaman a las criaturas con sus propios nombres; con quienes viajan usan la lengua de comercio de los puertos, igual que tú. ||| 人们在{0}已经生活了几千年。他们之间说自己的语言，用自己的名字称呼生物；和旅人交流时，他们和你一样使用港口的通商语。
+Open sea - A: snorkel ||| Mar abierto - A: bucear ||| 开阔海域 - A：浮潜
+The open sea! The water is deep and clear. ||| ¡Mar abierto! El agua es profunda y clara. ||| 开阔的海洋！海水又深又清。
+Press A while swimming to SNORKEL: there is a whole world down there. ||| Pulsa A mientras nadas para BUCEAR: hay todo un mundo allá abajo. ||| 游泳时按 A 可以浮潜：下面有一整个世界。
+Arrived in {0} ||| Llegaste a {0} ||| 到达了{0}
+No FOCUS species here ||| No hay especies FOCO aquí ||| 这里没有重点物种
+Your plan: a {0}! ||| Tu plan: ¡{0}! ||| 你的计划：{0}！
+SNORKEL ||| BUCEAR ||| 浮潜
+STAY ||| QUEDARSE ||| 留下
+The sea floor glints far below. Take a breath and dive? ||| El fondo del mar brilla muy abajo. ¿Tomas aire y buceas? ||| 海底在远处闪闪发光。深吸一口气潜下去吗？
+SWIM ||| NADAR ||| 游泳
+The water is clear and calm. Something swims just out of sight... Swim out? ||| El agua está clara y tranquila. Algo nada justo fuera de la vista... ¿Nadas mar adentro? ||| 水清澈而平静。有什么东西在视线外游动……游出去吗？
+Swimming! Water species live here ||| ¡Nadando! Aquí viven especies acuáticas ||| 游泳中！这里住着水生物种
+You found a supply crate. Inside: {0} {1}! ||| Encontraste una caja de suministros. Dentro: ¡{0} {1}! ||| 你发现了一个补给箱。里面有：{0} 个{1}！
+You found a supply crate. Inside: {0} {1}! (Your tech opened it carefully.) ||| Encontraste una caja de suministros. Dentro: ¡{0} {1}! (Tu tecnología la abrió con cuidado.) ||| 你发现了一个补给箱。里面有：{0} 个{1}！（你的技术小心地打开了它。）
+(Your tech opened it carefully.) ||| (Tu tecnología la abrió con cuidado.) ||| （你的技术小心地打开了它。）
+Here it is {0} ||| Aquí es {0} ||| 这里是{0}
+On {0} it is {1}, not {2}. ||| En {0} es {1}, no {2}. ||| 在{0}现在是{1}，不是{2}。
+This land lies on the other side of the world: when it is summer at home, it is winter here. ||| Esta tierra está al otro lado del mundo: cuando en casa es verano, aquí es invierno. ||| 这片土地在世界的另一边：家乡是夏天时，这里是冬天。
+Warm lands have no winter: their year is a WET season and a DRY season. ||| Las tierras cálidas no tienen invierno: su año es una estación HÚMEDA y una estación SECA. ||| 温暖的地方没有冬天：它们的一年分为雨季和旱季。
+{0} begins ||| Empieza {0} ||| {0}开始了
+The season turns: {0} has come. ||| Cambia la estación: ha llegado {0}. ||| 季节变换：{0}到了。
+spring ||| la primavera ||| 春天
+summer ||| el verano ||| 夏天
+autumn ||| el otoño ||| 秋天
+winter ||| el invierno ||| 冬天
+wet season ||| la estación húmeda ||| 雨季
+dry season ||| la estación seca ||| 旱季
+The leaves and grass change colour, and some creatures leave or come back: MIGRANTS leave in the lean season (winter, or the dry season in warm lands). Farms and gardens rest then too. ||| Las hojas y la hierba cambian de color, y algunas criaturas se van o vuelven: las MIGRATORIAS se van en la estación de escasez (el invierno, o la estación seca en tierras cálidas). Las granjas y los huertos también descansan entonces. ||| 树叶和草地变了颜色，有些生物离开或归来：候鸟类在匮乏季节（冬天，或温暖地区的旱季）离开。农场和花园那时也会休息。
+A good naturalist notes the date and the season with every observation. ||| En el trabajo naturalista, cada observación lleva su fecha y su estación. ||| 优秀的博物学家会在每条观察记录里写下日期和季节。
+Dawn ||| Amanecer ||| 黎明
+Morning ||| Mañana ||| 早晨
+Dusk ||| Atardecer ||| 黄昏
+Night falls ||| Cae la noche ||| 夜幕降临
+Night falls. Different creatures come out in the dark: some species are only active at NIGHT, others at dawn and dusk. ||| Cae la noche. Otras criaturas salen en la oscuridad: algunas especies solo están activas de NOCHE, otras al amanecer y al atardecer. ||| 夜幕降临。黑暗中会出现不同的生物：有些物种只在夜间活动，有些在黎明和黄昏。
+Town windows glow. Markets, stations and hospitals keep a NIGHT SHIFT, and you can rest in any building until it gets light. ||| Las ventanas del pueblo brillan. Mercados, estaciones y hospitales tienen TURNO DE NOCHE, y puedes descansar en cualquier edificio hasta que amanezca. ||| 镇上的窗户亮了。市场、考察站和医院都有夜班，你可以在任何建筑里休息到天亮。
+Rain ||| Lluvia ||| 下雨
+Snow ||| Nieve ||| 下雪
+Mist ||| Niebla ||| 起雾
+It starts to rain. Most creatures take shelter: you will meet fewer of them until it clears. ||| Empieza a llover. La mayoría de las criaturas se refugian: verás menos hasta que escampe. ||| 开始下雨了。大多数生物都躲起来了：雨停之前你会遇到的更少。
+ON THE TRAIN - hold B: faster ||| EN EL TREN - mantén B: más rápido ||| 乘火车中 - 按住 B：加速
+ON THE FERRY - hold B: faster ||| EN EL FERRY - mantén B: más rápido ||| 乘渡轮中 - 按住 B：加速
+SAVED ✓ ||| GUARDADO ✓ ||| 已保存 ✓

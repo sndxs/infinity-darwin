@@ -19,6 +19,7 @@
 // (the last step n more times). The usual first idea, `times`, is common in
 // the candidates; only programs where n differs from the length separate it.
 import { RNG } from '../rng.js';
+import { T } from '../i18n.js';
 
 const KINDS = {
   Biology: { label: 'SONG', verb: 'singing', sym: ['chirp', 'trill', 'buzz', 'whistle'], ab: 'CTBW', len: 'PHRASES', who: 'It sings' },
@@ -45,7 +46,7 @@ const plural = (K, n) => { const w = K.len.toLowerCase(); return n === 1 ? w.rep
 function make(disc) {
   const K = KINDS[disc];
   const code = (seq) => seq.map((s) => K.ab[s]).join('');
-  const words = (seq) => seq.map((s) => K.sym[s]).join(' ');
+  const words = (seq) => seq.map((s) => T(K.sym[s])).join(' '); // each note in the player's language
   const B = {
     key: 'repeat',
     pv: 1,

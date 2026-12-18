@@ -1,0 +1,263 @@
+# Stage 2j: the skills model (ecd/model.js): what each skill means, and the
+# strengths, needs-work lines and tips of the career screen and debriefs.
+# The good/bad phrases follow "You ..." in English; in Spanish they are
+# written as complete second-person verbs, and the frames drop "you".
+# English ||| Spanish ||| Chinese
+
+# --- frames
+You {0} ({1}). ||| Bien: {0} ({1}). ||| 你{0}（{1}）。
+{0} of your last {1} ||| {0} de tus últimos {1} ||| 最近 {1} 次中有 {0} 次
+{0} of {1} ||| {0} de {1} ||| {1} 次中有 {0} 次
+Needs work: you {0} ({1} of your last {2}). ||| A mejorar: {0} ({1} de tus últimos {2}). ||| 需要改进：你{0}（最近 {2} 次中有 {1} 次）。
+Needs work: you {0} ({1} of {2}). ||| A mejorar: {0} ({1} de {2}). ||| 需要改进：你{0}（{2} 次中有 {1} 次）。
+TIP: {0} ||| CONSEJO: {0} ||| 提示：{0}
+Work on {0}: {1} ||| Trabaja en {0}: {1} ||| 练习{0}：{1}
+{0}: {1} Or take the test here. ||| {0}: {1} O haz la prueba aquí. ||| {0}：{1} 或者在这里参加测试。
+hypothesis forming ||| la formulación de hipótesis ||| 提出假说
+experimental design ||| el diseño experimental ||| 实验设计
+evidence & falsification ||| la evidencia y la falsación ||| 证据与证伪
+sampling & replication ||| el muestreo y la replicación ||| 抽样与重复
+belief revision ||| la revisión de ideas ||| 修正观点
+reasoning with variation ||| el razonamiento con variación ||| 处理变异的推理
+evolution & genetics ||| la evolución y la genética ||| 进化与遗传
+research ethics ||| la ética de la investigación ||| 科研伦理
+game understanding ||| la comprensión del juego ||| 理解游戏
+Student ||| Estudiante ||| 学生
+Undergraduate ||| Estudiante de grado ||| 本科生
+B.Sc. ||| Licenciatura ||| 学士
+M.Sc. ||| Máster ||| 硕士
+Ph.D. ||| Doctorado ||| 博士
+Professor ||| Cátedra ||| 教授
+Laureate ||| Eminencia ||| 桂冠学者
+NEW TITLE: {0} in Science! Four of your five core research skills are at {1} level or above. ||| NUEVO TÍTULO: ¡{0} en Ciencias! Cuatro de tus cinco habilidades centrales de investigación están en nivel {1} o superior. ||| 新称号：科学{0}！你五项核心研究技能中有四项达到了{1}或以上。
+NEW TITLE: {0} in {1}, earned by how you research its species. ||| NUEVO TÍTULO: {0} en {1}, ganado por cómo investigas sus especies. ||| 新称号：{1}{0}，凭你研究其物种的方式获得。
+Go into the tall grass, observe a specimen and propose your first hypothesis! ||| ¡Entra en la hierba alta, observa un ejemplar y propón tu primera hipótesis! ||| 走进高草丛，观察一个标本，提出你的第一个假说！
+
+# --- what each skill is, and how to practise it
+Proposing explanations that fit ALL the data, at the right moment (not after a single case), and committing to them. ||| Proponer explicaciones que encajen con TODOS los datos, en el momento justo (no tras un solo caso), y comprometerse con ellas. ||| 在恰当的时机（而不是只看一个例子之后）提出符合所有数据的解释，并坚持它们。
+propose hypotheses (HYPOTHESIS) during encounters. ||| propón hipótesis (HIPÓTESIS) durante los encuentros. ||| 在遭遇中提出假说（假说）。
+Designing informative tests: new cases, one variable at a time, and tests where rival ideas disagree. ||| Diseñar pruebas informativas: casos nuevos, una variable a la vez, y pruebas donde las ideas rivales discrepan. ||| 设计有信息量的测试：新情况、一次只变一个变量、让对立想法产生分歧的测试。
+design your own experiments with TEST. ||| diseña tus propios experimentos con PROBAR. ||| 用“测试”设计你自己的实验。
+Testing ideas where they could fail, and judging when evidence is strong enough to survive peer review. ||| Poner a prueba las ideas donde podrían fallar, y juzgar cuándo la evidencia es lo bastante fuerte para superar la revisión por pares. ||| 在想法可能失败的地方测试它们，并判断证据何时足以通过同行评审。
+TEST a working hypothesis and take claims to peer review. ||| PRUEBA una hipótesis de trabajo y lleva tus afirmaciones a revisión por pares. ||| 测试一个工作假说，并把结论送去同行评审。
+Gathering enough cases from different individuals and encounters; building samples such as DNA collections. ||| Reunir suficientes casos de distintos individuos y encuentros; formar muestras como colecciones de ADN. ||| 从不同个体和遭遇中收集足够多的案例；建立 DNA 收藏之类的样本。
+swab DNA (SAMPLE) and confirm ideas across several encounters. ||| toma ADN con el hisopo (MUESTRA) y confirma ideas en varios encuentros. ||| 用拭子取 DNA（取样），并在多次遭遇中确认想法。
+Updating ideas when evidence contradicts them, and using the failed case to find a better idea. ||| Actualizar las ideas cuando la evidencia las contradice, y usar el caso fallido para encontrar una idea mejor. ||| 当证据与想法矛盾时更新想法，并用失败的案例找到更好的想法。
+when a hypothesis is refuted, propose a revised one. ||| cuando una hipótesis quede refutada, propón una revisada. ||| 当假说被推翻时，提出一个修正后的假说。
+Working with variable data: judging ideas by how well they fit most cases, gathering bigger samples, and using DNA to explain why individuals differ. ||| Trabajar con datos variables: juzgar las ideas por lo bien que encajan con la mayoría de los casos, reunir muestras más grandes, y usar el ADN para explicar por qué difieren los individuos. ||| 处理有变异的数据：根据想法符合多数案例的程度来判断它们，收集更大的样本，并用 DNA 解释个体为何不同。
+study species where some individuals carry a variant (harder puzzles have more of them). ||| estudia especies en las que algunos individuos llevan una variante (los enigmas más difíciles tienen más). ||| 研究部分个体带有变异的物种（越难的谜题变异越多）。
+Relating species through lineage and DNA: exploring relatives, sequencing and comparing relatives. ||| Relacionar especies por linaje y ADN: explorar parientes, secuenciarlos y compararlos. ||| 通过谱系和 DNA 把物种联系起来：探索亲缘物种，测序并比较它们。
+travel farther, and sequence species together with their relatives. ||| viaja más lejos, y secuencia especies junto con sus parientes. ||| 走得更远，把物种和它们的亲缘物种一起测序。
+Doing science responsibly: reporting honestly and giving credit, caring for the creatures you study (replace, reduce, refine), working safely, and weighing who could be helped or harmed by a finding. ||| Hacer ciencia con responsabilidad: informar con honestidad y reconocer el mérito ajeno, cuidar a las criaturas que estudias (reemplazar, reducir, refinar), trabajar con seguridad, y sopesar a quién podría ayudar o dañar un hallazgo. ||| 负责任地做科学：如实报告并注明功劳，善待你研究的生物（替代、减少、优化），安全工作，并权衡一项发现可能帮助或伤害谁。
+face the ethical choices you meet on the road and in the Library tests, and give reasons that weigh harms, alternatives and the people affected. ||| afronta las decisiones éticas que encuentres en el camino y en las pruebas de la Biblioteca, y da razones que sopesen daños, alternativas y a las personas afectadas. ||| 面对路上和图书馆测试中遇到的伦理选择，给出权衡伤害、替代方案和受影响者的理由。
+Understanding how this world works: tools, items, stations, exploration and the research cycle. ||| Entender cómo funciona este mundo: herramientas, objetos, estaciones, exploración y el ciclo de investigación. ||| 理解这个世界如何运作：工具、物品、考察站、探索和研究循环。
+explore towns, use items and visit stations. ||| explora pueblos, usa objetos y visita estaciones. ||| 探索城镇、使用物品、拜访考察站。
+
+# --- evidence rules: good, bad, tip
+proposed hypotheses that fit all your notes ||| propusiste hipótesis que encajan con todas tus notas ||| 提出了符合你所有笔记的假说
+proposed hypotheses that your own notes already contradicted ||| propusiste hipótesis que tus propias notas ya contradecían ||| 提出了你自己的笔记已经否定的假说
+Before proposing, read every note: one case the idea predicts wrongly rules it out. ||| Antes de proponer, lee todas las notas: un solo caso que la idea predice mal la descarta. ||| 提出之前，读一遍每条笔记：只要有一个案例预测错了，这个想法就被排除了。
+collected 3+ observations before proposing ||| reuniste 3 o más observaciones antes de proponer ||| 在提出之前收集了 3 条以上的观察
+proposed a hypothesis after only 1 or 2 observations ||| propusiste una hipótesis tras solo 1 o 2 observaciones ||| 只观察了 1 到 2 次就提出了假说
+Collect a few observations first: OBSERVE gives 2 data points for 1 patience. One case does not make a theory. ||| Primero reúne algunas observaciones: OBSERVAR da 2 datos por 1 de paciencia. Un caso no hace una teoría. ||| 先收集几次观察：“观察”用 1 点耐心换 2 个数据。一个案例成不了理论。
+committed to a hypothesis once you had data ||| te comprometiste con una hipótesis cuando ya tenías datos ||| 有了数据后就确定了一个假说
+left encounters with plenty of data but no hypothesis ||| dejaste encuentros con muchos datos pero sin hipótesis ||| 离开遭遇时数据充足却没有提出假说
+Science needs a bold guess. When your notes rule out most options, propose one and test it. ||| La ciencia necesita una conjetura audaz. Cuando tus notas descartan la mayoría de las opciones, propón una y ponla a prueba. ||| 科学需要大胆的猜想。当笔记排除了大多数选项时，提出一个并测试它。
+tested new cases ||| probaste casos nuevos ||| 测试了新情况
+repeated a test you already had, on the same specimen ||| repetiste una prueba que ya tenías, con el mismo ejemplar ||| 在同一个标本上重复了已经做过的测试
+Repeating the same test on the same specimen adds no information. Try a new input. ||| Repetir la misma prueba con el mismo ejemplar no aporta información. Prueba un valor nuevo. ||| 在同一个标本上重复同样的测试不会增加信息。试一个新的输入。
+chose tests that separate rival hypotheses ||| elegiste pruebas que separan hipótesis rivales ||| 选择了能区分对立假说的测试
+ran tests where all remaining hypotheses predict the same thing ||| hiciste pruebas en las que todas las hipótesis restantes predicen lo mismo ||| 做了所有剩余假说预测都相同的测试
+Open HYPOTHESIS to see the rival ideas, then design a test where they DISAGREE. ||| Abre HIPÓTESIS para ver las ideas rivales, y luego diseña una prueba en la que DISCREPEN. ||| 打开“假说”查看对立的想法，然后设计一个让它们产生分歧的测试。
+changed one variable at a time ||| cambiaste una variable a la vez ||| 一次只改变一个变量
+changed several variables in one step ||| cambiaste varias variables en un solo paso ||| 一步里改变了好几个变量
+Change only ONE thing (amount, colour, form, or one trait of the decoy) between tests, so you know what caused the effect. ||| Cambia solo UNA cosa (cantidad, color, forma o un rasgo del señuelo) entre pruebas, para saber qué causó el efecto. ||| 两次测试之间只改变一样东西（数量、颜色、形态或诱饵的一个特征），这样你才知道是什么导致了结果。
+tested your hypothesis where it could fail ||| pusiste a prueba tu hipótesis donde podía fallar ||| 在假说可能失败的地方测试了它
+only ran safe tests where every idea agrees ||| solo hiciste pruebas seguras en las que todas las ideas coinciden ||| 只做了所有想法都一致的稳妥测试
+A strong test is one your hypothesis could FAIL: pick inputs where it predicts something different from its rivals. ||| Una prueba fuerte es una que tu hipótesis podría NO SUPERAR: elige valores en los que prediga algo distinto que sus rivales. ||| 强有力的测试是假说可能失败的测试：选择它的预测与对手不同的输入。
+passed peer review ||| superaste la revisión por pares ||| 通过了同行评审
+had claims rejected by peer review ||| la revisión por pares rechazó tus afirmaciones ||| 结论被同行评审驳回
+Rejections mean your confirmations were too easy. Include risky tests before claiming. ||| Los rechazos significan que tus confirmaciones fueron demasiado fáciles. Incluye pruebas arriesgadas antes de afirmar. ||| 被驳回说明你的确认太容易了。下结论前加入有风险的测试。
+proposed ideas that explain the new case after a refutation ||| tras una refutación, propusiste ideas que explican el caso nuevo ||| 在被推翻后提出了能解释新案例的想法
+proposed ideas the evidence still contradicted after a refutation ||| tras una refutación, propusiste ideas que la evidencia seguía contradiciendo ||| 在被推翻后提出的想法仍与证据矛盾
+When a prediction fails, that case is your most valuable note. Your next idea must explain it. ||| Cuando una predicción falla, ese caso es tu nota más valiosa. Tu siguiente idea debe explicarlo. ||| 预测失败时，那个案例就是你最宝贵的笔记。你的下一个想法必须能解释它。
+quickly tried a revised idea after a refutation ||| tras una refutación, probaste enseguida una idea revisada ||| 被推翻后很快尝试了修正后的想法
+walked away right after a refutation ||| te fuiste justo después de una refutación ||| 被推翻后马上离开了
+Right after a refutation the specimen is still there: use it to test a revised idea. ||| Justo después de una refutación el ejemplar sigue ahí: úsalo para probar una idea revisada. ||| 刚被推翻时标本还在：用它来测试修正后的想法。
+confirmed hypotheses across several encounters ||| confirmaste hipótesis en varios encuentros ||| 在多次遭遇中确认了假说
+claimed hypotheses based on a single encounter ||| afirmaste hipótesis basadas en un solo encuentro ||| 只根据一次遭遇就下了结论
+Check your idea again in another encounter with other individuals. Findings that replicate are more trustworthy. ||| Vuelve a comprobar tu idea en otro encuentro con otros individuos. Los hallazgos que se replican son más fiables. ||| 在另一次遭遇中用其他个体再检验你的想法。能重复的发现更可信。
+collected DNA from species you had not sequenced ||| recogiste ADN de especies que no habías secuenciado ||| 采集了尚未测序物种的 DNA
+met unsequenced species with swabs in your bag and took no sample ||| encontraste especies sin secuenciar con hisopos en tu bolsa y no tomaste muestra ||| 包里有拭子，遇到未测序的物种却没有取样
+Every new species is a chance to take a DNA swab. Genomes are evidence too. ||| Cada especie nueva es una oportunidad para tomar una muestra de ADN. Los genomas también son evidencia. ||| 每个新物种都是采集 DNA 的机会。基因组也是证据。
+sampled more individuals of species you had already sequenced ||| tomaste muestras de más individuos de especies ya secuenciadas ||| 为已测序的物种采集了更多个体的样本
+Several samples of one species reveal its genetic diversity. ||| Varias muestras de una especie revelan su diversidad genética. ||| 同一物种的多个样本能揭示它的遗传多样性。
+sequenced relatives to compare their genomes ||| secuenciaste parientes para comparar sus genomas ||| 为亲缘物种测序以比较基因组
+sequenced a species but not its known relatives ||| secuenciaste una especie pero no sus parientes conocidos ||| 测了一个物种的序列，却没测它已知的亲戚
+Sequence a species AND its older relative: the journal then shows what changed since their lineages split. ||| Secuencia una especie Y su pariente más antiguo: el diario mostrará qué cambió desde que sus linajes se separaron. ||| 给一个物种和它更古老的亲戚都测序：日志会显示它们的谱系分开后发生了什么变化。
+studied genome comparisons in the journal ||| estudiaste comparaciones de genomas en el diario ||| 在日志中研究了基因组比较
+Open a species in the JOURNAL and press right to study its genome and compare it with its older relative. ||| Abre una especie en el DIARIO y pulsa derecha para estudiar su genoma y compararlo con su pariente más antiguo. ||| 在日志中打开一个物种，按右键研究它的基因组，并与更古老的亲戚比较。
+travelled far enough to meet later branches of the tree of life ||| viajaste lo bastante lejos para encontrar ramas más nuevas del árbol de la vida ||| 走得足够远，遇到了生命之树上更新的分支
+Lineages split again the farther they spread from the first town. Travel farther to meet their newer relatives. ||| Los linajes se dividen de nuevo cuanto más se alejan del primer pueblo. Viaja más lejos para conocer a sus parientes más nuevos. ||| 谱系离第一个镇越远就分化得越多。走得更远，去见它们更新的亲戚。
+used bait when patience was low ||| usaste cebo cuando quedaba poca paciencia ||| 在耐心不足时使用了诱饵
+used bait while the specimen still had plenty of patience ||| usaste cebo cuando el ejemplar aún tenía mucha paciencia ||| 在标本还很有耐心时就用了诱饵
+Save BAIT for when patience is nearly gone. ||| Guarda el CEBO para cuando la paciencia casi se agote. ||| 把诱饵留到耐心快耗尽时再用。
+used the lens when several rival ideas remained ||| usaste la lupa cuando quedaban varias ideas rivales ||| 在还剩几个对立想法时使用了放大镜
+used the lens when it could barely help ||| usaste la lupa cuando apenas podía ayudar ||| 在放大镜几乎帮不上忙时用了它
+A LENS is most useful when many hypotheses are still standing. ||| La LUPA es más útil cuando aún quedan en pie muchas hipótesis. ||| 当还有很多假说成立时，放大镜最有用。
+made use of encounters ||| aprovechaste los encuentros ||| 充分利用了遭遇
+left encounters without doing anything ||| dejaste encuentros sin hacer nada ||| 什么都没做就离开了遭遇
+Even a quick OBSERVE adds data to your notes. ||| Hasta un OBSERVAR rápido añade datos a tus notas. ||| 哪怕快速“观察”一下也能给笔记增加数据。
+discovered new towns ||| descubriste pueblos nuevos ||| 发现了新的城镇
+Follow the roads: every town has a station. ||| Sigue los caminos: cada pueblo tiene una estación. ||| 沿着路走：每个镇都有考察站。
+collected supplies from crates ||| recogiste suministros de las cajas ||| 从箱子里收集了补给
+Supply crates hold bait, lenses and swabs. ||| Las cajas de suministros guardan cebo, lupas e hisopos. ||| 补给箱里有诱饵、放大镜和拭子。
+used your journal, map and career screens ||| usaste el diario, el mapa y la pantalla de carrera ||| 使用了日志、地图和职业界面
+ENTER opens your journal and career; M shows the world map. ||| ENTER abre tu diario y tu carrera; M muestra el mapa del mundo. ||| ENTER 打开日志和职业；M 显示世界地图。
+published follow-up papers with bigger samples ||| publicaste artículos de seguimiento con muestras más grandes ||| 发表了样本更大的后续论文
+After your first paper, keep observing new individuals: n=4, 8, 16 and 32 make stronger papers. ||| Después de tu primer artículo, sigue observando individuos nuevos: n=4, 8, 16 y 32 dan artículos más sólidos. ||| 第一篇论文之后，继续观察新个体：n=4、8、16 和 32 能写出更有力的论文。
+stated a clear question or hypothesis in a grant proposal ||| planteaste una pregunta o hipótesis clara en una solicitud de subvención ||| 在经费申请中提出了明确的问题或假说
+wrote proposals without a research question ||| escribiste solicitudes sin una pregunta de investigación ||| 写的申请没有研究问题
+In proposals, write your hypothesis explicitly: "I will test whether X happens when Y". ||| En las solicitudes, escribe tu hipótesis de forma explícita: "Pondré a prueba si X ocurre cuando Y". ||| 在申请中明确写出你的假说：“我将测试 Y 时 X 是否会发生”。
+explained the method in a grant proposal ||| explicaste el método en una solicitud de subvención ||| 在经费申请中解释了方法
+wrote proposals without saying how you would test the idea ||| escribiste solicitudes sin decir cómo pondrías a prueba la idea ||| 写的申请没说要怎样测试想法
+Say how you will test your idea: what you will observe, change or sample. ||| Di cómo pondrás a prueba tu idea: qué observarás, qué cambiarás o de qué tomarás muestras. ||| 说明你将如何测试想法：你要观察、改变或采样什么。
+planned a sample of 4+ individuals in a proposal ||| planificaste una muestra de 4 o más individuos en una solicitud ||| 在申请中计划了 4 个以上个体的样本
+wrote proposals without a sample size (or n<4) ||| escribiste solicitudes sin tamaño de muestra (o con n<4) ||| 写的申请没有样本量（或 n<4）
+Plan your sample size in advance: write how many individuals you will study (n=8 or more is strong). ||| Planifica de antemano el tamaño de tu muestra: escribe cuántos individuos estudiarás (n=8 o más es sólido). ||| 提前规划样本量：写明你要研究多少个体（n=8 或以上就很有力）。
+completed a research adventure ||| completaste una aventura de investigación ||| 完成了一次研究冒险
+Notice boards in every town offer adventures: censuses, collaborations, replications, expeditions. ||| Los tablones de anuncios de cada pueblo ofrecen aventuras: censos, colaboraciones, replicaciones, expediciones. ||| 每个镇的公告板都提供冒险：普查、合作、重复研究、远征。
+turned science and remnants into a working instrument ||| convertiste ciencia y restos en un instrumento que funciona ||| 把科学和遗留物变成了能用的仪器
+tried to build before having the science or the parts ||| intentaste construir antes de tener la ciencia o las piezas ||| 在还没有科学或零件时就尝试建造
+At a BIOTECH LAB, instruments need remnants AND established rules (and later DNA). Check the list before you build. ||| En un LAB. BIOTEC., los instrumentos necesitan restos Y reglas establecidas (y más adelante ADN). Revisa la lista antes de construir. ||| 在生物技术实验室，仪器需要遗留物和已确立的规则（之后还需要 DNA）。建造前先看清单。
+treated a sick animal only once its symptoms pointed to a single disease ||| trataste a un animal enfermo solo cuando sus síntomas apuntaban a una única enfermedad ||| 在症状只指向一种疾病时才治疗病畜
+treated a sick animal on a guess, before the symptoms narrowed it down ||| trataste a un animal enfermo a ciegas, antes de que los síntomas acotaran la enfermedad ||| 在症状缩小范围之前就凭猜测治疗病畜
+EXAMINE a sick animal until only one disease fits all its symptoms, then TREAT it with the medicine for that disease. ||| EXAMINA a un animal enfermo hasta que solo una enfermedad encaje con todos sus síntomas, y luego TRÁTALO con la medicina para esa enfermedad. ||| 检查病畜，直到只有一种疾病符合所有症状，再用对应的药治疗。
+predicted a mixture from known properties and it reacted ||| predijiste una mezcla a partir de propiedades conocidas y reaccionó ||| 根据已知性质预测了混合物，它真的起了反应
+mixed essences whose known properties could not react ||| mezclaste esencias cuyas propiedades conocidas no podían reaccionar ||| 混合了已知性质不可能反应的精华
+Before mixing, check the properties of each essence: a recipe forms only if all its properties are in the flask. ||| Antes de mezclar, revisa las propiedades de cada esencia: una receta solo se forma si todas sus propiedades están en el matraz. ||| 混合前检查每种精华的性质：只有所有性质都在烧瓶里时配方才会形成。
+used a lure in the habitat where its species lives ||| usaste un señuelo en el hábitat donde vive su especie ||| 在物种栖息的地方使用了引诱物
+A lure only works in its species habitat: grass, ferns, scrub or water. ||| Un señuelo solo funciona en el hábitat de su especie: hierba, helechos, matorral o agua. ||| 引诱物只在其物种的栖息地有效：草丛、蕨丛、灌丛或水中。
+found a species again in the habitat it was first recorded in ||| volviste a encontrar una especie en el hábitat donde se registró por primera vez ||| 在最初记录的栖息地再次找到了一个物种
+Your JOURNAL says where each species lives. Go to that habitat to find it again. ||| Tu DIARIO dice dónde vive cada especie. Ve a ese hábitat para volver a encontrarla. ||| 你的日志记录了每个物种住在哪里。去那个栖息地就能再找到它。
+read papers by other researchers ||| leíste artículos de otras personas investigadoras ||| 阅读了其他研究员的论文
+Read the journals in your LIBRARY: other researchers give you data and ideas to test. ||| Lee las revistas en tu BIBLIOTECA: otras personas investigadoras te dan datos e ideas para poner a prueba. ||| 阅读图书馆里的期刊：其他研究员会给你数据和可供检验的想法。
+checked published claims against your own data ||| contrastaste afirmaciones publicadas con tus propios datos ||| 用自己的数据检验了已发表的结论
+Treat published claims as hypotheses: test them yourself, especially when their sample was small. ||| Trata las afirmaciones publicadas como hipótesis: ponlas a prueba tú, sobre todo si su muestra era pequeña. ||| 把已发表的结论当作假说：亲自检验，尤其是样本很小的时候。
+described your results honestly to funders ||| describiste tus resultados con honestidad ante quienes financian ||| 向资助方如实描述了你的结果
+claimed results your notes do not support ||| afirmaste resultados que tus notas no respaldan ||| 声称了笔记不支持的结果
+Only claim what your notes and published papers show; say clearly what is still unknown. ||| Afirma solo lo que muestran tus notas y tus artículos publicados; di con claridad lo que aún no se sabe. ||| 只声称笔记和已发表论文能证明的东西；清楚说明哪些仍然未知。
+wrote focused proposals that match the funder ||| escribiste solicitudes centradas que encajan con quien financia ||| 写了切合资助方的聚焦申请
+wrote proposals that miss the species or the funder's interest ||| escribiste solicitudes que no encajan con la especie o con el interés de quien financia ||| 写的申请没对上物种或资助方的兴趣
+Name a species you have met, and read what each funder likes before writing. ||| Nombra una especie que hayas visto, y lee qué le interesa a cada financiador antes de escribir. ||| 写一个你见过的物种，并在动笔前了解每个资助方喜欢什么。
+brought samples and claims to field stations ||| llevaste muestras y afirmaciones a las estaciones de campo ||| 把样本和结论带到了考察站
+Field stations sequence DNA and run peer review. Visit them often. ||| Las estaciones de campo secuencian ADN y hacen revisión por pares. Visítalas a menudo. ||| 考察站负责 DNA 测序和同行评审。常去看看。
+identified cells under the microscope from the structures that prove their kind ||| identificaste células al microscopio por las estructuras que demuestran su tipo ||| 根据能证明类型的结构在显微镜下识别了细胞
+classified cells without the structure that settles it ||| clasificaste células sin la estructura que lo decide ||| 在没有决定性结构的情况下给细胞分类
+Look for what tells kinds apart: a nucleus or not, a cell wall or not, chloroplasts or not. A membrane or DNA alone settles nothing: every cell has them. ||| Busca lo que distingue los tipos: núcleo o no, pared celular o no, cloroplastos o no. Una membrana o el ADN por sí solos no deciden nada: todas las células los tienen. ||| 找能区分类型的特征：有没有细胞核、有没有细胞壁、有没有叶绿体。只凭细胞膜或 DNA 什么也决定不了：每个细胞都有。
+answered test questions on {0} correctly ||| respondiste bien preguntas de prueba sobre {0} ||| 正确回答了关于{0}的测试题
+missed test questions on {0} ||| fallaste preguntas de prueba sobre {0} ||| 答错了关于{0}的测试题
+Take the test again after practising {0} in the field. ||| Vuelve a hacer la prueba después de practicar {0} en el campo. ||| 在野外练习{0}之后再考一次。
+chose the idea that fits the most notes when individuals vary ||| elegiste la idea que encaja con más notas cuando los individuos varían ||| 个体有差异时选择了符合最多笔记的想法
+chose an idea that fits fewer notes than a rival ||| elegiste una idea que encaja con menos notas que una rival ||| 选择了比对手符合笔记更少的想法
+When some individuals are variants, no idea fits every note. Pick the one that fits the MOST, as HYPOTHESIS shows. ||| Cuando algunos individuos son variantes, ninguna idea encaja con todas las notas. Elige la que encaje con MÁS, como muestra HIPÓTESIS. ||| 当有些个体是变异体时，没有想法能符合每条笔记。选择符合最多的那个，“假说”会显示。
+gathered 6+ notes before proposing in a variable species ||| reuniste 6 o más notas antes de proponer en una especie variable ||| 在有变异的物种中提出前收集了 6 条以上笔记
+proposed after only a few notes in a variable species ||| propusiste tras solo unas pocas notas en una especie variable ||| 在有变异的物种中只看了几条笔记就提出了
+With variants around, a few notes can mislead. Gather at least 6 before choosing an idea. ||| Con variantes de por medio, unas pocas notas pueden engañar. Reúne al menos 6 antes de elegir una idea. ||| 有变异体时，几条笔记可能会误导你。选择想法前至少收集 6 条。
+repeated a test on other individuals to see how much they vary ||| repetiste una prueba con otros individuos para ver cuánto varían ||| 在其他个体上重复测试，看它们差异有多大
+In a variable species, the same test on several individuals shows how often they disagree. ||| En una especie variable, la misma prueba con varios individuos muestra cada cuánto difieren. ||| 在有变异的物种中，对多个个体做同样的测试能看出它们多常不一致。
+used DNA to tell variant individuals from typical ones ||| usaste el ADN para distinguir individuos variantes de los típicos ||| 用 DNA 区分了变异个体和典型个体
+SAMPLE individuals of far lineages: their DNA shows who carries the variant. ||| Toma MUESTRAS de individuos de linajes lejanos: su ADN muestra quién lleva la variante. ||| 对远方谱系的个体取样：它们的 DNA 会显示谁带有变异。
+linked relatives through their DNA ||| enlazaste parientes por su ADN ||| 通过 DNA 连接了亲缘物种
+Sequence a species and its older or newer relative to link them in the tree of life. ||| Secuencia una especie y su pariente más antiguo o más nuevo para enlazarlos en el árbol de la vida. ||| 给一个物种和它更古老或更新的亲戚测序，把它们连到生命之树上。
+traced a lineage across several relatives with DNA ||| trazaste un linaje a través de varios parientes con ADN ||| 用 DNA 追溯了跨越多个亲缘物种的谱系
+Sequence three or more relatives of one family in a row to document a whole lineage. ||| Secuencia tres o más parientes seguidos de una familia para documentar un linaje entero. ||| 连续给一个家族的三个或更多亲戚测序，记录一整条谱系。
+estimated how common a variant is from a DNA sample ||| estimaste qué tan común es una variante a partir de una muestra de ADN ||| 根据 DNA 样本估计了变异有多常见
+Sample 6 or more individuals of a variable species and sequence them: the station estimates the variant frequency. ||| Toma muestras de 6 o más individuos de una especie variable y secuéncialos: la estación estima la frecuencia de la variante. ||| 对一个有变异的物种采样 6 个或更多个体并测序：考察站会估计变异频率。
+reported data honestly, including results that did not fit ||| informaste los datos con honestidad, incluso los resultados que no encajaban ||| 如实报告了数据，包括不符合的结果
+hid, changed or invented data to make a result look better ||| ocultaste, cambiaste o inventaste datos para que un resultado se viera mejor ||| 为了让结果更好看而隐瞒、修改或编造数据
+Report every result, also the ones that break your idea. A refutation is a finding; a "cleaned" dataset is a lie. ||| Informa cada resultado, también los que rompen tu idea. Una refutación es un hallazgo; un conjunto de datos "limpiado" es una mentira. ||| 报告每一个结果，包括打破你想法的那些。推翻也是发现；“清洗过”的数据是谎言。
+gave credit to the people and papers your work built on ||| reconociste el mérito de las personas y artículos en que se basó tu trabajo ||| 注明了你的工作所依托的人和论文
+presented other people's data or ideas as your own ||| presentaste datos o ideas ajenas como propias ||| 把别人的数据或想法当成自己的
+Name who collected the data and whose idea you used. Science runs on trust and on credit. ||| Nombra quién recogió los datos y de quién es la idea que usaste. La ciencia funciona con confianza y con reconocimiento. ||| 写明谁收集了数据、你用了谁的想法。科学建立在信任和功劳认可之上。
+chose ways of studying creatures that reduce harm (replace, reduce, refine) ||| elegiste formas de estudiar a las criaturas que reducen el daño (reemplazar, reducir, refinar) ||| 选择了减少伤害的研究方式（替代、减少、优化）
+chose a way of studying creatures that harms them more than the question needs ||| elegiste una forma de estudiar a las criaturas que las daña más de lo que la pregunta necesita ||| 选择的研究方式对生物的伤害超过了问题的需要
+Before a study that could hurt a creature, ask: can I REPLACE it (existing data, a model), REDUCE how many I use, or REFINE the method so it hurts less? ||| Antes de un estudio que podría dañar a una criatura, pregúntate: ¿puedo REEMPLAZARLO (datos existentes, un modelo), REDUCIR cuántas uso, o REFINAR el método para que dañe menos? ||| 在可能伤害生物的研究之前问问自己：能否替代（用现有数据、模型），减少使用数量，或优化方法让伤害更小？
+planned for safety and for the environment (waste, hazards, release) ||| planificaste la seguridad y el cuidado del ambiente (residuos, peligros, liberación) ||| 为安全和环境做了规划（废物、危险、释放）
+ignored a hazard to people or to the environment ||| ignoraste un peligro para las personas o el ambiente ||| 忽视了对人或环境的危害
+Every experiment has a "what could go wrong" step: who could be hurt, and where will the waste go? ||| Todo experimento tiene un paso de "qué podría salir mal": ¿quién podría salir dañado, y adónde irán los residuos? ||| 每个实验都有“可能出什么错”这一步：谁可能受伤，废物会去哪里？
+treated an old find as heritage: recorded where it lay and gave it to a museum ||| trataste un hallazgo antiguo como patrimonio: anotaste dónde estaba y lo entregaste a un museo ||| 把古老的发现当作遗产：记录了它的位置并交给博物馆
+kept an old find for themselves, and lost what it could tell about the past ||| te quedaste con un hallazgo antiguo, y se perdió lo que podía contar del pasado ||| 把古老的发现据为己有，丢失了它能讲述的过去
+An old object tells its story only together with WHERE it was found. Note the spot and the depth, and take it to a museum. ||| Un objeto antiguo cuenta su historia solo junto con el lugar DONDE se encontró. Anota el sitio y la profundidad, y llévalo a un museo. ||| 古老的物件只有和发现地点一起才能讲述它的故事。记下位置和深度，把它交给博物馆。
+weighed who could be helped or harmed by a finding, and listened to other views ||| sopesaste a quién podría ayudar o dañar un hallazgo, y escuchaste otras opiniones ||| 权衡了一项发现可能帮助或伤害谁，并听取了其他观点
+decided without thinking about the people affected ||| decidiste sin pensar en las personas afectadas ||| 做决定时没有考虑受影响的人
+Ask who gains, who could be harmed, and how people with other backgrounds would see it. Then decide, and say why. ||| Pregúntate quién gana, quién podría salir dañado, y cómo lo verían personas de otros orígenes. Luego decide, y di por qué. ||| 问问谁会受益，谁可能受到伤害，不同背景的人会怎么看。然后做决定，并说明理由。
+answered doubts and offers with evidence (notes, DNA, sources) ||| respondiste a dudas y ofertas con evidencia (notas, ADN, fuentes) ||| 用证据（笔记、DNA、来源）回应了质疑和推销
+answered with authority or took claims without checking the source ||| respondiste apelando a la autoridad o aceptaste afirmaciones sin revisar la fuente ||| 用权威来回应，或没查来源就接受了说法
+When someone doubts you or sells you something, ask: what is the evidence, and where does it come from? ||| Cuando alguien duda de ti o te vende algo, pregunta: ¿cuál es la evidencia, y de dónde viene? ||| 当有人质疑你或向你推销时，问：证据是什么，它从哪里来？
+judged surprising data with variation in mind (small samples, too-perfect results, one odd individual) ||| juzgaste datos sorprendentes teniendo en cuenta la variación (muestras pequeñas, resultados demasiado perfectos, un individuo raro) ||| 考虑到变异来判断令人惊讶的数据（小样本、过于完美的结果、一个古怪的个体）
+took a surprising number at face value ||| aceptaste sin más un número sorprendente ||| 对一个令人惊讶的数字照单全收
+Real samples vary. Be wary of tiny samples, results that are too perfect, and one odd individual. ||| Las muestras reales varían. Desconfía de las muestras diminutas, de los resultados demasiado perfectos y de un solo individuo raro. ||| 真实的样本有差异。要警惕极小的样本、过于完美的结果和单个古怪的个体。
+noticed a confounder behind a correlation ||| detectaste un factor de confusión detrás de una correlación ||| 发现了相关性背后的混杂因素
+took a correlation as proof of a cause ||| tomaste una correlación como prueba de una causa ||| 把相关性当成了因果的证据
+Two things that happen together may share a hidden cause. Compare cases that differ only in the one thing you suspect. ||| Dos cosas que ocurren juntas pueden compartir una causa oculta. Compara casos que solo difieran en la cosa que sospechas. ||| 同时发生的两件事可能有一个隐藏的共同原因。比较只在你怀疑的那一点上不同的案例。
+noticed when a new case refuted an idea ||| te diste cuenta cuando un caso nuevo refutó una idea ||| 注意到新案例推翻了一个想法
+kept an idea that a new case had just refuted ||| mantuviste una idea que un caso nuevo acababa de refutar ||| 保留了一个刚被新案例推翻的想法
+Check every new case against your idea: one case it predicts wrongly is enough to refute it. ||| Contrasta cada caso nuevo con tu idea: basta un caso que prediga mal para refutarla. ||| 用每个新案例检验你的想法：只要一个案例预测错了就足以推翻它。
+replaced a refuted idea with one that fits all the notes ||| reemplazaste una idea refutada por una que encaja con todas las notas ||| 用符合所有笔记的想法替换了被推翻的想法
+replaced a refuted idea with one that still contradicts a note ||| reemplazaste una idea refutada por una que aún contradice una nota ||| 用仍与某条笔记矛盾的想法替换了被推翻的想法
+A revised idea must explain the old notes AND the case that broke the old idea. ||| Una idea revisada debe explicar las notas antiguas Y el caso que rompió la idea anterior. ||| 修正后的想法必须既能解释旧笔记，也能解释推翻旧想法的那个案例。
+chose the test that separates two ideas that both fit ||| elegiste la prueba que separa dos ideas que encajan ||| 选择了能区分两个都符合的想法的测试
+chose a test where both remaining ideas predict the same ||| elegiste una prueba en la que las dos ideas restantes predicen lo mismo ||| 选择了剩下两个想法预测相同的测试
+When two ideas fit, test a case where they predict DIFFERENT results. ||| Cuando dos ideas encajan, prueba un caso en el que predigan resultados DISTINTOS. ||| 当两个想法都符合时，测试一个它们预测结果不同的案例。
+gathered just enough individuals before claiming ||| reuniste los individuos justos antes de afirmar ||| 下结论前收集了刚好足够的个体
+claimed while the notes still fitted several ideas ||| afirmaste cuando las notas aún encajaban con varias ideas ||| 在笔记仍符合多个想法时就下了结论
+Before claiming, check whether more than one idea still fits every note. If so, look at one more individual. ||| Antes de afirmar, comprueba si más de una idea encaja aún con todas las notas. Si es así, observa un individuo más. ||| 下结论前，检查是否还有不止一个想法符合每条笔记。如果是，再看一个个体。
+claimed the one idea that fitted every note ||| afirmaste la única idea que encajaba con todas las notas ||| 认定了唯一符合每条笔记的想法
+claimed an idea that one of the notes contradicts ||| afirmaste una idea que una de las notas contradice ||| 认定了一个与某条笔记矛盾的想法
+Read the notes one by one against your idea before claiming it. ||| Lee las notas una por una frente a tu idea antes de afirmarla. ||| 下结论前，逐条对照笔记检查你的想法。
+asked for a control group before drawing a conclusion ||| pediste un grupo de control antes de sacar una conclusión ||| 在下结论前要求设置对照组
+drew a conclusion without a group to compare with ||| sacaste una conclusión sin un grupo con el que comparar ||| 没有对照组就下了结论
+To know what a treatment does, compare with a group that did not get it (a control). ||| Para saber qué hace un tratamiento, compara con un grupo que no lo recibió (un control). ||| 要知道一种处理的效果，就和没有接受它的组（对照组）比较。
+chose tests where rival ideas disagree ||| elegiste pruebas en las que las ideas rivales discrepan ||| 选择了对立想法有分歧的测试
+chose tests where rival ideas agree ||| elegiste pruebas en las que las ideas rivales coinciden ||| 选择了对立想法一致的测试
+A useful test is one where your rival ideas predict different results. ||| Una prueba útil es una en la que tus ideas rivales predicen resultados distintos. ||| 有用的测试是对立想法预测不同结果的测试。
+diagnosed only once a single disease fitted all the symptoms ||| diagnosticaste solo cuando una única enfermedad encajaba con todos los síntomas ||| 只在一种疾病符合所有症状时才做出诊断
+diagnosed while several diseases still fitted the symptoms ||| diagnosticaste cuando varias enfermedades aún encajaban con los síntomas ||| 在多种疾病仍符合症状时就做了诊断
+Keep examining until exactly one disease fits ALL the symptoms. ||| Sigue examinando hasta que exactamente una enfermedad encaje con TODOS los síntomas. ||| 继续检查，直到恰好只有一种疾病符合所有症状。
+
+# --- literature (gen/literature.js)
+Annals of Endless Zoology ||| Anales de Zoología Sin Fin ||| 无尽动物学年鉴
+Journal of Strange Botany ||| Revista de Botánica Extraña ||| 奇异植物学杂志
+Letters in Xenogenetics ||| Cartas de Xenogenética ||| 异种遗传学快报
+Proceedings of the Infinite Society ||| Actas de la Sociedad Infinita ||| 无限学会会刊
+What nourishes {0}? ||| ¿Qué nutre a {0}? ||| 什么滋养着{0}？
+The diet of {0} ||| La dieta de {0} ||| {0}的食性
+Mate choice in {0} ||| La elección de pareja en {0} ||| {0}的择偶
+How light shapes the growth of {0} ||| Cómo la luz moldea el crecimiento de {0} ||| 光如何塑造{0}的生长
+A numerical response in {0} ||| Una respuesta numérica en {0} ||| {0}的数量响应
+When does {0} bloom? ||| ¿Cuándo florece {0}? ||| {0}何时开花？
+Habitat preference of {0} ||| La preferencia de hábitat de {0} ||| {0}的栖息地偏好
+Counting chances with {0} ||| Contar posibilidades con {0} ||| 用{0}数概率
+The update rule of {0} ||| La regla de actualización de {0} ||| {0}的更新规则
+Milk, ancestry and adult digestion in humans ||| Leche, ascendencia y digestión adulta en humanos ||| 牛奶、祖源与人类成年后的消化
+The limiting resource of {0} ||| El recurso limitante de {0} ||| {0}的限制性资源
+Temperature and song in {0} ||| Temperatura y canto en {0} ||| {0}的温度与鸣唱
+Dating the beds of {0} ||| Datar los estratos de {0} ||| 测定{0}地层的年代
+Bioluminescence in {0} ||| Bioluminiscencia en {0} ||| {0}的生物发光
+Dosing against {0} ||| Dosificar contra {0} ||| 针对{0}的剂量
+Tracing an outbreak of {0} ||| Rastrear un brote de {0} ||| 追踪{0}的暴发
+Growth of {0} ||| Crecimiento de {0} ||| {0}的生长
+The pond equilibrium of {0} ||| El equilibrio del estanque de {0} ||| {0}的池塘平衡
+Inheritance of colour in {0} ||| La herencia del color en {0} ||| {0}的颜色遗传
+Glow and wiring in {0} ||| Brillo y cableado en {0} ||| {0}的发光与接线
+The repeat in {0}'s {1} ||| La repetición en {1} de {0} ||| {0}的{1}中的重复
+How {0} compares two options ||| Cómo compara {0} dos opciones ||| {0}如何比较两个选项
+What controls {0}'s {1}? ||| ¿Qué controla {1} de {0}? ||| 是什么控制着{0}的{1}？
+Your data contradicts {0} ({1}, vol {2}, n={3})! ||| ¡Tus datos contradicen a {0} ({1}, vol. {2}, n={3})! ||| 你的数据与{0}（{1}，第 {2} 卷，n={3}）相矛盾！
+Their conclusion does not hold. ||| Su conclusión no se sostiene. ||| 他们的结论站不住脚。
+Your published result replicates {0} (vol {1}): their conclusion holds. ||| Tu resultado publicado replica a {0} (vol. {1}): su conclusión se sostiene. ||| 你发表的结果重复了{0}（第 {1} 卷）的研究：他们的结论成立。
+< {0} > ||| < {0} > ||| < {0} >
+GOOD PROCESS: {0}. ||| BUEN PROCESO: {0}. ||| 好的过程：{0}。
+You gave your idea a real chance to fail. ||| Le diste a tu idea una oportunidad real de fallar. ||| 你给了想法一个真正可能失败的机会。
+That is what makes a test worth it. ||| Eso es lo que hace que una prueba valga la pena. ||| 这才让测试有价值。

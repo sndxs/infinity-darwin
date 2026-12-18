@@ -1,0 +1,126 @@
+# Stage 2d: Chemistry puzzles (disciplines/chemistry.js).
+# English ||| Spanish ||| Chinese
+
+# --- feeding (absorbs compounds)
+tasting what it finds ||| probando lo que encuentra ||| 品尝它找到的东西
+COMPOUND ||| COMPUESTO ||| 化合物
+ABSORBS ||| ABSORBE ||| 吸收
+Absorbs {0} ||| Absorbe {0} ||| 吸收{0}
+Absorbs {0} that {1} ||| Absorbe {0} que {1} ||| 吸收{1}的{0}
+Absorbs {0}, and also {1} ||| Absorbe {0}, y también {1} ||| 吸收{0}，也吸收{1}
+acids ||| ácidos ||| 酸
+bases ||| bases ||| 碱
+neutral compounds ||| compuestos neutros ||| 中性化合物
+non-acids ||| no ácidos ||| 非酸
+non-bases ||| no bases ||| 非碱
+organic compounds ||| compuestos orgánicos ||| 有机化合物
+inorganic compounds ||| compuestos inorgánicos ||| 无机化合物
+ionic compounds ||| compuestos iónicos ||| 离子化合物
+covalent compounds ||| compuestos covalentes ||| 共价化合物
+compounds with oxygen ||| compuestos con oxígeno ||| 含氧化合物
+compounds with nitrogen ||| compuestos con nitrógeno ||| 含氮化合物
+compounds with carbon ||| compuestos con carbono ||| 含碳化合物
+compounds with chlorine ||| compuestos con cloro ||| 含氯化合物
+small molecules (3 atoms max) ||| moléculas pequeñas (3 átomos como máximo) ||| 小分子（最多 3 个原子）
+big molecules (6+ atoms) ||| moléculas grandes (6 átomos o más) ||| 大分子（6 个原子以上）
+are acids ||| son ácidos ||| 是酸
+are bases ||| son bases ||| 是碱
+are neutral ||| son neutros ||| 是中性
+are not acids ||| no son ácidos ||| 不是酸
+are not bases ||| no son bases ||| 不是碱
+are organic ||| son orgánicos ||| 是有机物
+are inorganic ||| son inorgánicos ||| 是无机物
+are ionic ||| son iónicos ||| 是离子化合物
+are molecular ||| son moleculares ||| 是分子化合物
+contain oxygen ||| contienen oxígeno ||| 含氧
+contain nitrogen ||| contienen nitrógeno ||| 含氮
+contain carbon ||| contienen carbono ||| 含碳
+contain chlorine ||| contienen cloro ||| 含氯
+have 3 atoms or fewer ||| tienen 3 átomos o menos ||| 有 3 个或更少原子
+have 6 atoms or more ||| tienen 6 átomos o más ||| 有 6 个或更多原子
+It finds a little pool of {0}. ||| Encuentra un charquito de {0}. ||| 它发现了一小滩{0}。
+It absorbs it, bubbling happily! ||| ¡Lo absorbe, burbujeando contento! ||| 它吸收了，开心地冒泡！
+It hisses and pulls back. ||| Sisea y se aparta. ||| 它嘶嘶作响，往后缩。
+You offer it some {0}. ||| Le ofreces un poco de {0}. ||| 你给它一些{0}。
+{0} absorbs it, bubbling happily! ||| ¡{0} lo absorbe, burbujeando contento! ||| {0}吸收了，开心地冒泡！
+{0} hisses and pulls back. ||| {0} sisea y se aparta. ||| {0}嘶嘶作响，往后缩。
+
+# --- brewing (limiting reagent)
+BREWING ||| PREPARANDO ||| 酿造
+brewing ||| preparando una mezcla ||| 酿造
+ACID DROPS ||| GOTAS DE ÁCIDO ||| 酸滴
+CHALK SCOOPS ||| CUCHARADAS DE TIZA ||| 白垩勺数
+A: add drops ||| A: añadir gotas ||| A：加滴
+every {0} drops of acid make 1 bubble ||| cada {0} gotas de ácido hacen 1 burbuja ||| 每 {0} 滴酸产生 1 个气泡
+Every {0} drops of acid make 1 bubble ||| Cada {0} gotas de ácido hacen 1 burbuja ||| 每 {0} 滴酸产生 1 个气泡
+1 drop of acid makes 1 bubble ||| 1 gota de ácido hace 1 burbuja ||| 1 滴酸产生 1 个气泡
+{0}, but each scoop of chalk can make only {1}: then the chalk is used up (limiting reagent) ||| {0}, pero cada cucharada de tiza solo puede hacer {1}: luego la tiza se agota (reactivo limitante) ||| {0}，但每勺白垩最多只能产生 {1} 个：然后白垩就用完了（限制性试剂）
+The first {0} drops are neutralised; then {1}, up to {2} per scoop of chalk ||| Las primeras {0} gotas se neutralizan; luego {1}, hasta {2} por cucharada de tiza ||| 前 {0} 滴被中和；之后{1}，每勺白垩最多 {2} 个
+The first 1 drop is neutralised; then {0}, up to {1} per scoop of chalk ||| La primera gota se neutraliza; luego {0}, hasta {1} por cucharada de tiza ||| 第 1 滴被中和；之后{0}，每勺白垩最多 {1} 个
+{0}, however little chalk: more acid always makes more gas ||| {0}, por poca tiza que haya: más ácido siempre hace más gas ||| {0}，不管白垩多少：酸越多气体越多
+Acid and chalk all turn into gas: bubbles = (drops + scoops) ||| El ácido y la tiza se convierten en gas: burbujas = (gotas + cucharadas) ||| 酸和白垩全部变成气体：气泡 =（滴数 + 勺数）
+Acid and chalk all turn into gas: bubbles = (drops + scoops) / {0} ||| El ácido y la tiza se convierten en gas: burbujas = (gotas + cucharadas) / {0} ||| 酸和白垩全部变成气体：气泡 =（滴数 + 勺数）÷ {0}
+Whatever you add less of runs out: bubbles = the smaller of drops and scoops ||| Lo que añadas en menor cantidad se agota: burbujas = el menor entre gotas y cucharadas ||| 加得少的那样先用完：气泡 = 滴数和勺数中较小的
+Whatever you add less of runs out: bubbles = {0} x the smaller of drops and scoops ||| Lo que añadas en menor cantidad se agota: burbujas = {0} x el menor entre gotas y cucharadas ||| 加得少的那样先用完：气泡 = {0} × 滴数和勺数中较小的
+{0} drops, {1} chalk ||| {0} gotas, {1} tiza ||| {0} 滴，{1} 勺白垩
+1 drop, {0} chalk ||| 1 gota, {0} tiza ||| 1 滴，{0} 勺白垩
+{0} bubbles ||| {0} burbujas ||| {0} 个气泡
+1 bubble ||| 1 burbuja ||| 1 个气泡
+It adds {0} drops of acid to a brew with {1} scoops of chalk: {2}. ||| Añade {0} gotas de ácido a una mezcla con {1} cucharadas de tiza: {2}. ||| 它往有 {1} 勺白垩的混合物里加了 {0} 滴酸：{2}。
+It adds {0} drops of acid to a brew with 1 scoop of chalk: {1}. ||| Añade {0} gotas de ácido a una mezcla con 1 cucharada de tiza: {1}. ||| 它往有 1 勺白垩的混合物里加了 {0} 滴酸：{1}。
+It adds 1 drop of acid to a brew with {0} scoops of chalk: {1}. ||| Añade 1 gota de ácido a una mezcla con {0} cucharadas de tiza: {1}. ||| 它往有 {0} 勺白垩的混合物里加了 1 滴酸：{1}。
+It adds 1 drop of acid to a brew with 1 scoop of chalk: {0}. ||| Añade 1 gota de ácido a una mezcla con 1 cucharada de tiza: {0}. ||| 它往有 1 勺白垩的混合物里加了 1 滴酸：{0}。
+{0} bubbles of gas rise ||| suben {0} burbujas de gas ||| 冒出 {0} 个气泡
+1 bubble of gas rise ||| sube 1 burbuja de gas ||| 冒出 1 个气泡
+nothing fizzes ||| nada burbujea ||| 什么都没冒泡
+You put {0} scoops of chalk in its brew and add {1} drops of acid. ||| Pones {0} cucharadas de tiza en su mezcla y añades {1} gotas de ácido. ||| 你在它的混合物里放了 {0} 勺白垩，加了 {1} 滴酸。
+You put {0} scoops of chalk in its brew and add 1 drop of acid. ||| Pones {0} cucharadas de tiza en su mezcla y añades 1 gota de ácido. ||| 你在它的混合物里放了 {0} 勺白垩，加了 1 滴酸。
+You put 1 scoop of chalk in its brew and add {0} drops of acid. ||| Pones 1 cucharada de tiza en su mezcla y añades {0} gotas de ácido. ||| 你在它的混合物里放了 1 勺白垩，加了 {0} 滴酸。
+You put 1 scoop of chalk in its brew and add 1 drop of acid. ||| Pones 1 cucharada de tiza en su mezcla y añades 1 gota de ácido. ||| 你在它的混合物里放了 1 勺白垩，加了 1 滴酸。
+{0} bubbles of gas rise! ||| ¡Suben {0} burbujas de gas! ||| 冒出 {0} 个气泡！
+1 bubble of gas rise! ||| ¡Sube 1 burbuja de gas! ||| 冒出 1 个气泡！
+Not a single bubble. ||| Ni una burbuja. ||| 一个气泡也没有。
+
+# --- soaking (pH)
+SOAKING ||| REMOJO ||| 浸泡
+looking for a pool (pH) ||| buscando un charco (pH) ||| 寻找水池（pH）
+pH {0} ||| pH {0} ||| pH {0}
+acidic water ||| agua ácida ||| 酸性水
+basic (alkaline) water ||| agua básica (alcalina) ||| 碱性水
+water near neutral ||| agua casi neutra ||| 接近中性的水
+Soaks only in {0} (pH {1}-{2}) ||| Solo se remoja en {0} (pH {1}-{2}) ||| 只泡在{0}里（pH {1}-{2}）
+Avoids {0} (pH {1}-{2}); soaks at any other pH ||| Evita {0} (pH {1}-{2}); se remoja con cualquier otro pH ||| 避开{0}（pH {1}-{2}）；其他 pH 都泡
+The pool here is at pH {0}. ||| Aquí el charco tiene pH {0}. ||| 这里的水池 pH 为 {0}。
+It soaks contentedly. ||| Se remoja a gusto. ||| 它惬意地泡着。
+It climbs out. ||| Sale del agua. ||| 它爬了出来。
+You bring the pool to pH {0}. ||| Llevas el charco a pH {0}. ||| 你把水池调到 pH {0}。
+{0} soaks contentedly! ||| ¡{0} se remoja a gusto! ||| {0}惬意地泡着！
+{0} climbs out. ||| {0} sale del agua. ||| {0}爬了出来。
+
+# --- courtship (scents)
+sniffing out a mate ||| olfateando una pareja ||| 嗅寻配偶
+DECOY CHAIN ||| CADENA SEÑUELO ||| 诱饵碳链
+DECOY GROUP ||| GRUPO SEÑUELO ||| 诱饵基团
+DECOY STRENGTH ||| FUERZA SEÑUELO ||| 诱饵强度
+the more volatile scent (shorter carbon chain) ||| el olor más volátil (cadena de carbono más corta) ||| 更易挥发的气味（碳链更短）
+the more volatile scent ||| el olor más volátil ||| 更易挥发的气味
+the longer-lasting scent (longer carbon chain) ||| el olor más duradero (cadena de carbono más larga) ||| 更持久的气味（碳链更长）
+the longer-lasting scent ||| el olor más duradero ||| 更持久的气味
+the chain closest to C{0} ||| la cadena más cercana a C{0} ||| 最接近 C{0} 的碳链
+a C{0} chain ||| una cadena C{0} ||| C{0} 碳链
+a scent that is {0} ||| un olor que es {0} ||| 一种属于{0}的气味
+an alcohol (-OH) ||| un alcohol (-OH) ||| 醇（-OH）
+an aldehyde (-CHO) ||| un aldehído (-CHO) ||| 醛（-CHO）
+a carboxylic acid (-COOH) ||| un ácido carboxílico (-COOH) ||| 羧酸（-COOH）
+an ester (-COO-, fruity) ||| un éster (-COO-, afrutado) ||| 酯（-COO-，果香）
+a ketone (-CO-) ||| una cetona (-CO-) ||| 酮（-CO-）
+the stronger scent ||| el olor más fuerte ||| 更浓的气味
+the fainter scent ||| el olor más débil ||| 更淡的气味
+the strength closest to {0} ||| la fuerza más cercana a {0} ||| 强度最接近 {0}
+Two suitors release their scents: {0} and {1}. ||| Dos pretendientes liberan sus olores: {0} y {1}. ||| 两个追求者释放气味：{0} 和 {1}。
+It follows the one on the left. ||| Sigue al de la izquierda. ||| 它跟着左边的走了。
+It follows the one on the right. ||| Sigue al de la derecha. ||| 它跟着右边的走了。
+It cannot decide and ignores both. ||| No se decide y no hace caso a ninguno. ||| 它拿不定主意，两个都不理。
+{0} follows your decoy scent ({1})! ||| ¡{0} sigue tu olor señuelo ({1})! ||| {0}跟着你的诱饵气味（{1}）走了！
+{0} prefers the rival scent ({1}). ||| {0} prefiere el olor rival ({1}). ||| {0}更喜欢对手的气味（{1}）。
+{0} hesitates and ignores both scents. ||| {0} duda y no hace caso a ninguno de los olores. ||| {0}犹豫了，两种气味都不理。

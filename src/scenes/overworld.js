@@ -28,6 +28,7 @@ import { breakDue } from '../breaks.js';
 import { personName } from '../gen/people.js';
 import { EncounterScene } from './encounter.js';
 import { audio } from '../audio.js';
+import { T as tr, CJK } from '../i18n.js'; // T here is the tile table
 import { evidence, once, logEvent, progressNews } from '../ecd/model.js';
 import { openStartMenu, toolUsed } from './menu.js';
 import { MapScene } from './map.js';
@@ -688,8 +689,8 @@ export class OverworldScene {
         if (!label) continue;
         const x = b.x * TILE - cam.x + (b.w || 4) * 8, y = (b.y + (b.h || 3) - 1) * TILE - cam.y - 5;
         if (x < -40 || x > 216 || y < -8 || y > 150) continue;
-        const w = ui.measure(label, 4.5) + 6;
-        ui.rect(x - w / 2, y - 1, w, 7, '#1d2b26');
+        const w = ui.measure(label, 4.5) + 6, tall = CJK.test(tr(label)); // CJK glyphs need a taller sign
+        ui.rect(x - w / 2, y - (tall ? 2 : 1), w, tall ? 9 : 7, '#1d2b26');
         ui.text(label, x, y, { size: 4.5, align: 'center', color: '#f8f4e8' });
       }
     }

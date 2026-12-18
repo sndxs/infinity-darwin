@@ -1,0 +1,150 @@
+# Stage 2c: Biology puzzles (disciplines/biology.js).
+# English ||| Spanish ||| Chinese
+
+# --- feeding
+FEEDING ||| ALIMENTACIÓN ||| 进食
+foraging ||| buscando comida ||| 觅食
+FOOD ||| COMIDA ||| 食物
+COLOUR ||| COLOR ||| 颜色
+SIZE ||| TAMAÑO ||| 大小
+EATS ||| COME ||| 吃
+It eats it! ||| ¡Se lo come! ||| 它吃掉了！
+It leaves it alone. ||| No lo toca. ||| 它没理会。
+{0} eats it! ||| ¡{0} se lo come! ||| {0}吃掉了！
+{0} leaves it alone. ||| {0} no lo toca. ||| {0}没理会。
+Eats {0} ||| Come {0} ||| 吃{0}
+Eats {0} (a {1}) ||| Come {0} (es {1}) ||| 吃{0}（{1}）
+Eats {0}; avoids warning colours ||| Come {0}; evita los colores de advertencia ||| 吃{0}；避开警戒色
+Eats {0}; size {1} max (gape) ||| Come {0}; tamaño {1} como máximo (apertura de la boca) ||| 吃{0}；最大 {1}（口裂限制）
+Eats {0}; avoids warning colours; size {1} max (gape) ||| Come {0}; evita los colores de advertencia; tamaño {1} como máximo (apertura de la boca) ||| 吃{0}；避开警戒色；最大 {1}（口裂限制）
+leaves ||| hojas ||| 叶子
+fruit ||| fruta ||| 果实
+seeds ||| semillas ||| 种子
+nectar ||| néctar ||| 花蜜
+insects ||| insectos ||| 昆虫
+fish ||| peces ||| 鱼
+any plant food ||| cualquier alimento vegetal ||| 任何植物性食物
+any animal prey ||| cualquier presa animal ||| 任何动物猎物
+herbivore ||| herbívoro ||| 植食动物
+frugivore ||| frugívoro ||| 食果动物
+granivore ||| granívoro ||| 食籽动物
+nectarivore ||| nectarívoro ||| 食蜜动物
+insectivore ||| insectívoro ||| 食虫动物
+piscivore ||| piscívoro ||| 食鱼动物
+
+# --- hunting
+HUNTING ||| CAZA ||| 狩猎
+stalking prey ||| acechando a su presa ||| 潜行追踪猎物
+PREY SIZE ||| TAMAÑO DE PRESA ||| 猎物大小
+DISTANCE ||| DISTANCIA ||| 距离
+BIG PREY AROUND ||| PRESAS GRANDES ||| 周围的大猎物
+MANY ||| MUCHAS ||| 很多
+FEW ||| POCAS ||| 很少
+CHASES ||| PERSIGUE ||| 追
+IGNORES ||| IGNORA ||| 不理
+{0} m ||| {0} m ||| {0} 米
+prey size at least the distance ||| tamaño de la presa al menos igual a la distancia ||| 猎物大小至少等于距离
+prey size x {0} at least the distance ||| tamaño de la presa x {0} al menos igual a la distancia ||| 猎物大小 × {0} 至少等于距离
+Chases when the meal is worth the run: {0} (optimal foraging) ||| Persigue cuando la comida vale la carrera: {0} (forrajeo óptimo) ||| 值得追时才追：{0}（最优觅食）
+Chases only prey within {0} m, whatever its size (a sit-and-wait hunter) ||| Solo persigue presas a {0} m o menos, sea cual sea su tamaño (caza al acecho) ||| 只追 {0} 米以内的猎物，不论大小（守株待兔型猎手）
+Chases prey worth the run ({0}); when big prey are MANY, it ignores prey smaller than {1} (optimal diet) ||| Persigue presas que valen la carrera ({0}); cuando hay MUCHAS presas grandes, ignora las menores de {1} (dieta óptima) ||| 追值得追的猎物（{0}）；大猎物很多时，不理会小于 {1} 的猎物（最优食谱）
+Chases when {0}, and never prey smaller than {1} ||| Persigue cuando {0}, y nunca presas menores de {1} ||| 当{0}时追，且从不追小于 {1} 的猎物
+Chases any prey of size {0} or more, however far: bigger is always better ||| Persigue cualquier presa de tamaño {0} o más, por lejos que esté: más grande siempre es mejor ||| 追任何大小 {0} 及以上的猎物，不管多远：越大越好
+Hunts only when big prey are MANY, and then chases prey worth the run ({0}) ||| Solo caza cuando hay MUCHAS presas grandes, y entonces persigue las que valen la carrera ({0}) ||| 只在大猎物很多时狩猎，然后追值得追的猎物（{0}）
+Chases everything ||| Lo persigue todo ||| 什么都追
+size {0} at {1} m, many big ||| tamaño {0} a {1} m, muchas grandes ||| 大小 {0}，{1} 米，大猎物多
+size {0} at {1} m, few big ||| tamaño {0} a {1} m, pocas grandes ||| 大小 {0}，{1} 米，大猎物少
+Big prey are everywhere today. ||| Hoy hay presas grandes por todas partes. ||| 今天到处都是大猎物。
+Big prey are scarce today. ||| Hoy escasean las presas grandes. ||| 今天大猎物很少。
+A prey of size {0} moves {1} m away. ||| Una presa de tamaño {0} se mueve a {1} m. ||| 一只大小 {0} 的猎物在 {1} 米外移动。
+It gives chase! ||| ¡Sale tras ella! ||| 它追上去了！
+It does not bother. ||| No se molesta. ||| 它懒得理会。
+With many big prey around, you release a decoy prey of size {0} at {1} m. ||| Con muchas presas grandes cerca, sueltas una presa señuelo de tamaño {0} a {1} m. ||| 周围大猎物很多，你在 {1} 米处放出一只大小 {0} 的诱饵猎物。
+With few big prey around, you release a decoy prey of size {0} at {1} m. ||| Con pocas presas grandes cerca, sueltas una presa señuelo de tamaño {0} a {1} m. ||| 周围大猎物很少，你在 {1} 米处放出一只大小 {0} 的诱饵猎物。
+{0} gives chase! ||| ¡{0} sale tras ella! ||| {0}追上去了！
+{0} does not bother. ||| {0} no se molesta. ||| {0}懒得理会。
+A: release ||| A: soltar ||| A：放出
+
+# --- courtship
+COURTSHIP ||| CORTEJO ||| 求偶
+choosing a mate ||| eligiendo pareja ||| 挑选配偶
+looking for a mate ||| buscando pareja ||| 寻找配偶
+DECOY SIZE ||| TAMAÑO SEÑUELO ||| 诱饵大小
+DECOY BRIGHTNESS ||| BRILLO SEÑUELO ||| 诱饵亮度
+DECOY SYMMETRY ||| SIMETRÍA SEÑUELO ||| 诱饵对称
+LEFT ||| IZQUIERDA ||| 左
+RIGHT ||| DERECHA ||| 右
+NONE ||| NINGUNO ||| 都不
+{0} vs {1} ||| {0} vs {1} ||| {0} 对 {1}
+Chooses {0} ||| Elige {0} ||| 选择{0}
+Chooses {0}; if tied, {1} ||| Elige {0}; si hay empate, {1} ||| 选择{0}；如果持平，{1}
+the more symmetrical suitor (an honest sign of good health) ||| al pretendiente más simétrico (una señal honesta de buena salud) ||| 更对称的追求者（健康的诚实信号）
+the more symmetrical suitor ||| al pretendiente más simétrico ||| 更对称的追求者
+the less symmetrical suitor ||| al pretendiente menos simétrico ||| 更不对称的追求者
+the brighter plumage (costly to grow: an honest signal) ||| el plumaje más brillante (costoso de producir: una señal honesta) ||| 更鲜艳的羽毛（长出来代价高：诚实信号）
+the brighter plumage ||| el plumaje más brillante ||| 更鲜艳的羽毛
+the duller plumage (less visible to predators) ||| el plumaje más apagado (menos visible para los depredadores) ||| 更暗淡的羽毛（不易被捕食者看到）
+the duller plumage ||| el plumaje más apagado ||| 更暗淡的羽毛
+plumage brightness closest to {0} ||| el brillo de plumaje más cercano a {0} ||| 羽毛亮度最接近 {0}
+the bigger suitor ||| al pretendiente más grande ||| 更大的追求者
+the smaller suitor ||| al pretendiente más pequeño ||| 更小的追求者
+a body size closest to {0} (stabilising selection: not too big, not too small) ||| un tamaño corporal cercano a {0} (selección estabilizadora: ni muy grande ni muy pequeño) ||| 体型最接近 {0}（稳定选择：不太大也不太小）
+a body size closest to {0} ||| un tamaño corporal cercano a {0} ||| 体型最接近 {0}
+Two suitors display (size, brightness, symmetry): {0} and {1}. ||| Dos pretendientes se exhiben (tamaño, brillo, simetría): {0} y {1}. ||| 两个追求者展示自己（大小、亮度、对称）：{0} 和 {1}。
+It chooses the one on the left. ||| Elige al de la izquierda. ||| 它选了左边的。
+It chooses the one on the right. ||| Elige al de la derecha. ||| 它选了右边的。
+It rejects both. ||| Rechaza a los dos. ||| 两个都拒绝了。
+{0} chooses your decoy ({1})! ||| ¡{0} elige tu señuelo ({1})! ||| {0}选了你的诱饵（{1}）！
+{0} chooses the rival ({1}). ||| {0} elige al rival ({1}). ||| {0}选了对手（{1}）。
+{0} rejects both. ||| {0} rechaza a los dos. ||| {0}两个都拒绝了。
+A: display ||| A: exhibir ||| A：展示
+
+# --- nesting
+NESTING ||| ANIDACIÓN ||| 筑巢
+looking for a nest site ||| buscando un sitio para anidar ||| 寻找筑巢地点
+TEMPERATURE ||| TEMPERATURA ||| 温度
+NESTS ||| ANIDA ||| 筑巢
+{0} C ||| {0} °C ||| {0}°C
+Nests only between {0} and {1} C: its tolerance range ||| Solo anida entre {0} y {1} °C: su rango de tolerancia ||| 只在 {0} 到 {1}°C 之间筑巢：它的耐受范围
+Nests only between {0} and {1} C (cold-adapted): its tolerance range ||| Solo anida entre {0} y {1} °C (adaptado al frío): su rango de tolerancia ||| 只在 {0} 到 {1}°C 之间筑巢（适应寒冷）：它的耐受范围
+Nests only between {0} and {1} C (heat-adapted): its tolerance range ||| Solo anida entre {0} y {1} °C (adaptado al calor): su rango de tolerancia ||| 只在 {0} 到 {1}°C 之间筑巢（适应炎热）：它的耐受范围
+The ground here is at {0}. ||| Aquí el suelo está a {0}. ||| 这里的地面温度是 {0}。
+It settles down to nest. ||| Se acomoda para anidar. ||| 它安顿下来筑巢。
+It moves on. ||| Sigue de largo. ||| 它继续前行。
+You warm or shade a nest site to {0}. ||| Calientas o das sombra a un sitio de anidación hasta {0}. ||| 你把一个巢址加温或遮阴到 {0}。
+{0} settles down to nest! ||| ¡{0} se acomoda para anidar! ||| {0}安顿下来筑巢了！
+{0} moves on. ||| {0} sigue de largo. ||| {0}继续前行。
+It finds a {0} berry (size {1}). ||| Encuentra una baya de color {0} (tamaño {1}). ||| 它发现了{0}的浆果（大小 {1}）。
+You offer a {0} berry (size {1}). ||| Ofreces una baya de color {0} (tamaño {1}). ||| 你递上{0}的浆果（大小 {1}）。
+{0} berry {1} ||| baya {0} {1} ||| {0}浆果 {1}
+BERRY ||| BAYA ||| 浆果
+It finds a {0} seed (size {1}). ||| Encuentra una semilla de color {0} (tamaño {1}). ||| 它发现了{0}的种子（大小 {1}）。
+You offer a {0} seed (size {1}). ||| Ofreces una semilla de color {0} (tamaño {1}). ||| 你递上{0}的种子（大小 {1}）。
+{0} seed {1} ||| semilla {0} {1} ||| {0}种子 {1}
+SEED ||| SEMILLA ||| 种子
+It finds a {0} leaf (size {1}). ||| Encuentra una hoja de color {0} (tamaño {1}). ||| 它发现了{0}的叶子（大小 {1}）。
+You offer a {0} leaf (size {1}). ||| Ofreces una hoja de color {0} (tamaño {1}). ||| 你递上{0}的叶子（大小 {1}）。
+{0} leaf {1} ||| hoja {0} {1} ||| {0}叶子 {1}
+LEAF ||| HOJA ||| 叶子
+It finds a {0} nectar (size {1}). ||| Encuentra néctar de color {0} (tamaño {1}). ||| 它发现了{0}的花蜜（大小 {1}）。
+You offer a {0} nectar (size {1}). ||| Ofreces néctar de color {0} (tamaño {1}). ||| 你递上{0}的花蜜（大小 {1}）。
+{0} nectar {1} ||| néctar {0} {1} ||| {0}花蜜 {1}
+NECTAR ||| NÉCTAR ||| 花蜜
+It finds a {0} beetle (size {1}). ||| Encuentra un escarabajo de color {0} (tamaño {1}). ||| 它发现了{0}的甲虫（大小 {1}）。
+You offer a {0} beetle (size {1}). ||| Ofreces un escarabajo de color {0} (tamaño {1}). ||| 你递上{0}的甲虫（大小 {1}）。
+{0} beetle {1} ||| escarabajo {0} {1} ||| {0}甲虫 {1}
+BEETLE ||| ESCARABAJO ||| 甲虫
+It finds a {0} caterpillar (size {1}). ||| Encuentra una oruga de color {0} (tamaño {1}). ||| 它发现了{0}的毛虫（大小 {1}）。
+You offer a {0} caterpillar (size {1}). ||| Ofreces una oruga de color {0} (tamaño {1}). ||| 你递上{0}的毛虫（大小 {1}）。
+{0} caterpillar {1} ||| oruga {0} {1} ||| {0}毛虫 {1}
+CATERPILLAR ||| ORUGA ||| 毛虫
+It finds a {0} fish (size {1}). ||| Encuentra un pez de color {0} (tamaño {1}). ||| 它发现了{0}的鱼（大小 {1}）。
+You offer a {0} fish (size {1}). ||| Ofreces un pez de color {0} (tamaño {1}). ||| 你递上{0}的鱼（大小 {1}）。
+{0} fish {1} ||| pez {0} {1} ||| {0}鱼 {1}
+FISH ||| PEZ ||| 鱼
+green ||| verde ||| 绿色
+GREEN ||| VERDE ||| 绿色
+brown ||| marrón ||| 棕色
+BROWN ||| MARRÓN ||| 棕色
+red-yellow ||| rojo y amarillo ||| 红黄色
+RED-YELLOW ||| ROJO Y AMARILLO ||| 红黄色
