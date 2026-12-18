@@ -107,6 +107,7 @@ solo del modelo ECD.
 | 88 | Zimmerman 2002 (fase de autorreflexión del aprendizaje autorregulado); Bannert & Reimann 2012 (indicaciones de reflexión); Di Stefano, Gino, Pisano & Staats 2016 (reflexionar después de practicar mejora el rendimiento) | **«THIS SITTING».** Al GUARDAR, una línea con lo que hiciste desde que te sentaste a jugar (especies nuevas, notas nuevas, papers aceptados) y una pregunta: ¿qué probarías primero la próxima vez? Solo cuentas reales; si no hubo avance, no aparece. | `save.js`, `menu.js`, `overworld.js` |
 | 89 | Las mismas fuentes del ciclo 84 (Wood et al. 2018; Game Accessibility Guidelines): la voz debe cubrir todo el texto, no solo una parte | **READ ALOUD también en los libros.** La biblioteca y los documentos (ReaderScene) leen cada sección al abrirla (título y cuerpo, sin las marcas de estilo) y se callan al cerrar el libro. | `reader.js` |
 | 90 | Buzick & Stone 2014, *Educational Measurement* (metaanálisis de la lectura en voz alta como acomodación en pruebas); Li 2014 (metaanálisis) | **READ ALOUD en el autodiagnóstico.** La prueba de la evaluadora dibuja su propia pantalla, así que no tenía voz. Ahora lee cada pregunta con sus opciones numeradas y, al responder, la respuesta correcta y su explicación. Se calla al salir. | `assessment.js` |
+| 91 | Las del ciclo 84 (Wood et al. 2018; Game Accessibility Guidelines); auditoría de cobertura | **READ ALOUD en los encuentros.** Los encuentros, el corazón del juego, muestran sus mensajes en su propio recuadro y no en el diálogo común, así que no tenían voz. Ahora cada página se lee al aparecer. Se revisaron las demás escenas: solo el visor de código tiene texto propio, y es código, no prosa. | `encounter.js` |
 
 ---
 
@@ -2551,6 +2552,16 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - el resultado final.
   - `hush()` al salir.
 - **Verificación:** con la voz interceptada, la pregunta se leyó con sus 4 opciones («Question 1. How do you collect DNA? Option 1: Read a book. …») y, tras una respuesta equivocada, «Not quite. The answer is: Choose sample in an encounter… Swab during an encounter, then sequence at a field station.».
+
+## Ciclo 91: la voz donde más se lee (2026-12-18)
+
+- **Fuentes:** las del ciclo 84, más una auditoría de cobertura. Una opción de accesibilidad que funciona en unas pantallas y en otras no es casi peor que no tenerla: el jugador confía en ella y se queda sin ayuda justo en el momento clave.
+- **Auditoría:** se buscaron las escenas que paginan texto por su cuenta en lugar de usar `DialogScene`.
+  - `encounter.js` (`say` / `nextMsg`): observaciones, notas de campo, predicciones y veredictos, el centro del juego;
+  - `code.js`: visor de código fuente, no es prosa, así que queda fuera;
+  - ya cubiertos en los ciclos 84, 89 y 90: diálogos, libros y documentos, y la prueba.
+- **Cambio:** `nextMsg()` llama a `speak(this.msg)` en cada página nueva. Cada página nueva interrumpe la anterior, igual que en el diálogo.
+- **Verificación:** con la voz interceptada y un Pavar, se leyeron «Field note: the Pavar is active by day.» y la página siguiente, una vez cada una.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

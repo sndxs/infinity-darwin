@@ -28,6 +28,7 @@ import { individualSprite, sizeScale, drawStimulus, drawForm } from '../sprites.
 import { ChoiceScene, paginate } from './dialog.js';
 import { nearestTown } from '../gen/wanderers.js';
 import { INK, MUTED, PAPER } from '../ui.js';
+import { speak } from '../prefs.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd, once, discSummary, setTask } from '../ecd/model.js';
 import { difficultyOf, taskShift, flowEncounter, flowSolved } from '../ecd/flow.js';
@@ -298,6 +299,7 @@ export class EncounterScene {
     if (!this.msgQueue.length) { const f = this.after; this.after = null; f(); return; }
     this.lines = this.msgQueue.shift();
     this.msg = this.lines.join(' ');
+    speak(this.msg); // READ ALOUD reaches the encounter too (cycle 91)
     this.chars = 0;
     this.mode = 'msg';
   }
