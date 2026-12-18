@@ -123,6 +123,43 @@ export const SHELVES = {
       ] },
     ]),
     // v4 (cycle 26): research ethics across the fields.
+    // cycle 73: CONTENT FIRST, then the word (Brown & Ryoo 2008, JRST,
+    // "Teaching science as a language"; Brown & Spang 2008): each entry
+    // says the idea in everyday words, and only then gives it its name.
+    book('words', 'Words Scientists Use', 'The idea first, then its name', [
+      { name: 'IDEAS', lines: [
+        '# Guessing well',
+        'A guess about why something happens, one that could turn out to be wrong: a HYPOTHESIS.',
+        'What your guess says will happen in a test you have not done yet: a PREDICTION.',
+        'Another guess that also fits what you have seen so far: a RIVAL hypothesis.',
+        'A rule that says what happens in every case, not just the ones you saw: a LAW or general rule.',
+      ] },
+      { name: 'TESTS', lines: [
+        '# Fair tests',
+        'Something you can change, or that changes on its own: a VARIABLE.',
+        'Keeping everything the same except the one thing you are testing: CONTROLLING variables.',
+        'A test your guess could easily fail, if it were wrong: a RISKY test.',
+        'One case that does not fit a rule, and so shows the rule is wrong: a COUNTEREXAMPLE.',
+      ] },
+      { name: 'DATA', lines: [
+        '# What you write down',
+        'Something you saw happen, written down as it was: an OBSERVATION.',
+        'The individuals you actually looked at, out of all there are: a SAMPLE. How many: n.',
+        'An individual that follows a slightly different rule from most of its kind: a VARIANT.',
+        'Two things that tend to change together, whether or not one causes the other: a CORRELATION.',
+      ] },
+      { name: 'CHECKS', lines: [
+        '# How science checks itself',
+        'Other experts reading your work and looking for mistakes before it is published: PEER REVIEW.',
+        'Someone repeating a study to see whether they get the same result: REPLICATION.',
+        'How well your feeling of being sure matches how often you are right: CALIBRATION.',
+        'Saying who did the work and whose ideas you used: giving CREDIT, or CITING.',
+      ] },
+      { name: 'IN THE FIELD', lines: [
+        '+ When you meet a new word in a dialog, try to say the IDEA in your own words first.',
+        '? Which of these words could you explain to a friend without the book?',
+      ] },
+    ]),
     book('ethics', 'Doing Science Right', 'Research ethics for young scientists', [
       { name: 'HONESTY', lines: [
         '# Science runs on trust',

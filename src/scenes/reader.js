@@ -55,7 +55,8 @@ export class ReaderScene {
     const lh = 7, top = 26, fit = 15;
     this.scroll = Math.min(this.scroll, Math.max(0, this.rows.length - fit));
     let y = top;
-    for (const r of this.rows.slice(this.scroll, this.scroll + fit)) { ui.text(r.t, 8, y, { size: r.size, color: r.color }); y += r.size < 4 ? 3 : lh; }
+    // body text signals its key terms in CAPITALS (cycle 54 signaling, cycle 73 glossary)
+    for (const r of this.rows.slice(this.scroll, this.scroll + fit)) { if (r.color === INK) ui.textMarked(r.t, 8, y, { size: r.size }); else ui.text(r.t, 8, y, { size: r.size, color: r.color }); y += r.size < 4 ? 3 : lh; }
     if (this.rows.length > fit) ui.text(`${this.scroll + fit < this.rows.length ? 'v more' : ''}`, 170, 128, { size: 4, align: 'right', color: MUTED });
     ui.text('<- -> sections   up/down scroll   B close', 88, 135, { size: 4.5, align: 'center', color: MUTED });
   }

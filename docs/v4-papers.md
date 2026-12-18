@@ -89,6 +89,7 @@ solo del modelo ECD.
 | 70 | Game Accessibility Guidelines y guías de subtítulos de la BBC (mostrar quién habla) | **Quién habla.** El cuadro de diálogo tiene una pestaña con el nombre de quien habla: los habitantes con un nombre inventado fijo y su pueblo («Raler · Nether Suncross»), los viajeros con su nombre y oficio, y los residentes de los interiores con su nombre. | `gen/people.js`, `dialog.js`, `main.js`, `overworld.js`, `interior.js` |
 | 71 | Jant, Haden, Uttal & Babcock 2014, *Child Development*; Pagano, Haden, Uttal & Cohen 2019, *Science Education* (conversar en casa después); Fiorella & Mayer 2013, 2014 (aprender explicando) | **«TALK ABOUT IT».** El resumen del atardecer termina con una forma de empezar una conversación sobre la criatura del día: describirla a alguien en casa y pedirle que adivine su regla, y luego explicarle cómo la PROBARÍAS. | `debrief.js`, `overworld.js` |
 | 72 | Darken & Sibert 1996, CHI (orientarse en mundos virtuales grandes: mapas, puntos de referencia y marcas propias); Chen & Stanney 1999 | **Marcas en el mapa.** START en el mapa abre PINS: marcar el lugar actual como NEST, CAMP, RARE ONE o COME BACK, o quitar la marca más cercana (máximo 12). Una marca fuera de vista se ve como una flecha de su color en el borde. Con CALM VISUALS, el jugador ya no parpadea en el mapa. | `map.js` |
+| 73 | Brown & Ryoo 2008, *JRST* («la ciencia como lenguaje»: primero la idea, después el término); Brown & Spang 2008 | **Libro «Words Scientists Use».** Un glosario en el estante de MÉTODO donde cada entrada dice la idea con palabras de todos los días y recién al final le da su nombre (17 términos del juego). El lector de libros ahora resalta las palabras en MAYÚSCULAS, como los diálogos. | `knowledge.js`, `reader.js` |
 
 ---
 
@@ -2284,6 +2285,21 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Las etiquetas de las marcas llevan fondo claro, como las de los pueblos.
   - Con CALM VISUALS, el marcador del jugador queda fijo (ciclo 60).
 - **Verificación:** captura con una marca cercana con etiqueta, una flecha ▶ hacia una marca lejana al este y una ▲ hacia otra al norte; el menú ofrece quitar la más cercana.
+
+## Ciclo 73: primero la idea, después la palabra (2026-12-18)
+
+- **Fuentes:**
+  - Brown & Ryoo 2008, «Teaching science as a language: a "content-first" approach to science teaching», *Journal of Research in Science Teaching*: los alumnos que aprendieron las ideas primero con lenguaje cotidiano y después los términos científicos entendieron mejor que quienes recibieron todo junto;
+  - Brown & Spang 2008, «Double talk»: el vocabulario técnico es una barrera aparte de la idea.
+- **Cambio:** un libro nuevo en el estante de método, *Words Scientists Use* («The idea first, then its name»). Tiene 17 términos que el juego usa, en cuatro capítulos, y cada entrada tiene la forma «idea con palabras de siempre: TÉRMINO»:
+  - **IDEAS:** hipótesis, predicción, rival, ley;
+  - **TESTS:** variable, controlar, prueba arriesgada, contraejemplo;
+  - **DATA:** observación, muestra y n, variante, correlación;
+  - **CHECKS:** revisión por pares, replicación, calibración, crédito y citas.
+
+  Cierra con IN THE FIELD: decir la idea con tus palabras antes que el término.
+- **Lector:** el texto de los libros ahora resalta en azul las palabras en MAYÚSCULAS (la señalización del ciclo 54). Así el término nombrado salta a la vista en todos los libros.
+- **Verificación:** el estante de método tiene 7 libros y cabe en pantalla; captura del capítulo IDEAS con los términos en azul.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
