@@ -2253,6 +2253,7 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Nombres:** nuevo `gen/people.js` con `personName`. Arma 2 o 3 sílabas neutras a partir de la semilla de la persona y no imita ninguna cultura real (ejemplos: Domo, Peza, Jolon, Midin).
 - **Error corregido en el camino:** el archivo se creó primero como `gen/names.js` y pisó el generador de nombres de lugares que ya existía. Se restauró desde git antes de hacer commit y la función nueva pasó a `people.js`.
 - **Verificación:** captura de la pestaña «Raler · Nether Suncross» sobre el diálogo.
+- **Darwin:** sus diálogos llevan «Charles Darwin». En el primer encuentro dice «???», porque todavía no se presentó.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

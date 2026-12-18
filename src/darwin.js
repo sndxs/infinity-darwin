@@ -11,6 +11,9 @@ import { challengeDue, pickChallenge, finishChallenge, postponeChallenge, challe
 import { saveGame } from './save.js';
 import { continentAt } from './gen/geo.js';
 
+// Darwin's lines carry his name on the dialog tab (cycle 70)
+const sayD = (ow, pages, cb) => ow.game.say(pages, cb, 'Charles Darwin');
+
 export const DARWIN_PAL = { hair: '#e8e4da', skin: '#e8b898', shirt: '#f4f0e4', pants: '#3a3228', coat: '#5a4030', hairStyle: 'short', outfit: 'field', acc: '#5a4030' };
 
 // Tips that fit where the player is right now (the first that applies wins).
@@ -137,7 +140,7 @@ export function talkToDarwin(ow) {
       'He hurries off after it, notebook in hand, and calls over his shoulder: "Keep my old hand lens! I have another." (+1 LENS)',
       'Something tells you that you will meet him again, somewhere out in the field. Until then, the world is yours to explore.',
     ];
-    ow.game.say(pages, () => { leave(['lens', 1]); });
+    ow.game.say(pages, () => { leave(['lens', 1]); }, '???'); // he has not said his name yet
     return;
   }
   const gift = GIFTS[D.visits % GIFTS.length];
@@ -148,7 +151,7 @@ export function talkToDarwin(ow) {
   const done = (ok) => {
     finishChallenge(st, D, id, lvl, !!ok);
     saveGame(st);
-    ow.game.say([
+    sayD(ow, [
       ok ? 'Splendid work! You looked closely before you answered: that is how naturalists work.' : 'Never mind: that one was tricky. We will try something like it again before long.',
       tip(st),
       `Here, take ${gift[2]}. I must be going... there is so much to see!`,
@@ -158,17 +161,17 @@ export function talkToDarwin(ow) {
   const start = () => runChallenge(ow.game, id, lvl).then((ok) => {
     if (ok !== null) { done(ok); return; }
     D.nextAt = (st.playTime || 0) + 60; // the puzzle could not be set up: he comes back in a minute
-    ow.game.say(['Hmm, my notes are in a terrible muddle. Give me a minute to sort them out!'], () => leave(null));
+    sayD(ow, ['Hmm, my notes are in a terrible muddle. Give me a minute to sort them out!'], () => leave(null));
   });
   const later = () => {
     const how = postponeChallenge(st, D);
-    ow.game.say(how === 'later'
+    sayD(ow, how === 'later'
       ? ['Of course, finish what you are doing. I will be around: look for me in a little while.']
       : ['Another time, then! I will write it down for our next meeting.'], () => { leave(null); saveGame(st); });
   };
   pages = [hello, C.count ? 'I have another puzzle from my notebooks. Will you help me? It will not take long.'
     : 'I have been puzzling over something in my notebooks, and I could use a fresh pair of eyes. Will you help me? It will not take long.'];
-  ow.game.say(pages, () => ow.game.push(new ChoiceScene(ow.game, {
+  sayD(ow, pages, () => ow.game.push(new ChoiceScene(ow.game, {
     x: 100, y: 4, w: 72, size: 7, lineH: 13, options: ["LET'S GO", 'LATER'],
     onSelect: (i) => (i === 0 ? start() : later()), onCancel: later,
   })));
