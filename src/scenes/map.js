@@ -111,6 +111,7 @@ export class MapScene {
       ui.rect(sx + 5, sy - 9, lw, 7, 'rgba(248,244,232,0.9)');
       ui.text(q.label, sx + 7, sy - 8, { size: 4.5, color: col });
     }
+    { const s = `WORLD ${st.seed}`, w = ui.measure(s, 4.5) + 6; ui.rect(0, 0, w, 8, 'rgba(29,43,38,0.8)'); ui.text(s, 3, 1.5, { size: 4.5, color: '#f8f4e8' }); }
     ui.rect(0, 134, 176, 10, 'rgba(29,43,38,0.8)');
     ui.text(`POS ${st.player.x},${st.player.y}  A:zoom  START:pins  B:close`, 88, 136, { size: 5, align: 'center', color: '#f8f4e8' });
   }

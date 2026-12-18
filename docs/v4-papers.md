@@ -2280,7 +2280,8 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - En el mapa, START abre un menú para marcar el punto donde estás con una de cuatro etiquetas de color: NEST (bermellón), CAMP (azul), RARE ONE (violeta) o COME BACK (verde azulado). También permite quitar la marca más cercana, indicando a qué distancia está.
   - Hay un máximo de 12 marcas: al pasar el límite se va la más vieja. Se guardan en la partida (`st.pins`).
   - Las marcas fuera de la vista se dibujan como una flecha de su color en el borde, apuntando hacia ellas.
-  - La barra inferior ahora dice «A:zoom START:pins B:close», y ya no muestra la semilla.
+  - La barra inferior ahora dice «A:zoom START:pins B:close». La semilla pasó a una etiqueta pequeña, «WORLD n», arriba a la izquierda: es el único lugar donde se ve, y sirve para compartir mundos.
+  - Las etiquetas de las marcas llevan fondo claro, como las de los pueblos.
   - Con CALM VISUALS, el marcador del jugador queda fijo (ciclo 60).
 - **Verificación:** captura con una marca cercana con etiqueta, una flecha ▶ hacia una marca lejana al este y una ▲ hacia otra al norte; el menú ofrece quitar la más cercana.
 
