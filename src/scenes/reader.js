@@ -2,6 +2,7 @@
 // LEFT/RIGHT change section, UP/DOWN scroll, B closes.
 import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
+import { speak, hush } from '../prefs.js';
 
 const STYLE = {
   '#': { color: '#3a6ec8', size: 5.5, bullet: '' },
@@ -22,11 +23,17 @@ export class ReaderScene {
   }
   update() {
     const inp = this.game.input, n = this.doc.sections.length;
+    // READ ALOUD (cycle 84) reads each section as it opens (cycle 89)
+    if (this.said !== this.sec) {
+      this.said = this.sec;
+      const s = this.doc.sections[this.sec];
+      speak([s.name + '.', ...s.lines.map((l) => (STYLE[l[0]] ? l.slice(l[1] === ' ' ? 2 : 1) : l))].join(' '));
+    }
     if (inp.pressed('left')) { this.sec = (this.sec + n - 1) % n; this.scroll = 0; this.rows = null; audio.sfx('blip'); }
     if (inp.pressed('right') || inp.pressed('a')) { this.sec = (this.sec + 1) % n; this.scroll = 0; this.rows = null; audio.sfx('blip'); }
     if (inp.pressed('up')) this.scroll = Math.max(0, this.scroll - 2);
     if (inp.pressed('down')) this.scroll += 2;
-    if (inp.pressed('b') || inp.pressed('start')) { this.game.pop(); this.onClose?.(); }
+    if (inp.pressed('b') || inp.pressed('start')) { hush(); this.game.pop(); this.onClose?.(); }
   }
   layout(ui) {
     const rows = [];

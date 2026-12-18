@@ -105,6 +105,7 @@ solo del modelo ECD.
 | 86 | Wood & Wood 1999 (tutoría contingente: ayudar solo lo necesario); Aleven, Stahl, Schworm, Fischer & Wallace 2003, *Review of Educational Research* (búsqueda de ayuda en entornos de aprendizaje) | **PISTA a pedido.** En la pantalla de hipótesis, START da una pista que cada vez dice un poco más: (1) cuántas ideas siguen en pie y qué prueba las haría discrepar; (2) dos ideas concretas para comparar; (3) un caso que las separa. Nunca cuenta en contra. | `encounter.js` |
 | 87 | Nielsen 1994 (heurística 6: reconocer antes que recordar; heurística 10: ayuda y documentación); Game Accessibility Guidelines («detallar todos los controles») | **CONTROLS al día.** La tarjeta de controles del ciclo 69 suma las teclas de los ciclos 72, 83 y 86: START da una PISTA (hipótesis) o pone MARCAS (mapa), y ◀▶ muestra las notas como TABLA. El interlineado se ajusta para que todo quepa en una pantalla. | `menu.js` |
 | 88 | Zimmerman 2002 (fase de autorreflexión del aprendizaje autorregulado); Bannert & Reimann 2012 (indicaciones de reflexión); Di Stefano, Gino, Pisano & Staats 2016 (reflexionar después de practicar mejora el rendimiento) | **«THIS SITTING».** Al GUARDAR, una línea con lo que hiciste desde que te sentaste a jugar (especies nuevas, notas nuevas, papers aceptados) y una pregunta: ¿qué probarías primero la próxima vez? Solo cuentas reales; si no hubo avance, no aparece. | `save.js`, `menu.js`, `overworld.js` |
+| 89 | Las mismas fuentes del ciclo 84 (Wood et al. 2018; Game Accessibility Guidelines): la voz debe cubrir todo el texto, no solo una parte | **READ ALOUD también en los libros.** La biblioteca y los documentos (ReaderScene) leen cada sección al abrirla (título y cuerpo, sin las marcas de estilo) y se callan al cerrar el libro. | `reader.js` |
 
 ---
 
@@ -2530,6 +2531,12 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - **SAVE del menú:** después de «Your journey has been saved.» agrega, por ejemplo, «THIS SITTING: 1 new species, 3 new notes, 1 paper accepted. Before you stop, think: what would you test first next time?».
   - Si no hubo avance, no dice nada. El guardado automático no la muestra.
 - **Verificación:** sin avance devuelve [], y con una especie, 3 notas y un paper, el texto de arriba.
+
+## Ciclo 89: la voz también en la biblioteca (2026-12-18)
+
+- **Fuentes:** las del ciclo 84. Si la voz cubre solo los diálogos, el jugador que la necesita queda fuera de los libros, que son justamente donde está el contenido más largo: biografías, glosario, explicaciones.
+- **Cambio:** `ReaderScene`, que muestra los libros de la biblioteca y los documentos del creador, llama a `speak()` una vez por sección cuando se abre. Lee el nombre de la sección y las líneas sin las marcas de estilo (#, +, !). Al cerrar, `hush()` detiene la voz.
+- **Verificación:** con la voz interceptada, el libro de Wu leyó «A LAW. Left and right. For a long time physicists took it for granted…». Al pasar a la segunda sección leyó «THE test. Cold cobalt. Chien-Shiung Wu…». Al cerrar con B se llamó a `cancel()` una vez.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
