@@ -87,6 +87,7 @@ solo del modelo ECD.
 | 68 | Game Accessibility Guidelines (más de un dispositivo de entrada; juego con una mano); Xbox Accessibility Guidelines; Yuan, Folmer & Harris 2011 | **Mando y una sola mano.** Soporte para cualquier mando estándar (cruceta o palanca, A/B, START, SELECT = mapa, gatillo = correr) y teclas Q = B y E = START, para jugar solo con la mano izquierda (WASD + ESPACIO + Q + E + SHIFT) o solo con la derecha (flechas + J + K + ENTER). | `input.js`, `main.js` |
 | 69 | Nielsen 1994 (heurística 6: reconocer antes que recordar); Game Accessibility Guidelines («dar el detalle de todos los controles») | **Tarjeta CONTROLS.** En OPTIONS, una sola pantalla con todas las teclas, el juego a una mano y el mando, con las palabras clave resaltadas. | `menu.js` |
 | 70 | Game Accessibility Guidelines y guías de subtítulos de la BBC (mostrar quién habla) | **Quién habla.** El cuadro de diálogo tiene una pestaña con el nombre de quien habla: los habitantes con un nombre inventado fijo y su pueblo («Raler · Nether Suncross»), los viajeros con su nombre y oficio, y los residentes de los interiores con su nombre. | `gen/people.js`, `dialog.js`, `main.js`, `overworld.js`, `interior.js` |
+| 71 | Jant, Haden, Uttal & Babcock 2014, *Child Development*; Pagano, Haden, Uttal & Cohen 2019, *Science Education* (conversar en casa después); Fiorella & Mayer 2013, 2014 (aprender explicando) | **«TALK ABOUT IT».** El resumen del atardecer termina con una forma de empezar una conversación sobre la criatura del día: describirla a alguien en casa y pedirle que adivine su regla, y luego explicarle cómo la PROBARÍAS. | `debrief.js`, `overworld.js` |
 
 ---
 
@@ -2254,6 +2255,19 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Error corregido en el camino:** el archivo se creó primero como `gen/names.js` y pisó el generador de nombres de lugares que ya existía. Se restauró desde git antes de hacer commit y la función nueva pasó a `people.js`.
 - **Verificación:** captura de la pestaña «Raler · Nether Suncross» sobre el diálogo.
 - **Darwin:** sus diálogos llevan «Charles Darwin». En el primer encuentro dice «???», porque todavía no se presentó.
+
+## Ciclo 71: hablarlo en casa (2026-12-18)
+
+- **Fuentes:**
+  - Jant, Haden, Uttal & Babcock 2014, *Child Development*: en un museo, a las familias se les asignó al azar usar tarjetas con preguntas que invitan a elaborar. Lo aprendido llegó a las conversaciones en casa.
+  - Pagano, Haden, Uttal & Cohen 2019, *Science Education*: recordar en familia lo que se hizo extiende el aprendizaje.
+  - Fiorella & Mayer 2013 y 2014: explicarle a otro (aprender enseñando) mejora la comprensión. Es el efecto protegido del ciclo 5, ahora con personas reales.
+- **Cambio:**
+  - `countEncounter(st, sp)` recuerda la última criatura del día.
+  - El resumen del atardecer agrega una de tres variantes, por ejemplo: «TALK ABOUT IT: tonight, describe the Shiveling to someone at home and ask them to guess its rule. Then tell them how you would TEST their guess.»
+  - Las otras dos variantes: preguntar qué probaría la otra persona primero, y explicar algo que notaste y algo que aún no sabes.
+  - No se pide nada a cambio y no tiene puntaje.
+- **Verificación:** el resumen de un día con un encuentro incluye la línea con el nombre de la criatura.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

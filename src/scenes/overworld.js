@@ -341,7 +341,7 @@ export class OverworldScene {
     const rd = (this.game.state.recentDisc ||= []);
     rd.push(sp.disc);
     if (rd.length > 2) rd.shift();
-    countEncounter(this.game.state);
+    countEncounter(this.game.state, sp);
     if (planMet(this.game.state, sp)) this.showBanner('Your plan: a ' + sp.name + '!');
     this.justMoved = false;
     this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat, lured: !!lure }));

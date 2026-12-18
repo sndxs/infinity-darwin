@@ -52,9 +52,10 @@ function snapshot(st) {
 }
 
 // Called by the overworld when an encounter starts.
-export function countEncounter(st) {
+export function countEncounter(st, sp = null) {
   st.fieldDay ||= { day: timeOf(st).day, base: null, enc: 0 };
   st.fieldDay.enc = (st.fieldDay.enc || 0) + 1;
+  if (sp) st.fieldDay.last = sp.name; // for the talk-about-it line
 }
 
 // Call at dawn (or whenever a new day is seen): start counting the day.
@@ -95,8 +96,23 @@ export function fieldDebrief(st) {
     `FIELD DAY ${fd.day}: the sun sets. Today you ${list}.`,
     `LOOKING BACK: ${q} (Nothing to answer here: think it over, or talk it over with someone.)`,
     ...(open ? [`STILL OPEN: ${open}`] : []),
+    ...(fd.last ? [talkLine(st, fd)] : []),
   ];
 }
+
+// TALK ABOUT IT (cycle 71): science learned in play is remembered better
+// when it is talked over at home afterwards with elaborative questions
+// (Jant, Haden, Uttal & Babcock 2014, Child Development; Pagano, Haden,
+// Uttal & Cohen 2019, Science Education), and explaining to someone else is
+// itself a strong way to learn (Fiorella & Mayer 2013, 2014). So the
+// debrief ends with a conversation starter about the day's creature: the
+// player asks, the other person guesses, the player explains the test.
+const TALK = [
+  (n) => `TALK ABOUT IT: tonight, describe the ${n} to someone at home and ask them to guess its rule. Then tell them how you would TEST their guess.`,
+  (n) => `TALK ABOUT IT: ask someone at home what THEY would test first about the ${n}. Would their test tell two ideas apart?`,
+  (n) => `TALK ABOUT IT: explain to someone at home one thing you noticed about the ${n} today, and one thing you still do not know.`,
+];
+function talkLine(st, fd) { return TALK[(fd.day + (st.seed || 0)) % TALK.length](fd.last); }
 
 // ---------------------------------------------------------------- the plan
 // TOMORROW'S PLAN (cycle 67). Planning is the first phase of self-regulated
