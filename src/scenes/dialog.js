@@ -56,7 +56,8 @@ export class DialogScene {
     this.t += dt;
     const inp = this.game.input;
     const total = this.pages[this.i].join('').length;
-    if (this.spoken !== this.i) { this.spoken = this.i; speak(this.pages[this.i].join(' ')); }
+    // who is talking is on a tab you see, so say it too, once (cycle 95)
+    if (this.spoken !== this.i) { speak(`${this.i === 0 && this.speaker ? `${this.speaker.replace(' · ', ', ')}: ` : ''}${this.pages[this.i].join(' ')}`); this.spoken = this.i; }
     if (this.chars < total) {
       this.chars += dt * textSpeed(); // the player's text speed (prefs.js)
       if (inp.pressed('a') || inp.pressed('b')) this.chars = total;

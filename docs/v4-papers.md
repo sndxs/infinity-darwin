@@ -111,6 +111,7 @@ solo del modelo ECD.
 | 92 | Game Accessibility Guidelines («menús usables con salida de voz»); WCAG 4.1.2 (nombre, rol y posición de cada control) | **Menús con voz.** Con READ ALOUD, todo menú de opciones (`ChoiceScene`) dice cuántas opciones hay al abrirse y, al mover el cursor, la opción marcada. Así un jugador que no ve bien la pantalla puede navegar. | `dialog.js` |
 | 93 | Las del ciclo 92 (Game Accessibility Guidelines; WCAG 4.1.2) | **Voz en los menús propios del encuentro.** El menú de acciones (OBSERVE, TEST…) y la lista de hipótesis se dibujan aparte de `ChoiceScene`. Ahora dicen la acción marcada (la primera vez con la paciencia que queda) y la idea marcada, avisando si está tachada. | `encounter.js` |
 | 94 | Las del ciclo 92 (Game Accessibility Guidelines; WCAG 4.1.2: nombre y valor de cada control) | **Voz en el diseño de pruebas.** La pantalla TEST, donde se arma el caso a probar, dice la fila marcada y su valor («food: berry») y vuelve a hablar al cambiarlos. Con esto, todo el ciclo observar → proponer → probar se puede jugar de oído. | `encounter.js` |
+| 95 | WCAG 1.3.1 (información y relaciones: lo que la pantalla muestra con el formato debe estar también en el texto); Game Accessibility Guidelines (identificar quién habla en los subtítulos) | **La voz dice quién habla.** La pestaña con el nombre del hablante (ciclo 70) era solo visual. Ahora READ ALOUD empieza la primera página con «Raler, Nether Suncross: …» o «Charles Darwin: …». | `dialog.js` |
 
 ---
 
@@ -2590,6 +2591,14 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Cambio:** en la pantalla TEST, cada vez que cambia la fila marcada o su valor, se dice «etiqueta: valor». La primera vez empieza con «Design your test.». Al probar o salir se reinicia.
 - **Resultado:** con los ciclos 84 y 89 a 94, READ ALOUD cubre diálogos, libros, prueba, mensajes del encuentro, menús, acciones, hipótesis y diseño de pruebas. Todo el ciclo de indagación se puede seguir con la voz.
 - **Verificación:** con la voz interceptada se oyó «Design your test. food: berry», luego «food: seed» (derecha) y luego «colour: green» (abajo).
+
+## Ciclo 95: quién habla, también de oído (2026-12-18)
+
+- **Fuentes:**
+  - WCAG 1.3.1: la información que la pantalla da con la forma o la posición, como una pestaña con un nombre, debe estar disponible también para quien no la ve;
+  - Game Accessibility Guidelines: los subtítulos deben indicar quién habla.
+- **Cambio:** cuando el diálogo tiene hablante, la voz antepone el nombre en la primera página. El separador «·» de la pestaña se lee como una coma: «Raler, Nether Suncross: Good morning!». Los carteles y textos sin hablante se leen igual que antes.
+- **Verificación:** con la voz interceptada se oyó «Raler, Nether Suncross: Good morning! The tide is low today.» y, sin hablante, «A sign: field station ahead.».
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
