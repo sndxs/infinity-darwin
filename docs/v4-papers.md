@@ -90,6 +90,7 @@ solo del modelo ECD.
 | 71 | Jant, Haden, Uttal & Babcock 2014, *Child Development*; Pagano, Haden, Uttal & Cohen 2019, *Science Education* (conversar en casa después); Fiorella & Mayer 2013, 2014 (aprender explicando) | **«TALK ABOUT IT».** El resumen del atardecer termina con una forma de empezar una conversación sobre la criatura del día: describirla a alguien en casa y pedirle que adivine su regla, y luego explicarle cómo la PROBARÍAS. | `debrief.js`, `overworld.js` |
 | 72 | Darken & Sibert 1996, CHI (orientarse en mundos virtuales grandes: mapas, puntos de referencia y marcas propias); Chen & Stanney 1999 | **Marcas en el mapa.** START en el mapa abre PINS: marcar el lugar actual como NEST, CAMP, RARE ONE o COME BACK, o quitar la marca más cercana (máximo 12). Una marca fuera de vista se ve como una flecha de su color en el borde. Con CALM VISUALS, el jugador ya no parpadea en el mapa. | `map.js` |
 | 73 | Brown & Ryoo 2008, *JRST* («la ciencia como lenguaje»: primero la idea, después el término); Brown & Spang 2008 | **Libro «Words Scientists Use».** Un glosario en el estante de MÉTODO donde cada entrada dice la idea con palabras de todos los días y recién al final le da su nombre (17 términos del juego). El lector de libros ahora resalta las palabras en MAYÚSCULAS, como los diálogos. | `knowledge.js`, `reader.js` |
+| 74 | ICO 2020, *Age Appropriate Design Code*, estándar 8 (minimizar datos); COPPA (16 CFR 312: el correo y el teléfono de un niño son datos personales) | **Privacidad en FEEDBACK.** Antes de que el mensaje salga del dispositivo (y también en la copia local) se borra lo que parece un correo, un teléfono o un enlace, salvo el número de mundo. La opción pública de GitHub ahora dice que es PÚBLICA y que requiere cuenta (13 años o más). | `feedback.js` |
 
 ---
 
@@ -2300,6 +2301,23 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   Cierra con IN THE FIELD: decir la idea con tus palabras antes que el término.
 - **Lector:** el texto de los libros ahora resalta en azul las palabras en MAYÚSCULAS (la señalización del ciclo 54). Así el término nombrado salta a la vista en todos los libros.
 - **Verificación:** el estante de método tiene 7 libros y cabe en pantalla; captura del capítulo IDEAS con los términos en azul.
+
+## Ciclo 74: privacidad de lo que se envía (2026-12-18)
+
+- **Fuentes:**
+  - el *Age Appropriate Design Code* del ICO (2020), estándar 8: recoger y guardar solo lo mínimo necesario;
+  - COPPA (EE. UU., 16 CFR 312): el correo y el teléfono de un menor cuentan como datos personales;
+  - los términos de GitHub exigen tener 13 años o más.
+- **Auditoría:**
+  - el formulario ya avisaba «Please do not write personal data» y solo enviaba el texto, la versión y el lugar del juego, sin nombre del jugador ni partida;
+  - pero los niños escriben su correo igual;
+  - y la opción de GitHub publica en abierto.
+- **Cambios:**
+  - `scrub()` reemplaza los correos por [email removed], los números de 7 o más dígitos por [number removed] y los enlaces por [link removed]. Se aplica antes de enviar y también en la copia local.
+  - Los números de juego no se tocan (por ejemplo «12 creatures» o «43,48»), y tampoco la semilla escrita después de «world» o «seed», que sirve para reportar errores.
+  - Si se borró algo, el mensaje de confirmación lo dice.
+  - El pie del formulario separa las dos vías: el envío privado, y «Ctrl+G: PUBLIC post on GitHub (needs an account, age 13+)».
+- **Verificación:** seis casos de prueba (correo, dos teléfonos, enlaces, semillas con «WORLD» y «seed», y números del juego), todos correctos; captura del pie del formulario.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

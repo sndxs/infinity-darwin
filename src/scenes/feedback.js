@@ -7,6 +7,21 @@ import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
 
 const KINDS = ['Idea', 'Bug', 'Classroom use', 'Science content', 'Other'];
+
+// PRIVACY (cycle 74): children write their contact details even when asked
+// not to, so before anything leaves the device the text is scrubbed of what
+// looks like an email address, a phone number or a web address. Collect only
+// what is needed (ICO Age Appropriate Design Code, standard 8, data
+// minimisation; COPPA counts email and phone as a child's personal data).
+export function scrub(text) {
+  let n = 0;
+  const out = String(text)
+    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, () => { n++; return '[email removed]'; })
+    // a world seed is a long number too, and useful in a bug report: keep it
+    .replace(/(\+?\d[\d\s().-]{6,}\d)/g, (m, _g, at, s) => (/(world|seed)\s*[#:]?\s*$/i.test(s.slice(Math.max(0, at - 12), at)) || m.replace(/\D/g, '').length < 7 ? m : (n++, '[number removed]')))
+    .replace(/\b(https?:\/\/|www\.)\S+/gi, () => { n++; return '[link removed]'; });
+  return { text: out, removed: n };
+}
 const LOCAL_KEY = 'infinity-darwin-feedback';
 
 export class FeedbackScene {
@@ -48,13 +63,15 @@ export class FeedbackScene {
     const text = this.ta.value.trim();
     if (text.length < 5) { this.status = 'Write a little more first.'; this.sent = false; return null; }
     const kind = KINDS[this.kind];
+    const clean = scrub(text);
+    this.removed = clean.removed;
     try {
       const all = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
-      all.push({ at: new Date().toISOString(), kind, text });
+      all.push({ at: new Date().toISOString(), kind, text: clean.text });
       localStorage.setItem(LOCAL_KEY, JSON.stringify(all.slice(-50)));
     } catch { /* storage full or blocked */ }
     const meta = `\n\n---\nGame: ${GAME_TITLE} ${GAME_VERSION}${this.context.where ? ` | Where: ${this.context.where}` : ''}`;
-    return { kind, text, meta };
+    return { kind, text: clean.text, meta };
   }
 
   // Private: straight to the creator's Google Form.
@@ -70,7 +87,7 @@ export class FeedbackScene {
       await fetch(FEEDBACK_FORM.action, { method: 'POST', mode: 'no-cors', body });
       audio.sfx('confirm');
       this.sent = true;
-      this.status = 'Sent! Thank you, the creator will read it.';
+      this.status = this.removed ? 'Sent, without the contact details we spotted. Thank you!' : 'Sent! Thank you, the creator will read it.';
       this.ta.value = '';
     } catch {
       this.sent = false;
@@ -112,6 +129,7 @@ export class FeedbackScene {
       ui.text(k, x + 15, 28, { size: 3.8, align: 'center', color: i === this.kind ? INK : MUTED });
     });
     if (this.status) ui.text(this.status, 88, 121, { size: 4.5, align: 'center', color: this.sent ? '#2e8a4a' : '#c83a3a' });
-    ui.text('Tab: topic  Ctrl+Enter: send  Ctrl+G: public on GitHub  Esc: close', 88, 133, { size: 4.2, align: 'center', color: MUTED });
+    ui.text('Tab: topic  Ctrl+Enter: send  Esc: close', 88, 128, { size: 4.2, align: 'center', color: MUTED });
+    ui.text('Ctrl+G: PUBLIC post on GitHub (needs an account, age 13+)', 88, 135, { size: 4.2, align: 'center', color: MUTED });
   }
 }
