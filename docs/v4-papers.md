@@ -113,6 +113,7 @@ solo del modelo ECD.
 | 94 | Las del ciclo 92 (Game Accessibility Guidelines; WCAG 4.1.2: nombre y valor de cada control) | **Voz en el diseño de pruebas.** La pantalla TEST, donde se arma el caso a probar, dice la fila marcada y su valor («food: berry») y vuelve a hablar al cambiarlos. Con esto, todo el ciclo observar → proponer → probar se puede jugar de oído. | `encounter.js` |
 | 95 | WCAG 1.3.1 (información y relaciones: lo que la pantalla muestra con el formato debe estar también en el texto); Game Accessibility Guidelines (identificar quién habla en los subtítulos) | **La voz dice quién habla.** La pestaña con el nombre del hablante (ciclo 70) era solo visual. Ahora READ ALOUD empieza la primera página con «Raler, Nether Suncross: …» o «Charles Darwin: …». | `dialog.js` |
 | 96 | WCAG 2.2.1 (tiempo suficiente) y 4.1.3 (mensajes de estado); Game Accessibility Guidelines | **Los avisos breves también se oyen.** Los carteles del mapa (nombre del pueblo al entrar, amanecer, estación nueva, «Your plan…», mejoras de tecnología) duran 2,5 s y eran solo visuales. Con READ ALOUD ahora se dicen. | `overworld.js` |
+| 97 | Prueba de regresión con READ ALOUD prendido (control de calidad de los ciclos 84 y 89 a 96) | **Partida automática con voz** (voz interceptada; mundo 7777, texto instantáneo): unos 90 s, 43 pasos, 6 encuentros (alimentación y la tecla misteriosa REPEAT), 191 frases dichas. **Cero errores.** | (ninguno) |
 
 ---
 
@@ -2609,6 +2610,15 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Game Accessibility Guidelines.
 - **Cambio:** `showBanner()` del mapa, que se usa para el nombre del pueblo al entrar, el amanecer y el atardecer, la estación nueva, el plan del ciclo 67, «Back on land» y los avisos de tecnología, granjas y comunidad, llama ahora a `speak()`. Con READ ALOUD apagado no cambia nada.
 - **Verificación:** con la voz apagada, un cartel no dijo nada; con la voz prendida, «Dawnbrook» se dijo una vez.
+
+## Ciclo 97: prueba de regresión con la voz prendida (2026-12-18)
+
+- **Por qué:** los ciclos 84 y 89 a 96 metieron llamadas a `speak()` en el diálogo, los menús, los libros, la prueba, los encuentros y los carteles. Cada una se probó sola; faltaba ver que juntas no rompieran una partida, sobre todo con muchas páginas seguidas y el texto en INSTANT.
+- **Cómo:** se interceptó `speechSynthesis.speak` para contar las frases sin reproducir audio. Luego se prendió READ ALOUD y el piloto automático jugó el mundo 7777.
+- **Resultado:**
+  - unos 90 s de juego, 43 pasos y 6 encuentros: alimentación, y el puzzle de la tecla misteriosa REPEAT, que no había salido en las pruebas anteriores;
+  - 191 frases enviadas a la voz;
+  - **0 errores** en la consola.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
