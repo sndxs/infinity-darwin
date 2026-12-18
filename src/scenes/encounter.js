@@ -1012,6 +1012,10 @@ export class EncounterScene {
       const d = inp.pressed('left') ? -1 : inp.pressed('right') ? 1 : 0;
       if (d) { rows[this.row].step(this.testInput, d); audio.sfx('blip'); }
       this.shown = { i: this.testInput };
+      // READ ALOUD (cycle 94): the setting under the cursor and its value
+      const r = rows[this.row], said = `${r.label}: ${r.get?.(this.testInput) ?? ''}`;
+      if (this.saidTest !== said) { speak(this.saidTest === undefined ? `Design your test. ${said}` : said); this.saidTest = said; }
+      if (inp.pressed('a') || inp.pressed('b')) this.saidTest = undefined;
       if (inp.pressed('a')) this.runTest();
       else if (inp.pressed('b')) this.mode = 'menu';
       return;

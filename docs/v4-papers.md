@@ -110,6 +110,7 @@ solo del modelo ECD.
 | 91 | Las del ciclo 84 (Wood et al. 2018; Game Accessibility Guidelines); auditoría de cobertura | **READ ALOUD en los encuentros.** Los encuentros, el corazón del juego, muestran sus mensajes en su propio recuadro y no en el diálogo común, así que no tenían voz. Ahora cada página se lee al aparecer. Se revisaron las demás escenas: solo el visor de código tiene texto propio, y es código, no prosa. | `encounter.js` |
 | 92 | Game Accessibility Guidelines («menús usables con salida de voz»); WCAG 4.1.2 (nombre, rol y posición de cada control) | **Menús con voz.** Con READ ALOUD, todo menú de opciones (`ChoiceScene`) dice cuántas opciones hay al abrirse y, al mover el cursor, la opción marcada. Así un jugador que no ve bien la pantalla puede navegar. | `dialog.js` |
 | 93 | Las del ciclo 92 (Game Accessibility Guidelines; WCAG 4.1.2) | **Voz en los menús propios del encuentro.** El menú de acciones (OBSERVE, TEST…) y la lista de hipótesis se dibujan aparte de `ChoiceScene`. Ahora dicen la acción marcada (la primera vez con la paciencia que queda) y la idea marcada, avisando si está tachada. | `encounter.js` |
+| 94 | Las del ciclo 92 (Game Accessibility Guidelines; WCAG 4.1.2: nombre y valor de cada control) | **Voz en el diseño de pruebas.** La pantalla TEST, donde se arma el caso a probar, dice la fila marcada y su valor («food: berry») y vuelve a hablar al cambiarlos. Con esto, todo el ciclo observar → proponer → probar se puede jugar de oído. | `encounter.js` |
 
 ---
 
@@ -2582,6 +2583,13 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - **Lista de hipótesis:** dice la idea marcada; si ya fue descartada, empieza con «Crossed out:», ya que en pantalla se ve tachada.
   - Ambas vuelven a hablar al regresar a esa pantalla.
 - **Verificación:** con la voz interceptada se oyó «Patience 6. observe», luego «sample» (el menú es de dos columnas: abajo salta dos) y luego «Eats leaves and fruit» en la lista de hipótesis.
+
+## Ciclo 94: diseñar una prueba de oído (2026-12-18)
+
+- **Fuentes:** las del ciclo 92. WCAG 4.1.2 pide exponer no solo el nombre de un control, sino también su valor.
+- **Cambio:** en la pantalla TEST, cada vez que cambia la fila marcada o su valor, se dice «etiqueta: valor». La primera vez empieza con «Design your test.». Al probar o salir se reinicia.
+- **Resultado:** con los ciclos 84 y 89 a 94, READ ALOUD cubre diálogos, libros, prueba, mensajes del encuentro, menús, acciones, hipótesis y diseño de pruebas. Todo el ciclo de indagación se puede seguir con la voz.
+- **Verificación:** con la voz interceptada se oyó «Design your test. food: berry», luego «food: seed» (derecha) y luego «colour: green» (abajo).
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
