@@ -10,8 +10,8 @@ import { ReaderScene } from './reader.js';
 import { ASSESSMENT_ARGUMENT } from '../validity.js';
 import { playerName } from '../avatar.js';
 
-const LEVEL_COLORS = ['#d04040', '#e0a030', '#3d7fd6', '#2e9a46', '#1f7a7a', '#7a48b8', '#b0308a', '#1d2b26'];
-const GREEN = '#00805a', RED = '#c84e00', BLUE = '#3d7fd6'; // colour-blind safe (cycle 56)
+const LEVEL_COLORS = ['#d04040', '#e0a030', '#2a6dc6', '#2e9a46', '#1f7a7a', '#7a48b8', '#b0308a', '#1d2b26'];
+const GREEN = '#00805a', RED = '#bb4900', BLUE = '#2a6dc6'; // colour-blind safe (cycle 56)
 
 export function openAssessment(game) {
   const st = game.state;

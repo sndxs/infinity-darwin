@@ -13,7 +13,7 @@ import { remnantName } from '../remnants.js';
 import { stewardKnowledge, stewardOf, establish, release, kindName, countKind, nextYield, yieldEvery,
   MAX_FARMS, MAX_RESERVES, FARM_COST, STIPEND } from '../gen/farming.js';
 
-const MUTED = '#9a9488', GOOD = '#3a8a3a', BAD = '#b04030', BLUE = '#2a6e9a';
+const MUTED = '#736e62', GOOD = '#357d35', BAD = '#b04030', BLUE = '#2a6e9a';
 
 const HOW = [
   'Once you have published every behaviour of a species, you know what it eats, how it courts and where it settles: enough to look after it.',

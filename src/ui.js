@@ -2,7 +2,7 @@
 // so text stays crisp while the world stays pixelated.
 export const INK = '#1d2b26';
 export const PAPER = '#f8f4e8';
-export const MUTED = '#9a9488';
+export const MUTED = '#736e62'; // 4.6:1 on PAPER (WCAG 1.4.3, cycle 79; was #9a9488, 2.7:1)
 export const ACCENT = '#1f5fa8'; // key words in dialog (signaling)
 const FAMILY = '"Consolas", "Lucida Console", "Courier New", monospace';
 

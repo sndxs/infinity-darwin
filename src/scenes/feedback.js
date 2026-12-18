@@ -128,7 +128,7 @@ export class FeedbackScene {
       if (i === this.kind) ui.rect(x - 1, 26.5, 32, 7, '#d8e8f8');
       ui.text(k, x + 15, 28, { size: 3.8, align: 'center', color: i === this.kind ? INK : MUTED });
     });
-    if (this.status) ui.text(this.status, 88, 121, { size: 4.5, align: 'center', color: this.sent ? '#2e8a4a' : '#c83a3a' });
+    if (this.status) ui.text(this.status, 88, 121, { size: 4.5, align: 'center', color: this.sent ? '#2a7d43' : '#c83a3a' });
     ui.text('Tab: topic  Ctrl+Enter: send  Esc: close', 88, 128, { size: 4.2, align: 'center', color: MUTED });
     ui.text('Ctrl+G: PUBLIC post on GitHub (needs an account, age 13+)', 88, 135, { size: 4.2, align: 'center', color: MUTED });
   }

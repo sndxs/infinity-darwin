@@ -102,7 +102,7 @@ export class OverworldScene {
     this.game.push(new ChoiceScene(this.game, {
       x: 8, y: 30, w: 160, size: 6, lineH: 11,
       options: [...opts.map((o) => `${o.name}: ${o.what}`.toUpperCase()), 'NO PLAN'],
-      drawExtra: (ui) => { ui.box(8, 4, 160, 24); ui.text('A PLAN FOR TOMORROW?', 88, 9, { size: 6, align: 'center' }); ui.text('Choose what to study next, or no plan.', 88, 18, { size: 4.8, align: 'center', color: '#6a7a70' }); },
+      drawExtra: (ui) => { ui.box(8, 4, 160, 24); ui.text('A PLAN FOR TOMORROW?', 88, 9, { size: 6, align: 'center' }); ui.text('Choose what to study next, or no plan.', 88, 18, { size: 4.8, align: 'center', color: '#637268' }); },
       onSelect: (i) => {
         const o = opts[i];
         setPlan(st, o || null);

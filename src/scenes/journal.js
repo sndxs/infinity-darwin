@@ -130,7 +130,7 @@ export class JournalScene {
         status = `PAPER n=${SAMPLE_TIERS[paperTier(rec)]}${goal ? ` · next ${Math.min(rec.inds.length, goal)}/${goal}` : ''}`;
         color = GREEN; text = B.ruleText(sp, ruleOf(sp, key));
       }
-      else if (rec.status === 'claim') { status = 'AWAITING PEER REVIEW'; color = '#3d7fd6'; text = B.ruleText(sp, rec.hyp); }
+      else if (rec.status === 'claim') { status = 'AWAITING PEER REVIEW'; color = '#2a6dc6'; text = B.ruleText(sp, rec.hyp); }
       else if (rec.hyp) { status = `HYPOTHESIS ${Math.min(rec.conf, need)}/${need} · inds ${rec.inds.length}/${indsNeed}`; color = INK; text = B.ruleText(sp, rec.hyp); }
       else { status = `${rec.obs.length} observations`; text = 'No hypothesis yet.'; }
       ui.text(status === '???' ? '???' : B.label(sp), 8, y, { size: 6 });
@@ -148,7 +148,7 @@ export class JournalScene {
       const pending = (st.samples || []).filter((s) => s.sp === sp.id).length;
       ui.wrap('No DNA analysed yet. Use SAMPLE during an encounter (needs a DNA SWAB), then visit a FIELD STATION to sequence it.', 156, 6)
         .forEach((l, k) => ui.text(l, 10, 30 + k * 10, { size: 6 }));
-      if (pending) ui.text(`${pending} sample${pending > 1 ? 's' : ''} waiting for analysis.`, 10, 80, { size: 6, color: '#3d7fd6' });
+      if (pending) ui.text(`${pending} sample${pending > 1 ? 's' : ''} waiting for analysis.`, 10, 80, { size: 6, color: '#2a6dc6' });
       return;
     }
     const g = geneticsOf(sp);
@@ -165,7 +165,7 @@ export class JournalScene {
     if (sp.tier > 0) {
       const anc = getSpecies(st.seed, sp.family, sp.tier - 1);
       if (st.journal[anc.id]?.dna?.inds?.length) {
-        ui.text(`vs older relative ${anc.name}: ${similarity(g, geneticsOf(anc))}% identical`, 8, y, { size: 5, color: '#3d7fd6' });
+        ui.text(`vs older relative ${anc.name}: ${similarity(g, geneticsOf(anc))}% identical`, 8, y, { size: 5, color: '#2a6dc6' });
         ui.wrap(`Changes: ${g.events.join(', ')}`, 158, 5).slice(0, 2).forEach((l, k) => ui.text(l, 8, y + 7 + k * 6, { size: 5 }));
       } else ui.text('Sequence its older relative to compare genomes.', 8, y, { size: 5, color: MUTED });
     } else ui.text('Ancestral genome: the root of this family.', 8, y, { size: 5, color: MUTED });

@@ -24,7 +24,7 @@ export function moneyBox(ui, st, x = 4, y = 4) {
   const t = `${money(st)} ${CURRENCY}`;
   const w = ui.measure(t, 7) + 14;
   ui.box(x, y, w, 18);
-  ui.text(t, x + 7, y + 5, { size: 7, color: '#a06a10' });
+  ui.text(t, x + 7, y + 5, { size: 7, color: '#97640f' });
 }
 
 // Remnants you hold more than once can be sold to collectors. PARTS of a
@@ -63,7 +63,7 @@ export function openMarket(game, town) {
         const k = keys[cur];
         const desc = { bait: 'Gives a specimen +3 patience.', swab: 'Collect a DNA sample in an encounter.', lens: 'Rules out one wrong hypothesis.', journal: 'A new journal issue with 3 papers.', guide: 'Which species live around this town, and in which habitat.' }[k];
         ui.text(desc || '', 12, 104, { size: 6 });
-        if (k !== 'journal' && k !== 'guide') ui.text(`You have: ${st.bag[k] || 0}`, 12, 118, { size: 6, color: '#9a9488' });
+        if (k !== 'journal' && k !== 'guide') ui.text(`You have: ${st.bag[k] || 0}`, 12, 118, { size: 6, color: '#736e62' });
       },
       onCancel: menu,
       onSelect: (j) => {
@@ -102,14 +102,14 @@ export function openMarket(game, town) {
       drawExtra: (ui) => {
         moneyBox(ui, st);
         ui.box(4, 40, 168, 100);
-        ui.text(`Wanted here (x1.5): ${wantText}`, 10, 46, { size: 5, color: '#a06a10' });
-        if (pres > 1) ui.text('PRESERVATIVE: +50% on this sale', 10, 53, { size: 5, color: '#3a8a3a' });
+        ui.text(`Wanted here (x1.5): ${wantText}`, 10, 46, { size: 5, color: '#97640f' });
+        if (pres > 1) ui.text('PRESERVATIVE: +50% on this sale', 10, 53, { size: 5, color: '#357d35' });
         items.slice(-8).forEach((it, k) => {
           const sp = speciesById(st.seed, it.sp);
-          ui.text(productName(sp), 10, 60 + k * 9, { size: 5, color: sp.family === want ? '#a06a10' : '#1d2b26' });
+          ui.text(productName(sp), 10, 60 + k * 9, { size: 5, color: sp.family === want ? '#97640f' : '#1d2b26' });
           ui.text(`${Math.round(salePrice(st, it, want) * pres)} ${CURRENCY}`, 166, 60 + k * 9, { size: 5, align: 'right' });
         });
-        if (items.length > 8) ui.text(`...and ${items.length - 8} more`, 10, 132, { size: 5, color: '#9a9488' });
+        if (items.length > 8) ui.text(`...and ${items.length - 8} more`, 10, 132, { size: 5, color: '#736e62' });
       },
       onCancel: menu,
       onSelect: (i) => {
@@ -174,7 +174,7 @@ export const medPrice = (st, town, id) => (id === pharmacyOffer(st, town) ? Math
 export function openPharmacy(game, town, back, who = 'people') {
   const st = game.state, people = who === 'people';
   const items = [...MEDS.filter(people ? forPeople : forAnimals), 'sell', 'back']; // TREATMENT is at the hospital desk
-  const GOOD = '#3a8a3a', BLUE = '#2a6e9a', MUTED = '#9a9488';
+  const GOOD = '#357d35', BLUE = '#2a6e9a', MUTED = '#736e62';
   const forWho = (r) => (r.heals === '*' ? 'FOR YOU AND ANIMALS' : r.heals ? 'FOR SICK ANIMALS' : 'FOR YOU');
   const open = (cursor = 0) => game.push(new ListScene(game, {
     title: people ? 'PHARMACY' : 'ANIMAL PHARMACY', items, cursor,

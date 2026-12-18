@@ -63,12 +63,12 @@ export function openTrain(game, interior) {
     drawExtra: (ui, cur) => {
       moneyBox(ui, st);
       ui.text(`PASSES: ${st.bag.pass || 0}`, 110, 9, { size: 6 });
-      list.forEach((f, i) => ui.text(`${f.fare}`, 150, 32 + i * 11, { size: 6, color: '#a06a10' }));
+      list.forEach((f, i) => ui.text(`${f.fare}`, 150, 32 + i * 11, { size: 6, color: '#97640f' }));
       const f = list[cur];
       ui.box(0, 104, 176, 40);
       if (f) {
         ui.text(`${Math.round(f.d * REGION)} tiles ${f.dir} - ${f.express ? 'express line' : 'local line'}`, 8, 110, { size: 6 });
-        ui.text(`Fare ${f.fare} ${CURRENCY} or 1 PASS. Species there: SPLIT ${genOf(f.town)}`, 8, 121, { size: 6, color: '#9a9488' });
+        ui.text(`Fare ${f.fare} ${CURRENCY} or 1 PASS. Species there: SPLIT ${genOf(f.town)}`, 8, 121, { size: 6, color: '#736e62' });
       }
     },
     onSelect: (i) => {
@@ -226,12 +226,12 @@ export function openFerry(game, interior) {
     options: [...list.map((f) => `${f.abroad ? 'ACROSS: ' : ''}${f.town.name} ${f.dir}`.slice(0, 24)), 'CANCEL'],
     drawExtra: (ui, cur) => {
       moneyBox(ui, st);
-      list.forEach((f, i) => ui.text(`${f.fare}`, 150, 32 + i * 11, { size: 6, color: '#a06a10' }));
+      list.forEach((f, i) => ui.text(`${f.fare}`, 150, 32 + i * 11, { size: 6, color: '#97640f' }));
       const f = list[cur];
       ui.box(0, 104, 176, 40);
       if (f) {
         ui.text(`${Math.round(f.d * REGION)} tiles ${f.dir}${f.abroad ? ', another continent' : ', along the coast'}`, 8, 110, { size: 6 });
-        ui.text(`Fare ${f.fare} ${CURRENCY}.${f.abroad ? ' New families of creatures there.' : ''}`, 8, 121, { size: 6, color: '#9a9488' });
+        ui.text(`Fare ${f.fare} ${CURRENCY}.${f.abroad ? ' New families of creatures there.' : ''}`, 8, 121, { size: 6, color: '#736e62' });
       }
     },
     onSelect: (i) => {

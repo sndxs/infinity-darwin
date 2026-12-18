@@ -103,7 +103,7 @@ export function openFunding(game, onDone) {
       if (!f) { ui.text('Maybe later.', 8, 104, { size: 6 }); return; }
       ui.text(f.kind, 8, 100, { size: 6, color: '#3a6ec8' });
       ui.wrap(`Likes: ${f.likes}`, 160, 6).slice(0, 2).forEach((l, k) => ui.text(l, 8, 110 + k * 9, { size: 6 }));
-      ui.text(f.pays, 8, 130, { size: 6, color: '#2e8a4a' });
+      ui.text(f.pays, 8, 130, { size: 6, color: '#2a7d43' });
     },
     onCancel: onDone,
     onSelect: (i) => {
@@ -307,11 +307,11 @@ export class GrantChatScene {
   drawDecision(ui) {
     const d = this.decision;
     const rows = [];
-    rows.push({ t: d.got ? `FUNDED! You receive ${d.got}.` : 'NOT FUNDED this time.', color: d.got ? '#2e8a4a' : '#c83a3a', size: 6 });
+    rows.push({ t: d.got ? `FUNDED! You receive ${d.got}.` : 'NOT FUNDED this time.', color: d.got ? '#2a7d43' : '#c83a3a', size: 6 });
     rows.push({ t: `Rubric score: ${d.total}/18`, color: INK, size: 5 });
-    for (const [c, v] of Object.entries(d.scores)) rows.push({ t: `${CRIT_NAMES[c].padEnd(18)}${'#'.repeat(v)}${'.'.repeat(3 - v)} ${v}/3`, color: v >= 2 ? '#2e8a4a' : '#c83a3a', size: 5 });
+    for (const [c, v] of Object.entries(d.scores)) rows.push({ t: `${CRIT_NAMES[c].padEnd(18)}${'#'.repeat(v)}${'.'.repeat(3 - v)} ${v}/3`, color: v >= 2 ? '#2a7d43' : '#c83a3a', size: 5 });
     const W = (txt, color) => ui.wrap(txt, 160, 5).forEach((t) => rows.push({ t, color, size: 5 }));
-    if (d.strengths.length) { rows.push({ t: 'STRENGTHS', color: '#2e8a4a', size: 5 }); d.strengths.forEach((s) => W(`+ ${s}`, INK)); }
+    if (d.strengths.length) { rows.push({ t: 'STRENGTHS', color: '#2a7d43', size: 5 }); d.strengths.forEach((s) => W(`+ ${s}`, INK)); }
     if (d.improvements.length) { rows.push({ t: 'HOW TO IMPROVE', color: '#c83a3a', size: 5 }); d.improvements.forEach((s) => W(`- ${s}`, INK)); }
     if (d.closing) W(`"${d.closing}"`, MUTED);
     const fit = 17;

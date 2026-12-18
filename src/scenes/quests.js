@@ -26,7 +26,7 @@ export function openBoard(game, town) {
       ui.wrap(q.text, 160, 5).slice(0, 6).forEach((l) => { ui.text(l, 8, y, { size: 5 }); y += 7; });
       y += 2;
       ui.wrap(`TASK: ${q.task(q.goal)}`, 160, 5).slice(0, 2).forEach((l) => { ui.text(l, 8, y, { size: 5, color: '#3a6ec8' }); y += 7; });
-      ui.text(`REWARD: ${rewardText(q.reward)}`.slice(0, 44), 8, Math.min(y + 1, 136), { size: 5, color: '#2e8a4a' });
+      ui.text(`REWARD: ${rewardText(q.reward)}`.slice(0, 44), 8, Math.min(y + 1, 136), { size: 5, color: '#2a7d43' });
     },
     onSelect: (i) => {
       const q = list[i];
@@ -73,7 +73,7 @@ export class QuestLogScene {
       ui.text(q.title.slice(0, 32), 10, y, { size: 6, color: INK });
       ui.text(`from ${withPronoun(q.giver.name)}, ${q.town}`.slice(0, 48), 10, y + 8, { size: 4, color: MUTED });
       ui.wrap(taskText(q), 156, 5).slice(0, 2).forEach((l, k) => ui.text(l, 10, y + 15 + k * 7, { size: 5, color: '#3a6ec8' }));
-      ui.text(`${Math.min(q.progress, q.goal)}/${q.goal}`, 170, y, { size: 6, align: 'right', color: '#2e8a4a' });
+      ui.text(`${Math.min(q.progress, q.goal)}/${q.goal}`, 170, y, { size: 6, align: 'right', color: '#2a7d43' });
       y += 38;
     });
     ui.text('A: drop an adventure   B: back', 6, 136, { size: 5, color: MUTED });

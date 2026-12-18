@@ -94,7 +94,7 @@ export class CreateScene {
       ui.text('Type it and press Enter', 88, 90, { size: 6, align: 'center', color: MUTED });
       // a nickname is enough: no real name needed (cycle 74, data minimisation)
       ui.text('A nickname is fine!', 88, 99, { size: 5, align: 'center', color: MUTED });
-      if (this.nameHint) ui.text('Type at least one letter first.', 88, 110, { size: 5.5, align: 'center', color: '#c84e00' });
+      if (this.nameHint) ui.text('Type at least one letter first.', 88, 110, { size: 5.5, align: 'center', color: '#bb4900' });
       return;
     }
     ui.text(this.p.name.toUpperCase(), 6, 5, { size: 8 });

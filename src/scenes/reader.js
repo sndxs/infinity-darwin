@@ -5,8 +5,8 @@ import { audio } from '../audio.js';
 
 const STYLE = {
   '#': { color: '#3a6ec8', size: 5.5, bullet: '' },
-  '+': { color: '#2e8a4a', size: 5, bullet: '+ ' },
-  '?': { color: '#a06a10', size: 5, bullet: '? ' },
+  '+': { color: '#2a7d43', size: 5, bullet: '+ ' },
+  '?': { color: '#97640f', size: 5, bullet: '? ' },
   '!': { color: '#c83a3a', size: 5, bullet: '! ' },
 };
 

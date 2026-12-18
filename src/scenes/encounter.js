@@ -36,7 +36,7 @@ import { variantFreq, isVariant, outcomeFor, allowedMiss, fitOf, noiseWord, evid
 const MENU = ['OBSERVE', 'TEST', 'SAMPLE', 'HYPOTHESIS', 'BAG', 'LEAVE'];
 // colour-blind safe pair (Okabe & Ito): bluish green and vermillion, and
 // every result also SAYS what happened in words (cycle 56)
-const YES = '#00805a', NO = '#c84e00';
+const YES = '#00805a', NO = '#bb4900';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const MAX_OBS = 40;
 
@@ -1218,12 +1218,12 @@ export class EncounterScene {
       const struck = this.struck(i);
       const mine = rec.hyp && sameRule(B, c, rec.hyp);
       lines.forEach((l, k) => {
-        ui.text(l, 16, y + k * 8, { size: 6, color: struck ? MUTED : mine ? '#3d7fd6' : INK });
+        ui.text(l, 16, y + k * 8, { size: 6, color: struck ? MUTED : mine ? '#2a6dc6' : INK });
         if (struck) ui.rect(16, y + k * 8 + 3, ui.measure(l, 6), 0.5, MUTED);
       });
-      if (mine) ui.text('*', 170, y, { size: 6, align: 'right', color: '#3d7fd6' });
+      if (mine) ui.text('*', 170, y, { size: 6, align: 'right', color: '#2a6dc6' });
       if (this.v > 0) { const f = this.fit(c); ui.text(`fits ${f.hit}/${f.n}`, 170, y + 7, { size: 4, align: 'right', color: MUTED }); }
-      if (this.litTags.has(i)) ui.text(`[${this.litTags.get(i)}]`, 170, y + lines.length * 8 - 2, { size: 4, align: 'right', color: '#a06a10' });
+      if (this.litTags.has(i)) ui.text(`[${this.litTags.get(i)}]`, 170, y + lines.length * 8 - 2, { size: 4, align: 'right', color: '#97640f' });
       if (i === this.theoryIdx) ui.cursor(7, y);
       y += lines.length * 8 + 4;
     });

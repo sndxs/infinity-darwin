@@ -20,7 +20,7 @@ import { RNG } from '../rng.js';
 import { audio } from '../audio.js';
 import { INK, MUTED } from '../ui.js';
 
-const GREEN = '#2e8a4a', RED = '#c83a3a', BLUE = '#3a6ec8';
+const GREEN = '#2a7d43', RED = '#c83a3a', BLUE = '#3a6ec8';
 
 export class LibraryScene {
   constructor(game) {

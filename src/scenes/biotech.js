@@ -15,7 +15,7 @@ import { specimenSprite } from '../sprites.js';
 import { saveGame } from '../save.js';
 import { MATS, knownReactions, has, react, matLabel } from '../gen/materials.js';
 
-const MUTED = '#9a9488', GOOD = '#3a8a3a', BAD = '#b04030', BLUE = '#2a6e9a', INK = '#1d2b26';
+const MUTED = '#736e62', GOOD = '#357d35', BAD = '#b04030', BLUE = '#2a6e9a', INK = '#1d2b26';
 const ROWS = 7;
 
 // The species you know best in a family (for its picture and name).

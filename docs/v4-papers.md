@@ -95,6 +95,7 @@ solo del modelo ECD.
 | 76 | Game Accessibility Guidelines («ninguna información esencial solo por sonido»); WCAG 1.1/1.3.3 (no depender de un solo sentido); ICO 2020, estándar 8 | **Nunca solo sonido.** Auditoría de los 85 efectos de sonido: solo uno avisaba un error únicamente con un pitido (el nombre vacío al crear personaje). Ahora también lo dice en pantalla. Esa pantalla agrega «A nickname is fine!»: no hace falta el nombre real. | `create.js` |
 | 77 | Butterfield & Metcalfe 2001 (efecto de hipercorrección); Metcalfe 2017, *Annual Review of Psychology* («Learning from errors») | **«REMEMBER?»** Cuando la revisión rechaza una afirmación hecha con FAIRLY o VERY SURE, el contraejemplo se guarda. La próxima vez que te encuentras con esa especie en ese puzzle, vuelve una sola vez: la pregunta en una página y la respuesta en la siguiente. | `menu.js`, `encounter.js` |
 | 78 | McNeill, Lizotte, Krajcik & Marx 2006, *Journal of the Learning Sciences*; McNeill & Krajcik 2008 (afirmación, evidencia y razonamiento); desvanecimiento como en Renkl & Atkinson 2003 | **Tu paper en tres partes.** En los tres primeros papers aceptados, el veredicto agrega «CLAIM / EVIDENCE / REASONING» con tus datos reales (notas, individuos, pruebas arriesgadas). Después el andamio desaparece. | `menu.js` |
+| 79 | WCAG 2.x, criterio 1.4.3 (contraste mínimo de 4,5:1 para texto); Game Accessibility Guidelines («contraste suficiente») | **Auditoría de contraste.** El gris de las pistas (MUTED) tenía 2,74:1 sobre el papel crema, muy por debajo de 4,5:1. Pasa a #736e62 (4,6:1). Otros seis colores de texto que estaban entre 3,7 y 4,2 se oscurecieron manteniendo el tono, hasta unos 4,6:1. | `ui.js` y 16 escenas |
 
 ---
 
@@ -2377,6 +2378,23 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Desde el cuarto paper el andamio ya no aparece.
 - **Prueba de regresión** (después de los ciclos 54 a 77): el piloto automático jugó unos 80 segundos (seis encuentros y una afirmación lista para revisión) sin ningún error en la consola.
 - **Verificación:** con una afirmación correcta de 7 notas, 3 individuos y 3 pruebas arriesgadas, aparece «YOUR PAPER, IN THREE PARTS. CLAIM: Eats leaves and fruit. EVIDENCE: 7 notes on 3 individuals, 3 of them risky tests…».
+
+## Ciclo 79: contraste suficiente (2026-12-18)
+
+- **Fuentes:**
+  - WCAG 2.x, criterio 1.4.3: el texto necesita un contraste de al menos 4,5:1 con su fondo;
+  - las Game Accessibility Guidelines («usar contraste suficiente»).
+  - En un juego de píxeles con letra chica esto importa aún más: baja visión, pantallas con brillo bajo, proyectores en clase.
+- **Medición** (contraste contra el papel #f8f4e8, fórmula de luminancia relativa de WCAG):
+  - INK 13,4 y ACCENT 5,9: bien;
+  - MUTED #9a9488, el gris de todas las pistas: **2,74**;
+  - azul #3d7fd6: 3,67; verdes #3a8a3a y #2e8a4a: 3,9; gris verdoso #6a7a70: 4,1; ocre #a06a10: 4,2; bermellón #c84e00: 4,2.
+- **Cambio:** cada color se oscureció manteniendo el tono y la saturación (HLS) hasta llegar al menos a 4,6:1:
+  - MUTED pasa a #736e62;
+  - #3d7fd6 a #2a6dc6, #3a8a3a a #357d35, #2e8a4a a #2a7d43, #6a7a70 a #637268, #a06a10 a #97640f y #c84e00 a #bb4900.
+  - Se cambió en `ui.js` y en las escenas, incluidas tres copias locales de MUTED.
+  - NO se tocaron los colores del dibujo de sprites ni los rellenos de los puzzles, porque no son texto.
+- **Verificación:** todos los archivos pasan `node --check`; captura de la biblioteca con el gris nuevo, legible.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

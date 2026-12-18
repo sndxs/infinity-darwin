@@ -10,7 +10,7 @@ import { ChoiceScene } from './dialog.js';
 // getting lost (Darken & Sibert 1996, CHI; Chen & Stanney 1999), and field
 // scientists mark their sites. START on the map: pin this spot, or remove the
 // nearest pin. A pin out of view shows as an arrow at the edge.
-const PIN_KINDS = [['NEST', '#c84e00'], ['CAMP', '#3d7fd6'], ['RARE ONE', '#7a48b8'], ['COME BACK', '#00805a']];
+const PIN_KINDS = [['NEST', '#bb4900'], ['CAMP', '#2a6dc6'], ['RARE ONE', '#7a48b8'], ['COME BACK', '#00805a']];
 const MAX_PINS = 12;
 
 const RGB = {};
