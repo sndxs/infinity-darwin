@@ -57,6 +57,35 @@ export function openStartMenu(game) {
   }));
 }
 
+// SAME SHAPE (cycle 55): when a rule you just published has the same
+// structure as one you published in ANOTHER discipline, the review says so,
+// once per pair. Comparing two cases side by side is how a general idea is
+// abstracted from its examples (Gentner, Loewenstein & Thompson 2003;
+// Alfieri, Nokes-Malach & Schunn 2013, meta-analysis d = .50).
+const SHAPES = {
+  factors: 'several possible causes at once, and only some of them really matter',
+  balance: 'two sides, and each side only counts once you COMBINE two amounts (one TIMES the other, or a share): one amount alone gets it wrong',
+  repeat: 'a short pattern, then a REPEAT that copies it a number of times',
+};
+export function sameShape(st, sp, key, B) {
+  if (!SHAPES[key]) return [];
+  for (const [id, e] of Object.entries(st.journal || {})) {
+    const rec = e.beh?.[key];
+    if (id === sp.id || rec?.status !== 'done') continue;
+    const other = speciesById(st.seed, id);
+    if (!other || other.disc === sp.disc) continue;
+    const pair = [sp.disc, other.disc].sort().join('+');
+    if (!once(st, `shape:${key}:${pair}`)) continue;
+    const OB = behaviourFor(other, key);
+    evidence(st, 'use_tools', true, `analogy ${pair}`);
+    logEvent(st, `Same shape: ${sp.name} (${sp.disc}) and ${other.name} (${other.disc}), ${key}`);
+    const verb = (X, s) => (typeof X.verb === 'function' ? X.verb(s) : X.verb) || X.label(s).toLowerCase();
+    return [`SAME SHAPE! The ${sp.name} ${verb(B, sp)} (${sp.disc}) follows the same pattern as the ${other.name} ${verb(OB, other)} (${other.disc}): ${SHAPES[key]}.`,
+      'Two different worlds, one pattern. Finding the same law in different places is how science finds its general rules. Where else might it hide?'];
+  }
+  return [];
+}
+
 // OPEN QUESTIONS (cycle 53, debrief.js): the gaps in what you know, the ones
 // closest to an answer first.
 function showQuestions(game) {
@@ -405,6 +434,7 @@ export function publishNotes(game, town, opts = {}) {
         checkMonograph(st, sp, e, lines, add);
         news(sp);
         lines.push(...judgeClaims(st, sp, key, rec));
+        lines.push(...sameShape(st, sp, key, B));
         questEvent(st, 'paper', { sp, key });
       } else {
         evidence(st, 'peer_review', false, `${sp.name} ${B.label(sp).toLowerCase()}`, { task: taskOf(sp) });

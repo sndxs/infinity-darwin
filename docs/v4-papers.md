@@ -71,6 +71,7 @@ solo del modelo ECD.
 | 52 | NPC que bloquean caminos y puertas (pedido del usuario) | **La gente deja libre el paso.** Regla única `clearway.js`; ubicación inicial y movimiento la respetan; abren paso si chocas con ellos y vuelven a casa por el camino más corto. |
 | 53 | Kornell & Bjork 2008; Brunmair & Richter 2019; Firth et al. 2021 (intercalar) · Loewenstein 1994 vía To et al. 2016; Kang et al. 2009; Gruber et al. 2014 (curiosidad) · Garris et al. 2002; Crookall 2010, 2014; Roungas et al. 2018 (debriefing) · Yuan et al. 2011; Porter & Kientz 2013 (accesibilidad) | **Cuatro ideas con varios estudios detrás:** disciplinas intercaladas en los encuentros; OPEN QUESTIONS en el menú; un debrief del día al atardecer (sin puntaje); OPTIONS de accesibilidad (velocidad del texto, efectos del clima, correr con un toque). | `overworld.js`, `debrief.js`, `prefs.js`, `menu.js`, `dialog.js`, `input.js` |
 | 54 | Mayer 2009 (principio de señalización); Richter, Scheiter & Eitel 2016; Alpizar, Adesope & Wong 2020 (metaanálisis, d ≈ 0,38) | **Palabras clave resaltadas.** En los diálogos, las palabras en MAYÚSCULAS (pasos, botones, herramientas) se dibujan en azul; si la página es casi toda mayúsculas, no se resalta nada (señalar poco para que sirva). | `ui.js`, `dialog.js` |
+| 55 | Gentner, Loewenstein & Thompson 2003 (codificación analógica); Alfieri, Nokes-Malach & Schunn 2013 (metaanálisis de comparación de casos, d ≈ 0,50) | **«SAME SHAPE!»: la misma ley en dos disciplinas.** Cuando la revisión por pares acepta una regla de tipo «varias causas», «comparar dos lados» o «REPEAT» y ya publicaste una del mismo tipo en OTRA disciplina, el juego las pone lado a lado y nombra el patrón común (una vez por par). | `menu.js` |
 
 ---
 
@@ -2006,6 +2007,21 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Cambio:** el juego ya escribía en MAYÚSCULAS los términos clave (FOCUS, TEST, JOURNAL, PEER REVIEW…). Ahora el cuadro de diálogo los dibuja en azul (`ui.textMarked`).
 - **Señalar poco:** si más del 30 % de las palabras de una página están en mayúsculas (un título, un letrero), la página se dibuja sin resaltar, porque si todo se destaca nada se destaca.
 - **Verificación:** captura del cuadro con «FOCUS» en azul; sin errores.
+
+## Ciclo 55: comparar casos de distintas disciplinas (2026-12-18)
+
+- **Fuentes:**
+  - Gentner, Loewenstein & Thompson 2003, *J. Educ. Psych.*: comparar dos ejemplos lado a lado («codificación analógica») ayuda a abstraer la idea general y a transferirla;
+  - Alfieri, Nokes-Malach & Schunn 2013, *Educational Psychologist*: metaanálisis de 57 experimentos; comparar casos supera a la enseñanza tradicional (d ≈ 0,50).
+- **Cambio:** los tipos de puzzle de los ciclos 19 a 21 existen en las cuatro disciplinas, pero el juego nunca los conectaba:
+  - «varias causas a la vez» (factors);
+  - «comparar dos lados» (balance);
+  - REPEAT.
+
+  Ahora, cuando la revisión por pares acepta una regla de uno de esos tipos y ya publicaste otra del mismo tipo en una disciplina distinta, el veredicto agrega, por ejemplo: «SAME SHAPE! The Oritopus tasting juice (Math) follows the same pattern as the Tinbitith neutralising chalk (Chemistry): two sides, and each side only counts once you COMBINE two amounts… Where else might it hide?».
+- Sale una vez por par de disciplinas y tipo (`once`), y queda en el registro.
+- **Cuidado de contenido:** el texto de «comparar dos lados» dice «combinar dos cantidades (una POR la otra, o una proporción)», porque los estanques y el jugo comparan proporciones, no productos.
+- **Verificación:** los tres tipos dan su mensaje con especies reales de la semilla 311; la segunda vez no se repite.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
