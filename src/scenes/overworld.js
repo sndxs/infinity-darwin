@@ -1,5 +1,6 @@
 // Walking around the infinite world.
 import { flowWeight } from '../ecd/flow.js';
+import { ticks, timeOf, skyTint, darkness, seasonTileset, timeWeight, advance } from '../clock.js';
 import { TILE, VIEW_W, VIEW_H, CHUNK, REGION, STEP_TIME, RUN_TIME, ENCOUNTER_RATE } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS, OPPOSITE } from '../entities.js';
@@ -206,6 +207,8 @@ export class OverworldScene {
     if (p.swimming && here !== T.WATER) { p.swimming = false; if (here !== T.BRIDGE) this.showBanner('Back on land'); }
     st.player = { x: p.x, y: p.y, dir: p.dir, swim: p.swimming };
     st.steps++;
+    ticks(st); st.clock++;
+    this.clockNews(st);
     // technology that works while you walk, and illnesses that wear off
     const gains = stepTech(st);
     if (gains.length) this.showBanner(`Your tech: ${gains.join(', ')}`);
@@ -292,7 +295,7 @@ export class OverworldScene {
       this.game.push(new EncounterScene(this.game, f, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat }));
       return;
     }
-    const fit = (s) => flowWeight(this.game.state, s);
+    const fit = (s) => flowWeight(this.game.state, s) * timeWeight(this.game.state, s);
     let sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare, fit);
     // variety: the same species at most twice in a row (a lure still brings its species)
     const recent = (this.recentSp ||= []);
@@ -429,11 +432,44 @@ export class OverworldScene {
   }
 
   // ---------------------------------------------------------- drawing
+  // dawn, dusk and a new season get a banner; the very first night and the
+  // first change of season are explained once
+  clockNews(st) {
+    const now = timeOf(st), was = this.lastTime;
+    this.lastTime = now;
+    if (!was) return;
+    if (now.season !== was.season) {
+      this.showBanner(`${now.season} begins`);
+      if (once(st, 'clock:season')) this.say([`The season turns: ${now.season.toLowerCase()} has come.`, 'The leaves and grass change colour, and some creatures leave or come back: MIGRANTS spend the winter in warmer lands.', 'A good naturalist notes the date and the season with every observation.']);
+    } else if (now.phase !== was.phase) {
+      const msg = { DAWN: 'Dawn', DAY: 'Morning', DUSK: 'Dusk', NIGHT: 'Night falls' }[now.phase];
+      this.showBanner(msg);
+      if (now.phase === 'NIGHT' && once(st, 'clock:night')) this.say(['Night falls. Different creatures come out in the dark: some species are only active at NIGHT, others at dawn and dusk.', 'Town windows glow: you can rest in any building until it gets light.']);
+    }
+  }
+
   draw(g) {
+    this.drawScene(g);
+    // the sky over the land: warm at dawn and dusk, deep blue at night; town
+    // windows light up in the dark
+    const f = timeOf(this.game.state).f, tint = skyTint(f);
+    if (!tint) return;
+    g.fillStyle = tint;
+    g.fillRect(0, 0, 176, 144);
+    const dk = darkness(f), cam = this.cam;
+    if (dk > 0.3 && cam) {
+      const tx0 = Math.floor(cam.x / TILE), ty0 = Math.floor(cam.y / TILE);
+      g.fillStyle = `rgba(255,214,120,${(0.75 * dk).toFixed(2)})`;
+      for (let ty = ty0; ty <= ty0 + VIEW_H; ty++) for (let tx = tx0; tx <= tx0 + VIEW_W; tx++)
+        if (this.world.tile(tx, ty) === T.WINDOW) g.fillRect(tx * TILE - cam.x + 3, ty * TILE - cam.y + 3, 10, 9);
+    }
+  }
+
+  drawScene(g) {
     const p = this.player;
     const camX = Math.round(p.px() - 80), camY = Math.round(p.py() - 64);
     const frame = Math.floor(this.time * 1.5) % 2;
-    const ts = this.game.tileset;
+    const ts = seasonTileset(this.game.tileset, timeOf(this.game.state).si);
     drawTiles(g, this.world, ts, camX, camY, frame);
 
     const tx0 = Math.floor(camX / TILE), ty0 = Math.floor(camY / TILE);
@@ -543,6 +579,12 @@ export class OverworldScene {
       ui.box(4, 4, w, 20);
       ui.text(this.banner.text, 12, 10);
     }
+    // the date and the time of day, small, bottom right
+    {
+      const tm = timeOf(st), t = `${tm.season} ${tm.dayOfSeason} · ${tm.phase}`, w = ui.measure(t, 4.5) + 6;
+      ui.rect(172 - w, 134, w, 7, '#1d2b26');
+      ui.text(t, 169, 135, { size: 4.5, align: 'right', color: tm.phase === 'NIGHT' ? '#b8c8ff' : '#f8f4e8' });
+    }
     if (this.game.debug) {
       const p = this.player;
       ui.text(`${p.x},${p.y} ${this.world.biome(p.x, p.y)}`, 172, 134, { size: 6, align: 'right', color: '#ffffff' });
@@ -558,6 +600,7 @@ export class OverworldScene {
     const total = cum[cum.length - 1];
     const top = kind === 'train' ? Math.min(70, Math.max(18, total / 11)) : Math.min(45, Math.max(10, total / 13));
     this.ride = { kind, path, cum, total, top, s: 0, i: 0, done, smoke: [], face: 1, ...opts };
+    if (kind !== 'walk') advance(this.game.state, total * 0.6); // the trip takes time
     this.banner = null;
     this.player.swimming = false;
     if (kind === 'walk') return; // you walk it, one tile at a time

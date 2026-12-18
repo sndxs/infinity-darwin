@@ -1,3 +1,4 @@
+import { activityOf, isMigrant, ACTIVITY_TEXT } from '../clock.js';
 import { petMoment } from '../pet.js';
 import { isMember } from '../gen/professions.js';
 import { canScript } from './guild.js';
@@ -140,9 +141,15 @@ export class EncounterScene {
       : [`${opts.lured ? `Your lure worked: a ${sp.name}!` : n > 1 ? `${n} wild ${sp.name}, each a little different!` : `A wild ${sp.name}!`} It is ${this.B.verb(sp)}...`];
     if (this.v > 0) {
       // the full explanation once per species; after that a short reminder
-      if (once(st, `variants:${sp.id}`)) intro.push(`In this far lineage ${noiseWord(this.v)} individuals carry a genetic VARIANT and do not follow the species' rule. One odd case proves little here: look at the proportions, and SAMPLE their DNA to tell variants from typical ones.`);
+      if (once(st, `variants:${sp.id}`)) intro.push(`In this species ${noiseWord(this.v)} individuals carry a genetic VARIANT and do not follow the species' rule. One odd case proves little here: look at the proportions, and SAMPLE their DNA to tell variants from typical ones.`);
       else intro.push(`(${noiseWord(this.v)[0].toUpperCase()}${noiseWord(this.v).slice(1)} ${sp.name}s are VARIANTS: one odd case proves little.)`);
       if (once(st, 'variants:first')) intro.push('(A DNA sample of an individual shows whether it carries the variant. Its notes are then set apart, and a typical individual that breaks your idea refutes it for good.)');
+    }
+    // its hours and its travels (clock.js), told the first time
+    if (once(st, `hours:${sp.id}`)) {
+      const act = ACTIVITY_TEXT[activityOf(sp)];
+      const mig = isMigrant(sp);
+      if (act || mig) intro.push(`Field note: the ${sp.name} is ${[act, mig ? 'a MIGRANT that spends the winter in warmer lands' : ''].filter(Boolean).join(', and ')}.`);
     }
     if (this.techPatience) intro.push(`Your technology keeps it calm: patience +${this.techPatience}.`);
     if (this.illPatience) intro.push(`You feel ill, and it notices: patience -${this.illPatience}.`);

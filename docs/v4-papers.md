@@ -60,6 +60,7 @@ solo del modelo ECD.
 | 41 | Decisiones del usuario sobre las inconsistencias: mundo 1, 2, 3 y 8, e historia H4 | **Pueblos coherentes con su lugar.** Cada pueblo mira su bioma dominante y si tiene la costa cerca (`gen/land.js`). Su suelo, sus árboles, sus flores y su anillo usan los materiales del bioma (nieve y pinos, arena y cactus, ceniza y basalto...). El nombre se arma con partes del lugar (Frostholm, Dunewell, Saltport). El lema dice algo verdadero del pueblo. Cada gremio se instala donde está su ciencia. Cada continente tiene una oficina de su SCIENCE FUND (en casa, en el pueblo inicial), que reemplaza a la «Royal Society» | `gen/land.js` y `gen/fund.js` (nuevos), `gen/names.js`, `gen/towns.js`, `gen/professions.js`, `gen/nodes.js`, `gen/geo.js`, `gen/interiors.js`, `scenes/interior.js`, `scenes/overworld.js`, `scenes/menu.js`, `darwin.js` |
 | 42 | Decisiones del usuario sobre la historia: H1, H3, H6, H7, H8, H9, H10 y las tres menores; quitar «más evolucionadas» (mundo 6, texto) | **Textos y ética.** Parientes en vez de ancestros: nada está «más evolucionado», y la feria de ciencia premia el mejor árbol familiar respaldado por ADN. Los lugareños usan nombres locales («quick green scuttler»); el nombre científico aparece en el diario cuando tú describes la especie. Las decisiones éticas y de razonamiento ya no dan puntos ni dinero: tienen consecuencias en la historia, y ECD sigue registrando la evidencia. El té amargo ya no cura veneno (eso lo hace el hospital). Las monedas antiguas se pueden registrar y llevar al museo, o vender: es una señal de ética (`eth_heritage`) sin premio visible. Sin plazos largos («un mes», «todo el verano»). Cada personaje con nombre muestra su pronombre. La rival publica una retractación. El pueblo busca a la persona perdida. Las reservas son zonas protegidas de un parque nacional con su guardaparques y sus reglas | `gen/pronouns.js` (nuevo), `species.js`, `gen/story.js`, `gen/surprises.js`, `gen/dialogue.js`, `gen/wanderers.js`, `gen/quests.js`, `gen/interiors.js`, `gen/knowledge.js`, `gen/professions.js`, `gen/techdata.js`, `ecd/model.js`, `ecd/items.js`, `disciplines/guilds.js`, `scenes/guild.js`, `scenes/farms.js`, `scenes/journal.js`, `scenes/menu.js`, `scenes/quests.js`, `scenes/train.js`, `darwin.js` |
 | 43 | Decisión del usuario, mundo 6: la complejidad de las especies la decide el modelo de flow | **Quién aparece según tu zona de flow.** La dificultad de cada especie ya se fijaba con el flow (`ecd/flow.js`) la primera vez que la encontrabas. Ahora además los encuentros se inclinan hacia las especies que encajan con tu zona: cuando las reglas fáciles ya no te desafían, aparecen más las de reglas difíciles, en cualquier lugar; cuando te cuesta, las que están sobre tu zona retroceden. Las especies dominadas siguen apareciendo, menos. Los puntos por secuenciar y por genética de poblaciones siguen la dificultad, no la generación. Los textos ya no atan la dificultad ni las variantes a la distancia | `ecd/flow.js`, `species.js`, `scenes/overworld.js`, `scenes/underwater.js`, `scenes/menu.js`, `ecd/items.js`, `gen/wanderers.js` |
+| 44 | Decisión del usuario, mundo 10: día/noche y estaciones (vegetación, migraciones) | **Reloj del mundo.** El tiempo avanza con tus pasos y con los viajes (un día = 360 pasos; una estación = 4 días). Amanecer, día, atardecer y noche oscurecen el mapa, y de noche las ventanas brillan. La vegetación templada cambia: verde fresco con flores en primavera, dorada en otoño, escarchada en invierno. Cada especie animal tiene su horario (de día, de noche o al amanecer y atardecer) y algunas son migrantes que pasan el invierno lejos. De noche puedes descansar en cualquier edificio hasta el amanecer. La fecha y la hora se ven abajo a la derecha | `clock.js` (nuevo), `scenes/overworld.js`, `scenes/interior.js`, `scenes/encounter.js`, `scenes/underwater.js`, `tools/autopilot.js` |
 
 ---
 
@@ -1744,6 +1745,49 @@ distancia) solo decide el linaje y la novedad.
   evolucionados». La pregunta sobre refutar ya no dice «cerca del primer pueblo». El viajero
   investigador ya no dice que las variantes están «lejos»: dice que la naturaleza parece saber para
   qué estás listo.
+
+## Ciclo 44: día, noche y estaciones
+
+Decisión del usuario (mundo 10): ciclo de día y noche y estaciones, con cambios en la vegetación y
+migraciones.
+
+**El reloj** (`clock.js`).
+- Avanza 1 por paso; un viaje en tren o ferry suma lo que dura (0,6 por casilla recorrida). Si no
+  te mueves, no pasa el tiempo.
+- Un día dura 360 pasos: amanecer (8 %), día (47 %), atardecer (9 %) y noche (36 %).
+- Una estación dura 4 días: primavera, verano, otoño, invierno. Las partidas nuevas empiezan una
+  mañana de primavera; las guardadas antes arrancan el reloj desde sus pasos.
+
+**Lo que se ve.**
+- De noche el mapa se cubre de azul; al amanecer y al atardecer, de violeta cálido. Las ventanas de
+  los pueblos se encienden.
+- La vegetación templada (pasto, pasto alto, árboles, flores, helechos, juncos) cambia de color con
+  la estación: verde fresco con flores rosadas en primavera, como siempre en verano, oro y óxido en
+  otoño, escarcha en invierno. La selva, el desierto, la tundra y el volcán no cambian.
+  (`seasonTileset` recolorea solo los píxeles verdes de esas tiles y guarda una copia por estación).
+- Abajo a la derecha: «AUTUMN 2 · DUSK». Hay un aviso al cambiar de fase y de estación, y una
+  explicación la primera noche y el primer cambio de estación.
+
+**Las criaturas.**
+- Cada especie animal tiene su horario (`activityOf`): de día (1/2), de noche (1/4) o al amanecer
+  y atardecer (1/4). Fuera de su horario aparece mucho menos.
+- 1 de cada 5 especies animales es MIGRANTE (`isMigrant`): en invierno casi no aparece (se fue a
+  tierras más cálidas) y en primavera vuelve en abundancia.
+- Esto se multiplica con el peso de flow del ciclo 43 (`timeWeight × flowWeight`), en tierra y bajo
+  el mar.
+- La primera vez que encuentras una especie, una nota de campo dice su horario y si migra.
+
+**Descansar.** Al entrar a un edificio al atardecer o de noche, el pueblo te ofrece dónde dormir.
+REST TILL DAWN adelanta el reloj al amanecer del día siguiente. El autopiloto acepta.
+
+**Pruebas (semilla 286).**
+- Capturas en el bosque en verano, otoño e invierno de noche, y en un pueblo de noche y al
+  atardecer. En otoño los árboles se veían a rayas y se cambió a manchas.
+- Descansar de noche pasa a DAWN del día 2.
+- Un paso suma 1 al reloj.
+- De 24 familias: 13 de día, 5 de noche, 6 al amanecer y atardecer; 6 migrantes.
+- Sin errores nuevos del juego en la consola (los de `characterSprite` venían de la prueba, que
+  abrió un edificio sin paleta de jugador). Se limpió localStorage.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

@@ -20,6 +20,7 @@ import { openCreator } from './creator.js';
 import { openMicroscope } from './microscope.js';
 import { talkGuild, examineClue, storyTalk } from './guild.js';
 import { PROFS } from '../gen/professions.js';
+import { timeOf, ticks, advance, DAY } from '../clock.js';
 import { openShelf, openTeacher, restInArmchair, readChalkboard, openLibrarian } from './library.js';
 
 const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
@@ -36,6 +37,8 @@ export class InteriorScene {
     this.music = `${building.lab ? 'lab' : 'home'}|${town.name}`;
     this.player = new Mover(this.room.mat.x, this.room.mat.y - 1, 'up');
     if (opts.arriving && this.room.platform) this.arriveByTrain(opts.arriving);
+    // at night (or dusk) you may rest indoors until it gets light
+    this.offerRest = !opts.arriving && ['NIGHT', 'DUSK'].includes(timeOf(game.state).phase);
     this.npcs = this.room.npcs.map((d) => Object.assign(new Mover(d.x, d.y, d.dir || 'down'), d, { homeX: d.x, homeY: d.y, wait: 1 + Math.random() * 2 }));
     this.time = 0;
     this.turnHold = 0;
@@ -56,6 +59,21 @@ export class InteriorScene {
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
     for (const n of this.npcs) this.updateNPC(n, dt);
     if (this.script) { this.runScript(dt); return; }
+    if (this.offerRest) {
+      this.offerRest = false;
+      const st = this.game.state;
+      this.game.push(new ChoiceScene(this.game, {
+        x: 76, y: 4, w: 96, size: 7, lineH: 13, options: ['REST TILL DAWN', 'NOT NOW'],
+        drawExtra: (ui) => { ui.box(4, 100, 168, 40); ui.wrap(`It is ${timeOf(st).phase === 'NIGHT' ? 'night' : 'getting dark'}. The people of ${this.town.name} offer you a corner to sleep in.`, 154, 6).forEach((l, k) => ui.text(l, 12, 107 + k * 9, { size: 6 })); },
+        onSelect: (i) => {
+          if (i !== 0) return;
+          const t = ticks(st), next = (Math.floor(t / DAY) + 1) * DAY + 1; // just after dawn begins
+          advance(st, next - t);
+          audio.sfx('item');
+          this.game.say(['You sleep well. When you wake up, the sun is rising.', `${timeOf(st).season} ${timeOf(st).dayOfSeason}: a new day of fieldwork.`]);
+        },
+      }));
+    }
     const p = this.player, inp = this.game.input;
     if (p.moving) {
       if (!p.advance(dt)) return;

@@ -242,7 +242,13 @@ async function enter(town, bd, label) {
   await press('up', 250, 300);
   let room = null;
   for (let k = 0; k < 30 && !(room && !g().fading); k++) { room = g().scenes.find((s) => name(s) === 'InteriorScene'); await sleep(100); }
-  if (room) await settle(room);
+  if (room) {
+    // v4 clock: at night the town offers a bed; the autopilot sleeps
+    for (let k = 0; k < 5 && !g().top.options?.includes('REST TILL DAWN'); k++) await sleep(60);
+    const ch = g().top;
+    if (ch.options?.includes('REST TILL DAWN')) { g().pop(); ch.onSelect(0); await sleep(100); while (g().top !== room && g().top.pages) g().pop(); }
+    await settle(room);
+  }
   if (!room) friction(`could not enter ${label}`);
   return room;
 }
