@@ -17,7 +17,7 @@ import { TreeScene } from './tree.js';
 import { lifeStory, townId } from '../gen/stories.js';
 import { CodeScene, SOURCES, editScript, DEFAULT_SCRIPT } from './code.js';
 import { playerName } from '../avatar.js';
-import { candidateTowns, startPartnership, endPartnership, partnerOf, PARTNER_EVERY, STORIES_NEEDED, MAX_PARTNERS } from '../gen/community.js';
+import { candidateTowns, startPartnership, endPartnership, partnerOf, trustOf, PARTNER_EVERY, STORIES_NEEDED, MAX_PARTNERS } from '../gen/community.js';
 import { adoptSpirit } from '../pet.js';
 import { RECIPES } from '../gen/techdata.js';
 
@@ -86,7 +86,7 @@ function join(game, id, town) {
     audio.sfx('fanfare');
     saveGame(st);
     game.say([O.then[i],
-      id === 'anth' ? '"Then welcome. This teahouse is your guild base now: publish your studies of people here. We never take DNA from living people without their consent and a clinic. But BONES keep their DNA for thousands of years: if you ever excavate ancient remains, with permission, bring me a sample: ANCIENT DNA."'
+      id === 'anth' ? '"Then welcome. This teahouse is your guild base now: publish your studies of people here. We never take DNA from living people just like that: only in a DNA STUDY that a whole community agrees to, where each person chooses freely and can leave at any time. But BONES keep their DNA for thousands of years: if you ever excavate ancient remains, with permission, bring me a sample: ANCIENT DNA."'
         : P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here, and we sequence their DNA samples. The field station reviewers would not know what to do with them."`
         : `"Then welcome. This ${P.front.toLowerCase()} is your base now. Keep your notebook here."`,
       `YOU ARE NOW ${/^[AEIOU]/.test(P.joinTitle || P.title) ? "AN" : "A"} ${P.joinTitle || P.title}!`, P.ability,
@@ -312,6 +312,7 @@ function notebook(game, then) {
       : ['No local knowledge about creatures yet. Many people know things about the creatures near their town.']),
     ...(g.leads?.length ? [`LEADS to ancient remains: ${g.leads.slice(-3).map((l) => l.text).join('; ')}.`] : []),
     ...(g.bones?.length ? [`EXCAVATIONS: ${g.bones.slice(-3).map((b) => `${b.find}, ${b.age} thousand years old${b.done ? '' : ' (DNA not analysed yet)'}`).join('; ')}.`] : []),
+    ...(Object.keys(g.studies || {}).length ? [`DNA STUDIES (coded, no names; each town decides about its data): ${Object.entries(g.studies).map(([t, v]) => `${t.split('@')[0]}, ${v.n} volunteers`).join('; ')}.`] : []),
     ...(st.communityNews || []).slice(-3),
     '"Knowledge that people share is a gift. Test it fairly, and say whose it is."',
   ], then);
@@ -557,36 +558,98 @@ export function findHidden(scene, h) {
   }));
 }
 
-// ANCIENT DNA (teahouse): what the bones can still tell. The sample is
-// compared with DNA that living people chose to give; the more markers two
-// people share, the closer their families. Then: who hears it first?
+// ANCIENT DNA (teahouse): what the bones can still tell. Reading the sample
+// itself (its age, that it is human) needs nobody's DNA. But WHO their
+// descendants are can only be learned by comparing it with DNA from living
+// people, and that happens only inside a DNA STUDY that a community agrees to
+// and each person freely joins (dnaStudy).
 function ancientDna(game, then) {
   const st = game.state, g = guildState(st, 'anth'), w = game.scenes[0].world;
   const b = (g.bones || []).find((x) => !x.done);
   if (!b) { game.say(['"Bones keep their DNA for thousands of years, if the soil is kind."', '"Find ancient remains (people will tell you where, if they trust you), ask the town, and bring me a sample."'], then); return; }
-  const towns = townsNear(w, b.x, b.y, 3);
-  while (towns.length < 3) towns.push({ name: ['Far Hollow', 'Old Reach'][towns.length - 1] || 'Elsewhere' });
+  const homeT = townsNear(w, b.x, b.y, 1)[0], home = homeT?.name || 'the nearest town', homeId = b.town;
+  const read = [`The lab reads the sample: ${b.find.replace(/^an? /, '')} site, ${b.age} thousand years old. Very old DNA comes in tiny broken pieces, but enough remain.`, 'It is human, and very old. That much the bones can say alone.'];
+  const study = homeId && g.studies?.[homeId];
+  if (!study) {
+    const pages = [...read, `"Are they the ancestors of the people of ${home}? To know, we would have to compare them with DNA from people living there today."`, '"And we NEVER take DNA from living people just like that. Only in a DNA STUDY: the community agrees, each person chooses freely, and anyone can leave at any time."'];
+    if (!homeId || trustOf(st, homeId) < STORIES_NEEDED) {
+      game.say([...pages, `"The people of ${home} hardly know you yet. Listen to their stories first, with permission. Trust comes before any study."`], then);
+      return;
+    }
+    game.say(pages, () => ask(game, 'A DNA STUDY?', `The people of ${home} know you. Propose a DNA study, to learn whether the people buried near ${home} are their ancestors?`, ['PROPOSE IT', 'NOT NOW'], (i) => {
+      if (i === 1) { then(); return; }
+      dnaStudy(game, homeT, homeId, b, () => ancientDna(game, then));
+    }));
+    return;
+  }
+  // the comparison: the town's volunteers, and two REFERENCE PANELS of people
+  // far away who agreed, when they gave their DNA, that it could be compared
+  // in studies like this one
   const r = new RNG(b.x * 7919 + b.y);
-  const share = towns.map((t, k) => (k === 0 ? 62 + r.int(0, 14) : 18 + r.int(0, 26)));
+  const panels = [`${home} volunteers`, ...['Far north panel', 'Island panel', 'Desert panel'].sort(() => r.next() - 0.5).slice(0, 2)];
+  const share = panels.map((t, k) => (k === 0 ? 62 + r.int(0, 14) : 18 + r.int(0, 26)));
   const order = [0, 1, 2].sort(() => r.next() - 0.5);
-  const names = order.map((k) => towns[k].name), pct = order.map((k) => share[k]);
-  const right = order.indexOf(0), home = towns[0].name;
+  const names = order.map((k) => panels[k]), pct = order.map((k) => share[k]);
+  const right = order.indexOf(0);
   game.say([
-    `The lab reads the sample: ${b.find.replace(/^an? /, '')} site, ${b.age} thousand years old. Very old DNA comes in tiny broken pieces, but enough remain.`,
-    `It is compared with DNA that people living today CHOSE to give. Genetic markers shared: ${names.map((n, k) => `${n} ${pct[k]}%`).join(', ')}.`,
-  ], () => ask(game, 'ANCIENT DNA', 'Who are most likely their descendants?', names.map((n) => n.slice(0, 14).toUpperCase()), (i) => {
+    ...read,
+    `Now it is compared with the DNA study of ${home} (${study.n} volunteers, coded, no names), and with two reference panels: people far away who agreed it could be used for comparisons like this.`,
+    `Genetic markers shared: ${names.map((n, k) => `${n} ${pct[k]}%`).join(', ')}.`,
+  ], () => ask(game, 'ANCIENT DNA', 'Who are most likely their descendants?', names.map((n) => n.replace(' volunteers', '').slice(0, 14).toUpperCase()), (i) => {
     evidence(st, 'hyp_consistent', i === right, 'ancient DNA');
-    const told = i === right ? [`Right. The people of ${home} share the most markers: the closest family.`] : [`Look again: ${home} shares ${share[0]}% of the markers, the most. The more you share, the closer the family.`];
-    game.say([...told, `People have lived near ${home} for at least ${b.age} thousand years.`], () => ask(game, 'THE RESULTS', 'Who should hear this first?', [`${home.slice(0, 12).toUpperCase()} FIRST`, 'PUBLISH NOW'], (j) => {
+    const told = i === right ? [`Right. The volunteers of ${home} share the most markers: the closest family.`] : [`Look again: the volunteers of ${home} share ${share[0]}% of the markers, the most. The more you share, the closer the family.`];
+    game.say([...told, `People have lived near ${home} for at least ${b.age} thousand years.`], () => ask(game, 'THE RESULTS', 'The results are about their family. Who should hear them first?', [`${home.slice(0, 12).toUpperCase()} FIRST`, 'PUBLISH NOW'], (j) => {
       evidence(st, 'eth_society', j === 0, 'ancient DNA results');
       b.done = true; b.shared = j === 0;
       logEvent(st, `Ancient DNA: descendants near ${home}${j === 0 ? ', told them first' : ''}`);
       saveGame(st);
       game.say(j === 0
-        ? [`You walk to ${home} and tell the elders first.`, '"We always said our grandmothers\' grandmothers lived here. Now the bones say it too."', 'They will trust you more.']
-        : ['Your paper goes out. The people of ' + home + ' read about their own ancestors in it before anyone told them.', 'Next time, tell the people first: it is their family.'], then);
+        ? [`You walk to ${home} and show the results to the volunteers and the elders first. They read your paper before it goes out, and they agree.`, '"We always said our grandmothers\' grandmothers lived here. Now the bones say it too."', 'They will trust you more.']
+        : ['Your paper goes out. The people of ' + home + ' read about their own ancestors in it before anyone told them.', 'It was their DNA and their family: they should have heard it first, and read the paper before it went out.'], then);
     }));
   }));
+}
+
+// A DNA STUDY with a community: the research ethics, one decision at a time.
+// Every answer is evidence about ethics; a wrong one is corrected, and the
+// study is still done the right way (the council makes sure of it).
+const STUDY_RULES = [
+  ['THE PURPOSE', 'You explain the study. What will their DNA be used for?', ['ONLY THIS QUESTION', 'ANY STUDY, LATER'],
+    '"Only this question: are the people buried here our ancestors?" Consent is for one clear purpose. Any other use means asking again.'],
+  ['SAYING NO', 'Old Mara does not want to give her DNA. Her neighbours do. What do you do?', ['THAT IS FINE', 'TRY TO CONVINCE HER'],
+    'Saying no must be easy, and cost nothing. Nobody is pushed, paid to change their mind, or asked why.'],
+  ['NAMES', 'How are the samples labelled?', ['A CODE, NO NAMES', 'EACH PERSON\'S NAME'],
+    'A code. DNA says things about a person AND their whole family. Names stay off the samples; the list that links codes to people stays with the town.'],
+  ['CHANGING YOUR MIND', 'Next month, a volunteer asks to leave the study. What happens?', ['DESTROY THEIR SAMPLE', 'KEEP IT: THEY AGREED'],
+    'Anyone may leave at any time, without giving a reason. Their sample and their data are destroyed.'],
+  ['THE DATA', 'Who decides what happens with the results?', ['THE TOWN', 'THE GUILD'],
+    'The town. Their DNA, their data: they decide who may use it, and they read any paper before it goes out.'],
+];
+function dnaStudy(game, town, townKey, b, then) {
+  const st = game.state, g = guildState(st, 'anth');
+  let k = 0, good = 0;
+  const step = () => {
+    if (k >= STUDY_RULES.length) {
+      const r = new RNG(b.x * 31 + b.y * 17), m = 18 + r.int(0, 12), n = m - 3 - r.int(0, 6);
+      (g.studies ||= {})[townKey] = { n, of: m, at: st.steps || 0 };
+      logEvent(st, `DNA study agreed with ${town.name}: ${n} volunteers`);
+      saveGame(st);
+      game.say([
+        `The council agrees, and writes the rules down with you: ${good === STUDY_RULES.length ? 'you got every one right.' : 'they corrected you where needed.'}`,
+        `Each person decides alone. ${n} of the ${m} people who came volunteer; the others say no, and that is fine.`,
+        'A nurse from the hospital explains it once more to each volunteer and takes a cheek swab: no needles. Each tube gets a code, no name.',
+      ], then);
+      return;
+    }
+    const [title, q, opts, why] = STUDY_RULES[k];
+    ask(game, title, q, opts, (i) => {
+      evidence(st, 'eth_society', i === 0, `DNA study: ${title.toLowerCase()}`);
+      if (i === 0) good++;
+      k++;
+      game.say(i === 0 ? `Right. ${why}` : `The elders stop you. ${why}`, step);
+    });
+  };
+  game.say([`You meet the council of ${town.name}, and everyone who wants to come.`, `You explain why: bones found near ${town.name}, ${b.age} thousand years old. Are they the ancestors of people here? Only their DNA can tell.`], step);
 }
 
 function meet(scene, bid, x, y, line) {

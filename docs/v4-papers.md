@@ -54,6 +54,7 @@ solo del modelo ECD.
 | 35 | Pedido del usuario (videos); observaciones de juego del usuario | **Videos de los gremios y tres arreglos.** Grabadora de desarrollo (`tools/record.js`, 2x, subtítulos) con un recorrido por gremio desde una partida nueva. Los edificios de gremio ahora muestran su letrero de tienda. Máximo 3 comportamientos por especie, y los no vistos salen primero. La visión de código deja ver el mundo en verde con los números encima. El mar profundo (a más de 25 casillas de la costa) se ve más oscuro | `render.js`, `tools/record.js`, `tools/autopilot.js`, `server.js`, `overworld.js`, `behaviours.js`, `encounter.js`, `code.js` |
 | 36 | Observaciones del usuario sobre los edificios de los gremios | **Cada gremio en su lugar, y secretos en el suelo.** Medicina en un HOSPITAL grande de 5×4 (por dentro: camas, recepción con farmacia para personas, oficina del médico); al iniciarte eres ESTUDIANTE DE MEDICINA. Entomología y geología en las dos alas de un MUSEO. Biología marina en un cobertizo en la ORILLA del mar. Botánica en un JARDÍN que prepara 4 TÉS con las hojas de tus plantas. Microbiología en la estación de campo. Veterinaria en el REFUGIO DE ANIMALES: farmacia solo para animales, cura a tu amigo y a tus granjas (que ahora pueden enfermar), con un diagnóstico. Objetos ocultos y RESTOS HUMANOS ANTIGUOS bajo suelo aparentemente vacío (A); la visión de código los muestra. Los antropólogos reciben pistas al escuchar historias, piden permiso al pueblo y excavan | `tiles.js`, `towns.js`, `pipeline.js`, `world.js`, `overworld.js`, `professions.js`, `guild.js`, `interiors.js`, `interior.js`, `market.js`, `farming.js`, `pet.js`, `techdata.js`, `menu.js`, `encounter.js`, `secrets.js` (nuevo), `species.js`, `behaviours.js`, `disciplines/guilds.js`, `code.js`, `darwin.js`, `guilds.html` |
 | 37 | Observación del usuario: los humanos antiguos no deben verse como especie | **La antropología sin vista de especie.** Excavar (con permiso) da un HALLAZGO (aguja de hueso, hoja de piedra, collar de conchas…, que se queda con el pueblo), su profundidad y edad, y una muestra de ADN ANTIGUO. En la casa de té, ADN ANTIGUO compara la muestra con ADN que gente viva dio con consentimiento: ¿quiénes son sus descendientes? (más marcadores compartidos = familia más cercana) y ¿a quién se le cuenta primero? Se quitaron las especies humanas antiguas y su encuentro | `guild.js`, `secrets.js`, `community.js`, `species.js`, `behaviours.js`, `disciplines/guilds.js`, `encounter.js`, `farming.js`, `professions.js`, `guilds.html` |
+| 38 | Observación del usuario: ¿de dónde sale el ADN de personas vivas? Debe enseñar la ética correcta | **Estudio de ADN con consentimiento.** Leer la muestra antigua (edad, que es humana) no necesita ADN de nadie. Saber quiénes son sus descendientes exige un ESTUDIO DE ADN que el pueblo acuerda: solo si ya te conoce (historias escuchadas con permiso) y con 5 decisiones de ética de investigación (propósito único, decir no sin presión, muestras codificadas sin nombres, retirarse cuando quieras, el pueblo decide sobre sus datos). Luego la comparación usa a los voluntarios del pueblo y dos paneles de referencia que consintieron | `guild.js`, `guilds.html` |
 
 ---
 
@@ -1419,4 +1420,48 @@ pantalla de encuentro. Los antropólogos son una excepción: encuentran objetos 
   - Excavar con permiso dio "a bone needle", a 4 m y de 13 mil años, sin pantalla de encuentro.
   - El análisis mostró tres pueblos; al elegir el equivocado explicó por qué.
   - Contarle primero a Kestrelgate dejó el registro marcado como compartido.
+
+## Ciclo 38: el ADN de personas vivas, solo con un estudio ético
+
+El usuario preguntó en qué contexto un antropólogo tendría ADN de personas vivas. El manejo de ADN
+humano es delicado y exige una ética de investigación impecable. Eso también es una oportunidad para
+mostrar esa habilidad, siempre que el juego enseñe con claridad lo correcto.
+
+**Qué cambió en ADN ANTIGUO (casa de té):**
+- Primero el laboratorio lee lo que la muestra dice por sí sola: que es humana y su edad. Para eso no
+  hace falta el ADN de nadie más.
+- Saber si son los antepasados de un pueblo exige comparar con ADN de personas que viven hoy. El
+  guía lo dice explícito: "nunca tomamos ADN de personas vivas así no más; solo en un ESTUDIO DE
+  ADN".
+- **Primero hay que tener confianza.** Si el pueblo apenas te conoce (menos de `STORIES_NEEDED`
+  historias escuchadas con permiso), no se puede proponer el estudio: "la confianza viene antes que
+  cualquier estudio".
+- **El estudio** (`dnaStudy`) se propone al consejo y a quien quiera asistir. Son cinco decisiones,
+  cada una evidencia `eth_society`:
+  1. **Propósito**: solo esta pregunta, no "cualquier estudio después". Es consentimiento específico.
+  2. **Decir no**: Mara no quiere participar, y está bien. Nadie presiona, paga para convencer ni
+     pregunta por qué.
+  3. **Nombres**: las muestras llevan un código, no nombres. El ADN habla de la persona y de toda su
+     familia; la lista que une códigos y personas se queda en el pueblo.
+  4. **Cambiar de opinión**: cualquiera puede retirarse sin dar razones, y su muestra y sus datos se
+     destruyen.
+  5. **Los datos**: el pueblo decide quién los usa y lee cualquier artículo antes de publicarlo
+     (soberanía de los datos).
+- Una respuesta equivocada se corrige ("los ancianos te detienen…"), y el estudio igual se hace de la
+  forma correcta.
+- Al final, cada persona decide sola: por ejemplo, 21 de 24 aceptan y los demás dicen que no. Una
+  enfermera del hospital toma una muestra de la mejilla, sin agujas, y cada tubo lleva un código.
+- **La comparación** usa a los voluntarios del pueblo y dos **paneles de referencia**: personas lejanas
+  que, al dar su ADN, aceptaron que se usara en comparaciones como esta. Ya no se compara con pueblos
+  que no dieron su consentimiento.
+- El cuaderno lista los ESTUDIOS DE ADN: el pueblo, cuántos voluntarios, y que van codificados y sin
+  nombres.
+
+**Pruebas en el navegador** (semilla 286):
+- Con poca confianza, el estudio no se puede proponer.
+- Con 2 historias de Kestrelgate se propone. En la primera pregunta la respuesta equivocada se
+  corrigió, y las demás quedaron bien.
+- 21 de 24 aceptaron. La comparación mostró a los voluntarios de Kestrelgate (69 %) y dos paneles
+  (23 % y 30 %).
+- Contarle primero al pueblo dejó el registro marcado como compartido.
 
