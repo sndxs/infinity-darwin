@@ -131,6 +131,7 @@ solo del modelo ECD.
 | 112 | Pedido del usuario: «páginas con catálogos… y cualquier página extra necesaria para que el juego tenga éxito», y publicarlo | **Páginas para el lanzamiento.** Nuevas: Guía, Objetos, Biblioteca, Docentes y Privacidad (EN/ES/中文). Una barra común en todas las páginas. README corregido. Versión pública «v4 · DECEMBER 2026» | `guide.html`, `items.html`, `library.html`, `teachers.html`, `privacy.html`, `src/site.js`, `src/pages.css`, `src/itemspage.js`, `src/librarypage.js`, `README.md`, `index.html`, `config.js` |
 | 113 | Pedido del usuario: «Start translating» (etapa 2: encuentros y diálogos del pueblo, ES/中文) | **El juego entero en tres idiomas.** El motor de traducción ahora separa los mensajes por oraciones, no deja que patrones sueltos se traguen párrafos enteros, y no traduce dos veces lo ya paginado. Diccionarios nuevos: marco del encuentro, plantas, biología, química, física, matemáticas, los rompecabezas nuevos, pueblo y mundo, la gente y las habilidades (≈2.000 entradas). Los nombres locales de las criaturas se arman en cada idioma | `src/i18n.js`, `src/ui.js`, `src/scenes/dialog.js`, `src/species.js`, `src/disciplines/{factors,repeat,equilibrium}.js`, `src/scenes/overworld.js`, `tools/lang/2…11-*.txt`, `tools/lang/extract.py` |
 | 114 | Pedido del usuario: «Start stage 3» (etapa 3: cultura, cartas, historias de vida, gremios y profesiones, ES/中文) | **Los pueblos y los gremios hablan los tres idiomas.** Diccionarios nuevos para las tradiciones y la descripción de cada cultura, las cartas de las comunidades, las historias de vida, las nueve profesiones (tienda, examen de entrada, niveles, dilemas éticos, rumores), los rompecabezas de cada gremio y las escenas de los gremios (excavaciones, ADN antiguo, el estudio de ADN con una comunidad). ≈2.900 entradas en total | `src/gen/{community,stories}.js`, `src/scenes/guild.js`, `src/disciplines/guilds.js`, `tools/lang/12…16-*.txt` |
+| 115 | Pedido del usuario: «i started in the spanish version and there is still a lot lot of english going on.. try yourself and see... test chinese as well. there are sometimes pines that have white as background but there is no snow behind» | **Se juega en español y en chino, y lo que salía en inglés ahora está traducido.** Partidas automáticas en ES (semillas 4040 y 5151) y en 中文 (7070) para ver qué texto quedaba en inglés; doce diccionarios nuevos (17 a 28: menú, interiores, sorpresas, historias, amistad animal, mercado y farmacia, laboratorio biotecnológico, hábitats, fin del día, preguntas del desafío, mapa y árbol, tablón de anuncios); tres reglas nuevas del motor de traducción; pinos con fondo de pasto (`PINE_G`) donde no hay nieve. | Partida ES: 6 encuentros, 0 errores, sin frases en inglés salvo fragmentos de los catálogos. Partida 中文: 12 encuentros, 0 errores. Pinos: 0 de 107 pinos nevados quedan sobre pasto en la zona revisada. |
 
 ---
 
@@ -2928,6 +2929,26 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - en chino no quedó texto en inglés; en español lo que quedó es de la tecnología, el mercado y el laboratorio biotecnológico, que corresponde a la etapa siguiente;
   - una página larga del gremio en chino entra completa en el cuadro de diálogo.
 - **Pendiente (etapa 4):** tecnología, mercados, laboratorio biotecnológico, granjas y catálogo.
+
+## Ciclo 115: jugar en español y en chino, y quitar el inglés que quedaba (2026-12-18)
+
+- **Cómo se encontró el inglés:**
+  - partidas automáticas completas (`tools/autopilot.js`) en español y en chino, guardando cada texto que el traductor no reconocía;
+  - además, todas las frases fijas de cada archivo del juego pasaron por el traductor real: así se ve qué falta de verdad (el extractor solo cuenta frases sueltas y exagera).
+- **Diccionarios nuevos** (`tools/lang/17` a `28`): menú y bolsa; interiores de casas, biblioteca, hospital, refugio y museo; sorpresas del camino y sus preguntas éticas; las historias (con una línea por pronombre en inglés: el español no lo necesita); la amistad animal (jugar, alimentar, enseñar, despedirse); mercado, farmacia, hospital y refugio; tren y ferri; laboratorio biotecnológico; hábitats por nombre; fin del día de campo; preguntas del desafío; mapa, árbol familiar y buceo; tablón de anuncios.
+- **Tres reglas nuevas en el motor de traducción** (`src/i18n.js`):
+  - una clave casi sin palabras fijas («{0} of {1}», «{0} and {1}») solo vale si lo que envuelve es un nombre, un número o algo que también se tradujo. Antes convertía «Mix essences and see» en «Mix essences y see»: cambiaba una palabra y dejaba el resto en inglés;
+  - tampoco puede tragarse una lista entera («+27 XP …, +32 XP …»): la lista se traduce elemento por elemento;
+  - una etiqueta con dos puntos («STILL OPEN: {0}», «LOOKING BACK: {0} (…)») puede envolver un texto de varias oraciones; antes esas líneas quedaban mitad en inglés.
+- **Arreglos en el código:**
+  - los menús que cortan texto a un largo fijo ahora traducen primero y cortan después (opciones del encuentro, enseñar a tu amistad animal, recompensa y remitente en el tablón);
+  - una línea de la historia del rival usaba comillas simples y mostraba `${P(s.cast.rival).pos}` tal cual;
+  - las recompensas del tablón usan etiquetas fijas (`DNA SWABS`, `BAIT`, `LENS`, `TRAIN PASS`) en vez de palabras sueltas que el traductor podría confundir;
+  - `build.py` agrega la forma en minúsculas de cada etiqueta de conducta en mayúsculas («ABSORBING» → «absorbing»), que aparece dentro de las oraciones.
+- **Pinos sin nieve:** el pino nevado se dibujaba siempre sobre blanco. Ahora hay dos baldosas con el mismo dibujo: `PINE` sobre nieve y `PINE_G` sobre pasto. Al generar cada trozo de mapa, un pino cuyas casillas vecinas (que no son pinos) no son mayormente nieve pasa a `PINE_G`. Los pueblos de tierras altas plantan `PINE_G`; los de la tundra siguen con pinos nevados.
+- **`sw.js`:** al activarse, el service worker borra las cachés viejas de otras versiones. Una caché vieja había mezclado módulos de dos versiones durante la prueba.
+- **Español neutro:** «Tienes buena salud» (no «Te ves sano»), «guardaparques», «guardafaros», «artista ambulante», «docente de escuela», «quien investiga», «el elenco».
+- **Lo que falta:** los catálogos largos siguen en inglés: libros de la biblioteca (`knowledge.js`, unas 290 frases), lecciones de la biblioteca (`lessons.js`, unas 390), tecnologías (`techdata.js`, unas 500) y materiales (`materials.js`, unas 140). Van en los próximos ciclos.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

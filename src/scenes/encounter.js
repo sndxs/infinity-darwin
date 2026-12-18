@@ -14,6 +14,7 @@ import { RECIPES } from '../gen/techdata.js';
 import { regionSpecies, dominantIndex } from '../species.js';
 import { HABITATS } from '../species.js';
 import { REGION } from '../config.js';
+import { T as tr } from '../i18n.js';
 // The core mechanic. A specimen (or a small group) is busy with one of its
 // behaviours. You collect observations, propose a hypothesis, and then test
 // its predictions. A hypothesis needs several confirmed predictions from at
@@ -330,7 +331,7 @@ export class EncounterScene {
     this.lines = []; this.msg = '';
     this.game.push(new ChoiceScene(this.game, {
       x: 4, y: 60, w: 168, size: 5.5, lineH: 12, cancelable: false,
-      options: opts.map((o) => text(o).slice(0, 40)),
+      options: opts.map((o) => tr(text(o)).slice(0, 40)), // translate, then cut
       drawExtra: (ui) => {
         ui.box(4, 4, 168, 52);
         ui.text('EXPLAIN IT TO YOURSELF', 10, 8, { size: 5, color: '#3a6ec8' });

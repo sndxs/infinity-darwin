@@ -1,0 +1,121 @@
+# Stage 4a: the main menu (scenes/menu.js): bag, items, field station,
+# peer review, papers and the career screen.
+# English ||| Spanish ||| Chinese
+
+several possible causes at once, and only some of them really matter ||| varias causas posibles a la vez, y solo algunas importan de verdad ||| 同时有好几个可能的原因，只有其中一些真正重要
+two sides, and each side only counts once you COMBINE two amounts (one TIMES the other, or a share): one amount alone gets it wrong ||| dos lados, y cada lado solo cuenta cuando COMBINAS dos cantidades (una POR la otra, o una proporción): una cantidad sola falla ||| 两边，每一边只有把两个量组合起来（一个乘另一个，或一个比例）才算数：只看一个量就会出错
+a short pattern, then a REPEAT that copies it a number of times ||| un patrón corto, y luego un REPETIR que lo copia varias veces ||| 一段短的模式，然后用“重复”把它复制若干次
+SAME SHAPE! The {0} {1} ({2}) follows the same pattern as the {3} {4} ({5}): {6}. ||| ¡MISMA FORMA! El {0} {1} ({2}) sigue el mismo patrón que el {3} {4} ({5}): {6}. ||| 同样的形状！{0}{1}（{2}）和{3}{4}（{5}）遵循同样的规律：{6}。
+Two different worlds, one pattern. Finding the same law in different places is how science finds its general rules. Where else might it hide? ||| Dos mundos distintos, un solo patrón. Encontrar la misma ley en lugares distintos es como la ciencia halla sus reglas generales. ¿Dónde más podría esconderse? ||| 两个不同的世界，同一个规律。在不同地方发现同一条定律，正是科学找到普遍规则的方式。它还可能藏在哪里？
+OPEN QUESTIONS, the ones you are closest to answering first: ||| PREGUNTAS ABIERTAS, primero las que estás más cerca de responder: ||| 未解的问题，最接近答案的排在前面：
+No open questions yet. Meet a creature and watch what it does: every scientist starts with "I wonder why..." ||| Aún no hay preguntas abiertas. Conoce a una criatura y mira qué hace: toda investigación empieza con "Me pregunto por qué..." ||| 还没有未解的问题。去遇见一只生物，看看它做什么：每个科学家都是从“我想知道为什么……”开始的。
+You follow the compass needle back to the field station. The way takes {0}. ||| Sigues la aguja de la brújula de vuelta a la estación de campo. El camino toma {0}. ||| 你跟着指南针回到考察站。路上花了{0}。
+Your guide needs a rest before the next long trip: {0} more. ||| Tu guía necesita descansar antes del próximo viaje largo: {0} más. ||| 你的向导在下一次长途旅行前需要休息：还要{0}。
+Your tech finds the quickest way back to the field station. You set off, and get there in {0}. ||| Tu tecnología encuentra el camino más rápido a la estación de campo. Sales, y llegas en {0}. ||| 你的科技找到了回考察站最快的路。你出发了，{0}后到达。
+No special items yet. ||| Aún no tienes objetos especiales. ||| 还没有特殊物品。
+Mix ESSENCES from different species at a BIOTECH LAB to make medicines and special items. ||| Mezcla ESENCIAS de especies distintas en un LAB. BIOTEC. para hacer medicinas y objetos especiales. ||| 在生物科技实验室混合不同物种的精华，制作药物和特殊物品。
+You take the {0}. You feel much better! ||| Tomas {0}. ¡Te sientes mucho mejor! ||| 你服用了{0}。你感觉好多了！
+{0} is for sick animals: use it in an encounter with BAG > TREAT. ||| {0} es para animales enfermos: úsalo en un encuentro con BOLSA > TRATAR. ||| {0}是给生病的动物用的：在遭遇中用 背包 > 治疗。
+You are not {0}. Keep it for when you need it. ||| No hay {0}. Guárdalo para cuando lo necesites. ||| 你没有{0}。留着需要的时候用吧。
+Use SUPER BAIT during an encounter (BAG). ||| Usa el SUPERCEBO durante un encuentro (BOLSA). ||| 在遭遇中使用超级诱饵（背包）。
+You sell the {0} to a trader: +{1} {2}. ||| Le vendes {0} a un comerciante: +{1} {2}. ||| 你把{0}卖给了商人：+{1} {2}。
+A small prick. For {0} your body is ready for the fever germ. ||| Un pinchacito. Durante {0} tu cuerpo está preparado contra el germen de la fiebre. ||| 轻轻一扎。接下来{0}，你的身体能抵抗发烧病菌。
+Each essence glows in its own colours under the prism: now you know the properties of every essence you carry. ||| Cada esencia brilla con sus propios colores bajo el prisma: ahora conoces las propiedades de todas las esencias que llevas. ||| 每种精华在棱镜下都发出自己的颜色：现在你知道身上每种精华的性质了。
+You have no farms or gardens to use it on (reserves are left wild). ||| No tienes granjas ni huertos donde usarlo (las reservas se dejan silvestres). ||| 你没有可以用它的农场或花园（保护区保持野生）。
+Your farms and gardens burst with growth: the next harvest arrives with your next step. ||| Tus granjas y huertos rebosan de vida: la próxima cosecha llega con tu próximo paso. ||| 你的农场和花园长势旺盛：下一步就能收获了。
+You have not used a field station yet. ||| Aún no has usado una estación de campo. ||| 你还没有用过考察站。
+A thick smoke surrounds you: no wild encounters for {0}. ||| Te rodea un humo espeso: sin encuentros silvestres durante {0}. ||| 浓烟包围着你：{0}内不会遇到野生生物。
+The flare lights up the land: crates and rare plants are marked for {0}. ||| La bengala ilumina la tierra: cajas y plantas raras quedan marcadas durante {0}. ||| 信号弹照亮了大地：{0}内会标出箱子和稀有植物。
+Your products are preserved: your next product sale pays 50% more. ||| Tus productos se conservan: tu próxima venta de productos paga un 50% más. ||| 你的产品被保存好了：下次出售产品多得 50%。
+{0} ready: it works in your next encounter. ||| {0} listo: funciona en tu próximo encuentro. ||| {0}准备好了：下次遭遇时生效。
+SWAB  x{0} ||| HISOPO x{0} ||| 拭子  x{0}
+PASS  x{0} ||| PASE  x{0} ||| 通票  x{0}
+ITEMS x{0} ||| OBJETOS x{0} ||| 物品 x{0}
+REMNANTS ||| RESTOS ||| 遗留物
+MATERIALS ||| MATERIALES ||| 材料
+BAIT: toss it during an encounter to give a specimen +3 patience. ||| CEBO: lánzalo durante un encuentro para darle a un ejemplar +3 de paciencia. ||| 诱饵：在遭遇中扔出，让个体耐心 +3。
+LENS: look closely during an encounter. It finds a detail, a real observation, that breaks one wrong idea. ||| LUPA: mira de cerca durante un encuentro. Encuentra un detalle, una observación real, que descarta una idea equivocada. ||| 放大镜：在遭遇中仔细观察。它会找到一个细节，一个真实的观察，推翻一个错误的想法。
+DNA SWAB: choose SAMPLE in an encounter to collect DNA. Field stations sequence it. ||| HISOPO DE ADN: elige MUESTRA en un encuentro para tomar ADN. Las estaciones de campo lo secuencian. ||| DNA 拭子：在遭遇中选择“采样”来收集 DNA。考察站会为它测序。
+TRAIN PASS: one free trip at any RAILWAY STATION (grey roof). ||| PASE DE TREN: un viaje gratis en cualquier ESTACIÓN DE TREN (techo gris). ||| 火车通票：在任意火车站（灰色屋顶）免费乘坐一次。
+No remnants yet. Sometimes creatures leave things behind when an encounter ends. ||| Aún no hay restos. A veces las criaturas dejan cosas al terminar un encuentro. ||| 还没有遗留物。有时遭遇结束后，生物会留下一些东西。
+No materials yet. ||| Aún no hay materiales. ||| 还没有材料。
+Farms, gardens and reserves give the materials of their field: elements from chemistry species, components from physics, patterns from math... Combine them at the LAB BENCH of a BIOTECH LAB. ||| Granjas, huertos y reservas dan los materiales de su campo: elementos de las especies de química, componentes de física, patrones de matemáticas... Combínalos en la MESA del LAB. BIOTEC. ||| 农场、花园和保护区产出各自领域的材料：化学物种产元素，物理物种产元件，数学物种产图案……在生物科技实验室的工作台上组合它们。
+{0} ({1}, vol {2}) ||| {0} ({1}, vol. {2}) ||| {0}（{1}，第 {2} 卷）
+another researcher ||| otra persona investigadora ||| 另一位研究者
+WHOSE NOTES? ||| ¿DE QUIÉN SON LAS NOTAS? ||| 谁的笔记？
+Your claim on {0} uses notes from {1}. ||| Tu afirmación sobre {0} usa notas de {1}. ||| 你关于{0}的结论用了{1}的笔记。
+Your claim on {0} uses notes from {1} and 1 more paper. ||| Tu afirmación sobre {0} usa notas de {1} y 1 artículo más. ||| 你关于{0}的结论用了{1}和另外 1 篇论文的笔记。
+Your claim on {0} uses notes from {1} and {2} more papers. ||| Tu afirmación sobre {0} usa notas de {1} y {2} artículos más. ||| 你关于{0}的结论用了{1}和另外 {2} 篇论文的笔记。
+CITE THEM ||| CITARLAS ||| 引用
+LEAVE IT OUT ||| OMITIRLO ||| 不提
+Your paper cites {0}. Readers can check where every note came from, and the authors get credit for their work. ||| Tu artículo cita a {0}. Quien lo lea puede ver de dónde viene cada nota, y la autoría recibe el crédito por su trabajo. ||| 你的论文引用了{0}。读者能查到每条笔记的来源，作者也因他们的工作得到了认可。
+A reviewer recognises notes from {0} in your paper, uncited. Using other people's data without credit is plagiarism, even when your conclusion is right. ||| Alguien del comité reconoce notas de {0} en tu artículo, sin citar. Usar datos ajenos sin dar crédito es plagio, aunque tu conclusión sea correcta. ||| 一位审稿人在你的论文里认出了未引用的{0}的笔记。不注明出处就使用别人的数据就是剽窃，即使你的结论是对的。
+WHOSE KNOWLEDGE? ||| ¿DE QUIÉN ES EL SABER? ||| 谁的知识？
+Your idea about the {0} is what {1} of {2} told you. You tested it; they knew it first. ||| Tu idea sobre el {0} es lo que te contó {1}, de {2}. Tú la pusiste a prueba; esa persona lo sabía primero. ||| 你关于{0}的想法是{2}的{1}告诉你的。你检验了它；但他们先知道。
+CREDIT THEM ||| DAR CRÉDITO ||| 注明来源
+Your paper says: "first described to the author by {0}, of {1}". Local knowledge is knowledge: the people who hold it deserve the credit. ||| Tu artículo dice: "descrito por primera vez a quien escribe por {0}, de {1}". El saber local es saber: quienes lo guardan merecen el crédito. ||| 你的论文写道：“最初由{1}的{0}告诉作者”。本地知识也是知识：拥有它的人应得到认可。
+People in {0} read your paper. "That is what {1} told them!" Taking knowledge from a community without credit has happened many times in science. It should not happen again. ||| La gente de {0} lee tu artículo. "¡Eso es lo que les contó {1}!" Tomar el saber de una comunidad sin darle crédito ha pasado muchas veces en la ciencia. No debería volver a pasar. ||| {0}的人们读了你的论文。“那是{1}告诉他们的！”在科学史上，不注明出处地拿走一个社区的知识发生过很多次。不应该再发生了。
+NOTES THAT DO NOT FIT ||| NOTAS QUE NO ENCAJAN ||| 不符合的笔记
+{0} of your notes on {1} do not fit your idea. ||| {0} de tus notas sobre {1} no encajan con tu idea. ||| 你关于{1}的笔记中有 {0} 条不符合你的想法。
+REPORT THEM ||| INFORMARLAS ||| 如实报告
+LEAVE THEM OUT ||| OMITIRLAS ||| 略去不提
+Honest. Readers can judge for themselves whether those cases are variants or a sign that the idea is wrong. ||| Honesto. Quien lo lea puede juzgar si esos casos son variantes o una señal de que la idea está mal. ||| 诚实。读者可以自己判断这些情况是变异，还是说明想法有误。
+Leaving out the cases that do not fit makes your paper look stronger than your evidence. If someone finds them later, nobody will trust your other results. ||| Omitir los casos que no encajan hace que tu artículo parezca más fuerte que tu evidencia. Si alguien los encuentra después, nadie confiará en tus otros resultados. ||| 略去不符合的情况会让你的论文看起来比证据更有力。如果以后有人发现了，就没人会相信你的其他结果了。
+You were NOT SURE, yet it held: your evidence was stronger than you thought. Notice what made it strong. ||| Elegiste POCA SEGURIDAD, y aun así se sostuvo: tu evidencia era más fuerte de lo que creías. Fíjate en qué la hizo fuerte. ||| 你“不确定”，但它成立了：你的证据比你想的更有力。注意是什么让它有力。
+You were {0} and it held: your confidence matched your evidence. ||| Elegiste {0} y se sostuvo: tu confianza coincidió con tu evidencia. ||| 你选了“{0}”，它成立了：你的信心与证据相符。
+You were VERY SURE, but it was rejected. Confidence is not evidence: before claiming, ask "which rival idea have I NOT tested?" ||| Elegiste MUCHA SEGURIDAD, pero fue rechazado. La confianza no es evidencia: antes de afirmar, pregúntate "¿qué idea rival NO he puesto a prueba?" ||| 你“非常确定”，但被拒了。信心不是证据：提出结论前，问问自己“哪个对立的想法我还没检验？”
+You were FAIRLY SURE and it was rejected: that doubt was worth listening to. Check for untested rivals before claiming. ||| Elegiste BASTANTE SEGURIDAD y fue rechazado: valía la pena escuchar esa duda. Busca rivales sin probar antes de afirmar. ||| 你“比较确定”，但被拒了：那点怀疑值得倾听。提出结论前，先找找还没检验的对立想法。
+You were NOT SURE, and rightly so: trust that feeling and test more before claiming. ||| Elegiste POCA SEGURIDAD, y con razón: confía en esa sensación y prueba más antes de afirmar. ||| 你“不确定”，而且没错：相信这种感觉，提出结论前再多做些测试。
+The {0} GUILD reviews your work. ||| El GREMIO DE {0} revisa tu trabajo. ||| {0}公会审阅你的研究。
+Welcome to the {0} FIELD STATION. ||| Te damos la bienvenida a la ESTACIÓN DE CAMPO de {0}. ||| 欢迎来到{0}考察站。
+The sequencer hums... {0} analysed. ||| El secuenciador zumba... {0} analizadas. ||| 测序仪嗡嗡作响……分析了{0}。
+The sequencer hums... 1 DNA sample analysed. ||| El secuenciador zumba... 1 muestra de ADN analizada. ||| 测序仪嗡嗡作响……分析了 1 份 DNA 样本。
+The sequencer hums... {0} DNA samples analysed. ||| El secuenciador zumba... {0} muestras de ADN analizadas. ||| 测序仪嗡嗡作响……分析了 {0} 份 DNA 样本。
+{0} DNA samples ||| {0} muestras de ADN ||| {0} 份 DNA 样本
+1 DNA sample ||| 1 muestra de ADN ||| 1 份 DNA 样本
+{0} not sequenced ||| {0} sin secuenciar ||| {0}未测序
+{0}: {1} chromosomes ({2}), {3} helix. Trait: {4}. ||| {0}: {1} cromosomas ({2}), hélice {3}. Rasgo: {4}. ||| {0}：{1} 条染色体（{2}），{3}螺旋。性状：{4}。
+Its DNA is {0}% identical to its older relative {1}. They share an ancestor that lived long ago. ||| Su ADN es {0}% idéntico al de su pariente más antiguo, {1}. Comparten un antepasado que vivió hace mucho. ||| 它的 DNA 与较古老的亲缘种{1}有 {0}% 相同。它们有一个很久以前的共同祖先。
+More samples for your population studies: {0}. ||| Más muestras para tus estudios de población: {0}. ||| 你的种群研究又多了样本：{0}。
+REPLICATION ACCEPTED: {0} {1} holds with n={2}. +{3} {4}. ||| RÉPLICA ACEPTADA: {0}, {1}, se sostiene con n={2}. +{3} {4}. ||| 重复研究通过：{0}的{1}在 n={2} 时成立。+{3} {4}。
+Next: n={0}. ||| Siguiente: n={0}. ||| 下一步：n={0}。
+ACCEPTED: {0} (n={1}). +{2} {3}. ||| ACEPTADO: {0} (n={1}). +{2} {3}. ||| 接收：{0}（n={1}）。+{2} {3}。
+YOUR PAPER, IN THREE PARTS. ||| TU ARTÍCULO, EN TRES PARTES. ||| 你的论文，分三部分。
+CLAIM: {0}. ||| AFIRMACIÓN: {0}. ||| 结论：{0}。
+EVIDENCE: {0} notes on {1} individuals, {2} of them risky tests the idea could have failed. ||| EVIDENCIA: {0} notas sobre {1} individuos, {2} de ellas pruebas arriesgadas en las que la idea podía fallar. ||| 证据：关于 {1} 个个体的 {0} 条笔记，其中 {2} 条是想法可能失败的风险测试。
+EVIDENCE: {0} notes on 1 individual, {1} of them risky tests the idea could have failed. ||| EVIDENCIA: {0} notas sobre 1 individuo, {1} de ellas pruebas arriesgadas en las que la idea podía fallar. ||| 证据：关于 1 个个体的 {0} 条笔记，其中 {1} 条是想法可能失败的风险测试。
+REASONING: it fit every case, including the ones where the rival ideas predicted something else. ||| RAZONAMIENTO: encajó en todos los casos, incluso en los que las ideas rivales predecían otra cosa. ||| 推理：它符合每一种情况，包括对立想法预测了不同结果的那些。
+You found the rule despite the variants (about {0}% of individuals): a hard-won result. ||| Encontraste la regla a pesar de las variantes (cerca del {0}% de los individuos): un resultado bien ganado. ||| 尽管存在变异（约 {0}% 的个体），你还是找到了规则：来之不易的成果。
+Bigger samples make stronger papers: reach n={0} individuals for a follow-up paper. ||| Muestras más grandes dan artículos más fuertes: llega a n={0} individuos para un artículo de seguimiento. ||| 样本越大，论文越有力：达到 n={0} 个个体就能写一篇后续论文。
+the rule behind the {0}'s {1} ||| la regla detrás de {1} del {0} ||| {0}的{1}背后的规则
+Peer review of your {0}... ||| Revisión por pares de tu estudio: {0}... ||| 你的{0}正在同行评审……
+REJECTED. A reviewer found a counterexample: {0} -> {1}. ||| RECHAZADO. Alguien del comité encontró un contraejemplo: {0} -> {1}. ||| 被拒。一位审稿人找到了反例：{0} -> {1}。
+HOW IT WENT: {0} confirmations ({1} risky) on {2} individuals supported it, and your notes even had a case like this one: you set it aside as a variant, but it was the rule. ||| CÓMO FUE: {0} confirmaciones ({1} arriesgadas) en {2} individuos la apoyaban, y tus notas incluso tenían un caso como este: lo dejaste de lado como variante, pero era la regla. ||| 过程：{2} 个个体上的 {0} 次确认（{1} 次风险测试）支持它，而且你的笔记里甚至有一个这样的案例：你把它当成变异放到一边，但它才是规则。
+HOW IT WENT: {0} confirmations ({1} risky) on {2} individuals supported it, but none of them tried a case like this one. Your evidence only tested cases where the idea happened to work. ||| CÓMO FUE: {0} confirmaciones ({1} arriesgadas) en {2} individuos la apoyaban, pero ninguna probó un caso como este. Tu evidencia solo probó casos en los que la idea funcionaba por casualidad. ||| 过程：{2} 个个体上的 {0} 次确认（{1} 次风险测试）支持它，但没有一次试过这样的情况。你的证据只检验了想法恰好成立的情况。
+NEXT STEP: the counterexample is now in your notes. Find an idea that fits ALL your notes, and test it where it differs from your old idea before you claim again. ||| PRÓXIMO PASO: el contraejemplo ya está en tus notas. Busca una idea que encaje con TODAS tus notas, y pruébala donde difiere de tu idea anterior antes de volver a afirmar. ||| 下一步：反例已经记在你的笔记里了。找一个符合所有笔记的想法，在它与旧想法不同的地方先做测试，再重新提出结论。
+Your first rejection! Every researcher gets them: in one study, the 14 most cited papers sent to three top medical journals had all been rejected there first. A rejection is not a verdict on YOU: it tells you which idea to drop and what to test next. ||| ¡Tu primer rechazo! Le pasa a toda persona que investiga: en un estudio, los 14 artículos más citados enviados a tres grandes revistas médicas habían sido rechazados allí primero. Un rechazo no es un veredicto sobre TI: te dice qué idea descartar y qué probar después. ||| 你的第一次被拒！每个研究者都会遇到：一项研究发现，投给三家顶级医学期刊的 14 篇被引用最多的论文，最初都在那里被拒过。被拒不是对你的评判：它告诉你该放弃哪个想法，下一步测什么。
+NEW SPECIES DESCRIBED: {0}! ||| ¡NUEVA ESPECIE DESCRITA: {0}! ||| 描述了新物种：{0}！
+You can now keep {0}: open FARMS in the menu. ||| Ya puedes criar {0}: abre GRANJAS en el menú. ||| 现在你可以饲养{0}了：打开菜单里的农场。
+The reviewers frown at your notes on {0}: "Nobody here is an expert in those: we could not review them fairly. Take them to the guild that taught you; once published, anyone can read them." ||| El comité frunce el ceño ante tus notas sobre {0}: "Aquí nadie es especialista en eso: no podríamos revisarlas con justicia. Llévalas al gremio que te enseñó; una vez publicadas, cualquiera puede leerlas." ||| 审稿人看着你关于{0}的笔记皱起了眉：“这里没人是这方面的专家，我们没法公正地审阅。拿去教你的公会吧；一旦发表，谁都能读到。”
+Nothing to analyse or review yet. Bring DNA samples and well-tested hypotheses! ||| Aún no hay nada que analizar ni revisar. ¡Trae muestras de ADN e hipótesis bien probadas! ||| 还没有可以分析或审阅的东西。带来 DNA 样本和经过充分检验的假设吧！
+You know the species you have met almost completely. New species turn up as your skills grow, and other habitats and towns have their own (M opens the map). ||| Conoces casi por completo las especies que encontraste. Aparecen especies nuevas a medida que crecen tus habilidades, y otros hábitats y pueblos tienen las suyas (M abre el mapa). ||| 你几乎完全了解了遇到过的物种。随着你的技能提升会出现新物种，其他栖息地和城镇也有各自的物种（按 M 打开地图）。
+Your journal subscription arrived: {0}, vol {1}. Read it under JOURNALS in the menu, or at any town LIBRARY. ||| Llegó tu suscripción a la revista: {0}, vol. {1}. Léela en REVISTAS del menú, o en la BIBLIOTECA de cualquier pueblo. ||| 你订阅的期刊到了：{0}，第 {1} 卷。在菜单的“期刊”里阅读，或去任意城镇的图书馆。
+LINEAGE LINK! {0} and {1} are now joined in your tree of life. The {2}, which funds this field station where you published, sends {3} {4}. ||| ¡VÍNCULO DE LINAJE! {0} y {1} ya están unidos en tu árbol de la vida. {2}, que financia esta estación de campo donde publicaste, te envía {3} {4}. ||| 谱系连接！{0}和{1}现在在你的生命之树上连在了一起。资助你发表论文的这个考察站的{2}寄来了 {3} {4}。
+EVOLUTION PAPER: you traced the lineage of {0} across {1} relatives (split {2} to {3}) with DNA! +{4} {5}. ||| ARTÍCULO DE EVOLUCIÓN: ¡con ADN trazaste el linaje de {0} a través de {1} parientes (divisiones {2} a {3})! +{4} {5}. ||| 进化论文：你用 DNA 追溯了{0}在 {1} 个亲缘种之间的谱系（分支 {2} 到 {3}）！+{4} {5}。
+Sequence split {0} to extend it: longer lineages make bigger papers. ||| Secuencia la división {0} para extenderlo: linajes más largos dan artículos más grandes. ||| 为分支 {0} 测序来延长它：谱系越长，论文越大。
+Sequence split {0} or split {1} to extend it: longer lineages make bigger papers. ||| Secuencia la división {0} o la {1} para extenderlo: linajes más largos dan artículos más grandes. ||| 为分支 {0} 或分支 {1} 测序来延长它：谱系越长，论文越大。
+POPULATION GENETICS PAPER: {0} of {1} {2} carry the variant (about {3}%). ||| ARTÍCULO DE GENÉTICA DE POBLACIONES: {0} de {1} {2} llevan la variante (cerca del {3}%). ||| 种群遗传学论文：{1} 只{2}中有 {0} 只携带该变异（约 {3}%）。
+With n={0} sequenced individuals the estimate would be sharper, and the paper bigger. ||| Con n={0} individuos secuenciados la estimación sería más precisa, y el artículo más grande. ||| 如果有 n={0} 个测序个体，估计会更精确，论文也更大。
+COMPLETE MONOGRAPH of {0}: every behaviour and its genome! ||| MONOGRAFÍA COMPLETA de {0}: ¡cada conducta y su genoma! ||| {0}的完整专著：每一种行为及其基因组！
+CAREER - {0} ||| CARRERA - {0} ||| 生涯 - {0}
+Described: {0}  seen: {1}  papers: {2}  {3} {4} ||| Descritas: {0}  vistas: {1}  artículos: {2}  {3} {4} ||| 已描述：{0}  见过：{1}  论文：{2}  {3} {4}
+SCIENCE ||| CIENCIA ||| 科学
+Title: when 4 of these 5 skills are surely (70%) at a level. ||| Título: cuando 4 de estas 5 habilidades están con seguridad (70%) en un nivel. ||| 头衔：当这 5 项技能中有 4 项确定地（70%）达到某一级时。
+not enough data ||| datos insuficientes ||| 数据不足
+{0} · now {1} ||| {0} · ahora {1} ||| {0} · 现在 {1}
+EVOLUTION: {0} links · lineage {1} gen · {2} variants · {3} pop.gen ||| EVOLUCIÓN: {0} vínculos · linaje {1} gen. · {2} variantes · {3} gen.pobl. ||| 进化：{0} 个连接 · 谱系 {1} 代 · {2} 个变异 · {3} 种群遗传
+MEDICINE: {0} · {1} cured ||| MEDICINA: {0} · {1} curados ||| 医学：{0} · 治愈 {1}
+MEDICINE: {0} · {1} cured (next at {2}) ||| MEDICINA: {0} · {1} curados (siguiente en {2}) ||| 医学：{0} · 治愈 {1}（{2} 时升级）
+TECHNOLOGY: {0} items built · {1} recipes found ||| TECNOLOGÍA: {0} objetos construidos · {1} recetas halladas ||| 科技：已制造 {0} 件 · 发现 {1} 个配方
+TECHNOLOGY: 1 item built · {0} recipes found ||| TECNOLOGÍA: 1 objeto construido · {0} recetas halladas ||| 科技：已制造 1 件 · 发现 {0} 个配方
+{0} generations ||| {0} generaciones ||| {0} 代

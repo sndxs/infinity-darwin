@@ -201,7 +201,7 @@ const VARIANTS = {
         { text: '"Then I must publish mine first! Quick!"', good: false, obs: 'sur_evidence',
           then: [{ who: 'narrator', text: 'A race of two rushed papers. The reviewers sigh. Your own notes already held the answer.' }] },
         { text: '"Fine. You win."', good: false, obs: 'sur_evidence',
-          then: [{ who: 'narrator', text: 'You walk away... but your notes contradicted ${P(s.cast.rival).pos} claim all along. Evidence beats confidence.' }] },
+          then: [{ who: 'narrator', text: `You walk away... but your notes contradicted ${P(s.cast.rival).pos} claim all along. Evidence beats confidence.` }] },
       ] }) },
     { id: 'storm_pages', uses: [], needs: (c) => !c.town,
       lines: (s) => [

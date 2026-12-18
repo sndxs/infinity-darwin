@@ -24,7 +24,7 @@ import { adoptSpirit } from '../pet.js';
 import { RECIPES } from '../gen/techdata.js';
 
 const rnd = () => new RNG((Math.random() * 4294967296) >>> 0);
-export const TREE_TILES = new Set([T.TREE, T.PINE, T.JUNGLE, T.PALM]);
+export const TREE_TILES = new Set([T.TREE, T.PINE, T.PINE_G, T.JUNGLE, T.PALM]);
 export const ROCK_TILES = new Set([T.ROCK, T.BASALT]);
 export const PLANT_TILES = new Set([T.FLOWER, T.FERN, T.CACTUS, T.SCRUB]);
 const SAMPLE_TILES = { [T.WATER]: 'water', [T.MUD]: 'swamp', [T.REEDS]: 'swamp' };

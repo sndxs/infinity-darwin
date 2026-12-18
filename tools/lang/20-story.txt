@@ -1,0 +1,140 @@
+# Stage 4d: the story quests (gen/story.js). Pronoun lines are listed once per pronoun;
+# Spanish needs no pronoun there.
+# English ||| Spanish ||| Chinese
+
+She talks in questions when she is excited. ||| Cuando se emociona, habla con preguntas. ||| 她一激动就用问句说话。
+She collects a spoon from every town. "Science AND cutlery. A full life." ||| Colecciona una cuchara de cada pueblo. "Ciencia Y cubiertos. Una vida plena." ||| 她在每个镇子都收集一把勺子。“科学加餐具。完满的人生。”
+She has bought a commemorative spoon. Of course she has. ||| Compró una cuchara conmemorativa. Por supuesto. ||| 她买了一把纪念勺。当然了。
+She calls her compass "Captain" and asks it for advice. It always points north. ||| Le dice "Capitán" a su brújula y le pide consejo. Siempre apunta al norte. ||| 她管自己的指南针叫“船长”，还向它请教。它总是指向北方。
+She hums sea shanties while she thinks. Loudly. ||| Tararea canciones de marineros mientras piensa. Fuerte. ||| 她一边思考一边哼水手号子。很大声。
+She hums a brand-new shanty. It is about you. It rhymes "hypothesis" with "lots of this". ||| Tararea una canción nueva de marineros. Es sobre ti. Rima "hipótesis" con "si lo ves". ||| 她哼着一首全新的号子。是关于你的。把“假设”和“嘿哟嘿”押上了韵。
+She is terrified of moths. She studies moths anyway. "Courage is data." ||| Le aterran las polillas. Igual las estudia. "El valor también es un dato." ||| 她特别怕飞蛾。但还是研究飞蛾。“勇气也是数据。”
+A moth lands on her sleeve. She does not scream. Growth! ||| Una polilla se posa en su manga. No grita. ¡Eso es crecer! ||| 一只飞蛾落在她的袖子上。她没有尖叫。成长了！
+"And take this. You will need it." She hands you a LENS. ||| "Y toma esto. Lo vas a necesitar." Te da una LUPA. ||| “还有，拿着这个。你会用得上。”她递给你一个放大镜。
+"And take this. You will need it." She hands you 2 BAITS. ||| "Y toma esto. Lo vas a necesitar." Te da 2 CEBOS. ||| “还有，拿着这个。你会用得上。”她递给你 2 份诱饵。
+"And take this. You will need it." She hands you 2 DNA SWABS. ||| "Y toma esto. Lo vas a necesitar." Te da 2 HISOPOS DE ADN. ||| “还有，拿着这个。你会用得上。”她递给你 2 个 DNA 拭子。
+Her old partner, {0}, went to study the {1} in {2}... and never came back. ||| Su antigua pareja de trabajo, {0}, fue a estudiar el {1} en {2}... y nunca volvió. ||| 她的老搭档{0}去{2}研究{1}……再也没有回来。
+You walk away... but your notes contradicted her claim all along. Evidence beats confidence. ||| Te vas... pero tus notas contradecían su afirmación desde el principio. La evidencia le gana a la confianza. ||| 你走开了……可你的笔记一直都和她的说法相矛盾。证据胜过自信。
+He talks in questions when he is excited. ||| Cuando se emociona, habla con preguntas. ||| 他一激动就用问句说话。
+He collects a spoon from every town. "Science AND cutlery. A full life." ||| Colecciona una cuchara de cada pueblo. "Ciencia Y cubiertos. Una vida plena." ||| 他在每个镇子都收集一把勺子。“科学加餐具。完满的人生。”
+He has bought a commemorative spoon. Of course he has. ||| Compró una cuchara conmemorativa. Por supuesto. ||| 他买了一把纪念勺。当然了。
+He calls his compass "Captain" and asks it for advice. It always points north. ||| Le dice "Capitán" a su brújula y le pide consejo. Siempre apunta al norte. ||| 他管自己的指南针叫“船长”，还向它请教。它总是指向北方。
+He hums sea shanties while he thinks. Loudly. ||| Tararea canciones de marineros mientras piensa. Fuerte. ||| 他一边思考一边哼水手号子。很大声。
+He hums a brand-new shanty. It is about you. It rhymes "hypothesis" with "lots of this". ||| Tararea una canción nueva de marineros. Es sobre ti. Rima "hipótesis" con "si lo ves". ||| 他哼着一首全新的号子。是关于你的。把“假设”和“嘿哟嘿”押上了韵。
+He is terrified of moths. He studies moths anyway. "Courage is data." ||| Le aterran las polillas. Igual las estudia. "El valor también es un dato." ||| 他特别怕飞蛾。但还是研究飞蛾。“勇气也是数据。”
+A moth lands on his sleeve. He does not scream. Growth! ||| Una polilla se posa en su manga. No grita. ¡Eso es crecer! ||| 一只飞蛾落在他的袖子上。他没有尖叫。成长了！
+"And take this. You will need it." He hands you a LENS. ||| "Y toma esto. Lo vas a necesitar." Te da una LUPA. ||| “还有，拿着这个。你会用得上。”他递给你一个放大镜。
+"And take this. You will need it." He hands you 2 BAITS. ||| "Y toma esto. Lo vas a necesitar." Te da 2 CEBOS. ||| “还有，拿着这个。你会用得上。”他递给你 2 份诱饵。
+"And take this. You will need it." He hands you 2 DNA SWABS. ||| "Y toma esto. Lo vas a necesitar." Te da 2 HISOPOS DE ADN. ||| “还有，拿着这个。你会用得上。”他递给你 2 个 DNA 拭子。
+His old partner, {0}, went to study the {1} in {2}... and never came back. ||| Su antigua pareja de trabajo, {0}, fue a estudiar el {1} en {2}... y nunca volvió. ||| 他的老搭档{0}去{2}研究{1}……再也没有回来。
+You walk away... but your notes contradicted his claim all along. Evidence beats confidence. ||| Te vas... pero tus notas contradecían su afirmación desde el principio. La evidencia le gana a la confianza. ||| 你走开了……可你的笔记一直都和他的说法相矛盾。证据胜过自信。
+They talk in questions when they are excited. ||| Cuando se emociona, habla con preguntas. ||| TA一激动就用问句说话。
+They collect a spoon from every town. "Science AND cutlery. A full life." ||| Colecciona una cuchara de cada pueblo. "Ciencia Y cubiertos. Una vida plena." ||| TA在每个镇子都收集一把勺子。“科学加餐具。完满的人生。”
+They have bought a commemorative spoon. Of course they have. ||| Compró una cuchara conmemorativa. Por supuesto. ||| TA买了一把纪念勺。当然了。
+They call their compass "Captain" and ask it for advice. It always points north. ||| Le dice "Capitán" a su brújula y le pide consejo. Siempre apunta al norte. ||| TA管自己的指南针叫“船长”，还向它请教。它总是指向北方。
+They hum sea shanties while they think. Loudly. ||| Tararea canciones de marineros mientras piensa. Fuerte. ||| TA一边思考一边哼水手号子。很大声。
+They hum a brand-new shanty. It is about you. It rhymes "hypothesis" with "lots of this". ||| Tararea una canción nueva de marineros. Es sobre ti. Rima "hipótesis" con "si lo ves". ||| TA哼着一首全新的号子。是关于你的。把“假设”和“嘿哟嘿”押上了韵。
+They are terrified of moths. They study moths anyway. "Courage is data." ||| Le aterran las polillas. Igual las estudia. "El valor también es un dato." ||| TA特别怕飞蛾。但还是研究飞蛾。“勇气也是数据。”
+A moth lands on their sleeve. They do not scream. Growth! ||| Una polilla se posa en su manga. No grita. ¡Eso es crecer! ||| 一只飞蛾落在TA的袖子上。TA没有尖叫。成长了！
+"And take this. You will need it." They hand you a LENS. ||| "Y toma esto. Lo vas a necesitar." Te da una LUPA. ||| “还有，拿着这个。你会用得上。”TA递给你一个放大镜。
+"And take this. You will need it." They hand you 2 BAITS. ||| "Y toma esto. Lo vas a necesitar." Te da 2 CEBOS. ||| “还有，拿着这个。你会用得上。”TA递给你 2 份诱饵。
+"And take this. You will need it." They hand you 2 DNA SWABS. ||| "Y toma esto. Lo vas a necesitar." Te da 2 HISOPOS DE ADN. ||| “还有，拿着这个。你会用得上。”TA递给你 2 个 DNA 拭子。
+Their old partner, {0}, went to study the {1} in {2}... and never came back. ||| Su antigua pareja de trabajo, {0}, fue a estudiar el {1} en {2}... y nunca volvió. ||| TA的老搭档{0}去{2}研究{1}……再也没有回来。
+You walk away... but your notes contradicted their claim all along. Evidence beats confidence. ||| Te vas... pero tus notas contradecían su afirmación desde el principio. La evidencia le gana a la confianza. ||| 你走开了……可你的笔记一直都和TA的说法相矛盾。证据胜过自信。
+"Did you know? Have you noticed? Isn't it marvellous?" ||| "¿Sabías? ¿Te fijaste? ¿No es maravilloso?" ||| “你知道吗？你注意到了吗？是不是很奇妙？”
+"Did we do it? Did we really? Isn't it marvellous?" ||| "¿Lo logramos? ¿De verdad? ¿No es maravilloso?" ||| “我们做到了吗？真的做到了？是不是很奇妙？”
+A beetle peeks out of {0} hat. "That is Gerald. Gerald has opinions." ||| Un escarabajo se asoma de su sombrero. "Ese es Gerald. Gerald tiene opiniones." ||| 一只甲虫从帽子里探出头来。“那是杰拉德。杰拉德很有主见。”
+Gerald the beetle waves a leg at you. Gerald approves. ||| Gerald, el escarabajo, te saluda con una pata. Gerald aprueba. ||| 甲虫杰拉德朝你挥了挥腿。杰拉德表示认可。
+"Captain says this was a fine voyage." Captain still points north. ||| "El Capitán dice que fue un buen viaje." El Capitán sigue apuntando al norte. ||| “船长说这是一次不错的航行。”船长还是指向北方。
+I. The Call ||| I. La llamada ||| 一、召唤
+II. The Mentor ||| II. La mentoría ||| 二、导师
+III. The Threshold ||| III. El umbral ||| 三、门槛
+IV. The Trial ||| IV. La prueba ||| 四、考验
+V. The Ordeal ||| V. La gran prueba ||| 五、磨难
+VI. The Return ||| VI. El regreso ||| 六、归来
+The Lost Field Notes ||| Las notas de campo perdidas ||| 遗失的野外笔记
+A message for {0}! From {1}, the naturalist. ||| ¡Un mensaje para {0}! De {1}, naturalista. ||| 给{0}的信！来自博物学家{1}。
+{0} was close to cracking its {1}. {2} says you are the one to finish it. ||| {0} estuvo cerca de descifrar su {1}. {2} dice que tú eres quien debe terminarlo. ||| {0}差一点就破解了它的{1}。{2}说你就是能完成它的人。
+People from {0} have been searching {1} with lanterns since the message came. Your notes on where the {2} lives tell them where to look. ||| Desde que llegó el mensaje, gente de {0} busca en {1} con faroles. Tus notas sobre dónde vive el {2} les dicen dónde buscar. ||| 自从收到消息，{0}的人们就提着灯笼在{1}搜寻。你关于{2}住在哪里的笔记告诉了他们该去哪儿找。
+"{0}? The searchers said you knew where the {1} goes. I followed one too far, lost the path and sprained my ankle. I lived on berries and kept writing." ||| "¿{0}? Me dijeron que sabías adónde va el {1}. Seguí a uno demasiado lejos, perdí el camino y me torcí el tobillo. Viví de bayas y seguí escribiendo." ||| “{0}？搜寻的人说你知道{1}会去哪儿。我跟着一只走得太远，迷了路，还扭伤了脚踝。我靠浆果活下来，一直在写。”
+"Here: my field notes. One idea I DID rule out: it is NOT '{0}'." ||| "Toma: mis notas de campo. Una idea que SÍ descarté: NO es '{0}'." ||| “给你：我的野外笔记。有一个想法我确实排除了：不是‘{0}’。”
+"Here: my field notes. One idea I DID rule out: nothing new, sadly." ||| "Toma: mis notas de campo. Una idea que SÍ descarté: nada nuevo, por desgracia." ||| “给你：我的野外笔记。我确实排除的想法：可惜没有新的。”
+The Race for the {0} ||| La carrera por el {0} ||| 争夺{0}
+"So YOU are {0}. I am {1}, {2}, and I will crack the {3} before you do." ||| "Así que TÚ eres {0}. Soy {1}, {2}, y voy a descifrar el {3} antes que tú." ||| “原来你就是{0}。我是{1}（{2}），我会比你先破解{3}。”
+"Its {0} will be MY paper. The station will name a lecture hall after me." ||| "Su {0} será MI artículo. La estación pondrá mi nombre a un auditorio." ||| “它的{0}会成为我的论文。考察站会用我的名字命名一个报告厅。”
+A race? Science is not a race... is it? ||| ¿Una carrera? La ciencia no es una carrera... ¿o sí? ||| 比赛？科学不是比赛……对吧？
+"{0}." {1} looks at your notes for a long time. "...They are better than mine." ||| "{0}." {1} mira tus notas un buen rato. "...Son mejores que las mías." ||| “{0}。”{1}盯着你的笔记看了很久。“……比我的好。”
+"Shall we publish TOGETHER next time? Two notebooks see more than one." ||| "¿Publicamos JUNTOS la próxima vez? Dos cuadernos ven más que uno." ||| “下次我们一起发表吧？两本笔记比一本看得多。”
+The {0} Festival ||| El festival de {0} ||| {0}节
+"Ah, the famous {0}! I am {1}, {2}, mayor of {3}." ||| "¡Ah, {0}, toda una celebridad! Soy {1}, {2}, a cargo de la alcaldía de {3}." ||| “啊，大名鼎鼎的{0}！我是{1}（{2}），{3}的镇长。”
+"Our festival play is about the {0}. But nobody knows how its {1} works! The actors are improvising. Badly." ||| "La obra de nuestro festival trata del {0}. ¡Pero nadie sabe cómo funciona su {1}! El elenco está improvisando. Mal." ||| “我们节日的戏是关于{0}的。可没人知道它的{1}是怎么回事！演员们在即兴发挥。演得很糟。”
+"Find out the truth and the town will put it on stage. Real science, real theatre!" ||| "Descubre la verdad y el pueblo la llevará al escenario. ¡Ciencia real, teatro real!" ||| “查明真相，镇上就会把它搬上舞台。真正的科学，真正的戏剧！”
+"The play is ready! Act three: {0} designs the perfect test!" ||| "¡La obra está lista! Tercer acto: ¡{0} diseña la prueba perfecta!" ||| “戏排好了！第三幕：{0}设计出完美的测试！”
+The crowd cheers. Someone in a cardboard costume plays the {0}. It is surprisingly accurate. ||| El público aplaude. Alguien con un disfraz de cartón hace de {0}. Es sorprendentemente fiel. ||| 观众欢呼。有人穿着纸板服装扮演{0}。演得出奇地准确。
+Collect a few cases before you propose, and make sure your idea fits EVERY one. ||| Reúne unos cuantos casos antes de proponer, y asegúrate de que tu idea encaje con TODOS. ||| 提出想法之前先收集几个案例，并确保你的想法符合每一个。
+Change one thing at a time, and test where rival ideas disagree. ||| Cambia una cosa a la vez, y prueba donde las ideas rivales no coinciden. ||| 一次只改变一件事，并在对立想法有分歧的地方做测试。
+Test your idea where it could FAIL. Only a risky test is real evidence. ||| Prueba tu idea donde podría FALLAR. Solo una prueba arriesgada es evidencia real. ||| 在你的想法可能失败的地方测试它。只有冒险的测试才是真正的证据。
+One individual can fool you. Watch several, in different encounters. ||| Un solo individuo puede engañarte. Observa varios, en encuentros distintos. ||| 一个个体可能会骗你。在不同的遭遇中观察好几个。
+When a case breaks your idea, that case is a gift: use it to find a better one. ||| Cuando un caso rompe tu idea, ese caso es un regalo: úsalo para encontrar una mejor. ||| 当一个案例打破了你的想法，那个案例就是礼物：用它找到更好的想法。
+When a few cases disagree, ask which idea fits MOST of them, and check DNA. ||| Cuando unos pocos casos no coinciden, pregúntate qué idea encaja con la MAYORÍA, y revisa el ADN. ||| 当少数案例不一致时，问问哪个想法符合大多数案例，并检查 DNA。
+Relatives share DNA. Sequence a species with its cousins and its lineage appears. ||| Los parientes comparten ADN. Secuencia una especie junto con sus primas y aparece su linaje. ||| 亲缘种共享 DNA。把一个物种和它的表亲一起测序，它的谱系就会显现。
+"{0}! I am {1}, {2}." ||| "¡{0}! Soy {1}, {2}." ||| “{0}！我是{1}（{2}）。”
+"I have read your notes on the {0}. A word of advice: {1}" ||| "Leí tus notas sobre el {0}. Un consejo: {1}" ||| “我读了你关于{0}的笔记。给你一个建议：{1}”
+A thick fog rolls into {0}. Somewhere in it, a {1} calls. ||| Una niebla espesa entra en {0}. En algún lugar dentro de ella, llama un {1}. ||| 浓雾涌入{0}。雾中某处，一只{1}在鸣叫。
+Every step could be the wrong one... ||| Cada paso podría ser el equivocado... ||| 每一步都可能走错……
+"Steady! Fog is like ignorance: you walk through it one careful step at a time." ||| "¡Con calma! La niebla es como la ignorancia: se atraviesa paso a paso, con cuidado." ||| “稳住！雾就像无知：你要一步一步小心地穿过它。”
+A swollen river cuts across {0}. The {1} is on the other side. ||| Un río crecido atraviesa {0}. El {1} está del otro lado. ||| 一条涨水的河横穿{0}。{1}在对岸。
+There! Stepping stones. Slippery ones. ||| ¡Ahí! Piedras para cruzar. Resbaladizas. ||| 那儿！踏脚石。很滑的那种。
+You cross, one stone at a time. Your boots are wet. Your notebook is not. Priorities. ||| Cruzas, piedra por piedra. Tus botas están mojadas. Tu cuaderno no. Prioridades. ||| 你一块一块石头地过了河。靴子湿了。笔记本没湿。分清主次。
+Night falls over {0}. A thousand small eyes shine in the dark. ||| Cae la noche sobre {0}. Mil ojitos brillan en la oscuridad. ||| 夜幕降临{0}。上千只小眼睛在黑暗中发亮。
+Which of them belong to a {0}? ||| ¿Cuáles serán de un {0}? ||| 哪些属于{0}？
+You wait until dawn. Patience is also a scientific instrument. ||| Esperas hasta el amanecer. La paciencia también es un instrumento científico. ||| 你一直等到黎明。耐心也是一种科学仪器。
+A stranger in a dark coat blocks the path. "{0}, {1}. Remember the name." ||| Una persona desconocida de abrigo oscuro te cierra el paso. "{0}, {1}. Recuerda el nombre." ||| 一个穿深色大衣的陌生人挡住了路。“{0}（{1}）。记住这个名字。”
+"Too late! I have sent my paper: '{0}'. I watched one {1}. ONE is enough." ||| "¡Demasiado tarde! Ya envié mi artículo: '{0}'. Observé un {1}. UNO basta." ||| “太晚了！我已经投出了论文：‘{0}’。我观察了一只{1}。一只就够了。”
+What do you answer {0}? ||| ¿Qué le respondes a {0}? ||| 你怎么回答{0}？
+"My note says {0}. Your idea fails there." ||| "Mi nota dice {0}. Tu idea falla ahí." ||| “我的笔记写着{0}。你的想法在这里不成立。”
+"...Oh. One counterexample, and my idea is gone." ||| "...Oh. Un contraejemplo, y mi idea se fue." ||| “……哦。一个反例，我的想法就没了。”
+That evening {0} sends a RETRACTION to the journal: "My claim was wrong, and here is the case that shows it." Retracting takes courage. Science corrects itself. ||| Esa tarde, {0} envía una RETRACTACIÓN a la revista: "Mi afirmación era errónea, y este es el caso que lo muestra." Retractarse requiere valor. La ciencia se corrige a sí misma. ||| 那天晚上，{0}给期刊寄去了撤稿声明：“我的说法是错的，这就是证明它的案例。”撤稿需要勇气。科学会自我纠正。
+"Then I must publish mine first! Quick!" ||| "¡Entonces tengo que publicar el mío primero! ¡Rápido!" ||| “那我得先发表我的！快！”
+A race of two rushed papers. The reviewers sigh. Your own notes already held the answer. ||| Una carrera de dos artículos apurados. El comité de revisión suspira. Tus propias notas ya tenían la respuesta. ||| 两篇仓促论文的比赛。审稿人直叹气。你自己的笔记里早就有答案了。
+"Fine. You win." ||| "Está bien. Tú ganas." ||| “好吧。你赢了。”
+Lightning! A gust tears your notebook open and the pages fly into the rain. ||| ¡Un relámpago! Una ráfaga abre tu cuaderno y las páginas vuelan bajo la lluvia. ||| 闪电！一阵狂风掀开你的笔记本，纸页飞进了雨里。
+My notes on the {0}! ||| ¡Mis notas sobre el {0}! ||| 我关于{0}的笔记！
+You catch some pages. Others are smudged beyond reading. ||| Atrapas algunas páginas. Otras quedaron tan corridas que no se leen. ||| 你抓住了一些纸页。其他的已经模糊得无法辨认。
+How do you rebuild your notes? ||| ¿Cómo reconstruyes tus notas? ||| 你怎样重建你的笔记？
+Keep only what is readable; mark the rest "to check again". ||| Quedarte solo con lo legible; marcar el resto "para revisar de nuevo". ||| 只保留能读的；其余的标上“需要重新核查”。
+Fewer notes, but every one of them true. You can always observe again. ||| Menos notas, pero todas verdaderas. Siempre puedes volver a observar. ||| 笔记少了，但每一条都是真的。你随时可以再去观察。
+Fill the gaps from memory. You remember it well enough. ||| Llenar los huecos de memoria. Lo recuerdas bastante bien. ||| 凭记忆补上空缺。你记得够清楚了。
+Memory fills gaps with what we expect to see. A note you did not observe is not data. ||| La memoria llena los huecos con lo que esperamos ver. Una nota que no observaste no es un dato. ||| 记忆会用我们期望看到的东西填补空缺。你没有观察到的笔记不是数据。
+A villager runs up: "The {0} only comes out when the temple bell rings! The bell CALLS them!" ||| Alguien de la aldea llega corriendo: "¡El {0} solo sale cuando suena la campana del templo! ¡La campana los LLAMA!" ||| 一个村民跑过来：“{0}只在寺庙钟响的时候出来！是钟声把它们召来的！”
+"The bell rings at noon... and at noon the ground is warmest. Hmm." ||| "La campana suena a mediodía... y a mediodía el suelo está más caliente. Mmm." ||| “钟在中午响……而中午地面最暖和。嗯。”
+Does the bell call them? ||| ¿La campana los llama? ||| 钟声会召来它们吗？
+Not proven: noon warmth could explain both. Ring it at dawn and see. ||| No está probado: el calor del mediodía podría explicar ambas cosas. Tocarla al amanecer y ver. ||| 未经证实：中午的温暖可以解释两者。黎明时敲钟看看。
+They ring it at dawn. Nothing comes. At noon, without the bell, they come anyway. It was the warmth! ||| La tocan al amanecer. No viene nada. A mediodía, sin campana, vienen igual. ¡Era el calor! ||| 他们在黎明敲了钟。什么都没来。中午没敲钟，它们照样来了。原来是温暖！
+Yes: they come every time it rings. ||| Sí: vienen cada vez que suena. ||| 是的：每次钟响它们都会来。
+"Things that happen together are not always cause and effect. We could have tested it." ||| "Las cosas que pasan juntas no siempre son causa y efecto. Podríamos haberlo probado." ||| “同时发生的事不一定是因果关系。我们本可以检验一下的。”
+Wait... I already cracked the {0}'s {1}! The story got ahead of itself. ||| Espera... ¡ya descifré la {1} del {0}! La historia se adelantó. ||| 等等……我已经破解了{0}的{1}！故事跑到前面去了。
+But there is still a mystery in your notes: the {0}. The journey goes on! ||| Pero todavía queda un misterio en tus notas: el {0}. ¡El viaje continúa! ||| 但你的笔记里还有一个谜：{0}。旅程还在继续！
+Back in town, your field computer flickers: a {0} pattern has been redrawing itself in a corner of the screen the whole way. ||| De vuelta en el pueblo, tu computadora de campo parpadea: un patrón {0} se ha estado redibujando en una esquina de la pantalla todo el camino. ||| 回到镇上，你的野外电脑闪了一下：一路上，屏幕角落里一直有个{0}图案在重绘自己。
+Back in town, a familiar face: one of the {0}s from your farm escaped to welcome you home. ||| De vuelta en el pueblo, una cara conocida: uno de los {0} de tu granja se escapó para darte la bienvenida. ||| 回到镇上，一张熟悉的面孔：你农场里的一只{0}溜出来迎接你回家。
+On the way back, a {0} (you met its kind before) trotted after you the whole way. ||| De regreso, un {0} (ya conocías a su especie) te siguió trotando todo el camino. ||| 回来的路上，一只{0}（你以前见过它的同类）一路小跑跟着你。
+Take the {0} along on your travels? ||| ¿Llevas al {0} contigo en tus viajes? ||| 带{0}一起去旅行吗？
+You name it {0}! Your new FRIEND will follow you and watch the creatures with you. ||| ¡Le pones {0}! Tu nueva AMISTAD te seguirá y observará las criaturas contigo. ||| 你给它起名叫{0}！你的新朋友会跟着你，和你一起观察生物。
+No: back to the farm with you. ||| No: de vuelta a la granja. ||| 不：回农场去吧。
+No: it belongs in the wild. ||| No: su lugar es la naturaleza. ||| 不：它属于野外。
+It looks at you for a long moment, then trots off. Maybe another time. ||| Te mira un largo rato y se aleja trotando. Quizás en otra ocasión. ||| 它看了你很久，然后小跑着走了。也许下次吧。
+THE END. You earn {0} cr and the respect of {1}. ||| FIN. Ganas {0} cr y el respeto de {1}. ||| 完。你获得 {0} 信用点和{1}的尊敬。
+There it is: a {0}, {1}. ||| Ahí está: un {0}, {1}. ||| 就在那儿：一只{0}，{1}。
+"I think: {0}." ||| "Yo creo: {0}." ||| “我认为：{0}。”
+Both ideas fit every note you have. Only one test will tell them apart. ||| Ambas ideas encajan con todas tus notas. Solo una prueba las distinguirá. ||| 两个想法都符合你的所有笔记。只有一个测试能把它们区分开。
+Which test do you run? ||| ¿Qué prueba haces? ||| 你做哪个测试？
+On that test both ideas predict the same. Whatever happens, nothing is settled. The one that splits them: {0}. ||| En esa prueba ambas ideas predicen lo mismo. Pase lo que pase, nada se resuelve. La que las separa: {0}. ||| 在那个测试上，两个想法的预测相同。无论结果如何，都说明不了什么。能区分它们的是：{0}。
+You try {0}: {1}. ||| Pruebas {0}: {1}. ||| 你试了{0}：{1}。
+"{0}" survives, for now. The note is in your journal. ||| "{0}" sobrevive, por ahora. La nota está en tu diario. ||| “{0}”暂时成立。这条笔记已记入你的日志。
+{0}'s last letter said something else: "{1}." ||| La última carta de {0} decía otra cosa: "{1}." ||| {0}的最后一封信说的是别的：“{1}。”
+Or is it: "{0}"? ||| ¿O será: "{0}"? ||| 还是：“{0}”？
+"No, no! {0}." ||| "¡No, no! {0}." ||| “不，不！{0}。”
+The messenger ||| Mensajería ||| 信使
+Messenger ||| Mensajería ||| 信使
+the wild ||| la naturaleza ||| 野外
+the town ||| el pueblo ||| 镇上

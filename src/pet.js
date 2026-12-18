@@ -15,6 +15,7 @@ import { behaviourFor, ruleOf, buildCandidates } from './behaviours.js';
 import { RNG } from './rng.js';
 import { logEvent } from './ecd/model.js';
 import { farmability } from './gen/farming.js';
+import { T as tr } from './i18n.js';
 
 const NAMES = ['Pip', 'Biscuit', 'Noodle', 'Mochi', 'Pebble', 'Sprout', 'Waffle', 'Fig', 'Tofu', 'Bean', 'Comet', 'Pickle'];
 
@@ -389,7 +390,7 @@ export function teachPet(g, ChoiceScene, cheer = () => {}) {
   const a = /^[AEIOU]/i.test(sp.name) ? 'an' : 'a';
   g.say([`${N} points at a picture of ${a} ${sp.name} in your journal. "How does its ${B.label(sp).toLowerCase()} work?"`, `Teach ${n} the rule. If you are not sure, your JOURNAL has your notes.`], () => g.push(new ChoiceScene(g, {
     x: 4, y: 60, w: 168, size: 5, lineH: 11, cancelable: false,
-    options: opts.map((c) => text(c).slice(0, 44)),
+    options: opts.map((c) => tr(text(c)).slice(0, 44)), // translate, then cut
     drawExtra: (ui, i) => {
       ui.box(4, 4, 168, 52);
       ui.text(`TEACH ${n.toUpperCase()}: ${sp.name} ${B.label(sp)}`, 10, 8, { size: 5, color: '#3a6ec8' });

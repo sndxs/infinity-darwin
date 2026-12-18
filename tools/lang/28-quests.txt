@@ -1,0 +1,53 @@
+# Stage 4l: notice-board adventures (gen/quests.js, scenes/quests.js).
+# English ||| Spanish ||| Chinese
+
+a retired professor ||| alguien de la universidad, ya en retiro ||| 一位退休教授
+the town mayor ||| la alcaldía del pueblo ||| 镇长
+a park ranger ||| guardaparques ||| 一位护林员
+a museum curator ||| la curaduría del museo ||| 一位博物馆策展人
+a curious kid ||| una persona joven y curiosa ||| 一个好奇的孩子
+a travelling artist ||| artista ambulante ||| 一位流浪艺术家
+a school teacher ||| docente de escuela ||| 一位学校老师
+a lighthouse keeper ||| guardafaros ||| 一位灯塔看守人
+a herbalist ||| alguien que cura con hierbas ||| 一位草药师
+a cartographer ||| persona cartógrafa ||| 一位制图师
+a local doctor ||| la consulta médica local ||| 一位本地医生
+Census of {0} ||| Censo de {0} ||| {0}普查
+{0}, {1}: "{2} numbers seem to be changing around here. They live in {3}. Can you count individuals for me?" ||| {0}, {1}: "Parece que la cantidad de {2} está cambiando por aquí. Viven en {3}. ¿Puedes contar individuos por mí?" ||| {0}，{1}：“这附近{2}的数量好像在变化。它们住在{3}。你能帮我数数个体吗？”
+Observe {0} different {1} individuals. ||| Observa {0} individuos distintos de {1}. ||| 观察 {0} 个不同的{1}个体。
+Observe {0} different {1} individuals. Look in {2}. ||| Observa {0} individuos distintos de {1}. Busca en {2}. ||| 观察 {0} 个不同的{1}个体。去{2}找。
+Outbreak: {0} ||| Brote: {0} ||| 疫情：{0}
+{0}, {1}: "Animals around here are falling ill. {2} is going around: {3}. Can you help?" ||| {0}, {1}: "Los animales de por aquí se están enfermando. Anda circulando {2}: {3}. ¿Puedes ayudar?" ||| {0}，{1}：“这附近的动物在生病。{2}正在流行：{3}。你能帮忙吗？”
+Cure {0} sick animals (EXAMINE, then TREAT, in encounters). ||| Cura {0} animales enfermos (EXAMINAR, luego TRATAR, en encuentros). ||| 治好 {0} 只生病的动物（在遭遇中先检查，再治疗）。
+Gene bank ||| Banco genético ||| 基因库
+{0}, {1}: "We are building a gene bank of local life. Please sequence the DNA of new species for us." ||| {0}, {1}: "Estamos armando un banco genético de la vida local. Por favor, secuencia el ADN de especies nuevas para nosotros." ||| {0}，{1}：“我们正在建立本地生物基因库。请帮我们给新物种的 DNA 测序。”
+Sequence the DNA of {0} species you had not sequenced before (at a Field Station). ||| Secuencia el ADN de {0} especies que no habías secuenciado antes (en una Estación de Campo). ||| 给 {0} 个你以前没测过的物种做 DNA 测序（在考察站）。
+Co-author: {0} ||| Coautoría: {0} ||| 合著：{0}
+Dr. {0}: "I have been watching what people here call the {1} for years, but nobody has described it for science. You know it as {2}. Shall we write a paper together on its {3}?" ||| Dr. {0}: "Hace años que observo lo que aquí llaman {1}, pero nadie lo ha descrito para la ciencia. Tú lo conoces como {2}. ¿Escribimos juntos un artículo sobre su {3}?" ||| {0}博士：“我观察这里人们叫作{1}的生物好多年了，但还没有人为科学描述过它。你知道它叫{2}。我们一起写一篇关于它的{3}的论文吧？”
+Publish a paper on the {0} of {1} (peer review at a Field Station). ||| Publica un artículo sobre {0} del {1} (revisión por pares en una Estación de Campo). ||| 发表一篇关于{1}的{0}的论文（在考察站同行评审）。
+Replicate {0} ||| Replicar {0} ||| 重复验证{0}
+{0}, {1}: "I read {2} in {3} (vol {4}) and I am not convinced. Can you check it?" ||| {0}, {1}: "Leí {2} en {3} (vol. {4}) y no me convence. ¿Puedes revisarlo?" ||| {0}，{1}：“我在《{3}》（第 {4} 卷）读了{2}，我不太信服。你能核实一下吗？”
+Test the claim of {0} (vol {1}): refute it with your data, or replicate it with a published paper. ||| Pon a prueba la afirmación de {0} (vol. {1}): refútala con tus datos, o replícala con un artículo publicado. ||| 检验{0}（第 {1} 卷）的说法：用你的数据推翻它，或用发表的论文重复验证它。
+Botanical survey ||| Relevamiento botánico ||| 植物调查
+{0}, {1}: "Rare plants grow in the wild around here, like {2}. Could you study a few for my field guide? Leave them growing: I only need your notes." ||| {0}, {1}: "Por aquí crecen plantas raras en estado silvestre, como {2}. ¿Podrías estudiar algunas para mi guía de campo? Déjalas crecer: solo necesito tus notas." ||| {0}，{1}：“这附近野外长着稀有植物，比如{2}。你能为我的野外指南研究几种吗？让它们继续生长：我只需要你的笔记。”
+Study {0} different rare plants (any species). ||| Estudia {0} plantas raras distintas (de cualquier especie). ||| 研究 {0} 种不同的稀有植物（任何物种）。
+Expedition to {0} ||| Expedición a {0} ||| {0}探险
+{0}, {1}: "My cousin in {2} ({3}) saw strange creatures there. Will you go and see? Species farther out belong to later splits of the tree of life (SPLIT {4} there; here SPLIT {5})." ||| {0}, {1}: "Mi prima de {2} ({3}) vio criaturas extrañas allí. ¿Irás a ver? Las especies más lejanas pertenecen a divisiones posteriores del árbol de la vida (allí DIVISIÓN {4}; aquí DIVISIÓN {5})." ||| {0}，{1}：“我在{2}（{3}）的表亲在那里看到了奇怪的生物。你愿意去看看吗？越远的物种属于生命之树越晚的分支（那里是分支 {4}；这里是分支 {5}）。”
+Travel to {0}. ||| Viaja a {0}. ||| 前往{0}。
+Sequence the DNA of {0} new species (at a Field Station). ||| Secuencia el ADN de {0} especies nuevas (en una Estación de Campo). ||| 给 {0} 个新物种做 DNA 测序（在考察站）。
+Publish a paper on {0} ({1}). ||| Publica un artículo sobre {0} ({1}). ||| 发表一篇关于{0}（{1}）的论文。
+Refute or replicate the paper in vol {0}. ||| Refuta o replica el artículo del vol. {0}. ||| 推翻或重复验证第 {0} 卷的论文。
+Study {0} different rare plants. ||| Estudia {0} plantas raras distintas. ||| 研究 {0} 种不同的稀有植物。
+Cure {0} sick animals (EXAMINE, then TREAT). ||| Cura {0} animales enfermos (EXAMINAR, luego TRATAR). ||| 治好 {0} 只生病的动物（先检查，再治疗）。
+Accepted: {0} ||| Aceptada: {0} ||| 已接受：{0}
+journal vol {0} ||| revista vol. {0} ||| 期刊第 {0} 卷
+ADVENTURE COMPLETE: {0}! {1} thanks you. Reward: {2}. ||| ¡AVENTURA COMPLETADA: {0}! {1} te lo agradece. Recompensa: {2}. ||| 冒险完成：{0}！{1}向你致谢。奖励：{2}。
+Completed: {0} ||| Completada: {0} ||| 已完成：{0}
+nearby ||| cerca ||| 附近
+{0} DNA SWABS ||| {0} HISOPOS DE ADN ||| {0} 个 DNA 拭子
+{0} BAIT ||| {0} CEBO ||| {0} 份诱饵
+{0} LENS ||| {0} LUPA ||| {0} 个放大镜
+{0} TRAIN PASS ||| {0} PASE DE TREN ||| {0} 张火车通票
+{0} PANACEA ||| {0} PANACEA ||| {0} 剂万灵药
+{0} SWAB ||| {0} HISOPO(S) DE ADN ||| {0} 个 DNA 拭子
+{0} PASS ||| {0} PASE(S) DE TREN ||| {0} 张火车通票

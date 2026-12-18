@@ -36,7 +36,9 @@ function compile(dict) {
     if (/\{\d\}/.test(k)) {
       const order = [...k.matchAll(/\{(\d)\}/g)].map((m) => +m[1]);
       const re = new RegExp(`^${esc(k).replace(/\{\d\}/g, '([\\s\\S]+?)')}$`);
-      pats.push({ re, order, v, fixed: k.replace(/\{\d\}/g, '').length, multi: k.split(SENT).length > 1 });
+      const lit = k.replace(/\{\d\}/g, '');
+      // loose: almost no fixed words ("{0} of {1}"), so it could match any English sentence
+      pats.push({ re, order, v, fixed: lit.length, multi: k.split(SENT).length > 1, wrap: /^[^{]{3,}: \{\d\}[^{]*$/.test(k), loose: (lit.match(/[A-Za-z]/g) || []).length < 6 });
     } else exact.set(k, v);
   }
   pats.sort((a, b) => b.fixed - a.fixed); // the most specific pattern first
@@ -63,20 +65,24 @@ function lookup(d, s, depth) {
   // (a loose key like "{0} and {1}" must not swallow a whole paragraph)
   const multi = depth === 0 && s.split(SENT).length > 1;
   for (const p of d.pats) {
-    if (multi && !p.multi) continue;
+    // ...except a label around one whole part ("STILL OPEN: {0}"), whose part may hold sentences
+    if (multi && !p.multi && !p.wrap) continue;
     const m = p.re.exec(s);
     if (!m) continue;
     const parts = [];
     p.order.forEach((n, k) => { parts[n] = depth < 2 ? piece(d, m[k + 1], depth + 1) : m[k + 1]; });
+    // a loose key only counts when what it wraps is a name or number, or was itself
+    // translated: otherwise "Mix essences and see" would become "Mix essences y see"
+    if (p.loose && p.order.some((n, k) => (/ [a-z]{2,}\b/.test(m[k + 1]) && parts[n] === m[k + 1]) || /, |; /.test(m[k + 1]))) continue; // nor a whole list
     return p.v.replace(/\{(\d)\}/g, (_, n) => parts[+n] ?? '');
   }
   // a message of several sentences: each sentence on its own, so the
   // dictionary only needs sentences (Chinese joins them without spaces)
-  if (depth === 0) {
+  if (depth <= 1) {
     const ss = s.split(SENT);
     if (ss.length > 1) {
       const zh = d === DICTS.zh;
-      const out = ss.map((x) => lookup(d, x, 0));
+      const out = ss.map((x) => lookup(d, x, depth));
       if (out.some((x, i) => x !== ss[i])) return out.reduce((a, x) => (a && !(zh && CJK.test(x) && CJK.test(a)) ? `${a} ${x}` : a + x), '');
     }
   }

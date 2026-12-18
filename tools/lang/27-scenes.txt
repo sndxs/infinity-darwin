@@ -1,0 +1,54 @@
+# Stage 4k: map, family tree, diving, title screen, hints.
+# English ||| Spanish ||| Chinese
+
+HINT: compare these two. "{0}" ||| PISTA: compara estas dos. "{0}" ||| 提示：比较这两个。“{0}”
+and "{0}". Think of a case where one says one thing and the other says another. (START again for more help.) ||| y "{0}". Piensa en un caso en que una diga una cosa y la otra, otra. (START otra vez para más ayuda.) ||| 和“{0}”。想一个两者说法不同的情况。（再按 START 获得更多帮助。）
+NEW WORLD! ||| ¡MUNDO NUEVO! ||| 新世界！
+READ ALOUD ||| LEER EN VOZ ALTA ||| 朗读
+e.g. 7B-BIOLOGY ||| p. ej. 7B-BIOLOGIA ||| 例如 7B-BIOLOGY
+No town in view. ||| No hay ningún pueblo a la vista. ||| 视野内没有镇子。
+You are in {0}. ||| Estás en {0}. ||| 你在{0}。
+Nearest town: {0}, about {1} steps {2}. ||| Pueblo más cercano: {0}, a unos {1} pasos al {2}. ||| 最近的镇子：{0}，往{2}约 {1} 步。
+Map, zoom {0}. {1} ||| Mapa, zoom {0}. {1} ||| 地图，缩放 {0}。{1}
+PIN: {0} ||| MARCA: {0} ||| 标记：{0}
+NEST ||| NIDO ||| 巢穴
+CAMP ||| CAMPAMENTO ||| 营地
+RARE ONE ||| RAREZA ||| 稀有
+COME BACK ||| VOLVER AQUÍ ||| 回来
+REMOVE {0} ({1} away) ||| QUITAR {0} (a {1}) ||| 移除{0}（距离 {1}）
+WORLD {0} ||| MUNDO {0} ||| 世界 {0}
+POS {0},{1}  A:zoom  START:pins  B:close ||| POS {0},{1}  A:zoom  START:marcas  B:cerrar ||| 位置 {0},{1}  A：缩放  START：标记  B：关闭
+{0} family, split {1}: {2}. ||| Familia {0}, división {1}: {2}. ||| {0}家族，分支 {1}：{2}。
+{0}, DNA sequenced ||| {0}, ADN secuenciado ||| {0}，DNA 已测序
+not found yet ||| aún no encontrada ||| 尚未发现
+{0} families · {1} species · {2} DNA links ||| {0} familias · {1} especies · {2} vínculos de ADN ||| {0} 个家族 · {1} 个物种 · {2} 个 DNA 连接
+Your tree is empty. Every species you meet becomes a leaf; sequence relatives at a field station to join the branches. ||| Tu árbol está vacío. Cada especie que conoces se vuelve una hoja; secuencia parientes en una estación de campo para unir las ramas. ||| 你的家族树是空的。你遇到的每个物种都会变成一片叶子；在考察站给亲缘种测序，就能把枝条连起来。
+Split {0} of this {1}family: not found yet ||| División {0} de esta familia {1}: aún no encontrada ||| 这个{1}家族的分支 {0}：尚未发现
+Look about {0} tiles from the first town. ||| Busca a unas {0} casillas del primer pueblo. ||| 在离第一个镇子约 {0} 格的地方找找。
+split {0} · {1} ||| división {0} · {1} ||| 分支 {0} · {1}
+split {0} · {1} plant ||| división {0} · {1} planta ||| 分支 {0} · {1} 植物
+1 rule ||| 1 regla ||| 1 条规则
+{0} rules ||| {0} reglas ||| {0} 条规则
+described ||| descrita ||| 已描述
+seen ||| vista ||| 见过
+DNA n={0} ||| ADN n={0} ||| DNA n={0}
+no DNA ||| sin ADN ||| 无 DNA
+variant found (~{0}%) ||| variante encontrada (~{0}%) ||| 发现变异（约 {0}%）
+variants likely ||| probables variantes ||| 可能有变异
+DNA-confirmed link to its relatives. Longer runs of sequenced relatives make bigger papers. ||| Vínculo con sus parientes confirmado por ADN. Cadenas más largas de parientes secuenciados dan artículos más grandes. ||| 经 DNA 确认与亲缘种的连接。测序的亲缘种链越长，论文就越大。
+Sequence its older or newer relative to join the branches. ||| Secuencia su pariente más antiguo o más nuevo para unir las ramas. ||| 给它较老或较新的亲缘种测序，把枝条连起来。
+Swab individuals (SAMPLE) and bring the DNA to a field station. ||| Toma muestras de individuos (MUESTRA) y lleva el ADN a una estación de campo. ||| 给个体取样（取样），把 DNA 带到考察站。
+o seen  ● described  ◉ DNA  ━ DNA link  ■ plant  B: back ||| o vista  ● descrita  ◉ ADN  ━ vínculo ADN  ■ planta  B: volver ||| o 见过  ● 已描述  ◉ DNA  ━ DNA 连接  ■ 植物  B：返回
+First snorkel dive ||| Primera inmersión con snorkel ||| 第一次浮潜
+You take a deep breath and dive... ||| Respiras hondo y te sumerges... ||| 你深吸一口气，潜了下去……
+Under the sea there is a whole new world: kelp forests, coral and old shipwrecks. ||| Bajo el mar hay todo un mundo nuevo: bosques de algas, corales y viejos naufragios. ||| 海底是一个全新的世界：海藻林、珊瑚和古老的沉船。
+Species of the REEFS live in the kelp. Watch your AIR: when it runs out, you surface. ||| Las especies de los ARRECIFES viven entre las algas. Vigila tu AIRE: cuando se acaba, subes a la superficie. ||| 珊瑚礁的物种住在海藻里。注意你的空气：用完了你就会浮上水面。
+Out of breath! You kick back up to the surface. ||| ¡Sin aire! Pataleas de vuelta a la superficie. ||| 没气了！你蹬着水回到水面。
+Far below, a light blinks on in the dark... ||| Muy abajo, una luz parpadea en la oscuridad... ||| 在很深的下方，一点光在黑暗中闪烁……
+You note its position and leave the old hull as it is: the harbour museum will want to know. ||| Anotas su posición y dejas el viejo casco como está: el museo del puerto querrá saberlo. ||| 你记下它的位置，让旧船体保持原样：港口博物馆会想知道的。
+A brass compass lies in the sand. You sketch it and leave it there: a wreck is a site, not a shop. ||| Una brújula de latón yace en la arena. La dibujas y la dejas ahí: un naufragio es un sitio, no una tienda. ||| 沙子里躺着一个黄铜指南针。你把它画下来，然后留在原处：沉船是遗址，不是商店。
+Its bell is green with age. You leave it for the fish and the archaeologists. ||| Su campana está verde por los años. La dejas para los peces y la arqueología. ||| 它的钟因年代久远而发绿。你把它留给鱼和考古学家。
+A SHIPWRECK! Beside it, sealed crates from a lost supply boat: 2 {0}. The harbour pays you {1} cr for reporting the wreck. ||| ¡UN NAUFRAGIO! A su lado, cajas selladas de un barco de suministros perdido: 2 {0}. El puerto te paga {1} cr por informar del naufragio. ||| 沉船！旁边有一艘失踪补给船的密封箱子：2 个{0}。港口付给你 {1} cr 作为报告沉船的酬劳。
+AIR ||| AIRE ||| 空气
+under the sea of {0} ||| bajo el mar de {0} ||| {0}的海底
+A: look closer  B: surface ||| A: mirar de cerca  B: subir ||| A：靠近看  B：上浮

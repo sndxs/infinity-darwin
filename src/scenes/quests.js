@@ -4,11 +4,13 @@ import { ChoiceScene } from './dialog.js';
 import { boardQuests, acceptQuest, questState, taskText, abandonQuest, MAX_ACTIVE } from '../gen/quests.js';
 import { audio } from '../audio.js';
 import { INK, MUTED } from '../ui.js';
+import { T as tr } from '../i18n.js';
 
+const REWARD = { swab: 'DNA SWABS', bait: 'BAIT', lens: 'LENS', pass: 'TRAIN PASS', panacea: 'PANACEA' };
 const rewardText = (r) => Object.entries(r).map(([k, v]) => (k === 'money' ? `${v} cr`
   : k === 'journal' ? 'a journal issue'
-  : k === 'items' ? Object.entries(v).map(([id, n]) => `${n} ${id}`).join(', ')
-  : `${v} ${k}`)).join(', ');
+  : k === 'items' ? Object.entries(v).map(([id, n]) => `${n} ${REWARD[id] || id.toUpperCase()}`).join(', ')
+  : `${v} ${REWARD[k] || k.toUpperCase()}`)).join(', ');
 
 export function openBoard(game, town) {
   const st = game.state;
@@ -26,7 +28,7 @@ export function openBoard(game, town) {
       ui.wrap(q.text, 160, 5).slice(0, 6).forEach((l) => { ui.text(l, 8, y, { size: 5 }); y += 7; });
       y += 2;
       ui.wrap(`TASK: ${q.task(q.goal)}`, 160, 5).slice(0, 2).forEach((l) => { ui.text(l, 8, y, { size: 5, color: '#3a6ec8' }); y += 7; });
-      ui.text(`REWARD: ${rewardText(q.reward)}`.slice(0, 44), 8, Math.min(y + 1, 136), { size: 5, color: '#2a7d43' });
+      ui.text(tr(`REWARD: ${rewardText(q.reward)}`).slice(0, 44), 8, Math.min(y + 1, 136), { size: 5, color: '#2a7d43' });
     },
     onSelect: (i) => {
       const q = list[i];
@@ -71,7 +73,7 @@ export class QuestLogScene {
     Q.active.forEach((q, i) => {
       if (i === this.cursor) ui.cursor(3, y);
       ui.text(q.title.slice(0, 32), 10, y, { size: 6, color: INK });
-      ui.text(`from ${withPronoun(q.giver.name)}, ${q.town}`.slice(0, 48), 10, y + 8, { size: 4, color: MUTED });
+      ui.text(tr(`from ${withPronoun(q.giver.name)}, ${q.town}`).slice(0, 48), 10, y + 8, { size: 4, color: MUTED });
       ui.wrap(taskText(q), 156, 5).slice(0, 2).forEach((l, k) => ui.text(l, 10, y + 15 + k * 7, { size: 5, color: '#3a6ec8' }));
       ui.text(`${Math.min(q.progress, q.goal)}/${q.goal}`, 170, y, { size: 6, align: 'right', color: '#2a7d43' });
       y += 38;

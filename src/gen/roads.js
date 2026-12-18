@@ -13,7 +13,7 @@ function get(c, x, y) {
 }
 function set(c, x, y, t) { c.tiles[(y - c.y0) * CHUNK + (x - c.x0)] = t; }
 
-const CLEAR = { [T.TREE]: T.GRASS, [T.ROCK]: T.DIRT, [T.PINE]: T.SNOW, [T.PALM]: T.GRASS, [T.BASALT]: T.ASH, [T.CACTUS]: T.SAND };
+const CLEAR = { [T.TREE]: T.GRASS, [T.ROCK]: T.DIRT, [T.PINE]: T.SNOW, [T.PINE_G]: T.GRASS, [T.PALM]: T.GRASS, [T.BASALT]: T.ASH, [T.CACTUS]: T.SAND };
 
 function paint(c, x, y, seed) {
   if (isOcean(seed, x, y)) return; // roads end at the sea

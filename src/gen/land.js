@@ -33,7 +33,7 @@ export const TOWN_LOOK = {
   meadow: GREEN, forest: GREEN, shore: GREEN,
   jungle: { ground: T.GRASS, tree: T.PALM, flower: T.FLOWER, ring: T.PALM },
   swamp: { ground: T.GRASS, tree: T.TREE, flower: T.MUD, ring: T.TREE },
-  highland: { ground: T.GRASS, tree: T.PINE, flower: T.FLOWER, ring: T.ROCK },
+  highland: { ground: T.GRASS, tree: T.PINE_G, flower: T.FLOWER, ring: T.ROCK },
   tundra: { ground: T.SNOW, tree: T.PINE, flower: T.SNOW, ring: T.PINE },
   desert: { ground: T.SAND, tree: T.CACTUS, flower: T.DIRT, ring: T.CACTUS },
   savanna: { ground: T.DIRT, tree: T.PALM, flower: T.SAND, ring: T.PALM },

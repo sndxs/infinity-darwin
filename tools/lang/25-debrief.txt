@@ -1,0 +1,23 @@
+# Stage 4i: the end of a field day (debrief.js).
+# English ||| Spanish ||| Chinese
+
+met {0} creatures ({1} new to your journal) ||| encontraste {0} criaturas ({1} nuevas en tu diario) ||| 遇到了 {0} 只生物（{1} 只是日志里新的）
+met {0} creatures (1 new to your journal) ||| encontraste {0} criaturas (1 nueva en tu diario) ||| 遇到了 {0} 只生物（1 只是日志里新的）
+met 1 creature (1 new to your journal) ||| encontraste 1 criatura (nueva en tu diario) ||| 遇到了 1 只生物（是日志里新的）
+met 1 creature ||| encontraste 1 criatura ||| 遇到了 1 只生物
+took 1 note ||| tomaste 1 nota ||| 记了 1 条记录
+settled 1 rule ||| resolviste 1 regla ||| 确定了 1 条规律
+{0} and took {1} notes ||| {0} y tomaste {1} notas ||| {0}，还记了 {1} 条记录
+Which test today told you the MOST? Why that one, and not the others? ||| ¿Qué prueba de hoy te dijo MÁS? ¿Por qué esa y no las otras? ||| 今天哪个测试告诉你的最多？为什么是它，而不是别的？
+Was one of your ideas wrong today? What did being wrong teach you? ||| ¿Alguna de tus ideas resultó errónea hoy? ¿Qué te enseñó equivocarte? ||| 今天你有哪个想法错了吗？犯错教会了你什么？
+Where near your real home could you watch something like what you studied today? ||| ¿Dónde, cerca de tu casa real, podrías observar algo parecido a lo que estudiaste hoy? ||| 在你真实的家附近，哪里能观察到和你今天研究的类似的东西？
+If you could start today again, what would you test first, and why? ||| Si pudieras empezar el día de nuevo, ¿qué probarías primero, y por qué? ||| 如果今天能重来，你会先测试什么？为什么？
+What surprised you today? What did you expect instead? ||| ¿Qué te sorprendió hoy? ¿Qué esperabas en cambio? ||| 今天什么让你惊讶？你原本预期的是什么？
+Which of today's notes would you show a friend, to convince them of your idea? ||| ¿Cuál de las notas de hoy le mostrarías a una amistad para convencerla de tu idea? ||| 你会把今天的哪条笔记给朋友看，来说服他们相信你的想法？
+Did you change only ONE thing at a time today? When was that hard? ||| ¿Cambiaste solo UNA cosa a la vez hoy? ¿Cuándo fue difícil? ||| 今天你每次只改变一件事吗？什么时候很难做到？
+You have seen the {0}, but what does it do? Nobody has studied it yet. ||| Viste el {0}, pero ¿qué hace? Nadie lo ha estudiado todavía. ||| 你见过{0}，但它会做什么呢？还没有人研究过它。
+The {0}'s {1}: your idea holds up so far. Will other researchers agree? (peer review at a field station) ||| {0}, su {1}: tu idea se sostiene por ahora. ¿Estarán de acuerdo otras personas que investigan? (revisión por pares en una estación de campo) ||| {0}的{1}：你的想法目前站得住。其他研究者会同意吗？（到考察站进行同行评审）
+The {0}'s {1}: you have an idea. What test could prove it WRONG? ||| {0}, su {1}: tienes una idea. ¿Qué prueba podría demostrar que está MAL? ||| {0}的{1}：你有了一个想法。什么测试能证明它是错的？
+The {0}'s {1}: 1 note, no idea yet. What do the cases where it happens have in common? ||| {0}, su {1}: 1 nota, ninguna idea todavía. ¿Qué tienen en común los casos en que pasa? ||| {0}的{1}：1 条记录，还没有想法。发生这种情况的案例有什么共同点？
+The {0}'s {1}: {2} notes, no idea yet. What do the cases where it happens have in common? ||| {0}, su {1}: {2} notas, ninguna idea todavía. ¿Qué tienen en común los casos en que pasa? ||| {0}的{1}：{2} 条记录，还没有想法。发生这种情况的案例有什么共同点？
+What rules the {0}'s {1}? ||| ¿Qué regla sigue {1} del {0}? ||| 什么规律支配着{0}的{1}？

@@ -80,4 +80,22 @@ export function terrainPass(chunk, world) {
       chunk.tiles[ly * CHUNK + lx] = terrainAt(world.seed, chunk.x0 + lx, chunk.y0 + ly);
     }
   }
+  // A pine at the edge of the snow, with mostly snowless ground around it,
+  // stands on grass instead (PINE is drawn on snow).
+  const at = (lx, ly) => (lx >= 0 && ly >= 0 && lx < CHUNK && ly < CHUNK
+    ? chunk.tiles[ly * CHUNK + lx] : terrainAt(world.seed, chunk.x0 + lx, chunk.y0 + ly));
+  for (let ly = 0; ly < CHUNK; ly++) {
+    for (let lx = 0; lx < CHUNK; lx++) {
+      if (chunk.tiles[ly * CHUNK + lx] !== T.PINE) continue;
+      let snowy = 0, open = 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const n = at(lx + dx, ly + dy);
+        if (n === T.PINE || n === T.PINE_G) continue;
+        open++;
+        if (SNOWY.has(n)) snowy++;
+      }
+      if (open && snowy * 2 < open) chunk.tiles[ly * CHUNK + lx] = T.PINE_G;
+    }
+  }
 }
+const SNOWY = new Set([T.SNOW, T.SNOWBUSH, T.ICE]);

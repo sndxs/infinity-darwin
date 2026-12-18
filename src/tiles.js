@@ -20,13 +20,15 @@ export const T = {
   ROOF_HOSP: 75, HOSP_CROSS: 76, ROOF_MUSEUM: 77, GLASS: 78, ROOF_SHELTER: 79, ROOF_BOAT: 80, DISPLAY: 81, ROCKCASE: 82,
   // v4: the railway (its own lines, apart from the roads) and the station platform
   RAIL: 83, RAILBRIDGE: 84, CROSSING: 85, TRACK: 86, PLATFORM: 87,
+  // a pine standing on grass (highland towns, the edge of the snow): PINE is drawn on snow
+  PINE_G: 88,
 };
-export const TILE_COUNT = 88;
+export const TILE_COUNT = 89;
 
 const SOLID = new Set([T.TREE, T.WATER, T.ROCK, T.ROOF, T.ROOF_LAB, T.WALL, T.DOOR, T.WINDOW, T.SIGN,
   T.IWALL, T.IWINDOW, T.SHELF, T.BED, T.TABLE, T.PLANT, T.STOVE, T.COUNTER, T.SEQUENCER, T.TANK,
   T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER, T.CACTUS, T.ROOF_BIO, T.WORKBENCH,
-  T.PINE, T.PALM, T.BASALT, T.CORAL, T.REEFROCK,
+  T.PINE, T.PINE_G, T.PALM, T.BASALT, T.CORAL, T.REEFROCK,
   T.HEARTH_L, T.HEARTH_R, T.ARMCHAIR, T.LAMP, T.CHALK, T.LIBWALL, T.DESK,
   T.ROOF_HOSP, T.HOSP_CROSS, T.ROOF_MUSEUM, T.GLASS, T.ROOF_SHELTER, T.ROOF_BOAT, T.DISPLAY, T.ROCKCASE, T.TRACK]);
 export const isSolid = (t) => SOLID.has(t);
@@ -67,13 +69,24 @@ export const MAP_COLORS = {
   [T.SAND]: '#ecdca4', [T.PATH]: '#e8d6a4', [T.ROCK]: '#7d756c', [T.DIRT]: '#c2a477',
   [T.FLOWER]: '#a8dc80', [T.BRIDGE]: '#b9824e', [T.ROOF]: '#5874c4', [T.ROOF_LAB]: '#2fa39a',
   [T.WALL]: '#f2ead8', [T.DOOR]: '#8a5a34', [T.WINDOW]: '#9fd0f0', [T.SIGN]: '#b9824e', [T.ROOF_TEST]: '#8a5cc8', [T.FLORA]: '#d860c0', [T.TOWER]: '#5a7a9a', [T.FERN]: '#2f7a3c', [T.SCRUB]: '#c8a85a', [T.CACTUS]: '#3f8a4a', [T.ROOF_BIO]: '#b04a4a', [T.WORKBENCH]: '#8a5a34', [T.BOARD_Q]: '#9a6a3a', [T.ROOF_SHOP]: '#e07a30', [T.ROOF_TRAIN]: '#6a6a74',
-  [T.SNOW]: '#eef4f8', [T.PINE]: '#2f5a4a', [T.SNOWBUSH]: '#b8ccd4', [T.ICE]: '#bfe0f0', [T.MUD]: '#7a6a48', [T.REEDS]: '#8a9a48',
+  [T.SNOW]: '#eef4f8', [T.PINE]: '#2f5a4a', [T.PINE_G]: '#2f5a4a', [T.SNOWBUSH]: '#b8ccd4', [T.ICE]: '#bfe0f0', [T.MUD]: '#7a6a48', [T.REEDS]: '#8a9a48',
   [T.PALM]: '#1f7a3a', [T.JUNGLE]: '#2a8a40', [T.ASH]: '#5a5458', [T.BASALT]: '#2e2a2e', [T.DRYGRASS]: '#d8c070',
   [T.SEAFLOOR]: '#d8c890', [T.KELP]: '#3a8a5a', [T.CORAL]: '#e8708a', [T.REEFROCK]: '#6a7a8a', [T.DOCK]: '#a8784a',
   [T.ROOF_HOSP]: '#f4f4ee', [T.HOSP_CROSS]: '#e04040', [T.ROOF_MUSEUM]: '#c8bca8', [T.GLASS]: '#a8e0d0', [T.ROOF_SHELTER]: '#c8a040', [T.ROOF_BOAT]: '#9a7a5a', [T.DISPLAY]: '#9fd0f0', [T.ROCKCASE]: '#a59c92',
   [T.RAIL]: '#5a4a44', [T.RAILBRIDGE]: '#5a4a44', [T.CROSSING]: '#5a4a44', [T.TRACK]: '#5a4a44', [T.PLATFORM]: '#b8b4aa',
 };
 
+// A snowy pine; ground() paints what it stands on (snow, or grass for PINE_G).
+const pine = (x, y, ground) => {
+  const w = Math.max(0, (y - 1) * 0.55);
+  if (y <= 12 && Math.abs(x - 7.5) <= w && y >= 1) {
+    if (Math.abs(x - 7.5) > w - 1) return C.ink;
+    if (y % 4 === 0 && x % 3 !== 1) return '#f4f8fc';
+    return x < 7 ? '#3a6e5a' : '#244a3e';
+  }
+  if (y >= 13 && x >= 6 && x <= 9) return x === 6 || x === 9 || y === 15 ? C.ink : C.trunk;
+  return ground();
+};
 const grass = (x, y) => { const h = rand01(11, x, y); return h < 0.06 ? C.grassD : h < 0.11 ? C.grassL : C.grass; };
 const dirt = (x, y) => (rand01(15, x, y) < 0.09 ? C.dirtD : C.dirt);
 
@@ -183,16 +196,8 @@ const DRAW = {
   },
   // ---- v3 Oceana biomes
   [T.SNOW]: (x, y) => { const h = rand01(81, x, y); return h < 0.05 ? '#c8d8e4' : h < 0.09 ? '#ffffff' : '#eef4f8'; },
-  [T.PINE]: (x, y) => {
-    const w = Math.max(0, (y - 1) * 0.55);
-    if (y <= 12 && Math.abs(x - 7.5) <= w && y >= 1) {
-      if (Math.abs(x - 7.5) > w - 1) return C.ink;
-      if (y % 4 === 0 && x % 3 !== 1) return '#f4f8fc';
-      return x < 7 ? '#3a6e5a' : '#244a3e';
-    }
-    if (y >= 13 && x >= 6 && x <= 9) return x === 6 || x === 9 || y === 15 ? C.ink : C.trunk;
-    return rand01(81, x, y) < 0.06 ? '#c8d8e4' : '#eef4f8';
-  },
+  [T.PINE]: (x, y) => pine(x, y, () => (rand01(81, x, y) < 0.06 ? '#c8d8e4' : '#eef4f8')),
+  [T.PINE_G]: (x, y) => pine(x, y, () => grass(x, y)),
   [T.SNOWBUSH]: (x, y) => {
     const ch = TUFT[y % 8][(x + Math.floor(y / 8) * 4) % 8];
     if (ch === 'd') return '#5a7a84';

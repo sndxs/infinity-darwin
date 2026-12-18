@@ -1,0 +1,31 @@
+# Stage 4h: habitats by name, pronoun tags after names, the mentor's greeting.
+# English ||| Spanish ||| Chinese
+
+forest undergrowth ||| el sotobosque ||| 林下灌丛
+desert scrub ||| el matorral del desierto ||| 荒漠灌丛
+open water ||| el agua abierta ||| 开阔水域
+snowy brush ||| el matorral nevado ||| 雪地灌丛
+swamp reeds ||| los juncos del pantano ||| 沼泽芦苇
+jungle undergrowth ||| la maleza de la selva ||| 丛林下层
+kelp and reefs ||| los bosques de algas y arrecifes ||| 海藻林与珊瑚礁
+the tall grass ||| la hierba alta ||| 高草丛
+the forest undergrowth ||| el sotobosque ||| 林下灌丛
+the desert scrub ||| el matorral del desierto ||| 荒漠灌丛
+the open water ||| el agua abierta ||| 开阔水域
+the snowy brush ||| el matorral nevado ||| 雪地灌丛
+the swamp reeds ||| los juncos del pantano ||| 沼泽芦苇
+the jungle undergrowth ||| la maleza de la selva ||| 丛林下层
+the kelp and reefs ||| los bosques de algas y arrecifes ||| 海藻林与珊瑚礁
+dry scrub in the deserts ||| el matorral seco de los desiertos ||| 沙漠里的干旱灌丛
+lakes and seas (swim!) ||| lagos y mares (¡nada!) ||| 湖泊和海洋（游泳！）
+the snowy brush of the tundra ||| el matorral nevado de la tundra ||| 苔原上的雪地灌丛
+the reeds of the swamps ||| los juncos de los pantanos ||| 沼泽里的芦苇
+the undergrowth of hot jungles ||| la maleza de las selvas cálidas ||| 炎热丛林的下层
+the kelp forests under the sea (snorkel!) ||| los bosques de algas bajo el mar (¡bucea!) ||| 海底的海藻林（浮潜！）
+{0} (she/her) ||| {0} (ella) ||| {0}（她）
+{0} (he/him) ||| {0} (él) ||| {0}（他）
+{0} (they/them) ||| {0} (elle) ||| {0}（TA）
+"{0}! I am {1}, {2}." {3} ||| "¡{0}! Soy {1}, {2}." {3} ||| “{0}！我是{1}（{2}）。”{3}
+"Did you know? Have you noticed? Isn't it marvellous?" She talks in questions when she is excited. ||| "¿Sabías? ¿Te fijaste? ¿No es maravilloso?" Cuando se emociona, habla con preguntas. ||| “你知道吗？你注意到了吗？是不是很奇妙？”她一激动就用问句说话。
+"Did you know? Have you noticed? Isn't it marvellous?" He talks in questions when he is excited. ||| "¿Sabías? ¿Te fijaste? ¿No es maravilloso?" Cuando se emociona, habla con preguntas. ||| “你知道吗？你注意到了吗？是不是很奇妙？”他一激动就用问句说话。
+"Did you know? Have you noticed? Isn't it marvellous?" They talk in questions when they are excited. ||| "¿Sabías? ¿Te fijaste? ¿No es maravilloso?" Cuando se emociona, habla con preguntas. ||| “你知道吗？你注意到了吗？是不是很奇妙？”TA一激动就用问句说话。

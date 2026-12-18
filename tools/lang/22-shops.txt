@@ -1,0 +1,198 @@
+# Stage 4f: market, pharmacy, hospital, animal shelter, railway, ferry,
+# notice board, field-day debrief and DNA traits.
+# English ||| Spanish ||| Chinese
+
+FIELD GUIDE ||| GUÍA DE CAMPO ||| 野外指南
+BUY ||| COMPRAR ||| 购买
+SELL PRODUCTS ||| VENDER PRODUCTOS ||| 出售产品
+SELL SPARES ||| VENDER REPETIDOS ||| 出售多余遗物
+SELL SUPPLIES ||| VENDER SUMINISTROS ||| 出售补给
+SELL ALL ||| VENDER TODO ||| 全部出售
+KEEP ||| CONSERVAR ||| 保留
+Gives a specimen +3 patience. ||| Da a un ejemplar +3 de paciencia. ||| 让一个个体的耐心 +3。
+Collect a DNA sample in an encounter. ||| Toma una muestra de ADN en un encuentro. ||| 在遭遇中采集一份 DNA 样本。
+Rules out one wrong hypothesis. ||| Descarta una hipótesis equivocada. ||| 排除一个错误的假设。
+A new journal issue with 3 papers. ||| Un número nuevo de revista con 3 artículos. ||| 一期新期刊，收录 3 篇论文。
+Which species live around this town, and in which habitat. ||| Qué especies viven cerca de este pueblo, y en qué hábitat. ||| 这个镇子周围住着哪些物种，以及它们在哪种栖息地。
+You have: {0} ||| Tienes: {0} ||| 你有：{0}
+You have: {0}. ||| Tienes: {0}. ||| 你有：{0}。
+You can't afford that. Publish papers or apply for a grant! ||| No te alcanza. ¡Publica artículos o pide una beca! ||| 你买不起。去发表论文或申请资助吧！
+You bought {0}, vol {1}. Read it in your LIBRARY. ||| Compraste {0}, vol. {1}. Léelo en tu BIBLIOTECA. ||| 你买了《{0}》第 {1} 卷。在你的图书馆里阅读。
+anything made with technology ||| cualquier cosa hecha con tecnología ||| 任何科技制品
+{0}-family {1} ||| {1} de la familia {0} ||| {0}家族的{1}
+This season the {0} market pays extra for {1}. ||| Esta temporada el mercado de {0} paga más por {1}. ||| 本季{0}市场高价收购{1}。
+You have no products. Machines at a BIOTECH LAB turn PARTS into products. ||| No tienes productos. Las máquinas de un LABORATORIO BIOTECNOLÓGICO convierten PIEZAS en productos. ||| 你没有产品。生物技术实验室的机器能把零件变成产品。
+Wanted here (x1.5): {0} ||| Se busca aquí (x1,5): {0} ||| 本地求购（x1.5）：{0}
+PRESERVATIVE: +50% on this sale ||| CONSERVANTE: +50% en esta venta ||| 防腐剂：本次出售 +50%
+...and {0} more ||| ...y {0} más ||| ……还有 {0} 个
+Sold 1 product for {0} cr! ||| ¡Vendiste 1 producto por {0} cr! ||| 卖出 1 件产品，得 {0} cr！
+Sold {0} products for {1} cr! ||| ¡Vendiste {0} productos por {1} cr! ||| 卖出 {0} 件产品，得 {1} cr！
+{0} of them were in demand here and fetched a better price. ||| {0} se buscaban aquí y se vendieron mejor. ||| 其中 {0} 件在这里很抢手，卖了更好的价钱。
+Tip: each market pays more for one family's products. Shop around! ||| Consejo: cada mercado paga más por los productos de una familia. ¡Compara! ||| 提示：每个市场都会高价收购某一个家族的产品。多逛逛！
+The market pays half price. You have: {0} ||| El mercado paga la mitad del precio. Tienes: {0} ||| 市场按半价收购。你有：{0}
+You have none to sell. ||| No tienes nada para vender. ||| 你没有可卖的。
+The collector only buys duplicates: remnants you already have from that species. ||| La persona coleccionista solo compra repetidos: restos que ya tienes de esa especie. ||| 收藏家只收重复的：你已经有的同物种遗物。
+PARTS stay with you until that family's tech line is complete: the BIOTECH LAB needs them. ||| Las PIEZAS se quedan contigo hasta completar la línea tecnológica de esa familia: el LABORATORIO BIOTECNOLÓGICO las necesita. ||| 零件会留在你身边，直到那个家族的技术线完成：生物技术实验室需要它们。
+A collector offers {0} cr each for your 1 spare remnant. ||| Alguien que colecciona ofrece {0} cr por tu resto repetido. ||| 一位收藏家出价每件 {0} cr，收购你 1 件多余的遗物。
+A collector offers {0} cr each for your {1} spare remnants. ||| Alguien que colecciona ofrece {0} cr por cada uno de tus {1} restos repetidos. ||| 一位收藏家出价每件 {0} cr，收购你 {1} 件多余的遗物。
+Sold! +{0} cr. (You keep one of each for your collection.) ||| ¡Vendido! +{0} cr. (Te quedas con uno de cada uno para tu colección.) ||| 成交！+{0} cr。（每种你都留一件作收藏。）
+Welcome to the market! Field supplies for every researcher. ||| ¡Te damos la bienvenida al mercado! Suministros de campo para toda persona que investiga. ||| 欢迎来到市场！为每位研究者提供野外补给。
+FOR YOU AND ANIMALS ||| PARA TI Y LOS ANIMALES ||| 给你和动物
+FOR SICK ANIMALS ||| PARA ANIMALES ENFERMOS ||| 给生病的动物
+FOR YOU ||| PARA TI ||| 给你
+PHARMACY ||| FARMACIA ||| 药房
+ANIMAL PHARMACY ||| FARMACIA ANIMAL ||| 动物药房
+TREATMENT ||| TRATAMIENTO ||| 治疗
+{0} cr per illness ||| {0} cr por enfermedad ||| 每种病 {0} cr
+SELL MEDICINES ||| VENDER MEDICINAS ||| 出售药品
+half price · you have {0} ||| mitad de precio · tienes {0} ||| 半价 · 你有 {0}
+{0} cr · have {1} ||| {0} cr · tienes {1} ||| {0} cr · 有 {1}
+{0} cr OFFER · have {1} ||| {0} cr OFERTA · tienes {1} ||| {0} cr 特价 · 有 {1}
+Back. ||| Volver. ||| 返回。
+The pharmacist buys the medicines {0} you MIXED at a BIOTECH LAB, at half the shop price. ||| En la farmacia compran las medicinas {0} que MEZCLASTE en un LABORATORIO BIOTECNOLÓGICO, a mitad del precio de tienda. ||| 药剂师按店价的一半收购你在生物技术实验室调配的{0}药品。
+Keep some: curing a sick animal (BAG > TREAT) leaves you an essence and makes you a better vet. ||| Guarda algunas: curar a un animal enfermo (BOLSA > TRATAR) te deja una esencia y te hace mejor veterinaria. ||| 留一些：治好生病的动物（背包 > 治疗）能得到一份精华，还能提升你的兽医水平。
+The nurse examines you and treats every illness you have, on the spot. ||| En enfermería te examinan y tratan todas tus enfermedades, en el momento. ||| 护士给你检查，当场治好你所有的病。
+You look healthy. ||| Tienes buena salud. ||| 你看起来很健康。
+{0} shows: {1}. ||| {0} muestra: {1}. ||| {0}的症状：{1}。
+Use it in an encounter: BAG > TREAT. ||| Úsala en un encuentro: BOLSA > TRATAR. ||| 在遭遇中使用：背包 > 治疗。
+Take it from BAG > ITEMS. ||| Tómala desde BOLSA > OBJETOS. ||| 从背包 > 物品中服用。
+On offer this season: 40% off! ||| En oferta esta temporada: ¡40% de descuento! ||| 本季特价：七五折！
+The nurse checks you over. "You are perfectly healthy! Come back if you feel unwell." ||| En enfermería te revisan. "¡Tienes muy buena salud! Vuelve si te sientes mal." ||| 护士给你做了检查。“你非常健康！不舒服的话再来。”
+Treating {0} costs {1} cr. You can't afford it. ||| Tratar {0} cuesta {1} cr. No te alcanza. ||| 治疗{0}要 {1} cr。你付不起。
+Treating {0} costs {1} cr. ||| Tratar {0} cuesta {1} cr. ||| 治疗{0}要 {1} cr。
+The nurse treats your {0}. -{1} cr. ||| En enfermería tratan tu {0}. -{1} cr. ||| 护士治好了你的{0}。-{1} cr。
+You feel much better! ||| ¡Te sientes mucho mejor! ||| 你感觉好多了！
+You can't afford that. Tip: medicines can also be MIXED from essences at a BIOTECH LAB. ||| No te alcanza. Consejo: también puedes MEZCLAR medicinas con esencias en un LABORATORIO BIOTECNOLÓGICO. ||| 你买不起。提示：也可以在生物技术实验室用精华调配药品。
+You have no medicines to sell. MIX essences at a BIOTECH LAB to make some. ||| No tienes medicinas para vender. MEZCLA esencias en un LABORATORIO BIOTECNOLÓGICO para hacerlas. ||| 你没有药品可卖。去生物技术实验室用精华调配一些吧。
+The pharmacist smiles. "Medicines for people. Read the label, take the right dose." ||| En la farmacia te sonríen. "Medicinas para personas. Lee la etiqueta, toma la dosis correcta." ||| 药剂师微笑着说：“这是给人用的药。看清标签，按剂量服用。”
+The vet nurse opens the cabinet. "Medicines for animals only. Never give these to people, and never the other way round." ||| En veterinaria abren el armario. "Medicinas solo para animales. Nunca se las des a personas, ni al revés." ||| 兽医护士打开药柜。“这些只给动物用。绝不能给人用，反过来也不行。”
+The nurse checks your pulse and looks in your eyes. "You are perfectly healthy! Come back if you feel unwell." ||| En enfermería te toman el pulso y te miran los ojos. "¡Tienes muy buena salud! Vuelve si te sientes mal." ||| 护士摸了摸你的脉搏，看了看你的眼睛。“你非常健康！不舒服的话再来。”
+"We will not send you away ill," says the nurse. "Pay when you can." She treats you anyway. ||| "No te vamos a dejar ir con una enfermedad", te dicen en enfermería. "Paga cuando puedas." Y te tratan igual. ||| “我们不会让你带着病离开，”护士说，“等你有钱再付。”她还是给你治了。
+"Welcome to the hospital. Are you feeling unwell, or do you need the pharmacy?" ||| "Te damos la bienvenida al hospital. ¿Te sientes mal, o necesitas la farmacia?" ||| “欢迎来到医院。你是身体不舒服，还是要去药房？”
+"What do you think it has?" asks the vet nurse. ||| "¿Qué crees que tiene?", te preguntan en veterinaria. ||| “你觉得它得了什么病？”兽医护士问。
+Signs: {0}. Which illness explains ALL of them? ||| Signos: {0}. ¿Qué enfermedad los explica TODOS? ||| 症状：{0}。哪种病能解释全部症状？
+"{0} would not explain the {1}." ||| "{0} no explicaría {1}." ||| “{0}解释不了{1}。”
+"{0} would not explain the {1}, and it would also cause {2}, which we do not see." ||| "{0} no explicaría {1}, y además causaría {2}, que no vemos." ||| “{0}解释不了{1}，而且还会导致{2}，可我们没看到。”
+"It is {0}: {1}. It explains every sign. Ask me again and we treat it." ||| "Es {0}: {1}. Explica todos los signos. Pregúntame de nuevo y lo tratamos." ||| “是{0}：{1}。它能解释所有症状。再问我一次，我们就治疗。”
+The treatment costs {0} cr. You can't afford it yet. (If you bring the medicine yourself, only the visit is paid.) ||| El tratamiento cuesta {0} cr. Todavía no te alcanza. (Si traes tú la medicina, solo se paga la consulta.) ||| 治疗费 {0} cr。你暂时付不起。（如果你自带药品，只需付诊费。）
+The treatment costs {0} cr (the visit and the {1}). You can't afford it yet. (If you bring the medicine yourself, only the visit is paid.) ||| El tratamiento cuesta {0} cr (la consulta y {1}). Todavía no te alcanza. (Si traes tú la medicina, solo se paga la consulta.) ||| 治疗费 {0} cr（诊费加{1}）。你暂时付不起。（如果你自带药品，只需付诊费。）
+HEAL MY FRIEND ||| CURAR A MI AMISTAD ||| 治好我的朋友
+FARM VISIT ||| VISITA A LA GRANJA ||| 农场出诊
+"Bring your friend along next time. We check them over for free." ||| "Trae a tu amistad la próxima vez. La revisamos gratis." ||| “下次带你的朋友来吧。我们免费给它检查。”
+"{0}? That is... not an animal. It looks perfectly fine to me, whatever it is." ||| "¿{0}? Eso... no es un animal. Se ve perfectamente bien, sea lo que sea." ||| “{0}？那……不是动物。不管它是什么，我看它好得很。”
+The vet nurse checks {0} from nose to tail. "Healthy and happy. You look after it well." ||| En veterinaria revisan a {0} de la nariz a la cola. "Sano y feliz. Lo cuidas bien." ||| 兽医护士从鼻子到尾巴检查了{0}。“健康又快乐。你照顾得很好。”
+{0} shows ||| {0} muestra ||| {0}的症状
+Right: {0}. You hand over your {1} and shows you how to give it. ||| Correcto: {0}. Entregas tu {1} y te muestran cómo dárselo. ||| 对：{0}。你交出你的{1}，护士教你怎么喂药。
+Right: {0}. The nurse uses a {1} and shows you how to give it. ||| Correcto: {0}. En enfermería usan {1} y te muestran cómo dárselo. ||| 对：{0}。护士用了{1}，并教你怎么喂药。
+{0} perks up already. Bond +1. -{1} cr. ||| {0} ya se anima. Vínculo +1. -{1} cr. ||| {0}已经精神起来了。亲密度 +1。-{1} cr。
+"When you keep a farm or a garden, I can visit it. Animals and plants get sick too." ||| "Cuando tengas una granja o un huerto, puedo visitarlo. Los animales y las plantas también se enferman." ||| “等你有了农场或园子，我可以去出诊。动物和植物也会生病。”
+"I visited your farms on my rounds. All healthy! Keep them clean and not too crowded." ||| "Visité tus granjas en mi ronda. ¡Todo sano! Mantenlas limpias y sin demasiados animales juntos." ||| “我巡诊时去看了你的农场。都很健康！保持清洁，别太拥挤。”
+Your {0} farm shows ||| Tu granja de {0} muestra ||| 你的{0}农场出现了
+Your {0} garden shows ||| Tu huerto de {0} muestra ||| 你的{0}园子出现了
+Right: {0}. The nurse treats the whole herd with {1}. ||| Correcto: {0}. En veterinaria tratan todo el rebaño con {1}. ||| 对：{0}。护士用{1}治疗了整群动物。
+Right: {0}. The nurse treats the whole garden with {1}. ||| Correcto: {0}. En veterinaria tratan todo el huerto con {1}. ||| 对：{0}。护士用{1}治疗了整个园子。
+Right: {0}. The nurse treats the whole herd with {1} and separates the sick ones, so it does not spread. ||| Correcto: {0}. En veterinaria tratan todo el rebaño con {1} y separan a los enfermos, para que no se contagie. ||| 对：{0}。护士用{1}治疗了整群动物，并把生病的隔开，防止传染。
+Right: {0}. The nurse treats the whole garden with {1} and separates the sick ones, so it does not spread. ||| Correcto: {0}. En veterinaria tratan todo el huerto con {1} y separan las plantas enfermas, para que no se contagie. ||| 对：{0}。护士用{1}治疗了整个园子，并把生病的隔开，防止传染。
+Your {0} farm will give again. -{1} cr. ||| Tu granja de {0} volverá a producir. -{1} cr. ||| 你的{0}农场又会有产出了。-{1} cr。
+Your {0} garden will give again. -{1} cr. ||| Tu huerto de {0} volverá a producir. -{1} cr. ||| 你的{0}园子又会有产出了。-{1} cr。
+"Welcome to the animal shelter! How can we help?" ||| "¡Te damos la bienvenida al refugio de animales! ¿En qué podemos ayudar?" ||| “欢迎来到动物收容所！有什么可以帮忙的？”
+The guide covers this whole area... but which area? Ask again in a town. ||| La guía cubre toda esta zona... pero ¿qué zona? Vuelve a preguntar en un pueblo. ||| 这本指南涵盖整个地区……但是哪个地区呢？到镇上再问吧。
+FIELD GUIDE to the {0} area. ||| GUÍA DE CAMPO de la zona de {0}. ||| {0}地区野外指南。
+{0} (new!) ||| {0} (¡nuevo!) ||| {0}（新！）
+{0}: mostly {1}; also {2}. ||| {0}: sobre todo {1}; también {2}. ||| {0}：主要是{1}；还有{2}。
+Species stay in their habitat: the same kind of ground elsewhere may hold different species, but each habitat always has all four sciences. ||| Las especies se quedan en su hábitat: el mismo tipo de terreno en otro lugar puede tener otras especies, pero cada hábitat siempre tiene las cuatro ciencias. ||| 物种待在自己的栖息地：别处同类的地面可能住着不同的物种，但每个栖息地总是包含全部四门科学。
+BLIGHT ||| TIZÓN ||| 枯萎病
+PARASITES ||| PARÁSITOS ||| 寄生虫
+INJURY ||| HERIDA ||| 外伤
+a fungus ||| un hongo ||| 一种真菌
+worms ||| lombrices ||| 蠕虫
+a wound ||| una herida ||| 一处伤口
+a virus ||| un virus ||| 一种病毒
+pale patches ||| manchas pálidas ||| 苍白斑块
+coughing ||| tos ||| 咳嗽
+sluggish ||| decaimiento ||| 无精打采
+scratching ||| rascarse ||| 挠痒
+swelling ||| hinchazón ||| 肿胀
+limping ||| cojera ||| 跛行
+sneezing ||| estornudos ||| 打喷嚏
+pale patches or the coughing ||| manchas pálidas ni la tos ||| 苍白斑块或咳嗽
+# railway and ferry
+The tracks are being repaired. No trains today. ||| Están reparando las vías. Hoy no hay trenes. ||| 轨道正在维修。今天没有火车。
+Welcome aboard! This is as far out as the railway goes. ||| ¡Te damos la bienvenida a bordo! Hasta aquí llega el ferrocarril. ||| 欢迎上车！铁路只通到这里。
+Beyond the coast lie other continents, with whole families of creatures you have never seen. The rails do not cross the sea: take the FERRY from a HARBOUR on the coast. ||| Más allá de la costa hay otros continentes, con familias enteras de criaturas que nunca viste. Las vías no cruzan el mar: toma el FERRI en un PUERTO de la costa. ||| 海岸那边还有别的大陆，那里有你从没见过的整个生物家族。铁轨不跨海：去海岸的港口坐渡轮吧。
+Where would you like to go? ||| ¿Adónde quieres ir? ||| 你想去哪儿？
+Welcome aboard! Where would you like to go? ||| ¡Te damos la bienvenida a bordo! ¿Adónde quieres ir? ||| 欢迎上车！你想去哪儿？
+PASSES: {0} ||| PASES: {0} ||| 车票：{0}
+{0} tiles {1} - express line ||| {0} casillas al {1} - línea exprés ||| 向{1} {0} 格 - 快线
+{0} tiles {1} - local line ||| {0} casillas al {1} - línea local ||| 向{1} {0} 格 - 普通线
+Fare {0} cr or 1 PASS. Species there: SPLIT {1} ||| Pasaje {0} cr o 1 PASE. Especies allí: DIVISIÓN {1} ||| 票价 {0} cr 或 1 张通票。那里的物种：分支 {1}
+You show your TRAIN PASS. ||| Muestras tu PASE DE TREN. ||| 你出示了火车通票。
+You pay {0} cr. ||| Pagas {0} cr. ||| 你付了 {0} cr。
+The ticket costs {0} cr. Publish papers or apply for funding at a LIBRARY computer. ||| El pasaje cuesta {0} cr. Publica artículos o pide financiamiento en una computadora de BIBLIOTECA. ||| 车票 {0} cr。去发表论文，或在图书馆电脑上申请资助。
+All aboard for {0}! ||| ¡Todos a bordo hacia {0}! ||| 开往{0}的列车，请上车！
+{0} (train) ||| {0} (tren) ||| {0}（火车）
+Choo choo! You arrive in {0}. ||| ¡Chu chu! Llegas a {0}. ||| 呜呜！你到达了{0}。
+"No ferry sails from this harbour: the open sea here is too wide for our boats." ||| "Desde este puerto no sale ningún ferri: aquí el mar abierto es demasiado ancho para nuestros barcos." ||| “这个港口没有渡轮：这里的外海太宽，我们的船过不去。”
+"Welcome aboard! The ferry sails along the coast, and across the sea to other lands." ||| "¡Te damos la bienvenida a bordo! El ferri navega por la costa, y cruza el mar hacia otras tierras." ||| “欢迎登船！渡轮沿着海岸航行，也会跨海去往别的土地。”
+"Where would you like to go?" ||| "¿Adónde quieres ir?" ||| “你想去哪儿？”
+{0} tiles {1}, another continent ||| {0} casillas al {1}, otro continente ||| 向{1} {0} 格，别的大陆
+{0} tiles {1}, along the coast ||| {0} casillas al {1}, por la costa ||| 向{1} {0} 格，沿海岸
+Fare {0} cr. ||| Pasaje {0} cr. ||| 票价 {0} cr。
+The crossing costs {0} cr. Publish papers or apply for funding at a LIBRARY computer. ||| La travesía cuesta {0} cr. Publica artículos o pide financiamiento en una computadora de BIBLIOTECA. ||| 渡海要 {0} cr。去发表论文，或在图书馆电脑上申请资助。
+{0} (ferry) ||| {0} (ferri) ||| {0}（渡轮）
+The ferry docks at the {0} harbour. ||| El ferri atraca en el puerto de {0}. ||| 渡轮停靠在{0}港。
+All aboard for {0}! The ferry is waiting at the end of the pier. ||| ¡Todos a bordo hacia {0}! El ferri espera al final del muelle. ||| 开往{0}的渡轮，请上船！渡轮在码头尽头等着。
+# notice board
+a journal issue ||| un número de revista ||| 一期期刊
+The notice board is empty. Come back later: new adventures are posted as time passes. ||| El tablón de anuncios está vacío. Vuelve más tarde: con el tiempo se publican aventuras nuevas. ||| 布告栏是空的。过段时间再来：新的冒险会陆续贴出来。
+Active adventures: {0}/{1} ||| Aventuras activas: {0}/{1} ||| 进行中的冒险：{0}/{1}
+TASK: {0} ||| TAREA: {0} ||| 任务：{0}
+REWARD: {0} ||| RECOMPENSA: {0} ||| 奖励：{0}
+You already took this adventure. See QUESTS in the menu. ||| Ya tomaste esta aventura. Mira AVENTURAS en el menú. ||| 你已经接了这个冒险。在菜单的任务里查看。
+You can carry at most {0} adventures. Finish or drop one (menu > QUESTS). ||| Puedes llevar como máximo {0} aventuras. Termina o abandona una (menú > AVENTURAS). ||| 你最多能同时接 {0} 个冒险。完成或放弃一个（菜单 > 任务）。
+You took the adventure "{0}". ||| Tomaste la aventura "{0}". ||| 你接了冒险“{0}”。
+The NOTICE BOARD is covered in notes from local people. ||| El TABLÓN DE ANUNCIOS está lleno de notas de la gente del lugar. ||| 布告栏上贴满了当地人的留言。
+DROP IT ||| ABANDONAR ||| 放弃
+ADVENTURES ||| AVENTURAS ||| 冒险
+completed: {0} ||| completadas: {0} ||| 已完成：{0}
+No active adventures. Read the NOTICE BOARD in any town (next to the town square). ||| No hay aventuras activas. Lee el TABLÓN DE ANUNCIOS de cualquier pueblo (junto a la plaza). ||| 没有进行中的冒险。去任何一个镇子看布告栏（在广场旁边）。
+from {0}, {1} ||| de {0}, {1} ||| 来自{0}，{1}
+A: drop an adventure   B: back ||| A: abandonar una aventura   B: volver ||| A：放弃冒险   B：返回
+# DNA traits (genetics.js)
+Bioluminescent proteins ||| Proteínas bioluminiscentes ||| 生物发光蛋白
+Photosynthetic skin cells ||| Células de piel fotosintéticas ||| 能光合作用的皮肤细胞
+Regrows lost limbs ||| Regenera extremidades perdidas ||| 能再生失去的肢体
+Virgin birth (parthenogenesis) ||| Reproducción sin pareja (partenogénesis) ||| 孤雌生殖
+Venom glands ||| Glándulas de veneno ||| 毒腺
+Gut symbiont genes ||| Genes de simbiontes intestinales ||| 肠道共生菌基因
+Palindromic genome ||| Genoma palindrómico ||| 回文基因组
+Fractal branching genes ||| Genes de ramificación fractal ||| 分形分支基因
+Genes repeat at prime spacings ||| Genes que se repiten a distancias de números primos ||| 基因以素数间隔重复
+Fibonacci-spaced genes ||| Genes espaciados según Fibonacci ||| 按斐波那契数列间隔的基因
+Self-correcting DNA code ||| Código de ADN autocorrector ||| 自我纠错的 DNA 编码
+Magnetite crystals (magnetic sense) ||| Cristales de magnetita (sentido magnético) ||| 磁铁矿晶体（磁感）
+Piezoelectric bones ||| Huesos piezoeléctricos ||| 压电骨骼
+Radiation-proof DNA repair ||| Reparación de ADN a prueba de radiación ||| 抗辐射的 DNA 修复
+Superconducting nerves ||| Nervios superconductores ||| 超导神经
+Infrared-sensing eyes ||| Ojos que detectan infrarrojo ||| 能感知红外线的眼睛
+Silicon-based scaffold ||| Armazón a base de silicio ||| 硅基支架
+Mirror-image proteins ||| Proteínas en imagen especular ||| 镜像蛋白质
+Ammonia-based blood ||| Sangre a base de amoníaco ||| 氨基血液
+Crystal-lattice shell ||| Caparazón de red cristalina ||| 晶格外壳
+Acid-proof membranes ||| Membranas a prueba de ácido ||| 耐酸膜
+Jumping genes (transposons) ||| Genes saltarines (transposones) ||| 跳跃基因（转座子）
+Second mitochondrial genome ||| Segundo genoma mitocondrial ||| 第二套线粒体基因组
+Borrowed genes from other species ||| Genes tomados de otras especies ||| 从其他物种借来的基因
+Chromosome fusion ||| Fusión de cromosomas ||| 染色体融合
+Chromosome fission ||| Fisión de cromosomas ||| 染色体裂变
+{0} point mutations ||| {0} mutaciones puntuales ||| {0} 个点突变
+Gained: {0} ||| Ganó: {0} ||| 获得：{0}
+Lost: {0} ||| Perdió: {0} ||| 丢失：{0}
+triploid ||| triploide ||| 三倍体
+diploid ||| diploide ||| 二倍体
+haploid ||| haploide ||| 单倍体
+tetraploid ||| tetraploide ||| 四倍体
+double ||| doble ||| 双
+single ||| simple ||| 单
+triple ||| triple ||| 三
+The ferry docks at the {0} harbour. A new land: its creatures belong to families you have never seen. ||| El ferri atraca en el puerto de {0}. Una tierra nueva: sus criaturas pertenecen a familias que nunca viste. ||| 渡轮停靠在{0}港。一片新的土地：这里的生物属于你从没见过的家族。

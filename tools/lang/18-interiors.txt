@@ -1,0 +1,180 @@
+# Stage 4b: inside the buildings (gen/interiors.js): what people say and
+# what you find when you look at things.
+# English ||| Spanish ||| Chinese
+
+Swabs are cheaper than a trip back home. ||| Los hisopos salen más baratos que volver a casa. ||| 拭子比回家一趟便宜。
+I always carry a few spares. ||| Siempre llevo unos cuantos de repuesto. ||| 我总是多带几个备用。
+I heard the funders love proposals that mention their sample size. ||| Dicen que a los fondos les encantan las propuestas que mencionan su tamaño de muestra. ||| 听说资助方喜欢写明样本量的申请。
+Collectors buy the things creatures leave behind. Feathers, horns, even droppings! ||| Hay gente que colecciona lo que dejan las criaturas. ¡Plumas, cuernos, hasta excrementos! ||| 收藏家会收购生物留下的东西。羽毛、角，连粪便都要！
+The express line goes really far. ||| La línea exprés llega muy lejos. ||| 快线能去很远的地方。
+They say the species there look nothing like ours. ||| Dicen que allá las especies no se parecen en nada a las nuestras. ||| 听说那边的物种和我们这儿的一点都不像。
+Trains are the fastest way to reach far relatives of the species here. ||| El tren es la forma más rápida de llegar a los parientes lejanos de las especies de aquí. ||| 坐火车是找到这里物种远亲最快的方法。
+I fell asleep on the train once and woke up three regions away. ||| Una vez me dormí en el tren y desperté tres regiones más allá. ||| 有一次我在火车上睡着了，醒来已经过了三个地区。
+"On the Origin of Infinite Species". The margins are full of notes. ||| "El origen de las especies infinitas". Los márgenes están llenos de notas. ||| 《无限物种起源》。页边写满了笔记。
+"One Case Is Not a Law: Sample Size for Field Researchers". ||| "Un caso no es una ley: tamaño de muestra para el trabajo de campo". ||| 《一个案例不是定律：野外研究者的样本量》。
+"Karyotypes for Beginners". A chapter on chromosome fusions is bookmarked. ||| "Cariotipos para principiantes". Hay un marcador en el capítulo sobre fusiones de cromosomas. ||| 《核型入门》。关于染色体融合的那一章夹着书签。
+"The Falsifiable Beast". It says: a good hypothesis makes risky predictions. ||| "La bestia falsable". Dice: una buena hipótesis hace predicciones arriesgadas. ||| 《可证伪的野兽》。书里说：好的假设会做出冒险的预测。
+"Counting Pebbles: Creatures that Do Arithmetic". ||| "Contando guijarros: criaturas que hacen aritmética". ||| 《数石子：会算术的生物》。
+"Courtship Displays of the Northern Roads". Lots of pictures of marks and crests. ||| "Cortejos de los caminos del norte". Muchas imágenes de marcas y crestas. ||| 《北方道路的求偶展示》。有很多斑纹和羽冠的图片。
+"Peer Review and How to Survive It". ||| "La revisión por pares y cómo sobrevivirla". ||| 《同行评审生存指南》。
+"Atlas of the Roads". It ends with a blank page labelled: ...and so on. ||| "Atlas de los caminos". Termina con una página en blanco que dice: ...y así sucesivamente. ||| 《道路地图集》。最后是一页空白，上面写着：……依此类推。
+A cookbook. Someone crossed out every recipe with beetles. ||| Un libro de cocina. Alguien tachó todas las recetas con escarabajos. ||| 一本菜谱。有人把所有用甲虫的菜都划掉了。
+"Habitats: Warmth, Light and Acidity". The tolerance tables are dog-eared. ||| "Hábitats: calor, luz y acidez". Las tablas de tolerancia tienen las esquinas dobladas. ||| 《栖息地：温度、光照与酸度》。耐受度表格那几页折了角。
+A cozy bed. It is still warm. ||| Una cama acogedora. Todavía está tibia. ||| 一张舒适的床。还是温的。
+A neatly made bed with a specimen-shaped pillow. ||| Una cama bien tendida con una almohada en forma de ejemplar. ||| 一张铺得整整齐齐的床，枕头是标本形状的。
+Something is simmering. It smells like berries and burnt sugar. ||| Algo hierve a fuego lento. Huele a bayas y azúcar quemada. ||| 锅里在炖着什么。闻起来像浆果和焦糖。
+The kettle is just about to whistle. ||| La tetera está a punto de silbar. ||| 水壶马上就要响了。
+A half-finished field journal lies open on the table. ||| Un diario de campo a medio escribir está abierto sobre la mesa. ||| 桌上摊着一本写了一半的野外日志。
+Teacups, a magnifying glass and a pile of maps. ||| Tazas de té, una lupa y una pila de mapas. ||| 茶杯、放大镜和一堆地图。
+A potted plant. A tiny beetle is living in it. ||| Una planta en maceta. Vive en ella un escarabajo diminuto. ||| 一盆植物。里面住着一只小甲虫。
+The plant has been labelled in Latin. ||| La planta tiene una etiqueta en latín. ||| 这株植物贴着拉丁文标签。
+Outside, the road goes on and on. ||| Afuera, el camino sigue y sigue. ||| 外面，道路无尽地延伸。
+You can see tall grass swaying in the distance. ||| A lo lejos se ve la hierba alta mecerse. ||| 远处能看到高草在摇曳。
+The DNA SEQUENCER hums. The scientist runs your samples through it. ||| El SECUENCIADOR DE ADN zumba. El equipo científico pasa tus muestras por él. ||| DNA 测序仪嗡嗡作响。科学家把你的样本放进去测。
+A specimen tank. Something orange and very calm floats inside. ||| Un tanque de ejemplares. Algo naranja y muy tranquilo flota dentro. ||| 一个标本缸。里面漂着一个橙色的、非常安静的东西。
+A microscope. On the slide: onion cells, each with its dark nucleus. ||| Un microscopio. En el portaobjetos: células de cebolla, cada una con su núcleo oscuro. ||| 一台显微镜。载玻片上是洋葱细胞，每个都有深色的细胞核。
+A microscope. Someone left a slide of diatoms: tiny algae with shells of glass. ||| Un microscopio. Alguien dejó un portaobjetos con diatomeas: algas diminutas con caparazón de vidrio. ||| 一台显微镜。有人留下了一片硅藻载玻片：长着玻璃外壳的微小藻类。
+A whiteboard: "HYPOTHESIS -> PREDICTION -> TEST -> REPEAT". ||| Una pizarra: "HIPÓTESIS -> PREDICCIÓN -> PRUEBA -> REPETIR". ||| 一块白板：“假设 -> 预测 -> 测试 -> 重复”。
+A chart of titles: B.Sc., M.Sc., Ph.D., Professor, Laureate. "Earned by how you do research, not by what you collect." ||| Un cuadro de títulos: Licenciatura, Maestría, Doctorado, Cátedra, Eminencia. "Se ganan por cómo investigas, no por lo que coleccionas." ||| 一张头衔表：学士、硕士、博士、教授、桂冠。“靠你怎样做研究赢得，而不是靠你收集了什么。”
+A lab plant. Its label reads: "Do not feed to specimens". ||| Una planta de laboratorio. Su etiqueta dice: "No dar de comer a los ejemplares". ||| 一株实验室植物。标签上写着：“请勿喂给标本”。
+I used to be a field researcher, like you. ||| Yo también hacía investigación de campo, como tú. ||| 我以前也是野外研究者，和你一样。
+My knees retired before I did. ||| Mis rodillas se jubilaron antes que yo. ||| 我的膝盖比我先退休了。
+My grandmother swore the beasts near the first town were the ancestors of all the others. ||| Mi abuela juraba que las bestias cerca del primer pueblo eran las antepasadas de todas las demás. ||| 我奶奶发誓说，第一个镇子附近的野兽是所有其他野兽的祖先。
+Funny how they look a bit alike. My teacher says they are cousins, not grandparents: the real ancestors died out long ago. ||| Es curioso que se parezcan un poco. En la escuela me dijeron que son primas, no abuelas: las verdaderas antepasadas se extinguieron hace mucho. ||| 有意思的是它们长得有点像。我的老师说它们是表亲，不是祖辈：真正的祖先早就灭绝了。
+When I was little I thought one sighting was enough to know a creature. ||| De pequeño creía que bastaba con ver una vez a una criatura para conocerla. ||| 我小时候以为看见一次就能了解一种生物。
+Then I met its cousin. Completely different habits! ||| Luego conocí a su prima. ¡Costumbres completamente distintas! ||| 后来我遇见了它的表亲。习性完全不同！
+I collect DNA swabs in case a researcher passes by. ||| Junto hisopos de ADN por si pasa alguien que investiga. ||| 我收集 DNA 拭子，以防有研究者路过。
+Science should be shared. ||| La ciencia hay que compartirla. ||| 科学应该分享。
+Make yourself at home. Just do not touch the specimen jars. ||| Estás en tu casa. Solo no toques los frascos de ejemplares. ||| 别客气，就当在自己家。只是别碰标本罐。
+Did you know some creatures choose mates by their marks? ||| ¿Sabías que algunas criaturas eligen pareja por sus marcas? ||| 你知道有些生物是靠斑纹来选择配偶的吗？
+I counted them once. It took all afternoon. ||| Una vez las conté. Me llevó toda la tarde. ||| 我数过一次。花了一整个下午。
+The Field Station scientist is very strict. ||| En la Estación de Campo son muy estrictos. ||| 考察站的科学家非常严格。
+If your idea only worked by luck, the reviewers will catch it! ||| ¡Si tu idea solo funcionó por suerte, el comité lo va a notar! ||| 如果你的想法只是碰巧成立，审稿人会发现的！
+I am waiting for my peer review results... ||| Estoy esperando los resultados de mi revisión por pares... ||| 我在等同行评审的结果……
+Three confirmations, two individuals. I hope it is enough! ||| Tres confirmaciones, dos individuos. ¡Ojalá sea suficiente! ||| 三次确认，两个个体。希望够了！
+Sequence relatives! Their DNA tells you how they evolved. ||| ¡Secuencia a los parientes! Su ADN te dice cómo evolucionaron. ||| 给亲缘种测序吧！它们的 DNA 会告诉你它们是怎样进化的。
+Fusions, fissions, gained traits... it is all in there. ||| Fusiones, fisiones, rasgos ganados... todo está ahí. ||| 融合、裂变、获得的性状……全都在里面。
+A refuted hypothesis is not a failure. ||| Una hipótesis refutada no es un fracaso. ||| 被推翻的假设不是失败。
+It just tells you where NOT to look. ||| Solo te dice dónde NO buscar. ||| 它只是告诉你哪里不用再找。
+Groups are great: you can test several individuals in one go. ||| Los grupos son geniales: puedes probar varios individuos de una vez. ||| 群体很棒：你可以一次测试好几个个体。
+Shelves of jars, swab kits, bait tins and lenses. Prices are on little tags. ||| Estantes con frascos, kits de hisopos, latas de cebo y lupas. Los precios están en etiquetitas. ||| 架子上摆着罐子、拭子套装、诱饵罐和放大镜。价格写在小标签上。
+A wooden bench, worn smooth by many travellers. ||| Un banco de madera, pulido por muchos viajeros. ||| 一张木长椅，被许多旅人磨得光滑。
+A workbench: pliers, a soldering iron, jars of feathers and crystal shards. A sketch reads "FINS v2". ||| Una mesa de trabajo: alicates, un soldador, frascos de plumas y trozos de cristal. Un boceto dice "ALETAS v2". ||| 一张工作台：钳子、烙铁、一罐罐羽毛和晶体碎片。一张草图上写着“鳍 v2”。
+The track. Stand back from the yellow line: trains come through here fast. ||| La vía. Quédate detrás de la línea amarilla: los trenes pasan rápido por aquí. ||| 轨道。请站在黄线后面：火车经过这里很快。
+A sea chart. Dotted lines cross the blue: the ferry routes to every harbour in reach, even across to other continents. ||| Una carta náutica. Líneas punteadas cruzan el azul: las rutas del ferri a cada puerto a su alcance, incluso a otros continentes. ||| 一张海图。虚线穿过蓝色海面：渡轮通往能到达的每个港口，甚至跨到别的大陆。
+A railway map. The lines run off the edges of the paper. ||| Un mapa ferroviario. Las líneas se salen de los bordes del papel. ||| 一张铁路图。线路一直延伸到纸的边缘外。
+The nurse says I can go home tomorrow. ||| En enfermería me dicen que mañana puedo irme a casa. ||| 护士说我明天就能回家了。
+I only wanted to see the deep sea... and I swam for two hours. ||| Solo quería ver el mar profundo... y nadé dos horas. ||| 我只是想看看深海……结果游了两个小时。
+Wash your hands, researcher. It sounds boring. ||| Lávate las manos. Suena aburrido. ||| 研究者，洗手吧。听起来很无聊。
+It saves more lives than any medicine. ||| Salva más vidas que cualquier medicina. ||| 但它救的人比任何药都多。
+I got a rash from a plant I tried to sample. ||| Me salió un sarpullido por una planta que quise muestrear. ||| 我想给一株植物取样，结果起了疹子。
+Next time: gloves. ||| La próxima vez: guantes. ||| 下次：戴手套。
+They gave me a fever tea. It tastes like old socks. ||| Me dieron un té para la fiebre. Sabe a calcetines viejos. ||| 他们给了我一杯退烧茶。味道像旧袜子。
+It works, though. ||| Pero funciona. ||| 不过管用。
+I found this little one by the road with a hurt leg. ||| Encontré a este pequeño junto al camino con una pata herida. ||| 我在路边发现了这个小家伙，它的腿受伤了。
+The shelter splinted it. Look at it run now! ||| En el refugio le entablillaron la pata. ¡Mira cómo corre ahora! ||| 收容所给它上了夹板。看它现在跑得多欢！
+Farm animals get sick too. The vet here visits farms. ||| Los animales de granja también se enferman. La veterinaria de aquí visita granjas. ||| 农场动物也会生病。这里的兽医会去农场出诊。
+Mine had worms. Not a nice week. ||| Los míos tuvieron lombrices. No fue una buena semana. ||| 我家的长了虫。那一周可不好过。
+A museum is a library of things. ||| Un museo es una biblioteca de cosas. ||| 博物馆是一座收藏物品的图书馆。
+Every label says where and when. Without that, a specimen is just a curiosity. ||| Cada etiqueta dice dónde y cuándo. Sin eso, un ejemplar es solo una curiosidad. ||| 每个标签都写着时间和地点。没有这些，标本只是件稀奇玩意儿。
+I come here to draw the beetles. ||| Vengo aquí a dibujar los escarabajos. ||| 我来这儿画甲虫。
+They hold very still. ||| Se quedan muy quietos. ||| 它们一动不动。
+That shell came from the top of a hill. A HILL! ||| Esa concha vino de lo alto de una colina. ¡UNA COLINA! ||| 那枚贝壳来自山顶。山顶！
+How does a sea shell get up there? ||| ¿Cómo llega una concha marina hasta allá arriba? ||| 海贝怎么会跑到那上面去？
+"Most of medicine is listening. The rest is washing your hands." ||| "Casi toda la medicina es escuchar. El resto es lavarse las manos." ||| “医学大部分是倾听，剩下的是洗手。”
+"If you feel unwell out there, come to the desk. That is what we are here for." ||| "Si te sientes mal ahí afuera, ven al mostrador. Para eso estamos." ||| “如果你在外面感到不舒服，就来服务台。我们就是为此而在这里的。”
+A hospital bed with clean white sheets. ||| Una cama de hospital con sábanas blancas y limpias. ||| 一张铺着干净白床单的病床。
+The ward board: names, beds and treatments, in neat marker. ||| La pizarra de la sala: nombres, camas y tratamientos, en marcador prolijo. ||| 病房公告板：用记号笔工整地写着姓名、床位和治疗。
+Heavy books on anatomy and a box of stethoscopes. ||| Pesados libros de anatomía y una caja de estetoscopios. ||| 厚重的解剖学书和一盒听诊器。
+The pharmacy shelves: medicines for PEOPLE, each with a label and a dose. ||| Los estantes de la farmacia: medicinas para PERSONAS, cada una con su etiqueta y su dosis. ||| 药房的架子：给人用的药，每种都有标签和剂量。
+The head doctor's desk: charts, a lamp, a cold cup of tea. ||| El escritorio de la dirección médica: historias clínicas, una lámpara, una taza de té frío. ||| 主任医生的桌子：病历、一盏灯、一杯凉了的茶。
+The reception desk. A bell, a pen on a string, a jar of plasters. ||| La recepción. Una campanilla, un bolígrafo atado a un cordel, un frasco de curitas. ||| 接待台。一个铃、一支拴着绳的笔、一罐创可贴。
+A waiting bench. ||| Un banco de espera. ||| 一张候诊长椅。
+A potted plant. Someone waters it every morning. ||| Una planta en maceta. Alguien la riega cada mañana. ||| 一盆植物。每天早上都有人浇水。
+Bright light, open windows: good for patients. ||| Luz clara, ventanas abiertas: bueno para los pacientes. ||| 明亮的光线，敞开的窗户：对病人有好处。
+A basket with a blanket. A sleepy stray lifts its head and yawns. ||| Una canasta con una manta. Un animal callejero adormilado levanta la cabeza y bosteza. ||| 一个铺着毯子的篮子。一只困倦的流浪动物抬起头打了个哈欠。
+Bags of feed, bowls and a box of collars. ||| Bolsas de alimento, cuencos y una caja de collares. ||| 一袋袋饲料、碗和一盒项圈。
+The animal pharmacy: medicines for ANIMALS only. "Never give these to people," says a sign. ||| La farmacia animal: medicinas solo para ANIMALES. "Nunca se las des a personas", dice un letrero. ||| 动物药房：只给动物用的药。一块牌子上写着：“绝对不要给人用。”
+A tank with a recovering newt. ||| Un tanque con un tritón que se recupera. ||| 一个缸里有只正在康复的蝾螈。
+A rug covered in fur. ||| Una alfombra cubierta de pelo. ||| 一块沾满毛的地毯。
+A potted plant, slightly chewed. ||| Una planta en maceta, un poco mordisqueada. ||| 一盆被啃过几口的植物。
+In the yard, two rescued creatures chase each other around a post. ||| En el patio, dos criaturas rescatadas se persiguen alrededor de un poste. ||| 院子里，两只被救助的生物绕着柱子互相追逐。
+"The insect hall: two hundred years of species that science described long ago. Every drawer has a label: where, when, who. The creatures you study out there are not in any drawer yet." ||| "La sala de insectos: doscientos años de especies que la ciencia describió hace mucho. Cada cajón tiene etiqueta: dónde, cuándo, quién. Las criaturas que estudias ahí afuera todavía no están en ningún cajón." ||| “昆虫厅：两百年来科学早已描述过的物种。每个抽屉都有标签：在哪里、什么时候、谁。你在外面研究的那些生物还没进任何抽屉。”
+"The rock hall. Look at the layers: the bottom ones came first." ||| "La sala de rocas. Mira las capas: las de abajo llegaron primero." ||| “岩石厅。看这些地层：底下的先形成。”
+Pinned beetles in rows, from tiny to as big as your hand. Each label: place, date, collector. ||| Escarabajos clavados en filas, desde diminutos hasta del tamaño de tu mano. Cada etiqueta: lugar, fecha, recolección. ||| 一排排钉好的甲虫，从极小的到手掌那么大。每个标签：地点、日期、采集者。
+Butterflies with their wings spread. The same species, from twenty different towns: no two quite alike. ||| Mariposas con las alas extendidas. La misma especie, de veinte pueblos distintos: no hay dos iguales. ||| 展开翅膀的蝴蝶。同一个物种，来自二十个不同的城镇：没有两只完全一样。
+A case of ants, bees and wasps. A sign: "All one family tree." ||| Una vitrina de hormigas, abejas y avispas. Un letrero: "Todas, un mismo árbol familiar." ||| 一个装着蚂蚁、蜜蜂和黄蜂的展柜。牌子上写着：“同属一棵家族树。”
+Rocks sorted in three rows: IGNEOUS (from fire), SEDIMENTARY (from layers), METAMORPHIC (changed by heat and pressure). ||| Rocas ordenadas en tres filas: ÍGNEAS (del fuego), SEDIMENTARIAS (de capas), METAMÓRFICAS (cambiadas por calor y presión). ||| 岩石分三排摆放：火成岩（来自火）、沉积岩（来自地层）、变质岩（被高温高压改变）。
+Crystals of quartz, mica and feldspar, with a hand lens on a chain. ||| Cristales de cuarzo, mica y feldespato, con una lupa colgada de una cadena. ||| 石英、云母和长石晶体，旁边链子上挂着一个放大镜。
+Fossil shells in a slab of grey rock, all lying in the same layer. ||| Conchas fósiles en una losa de roca gris, todas en la misma capa. ||| 一块灰色岩板中的贝壳化石，全都躺在同一层里。
+A fossil fern, pressed flat into black shale. ||| Un helecho fósil, aplastado en pizarra negra. ||| 一块蕨类化石，被压扁在黑色页岩里。
+A fossil footprint. Something walked here when this rock was mud. ||| Una huella fósil. Algo caminó por aquí cuando esta roca era barro. ||| 一个足迹化石。这块岩石还是泥的时候，有东西从这里走过。
+A shelf of stones still waiting for their labels. One is split open: a sea shell, inside a rock. ||| Un estante de piedras que aún esperan su etiqueta. Una está partida: una concha marina, dentro de una roca. ||| 一架还没贴标签的石头。有一块被劈开了：岩石里有一枚海贝。
+The cast of a giant skeleton, as long as the hall. A sign: "Found in a quarry, layer by layer, by 30 people over 4 summers." ||| El molde de un esqueleto gigante, tan largo como la sala. Un letrero: "Hallado en una cantera, capa por capa, por 30 personas en 4 veranos." ||| 一具巨大骨架的模型，和展厅一样长。牌子上写着：“30 个人花了 4 个夏天，在采石场一层一层地发掘出来。”
+A bench for looking. Museums are for slowing down. ||| Un banco para mirar. Los museos son para ir más despacio. ||| 一张供人观赏的长椅。博物馆是让人慢下来的地方。
+Above the door, carved in stone: "EVERY LABEL A STORY". ||| Sobre la puerta, tallado en piedra: "CADA ETIQUETA, UNA HISTORIA". ||| 门上方的石头上刻着：“每个标签都是一个故事”。
+Soft light falls on the cases. ||| Una luz suave cae sobre las vitrinas. ||| 柔和的光洒在展柜上。
+A tall potted palm. ||| Una palmera alta en maceta. ||| 一盆高高的棕榈。
+Boxes of screws, valves, springs and coils of copper wire. ||| Cajas de tornillos, válvulas, resortes y rollos de alambre de cobre. ||| 一盒盒螺丝、阀门、弹簧和一卷卷铜线。
+Jars of dried leaves and flowers, each labelled by hand. ||| Frascos de hojas y flores secas, cada uno etiquetado a mano. ||| 一罐罐干叶子和干花，每罐都有手写标签。
+Seed packets, clay pots and twine. ||| Sobres de semillas, macetas de barro y cordel. ||| 种子包、陶盆和麻绳。
+Coils of rope, floats and nets. ||| Rollos de cuerda, flotadores y redes. ||| 一卷卷绳子、浮标和渔网。
+Loaves, rolls and a tray of cinnamon buns. ||| Hogazas, panecillos y una bandeja de rollos de canela. ||| 大面包、小面包和一盘肉桂卷。
+Radios and clocks waiting for their owners, each with a paper tag. ||| Radios y relojes que esperan a sus dueños, cada uno con una etiqueta de papel. ||| 等着主人来取的收音机和钟，每件都挂着纸标签。
+Teapots from many towns, each a different shape. ||| Teteras de muchos pueblos, cada una con una forma distinta. ||| 来自各个城镇的茶壶，形状各不相同。
+Chisels, hammers and a ledger of orders. ||| Cinceles, martillos y un libro de pedidos. ||| 凿子、锤子和一本订单簿。
+Bags of feed and rolls of bandage. ||| Bolsas de alimento y rollos de venda. ||| 一袋袋饲料和一卷卷绷带。
+Clean towels and a few old, heavy books with no titles on the spines. ||| Toallas limpias y unos libros viejos y pesados sin título en el lomo. ||| 干净的毛巾和几本书脊上没有书名的厚重旧书。
+A tank of small striped fish from the harbour. ||| Un tanque con pececitos rayados del puerto. ||| 一缸来自港口的条纹小鱼。
+An old computer, half taken apart. ||| Una computadora vieja, medio desarmada. ||| 一台拆了一半的旧电脑。
+A half-carved millstone and a lot of dust. ||| Una piedra de molino a medio tallar y mucho polvo. ||| 一块凿了一半的磨盘和很多灰尘。
+An empty basket with a blanket. ||| Una canasta vacía con una manta. ||| 一个铺着毯子的空篮子。
+A guest bed, neatly made. ||| Una cama de huéspedes, bien tendida. ||| 一张铺得整整齐齐的客床。
+A bench where the fishermen mend nets. ||| Un banco donde la gente del mar remienda redes. ||| 渔民补网的长椅。
+A pot of soup. It smells of herbs. ||| Una olla de sopa. Huele a hierbas. ||| 一锅汤。散发着香草的味道。
+A kettle that never quite stops simmering. ||| Una tetera que nunca termina de dejar de hervir. ||| 一只从不完全停止沸腾的水壶。
+A soldering iron, a magnifier and a radio with its back off. ||| Un soldador, una lupa y una radio sin la tapa trasera. ||| 一把烙铁、一个放大镜和一台拆了后盖的收音机。
+A low table with cups. Somebody left a game of stones half played. ||| Una mesa baja con tazas. Alguien dejó una partida de piedras a medio jugar. ||| 一张放着杯子的矮桌。有人留下了一盘下到一半的棋。
+A table of seedlings under a glass cover. ||| Una mesa de plantines bajo una cubierta de vidrio. ||| 一张桌子上放着玻璃罩下的幼苗。
+A table covered in stone dust. ||| Una mesa cubierta de polvo de piedra. ||| 一张落满石粉的桌子。
+A floury table for kneading dough. ||| Una mesa enharinada para amasar. ||| 一张撒着面粉、用来揉面的桌子。
+A cactus. It is the only thing in here that has never been repaired. ||| Un cactus. Es lo único de aquí que nunca se ha reparado. ||| 一株仙人掌。这是这里唯一从没被修过的东西。
+A healthy herb in a clay pot. Its label gives its Latin name. ||| Una hierba sana en una maceta de barro. Su etiqueta da su nombre en latín. ||| 陶盆里一株健康的香草。标签上写着它的拉丁名。
+A potted plant. ||| Una planta en maceta. ||| 一盆植物。
+A tray of seedlings. ||| Una bandeja de plantines. ||| 一盘幼苗。
+A pot of rosemary. ||| Una maceta de romero. ||| 一盆迷迭香。
+A dusty plant. ||| Una planta polvorienta. ||| 一株落满灰尘的植物。
+A plant by the window. ||| Una planta junto a la ventana. ||| 窗边的一株植物。
+A woven rug. One stitch is wrong, on purpose. ||| Una alfombra tejida. Una puntada está mal, a propósito. ||| 一块编织地毯。有一针故意织错了。
+A chair by the guest book. ||| Una silla junto al libro de visitas. ||| 访客簿旁的一把椅子。
+A cushioned chair, warm from the last guest. ||| Una silla acolchada, tibia por la última visita. ||| 一把软垫椅，还留着上一位客人的余温。
+{0}: the sign in the window is hand-painted. ||| {0}: el letrero de la ventana está pintado a mano. ||| {0}：窗上的招牌是手绘的。
+THE SCIENTIFIC METHOD ||| EL MÉTODO CIENTÍFICO ||| 科学方法
+HISTORY OF SCIENCE ||| HISTORIA DE LA CIENCIA ||| 科学史
+MATHEMATICS ||| MATEMÁTICAS ||| 数学
+JOURNALS & PAPERS ||| REVISTAS Y ARTÍCULOS ||| 期刊与论文
+"The ferry follows the deep channels. The captain knows every one." ||| "El ferri sigue los canales profundos. Quien capitanea los conoce todos." ||| “渡轮沿着深水航道走。船长每一条都熟悉。”
+"I get seasick on the ferry. Every time. I still go." ||| "Me mareo en el ferri. Siempre. Igual voy." ||| “我坐渡轮总会晕船。每次都晕。但我还是会去。”
+"The creatures on the other side are worth it." ||| "Las criaturas del otro lado valen la pena." ||| “对岸的生物值得。”
+"Across the sea, every family of creatures is different. Different land, different history." ||| "Al otro lado del mar, cada familia de criaturas es distinta. Otra tierra, otra historia." ||| “海的那边，每个生物家族都不一样。不同的土地，不同的历史。”
+Shh... I am on the best chapter. ||| Shh... Estoy en el mejor capítulo. ||| 嘘……我正读到最精彩的一章。
+The one where the hypothesis survives! ||| ¡El de la hipótesis que sobrevive! ||| 假设幸存下来的那一章！
+I come here when it rains. The fire, the books... ||| Vengo aquí cuando llueve. El fuego, los libros... ||| 下雨的时候我就来这儿。炉火、书……
+And the teacher always knows what I am stuck on. ||| Y en la biblioteca siempre saben en qué me trabo. ||| 而且老师总知道我卡在哪儿。
+I read about Mendel today. Eight years counting peas! ||| Hoy leí sobre Mendel. ¡Ocho años contando guisantes! ||| 我今天读了孟德尔的故事。数了八年豌豆！
+And I complain about counting eight Miriling. ||| Y yo que me quejo de contar ocho Miriling. ||| 我还抱怨数八只 Miriling 呢。
+The journals rack gets new issues when you publish. ||| El revistero recibe números nuevos cuando publicas. ||| 你发表论文后，期刊架就会有新的一期。
+Other researchers are not always right, you know. ||| Las demás personas que investigan no siempre tienen razón, ¿sabes? ||| 你知道吗，其他研究者也不总是对的。
+Did you know a feather can be an honest signal? ||| ¿Sabías que una pluma puede ser una señal honesta? ||| 你知道羽毛可以是一种诚实的信号吗？
+It is in the biology shelf, second row. ||| Está en el estante de biología, segunda fila. ||| 在生物学书架第二排。
+I failed a peer review last week. ||| La semana pasada no pasé una revisión por pares. ||| 我上周没通过同行评审。
+So I came to read about risky tests. Now I get it. ||| Así que vine a leer sobre pruebas arriesgadas. Ahora lo entiendo. ||| 所以我来读关于风险测试的书。现在我明白了。
+The librarian's desk: a stamp, an ink pad and a stack of reading cards. ||| El escritorio de la biblioteca: un sello, una almohadilla de tinta y una pila de fichas de lectura. ||| 图书管理员的桌子：一枚印章、一个印台和一叠借书卡。
+The fire crackles. Someone has left a kettle warming on the hearth. ||| El fuego crepita. Alguien dejó una tetera calentándose en el hogar. ||| 炉火噼啪作响。有人把水壶留在炉边温着。
+The fire crackles. Above the mantel, a motto is carved in the wood: "NULLIUS IN VERBA: take nobody's word for it." ||| El fuego crepita. Sobre la repisa, hay un lema tallado en la madera: "NULLIUS IN VERBA: no creas nada solo porque alguien lo diga." ||| 炉火噼啪作响。壁炉架上方的木头里刻着一句格言：“NULLIUS IN VERBA：不要只凭别人的话。”
+A reading lamp. Its warm light makes the pages glow. ||| Una lámpara de lectura. Su luz cálida hace brillar las páginas. ||| 一盏阅读灯。温暖的灯光让书页闪闪发亮。
+A student desk. Someone carved "p < 0.05?" into it. ||| Un pupitre. Alguien grabó "¿p < 0,05?" en él. ||| 一张学生课桌。有人在上面刻了“p < 0.05？”。
+A low table with a teapot, two cups and an open atlas of species. ||| Una mesa baja con una tetera, dos tazas y un atlas de especies abierto. ||| 一张矮桌，上面放着茶壶、两个杯子和一本摊开的物种图鉴。
+A school chair. ||| Una silla de escuela. ||| 一把学校的椅子。
+Outside, the town goes on with its day. In here, time slows down. ||| Afuera, el pueblo sigue con su día. Aquí dentro, el tiempo va más lento. ||| 外面，小镇照常过着它的一天。在这里，时间慢了下来。
+A big leafy plant. Its label reads "Do not water with coffee". ||| Una planta grande y frondosa. Su etiqueta dice "No regar con café". ||| 一株枝叶繁茂的大植物。标签上写着“请勿用咖啡浇水”。

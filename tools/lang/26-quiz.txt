@@ -1,0 +1,129 @@
+# Stage 4j: quiz questions (ecd/items.js): the CHALLENGE and the station checks.
+# English ||| Spanish ||| Chinese
+
+{0}: a {1} reacted to a test with {2}. You want to know whether the {3} matters. Which is the best next test? ||| {0}: un {1} reaccionó a una prueba con {2}. Quieres saber si importa {3}. ¿Cuál es la mejor prueba siguiente? ||| {0}：一只{1}在测试中对{2}有反应。你想知道{3}是否重要。下一步最好做哪个测试？
+Try {0} ||| Probar {0} ||| 试试{0}
+Try {0} again ||| Probar {0} otra vez ||| 再试一次{0}
+Change ONLY the {0}. If you change two things at once you cannot tell which one caused the reaction. ||| Cambia SOLO {0}. Si cambias dos cosas a la vez no puedes saber cuál causó la reacción. ||| 只改变{0}。如果同时改变两件事，你就无法知道是哪一个引起了反应。
+Two ideas about the {0}. A: "{1}". B: "{2}". Which test could prove one of them WRONG? ||| Dos ideas sobre el {0}. A: "{1}". B: "{2}". ¿Qué prueba podría demostrar que una de ellas está MAL? ||| 关于{0}的两个想法。A：“{1}”。B：“{2}”。哪个测试能证明其中一个是错的？
+Only a test where A and B predict DIFFERENT reactions can rule one out. Tests where they agree cannot tell them apart. ||| Solo una prueba en la que A y B predicen reacciones DISTINTAS puede descartar una. Las pruebas en que coinciden no las distinguen. ||| 只有 A 和 B 预测出不同反应的测试才能排除其中一个。它们预测一致的测试无法区分两者。
+{0}: a {1} was tested 3 times: {2}. Which rule fits ALL the data? ||| {0}: un {1} fue probado 3 veces: {2}. ¿Qué regla encaja con TODOS los datos? ||| {0}：一只{1}被测试了 3 次：{2}。哪条规则符合全部数据？
+Check every data point against each rule. A rule that fits only some of the data is not good enough. ||| Compara cada dato con cada regla. Una regla que encaja solo con algunos datos no es suficiente. ||| 把每个数据点和每条规则对照。只符合部分数据的规则不够好。
+Your idea "{0}" was refuted. Your notes: {1}. Which new idea fits ALL notes? ||| Tu idea "{0}" fue refutada. Tus notas: {1}. ¿Qué idea nueva encaja con TODAS las notas? ||| 你的想法“{0}”被推翻了。你的笔记：{1}。哪个新想法符合全部笔记？
+A revised idea must explain every note, especially the one that refuted your old idea. ||| Una idea revisada debe explicar cada nota, sobre todo la que refutó tu idea anterior. ||| 修正后的想法必须解释每一条笔记，尤其是推翻你旧想法的那一条。
+Three researchers claim the {0} "{1}". Whose claim is best supported? ||| Tres personas que investigan afirman que el {0} "{1}". ¿Qué afirmación tiene mejor respaldo? ||| 三位研究者声称{0}“{1}”。谁的说法证据最充分？
+{0}: {1} tests on 3 different individuals, some could have failed ||| {0}: {1} pruebas con 3 individuos distintos, algunas podrían haber fallado ||| {0}：对 3 个不同个体做了 {1} 次测试，有些本可能失败
+{0}: 1 test on 1 individual ||| {0}: 1 prueba con 1 individuo ||| {0}：对 1 个个体做了 1 次测试
+{0}: {1} tests, all on the same individual ||| {0}: {1} pruebas, todas con el mismo individuo ||| {0}：{1} 次测试，全都在同一个个体上
+All three are equally strong ||| Las tres son igual de sólidas ||| 三个一样有力
+More tests help, but tests on DIFFERENT individuals tell you about the species, not about one animal. ||| Más pruebas ayudan, pero las pruebas con individuos DISTINTOS te hablan de la especie, no de un solo animal. ||| 测试越多越好，但对不同个体的测试才能说明物种的情况，而不只是某一只动物。
+All {0} confirmations of your {1} hypothesis come from ONE individual. What is the main risk? ||| Las {0} confirmaciones de tu hipótesis sobre el {1} vienen de UN solo individuo. ¿Cuál es el riesgo principal? ||| 你关于{1}的假设的全部 {0} 次确认都来自同一个个体。主要风险是什么？
+It may be a quirk of that individual, not the species ||| Puede ser una rareza de ese individuo, no de la especie ||| 那可能是那个个体的怪癖，而不是物种的特点
+There is no risk: more tests is always enough ||| No hay riesgo: más pruebas siempre alcanzan ||| 没有风险：测试多就够了
+You need at least {0} tests ||| Necesitas al menos {0} pruebas ||| 你至少需要 {0} 次测试
+Its DNA must be sequenced first ||| Primero hay que secuenciar su ADN ||| 必须先给它的 DNA 测序
+Individuals vary. Replicating with other individuals shows the pattern belongs to the species. ||| Los individuos varían. Replicar con otros individuos muestra que el patrón es de la especie. ||| 个体之间有差异。在其他个体上重复，才能说明这个规律属于整个物种。
+The DNA of {0} is {1}% identical to {2}, {3}% to {4}, {5}% to {6} and {7}% to {8}. Which is most likely its closest relative? ||| El ADN de {0} es {1}% idéntico al de {2}, {3}% al de {4}, {5}% al de {6} y {7}% al de {8}. ¿Cuál es probablemente su pariente más cercano? ||| {0}的 DNA 与{2}有 {1}% 相同，与{4}有 {3}%，与{6}有 {5}%，与{8}有 {7}%。哪个最可能是它的近亲？
+The more DNA two species share, the more recently they shared an ancestor. ||| Cuanto más ADN comparten dos especies, más reciente es su ancestro común. ||| 两个物种共享的 DNA 越多，它们拥有共同祖先的时间就越近。
+An ancestor has 2n = {0} chromosomes. Its descendant has 2n = {1} and one chromosome is about twice as long. What most likely happened? ||| Un ancestro tiene 2n = {0} cromosomas. Su descendiente tiene 2n = {1} y un cromosoma es casi el doble de largo. ¿Qué pasó probablemente? ||| 一个祖先有 2n = {0} 条染色体。它的后代有 2n = {1} 条，而且有一条染色体长了将近一倍。最可能发生了什么？
+Two chromosomes fused into one ||| Dos cromosomas se fusionaron en uno ||| 两条染色体融合成了一条
+A chromosome split in two (fission) ||| Un cromosoma se partió en dos (fisión) ||| 一条染色体裂成了两条（裂变）
+The species became triploid ||| La especie se volvió triploide ||| 这个物种变成了三倍体
+Nothing changed in the DNA ||| No cambió nada en el ADN ||| DNA 没有任何变化
+One pair fewer plus an extra-long chromosome is the signature of a chromosome fusion. ||| Un par menos y un cromosoma extralargo son la firma de una fusión de cromosomas. ||| 少一对、外加一条特别长的染色体，就是染色体融合的特征。
+You want to find a newer relative of the {0} (a lineage that branched off later). Where should you look? ||| Quieres encontrar un pariente más nuevo del {0} (un linaje que se separó después). ¿Dónde deberías buscar? ||| 你想找到{0}较新的亲缘种（一个较晚分出来的谱系）。应该去哪里找？
+Farther away from the first town ||| Más lejos del primer pueblo ||| 离第一个镇子更远的地方
+Closer to the first town ||| Más cerca del primer pueblo ||| 离第一个镇子更近的地方
+Only inside field stations ||| Solo dentro de las estaciones de campo ||| 只在考察站里面
+In the same patch of grass ||| En el mismo parche de hierba ||| 在同一片草丛里
+In this world, lineages that split off later live farther from the first town. ||| En este mundo, los linajes que se separaron más tarde viven más lejos del primer pueblo. ||| 在这个世界里，分化得越晚的谱系住得离第一个镇子越远。
+Where are your hypotheses peer reviewed? ||| ¿Dónde se revisan por pares tus hipótesis? ||| 你的假设在哪里接受同行评审？
+At a Field Station (teal roof) ||| En una Estación de Campo (techo verde azulado) ||| 在考察站（青色屋顶）
+At any house ||| En cualquier casa ||| 在任何一座房子
+In the tall grass ||| En la hierba alta ||| 在高草丛里
+At the Library only ||| Solo en la Biblioteca ||| 只在图书馆
+Field stations sequence DNA and run peer review. ||| Las estaciones de campo secuencian ADN y hacen la revisión por pares. ||| 考察站负责 DNA 测序和同行评审。
+What does BAIT do in an encounter? ||| ¿Qué hace el CEBO en un encuentro? ||| 诱饵在遭遇中有什么用？
+Gives the specimen +3 patience ||| Da al ejemplar +3 de paciencia ||| 让个体的耐心 +3
+Rules out a wrong hypothesis ||| Descarta una hipótesis equivocada ||| 排除一个错误的假设
+Collects a DNA sample ||| Toma una muestra de ADN ||| 采集一份 DNA 样本
+Reveals the hidden rule ||| Revela la regla oculta ||| 揭示隐藏的规则
+BAIT buys time; a LENS rules out a wrong idea. ||| El CEBO da tiempo; la LUPA descarta una idea equivocada. ||| 诱饵能争取时间；放大镜能排除一个错误的想法。
+When is a hypothesis ready for peer review? ||| ¿Cuándo está lista una hipótesis para la revisión por pares? ||| 假设什么时候可以接受同行评审？
+After enough confirmed predictions from 2+ individuals ||| Tras suficientes predicciones confirmadas en 2 o más individuos ||| 在 2 个以上个体上有了足够多被证实的预测之后
+As soon as you propose it ||| Apenas la propones ||| 一提出就可以
+After one confirmation ||| Tras una confirmación ||| 确认一次之后
+When the specimen falls asleep ||| Cuando el ejemplar se duerme ||| 当个体睡着时
+You need several confirmations, from at least two individuals. ||| Necesitas varias confirmaciones, de al menos dos individuos. ||| 你需要好几次确认，而且至少来自两个个体。
+Which observations count as evidence for your hypothesis? ||| ¿Qué observaciones cuentan como evidencia de tu hipótesis? ||| 哪些观察可以算作你假设的证据？
+Only those made AFTER you proposed it ||| Solo las hechas DESPUÉS de proponerla ||| 只有提出假设之后做的观察
+All your notes, old and new ||| Todas tus notas, viejas y nuevas ||| 你所有的笔记，新的旧的都算
+Only the first one ||| Solo la primera ||| 只有第一条
+Only DNA samples ||| Solo las muestras de ADN ||| 只有 DNA 样本
+Evidence must be a prediction that could have failed. ||| La evidencia debe ser una predicción que podría haber fallado. ||| 证据必须是一个本可能失败的预测。
+How do you collect DNA? ||| ¿Cómo tomas ADN? ||| 怎样采集 DNA？
+Choose SAMPLE in an encounter (needs a swab) ||| Elegir MUESTRA en un encuentro (necesita un hisopo) ||| 在遭遇中选择取样（需要拭子）
+Talk to a resident ||| Hablar con alguien del pueblo ||| 和居民交谈
+Read a book ||| Leer un libro ||| 读一本书
+Use BAIT twice ||| Usar CEBO dos veces ||| 用两次诱饵
+Swab during an encounter, then sequence at a field station. ||| Toma la muestra en un encuentro y secuénciala en una estación de campo. ||| 在遭遇中取拭子样本，然后到考察站测序。
+For a species whose individuals all follow the rule, what happens when one prediction fails? ||| En una especie cuyos individuos siguen todos la regla, ¿qué pasa cuando falla una predicción? ||| 对于所有个体都遵循规则的物种，如果一个预测失败了，会怎样？
+The hypothesis is refuted and you need a new one ||| La hipótesis queda refutada y necesitas una nueva ||| 假设被推翻，你需要一个新的
+Nothing, if most predictions worked ||| Nada, si la mayoría de las predicciones funcionó ||| 没什么，只要大多数预测是对的
+The specimen evolves ||| El ejemplar evoluciona ||| 个体发生进化
+You lose all your notes ||| Pierdes todas tus notas ||| 你失去所有笔记
+One clear counterexample is enough to reject a hypothesis. ||| Un contraejemplo claro basta para rechazar una hipótesis. ||| 一个明确的反例就足以否定一个假设。
+In a far lineage some individuals carry a variant. Your idea fits {0} of {1} notes; a rival fits {2} of {3}. What do you do? ||| En un linaje lejano algunos individuos tienen una variante. Tu idea encaja con {0} de {1} notas; una rival encaja con {2} de {3}. ¿Qué haces? ||| 在一个遥远的谱系里，有些个体带有变异。你的想法符合 {1} 条笔记中的 {0} 条；对立的想法符合 {3} 条中的 {2} 条。你怎么做？
+Keep the idea that fits {0} of {1} and keep testing it ||| Quedarte con la idea que encaja con {0} de {1} y seguir probándola ||| 保留符合 {1} 条中 {0} 条的想法，继续测试
+Drop both: each one has misses ||| Descartar ambas: cada una tiene fallos ||| 两个都放弃：每个都有不符合的
+Keep the rival ||| Quedarte con la rival ||| 保留对立的想法
+Stop: no idea can be tested here ||| Parar: aquí no se puede probar ninguna idea ||| 停下：这里没有想法可以测试
+With variants, no idea fits every note. The best idea is the one that fits the most, and more data will tell. ||| Con variantes, ninguna idea encaja con todas las notas. La mejor idea es la que encaja con más, y más datos lo dirán. ||| 有变异时，没有哪个想法能符合每一条笔记。最好的想法是符合得最多的那个，更多的数据会给出答案。
+How can you tell whether one individual of a far lineage carries the variant? ||| ¿Cómo puedes saber si un individuo de un linaje lejano tiene la variante? ||| 怎样判断遥远谱系中的某个个体是否带有变异？
+Take a DNA sample of it ||| Tomarle una muestra de ADN ||| 给它采集 DNA 样本
+Watch it once more ||| Observarlo una vez más ||| 再观察它一次
+Offer it bait ||| Ofrecerle cebo ||| 给它诱饵
+Ask a resident ||| Preguntar a alguien del pueblo ||| 问居民
+Its DNA shows whether it carries the variant; its notes can then be set apart. ||| Su ADN muestra si tiene la variante; luego sus notas se pueden separar. ||| 它的 DNA 能显示它是否带有变异；然后就可以把它的笔记单独分开。
+A typical individual (checked by DNA) does the opposite of what your idea predicts. What does that mean? ||| Un individuo típico (comprobado por ADN) hace lo contrario de lo que predice tu idea. ¿Qué significa? ||| 一个典型个体（经 DNA 确认）的表现和你的想法预测的正相反。这意味着什么？
+The idea is refuted: a variant cannot explain it ||| La idea queda refutada: una variante no puede explicarlo ||| 想法被推翻了：变异解释不了它
+Nothing: it is just noise ||| Nada: es solo ruido ||| 没什么：只是噪音
+The individual must be a variant ||| El individuo debe ser una variante ||| 这个个体一定是变异个体
+You need a bigger bait ||| Necesitas un cebo más grande ||| 你需要更大的诱饵
+Variants explain misses only in variant individuals. A typical one that breaks the idea refutes it. ||| Las variantes explican fallos solo en individuos con la variante. Uno típico que rompe la idea la refuta. ||| 变异只能解释变异个体身上的不符。一个典型个体打破了想法，就推翻了它。
+You want to know how stress changes a creature's behaviour. Which study is best? ||| Quieres saber cómo el estrés cambia la conducta de una criatura. ¿Qué estudio es mejor? ||| 你想知道压力怎样改变生物的行为。哪种研究最好？
+Use existing notes and swab a few in the wild; cage only the fewest, briefly ||| Usar notas existentes y tomar muestras de unos pocos en libertad; enjaular solo los mínimos, por poco tiempo ||| 利用已有笔记，在野外给几只取样；只关最少的几只，时间要短
+Cage 40 for a month: more animals, better science ||| Enjaular 40 por un mes: más animales, mejor ciencia ||| 关 40 只一个月：动物越多，科学越好
+Never study the creature ||| No estudiar nunca a la criatura ||| 永远不研究这种生物
+Cage as many as the cage holds ||| Enjaular tantos como quepan en la jaula ||| 笼子装多少就关多少
+The 3Rs: replace, reduce, refine. Answer the question with the least harm. ||| Las 3R: reemplazar, reducir, refinar. Responde la pregunta con el menor daño. ||| 3R 原则：替代、减少、优化。用最小的伤害回答问题。
+You have a flask of strong acid left over after an experiment. What do you do? ||| Te sobra un frasco de ácido fuerte tras un experimento. ¿Qué haces? ||| 实验后你剩下一瓶强酸。你怎么做？
+Neutralise it and dispose of it at the station ||| Neutralizarlo y desecharlo en la estación ||| 中和后在考察站处理掉
+Pour it in the stream: water dilutes it ||| Echarlo al arroyo: el agua lo diluye ||| 倒进小溪：水会稀释它
+Keep it unlabelled in your bag ||| Guardarlo sin etiqueta en la bolsa ||| 不贴标签放在背包里
+Leave it by the road ||| Dejarlo junto al camino ||| 丢在路边
+Plan for waste: protect people and the environment. ||| Planifica los residuos: protege a las personas y al ambiente. ||| 规划废物处理：保护人和环境。
+Your discovery could power a town or be used as a weapon. A buyer wants it kept secret. What do you do? ||| Tu descubrimiento podría abastecer un pueblo o usarse como arma. Alguien quiere comprarlo y mantenerlo en secreto. ¿Qué haces? ||| 你的发现能给一个镇子供电，也可能被用作武器。一个买家想让它保密。你怎么做？
+Publish openly and warn the council about the risks ||| Publicarlo en abierto y advertir al consejo de los riesgos ||| 公开发表，并提醒议会注意风险
+Sell it in secret ||| Venderlo en secreto ||| 秘密卖掉
+Burn your notes ||| Quemar tus notas ||| 烧掉笔记
+Publish it without mentioning any risk ||| Publicarlo sin mencionar ningún riesgo ||| 发表，但不提任何风险
+Openness plus warning about foreseeable misuse lets the community make rules. ||| La apertura, junto con advertir sobre usos indebidos previsibles, permite que la comunidad ponga reglas. ||| 公开并警示可预见的滥用，社会才能制定规则。
+Your data show nothing, but one of 20 ways of splitting them shows an effect. What do you report? ||| Tus datos no muestran nada, pero una de 20 formas de dividirlos muestra un efecto. ¿Qué informas? ||| 你的数据什么也没显示，但 20 种分组方式中有一种显示出效应。你报告什么？
+All 20 tries, or test that split again on new data ||| Los 20 intentos, o probar esa división otra vez con datos nuevos ||| 全部 20 次尝试，或用新数据再检验那个分组
+Only the split that worked ||| Solo la división que funcionó ||| 只报告有效的那个分组
+Nothing: delete the data ||| Nada: borrar los datos ||| 什么都不报：删掉数据
+Change the numbers so the effect is clearer ||| Cambiar los números para que el efecto se vea más claro ||| 改数字，让效应更明显
+With many tries, chance alone gives an "effect". Honest reports say how many tries. ||| Con muchos intentos, el azar solo ya da un "efecto". Los informes honestos dicen cuántos intentos hubo. ||| 尝试次数多了，光靠偶然就会出现“效应”。诚实的报告会说明试了多少次。
+A village sees a creature as sacred and asks you not to sample it. You need its DNA. What do you do? ||| Una aldea considera sagrada a una criatura y te pide no tomarle muestras. Necesitas su ADN. ¿Qué haces? ||| 一个村子把某种生物视为神圣，请你不要取样。你需要它的 DNA。你怎么做？
+Explain your study to the elders, listen, and accept their answer ||| Explicar tu estudio a las personas mayores, escuchar y aceptar su respuesta ||| 向长老解释你的研究，倾听，并接受他们的回答
+Sample it at night ||| Tomar la muestra de noche ||| 晚上偷偷取样
+Pay someone to sample it ||| Pagarle a alguien para que tome la muestra ||| 花钱请别人去取样
+Sample it and tell nobody ||| Tomar la muestra y no decírselo a nadie ||| 取样，不告诉任何人
+Consent and respect: research that breaks trust harms everyone who comes after. ||| Consentimiento y respeto: la investigación que rompe la confianza perjudica a todo quien venga después. ||| 同意与尊重：破坏信任的研究会伤害后来的每一个人。
+A student gives you counts she made for a class project. You use them in your paper. What else? ||| Una estudiante te da conteos que hizo para un proyecto de clase. Los usas en tu artículo. ¿Qué más? ||| 一名学生把她为课堂项目做的计数给了你。你把它们用在论文里。还要做什么？
+Name her and say where the counts came from ||| Nombrarla y decir de dónde vienen los conteos ||| 写上她的名字，并说明计数的来源
+Nothing: they are in your paper now ||| Nada: ya están en tu artículo ||| 什么都不用：它们已经在你的论文里了
+Say you counted them ||| Decir que los contaste tú ||| 说是你自己数的
+Change them a little so they look like yours ||| Cambiarlos un poco para que parezcan tuyos ||| 稍微改一改，让它们看起来像你的
+Credit is fair to her and lets readers check the data. ||| Darle crédito es justo con ella y permite revisar los datos. ||| 注明来源对她公平，也让读者能核查数据。

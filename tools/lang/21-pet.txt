@@ -1,0 +1,151 @@
+# Stage 4e: your animal friend (pet.js).
+# English ||| Spanish ||| Chinese
+
+{0} freezes and stares at something. You look too, and note what happens. ||| {0} se queda inmóvil mirando algo. Miras tú también, y anotas lo que pasa. ||| {0}僵住了，盯着什么东西。你也看过去，记下发生的事。
+{0} goes very still: a rival has just turned up on its own. ||| {0} se queda muy quieto: acaba de aparecer un rival por su cuenta. ||| {0}一动不动：一个对手自己出现了。
+{0} pricks up its ears. Something is about to happen between them. ||| {0} para las orejas. Algo está por pasar entre ellos. ||| {0}竖起了耳朵。它们之间要发生什么了。
+{0} sniffs the air: food has fallen near the {1} on its own. ||| {0} olfatea el aire: cayó comida cerca del {1}, sin que nadie la pusiera. ||| {0}嗅了嗅空气：有食物自己掉到了{1}附近。
+{0} points its nose at a morsel the {1} has just found. ||| {0} apunta con el hocico a un bocado que el {1} acaba de encontrar. ||| {0}用鼻子指着{1}刚找到的一点食物。
+{0} crouches low: prey is moving in the grass near the {1}. ||| {0} se agacha: una presa se mueve en la hierba cerca del {1}. ||| {0}压低了身子：{1}附近的草丛里有猎物在动。
+{0} stares at a bush where something small is stirring. ||| {0} mira fijo un arbusto donde algo pequeño se mueve. ||| {0}盯着一丛灌木，里面有个小东西在动。
+{0} curls up beside you while the weather changes. ||| {0} se acurruca a tu lado mientras cambia el tiempo. ||| {0}在天气变化时蜷在你身边。
+{0} naps; the temperature shifts as the hours go by. ||| {0} duerme la siesta; la temperatura cambia con las horas. ||| {0}打着盹；随着时间流逝，温度在变化。
+{0} sits by a shiny crystal the {1} has just found. ||| {0} se sienta junto a un cristal brillante que el {1} acaba de encontrar. ||| {0}坐在{1}刚找到的一块闪亮晶体旁边。
+{0} watches the {1} lick a salty rock. ||| {0} mira al {1} lamer una roca salada. ||| {0}看着{1}舔一块咸石头。
+{0} flinches at a fizz: two puddles have run together after the rain. ||| {0} se sobresalta con un burbujeo: dos charcos se juntaron tras la lluvia. ||| {0}被一阵嘶嘶声吓了一跳：雨后两个水坑汇到了一起。
+{0} watches a puddle bubble where the ground is warm. ||| {0} mira burbujear un charco donde el suelo está tibio. ||| {0}看着地面温暖处的一个水坑冒泡。
+{0} backs away from a puddle the {1} has stepped into. ||| {0} retrocede ante un charco que pisó el {1}. ||| {0}从{1}踩进去的水坑边退开。
+{0} watches rain fall into a strange puddle by the {1}. ||| {0} mira caer la lluvia en un charco extraño junto al {1}. ||| {0}看着雨落进{1}旁边一个奇怪的水坑。
+{0} blinks: the light has changed on the {1}. ||| {0} parpadea: cambió la luz sobre el {1}. ||| {0}眨了眨眼：{1}身上的光线变了。
+{0} looks up as a cloud moves and the light shifts. ||| {0} mira hacia arriba cuando una nube se mueve y cambia la luz. ||| {0}抬头看着云移动、光线变化。
+{0} jumps as a stone falls from a ledge on its own. It bounces! ||| {0} salta cuando una piedra cae sola de una cornisa. ¡Rebota! ||| {0}一块石头自己从岩架上掉下来，它吓得一跳。石头弹起来了！
+{0} watches a twig drop from a branch. ||| {0} mira caer una ramita de una rama. ||| {0}看着一根小树枝从枝头掉落。
+{0} watches ripples spread in the pond. ||| {0} mira las ondas extenderse en el estanque. ||| {0}看着池塘里的涟漪散开。
+{0} looks at the water: something just fell in. ||| {0} mira el agua: algo acaba de caer. ||| {0}看着水面：有东西刚掉了进去。
+{0} sits quietly while the {1} sorts a pile of seeds. ||| {0} se sienta en silencio mientras el {1} ordena un montón de semillas. ||| {0}安静地坐着，看{1}整理一堆种子。
+{0} watches the {1} count its seeds. How many? ||| {0} mira al {1} contar sus semillas. ¿Cuántas? ||| {0}看着{1}数它的种子。有多少颗？
+{0} watches a pile of stones topple, and the {1} rebuild it. ||| {0} mira cómo se cae una pila de piedras, y el {1} la vuelve a armar. ||| {0}看着一堆石头倒下，{1}又把它垒起来。
+{0} tilts its head as the {1} adds a stone to the pile. ||| {0} ladea la cabeza mientras el {1} agrega una piedra a la pila. ||| {0}歪着头看{1}往石堆上添一块石头。
+{0} watches the group split and regroup. ||| {0} mira cómo el grupo se separa y se vuelve a juntar. ||| {0}看着群体分开又重新聚拢。
+{0} notices a few more of them wandering over. ||| {0} nota que se acercan unos cuantos más. ||| {0}注意到又有几只溜达过来了。
+(A real note for your journal. Good {0}!) ||| (Una nota real para tu diario. ¡Bien, {0}!) ||| （一条真实的日志笔记。干得好，{0}！）
+{0} tries to copy the {1}, {2}. It is not good at it. ||| {0} intenta imitar al {1}, {2}. No le sale bien. ||| {0}想学{1}{2}。学得不太像。
+{0} sneezes. The {1} sneezes back. A greeting? A coincidence? Not enough data. ||| {0} estornuda. El {1} estornuda de vuelta. ¿Un saludo? ¿Una coincidencia? Faltan datos. ||| {0}打了个喷嚏。{1}也回了个喷嚏。是打招呼？还是巧合？数据不够。
+{0} brings the {1} a pebble. The {1} is unimpressed. ||| {0} le lleva un guijarro al {1}. Al {1} no le impresiona. ||| {0}给{1}带来一颗石子。{1}不为所动。
+{0} falls asleep in your notebook bag. You write around it. ||| {0} se duerme en tu bolso de cuadernos. Escribes a su alrededor. ||| {0}在你的笔记本包里睡着了。你绕着它写。
+The {0} chases {1} in a circle. Then {1} chases the {0}. Then both forget why. ||| El {0} persigue a {1} en círculos. Luego {1} persigue al {0}. Luego se olvidan por qué. ||| {0}追着{1}转圈。然后{1}追着{0}。然后两个都忘了为什么。
+{0} watches the {1} with you, very seriously. A tiny scientist. ||| {0} observa al {1} contigo, muy en serio. Ciencia en miniatura. ||| {0}和你一起非常认真地观察{1}。一位小小科学家。
+The lamp of {0} burns steadily: these are people, like the ones who gave it to you. ||| La lámpara de {0} arde con calma: son personas, como quienes te la dieron. ||| {0}的灯稳稳地亮着：这些是人，就像把灯送给你的那些人一样。
+None of the stories from {0} mentions a {1}: a new story for them. ||| Ninguna de las historias de {0} menciona un {1}: una historia nueva para ellas. ||| {0}的故事里没有一个提到{1}：这是给他们的新故事。
+You hold up the lamp of {0}. The {1} looks at the light, curious. ||| Levantas la lámpara de {0}. El {1} mira la luz con curiosidad. ||| 你举起{0}的灯。{1}好奇地看着光。
+The lamp of {0} has lit your way to {1}s before. ||| La lámpara de {0} ya te alumbró el camino hacia otros {1}. ||| {0}的灯以前就照亮过你去找{1}的路。
+One of the stories from {0} is about a {1}: someone long ago wrote down what it did. ||| Una de las historias de {0} trata de un {1}: alguien, hace mucho, anotó lo que hacía. ||| {0}的一个故事讲的是{1}：很久以前有人记下了它做了什么。
+One of the stories from {0} is about an {1}: someone long ago wrote down what it did. ||| Una de las historias de {0} trata de un {1}: alguien, hace mucho, anotó lo que hacía. ||| {0}的一个故事讲的是{1}：很久以前有人记下了它做了什么。
+(A real note: a written record kept by the people of {0}. You credit them.) ||| (Una nota real: un registro escrito que guardó la gente de {0}. Les das el crédito.) ||| （一条真实的笔记：{0}的人们保存的书面记录。你注明了他们的功劳。）
+You hum a song they sing in {0}. The {1} goes still to listen. ||| Tarareas una canción que se canta en {0}. El {1} se queda quieto a escuchar. ||| 你哼起{0}人们唱的一首歌。{1}静下来听。
+The lamp of {0} lights up your notebook as you write. ||| La lámpara de {0} ilumina tu cuaderno mientras escribes. ||| 你写字时，{0}的灯照亮了你的笔记本。
+You shade the lamp of {0} so the light does not bother the {1}. ||| Cubres la lámpara de {0} para que la luz no moleste al {1}. ||| 你遮住{0}的灯，免得光打扰{1}。
+FEED ||| ALIMENTAR ||| 喂食
+PLAY ||| JUGAR ||| 玩耍
+TEACH ||| ENSEÑAR ||| 教它
+HOW IS IT? ||| ¿CÓMO ESTÁ? ||| 它怎么样？
+SAY GOODBYE ||| DESPEDIRSE ||| 道别
+STAY TOGETHER ||| SEGUIR JUNTOS ||| 继续在一起
+GOODBYE ||| ADIÓS ||| 再见
+LISTEN ||| ESCUCHAR ||| 倾听
+You have no BAIT to share. {0} sniffs your empty pockets, hopefully. (Supply crates and MARKETS have bait.) ||| No tienes CEBO para compartir. {0} olfatea tus bolsillos vacíos, con esperanza. (Las cajas de suministros y los MERCADOS tienen cebo.) ||| 你没有诱饵可以分享。{0}满怀希望地嗅着你空空的口袋。（补给箱和市场里有诱饵。）
+{0} is still full. It sniffs the bait politely and looks away. ||| {0} todavía está satisfecho. Olfatea el cebo con educación y mira hacia otro lado. ||| {0}还饱着呢。它礼貌地嗅了嗅诱饵，把头扭开了。
+You share some BAIT with {0}. {1} ||| Compartes un poco de CEBO con {0}. {1} ||| 你和{0}分享了一些诱饵。{1}
+Bond +2 ({0}). ||| Vínculo +2 ({0}). ||| 亲密度 +2（{0}）。
+Bond +1 ({0}). ||| Vínculo +1 ({0}). ||| 亲密度 +1（{0}）。
+shy ||| tímido ||| 害羞
+curious ||| curioso ||| 好奇
+loyal ||| leal ||| 忠诚
+inseparable ||| inseparable ||| 形影不离
+{0} is too unwell to play. It curls up beside you. (An ANIMAL SHELTER can help.) ||| {0} se siente demasiado mal para jugar. Se acurruca a tu lado. (Un REFUGIO DE ANIMALES puede ayudar.) ||| {0}身体不舒服，玩不了。它蜷在你身边。（动物收容所能帮忙。）
+While playing, {0} lights up a corner of the map: 1 DNA SWAB was lying there! ||| Jugando, {0} ilumina un rincón del mapa: ¡había 1 HISOPO DE ADN tirado ahí! ||| 玩耍时，{0}照亮了地图的一角：那里躺着 1 个 DNA 拭子！
+While playing, {0} lights up a corner of the map: 1 BAIT was lying there! ||| Jugando, {0} ilumina un rincón del mapa: ¡había 1 CEBO tirado ahí! ||| 玩耍时，{0}照亮了地图的一角：那里躺着 1 份诱饵！
+While playing, {0} digs something up: 1 DNA SWAB! ||| Jugando, {0} desentierra algo: ¡1 HISOPO DE ADN! ||| 玩耍时，{0}挖出了东西：1 个 DNA 拭子！
+While playing, {0} digs something up: 1 BAIT! ||| Jugando, {0} desentierra algo: ¡1 CEBO! ||| 玩耍时，{0}挖出了东西：1 份诱饵！
+{0} is a bit tired from the last game, but it had fun. ||| {0} está un poco cansado del último juego, pero se divirtió. ||| {0}上一轮玩得有点累了，不过玩得很开心。
+{0}, a {1} ({2}). It feels {3} around you (bond {4}). ||| {0}, un {1} ({2}). Contigo se siente {3} (vínculo {4}). ||| {0}，一只{1}（{2}）。它在你身边感到{3}（亲密度 {4}）。
+Together you have watched 0 kinds of creature. ||| Juntos aún no han observado ninguna clase de criatura. ||| 你们还没有一起观察过任何种类的生物。
+Together you have watched 1 kind of creature. Its favourite moment: {0}. ||| Juntos han observado 1 clase de criatura. Su momento favorito: {0}. ||| 你们一起观察了 1 种生物。它最喜欢的时刻：{0}。
+Together you have watched {0} kinds of creature. Its favourite moment: {1}. ||| Juntos han observado {0} clases de criaturas. Su momento favorito: {1}. ||| 你们一起观察了 {0} 种生物。它最喜欢的时刻：{1}。
+meeting the {0}s ||| conocer a los {0} ||| 遇见{0}
+You know how its kind behaves, so you understand {0} better than most. ||| Sabes cómo se comporta su especie, así que entiendes a {0} mejor que casi nadie. ||| 你了解它的同类怎样行事，所以你比大多数人更懂{0}。
+You still have not cracked how its own kind behaves. {0} keeps its secrets. ||| Todavía no descifraste cómo se comporta su especie. {0} guarda sus secretos. ||| 你还没破解它的同类怎样行事。{0}守着自己的秘密。
+It redraws itself, row by row, perfectly content. ||| Se redibuja, fila por fila, muy a gusto. ||| 它一行一行地重绘自己，心满意足。
+It is coughing and sneezing. It needs a vet: any ANIMAL SHELTER. ||| Tose y estornuda. Necesita veterinaria: cualquier REFUGIO DE ANIMALES. ||| 它在咳嗽、打喷嚏。它需要兽医：任何一家动物收容所都行。
+It is scratching and scratching. It needs a vet: any ANIMAL SHELTER. ||| Se rasca y se rasca. Necesita veterinaria: cualquier REFUGIO DE ANIMALES. ||| 它一直在挠痒。它需要兽医：任何一家动物收容所都行。
+{0} is coughing and sneezing. It does not look well. ||| {0} tose y estornuda. No se ve bien. ||| {0}在咳嗽、打喷嚏。看起来不太好。
+{0} is scratching and scratching. It does not look well. ||| {0} se rasca y se rasca. No se ve bien. ||| {0}一直在挠痒。看起来不太好。
+An ANIMAL SHELTER can find out what it has and treat it (HEAL MY FRIEND). ||| Un REFUGIO DE ANIMALES puede averiguar qué tiene y tratarlo (CURAR A MI AMISTAD). ||| 动物收容所能查出它得了什么病并治疗（治好我的朋友）。
+It looks hungry. A little BAIT would make its day. ||| Parece tener hambre. Un poco de CEBO le alegraría el día. ||| 它看起来饿了。一点诱饵就能让它开心一整天。
+It looks well fed and content. ||| Se ve bien alimentado y contento. ||| 它看起来吃得饱饱的，很满足。
+Really say goodbye to {0}? ||| ¿De verdad te despides de {0}? ||| 真的要和{0}道别吗？
+{0} wiggles with relief. ||| {0} se menea aliviado. ||| {0}松了一口气，扭来扭去。
+You open your field computer and let {0} go. It slips back into the falling numbers. ||| Abres tu computadora de campo y dejas ir a {0}. Se desliza de vuelta entre los números que caen. ||| 你打开野外电脑，放{0}走了。它溜回了落下的数字之中。
+Somewhere in the code, a little pattern keeps your rule. ||| En algún lugar del código, un pequeño patrón guarda tu regla. ||| 在代码的某处，一个小图案守着你的规则。
+You walk {0} back to your farm. The other {1}s crowd around it. ||| Acompañas a {0} de vuelta a tu granja. Los demás {1} se juntan a su alrededor. ||| 你把{0}送回农场。其他{1}都围了过来。
+It looks back at you once. You can always visit. ||| Se da vuelta a mirarte una vez. Siempre puedes ir a visitarlo. ||| 它回头看了你一眼。你随时可以去看它。
+You walk {0} to the edge of the water. It hesitates... then runs to its own kind. ||| Acompañas a {0} hasta la orilla del agua. Duda... y luego corre hacia los suyos. ||| 你把{0}送到水边。它犹豫了一下……然后奔向了同类。
+You walk {0} to the edge of the wild. It hesitates... then runs to its own kind. ||| Acompañas a {0} hasta el borde de la naturaleza. Duda... y luego corre hacia los suyos. ||| 你把{0}送到荒野边上。它犹豫了一下……然后奔向了同类。
+Somewhere out there, a {0} remembers you. ||| En algún lugar, un {0} se acuerda de ti. ||| 在外面的某个地方，有一只{0}记得你。
+By the light of the lamp you read one of the stories from {0}: ||| A la luz de la lámpara lees una de las historias de {0}: ||| 借着灯光，你读了一个来自{0}的故事：
+You hum a tune from {0} by the lamp's light. ||| A la luz de la lámpara tarareas una melodía de {0}. ||| 在灯光下，你哼起一首{0}的曲子。
+Spirit of {0} ||| Espíritu de {0} ||| {0}之灵
+The {0} walks with you ||| El {0} te acompaña ||| {0}与你同行
+Let the {0} go home? ||| ¿Dejas que el {0} vuelva a casa? ||| 让{0}回家吗？
+The light of {0} brightens. ||| La luz de {0} brilla más. ||| {0}的光更亮了。
+The little light circles you once and drifts off toward {0}. ||| La lucecita da una vuelta a tu alrededor y se aleja flotando hacia {0}. ||| 小小的光绕着你转了一圈，朝{0}飘去。
+The partnership goes on: you can walk with it again from the teahouse. ||| La alianza sigue: puedes volver a caminar con ella desde la casa de té. ||| 伙伴关系还在继续：你可以从茶馆再带上它同行。
+{0} gobbles it down and licks its whiskers. ||| {0} se lo traga y se relame los bigotes. ||| {0}一口吞下，舔了舔胡须。
+{0} sniffs it carefully, as if checking its formula, then eats it. ||| {0} lo olfatea con cuidado, como revisando su fórmula, y luego se lo come. ||| {0}仔细地嗅了嗅，好像在检查它的化学式，然后吃掉了。
+{0} bounces the bait twice before eating it. Elastic, apparently. ||| {0} hace rebotar el cebo dos veces antes de comerlo. Elástico, al parecer. ||| {0}把诱饵弹了两下才吃。看来是有弹性的。
+{0} counts the crumbs into neat little piles. Then eats them in order. ||| {0} cuenta las migas en montoncitos ordenados. Luego se las come en orden. ||| {0}把碎屑数成整齐的小堆。然后按顺序吃掉。
+{0} eats happily. ||| {0} come feliz. ||| {0}吃得很开心。
+You flip one cell of {0}'s first row. A whole new pattern grows from it, row by row. ||| Cambias una celda de la primera fila de {0}. Un patrón entero nuevo crece de ella, fila por fila. ||| 你翻转了{0}第一行的一个格子。一整个新图案从它长出来，一行接一行。
+{0} draws a triangle inside a triangle inside a triangle. Then it does it again. ||| {0} dibuja un triángulo dentro de un triángulo dentro de un triángulo. Y lo vuelve a hacer. ||| {0}画了一个三角形套三角形套三角形。然后又画了一遍。
+You play hide-and-seek in the grass. {0} always hides in the same bush. ||| Juegan a las escondidas en la hierba. {0} siempre se esconde en el mismo arbusto. ||| 你们在草丛里玩捉迷藏。{0}总是藏在同一丛灌木里。
+{0} stalks a leaf, pounces, and proudly brings it to you. ||| {0} acecha una hoja, salta sobre ella y te la trae con orgullo. ||| {0}悄悄靠近一片叶子，扑上去，然后骄傲地叼来给你。
+{0} blows bubbles in a puddle. They pop in pretty colours. ||| {0} hace burbujas en un charco. Revientan en colores bonitos. ||| {0}在水坑里吹泡泡。泡泡破开时五颜六色。
+You play "guess the smell". {0} wins every round. ||| Juegan a "adivina el olor". {0} gana todas las rondas. ||| 你们玩“猜气味”。{0}每一轮都赢。
+You toss a pebble; {0} brings it back. Every throw lands a little shorter. Friction! ||| Lanzas un guijarro; {0} lo trae de vuelta. Cada tiro cae un poco más cerca. ¡Fricción! ||| 你扔出一颗石子；{0}把它叼回来。每次都落得近一点。摩擦力！
+{0} rolls down a slope, faster and faster, squeaking all the way. ||| {0} rueda por una pendiente, cada vez más rápido, chillando todo el camino. ||| {0}从斜坡上滚下来，越滚越快，一路吱吱叫。
+You line up pebbles; {0} adds one more every time. 1, 2, 3... ||| Pones guijarros en fila; {0} agrega uno más cada vez. 1, 2, 3... ||| 你把石子排成一排；{0}每次都再加一颗。1、2、3……
+{0} hops in a perfect pattern: two left, one right, repeat. ||| {0} salta con un patrón perfecto: dos a la izquierda, uno a la derecha, y otra vez. ||| {0}按完美的规律跳：左两下，右一下，重复。
+You play with {0}. It is a very good time. ||| Juegas con {0}. Lo pasan muy bien. ||| 你和{0}一起玩。非常愉快。
+{0} turns toward you, eager to learn. ||| {0} se gira hacia ti, con ganas de aprender. ||| {0}转向你，渴望学习。
+But you have not established any rule yet. Get one through PEER REVIEW at a FIELD STATION, then come back and teach it. ||| Pero todavía no estableciste ninguna regla. Consigue una mediante REVISIÓN POR PARES en una ESTACIÓN DE CAMPO, y vuelve a enseñarla. ||| 但你还没有确立任何规则。先去考察站通过同行评审确立一条，再回来教它。
+{0} points at a picture of a {1} in your journal. "How does its {2} work?" ||| {0} señala un dibujo de un {1} en tu diario. "¿Cómo funciona su {2}?" ||| {0}指着你日志里的一幅{1}的图。“它的{2}是怎么回事？”
+{0} points at a picture of an {1} in your journal. "How does its {2} work?" ||| {0} señala un dibujo de un {1} en tu diario. "¿Cómo funciona su {2}?" ||| {0}指着你日志里的一幅{1}的图。“它的{2}是怎么回事？”
+Teach {0} the rule. If you are not sure, your JOURNAL has your notes. ||| Enséñale la regla a {0}. Si no estás seguro, tu DIARIO tiene tus notas. ||| 把规则教给{0}。如果你不确定，你的日志里有笔记。
+TEACH {0}: {1} {2} ||| ENSEÑAR A {0}: {1} {2} ||| 教{0}：{1} {2}
+{0} runs off and watches a {1}. It guesses: "{2}"... ||| {0} sale corriendo y observa un {1}. Adivina: "{2}"... ||| {0}跑开去观察一只{1}。它猜：“{2}”……
+{0} runs off and watches an {1}. It guesses: "{2}"... ||| {0} sale corriendo y observa un {1}. Adivina: "{2}"... ||| {0}跑开去观察一只{1}。它猜：“{2}”……
+{0} drifts off and watches a {1}. It guesses: "{2}"... ||| {0} se aleja flotando y observa un {1}. Adivina: "{2}"... ||| {0}飘开去观察一只{1}。它猜：“{2}”……
+{0} drifts off and watches an {1}. It guesses: "{2}"... ||| {0} se aleja flotando y observa un {1}. Adivina: "{2}"... ||| {0}飘开去观察一只{1}。它猜：“{2}”……
+...and that is exactly what happens! {0} bounces proudly. It learned it from you. ||| ...¡y eso es exactamente lo que pasa! {0} salta con orgullo. Lo aprendió de ti. ||| ……结果正是如此！{0}骄傲地蹦了起来。这是它跟你学的。
+...and that is exactly what happens! {0} glows brighter. It learned it from you. ||| ...¡y eso es exactamente lo que pasa! {0} brilla más. Lo aprendió de ti. ||| ……结果正是如此！{0}亮了起来。这是它跟你学的。
+...but this one did otherwise: "{0}". {1} looks puzzled. ||| ...pero este hizo otra cosa: "{0}". {1} parece desconcertado. ||| ……但这一只的表现不一样：“{0}”。{1}一脸困惑。
+...but this one did otherwise: "{0}". {1} flickers, puzzled. ||| ...pero este hizo otra cosa: "{0}". {1} parpadea, desconcertado. ||| ……但这一只的表现不一样：“{0}”。{1}困惑地闪烁着。
+Maybe the rule you taught was not quite right. Check your notes in the JOURNAL and teach {0} again: that is how teachers learn too. ||| Quizás la regla que enseñaste no era del todo correcta. Revisa tus notas en el DIARIO y vuelve a enseñarle a {0}: así también aprende quien enseña. ||| 也许你教的规则不太对。查看日志里的笔记，再教{0}一次：老师也是这样学习的。
+A flicker in your field computer: one of the {0} patterns from your server farm has copied itself along with you! ||| Un parpadeo en tu computadora de campo: ¡uno de los patrones {0} de tu granja de servidores se copió para acompañarte! ||| 你的野外电脑闪了一下：你服务器农场里的一个{0}图案把自己复制过来跟着你了！
+Your field computer beeps. A {0} pattern, the kind you met in the code, has been redrawing itself in a corner of the screen all day. ||| Tu computadora de campo pita. Un patrón {0}, del tipo que conociste en el código, se ha estado redibujando en una esquina de la pantalla todo el día. ||| 你的野外电脑嘀了一声。一个{0}图案，就是你在代码里遇到的那种，一整天都在屏幕角落里重绘自己。
+Something rustles behind you. One of the {0}s from your farm has slipped out and followed you all the way here! ||| Algo cruje detrás de ti. ¡Uno de los {0} de tu granja se escapó y te siguió hasta aquí! ||| 身后传来沙沙声。你农场里的一只{0}溜了出来，一路跟你到了这里！
+Something rustles behind you. A {0}, the same kind you met before, has been following you for a while. ||| Algo cruje detrás de ti. Un {0}, de la misma especie que conociste antes, te viene siguiendo hace un rato. ||| 身后传来沙沙声。一只{0}，和你以前遇到的是同一种，已经跟了你一阵子。
+(Face your friend and press A to spend time with it.) ||| (Ponte frente a tu amistad y pulsa A para pasar tiempo juntos.) ||| （面向你的朋友并按 A，和它待一会儿。）
+{0} squeaks: it has found its own kind! The {1}s sniff it all over. ||| {0} chilla: ¡encontró a los suyos! Los {1} lo olfatean de arriba abajo. ||| {0}吱吱叫：它找到同类了！那些{1}把它从头到脚嗅了个遍。
+{0} hides behind your leg. Even among its own kind, it is a little shy. ||| {0} se esconde detrás de tu pierna. Incluso entre los suyos, es un poco tímido. ||| {0}躲到你腿后面。即使在同类中间，它也有点害羞。
+{0} has never seen a {1} before. Its eyes go very, very round. ||| {0} nunca había visto un {1}. Se le ponen los ojos muy, muy redondos. ||| {0}从没见过{1}。它的眼睛瞪得圆圆的。
+{0} and the {1} stare at each other. Neither blinks. {2} loses. ||| {0} y el {1} se miran fijo. Nadie parpadea. Pierde {2}. ||| {0}和{1}互相盯着。谁都不眨眼。{2}输了。
+{0} puffs itself up to look bigger. The {1} is not impressed. ||| {0} se infla para parecer más grande. Al {1} no le impresiona. ||| {0}鼓起身子想显得大一点。{1}不为所动。
+{0} remembers the {1}s and waves a paw. One of them waves back. Probably. ||| {0} se acuerda de los {1} y saluda con una pata. Uno le devuelve el saludo. Probablemente. ||| {0}记得那些{1}，挥了挥爪子。其中一只也挥了回来。大概吧。
+{0} sits down politely, like you taught it. Well, like it taught itself. ||| {0} se sienta con educación, como le enseñaste. Bueno, como aprendió solo. ||| {0}礼貌地坐下，就像你教它的那样。好吧，是它自己学会的。
+It is limping. It needs a vet: any ANIMAL SHELTER. ||| Cojea. Necesita veterinaria: cualquier REFUGIO DE ANIMALES. ||| 它一瘸一拐的。它需要兽医：任何一家动物收容所都行。
+{0} is limping. It does not look well. ||| {0} cojea. No se ve bien. ||| {0}一瘸一拐的。看起来不太好。
+Together you have watched 1 kind of creature. It stays while {0} trusts you. ||| Juntos han observado 1 clase de criatura. Se queda mientras {0} confíe en ti. ||| 你们一起观察了 1 种生物。只要{0}信任你，它就会留下。
+Together you have watched {0} kinds of creature. It stays while {1} trusts you. ||| Juntos han observado {0} clases de criaturas. Se queda mientras {1} confíe en ti. ||| 你们一起观察了 {0} 种生物。只要{1}信任你，它就会留下。
+Together you have watched 0 kinds of creature. It stays while {0} trusts you. ||| Juntos aún no han observado criaturas. Se queda mientras {0} confíe en ti. ||| 你们还没有一起观察过生物。只要{0}信任你，它就会留下。
+The {0}: the lamp the people of {1} gave you, and their stories. It carries their memory and good will with you. It feels {2} around you (bond {3}). ||| El {0}: la lámpara que te dio la gente de {1}, y sus historias. Lleva contigo su memoria y su buena voluntad. Contigo se siente {2} (vínculo {3}). ||| {0}：{1}的人们送给你的灯，还有他们的故事。它带着他们的记忆和善意与你同行。它在你身边感到{2}（亲密度 {3}）。

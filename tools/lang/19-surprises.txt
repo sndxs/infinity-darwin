@@ -1,0 +1,184 @@
+# Stage 4c: surprises on the road (gen/surprises.js) and their ethics questions.
+# English ||| Spanish ||| Chinese
+
+The eclipse ||| El eclipse ||| 日食
+The sky darkens in the middle of the day... an ECLIPSE! ||| El cielo se oscurece en pleno día... ¡un ECLIPSE! ||| 大白天天空突然暗了下来……日食！
+For a little while the rarer creatures of this place come out. Are they reacting to the light, or to the time of day? ||| Por un rato salen las criaturas más raras de este lugar. ¿Reaccionan a la luz, o a la hora del día? ||| 有那么一会儿，这里较稀有的生物出来了。它们是对光线有反应，还是对一天中的时刻有反应？
+The migration ||| La migración ||| 迁徙
+The ground trembles: a great seasonal MIGRATION crosses your path! ||| La tierra tiembla: ¡una gran MIGRACIÓN estacional cruza tu camino! ||| 大地在震动：一场大规模的季节性迁徙穿过你的路！
+For a few hours, creatures are everywhere. A good moment to sample DNA from many individuals: bigger samples, stronger claims. ||| Durante unas horas hay criaturas por todas partes. Buen momento para tomar ADN de muchos individuos: muestras más grandes, afirmaciones más fuertes. ||| 接下来几个小时，到处都是生物。正好可以采集很多个体的 DNA：样本越大，结论越有力。
+The storm ||| La tormenta ||| 暴风雨
+Dark clouds... a STORM! The animals hide. ||| Nubes oscuras... ¡una TORMENTA! Los animales se esconden. ||| 乌云密布……暴风雨！动物们都躲起来了。
+A ranger shares her shelter and two BAITS: "They will come out again when it passes." ||| Una guardaparques comparte su refugio y dos CEBOS: "Volverán a salir cuando pase." ||| 一位护林员和你分享她的避雨处，还给了你两份诱饵：“雨停了它们就会出来。”
+The old naturalist ||| La vieja naturalista ||| 老博物学家
+An old naturalist sits by the road. "Fifty years I've studied this land." ||| Una vieja naturalista está sentada junto al camino. "Cincuenta años llevo estudiando esta tierra." ||| 一位老博物学家坐在路边。“我研究这片土地五十年了。”
+"Look for {0} in {1}. I never cracked its rule. Maybe you will." ||| "Busca {0} en {1}. Nunca descifré su regla. Quizás tú sí." ||| “去{1}找找{0}。我一直没破解它的规则。也许你可以。”
+She gives you a LENS and 2 DNA SWABS. ||| Te da una LUPA y 2 HISOPOS DE ADN. ||| 她给了你一个放大镜和 2 个 DNA 拭子。
+The little stray ||| El pequeño callejero ||| 小流浪者
+It seems to like the way you watch things: quietly, carefully. ||| Parece que le gusta cómo miras las cosas: en silencio, con cuidado. ||| 它似乎喜欢你观察事物的方式：安静、仔细。
+It sits down and looks at your notebook. It seems to like the way you watch things: quietly, carefully. ||| Se sienta y mira tu cuaderno. Parece que le gusta cómo miras las cosas: en silencio, con cuidado. ||| 它坐下来看着你的笔记本。它似乎喜欢你观察事物的方式：安静、仔细。
+Take the {0} along? ||| ¿Llevas a {0} contigo? ||| 带上{0}吗？
+Yes! Be my friend. ||| ¡Sí! Seamos amigos. ||| 好！做我的朋友吧。
+{0}, very pleased with itself. You name it {1}: your new FRIEND will follow you and watch the creatures with you. ||| {0}, muy satisfecho. Le pones de nombre {1}: tu nueva AMISTAD te seguirá y observará las criaturas contigo. ||| {0}，非常得意。你给它起名叫{1}：你的新朋友会跟着你，和你一起观察生物。
+No: it belongs in the code. ||| No: su lugar es el código. ||| 不：它属于代码。
+No: walk it back to the farm. ||| No: llevarlo de vuelta a la granja. ||| 不：把它送回农场。
+No: it belongs with its family. ||| No: su lugar es con su familia. ||| 不：它属于它的家族。
+It blinks once and redraws itself back into the numbers. ||| Parpadea una vez y se vuelve a dibujar en los números. ||| 它眨了一下眼，重新变回了数字。
+You walk it home. It looks back at you twice. ||| Lo acompañas a casa. Se da vuelta a mirarte dos veces. ||| 你送它回家。它回头看了你两次。
+It looks at you, then scampers back into the grass. Maybe you will meet again. ||| Te mira, y vuelve corriendo a la hierba. Quizás se vuelvan a encontrar. ||| 它看了看你，然后跑回了草丛。也许你们还会再见。
+The curious kid ||| La niña curiosa ||| 好奇的孩子
+A kid runs up to you. "Why does the {0} do what it does?" ||| Una niña corre hacia ti. "¿Por qué el {0} hace lo que hace?" ||| 一个孩子跑过来问你：“{0}为什么会那样做？”
+What do you answer? ||| ¿Qué le respondes? ||| 你怎么回答？
+"I watched many of them and tested ideas." ||| "Observé a muchos y puse ideas a prueba." ||| “我观察了很多只，还检验了一些想法。”
+"Whoa. So you can KNOW, not just guess?" The kid runs off to watch a beetle. ||| "¡Guau! ¿Entonces se puede SABER, no solo adivinar?" La niña se va corriendo a mirar un escarabajo. ||| “哇。所以你能知道，而不只是猜？”孩子跑去看甲虫了。
+"Because that is how they are." ||| "Porque así son." ||| “因为它们就是那样。”
+"Oh." The kid looks disappointed. A scientist would say how she knows. ||| "Ah." La niña parece decepcionada. Quien hace ciencia diría cómo lo sabe. ||| “哦。”孩子看起来很失望。科学家会说出自己是怎么知道的。
+"Nobody can ever know." ||| "Nadie puede saberlo nunca." ||| “谁也不可能知道。”
+"Really?" The kid frowns. But you DO know some rules: you tested them. ||| "¿En serio?" La niña frunce el ceño. Pero tú SÍ conoces algunas reglas: las pusiste a prueba. ||| “真的吗？”孩子皱起眉头。可你确实知道一些规则：你检验过它们。
+The journalist ||| La periodista ||| 记者
+A journalist with a notebook: "Tell our readers about your discovery!" ||| Una periodista con una libreta: "¡Cuéntales tu descubrimiento a nuestros lectores!" ||| 一位拿着笔记本的记者：“跟我们的读者讲讲你的发现吧！”
+What do you say? ||| ¿Qué dices? ||| 你怎么说？
+"It follows a rule in every case I tested." ||| "Sigue una regla en cada caso que probé." ||| “在我测试的每种情况下，它都遵循一条规则。”
+A fair article appears in the morning paper. Readers trust what you say now, and a farmer writes to offer you forty years of his grandmother's field notes. ||| Sale un artículo justo en el diario de la mañana. Ahora la gente confía en lo que dices, y un granjero te escribe para ofrecerte cuarenta años de notas de campo de su abuela. ||| 早报上登了一篇公正的文章。读者现在信任你说的话，一位农民还写信给你，愿意把他奶奶四十年的野外笔记给你。
+"It will cure every disease!" ||| "¡Curará todas las enfermedades!" ||| “它能治愈所有疾病！”
+The headline sells papers... until a reader writes in to correct it. Your colleagues wince. ||| El titular vende diarios... hasta que alguien escribe para corregirlo. Tus colegas hacen una mueca. ||| 这个标题卖出了很多报纸……直到一位读者来信纠正。你的同事们直皱眉。
+"It is complicated. No comment." ||| "Es complicado. Sin comentarios." ||| “很复杂。无可奉告。”
+The article ends up being about someone else. ||| El artículo termina siendo sobre otra persona. ||| 最后那篇文章写的是别人。
+The skeptic ||| El escéptico ||| 怀疑者
+A man blocks the road. "Your published rule? Nonsense! I don't believe it." ||| Un hombre te cierra el paso. "¿Tu regla publicada? ¡Tonterías! No me la creo." ||| 一个男人拦住了路。“你发表的规则？胡说！我不信。”
+How do you answer? ||| ¿Cómo respondes? ||| 你怎么回应？
+Show him your notes, case by case. ||| Mostrarle tus notas, caso por caso. ||| 把笔记一条条给他看。
+He reads every note... "Hm. I will go and look myself." A good answer: evidence, not anger. ||| Lee cada nota... "Mmm. Iré a verlo por mí mismo." Una buena respuesta: evidencia, no enojo. ||| 他读了每一条笔记……“嗯。我自己去看看。”好的回应：用证据，而不是怒气。
+"I am the scientist. Trust me." ||| "Yo soy quien investiga. Confía en mí." ||| “我是科学家。相信我。”
+"That is what they all say." He leaves unconvinced. Authority is not evidence. ||| "Eso dicen todos." Se va sin convencerse. La autoridad no es evidencia. ||| “他们都这么说。”他没被说服就走了。权威不是证据。
+Walk away. ||| Irte. ||| 走开。
+You walk on. Later you wonder whether a good case would have convinced him. ||| Sigues tu camino. Más tarde te preguntas si un buen argumento lo habría convencido. ||| 你继续往前走。后来你想，一个好的论证会不会说服他。
+The perfect result ||| El resultado perfecto ||| 完美的结果
+A colleague shows you a paper: "In 10 different herds, EXACTLY half had the variant. Every single time!" ||| Una colega te muestra un artículo: "En 10 rebaños distintos, EXACTAMENTE la mitad tenía la variante. ¡Todas las veces!" ||| 一位同事给你看一篇论文：“在 10 个不同的群体里，正好一半带有这个变异。每一次都是！”
+What do you think? ||| ¿Qué opinas? ||| 你怎么看？
+Suspicious: real samples vary. ||| Sospechoso: las muestras reales varían. ||| 可疑：真实的样本会有波动。
+Right. Samples of a population vary: exactly 50% ten times in a row is too good to be true. The paper is later retracted. ||| Exacto. Las muestras de una población varían: exactamente 50% diez veces seguidas es demasiado bueno para ser verdad. Más tarde el artículo se retracta. ||| 对。种群的样本会波动：连续十次正好 50% 好得不像真的。后来这篇论文被撤稿了。
+Great: very consistent data. ||| Genial: datos muy consistentes. ||| 很好：数据非常一致。
+Your colleague tries to repeat it and cannot. The authors retract the paper: the numbers were invented. Real samples never come out that even. ||| Tu colega intenta repetirlo y no puede. La autoría retracta el artículo: los números eran inventados. Las muestras reales nunca salen tan parejas. ||| 你的同事试着重复，却做不出来。作者撤回了论文：数字是编造的。真实的样本从不会那么整齐。
+The rain and the hunger ||| La lluvia y el hambre ||| 雨与饥饿
+A farmer: "When it rains, the creatures eat my crops. My almanac proves it!" ||| Un granjero: "Cuando llueve, las criaturas se comen mis cultivos. ¡Mi almanaque lo prueba!" ||| 一位农民说：“一下雨，生物就来吃我的庄稼。我的历书能证明！”
+You check: rainy weeks are also the spring weeks, when young animals are born and hungry. ||| Revisas: las semanas de lluvia también son las de primavera, cuando nacen las crías y tienen hambre. ||| 你核查了一下：下雨的那几周也正是春天，幼崽出生、饥饿的时候。
+Does rain make them eat more? ||| ¿La lluvia hace que coman más? ||| 雨会让它们吃得更多吗？
+Not proven: spring could cause both. ||| No está probado: la primavera podría causar ambas cosas. ||| 未经证实：可能是春天导致了这两者。
+Exactly: spring is a confounder. To test the rain itself, compare rainy and dry days within the same season. ||| Exacto: la primavera es un factor de confusión. Para probar la lluvia en sí, compara días de lluvia y días secos dentro de la misma estación. ||| 没错：春天是一个混杂因素。要检验雨本身，就要在同一季节里比较雨天和晴天。
+Yes, the almanac shows it. ||| Sí, el almanaque lo muestra. ||| 是的，历书显示了。
+The farmer nods... but the same almanac shows rainy autumns with no hungry creatures at all. Two things happening together do not prove one causes the other. ||| El granjero asiente... pero el mismo almanaque muestra otoños lluviosos sin ninguna criatura hambrienta. Que dos cosas pasen juntas no prueba que una cause la otra. ||| 农民点点头……可同一本历书里也有多雨的秋天，却根本没有饥饿的生物。两件事同时发生，并不能证明一件导致了另一件。
+The smuggler ||| El contrabandista ||| 走私者
+A man in a long coat opens a case of jars. "RARE specimens from far lands. Cheap, for you." ||| Un hombre de abrigo largo abre una maleta con frascos. "Ejemplares RAROS de tierras lejanas. Baratos, para ti." ||| 一个穿长大衣的男人打开一箱罐子。“来自远方的稀有标本。便宜卖给你。”
+What do you do? ||| ¿Qué haces? ||| 你怎么做？
+Ask for DNA and where they came from. ||| Pedir ADN y de dónde vienen. ||| 要求看 DNA 和来源。
+He mumbles and hurries off. The jars were painted lizards, taken from a protected park. A ranger thanks you, and the poachers are found before they take more. ||| Murmura algo y se va de prisa. Los frascos eran lagartijas pintadas, sacadas de un parque protegido. Una guardaparques te lo agradece, y encuentran a los cazadores furtivos antes de que se lleven más. ||| 他嘟囔着匆匆走了。那些罐子里是涂了颜料的蜥蜴，是从保护区里抓来的。护林员向你道谢，偷猎者在拿走更多之前就被找到了。
+Buy one (20 cr). ||| Comprar uno (20 cr). ||| 买一个（20 信用点）。
+Back at camp the "rare specimen" washes off: paint. Always check where data comes from. ||| De vuelta en el campamento, el "ejemplar raro" se destiñe: era pintura. Siempre verifica de dónde vienen los datos. ||| 回到营地，“稀有标本”一洗就掉色了：是颜料。永远要核实数据的来源。
+The giant ||| El gigante ||| 巨型个体
+You see a {0} twice the normal size! ||| ¡Ves un {0} del doble del tamaño normal! ||| 你看到一只{0}，有正常体型的两倍大！
+Is it a new species? ||| ¿Es una especie nueva? ||| 它是新物种吗？
+Maybe not: check its DNA and behaviour. ||| Quizás no: revisar su ADN y su conducta. ||| 未必：检查它的 DNA 和行为。
+Its DNA matches the other {0}, and it follows the same rule. Individuals vary; one big one is not a new species. ||| Su ADN coincide con el de los demás {0}, y sigue la misma regla. Los individuos varían; uno grande no es una especie nueva. ||| 它的 DNA 和其他{0}一样，也遵循同样的规则。个体之间会有差异；一只大的并不是新物种。
+Yes! Name it right away. ||| ¡Sí! Ponerle nombre ya mismo. ||| 是！马上给它命名。
+The station checks its DNA: same species, just a big individual. Better to test before naming. ||| La estación revisa su ADN: la misma especie, solo un individuo grande. Mejor probar antes de nombrar. ||| 考察站检查了它的 DNA：同一物种，只是个大个子。命名之前最好先检验。
+A letter from Darwin ||| Una carta de Darwin ||| 达尔文的来信
+A letter from Charles! "Dear friend, the people at the harbour tell me of the far continents: other families of creatures, other rules, and people with knowledge of their own. When you cross the sea, I shall follow on the next ferry. ||| ¡Una carta de Charles! "Querida amistad: la gente del puerto me habla de los continentes lejanos: otras familias de criaturas, otras reglas, y gente con su propio saber. Cuando cruces el mar, te seguiré en el próximo ferri. ||| 查尔斯的来信！“亲爱的朋友，港口的人们跟我讲起远方的大陆：别的生物家族，别的规则，还有拥有自己知识的人们。等你渡过大海，我会坐下一班渡轮跟上。
+Enclosed, a little money for your voyage: the FERRY sails from every HARBOUR on the coast. And dive too: the sea hides worlds of its own." ||| Te adjunto un poco de dinero para el viaje: el FERRI sale de cada PUERTO de la costa. Y bucea también: el mar esconde mundos propios." ||| 随信附上一点旅费：海岸上的每个港口都有渡轮。也去潜水吧：大海里藏着自己的世界。”
+The fisher's tale ||| El relato de la pescadora ||| 渔民的故事
+A fisher mends her net. "There are shipwrecks out past the coast, you know. Swim out to the open sea and dive. ||| Una pescadora remienda su red. "Hay naufragios más allá de la costa, ¿sabes? Nada hasta mar abierto y bucea. ||| 一位渔民在补她的网。“你知道吗，海岸外有沉船。游到外海去潜水吧。
+The old ships carried naturalists. Some of their cargo might still be down there." ||| Los barcos antiguos llevaban naturalistas. Parte de su carga podría seguir allá abajo." ||| 那些老船上载过博物学家。他们的一些货物可能还在下面。”
+The science fair ||| La feria de ciencias ||| 科学展
+{0} is holding a SCIENCE FAIR! The prize goes to the best family tree of creatures, every branch backed by DNA. ||| ¡{0} organiza una FERIA DE CIENCIAS! El premio es para el mejor árbol familiar de criaturas, con cada rama respaldada por ADN. ||| {0}正在举办科学展！奖项颁给最好的生物家族树，每一个分支都要有 DNA 支持。
+You have no lineage links yet. Sequence a species and its older relative, and enter next time! ||| Aún no tienes vínculos de linaje. Secuencia una especie y su pariente más antiguo, ¡y participa la próxima vez! ||| 你还没有谱系连接。给一个物种和它较古老的亲缘种测序，下次再来参加吧！
+{0} is holding a SCIENCE FAIR! The judges want the best family tree, every branch backed by DNA. ||| ¡{0} organiza una FERIA DE CIENCIAS! El jurado quiere el mejor árbol familiar, con cada rama respaldada por ADN. ||| {0}正在举办科学展！评委想要最好的家族树，每个分支都要有 DNA 支持。
+You explain your tree, with {0} lineage links, to a crowd of kids and their grandparents. The fund already paid for the research; the town gives you a blue ribbon and a {1} cr prize for explaining it so well. ||| Explicas tu árbol, con {0} vínculos de linaje, a un montón de niñas, niños y sus abuelos. El fondo ya pagó la investigación; el pueblo te da una cinta azul y un premio de {1} cr por explicarlo tan bien. ||| 你向一群孩子和他们的祖父母讲解你的家族树，上面有 {0} 个谱系连接。基金已经资助了研究；镇上因为你讲得好，给了你一条蓝丝带和 {1} 信用点奖金。
+You explain your tree, with 1 lineage link, to a crowd of kids and their grandparents. The fund already paid for the research; the town gives you a blue ribbon and a {0} cr prize for explaining it so well. ||| Explicas tu árbol, con 1 vínculo de linaje, a un montón de niñas, niños y sus abuelos. El fondo ya pagó la investigación; el pueblo te da una cinta azul y un premio de {0} cr por explicarlo tan bien. ||| 你向一群孩子和他们的祖父母讲解你的家族树，上面有 1 个谱系连接。基金已经资助了研究；镇上因为你讲得好，给了你一条蓝丝带和 {0} 信用点奖金。
+The great bloom ||| La gran floración ||| 大花期
+Every rare plant around blooms at once! The air smells of honey and pepper. ||| ¡Todas las plantas raras de los alrededores florecen a la vez! El aire huele a miel y pimienta. ||| 周围所有稀有植物同时开花了！空气里弥漫着蜂蜜和胡椒的味道。
+You note which plants bloomed together: +4 Chemistry. Do they share a trigger? ||| Anotas qué plantas florecieron juntas: +4 Química. ¿Comparten un desencadenante? ||| 你记下哪些植物一起开了花：化学 +4。它们有共同的触发因素吗？
+The failed replication ||| La réplica fallida ||| 失败的重复实验
+News: another lab could NOT replicate a famous result. The original study used 2 individuals. ||| Noticia: otro laboratorio NO pudo replicar un resultado famoso. El estudio original usó 2 individuos. ||| 新闻：另一个实验室没能重复一项著名的结果。原研究只用了 2 个个体。
+What is the most likely reason? ||| ¿Cuál es la razón más probable? ||| 最可能的原因是什么？
+The sample was too small. ||| La muestra era demasiado pequeña. ||| 样本太小了。
+Probably. With 2 individuals, chance alone can fool you. That is why the station asks for more. ||| Probablemente. Con 2 individuos, el azar solo ya puede engañarte. Por eso la estación pide más. ||| 很可能。只有 2 个个体时，光是偶然性就能骗过你。所以考察站要求更多。
+The second lab must be wrong. ||| El segundo laboratorio debe estar equivocado. ||| 第二个实验室一定错了。
+Maybe, but the bigger study is usually the better bet. Small samples fool people often. ||| Puede ser, pero el estudio más grande suele ser la mejor apuesta. Las muestras pequeñas engañan a menudo. ||| 也许，但规模更大的研究通常更可靠。小样本经常骗人。
+The note that does not fit ||| La nota que no encaja ||| 不符合的笔记
+Your assistant points at your notebook: "Your rule for the {0} fits 11 notes... but this 12th one breaks it. Shall I just leave it out of the paper?" ||| Tu asistente señala tu cuaderno: "Tu regla para el {0} encaja con 11 notas... pero esta número 12 la rompe. ¿La dejo fuera del artículo?" ||| 你的助手指着你的笔记本：“你关于{0}的规则符合 11 条笔记……但这第 12 条打破了它。要不要干脆不写进论文？”
+Leave it out: it is probably a mistake. ||| Dejarla fuera: seguramente es un error. ||| 不写：它可能是个错误。
+If it was a real case, your paper is now false, and nobody can find out why. Data you dislike are still data. ||| Si era un caso real, tu artículo ahora es falso, y nadie puede averiguar por qué. Los datos que no te gustan siguen siendo datos. ||| 如果那是真实的情况，你的论文现在就是错的，而且没人能查出原因。你不喜欢的数据也还是数据。
+Keep it, report it, and test that case again. ||| Mantenerla, informarla, y volver a probar ese caso. ||| 保留它，如实报告，再测一次那种情况。
+Good. If the case repeats, your rule is wrong and you just saved the field from an error. If not, you report it as an odd case. Honest either way. ||| Bien. Si el caso se repite, tu regla está mal y acabas de salvar a tu campo de un error. Si no, lo informas como un caso raro. Honesto de cualquier manera. ||| 很好。如果这种情况再次出现，你的规则就是错的，你刚刚让这个领域避免了一个错误。如果没有，你就把它报告为一个特例。无论哪种都是诚实的。
+Change it so it fits: nobody will check. ||| Cambiarla para que encaje: nadie lo va a revisar. ||| 改一下让它符合：没人会检查。
+That is fabrication: the worst sin in science. Other researchers would build on a lie. ||| Eso es fabricación: el peor pecado de la ciencia. Otras personas construirían sobre una mentira. ||| 那是造假：科学中最严重的罪过。其他研究者会在谎言上继续搭建。
+Whose data? ||| ¿De quién son los datos? ||| 谁的数据？
+A student from the field station hands you a notebook: "I counted creatures around the station for my class project. Maybe it helps your next paper?" The counts are exactly what you needed. ||| Una estudiante de la estación de campo te pasa un cuaderno: "Conté criaturas alrededor de la estación para mi proyecto de clase. ¿Quizás te sirva para tu próximo artículo?" Los conteos son justo lo que necesitabas. ||| 考察站的一名学生递给你一个笔记本：“我为课堂项目数了考察站周围的生物。也许对你下一篇论文有帮助？”这些计数正是你需要的。
+How do you use the counts? ||| ¿Cómo usas los conteos? ||| 你怎么使用这些计数？
+Use them, name the student, and say where the data came from. ||| Usarlos, nombrar a la estudiante y decir de dónde vienen los datos. ||| 使用它们，写上这位学生的名字，并说明数据来源。
+The student beams when the paper comes out with her name on it. Credit is how science says thank you, and how readers know whom to ask. ||| La estudiante sonríe de oreja a oreja cuando el artículo sale con su nombre. El crédito es la forma en que la ciencia da las gracias, y la forma en que se sabe a quién preguntar. ||| 论文发表时署上了她的名字，那位学生笑得合不拢嘴。署名是科学说谢谢的方式，也让读者知道该问谁。
+Use them as if you had counted them yourself. ||| Usarlos como si los hubieras contado tú. ||| 当成是自己数的来用。
+That is plagiarism. And if her counts had a problem, nobody would know where to look. ||| Eso es plagio. Y si sus conteos tuvieran un problema, nadie sabría dónde buscar. ||| 那是剽窃。而且如果她的计数有问题，没人会知道去哪里查。
+Do not use them: only your own data count. ||| No usarlos: solo cuentan tus propios datos. ||| 不用：只有自己的数据才算数。
+Shared data are a gift to science. Use them, with credit, and check them like any data. ||| Los datos compartidos son un regalo para la ciencia. Úsalos, dando crédito, y revísalos como cualquier dato. ||| 共享的数据是给科学的礼物。注明来源地使用它们，并像检查任何数据一样检查它们。
+The stress study ||| El estudio del estrés ||| 压力研究
+A colleague plans a study: "Let's catch 40 {0}s and keep them in cages for a month, to see how stress changes their behaviour." ||| Una colega planea un estudio: "Capturemos 40 {0} y tengámoslos un mes en jaulas, para ver cómo el estrés cambia su conducta." ||| 一位同事计划一项研究：“我们抓 40 只{0}，关在笼子里一个月，看看压力会怎样改变它们的行为。”
+What do you suggest? ||| ¿Qué propones? ||| 你有什么建议？
+"More animals always means better science. Catch 40." ||| "Más animales siempre es mejor ciencia. Capturemos 40." ||| “动物越多，科学就越好。抓 40 只。”
+A sample should be as big as the question NEEDS, not bigger. Every extra animal in a cage pays the price. ||| Una muestra debe ser tan grande como la pregunta NECESITA, no más. Cada animal de más en una jaula paga el precio. ||| 样本应该和问题需要的一样大，不能更大。笼子里每多一只动物，就多一只在付出代价。
+"Use the field notes we have, swab a few in the wild, and only cage the fewest you need, briefly." ||| "Usemos las notas de campo que tenemos, tomemos muestras de unos pocos en libertad, y enjaulemos solo los mínimos necesarios, por poco tiempo." ||| “用我们已有的野外笔记，在野外给几只取样，只关最少需要的几只，而且时间要短。”
+That is the 3Rs: REPLACE (old data), REDUCE (fewer animals), REFINE (less stress). Good science and less harm. ||| Eso son las 3R: REEMPLAZAR (datos previos), REDUCIR (menos animales), REFINAR (menos estrés). Buena ciencia y menos daño. ||| 这就是 3R 原则：替代（用旧数据）、减少（更少的动物）、优化（更少的压力）。好的科学，更少的伤害。
+"Never study animals at all." ||| "No estudiar nunca animales." ||| “永远不研究动物。”
+Studying creatures can protect them too: think of disease, habitats, food. The question is HOW to study them with the least harm. ||| Estudiar a las criaturas también puede protegerlas: piensa en enfermedades, hábitats, alimento. La pregunta es CÓMO estudiarlas con el menor daño. ||| 研究生物也能保护它们：想想疾病、栖息地、食物。问题在于怎样以最小的伤害去研究它们。
+The leftover brew ||| El preparado sobrante ||| 剩下的药液
+After a day of brewing experiments you have a flask of strong acid left over. A stream runs right past your camp. ||| Tras un día de experimentos te sobra un frasco de ácido fuerte. Un arroyo pasa justo junto a tu campamento. ||| 做了一天实验后，你剩下一瓶强酸。一条小溪正好从你的营地旁流过。
+What do you do with it? ||| ¿Qué haces con él? ||| 你怎么处理它？
+Pour it in the stream: the water will dilute it. ||| Echarlo al arroyo: el agua lo diluirá. ||| 倒进小溪：水会稀释它。
+Downstream, the creatures you study drink that water. "Diluted" is not the same as "harmless". ||| Río abajo, las criaturas que estudias beben esa agua. "Diluido" no es lo mismo que "inofensivo". ||| 下游，你研究的生物喝的就是那水。“稀释了”不等于“无害”。
+Keep it in your bag, unlabelled, for later. ||| Guardarlo en la bolsa, sin etiqueta, para después. ||| 不贴标签放进背包，以后再说。
+An unlabelled acid is a trap for the next person who opens your bag. ||| Un ácido sin etiqueta es una trampa para la próxima persona que abra tu bolsa. ||| 没贴标签的酸，对下一个打开你背包的人来说就是陷阱。
+Neutralise it with chalk, check it, and dispose of it at the station. ||| Neutralizarlo con tiza, comprobarlo y desecharlo en la estación. ||| 用白垩中和，检查后在考察站处理掉。
+Safe for people and for the stream. Planning for waste is part of every experiment. ||| Seguro para las personas y para el arroyo. Planificar los residuos es parte de todo experimento. ||| 对人和小溪都安全。规划废物处理是每个实验的一部分。
+The secret buyer ||| El comprador secreto ||| 神秘买家
+A stranger in a long coat: "Your glowing creatures... their light could power a town. Or blind an army. I will pay 300 cr for your notes, if you never publish them." ||| Un desconocido de abrigo largo: "Tus criaturas luminosas... su luz podría abastecer un pueblo. O cegar a un ejército. Te pago 300 cr por tus notas, si nunca las publicas." ||| 一个穿长大衣的陌生人：“你那些会发光的生物……它们的光能给一个镇子供电。或者让一支军队失明。我出 300 信用点买你的笔记，条件是你永远不发表。”
+Take the money: what he does with it is not your business. ||| Aceptar el dinero: lo que él haga no es asunto tuyo. ||| 拿钱：他用来做什么不关你的事。
+Scientists share responsibility for foreseeable uses of their work. You never learn what the notes were used for. ||| Quien hace ciencia comparte la responsabilidad por los usos previsibles de su trabajo. Nunca sabrás para qué se usaron las notas. ||| 科学家对自己工作的可预见用途负有共同责任。你永远不会知道那些笔记被用来做了什么。
+Refuse, publish openly, and raise the risks with the town council. ||| Negarte, publicar en abierto y plantear los riesgos al consejo del pueblo. ||| 拒绝，公开发表，并向镇议会提出风险。
+Open science lets everyone check the work and its uses; the council can make rules for the dangerous ones. ||| La ciencia abierta permite que todo el mundo revise el trabajo y sus usos; el consejo puede poner reglas para los peligrosos. ||| 开放科学让每个人都能检查研究及其用途；议会可以为危险的用途制定规则。
+Burn your notes so nobody ever uses them. ||| Quemar tus notas para que nadie las use nunca. ||| 烧掉笔记，让谁也用不了。
+The danger stays in the world, and so does the good the light could do. Someone else will find it, maybe without thinking of the risks. ||| El peligro sigue en el mundo, y también el bien que podría hacer esa luz. Alguien más lo descubrirá, quizás sin pensar en los riesgos. ||| 危险仍在世上，这光能带来的好处也一样。别人会发现它，也许根本不考虑风险。
+The sacred grove ||| La arboleda sagrada ||| 圣林
+In a village the {0} is sacred. The elders do not want strangers to take samples. You need DNA from this population. ||| En una aldea el {0} es sagrado. Las personas mayores no quieren que gente de fuera tome muestras. Necesitas ADN de esta población. ||| 在一个村子里，{0}是神圣的。长老们不希望外人取样。而你需要这个种群的 DNA。
+Swab a few at night: science is more important. ||| Tomar muestras de noche: la ciencia es más importante. ||| 晚上偷偷取几份：科学更重要。
+Research that breaks trust costs everyone after you. And the elders' knowledge of the grove is lost to you. ||| La investigación que rompe la confianza le cuesta a todo quien venga después. Y pierdes el saber de las personas mayores sobre la arboleda. ||| 破坏信任的研究会让后来的每一个人付出代价。而且你也失去了长老们关于圣林的知识。
+Meet the elders, explain the study, listen, and accept their answer. ||| Reunirte con las personas mayores, explicar el estudio, escuchar y aceptar su respuesta. ||| 去见长老，解释研究，倾听，并接受他们的回答。
+They tell you stories of the creature that no notebook holds, and allow two swabs from shed feathers. Consent and respect, and better science. ||| Te cuentan historias de la criatura que no están en ningún cuaderno, y permiten dos muestras de plumas caídas. Consentimiento y respeto, y mejor ciencia. ||| 他们给你讲了任何笔记本里都没有的关于这种生物的故事，还允许你从脱落的羽毛上取两份样本。同意与尊重，还有更好的科学。
+Leave without saying anything. ||| Irte sin decir nada. ||| 一言不发地离开。
+No harm done, but no conversation either. Asking respectfully often opens doors. ||| Sin daño, pero tampoco hubo conversación. Preguntar con respeto suele abrir puertas. ||| 没有造成伤害，但也没有对话。有礼貌地询问常常能打开大门。
+Twenty ways to look ||| Veinte formas de mirar ||| 二十种看法
+A colleague grins: "My data showed nothing. So I tried 20 different ways of splitting it, and one split shows an effect! Paper time?" ||| Una colega sonríe: "Mis datos no mostraban nada. Así que probé 20 formas distintas de dividirlos, ¡y una muestra un efecto! ¿Hora de publicar?" ||| 一位同事咧嘴一笑：“我的数据什么都没显示。所以我试了 20 种不同的分组方式，有一种显示出效应了！可以写论文了？”
+What do you tell her? ||| ¿Qué le dices? ||| 你怎么跟她说？
+"Great: publish the split that worked." ||| "Genial: publica la división que funcionó." ||| “太好了：发表那个有效的分组。”
+With 20 tries, chance alone will hand you one "effect". Publishing only that one misleads every reader. ||| Con 20 intentos, el azar solo ya te dará un "efecto". Publicar solo ese engaña a quien lo lea. ||| 试 20 次，光靠偶然性就会给你一个“效应”。只发表那一个会误导每一位读者。
+"Report all 20 tries, or test that split again on NEW data." ||| "Informa los 20 intentos, o prueba esa división otra vez con datos NUEVOS." ||| “报告全部 20 次尝试，或者用新数据再检验那个分组。”
+Right. Honest reporting includes how many things you tried. A real effect will show up again in new data. ||| Exacto. Informar con honestidad incluye cuántas cosas probaste. Un efecto real volverá a aparecer en datos nuevos. ||| 对。诚实的报告包括你尝试了多少种方法。真正的效应会在新数据中再次出现。
+Far from home ||| Lejos de casa ||| 远离家乡
+A trader offers to carry some {0}s to the next continent: "Set them free there! More creatures for everyone to study." ||| Un comerciante ofrece llevar algunos {0} al siguiente continente: "¡Libéralos allá! Más criaturas para que todo el mundo estudie." ||| 一个商人提出把一些{0}带到下一个大陆去：“在那边放生！让大家有更多生物可以研究。”
+Is that a good idea? ||| ¿Es buena idea? ||| 这是个好主意吗？
+No: a species moved to a new place can harm the creatures living there. ||| No: una especie llevada a un lugar nuevo puede dañar a las criaturas que viven allí. ||| 不：被带到新地方的物种可能会伤害那里原有的生物。
+Exactly. Released species can spread disease or outcompete locals. Study them where they live. ||| Exacto. Las especies liberadas pueden propagar enfermedades o desplazar a las locales. Estúdialas donde viven. ||| 没错。被放生的物种可能传播疾病，或在竞争中压倒本地物种。在它们生活的地方研究它们。
+Yes: more creatures is always good. ||| Sí: más criaturas siempre es bueno. ||| 是：生物越多越好。
+Many islands lost their own species to newcomers. A release is an experiment that cannot be undone. ||| Muchas islas perdieron sus propias especies por culpa de las recién llegadas. Una liberación es un experimento que no se puede deshacer. ||| 许多岛屿因外来物种而失去了本地物种。放生是一场无法撤销的实验。
+Who would be hurt if a "cleaned" result were wrong: other scientists, farmers, the creatures? ||| ¿A quién dañaría que un resultado "limpiado" estuviera mal: a otras personas de ciencia, a quienes cultivan, a las criaturas? ||| 如果一个“清洗”过的结果是错的，谁会受到伤害：其他科学家、农民，还是生物？
+How would you feel if your own summer of counting appeared under someone else's name? ||| ¿Cómo te sentirías si tu verano de conteos apareciera con el nombre de otra persona? ||| 如果你整个夏天的计数出现在别人名下，你会有什么感受？
+How would you decide how much harm a question is worth? Who should help decide? ||| ¿Cómo decidirías cuánto daño vale una pregunta? ¿Quién debería ayudar a decidir? ||| 你会怎样判断一个问题值得付出多少伤害？谁应该参与决定？
+Who lives downstream of your experiments, even in your own town? ||| ¿Quién vive río abajo de tus experimentos, incluso en tu propio pueblo? ||| 谁住在你实验的“下游”，哪怕就在你自己的镇上？
+Should scientists stop research that could be misused, or keep going and help make rules? Why? ||| ¿La ciencia debería detener investigaciones que podrían usarse mal, o seguir y ayudar a crear reglas? ¿Por qué? ||| 科学家应该停止可能被滥用的研究，还是继续下去并帮助制定规则？为什么？
+Can two views of the same creature, sacred and scientific, both be respected? How? ||| ¿Pueden respetarse dos miradas sobre la misma criatura, la sagrada y la científica? ¿Cómo? ||| 对同一种生物的两种看法，神圣的和科学的，能都得到尊重吗？怎样做到？
+Why might someone be tempted to report only the analysis that "worked"? What would stop you? ||| ¿Por qué alguien podría sentir la tentación de informar solo el análisis que "funcionó"? ¿Qué te frenaría a ti? ||| 为什么有人会想只报告“有效”的那个分析？什么能阻止你这样做？
+Can you think of a real species that was moved to a new place? What happened? ||| ¿Se te ocurre una especie real que fue llevada a un lugar nuevo? ¿Qué pasó? ||| 你能想到一个被带到新地方的真实物种吗？发生了什么？
+THINK ABOUT IT: {0} ||| PIÉNSALO: {0} ||| 想一想：{0}
+Surprise: {0} ||| Sorpresa: {0} ||| 意外：{0}
+You ||| Tú ||| 你
+Somewhere in {0} ||| En algún lugar de {0} ||| 在{0}的某处
+On the road ||| En el camino ||| 在路上

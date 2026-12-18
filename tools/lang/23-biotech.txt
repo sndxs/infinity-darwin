@@ -1,0 +1,90 @@
+# Stage 4g: the biotech lab (scenes/biotech.js, gen/gadgets.js).
+# English ||| Spanish ||| Chinese
+
+Welcome to the BIOTECH LAB! ||| ¡Te damos la bienvenida al LABORATORIO BIOTECNOLÓGICO! ||| 欢迎来到生物技术实验室！
+Nature has solved most engineering problems already. We copy its solutions, one family of species at a time. ||| La naturaleza ya resolvió casi todos los problemas de ingeniería. Copiamos sus soluciones, una familia de especies a la vez. ||| 大自然已经解决了大多数工程难题。我们一次一个物种家族地模仿它的方案。
+Every family inspires its own line of technology: three different items, built one after another. Each item stays with you once built. ||| Cada familia inspira su propia línea tecnológica: tres objetos distintos, construidos uno tras otro. Cada objeto se queda contigo una vez construido. ||| 每个家族都能启发一条技术线：三件不同的物品，一件接一件地制造。造好的物品会一直归你。
+An item needs the family's PARTS and its SCIENCE: established rules, then sequenced DNA, and for the third item parts from two relatives in the family (different splits). ||| Un objeto necesita PIEZAS de la familia y su CIENCIA: reglas establecidas, luego ADN secuenciado, y para el tercer objeto piezas de dos parientes de la familia (divisiones distintas). ||| 一件物品需要该家族的零件和它的科学：已确立的规则，然后是测过序的 DNA；第三件还需要来自家族中两个亲缘种的零件（不同分支）。
+A built line is also a MACHINE: feed it more PARTS and it makes products the markets buy. ||| Una línea construida también es una MÁQUINA: dale más PIEZAS y fabrica productos que compran los mercados. ||| 造好的技术线也是一台机器：给它更多零件，它就能生产市场收购的产品。
+ESSENCES are different: each has two chemical properties. Mix essences from different species and see what forms: medicines, special items... ||| Las ESENCIAS son distintas: cada una tiene dos propiedades químicas. Mezcla esencias de especies distintas y mira qué se forma: medicinas, objetos especiales... ||| 精华不一样：每种有两个化学性质。把不同物种的精华混合，看看会生成什么：药品、特殊物品……
+MATERIALS are real: farms give the materials of their field (elements, components, patterns, biological materials). Combine them at the BENCH. ||| Los MATERIALES son reales: las granjas dan los materiales de su campo (elementos, componentes, patrones, materiales biológicos). Combínalos en la MESA DE TRABAJO. ||| 材料是真实的：农场会产出所属领域的材料（元素、元件、图案、生物材料）。在工作台上组合它们。
+The whole list of technologies is in the TECH CATALOGUE on the game's website. ||| La lista completa de tecnologías está en el CATÁLOGO TECNOLÓGICO del sitio web del juego. ||| 完整的技术清单在游戏网站的技术目录里。
+BUILD ||| CONSTRUIR ||| 制造
+MACHINES ||| MÁQUINAS ||| 机器
+MIX ||| MEZCLAR ||| 混合
+LURE ||| SEÑUELO ||| 引诱剂
+MY TECH ||| MI TECNOLOGÍA ||| 我的技术
+BENCH ||| MESA DE TRABAJO ||| 工作台
+You have nothing to work with yet. ||| Todavía no tienes con qué trabajar. ||| 你还没有可用的材料。
+Bring me PARTS of a species and establish a rule about it. ||| Tráeme PIEZAS de una especie y establece una regla sobre ella. ||| 带来某个物种的零件，并确立一条关于它的规则。
+TECH LINES ||| LÍNEAS TECNOLÓGICAS ||| 技术线
+All three items built! ||| ¡Los tres objetos construidos! ||| 三件物品都造好了！
+NEXT: {0} ||| SIGUIENTE: {0} ||| 下一件：{0}
+fully built ||| completa ||| 已全部造好
+You already built all of {0}. ||| Ya construiste todo {0}. ||| 你已经造好了{0}的全部物品。
+Not yet. For the {0} you still need: {1}. ||| Aún no. Para {0} todavía necesitas: {1}. ||| 还不行。要造{0}，你还需要：{1}。
+1 more established rule about the family ||| 1 regla establecida más sobre la familia ||| 再确立 1 条关于该家族的规则
+{0} more established rules about the family ||| {0} reglas establecidas más sobre la familia ||| 再确立 {0} 条关于该家族的规则
+DNA of the family sequenced ||| ADN de la familia secuenciado ||| 该家族的 DNA 测序
+{0} cr ||| {0} cr ||| {0} cr
+The engineer studies your notes on the {0} family and gets to work... ||| El equipo de ingeniería estudia tus notas sobre la familia {0} y se pone a trabajar... ||| 工程师研究了你关于{0}家族的笔记，开始动手……
+You built the {0}! {1} ||| ¡Construiste {0}! {1} ||| 你造出了{0}！{1}
+The line is also a MACHINE now: bring more PARTS of the family to make products. ||| Ahora la línea también es una MÁQUINA: trae más PIEZAS de la familia para fabricar productos. ||| 这条技术线现在也是一台机器了：带来更多该家族的零件就能生产产品。
+Next in this line: the {0}. ||| Lo siguiente en esta línea: {0}. ||| 这条线的下一件：{0}。
+The line is complete! ||| ¡La línea está completa! ||| 这条技术线完成了！
+Relatives are the same family at another split: look nearer to or farther from the first town. ||| Los parientes son la misma familia en otra división: busca más cerca o más lejos del primer pueblo. ||| 亲缘种是同一家族的另一个分支：到离第一个镇子更近或更远的地方找找。
+Parts turn up after encounters. {0} lives in {1}. ||| Las piezas aparecen tras los encuentros. {0} vive en {1}. ||| 零件会在遭遇后出现。{0}住在{1}。
+rare plant patches ||| zonas de plantas raras ||| 稀有植物区
+Establish behaviours of the family in encounters and publish them at a FIELD STATION. ||| Establece conductas de la familia en encuentros y publícalas en una ESTACIÓN DE CAMPO. ||| 在遭遇中确立该家族的行为，并在考察站发表。
+Take a DNA sample and have it sequenced at a FIELD STATION. ||| Toma una muestra de ADN y hazla secuenciar en una ESTACIÓN DE CAMPO. ||| 采集 DNA 样本，到考察站测序。
+Grants, papers and selling products bring credits. ||| Las becas, los artículos y la venta de productos dan créditos. ||| 资助、论文和出售产品都能带来信用点。
+Build the first item of a tech line: the line then works as a machine. ||| Construye el primer objeto de una línea tecnológica: después la línea funciona como máquina. ||| 造出技术线的第一件物品：之后这条线就能当机器用。
+{0} parts ||| piezas: {0} ||| {0}零件
+{0} machine ||| máquina {0} ||| {0}机器
+1 {0} in, 1 {1} out. ||| Entra 1 {0}, sale 1 {1}. ||| 投入 1 个{0}，产出 1 个{1}。
+Worth about {0} cr (more for evolved species). ||| Vale unos {0} cr (más en especies evolucionadas). ||| 约值 {0} cr（进化程度高的物种更值钱）。
+Products held: {0} ||| Productos guardados: {0} ||| 持有产品：{0}
+No {0}s left to process. ||| No quedan {0} para procesar. ||| 没有{0}可以加工了。
+The machine whirs... {0} {1} ({2} cr)! Sell it at any MARKET. ||| La máquina zumba... ¡{0} {1} ({2} cr)! Véndelo en cualquier MERCADO. ||| 机器嗡嗡作响……{0} {1}（{2} cr）！到任何市场出售吧。
+You need ESSENCES from at least two different species. ||| Necesitas ESENCIAS de al menos dos especies distintas. ||| 你需要至少两个不同物种的精华。
+Essences turn up after encounters, and every animal you cure leaves you one. ||| Las esencias aparecen tras los encuentros, y cada animal que curas te deja una. ||| 精华会在遭遇后出现，你每治好一只动物也会得到一份。
+ESSENCES (A: pick, START: mix) ||| ESENCIAS (A: elegir, START: mezclar) ||| 精华（A：选择，START：混合）
+Properties: {0} ||| Propiedades: {0} ||| 性质：{0}
+Properties: ?? (establish a rule about its family, or mix it once) ||| Propiedades: ?? (establece una regla sobre su familia, o mézclala una vez) ||| 性质：??（确立一条关于其家族的规则，或混合一次）
+IN THE FLASK ({0}/3): ||| EN EL MATRAZ ({0}/3): ||| 烧瓶中（{0}/3）：
+Should form: {0} ||| Debería formarse: {0} ||| 应该生成：{0}
+Nothing should react... ||| No debería reaccionar nada... ||| 应该不会发生反应……
+Could form: {0}... ||| Podría formarse: {0}... ||| 可能生成：{0}……
+Unknown: try it! ||| Desconocido: ¡pruébalo! ||| 未知：试试看！
+Pick at least two essences from different families (A), then press START to mix. ||| Elige al menos dos esencias de familias distintas (A), luego pulsa START para mezclar. ||| 选择至少两种来自不同家族的精华（A），然后按 START 混合。
+The flask fizzes... and leaves a grey sludge. ||| El matraz burbujea... y deja un barro gris. ||| 烧瓶嘶嘶作响……留下一摊灰色的泥浆。
+Nothing formed from {0}. Now you know their properties: check them before mixing next time. ||| No se formó nada con {0}. Ahora conoces sus propiedades: revísalas antes de mezclar la próxima vez. ||| {0}没有生成任何东西。现在你知道它们的性质了：下次混合前先查看一下。
+The essences react: {0}... ||| Las esencias reaccionan: {0}... ||| 精华发生了反应：{0}……
+You made {0}! {1} ||| ¡Hiciste {0}! {1} ||| 你做出了{0}！{1}
+Find it in BAG > ITEMS. ||| Lo encuentras en BOLSA > OBJETOS. ||| 在背包 > 物品里找。
+A lure needs the science first: establish what a species EATS (its feeding rule). ||| Un señuelo necesita primero la ciencia: establece qué COME una especie (su regla de alimentación). ||| 引诱剂首先需要科学依据：确立一个物种吃什么（它的进食规则）。
+Then come back with 1 BAIT. ||| Luego vuelve con 1 CEBO. ||| 然后带着 1 份诱饵回来。
+LURES ||| SEÑUELOS ||| 引诱剂
+Lure for {0} ||| Señuelo para {0} ||| {0}引诱剂
+Works in {0}. ||| Funciona en {0}. ||| 适用于{0}。
+Costs 1 BAIT (you have {0}) + {1} cr. ||| Cuesta 1 CEBO (tienes {0}) + {1} cr. ||| 需要 1 份诱饵（你有 {0}）+ {1} cr。
+(replaces your current lure) ||| (reemplaza tu señuelo actual) ||| （会替换你当前的引诱剂）
+You need 1 BAIT. The market sells it. ||| Necesitas 1 CEBO. Lo venden en el mercado. ||| 你需要 1 份诱饵。市场有卖。
+You need {0} cr. ||| Necesitas {0} cr. ||| 你需要 {0} cr。
+The LAB BENCH combines real MATERIALS. ||| La MESA DE TRABAJO combina MATERIALES reales. ||| 实验工作台能组合真实的材料。
+Farms, gardens and reserves give them: elements from chemistry species, components from physics, patterns from math, biological materials... Come back when you have some. ||| Las granjas, huertos y reservas los dan: elementos de especies de química, componentes de física, patrones de matemáticas, materiales biológicos... Vuelve cuando tengas algunos. ||| 农场、园子和保护区会产出它们：化学物种出元素，物理出元件，数学出图案，还有生物材料……有了再来吧。
+BENCH (A: combine) ||| MESA (A: combinar) ||| 工作台（A：组合）
+{0}: balance it! ||| {0}: ¡equilíbrala! ||| {0}：配平它！
+NEEDS: ||| NECESITA: ||| 需要：
+{0} (have {1}) ||| {0} (tienes {1}) ||| {0}（有 {1}）
+Not enough materials: {0}. ||| No hay materiales suficientes: {0}. ||| 材料不够：{0}。
+You made {0}. ||| Hiciste {0}. ||| 你做出了{0}。
+BALANCE THE REACTION ||| EQUILIBRA LA REACCIÓN ||| 配平反应
+To make ONE {0}, which atoms go in? Count the atoms in the formula: none can appear from nowhere or vanish. ||| Para hacer UNA unidad de {0}, ¿qué átomos entran? Cuenta los átomos de la fórmula: ninguno puede aparecer de la nada ni desaparecer. ||| 要做出一份{0}，需要放进哪些原子？数一数化学式里的原子：没有原子能凭空出现或消失。
+Balanced {0}: {1} ||| {0} equilibrada: {1} ||| 已配平{0}：{1}
+{0} -> {1}? Count again: the formula {2} has exactly the atoms you put in, no more, no less. ||| ¿{0} -> {1}? Cuenta otra vez: la fórmula {2} tiene exactamente los átomos que pones, ni más ni menos. ||| {0} -> {1}？再数一次：化学式 {2} 里的原子和你放进去的一模一样，不多也不少。
+Atoms are never created or destroyed in a reaction (Lavoisier, 1789). ||| En una reacción los átomos nunca se crean ni se destruyen (Lavoisier, 1789). ||| 原子在反应中既不会产生也不会消失（拉瓦锡，1789）。
+{0} ({1} family): {2} ||| {0} (familia {1}): {2} ||| {0}（{1}家族）：{2}
+Recipes found: {0} ||| Recetas encontradas: {0} ||| 已发现配方：{0}
+You have not built anything yet. ||| Todavía no construiste nada. ||| 你还什么都没造。
+Every technology and recipe is listed in the TECH CATALOGUE on the game's website (techs.html). ||| Todas las tecnologías y recetas están en el CATÁLOGO TECNOLÓGICO del sitio web del juego (techs.html). ||| 所有技术和配方都列在游戏网站的技术目录里（techs.html）。
