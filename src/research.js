@@ -13,8 +13,14 @@
 import { RESEARCH_FORM, NEW_PLAYER_FORM, GAME_VERSION } from './config.js';
 import { getPrefs } from './prefs.js';
 
+// nothing is sent while the game runs on the developer's own computer
+// (localhost), unless the address asks for it with ?sendtest
+const LOCAL = (() => {
+  try { return /^(localhost|127\.|\[::1\]$)/.test(location.hostname) && !/[?&]sendtest\b/.test(location.search); } catch { return false; }
+})();
+
 function post(form, a, b) {
-  if (!form?.action) return false;
+  if (!form?.action || LOCAL) return false;
   try {
     const body = new FormData();
     body.append(form.a, a);

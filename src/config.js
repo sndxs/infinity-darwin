@@ -46,6 +46,6 @@ export const FEEDBACK_REPO = 'sndxs/infinity-darwin';
 // game sends nothing. Each form needs two "paragraph" questions; their
 // entry ids (from the form's pre-filled link) go in `a` and `b`.
 // Research logs: a = the random player code, b = the batch of events (JSON).
-export const RESEARCH_FORM = null; // { action: 'https://docs.google.com/forms/d/e/.../formResponse', a: 'entry.…', b: 'entry.…' }
+export const RESEARCH_FORM = { action: 'https://docs.google.com/forms/d/e/1FAIpQLSdf8yCnhQ1XJfwXOcPZHB4f65P26WkaQuUJs3d3MCrSrqamZg/formResponse', a: 'entry.1883271713', b: 'entry.1861027884' };
 // New players: a = what kind of start, b = details (language, version, age band).
-export const NEW_PLAYER_FORM = null; // { action: '…/formResponse', a: 'entry.…', b: 'entry.…' }
+export const NEW_PLAYER_FORM = { action: 'https://docs.google.com/forms/d/e/1FAIpQLSfiFlm5v6ngomTmGnbe4cWlbEg5mJ9zTNJen6cWp3EU5MjXHw/formResponse', a: 'entry.533092880', b: 'entry.929415956' };
