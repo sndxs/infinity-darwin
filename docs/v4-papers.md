@@ -122,6 +122,7 @@ solo del modelo ECD.
 | 103 | Las de los ciclos 84 y 92 (WCAG 4.1.2: nombre y valor); tercer punto de la lista del ciclo 100 | **Creación de personaje con voz.** Con READ ALOUD, cada fila de la creación de personaje dice su nombre y su valor al cambiar («pronouns: he/him», «skin tone: 2 / 8»). La casilla del nombre ya es un campo de texto real, que los lectores de pantalla anuncian solos. | `create.js` |
 | 104 | Game Accessibility Guidelines («las opciones de accesibilidad deben estar disponibles antes de empezar a jugar»); límite anotado en el ciclo 103 | **READ ALOUD desde la pantalla de título.** Una nueva opción del título prende o apaga la voz antes de crear el personaje, así ayuda desde el primer minuto. El menú del título también se lee. | `title.js` |
 | 105 | Las del ciclo 84; siguiente punto de la lista del ciclo 100 | **Árbol de familias con voz.** Con READ ALOUD, el árbol dice la familia, la especiación y la especie marcada («Math family, split 1: Wasanut»), si su ADN está secuenciado, o «not found yet». | `tree.js` |
+| 106 | Cierre del ciclo 100: las tres pantallas que faltaban (WCAG 4.1.2; Game Accessibility Guidelines) | **READ ALOUD completo.** Los desafíos de Darwin leen la página del cuaderno (notas, ideas, tachadas) y la pregunta, y al mover el cursor dicen la opción y la idea que esa letra representa. El escenario de historias lee cada línea con quién la dice y las opciones. El formulario de opinión anuncia sus instrucciones, el tema y el estado, y su campo de texto tiene nombre accesible. | `challenge.js`, `stage.js`, `feedback.js` |
 
 ---
 
@@ -2714,6 +2715,26 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Cambio:** `TreeScene.update` habla cada vez que cambian la fila o la especiación marcadas. Dice la disciplina de la familia y el número de especiación, y luego el nombre de la especie (con «DNA sequenced» si corresponde) o «not found yet».
 - **Pendiente actualizado:** quedan el formulario de opinión (su campo de texto ya es un elemento real del navegador), los desafíos de Darwin y el escenario.
 - **Verificación:** se oyó «Math family, split 1: Wasanut.» y, a la derecha, «Math family, split 2: not found yet.».
+
+## Ciclo 106: cerrar la lista del ciclo 100 (2026-12-18)
+
+- **Pedido del usuario:** «finish cycle 100». Faltaban tres pantallas sin voz: los desafíos de Darwin, el escenario de historias y el formulario de opinión.
+- **Cambio:**
+  - **`challenge.js` (`NotebookScene`):**
+    - cuando aparece una pregunta, dice el título, la página del cuaderno en palabras (secciones, notas con su resultado, ideas, «crossed out» si están tachadas) y la pregunta;
+    - al mover el cursor dice la opción, y si es una letra, la idea que representa («A: Eats leaves»).
+  - **`stage.js`:** cada línea del guion con quién la dice («Ines: A race? Let us see.»; «You:» para el jugador; el narrador sin nombre), y en las elecciones, la pregunta y la opción marcada. Se calla al terminar.
+  - **`feedback.js`:**
+    - al abrir dice las instrucciones completas, incluida la de no escribir datos personales;
+    - después avisa el tema al cambiarlo y el resultado del envío;
+    - el `<textarea>` recibe un `aria-label` para los lectores de pantalla del sistema.
+- **Resultado:** con esto, todas las pantallas con texto tienen voz, salvo el visor de código, que no es prosa.
+- **Verificación:** con la voz interceptada se oyó:
+  - «pavar: feeding. NEW ideas. A Eats leaves. B Eats fruit, crossed out. Which idea fits all notes? A: Eats leaves»;
+  - «Ines: A race? Let us see.» y «What do you say? Bring it on!»;
+  - las instrucciones del formulario y luego «Topic: Bug».
+
+  Sin errores en la consola.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

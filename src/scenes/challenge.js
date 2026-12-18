@@ -5,6 +5,7 @@
 import { RNG } from '../rng.js';
 import { INK, MUTED, PAPER } from '../ui.js';
 import { audio } from '../audio.js';
+import { speak } from '../prefs.js';
 import { evidence, logEvent } from '../ecd/model.js';
 import { BEHAVIOURS, behaviourFor } from '../behaviours.js';
 import { describeStimulus, getSpecies, speciesById, FAMILIES_PER_DISC } from '../species.js';
@@ -27,9 +28,21 @@ export class NotebookScene {
     this.q = null;
   }
   ask(prompt, options, cb) { this.q = { prompt, options, cursor: 0, cb }; }
+  // READ ALOUD (cycle 100): the notebook page in words, then the question;
+  // moving the cursor says the option (and the idea a letter stands for)
+  page() {
+    return this.sections.map((s) => [s.label, ...s.rows.map((r) => [r.tag, r.text, r.right].filter(Boolean).join(' ') + (r.strike ? ', crossed out' : ''))]
+      .filter(Boolean).join('. ')).join('. ');
+  }
+  option(o) {
+    const row = this.sections.flatMap((s) => s.rows).find((r) => r.tag === o);
+    return row ? `${o}: ${row.text}` : o;
+  }
   update() {
     const q = this.q;
     if (!q) return;
+    if (this.saidQ !== q) { this.saidQ = q; this.saidC = q.cursor; speak(`${this.title}. ${this.page()}. ${q.prompt} ${this.option(q.options[q.cursor])}`); }
+    else if (this.saidC !== q.cursor) { this.saidC = q.cursor; speak(this.option(q.options[q.cursor])); }
     const inp = this.game.input, n = q.options.length;
     if (inp.pressed('left') || inp.pressed('up')) { q.cursor = (q.cursor + n - 1) % n; audio.sfx('blip'); }
     if (inp.pressed('right') || inp.pressed('down')) { q.cursor = (q.cursor + 1) % n; audio.sfx('blip'); }

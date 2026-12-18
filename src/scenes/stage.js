@@ -8,7 +8,7 @@
 //   cast:   [{ id, kind: 'person'|'species'|'crowd', pal, spId, name }]
 //   script: steps { who, text, emote?, act?: 'enter'|'storm'|'fog'|'night'|'exit', effect?() }
 //           or { choice: { q, options: [{ text, good?, obs?, then: steps, reward?(st) }] } }
-import { getPrefs } from '../prefs.js';
+import { getPrefs, speak, hush } from '../prefs.js';
 import { characterSprite, specimenSprite } from '../sprites.js';
 import { speciesById } from '../species.js';
 import { randomPal } from '../gen/towns.js';
@@ -79,8 +79,17 @@ export class StageScene {
     if (this.weather === 'storm' && Math.random() < dt * 0.25) this.flash = 1;
     for (const d of this.drops) { d.y += dt * 160; d.x -= dt * 40; if (d.y > 144) { d.y -= 150; d.x = Math.random() * 196; } }
     if (this.leaving) {
-      if (this.t - this.leaving > 0.7) { this.game.pop(); this.onDone?.(); }
+      if (this.t - this.leaving > 0.7) { hush(); this.game.pop(); this.onDone?.(); }
       return;
+    }
+    // READ ALOUD (cycle 100): each line with who says it, choices option by option
+    if (this.choice) {
+      const c = this.choice;
+      if (this.saidC !== c || this.saidK !== c.cursor) { speak(`${this.saidC !== c ? `${c.q} ` : ''}${c.options[c.cursor].text}`); this.saidC = c; this.saidK = c.cursor; }
+    } else if (this.step?.text && this.saidI !== this.i) {
+      this.saidI = this.i;
+      const w = this.step.who, name = w && w !== 'narrator' ? (w === 'player' ? 'You' : this.nameOf(w) || w) : '';
+      speak(`${name ? `${name}: ` : ''}${this.step.text}`);
     }
     if (this.choice) {
       const n = this.choice.options.length;

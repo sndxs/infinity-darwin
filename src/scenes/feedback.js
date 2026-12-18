@@ -5,6 +5,7 @@
 import { FEEDBACK_REPO, FEEDBACK_FORM, GAME_TITLE, GAME_VERSION } from '../config.js';
 import { INK, MUTED } from '../ui.js';
 import { audio } from '../audio.js';
+import { speak } from '../prefs.js';
 
 const KINDS = ['Idea', 'Bug', 'Classroom use', 'Science content', 'Other'];
 
@@ -33,6 +34,8 @@ export class FeedbackScene {
     this.status = '';
     const ta = document.createElement('textarea');
     ta.maxLength = 2000;
+    // screen readers get a name for the field (WCAG 4.1.2), READ ALOUD the instructions (cycle 100)
+    ta.setAttribute('aria-label', 'Feedback for the creator. Please do not write personal data. Tab changes the topic, Control Enter sends, Escape closes.');
     ta.placeholder = 'What did you like? What was confusing? Ideas, bugs, classroom experiences... (English or Spanish)';
     Object.assign(ta.style, { position: 'fixed', background: '#fffdf4', color: INK, resize: 'none', outline: 'none', zIndex: 10, boxSizing: 'border-box' });
     ta.addEventListener('keydown', (e) => {
@@ -113,6 +116,11 @@ export class FeedbackScene {
   }
 
   update() {
+    const said = `${KINDS[this.kind]}|${this.status}`;
+    if (this.said !== said) {
+      speak(this.said === undefined ? `Feedback for the creator. Topic: ${KINDS[this.kind]}. Type your message. Please do not write personal data. Tab changes the topic, Control Enter sends, Escape closes.` : this.status && !this.said?.endsWith(this.status) ? this.status : `Topic: ${KINDS[this.kind]}`);
+      this.said = said;
+    }
     this.place();
     const inp = this.game.input;
     if (inp.pressed('b') && document.activeElement !== this.ta) this.close();
