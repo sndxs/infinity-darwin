@@ -72,9 +72,12 @@ export class TitleScene {
     ui.text('a field guide to an endless world', 88, 42, { size: 6, align: 'center', color: MUTED });
     ui.text(GAME_VERSION, 88, 50, { size: 5, align: 'center', color: '#2a6e9a' });
     const h = this.options.length * 11 + 8;
-    ui.box(48, 140 - h - 2, 80, h);
-    this.options.forEach((o, i) => ui.text(this.label(o), 62, 140 - h + 4 + i * 11, { size: 7 }));
-    ui.cursor(53, 140 - h + 5 + this.cursor * 11);
+    // as wide as the longest option (translations differ in length), centred
+    const bw = Math.min(172, Math.max(80, 22 + Math.max(...this.options.map((o) => ui.measure(this.label(o), 7)))));
+    const bx = Math.round(88 - bw / 2);
+    ui.box(bx, 140 - h - 2, bw, h);
+    this.options.forEach((o, i) => ui.text(this.label(o), bx + 14, 140 - h + 4 + i * 11, { size: 7 }));
+    ui.cursor(bx + 5, 140 - h + 5 + this.cursor * 11);
   }
 }
 

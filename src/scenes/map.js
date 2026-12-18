@@ -104,9 +104,12 @@ export class MapScene {
   }
   drawUI(ui) {
     for (const t of this.towns) {
+      if (t.sx < 0 || t.sx > 176 || t.sy < 0 || t.sy > 144) continue; // outside the view
       const w = ui.measure(t.name, 5) + 4;
-      ui.rect(t.sx + 4, t.sy - 9, w, 8, 'rgba(248,244,232,0.85)');
-      ui.text(t.name, t.sx + 6, t.sy - 8, { size: 5 });
+      // near the right edge the label goes on the left of the town
+      const lx = t.sx + 4 + w > 176 ? Math.max(0, t.sx - 4 - w) : t.sx + 4;
+      ui.rect(lx, t.sy - 9, w, 8, 'rgba(248,244,232,0.85)');
+      ui.text(t.name, lx + 2, t.sy - 8, { size: 5 });
     }
     const st = this.game.state, z = this.zoom;
     for (const q of st.pins || []) {

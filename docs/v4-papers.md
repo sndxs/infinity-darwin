@@ -125,6 +125,7 @@ solo del modelo ECD.
 | 106 | Cierre del ciclo 100: las tres pantallas que faltaban (WCAG 4.1.2; Game Accessibility Guidelines) | **READ ALOUD completo.** Los desafíos de Darwin leen la página del cuaderno (notas, ideas, tachadas) y la pregunta, y al mover el cursor dicen la opción y la idea que esa letra representa. El escenario de historias lee cada línea con quién la dice y las opciones. El formulario de opinión anuncia sus instrucciones, el tema y el estado, y su campo de texto tiene nombre accesible. | `challenge.js`, `stage.js`, `feedback.js` |
 | 107 | Pedido del usuario (2026-12-18): consentimiento para compartir registros con fines de investigación, y un aviso por cada jugador nuevo. Decisión del usuario: preguntar la edad a todos y pedir los registros solo a mayores de 18 | **Edad y consentimiento.** La creación de personaje empieza preguntando la edad (menos de 13, 13 a 17, 18 o más). Solo a los adultos se les ofrece compartir sus registros de juego (con NO marcado de entrada), y pueden cambiarlo cuando quieran en OPTIONS. **Aviso de jugador nuevo**, anónimo y anunciado en la pantalla de edad. Ambos se envían a formularios privados de Google y quedan apagados hasta configurarlos. | `create.js`, `research.js`, `config.js`, `save.js`, `title.js`, `menu.js`, `ecd/model.js` |
 | 108 | Pedido del usuario (2026-12-18): versiones en inglés, español y chino. Decisión del usuario: por etapas, y lo no traducido queda en inglés | **Motor de idiomas, etapa 1.** Selector LANGUAGE en el título y en OPTIONS. La traducción se aplica al dibujar el texto, al paginar los diálogos y al leer en voz alta, con la voz del idioma. Diccionarios de 138 entradas para español y chino: título, creación y consentimiento, menús, opciones, controles, guardado, descansos y bienvenida. En chino, las líneas se cortan entre caracteres y se usa la fuente CJK del sistema. Las opciones que no caben se achican | `i18n.js`, `lang/*.js`, `tools/lang/`, `ui.js`, `dialog.js`, `prefs.js`, `title.js`, `menu.js` |
+| 109 | Comentario del usuario (2026-12-18, con captura): «LANGUAGE: ENGLISH» se salía del menú del título | **Desbordes de texto.** El menú del título toma el ancho de su opción más larga. Las etiquetas del MAPA no salen de la pantalla. Nuevo detector `tools/overflow.js`: revisado en EN/ES/ZH, sin desbordes | `title.js`, `map.js`, `tools/overflow.js` |
 
 ---
 
@@ -2792,6 +2793,26 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - el texto no traducido aparece en inglés;
   - recorrido automático de 80 s en chino (semilla 2027, 6 encuentros) con 0 errores.
 - **Siguiente etapa:** encuentros, encargos y diálogos de los pueblos; después libros, cuentos y desafíos.
+
+## Ciclo 109: desbordes de texto (2026-12-18)
+
+- **Comentario del usuario** (con captura): en el menú del título, «LANGUAGE: ENGLISH» se salía de la caja. La caja medía siempre 80 px, y la opción nueva del ciclo 108 no cabía.
+- **Cambio:**
+  - **Título:** la caja toma el ancho de su opción más larga (entre 80 y 172 px) y se centra; el cursor la acompaña.
+  - **Mapa:** si el nombre de un pueblo no cabe a la derecha, se pone a la izquierda. Los pueblos que quedan fuera de la vista no llevan etiqueta.
+  - **Detector `tools/overflow.js`** (solo para desarrollo):
+    - registra cada texto que se dibuja y la última caja de ese cuadro que contiene su punto de inicio;
+    - avisa si el texto pasa el borde interior de esa caja, o el de la pantalla si no está en ninguna caja.
+    - Se comprobó con un desborde hecho a propósito.
+- **Verificación con el detector, en inglés, español y chino:**
+  - pantalla de título y de aula;
+  - creación de personaje (edad, consentimiento, aspecto);
+  - todos los menús de inicio, OPCIONES y CONTROLES;
+  - el mapa en tres niveles de zoom;
+  - 70 s de juego automático por idioma, con encuentros, hipótesis, pruebas y diálogos.
+
+  Resultado: sin desbordes. Además se tomaron capturas del título en inglés y en español.
+- **Sin revisar todavía:** libros, cuentos, desafíos y el árbol. Se revisarán con el detector cuando se traduzcan, en la etapa 2.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
