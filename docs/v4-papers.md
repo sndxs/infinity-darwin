@@ -64,6 +64,7 @@ solo del modelo ECD.
 | 45 | Dos detalles menores del ciclo 41 | **Letreros sobre el suelo del pueblo y nombres sin repetir cerca.** El letrero y el tablón de anuncios ya no traen pasto pintado: se dibujan sobre el suelo vecino (nieve, arena, ceniza...). Los nombres de pueblo no se repiten dentro de 7 regiones en ninguna dirección, y lejos llevan un prefijo por bloque (New, Old, Upper...): un nombre solo vuelve a 21 regiones o más | `tiles.js`, `render.js`, `gen/names.js`, `gen/towns.js` |
 | 46 | Segunda lista de inconsistencias, tiempo y clima (1-7, 17-22) | **Estaciones locales, clima y tiempo real.** Hemisferios (al sur, estaciones al revés), estación húmeda y seca en tierras cálidas, lluvia/nieve/niebla en el mapa, granjas que descansan en la estación magra, duraciones en horas y días, ventanas que muestran el paisaje, encuentros y mar que oscurecen, regreso a la estación sin teletransporte. Detalle de cada decisión en `docs/registro-inconsistencias.md` | `clock.js`, `scenes/overworld.js`, `scenes/encounter.js`, `scenes/underwater.js`, `scenes/interior.js`, `scenes/menu.js`, `gen/farming.js`, `gen/surprises.js`, `gen/techdata.js`, otros textos |
 | 47 | Segunda lista, criaturas y ética (8-10, 23-28) | **Nada se le quita a un ser vivo.** Partes y esencias son cosas que mudan o dejan; la mascota solo de especies domesticables y ya no interviene en experimentos; voluntarios con té, no cebo; naufragios reportados como patrimonio; jardines con pocas semillas; cosechas por correo dentro del continente y paquetes en la estación de campo al otro lado del mar; informe del parque con el guardaparques. Detalle en `docs/registro-inconsistencias.md` | `pet.js`, `remnants.js`, `gen/farming.js`, `gen/techdata.js`, `scenes/encounter.js`, `scenes/underwater.js`, `scenes/farms.js`, `scenes/menu.js`, `gen/quests.js`, `gen/gadgets.js` |
+| 48 | Segunda lista, linaje y premios (11-13, 29-31) | **SPLIT en vez de GEN.** El nivel de un linaje se llama SPLIT (cuántas veces se dividió la familia desde el primer pueblo); se explica por qué las especies cambian con la distancia (poblaciones que se separan, como los pinzones); la feria premia explicar el árbol, no vuelve a pagar los vínculos; los consejos de Darwin y la estación ya no atan variantes ni premios a la distancia. Detalle en `docs/registro-inconsistencias.md` | `scenes/encounter.js`, `scenes/menu.js`, `gen/surprises.js`, `darwin.js`, `gen/knowledge.js` y textos en 15 archivos |
 
 ---
 
@@ -1831,6 +1832,14 @@ sea tuyo se lleva**. Partes y esencias pasan a ser cosas mudadas o dejadas; la m
 observa; las personas son voluntarias; los naufragios se reportan. Las cosechas viajan por
 correo en el continente y en paquete por mar. Registro por punto en
 `docs/registro-inconsistencias.md`.
+
+## Ciclo 48: linaje y premios (segunda lista, 11-13 y 29-31)
+
+«Generación» sugería abuelos y nietos, aunque desde el ciclo 42 todos son primos vivos. El
+número pasa a llamarse **SPLIT**: las veces que la familia se dividió desde el primer
+pueblo. El juego explica, una vez, por qué hay más divisiones lejos (poblaciones que se
+separan y cambian, como los pinzones de las islas). La feria premia explicar, no vuelve a
+pagar lo que pagó el fondo. Registro por punto en `docs/registro-inconsistencias.md`.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

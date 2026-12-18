@@ -85,7 +85,7 @@ export class JournalScene {
       const y = 20 + k * 19;
       ui.sprite(e.documented ? specimenSprite(sp) : silhouette(sp), 22, y + 17, 18);
       ui.text(sp.name, 36, y + 1, { size: 7 });
-      ui.text(`${sp.disc} · gen ${sp.tier}`, 36, y + 10, { size: 5, color: DISC_INFO[sp.disc].color });
+      ui.text(`${sp.disc} · split ${sp.tier}`, 36, y + 10, { size: 5, color: DISC_INFO[sp.disc].color });
       if (this.game.state.focus?.includes(sp.id)) ui.text('FOCUS', 36 + ui.measure(sp.name, 7) + 4, y + 2, { size: 5, color: '#c04a10' });
       const behs = speciesBehaviours(sp);
       const done = behs.filter((b) => e.beh?.[b]?.status === 'done').length;
@@ -104,7 +104,7 @@ export class JournalScene {
     // the scientific name exists once YOU describe it (a published paper);
     // before that, only what the locals call it
     ui.text(e.documented ? sp.sci : `locals: "${localName(sp)}"`, 64, 18, { size: 5, color: MUTED });
-    ui.text(`${sp.disc.toUpperCase()} · GEN ${sp.tier}`, 64, 26, { size: 6, color: DISC_INFO[sp.disc].color });
+    ui.text(`${sp.disc.toUpperCase()} · SPLIT ${sp.tier}`, 64, 26, { size: 6, color: DISC_INFO[sp.disc].color });
     ui.text(`Seen ${e.seen}x · ${e.inds || e.seen} individuals`, 64, 35, { size: 5 });
     const anc = sp.tier > 0 ? getSpecies(st.seed, sp.family, sp.tier - 1) : null;
     const desc = getSpecies(st.seed, sp.family, sp.tier + 1);

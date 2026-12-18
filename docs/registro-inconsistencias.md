@@ -44,3 +44,19 @@ consola.
 Verificado (semilla 286): granja en casa entrega; al otro continente deja paquete y la
 estación lo entrega; una especie migrante no se puede criar; la mascota sale de una especie
 domesticable; el primer resto explica de dónde viene.
+
+## Ciclo 48: linaje y premios
+
+| # | Decisión | Dónde |
+|---|----------|-------|
+| 11 | El número de nivel de un linaje ya no se llama «GEN» ni «generación» (que sugería abuelos y nietos). Ahora es **SPLIT n**: cuántas veces se dividió la familia desde el primer pueblo hasta aquí. «Parent/child generation» → «pariente mayor/menor»; «tres generaciones seguidas» → «tres parientes seguidos». Cambiado en encuentro, diario, árbol, tren, becas, biblioteca, biotecnología, investigadores, misiones, ECD y páginas de atlas/catálogo. | `encounter.js`, `journal.js`, `tree.js`, `train.js`, `grants.js`, `library.js`, `biotech.js`, `menu.js`, `wanderers.js`, `quests.js`, `gadgets.js`, `officer.js`, `interiors.js`, `ecd/model.js`, `atlas.js`, `catalogue.js` |
+| 12 | Se explica **por qué cambian con la distancia**: los grupos que se expanden a tierras nuevas dejan de encontrarse con los de casa, cambian a su manera y el linaje se divide; cuanto más lejos, más divisiones (como los pinzones de Darwin en las islas). Lo dice el primer encuentro con una especie SPLIT ≥ 1, el libro (antes «Generations far away», ahora «Why species change with distance») y el investigador del camino. | `encounter.js`, `knowledge.js`, `wanderers.js` |
+| 13 | Solo el fondo paga por los vínculos de linaje. La feria ya no paga por vínculo: premia **explicar** el árbol a la gente, con una cinta azul y un premio fijo de 20 cr. | `surprises.js` |
+| 29 | El consejo de Darwin sobre variantes ya no dice «lejos de aquí» ni depende de la distancia: aparece cuando ya viste una especie con variantes y todavía no descubriste ninguna. | `darwin.js` |
+| 30 | La estación de campo ya no promete premios mayores «cerca de otros pueblos»: «aparecen especies nuevas a medida que crecen tus habilidades, y otros hábitats y pueblos tienen las suyas». | `menu.js` |
+| 31 | Sin cambio de mecánica: lo paga el fondo de la estación donde publicas, como en la ciencia real (paga quien financia la institución). El texto ahora lo dice. | `menu.js` |
+
+También: dos consejos de Darwin quedaban de antes y contradecían el ciclo 47 («te lo envían mientras caminas», «el señuelo lo saca de su hábitat»); corregidos.
+
+Verificado (semilla 286): encuentro a 300 casillas al este (SPLIT 2) muestra la explicación;
+sin errores de consola.

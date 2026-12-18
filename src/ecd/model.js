@@ -45,9 +45,9 @@ export const CONSTRUCTS = [
     how: 'when a hypothesis is refuted, propose a revised one.' },
   { id: 'STAT', name: 'Reasoning with variation', short: 'STATISTICS',
     desc: 'Working with variable data: judging ideas by how well they fit most cases, gathering bigger samples, and using DNA to explain why individuals differ.',
-    how: 'study far lineages (generation 5+), where some individuals carry a variant.' },
+    how: 'study species where some individuals carry a variant (harder puzzles have more of them).' },
   { id: 'EVO', name: 'Evolution & genetics', short: 'EVOLUTION',
-    desc: 'Relating species through lineage and DNA: exploring generations, sequencing and comparing relatives.',
+    desc: 'Relating species through lineage and DNA: exploring relatives, sequencing and comparing relatives.',
     how: 'travel farther, and sequence species together with their relatives.' },
   // Research ethics (v4, cycle 26). Four strands that run through every field:
   // honesty and credit, care for living subjects (the 3Rs), safety and the
@@ -189,8 +189,8 @@ Object.assign(OBSERVABLES, {
     good: 'linked relatives through their DNA', bad: '',
     tip: 'Sequence a species and its older or newer relative to link them in the tree of life.' },
   evo_chain: { c: { EVO: 1, SAMP: 0.3 }, a: 0.6, oneSided: true, b: 0.8,
-    good: 'traced a lineage across several generations with DNA', bad: '',
-    tip: 'Sequence three or more generations of one family in a row to document a whole lineage.' },
+    good: 'traced a lineage across several relatives with DNA', bad: '',
+    tip: 'Sequence three or more relatives of one family in a row to document a whole lineage.' },
   evo_popgen: { c: { EVO: 0.8, STAT: 0.8 }, a: 0.6, oneSided: true, b: 1.0,
     good: 'estimated how common a variant is from a DNA sample', bad: '',
     tip: 'Sample 6 or more individuals of a variable species and sequence them: the station estimates the variant frequency.' },

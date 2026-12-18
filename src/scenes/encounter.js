@@ -139,6 +139,8 @@ export class EncounterScene {
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
       : sp.human ? [`${n > 1 ? `${n} volunteers` : 'A volunteer'} from ${this.where?.name || 'town'} sit${n > 1 ? '' : 's'} down at the table. ${this.B.verb(sp)}...`]
       : [`${opts.lured ? `Your lure worked: a ${sp.name}!` : n > 1 ? `${n} wild ${sp.name}, each a little different!` : `A wild ${sp.name}!`} It is ${this.B.verb(sp)}...`];
+    // cycle 48: why this species differs from its relatives near home
+    if (sp.tier > 0 && !sp.human && !sp.automaton && once(st, 'split:explain')) intro.push(`SPLIT ${sp.tier}: on the way out from the first town this family split ${sp.tier} time${sp.tier === 1 ? '' : 's'}. Groups that spread into new land stop meeting the ones at home and change in their own way, so the farther you go, the more its species differ from their relatives at home.`);
     if (this.v > 0) {
       // the full explanation once per species; after that a short reminder
       if (once(st, `variants:${sp.id}`)) intro.push(`In this species ${noiseWord(this.v)} individuals carry a genetic VARIANT and do not follow the species' rule. One odd case proves little here: look at the proportions, and SAMPLE their DNA to tell variants from typical ones.`);
@@ -1026,7 +1028,7 @@ export class EncounterScene {
     // header
     if (!theory) {
       ui.text(sp.name, 4, 3);
-      ui.text(`${sp.disc.toUpperCase()}  GEN ${sp.tier}  ·  CHALLENGE ${this.d}`, 4, 13, { size: 5, color: this.info.color });
+      ui.text(`${sp.disc.toUpperCase()}  SPLIT ${sp.tier}  ·  CHALLENGE ${this.d}`, 4, 13, { size: 5, color: this.info.color });
       const ind = this.ind;
       const who = `${ind.sex === 'F' ? 'F' : 'M'} size${ind.size} shade${ind.shade} marks${ind.marks}`;
       ui.text(this.group.length > 1 ? `#${this.focus + 1}/${this.group.length} ${who}` : who, 4, 20, { size: 5, color: MUTED });

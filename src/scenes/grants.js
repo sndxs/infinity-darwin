@@ -30,7 +30,7 @@ export const FUNDERS = [
   },
   {
     id: 'frontier', name: 'FRONTIER SOCIETY', kind: 'Private explorers club', officer: 'Captain Okoro',
-    likes: 'Expeditions: distant places, new species, later generations.',
+    likes: 'Expeditions: distant places, new species, later splits of the tree of life.',
     pays: 'Gives money and free train passes.',
   },
 ];
@@ -52,7 +52,7 @@ export function researchContext(st) {
   if (!ids.length) out.push('Species met: none yet.');
   for (const id of ids.slice(-20)) {
     const sp = speciesById(st.seed, id), e = st.journal[id];
-    const parts = [`${sp.name} (${sp.disc}, GEN ${sp.tier})${e.documented ? ' described' : ''}${e.dna?.inds?.length ? `, DNA sequenced from ${e.dna.inds.length}` : ''}`];
+    const parts = [`${sp.name} (${sp.disc}, split ${sp.tier})${e.documented ? ' described' : ''}${e.dna?.inds?.length ? `, DNA sequenced from ${e.dna.inds.length}` : ''}`];
     for (const [k, rec] of Object.entries(e.beh || {})) {
       const B = behaviourFor(sp, k);
       const label = B.label(sp).toLowerCase();

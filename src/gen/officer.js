@@ -118,7 +118,7 @@ const L = {
       fit: {
         gov: 'How does this advance basic science?',
         trust: 'Where do DNA, chromosomes or relatives come into your plan?',
-        frontier: 'Where will you travel, and what new species or generations do you hope to find?',
+        frontier: 'Where will you travel, and what new species or relatives do you hope to find?',
       },
     },
     closing: { yes: 'Congratulations. Use the support wisely and report back.', no: 'Thank you. Improve the plan and apply again later.' },

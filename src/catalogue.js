@@ -49,8 +49,8 @@ function render() {
     for (const line of PLANT_LINES[disc]) h += lineCard(line, disc, 'rare plants', world);
     h += '</div>';
   }
-  h += `<h2 id="build">Building a line</h2><p class="lead">Items are built in order. Everything comes from the same family: parts of any generation, rules established about any of its species, its DNA.
-    Once the first item is built, the line also works as a <b>machine</b>: one part in, one product out, worth 10 + 8 per level + 5 per generation of the species (plus bonuses). Each market pays 1.5x for one family's products.</p>
+  h += `<h2 id="build">Building a line</h2><p class="lead">Items are built in order. Everything comes from the same family: parts of any relative, rules established about any of its species, its DNA.
+    Once the first item is built, the line also works as a <b>machine</b>: one part in, one product out, worth 10 + 8 per level + 5 per split of the species (plus bonuses). Each market pays 1.5x for one family's products.</p>
     <table><tr><th>Item</th><th>Parts</th><th>Generations</th><th>Established rules</th><th>DNA sequenced</th><th>Credits</th></tr>
     ${[1, 2, 3].map((i) => { const R = RECIPE[i]; return `<tr><td>${i}</td><td>${R.parts}</td><td>${R.gens}</td><td>${R.rules}</td><td>${R.dna ? 'yes' : '-'}</td><td>${R.cost}</td></tr>`; }).join('')}</table>`;
   h += `<h2 id="mix">Mixtures</h2><p class="lead">Mix 2 or 3 essences from different families. A recipe forms when all its properties are in the flask; up to two recipes form per mix (the biggest first). Nothing that fits? Grey sludge.

@@ -127,7 +127,7 @@ export class LibraryScene {
     W(`${p.authors.join(', ')}`, MUTED);
     W(`${p.journal}, vol ${p.vol}`, BLUE);
     rows.push({ t: '' });
-    W(`We studied ${B.label(sp).toLowerCase()} in ${sp.name} (${sp.sci}, ${sp.disc}, GEN ${sp.tier}) with a sample of n=${p.n} individual${p.n > 1 ? 's' : ''}.`);
+    W(`We studied ${B.label(sp).toLowerCase()} in ${sp.name} (${sp.sci}, ${sp.disc}, split ${sp.tier}) with a sample of n=${p.n} individual${p.n > 1 ? 's' : ''}.`);
     W('Data:', MUTED);
     for (const o of p.data) { const [l, r] = B.obsText(sp, o); rows.push({ t: `  ${l}  ->  ${r}`, color: INK, size: 5 }); }
     W(`Conclusion: "${B.ruleText(sp, p.claim)}"`, INK, 5);

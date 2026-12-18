@@ -99,10 +99,10 @@ export function wandererTalk(world, st, w) {
   const toTown = near ? `${near.town.name} is about ${near.d} steps ${near.dir} of here.` : 'There is no town near here. Follow the roads.';
   const opts = {
     researcher: [
-      [`I'm tracking ${sp.name} in ${where}.`, `This one is generation ${sp.tier}: its older relatives live closer to the first town. Cousins, not grandparents!`],
+      [`I'm tracking ${sp.name} in ${where}.`, `This one is SPLIT ${sp.tier}: its family split ${sp.tier} time${sp.tier === 1 ? '' : 's'} on the way out here, and its older relatives live closer to the first town. Cousins, not grandparents!`],
       ['I write down WHERE I saw every animal. Half of field science is remembering where.'],
       ['A rule that survives a test it could have failed is worth more than ten safe tests.'],
-      ['Have you sequenced relatives? When a species and its parent generation are both sequenced, the field station calls it a lineage link.', 'Three generations in a row make a whole paper.'],
+      ['Have you sequenced relatives? When a species and its older relative are both sequenced, the field station calls it a lineage link.', 'Three relatives in a row make a whole paper.'],
       ['In some species a few individuals carry a VARIANT and break the rule.', 'I swab the odd ones before I believe them. And the trickier a creature\'s rules, the more of them I meet: the wild seems to know what I am ready for.'],
     ],
     farmer: [

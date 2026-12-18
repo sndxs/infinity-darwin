@@ -157,11 +157,11 @@ export class TreeScene {
     ui.rect(6, y - 2, 164, 0.6, GREY);
     const col = DISC_INFO[r.disc].color;
     if (!e) {
-      ui.text(`Gen ${t} of this ${r.plant ? 'plant ' : ''}family: not found yet`, 8, y, { size: 6, color: col });
+      ui.text(`Split ${t} of this ${r.plant ? 'plant ' : ''}family: not found yet`, 8, y, { size: 6, color: col });
       ui.text(`Look about ${TIER_DISTANCE * t} tiles from the first town.`, 8, y + 9, { size: 5, color: MUTED });
     } else {
       ui.text(`${sp.name}`, 8, y, { size: 7, color: col });
-      ui.text(`gen ${t} · ${r.branch || r.disc}${r.plant ? ' plant' : ''}`, 168, y + 1, { size: 5, align: 'right', color: MUTED });
+      ui.text(`split ${t} · ${r.branch || r.disc}${r.plant ? ' plant' : ''}`, 168, y + 1, { size: 5, align: 'right', color: MUTED });
       const done = Object.values(e.beh || {}).filter((b) => b.status === 'done').length;
       const n = e.dna?.inds?.length || 0;
       const parts = [e.documented ? 'described' : 'seen', `${done} rule${done === 1 ? '' : 's'}`, n ? `DNA n=${n}` : 'no DNA'];
@@ -169,8 +169,8 @@ export class TreeScene {
       if (v > 0) parts.push(e.variantFound ? `variant found (~${Math.round(v * 100)}%)` : 'variants likely');
       ui.text(parts.join(' · '), 8, y + 9, { size: 5 });
       const up = t > 0 && this.seqd(r.family, t - 1), down = this.seqd(r.family, t + 1);
-      const msg = n && (up || down) ? 'DNA-confirmed link to its relatives. Longer runs of sequenced generations make bigger papers.'
-        : n ? 'Sequence its parent or child generation to join the branches.'
+      const msg = n && (up || down) ? 'DNA-confirmed link to its relatives. Longer runs of sequenced relatives make bigger papers.'
+        : n ? 'Sequence its older or newer relative to join the branches.'
           : 'Swab individuals (SAMPLE) and bring the DNA to a field station.';
       ui.wrap(msg, 160, 4).slice(0, 2).forEach((l, i) => ui.text(l, 8, y + 16 + i * 6, { size: 4, color: MUTED }));
     }

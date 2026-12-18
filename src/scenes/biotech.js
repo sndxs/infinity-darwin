@@ -72,7 +72,7 @@ export function openBiotech(game) {
   const HOW = [
     'Nature has solved most engineering problems already. We copy its solutions, one family of species at a time.',
     'Every family inspires its own line of technology: three different items, built one after another. Each item stays with you once built.',
-    'An item needs the family\'s PARTS and its SCIENCE: established rules, then sequenced DNA, and for the third item parts from two generations of the family.',
+    'An item needs the family\'s PARTS and its SCIENCE: established rules, then sequenced DNA, and for the third item parts from two relatives in the family (different splits).',
     'A built line is also a MACHINE: feed it more PARTS and it makes products the markets buy.',
     'ESSENCES are different: each has two chemical properties. Mix essences from different species and see what forms: medicines, special items...',
     'MATERIALS are real: farms give the materials of their field (elements, components, patterns, biological materials). Combine them at the BENCH.',
@@ -107,7 +107,7 @@ export function openBiotech(game) {
         const row = (label, have, need) => { if (need) y = wrapTo(ui, `${label} ${Math.min(have, need)}/${need}`, y, 4.5, have >= need ? GOOD : BAD); };
         y += 2;
         row(`${line.part}s`, k.parts, R.parts);
-        if (R.gens > 1) row('generations', k.gens, R.gens);
+        if (R.gens > 1) row('relatives', k.gens, R.gens);
         row('rules', k.rules, R.rules);
         row('DNA', k.dna, R.dna);
         row('cr', money(st), R.cost);
@@ -139,7 +139,7 @@ export function openBiotech(game) {
 
   const hint = (miss, fam) => {
     const m = miss.join(' '), sp = familyFace(st, fam);
-    if (m.includes('generations')) return 'Relatives are the same family in another generation: look nearer to or farther from the first town.';
+    if (m.includes('relatives')) return 'Relatives are the same family at another split: look nearer to or farther from the first town.';
     if (m.includes('more ')) return `Parts turn up after encounters. ${sp.name} lives in ${HABITATS[sp.habitat]?.where || 'rare plant patches'}.`;
     if (m.includes('rule')) return 'Establish behaviours of the family in encounters and publish them at a FIELD STATION.';
     if (m.includes('DNA')) return 'Take a DNA sample and have it sequenced at a FIELD STATION.';

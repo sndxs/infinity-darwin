@@ -100,8 +100,10 @@ export const STORIES = [
       // judges want the best family tree, and every branch backed by DNA
       const links = c.st.evo?.links || 0;
       if (!links) return [`${c.town.name} is holding a SCIENCE FAIR! The prize goes to the best family tree of creatures, every branch backed by DNA.`, 'You have no lineage links yet. Sequence a species and its older relative, and enter next time!'];
-      const prize = 15 + 10 * Math.min(links, 10); cash(c.st, prize);
-      return [`${c.town.name} is holding a SCIENCE FAIR! The judges want the best family tree, every branch backed by DNA.`, `Your tree, with ${links} lineage link${links === 1 ? '' : 's'}, wins ${prize} cr.`];
+      // cycle 48: the fund already paid for each link; the fair is about
+      // explaining the tree to people, so it gives a ribbon and a small prize
+      const prize = 20; cash(c.st, prize);
+      return [`${c.town.name} is holding a SCIENCE FAIR! The judges want the best family tree, every branch backed by DNA.`, `You explain your tree, with ${links} lineage link${links === 1 ? '' : 's'}, to a crowd of kids and their grandparents. The fund already paid for the research; the town gives you a blue ribbon and a ${prize} cr prize for explaining it so well.`];
     } },
   { id: 'bloom', title: 'The great bloom', when: (c) => !c.town,
     run: (c) => { pts(c.st, 'Chemistry', 4); return ['Every rare plant around blooms at once! The air smells of honey and pepper.', 'You note which plants bloomed together: +4 Chemistry. Do they share a trigger?']; } },

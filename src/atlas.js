@@ -60,7 +60,7 @@ function card(sp, st) {
   const where = plant ? 'rare plant patches (FLORA) in any biome' : HABITATS[sp.habitat].where;
   const anc = sp.tier > 0 ? getSpecies(sp.seed, sp.family, sp.tier - 1).name : 'ancestral root';
   const levels = line.items.map((it, i) => {
-    const n = RECIPE[i + 1], req = [`${n.parts} ${line.part}s`, n.gens > 1 ? `from ${n.gens} generations` : '', `${n.rules} rule${n.rules > 1 ? 's' : ''}`, n.dna ? 'DNA' : '', `${n.cost} cr`].filter(Boolean).join(', ');
+    const n = RECIPE[i + 1], req = [`${n.parts} ${line.part}s`, n.gens > 1 ? `from ${n.gens} relatives` : '', `${n.rules} rule${n.rules > 1 ? 's' : ''}`, n.dna ? 'DNA' : '', `${n.cost} cr`].filter(Boolean).join(', ');
     return `<tr><th>${i + 1}${lv > i ? ' ✓' : ''}</th><td><b>${esc(it.name)}</b>: ${esc(fxText(it.fx))}<br><span class="small">needs ${esc(req)}</span></td></tr>`;
   }).join('');
   return `<article class="card${e ? ' mine' : ''}" style="--disc:${info.color}">
@@ -113,7 +113,7 @@ function render() {
   const seen = st ? Object.keys(st.journal || {}).length : 0;
   $('stats').innerHTML = [
     [families_, 'families'], [count.animals, 'animal species'], [count.plants, 'plant species'], [puzzles, 'behaviour puzzles'],
-    ['24 + 16', 'families per world'], ['∞', 'generations (one per 140 tiles)'], ...(st ? [[seen, 'in your journal']] : []),
+    ['24 + 16', 'families per world'], ['∞', 'splits (one per 140 tiles)'], ...(st ? [[seen, 'in your journal']] : []),
   ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
   $('out').innerHTML = html || '<p class="empty">No species match these filters.</p>';
   for (const c of document.querySelectorAll('canvas[data-id]')) {

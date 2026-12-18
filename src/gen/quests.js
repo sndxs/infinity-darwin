@@ -98,7 +98,7 @@ export function boardQuests(world, town, steps) {
       const dir = `${dy < -REGION / 2 ? 'north' : dy > REGION / 2 ? 'south' : ''}${dx < -REGION / 2 ? 'west' : dx > REGION / 2 ? 'east' : ''}`;
       Object.assign(q, { dest: `${dest.rx},${dest.ry}`, destName: dest.name, goal: 1,
         title: `Expedition to ${dest.name}`,
-        text: `${giver.name}, ${giver.role}: "My cousin in ${dest.name} (${dir || 'nearby'}) saw strange creatures there. Will you go and see? Species farther out come from later branches of the tree of life (GEN ${Math.floor(Math.hypot(dest.x - origin.x, dest.y - origin.y) / TIER_DISTANCE)} there; here GEN ${tierFar})."`,
+        text: `${giver.name}, ${giver.role}: "My cousin in ${dest.name} (${dir || 'nearby'}) saw strange creatures there. Will you go and see? Species farther out belong to later splits of the tree of life (SPLIT ${Math.floor(Math.hypot(dest.x - origin.x, dest.y - origin.y) / TIER_DISTANCE)} there; here SPLIT ${tierFar})."`,
         task: () => `Travel to ${dest.name}.`,
         reward: { money: 30, pass: 1 } });
     }

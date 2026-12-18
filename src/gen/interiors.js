@@ -16,7 +16,7 @@ const SHOPPER_LINES = [
 ];
 const TRAVELLER_LINES = [
   ['The express line goes really far.', 'They say the species there look nothing like ours.'],
-  ['Trains are the fastest way to reach evolved generations.'],
+  ['Trains are the fastest way to reach far relatives of the species here.'],
   ['I fell asleep on the train once and woke up three regions away.'],
 ];
 export const ASSESSOR_PAL = { hair: '#2a2030', skin: '#e0a878', shirt: '#8a5cc8', pants: '#303030', coat: '#5e3a94' };

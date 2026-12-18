@@ -276,8 +276,10 @@ export const SHELVES = {
         '4. Those whose traits suit the environment survive and reproduce more. Their traits become more common.',
       ] },
       { name: 'LINEAGES', lines: [
-        '# Generations far away',
-        'Over many generations, populations in different places change in different ways. Related species share more DNA the more recently they split.',
+        '# Why species change with distance',
+        'When a population spreads into new land, the groups at the edge stop meeting the ones at home. Over many generations each group changes in its own way, and the lineage SPLITS.',
+        'Spread farther, and it splits again. So the farther you travel from where a family began, the more splits lie between the species there and their relatives at home, as with the finches Darwin saw spread across the islands.',
+        'Related species share more DNA the more recently they split.',
         '+ That is why sequencing a species and its relatives reveals its history.',
       ] },
       { name: 'IN THE FIELD', lines: [

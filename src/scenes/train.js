@@ -68,7 +68,7 @@ export function openTrain(game, interior) {
       ui.box(0, 104, 176, 40);
       if (f) {
         ui.text(`${Math.round(f.d * REGION)} tiles ${f.dir} - ${f.express ? 'express line' : 'local line'}`, 8, 110, { size: 6 });
-        ui.text(`Fare ${f.fare} ${CURRENCY} or 1 PASS. Species there: GEN ${genOf(f.town)}`, 8, 121, { size: 6, color: '#9a9488' });
+        ui.text(`Fare ${f.fare} ${CURRENCY} or 1 PASS. Species there: SPLIT ${genOf(f.town)}`, 8, 121, { size: 6, color: '#9a9488' });
       }
     },
     onSelect: (i) => {

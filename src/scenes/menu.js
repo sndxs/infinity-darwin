@@ -415,7 +415,7 @@ export function publishNotes(game, town, opts = {}) {
   // little left to discover among the species you know: point outward
   const met = Object.keys(st.journal).map((id) => [speciesById(st.seed, id), st.journal[id]]);
   const left = met.reduce((n, [sp, e]) => n + speciesBehaviours(sp).filter((k) => e.beh?.[k]?.status !== 'done').length, 0);
-  if (met.length >= 2 && left <= 1) lines.push('You know the species you have met almost completely. New species, with bigger papers and prizes, live in other habitats and near other towns (M opens the map).');
+  if (met.length >= 2 && left <= 1) lines.push('You know the species you have met almost completely. New species turn up as your skills grow, and other habitats and towns have their own (M opens the map).');
 
   // the journal subscription: every visit with a new paper brings a new issue
   if ((st.papers || 0) > (st.papersAtLastIssue || 0)) {
@@ -444,7 +444,7 @@ function evolutionRewards(st, sp, e, first, bySp, lines, add) {
       const prize = 15 + 5 * difficultyOf(sp); // harder puzzles pay more
       addMoney(st, prize);
       evidence(st, 'evo_link', true, sp.name, { b: 0.6 + 0.1 * sp.tier });
-      lines.push(`LINEAGE LINK! ${sp.name} and ${rel.map((x) => x.name).join(' and ')} are now joined in your tree of life. The ${fundNameAt(st.seed, st.player?.x ?? 0, st.player?.y ?? 0).replace(/\b\w+/g, (w) => w[0] + w.slice(1).toLowerCase())} sends ${prize} ${CURRENCY}.`);
+      lines.push(`LINEAGE LINK! ${sp.name} and ${rel.map((x) => x.name).join(' and ')} are now joined in your tree of life. The ${fundNameAt(st.seed, st.player?.x ?? 0, st.player?.y ?? 0).replace(/\b\w+/g, (w) => w[0] + w.slice(1).toLowerCase())}, which funds this field station where you published, sends ${prize} ${CURRENCY}.`);
     }
     // the longest run of sequenced generations through this species
     let lo = sp.tier, hi = sp.tier;
@@ -460,8 +460,8 @@ function evolutionRewards(st, sp, e, first, bySp, lines, add) {
       addMoney(st, prize);
       st.papers = (st.papers || 0) + 1;
       evidence(st, 'evo_chain', true, `${len} generations`, { b: 0.8 + 0.3 * len });
-      lines.push(`EVOLUTION PAPER: you traced the lineage of ${sp.name} across ${len} generations (gen ${lo} to ${hi}) with DNA! +${prize} ${CURRENCY}.`);
-      lines.push(`Sequence gen ${hi + 1}${lo > 0 ? ` or gen ${lo - 1}` : ''} to extend it: longer lineages make bigger papers.`);
+      lines.push(`EVOLUTION PAPER: you traced the lineage of ${sp.name} across ${len} relatives (split ${lo} to ${hi}) with DNA! +${prize} ${CURRENCY}.`);
+      lines.push(`Sequence split ${hi + 1}${lo > 0 ? ` or split ${lo - 1}` : ''} to extend it: longer lineages make bigger papers.`);
     }
   }
   // population genetics: how common is the variant here?

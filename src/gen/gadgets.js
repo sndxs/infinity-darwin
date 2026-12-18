@@ -63,7 +63,7 @@ export function missing(st, family) {
   const R = RECIPE[lv + 1], k = familyKnowledge(st, family), out = [];
   const part = lineOf(st.seed, family).part;
   if (k.parts < R.parts) out.push(`${R.parts - k.parts} more ${part}${R.parts - k.parts > 1 ? 's' : ''}`);
-  if (R.gens > 1 && k.gens < R.gens) out.push(`${part}s from ${R.gens} generations of the family`);
+  if (R.gens > 1 && k.gens < R.gens) out.push(`${part}s from ${R.gens} relatives in the family`);
   if (k.rules < R.rules) out.push(`${R.rules - k.rules} more established rule${R.rules - k.rules > 1 ? 's' : ''} about the family`);
   if (k.dna < R.dna) out.push('DNA of the family sequenced');
   if ((st.money ?? 0) < R.cost) out.push(`${R.cost} cr`);
