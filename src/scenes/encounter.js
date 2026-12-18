@@ -1190,8 +1190,11 @@ export class EncounterScene {
     }
     this.B.drawUI?.(ui, sp, this.shown);
     if (this.shown.o !== undefined && this.mode !== 'test') {
-      const t = this.B.outText(sp, this.shown);
-      ui.text(t, 146, 60, { size: 5, align: 'center', color: this.B.obsText(sp, this.shown)[2] ? YES : NO });
+      // fit long outcomes (a 16-note song) between x 116 and the screen edge
+      let t = this.B.outText(sp, this.shown), sz = 5;
+      if (ui.measure(t, sz) > 56) t = t.replace(/ /g, '');
+      while (sz > 3 && ui.measure(t, sz) > 56) sz--;
+      ui.text(t, 146, 60, { size: sz, align: 'center', color: this.B.obsText(sp, this.shown)[2] ? YES : NO });
     }
     if (this.key === 'habitat' && this.mode === 'test') { const rw = this.B.rows(sp)[0]; ui.text(`${rw.label} ${rw.get(this.shown.i)}`, 146, 83, { size: 5, align: 'center' }); }
   }
