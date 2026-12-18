@@ -127,6 +127,7 @@ const CONTROLS = [
   'MENU: ENTER or E. MAP: M. SOUND ON/OFF: N.',
   'ONE HAND, left: WASD, SPACE, Q, E and SHIFT. ONE HAND, right: arrows, J, K and ENTER.',
   'GAMEPAD: d-pad or left stick to move, bottom button = A, right button = B, START = menu, SELECT = map, shoulder buttons = run.',
+  'ON SOME SCREENS: START gives a HINT (hypotheses) or places PINS (map). LEFT/RIGHT shows your notes as a TABLE.',
 ];
 
 // one card with everything, closed with A or B
@@ -142,7 +143,7 @@ class ControlsCard {
     let y = 21;
     for (const line of CONTROLS) {
       for (const l of ui.wrap(line, 156, 5)) { ui.textMarked(l, 10, y, { size: 5 }); y += 7; }
-      y += 3;
+      y += 2;
     }
     ui.text('A or B: close', 88, 131, { size: 4.5, align: 'center', color: MUTED });
   }

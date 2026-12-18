@@ -103,6 +103,7 @@ solo del modelo ECD.
 | 84 | Wood, Moxley, Tighe & Wagner 2018, *Journal of Learning Disabilities* (metaanálisis de texto a voz, d ≈ 0,35 en comprensión); Game Accessibility Guidelines («salida de voz del texto en pantalla») | **READ ALOUD.** Nueva opción (apagada por defecto): cada página de diálogo se lee con la voz del propio navegador. Las palabras en MAYÚSCULAS de énfasis se dicen como palabras, no letra por letra, y el ritmo sigue la velocidad de texto. Nada sale del dispositivo. | `prefs.js`, `dialog.js`, `menu.js` |
 | 85 | Prueba de regresión (sin paper nuevo: control de calidad después de 31 ciclos) | **Partida automática larga** con el mundo 2027, texto instantáneo: unos 2,5 minutos, 109 pasos, 10 encuentros, 1 paper aceptado, y visitas a la estación de campo, el mercado, el laboratorio de biotecnología y la estación de pruebas. **Cero errores** en la consola. | (ninguno) |
 | 86 | Wood & Wood 1999 (tutoría contingente: ayudar solo lo necesario); Aleven, Stahl, Schworm, Fischer & Wallace 2003, *Review of Educational Research* (búsqueda de ayuda en entornos de aprendizaje) | **PISTA a pedido.** En la pantalla de hipótesis, START da una pista que cada vez dice un poco más: (1) cuántas ideas siguen en pie y qué prueba las haría discrepar; (2) dos ideas concretas para comparar; (3) un caso que las separa. Nunca cuenta en contra. | `encounter.js` |
+| 87 | Nielsen 1994 (heurística 6: reconocer antes que recordar; heurística 10: ayuda y documentación); Game Accessibility Guidelines («detallar todos los controles») | **CONTROLS al día.** La tarjeta de controles del ciclo 69 suma las teclas de los ciclos 72, 83 y 86: START da una PISTA (hipótesis) o pone MARCAS (mapa), y ◀▶ muestra las notas como TABLA. El interlineado se ajusta para que todo quepa en una pantalla. | `menu.js` |
 
 ---
 
@@ -2508,6 +2509,13 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - La línea de ayuda de la pantalla dice «START: hint».
   - Las pistas NO se registran como evidencia ni bajan nada: pedir ayuda es parte de investigar.
 - **Verificación:** los tres pasos, con el Pavar y 4 ideas en pie.
+
+## Ciclo 87: la tarjeta de controles al día (2026-12-18)
+
+- **Fuentes:** Nielsen 1994, heurísticas 6 (reconocer antes que recordar) y 10 (ayuda y documentación); Game Accessibility Guidelines («dar el detalle de todos los controles»).
+- **Problema:** los ciclos 72 (marcas en el mapa), 83 (tabla de notas) y 86 (pistas) agregaron teclas que solo se anunciaban en su propia pantalla. La tarjeta CONTROLS del ciclo 69, que promete «todo en un lugar», ya no estaba completa.
+- **Cambio:** nueva línea «ON SOME SCREENS: START gives a HINT (hypotheses) or places PINS (map). LEFT/RIGHT shows your notes as a TABLE.». El espacio entre bloques baja de 3 a 2 px para que la tarjeta siga cabiendo en una sola pantalla.
+- **Verificación:** captura de la tarjeta con las seis secciones; «A or B: close» no se tapa.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
