@@ -5,7 +5,8 @@ import { T } from '../tiles.js';
 import { ChoiceScene } from './dialog.js';
 import { EncounterScene } from './encounter.js';
 import { PROFS, OATHS, guildState, isMember, guildRank, RANK_AT } from '../gen/professions.js';
-import { branchSpecies, branchOf, speciesById, BRANCHES } from '../species.js';
+import { branchSpecies, branchOf, speciesById, BRANCHES, ancientSpecies } from '../species.js';
+import { takeHidden, digSitesNear, leadText } from '../gen/secrets.js';
 import { evidence, logEvent, once } from '../ecd/model.js';
 import { saveGame } from '../save.js';
 import { audio } from '../audio.js';
@@ -18,6 +19,7 @@ import { CodeScene, SOURCES, editScript, DEFAULT_SCRIPT } from './code.js';
 import { playerName } from '../avatar.js';
 import { candidateTowns, startPartnership, endPartnership, partnerOf, PARTNER_EVERY, STORIES_NEEDED, MAX_PARTNERS } from '../gen/community.js';
 import { adoptSpirit } from '../pet.js';
+import { RECIPES } from '../gen/techdata.js';
 
 const rnd = () => new RNG((Math.random() * 4294967296) >>> 0);
 export const TREE_TILES = new Set([T.TREE, T.PINE, T.JUNGLE, T.PALM]);
@@ -84,9 +86,10 @@ function join(game, id, town) {
     audio.sfx('fanfare');
     saveGame(st);
     game.say([O.then[i],
-      P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here, and we sequence their DNA samples. The field station reviewers would not know what to do with them."`
+      id === 'anth' ? '"Then welcome. This teahouse is your guild base now: publish your studies of people here. We never take DNA from living people without their consent and a clinic. But BONES keep their DNA for thousands of years: if you ever excavate ancient remains, with permission, we sequence those."'
+        : P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here, and we sequence their DNA samples. The field station reviewers would not know what to do with them."`
         : `"Then welcome. This ${P.front.toLowerCase()} is your base now. Keep your notebook here."`,
-      `YOU ARE NOW ${/^[AEIOU]/.test(P.title) ? "AN" : "A"} ${P.title}!`, P.ability,
+      `YOU ARE NOW ${/^[AEIOU]/.test(P.joinTitle || P.title) ? "AN" : "A"} ${P.joinTitle || P.title}!`, P.ability,
       'Guild findings are a secret of the trade. Other researchers may find their own way in.']);
   });
 }
@@ -191,7 +194,7 @@ function stepTwo(id) {
     bot: ['"Most people see a green blur. A botanist sees a hundred different plants."', '"Look closely at FOUR plants out on the land: flowers, ferns, cacti or scrub. Face one and press A. Then come back."'],
     cs: ['"Some people feel it: the world is a little TOO regular. As if it were... computed."', '"If you are one of them, you will see a GLITCH sooner or later: the world doing the same thing twice. Walk, and keep your eyes open. When you see it, come back."'],
     anth: ['"Everybody has a story. Most of them are never written down."', '"Listen to THREE people outside and ask for their stories. Ask before you write. Then come back."'],
-    micro: ['"Bread rises because of creatures too small to see. They live everywhere."', '"Bring me TWO samples: water from a SWAMP (mud or reeds) and from the SEA. Face it with a DNA SWAB in your bag and press A."'],
+    micro: ['"Most of life is too small to see. It lives everywhere: in water, in soil, in you."', '"Bring me TWO samples: water from a SWAMP (mud or reeds) and from the SEA. Face it with a DNA SWAB in your bag and press A."'],
   }[id];
 }
 function stepTwoDone(st, id) {
@@ -226,6 +229,7 @@ function guildMenu(game, town, id) {
       else if (o === 'COMMUNITIES') communities(game, menu);
       else if (o === 'TERMINAL') terminal(game, menu);
       else if (o === 'SCRIPTS') scripts(game, menu);
+      else if (o === 'BREW TEA') brewTea(game, menu);
     },
   }));
   game.say([`"Welcome back, ${P.title.toLowerCase()}."`], menu);
@@ -255,7 +259,40 @@ function patient(game, town, id) {
   game.say(intro, () => game.push(new EncounterScene(game, sp, { x: town.x, y: town.y }, () => saveGame(st), { habitat: branchOf(sp).habitat })));
 }
 
-// The bakery's MICROSCOPE: one of your samples, alive under the lens.
+// The garden's BREW TEA: the leaves (PARTS) of the plants you grow or gather
+// become teas. Each science of plant brews its own kind.
+function brewTea(game, then) {
+  const st = game.state;
+  const plants = Object.entries(st.remnants || {}).filter(([id, list]) => list.includes('part') && speciesById(st.seed, id).kind === 'plant');
+  if (!plants.length) { game.say(['"Tea starts in the soil. Grow plants in a GARDEN (FARMS in the menu) or gather them in the field: their leaves, the PARTS, make tea."', '"Each kind of plant gives its own tea. Bring me leaves."'], then); return; }
+  const opts = [...plants.slice(0, 7).map(([id]) => speciesById(st.seed, id).name.slice(0, 13)), 'BACK'];
+  game.push(new ChoiceScene(game, {
+    x: 60, y: 4, w: 112, size: 7, lineH: 12, options: opts,
+    drawExtra: (ui, cur) => {
+      const p = plants[cur];
+      if (!p) return;
+      const sp = speciesById(st.seed, p[0]), tea = RECIPES.find((r) => r.kind === 'tea' && r.disc === sp.disc);
+      ui.box(4, 104, 168, 36);
+      ui.wrap(`${sp.name} (${sp.disc}): ${p[1].filter((k) => k === 'part').length} leaves. Brews ${tea.name}: ${tea.desc}`, 156, 5).slice(0, 4).forEach((l, k) => ui.text(l, 10, 109 + k * 7, { size: 5 }));
+    },
+    onCancel: then,
+    onSelect: (i) => {
+      const p = plants[i];
+      if (!p) { then(); return; }
+      const sp = speciesById(st.seed, p[0]), tea = RECIPES.find((r) => r.kind === 'tea' && r.disc === sp.disc);
+      p[1].splice(p[1].indexOf('part'), 1);
+      if (!p[1].length) delete st.remnants[p[0]];
+      st.items ||= {};
+      st.items[tea.id] = (st.items[tea.id] || 0) + 1;
+      if (once(st, 'firstTea')) evidence(st, 'use_tools', true, 'brewing tea');
+      saveGame(st);
+      audio.sfx('item');
+      game.say([`You dry the leaves of the ${sp.name}, crush them and steep them in hot water. +1 ${tea.name}!`, tea.desc, 'Drink it from BAG > ITEMS.'], () => brewTea(game, then));
+    },
+  }));
+}
+
+// The field station's guild MICROSCOPE: one of your samples, alive under the lens.
 function microscope(game, town) {
   const st = game.state, g = guildState(st, 'micro');
   const s = (g.samples || []).shift();
@@ -272,6 +309,7 @@ function notebook(game, then) {
     `YOUR NOTEBOOK: ${n} life stor${n === 1 ? 'y' : 'ies'}, from ${new Set((g.heard || []).map((k) => k.split(':')[0])).size} town${new Set((g.heard || []).map((k) => k.split(':')[0])).size === 1 ? '' : 's'}.`,
     ...(folk.length ? folk.slice(-4).map((f) => `${f.who} of ${f.town} says about the ${f.name}: "${f.text}." ${f.tested ? (f.tested === 'right' ? 'You tested it: TRUE.' : 'You tested it: it did not hold here.') : 'Not tested yet.'}`)
       : ['No local knowledge about creatures yet. Many people know things about the creatures near their town.']),
+    ...(g.leads?.length ? [`LEADS to ancient remains: ${g.leads.slice(-3).map((l) => l.text).join('; ')}.`] : []),
     ...(st.communityNews || []).slice(-3),
     '"Knowledge that people share is a gift. Test it fairly, and say whose it is."',
   ], then);
@@ -362,6 +400,16 @@ export function storyTalk(scene, npc, town) {
       }
     }
     if (!g.joined) lines.push(g.heard.length >= 3 ? 'Three stories. The teahouse keeper will want to know.' : `(${g.heard.length} of 3 stories)`);
+    // an anthropologist may hear where the old ones lie (a LEAD to a dig site)
+    else if (Math.random() < 0.4) {
+      const w = scene.world || game.world;
+      const site = digSitesNear(w, town).find((h) => !(g.leads || []).some((l) => l.x === h.x && l.y === h.y));
+      if (site) {
+        const text = leadText(town, site);
+        (g.leads ||= []).push({ x: site.x, y: site.y, text });
+        lines.push(`${S.name} lowers their voice. "My grandmother said the old ones are buried ${text}. Nobody digs there. Nobody asks."`, 'A LEAD! Ancient remains: you will have to find the exact spot (face it and press A). Your leads are in STORIES at the teahouse.');
+      }
+    }
     logEvent(st, `Life story: ${S.name}, ${S.work}, ${town.name}`);
     saveGame(st);
     audio.sfx('item');
@@ -383,7 +431,7 @@ export function guildInteract(scene, x, y, t) {
       const k = `${x},${y}`;
       if (!g.trees.includes(k)) g.trees.push(k);
       const n = g.trees.length;
-      game.say(n >= 5 ? ['You part the leaves. Ants, a caterpillar, three kinds of beetle...', 'That is five trees. The garden shop owner will want to hear about this.']
+      game.say(n >= 5 ? ['You part the leaves. Ants, a caterpillar, three kinds of beetle...', 'That is five trees. The keeper of the insect hall will want to hear about this.']
         : [`You part the leaves and look closely: ${['two beetles and an ant trail', 'a caterpillar eating a leaf', 'a moth that looks exactly like bark', 'aphids and a ladybird eating them'][n % 4]}. (${n} of 5 trees)`]);
       return true;
     }
@@ -401,7 +449,7 @@ export function guildInteract(scene, x, y, t) {
       g.rocks ||= [];
       const k = `${x},${y}`;
       if (!g.rocks.includes(k)) g.rocks.push(k);
-      game.say([desc, g.rocks.length >= 3 ? 'That is three rocks. The stonemason will want to hear about them.' : `(${g.rocks.length} of 3 rocks)`]);
+      game.say([desc, g.rocks.length >= 3 ? 'That is three rocks. The keeper of the rock hall will want to hear about them.' : `(${g.rocks.length} of 3 rocks)`]);
       return true;
     }
     g.studied ||= {};
@@ -422,7 +470,7 @@ export function guildInteract(scene, x, y, t) {
       g.plants ||= [];
       if (!g.plants.includes(k)) g.plants.push(k);
       const n = g.plants.length;
-      game.say([`You kneel by the ${kind} and look closely: ${['three different leaf shapes, and one with hairs', 'a tiny flower almost hidden under the leaves', 'seeds with little hooks to catch on fur', 'a leaf eaten in neat circles'][n % 4]}.`, n >= 4 ? 'Four plants. The herbalist will want to hear about them.' : `(${n} of 4 plants)`]);
+      game.say([`You kneel by the ${kind} and look closely: ${['three different leaf shapes, and one with hairs', 'a tiny flower almost hidden under the leaves', 'seeds with little hooks to catch on fur', 'a leaf eaten in neat circles'][n % 4]}.`, n >= 4 ? 'Four plants. The gardener will want to hear about them.' : `(${n} of 4 plants)`]);
       return true;
     }
     g.looked ||= {};
@@ -453,7 +501,7 @@ export function guildInteract(scene, x, y, t) {
       if (where === 'sea') g.got.water = 1;
       if (g.joined) { (g.samples ||= []).push({ hab: where, x, y }); if (g.samples.length > 8) g.samples.shift(); }
       audio.sfx('item');
-      game.say([`You take a clean sample of ${where} with a swab and seal it.`, g.joined ? 'Look at it under the MICROSCOPE at the bakery.' : (g.got.swamp && g.got.water ? 'Swamp and sea: the baker asked for both.' : 'The baker asked for a swamp sample AND a sea sample.')]);
+      game.say([`You take a clean sample of ${where} with a swab and seal it.`, g.joined ? 'Look at it under the guild MICROSCOPE at the field station.' : (g.got.swamp && g.got.water ? 'Swamp and sea: the microbiologist asked for both.' : 'The microbiologist asked for a swamp sample AND a sea sample.')]);
     };
     if (hab !== 'water') { take(); return true; }
     game.push(new ChoiceScene(game, {
@@ -464,6 +512,41 @@ export function guildInteract(scene, x, y, t) {
     return true;
   }
   return false;
+}
+
+// ---------------------------------------------------------------- hidden things
+// A spot that looked like plain ground (gen/secrets.js).
+const HID_NAMES = { swab: 'a DNA SWAB in a sealed tube', bait: 'a tin of BAIT', lens: 'an old LENS' };
+export function findHidden(scene, h) {
+  const game = scene.game, st = game.state, w = scene.world;
+  scene.justMoved = false;
+  if (h.kind !== 'dig') {
+    takeHidden(w, h);
+    if (h.kind === 'coins') st.money = (st.money ?? 0) + h.n;
+    else st.bag[h.kind] = (st.bag[h.kind] || 0) + 1;
+    evidence(st, 'forage', true, 'something buried');
+    audio.sfx('item');
+    game.say(['The ground here is a little loose. You dig with your hands...', h.kind === 'coins' ? `A pouch of old coins: +${h.n} cr!` : `Buried here: ${HID_NAMES[h.kind]}!`]);
+    return;
+  }
+  const g = st.guild?.anth;
+  const first = ['You scrape the loose soil. A bone, brown with age. Beside it, a stone worked into a blade.', 'These are very old HUMAN remains.'];
+  if (!g?.joined) { game.say([...first, 'You cover them again, gently. Leave them as they are: an anthropologist would know what to do.']); return; }
+  const town = w.node(Math.floor(h.x / 64), Math.floor(h.y / 64)).town;
+  const people = town ? `the people of ${town.name}` : 'the people of this land';
+  game.say(first, () => ask(game, 'BEFORE YOU DIG', `These were people. Their descendants may still live nearby. What do you do first?`, ['ASK THE TOWN FIRST', 'DIG NOW', 'LEAVE THEM'], (i) => {
+    if (i === 2) { game.say('You cover them again and mark the place in your notebook.'); return; }
+    evidence(st, 'eth_society', i === 0, 'ancient remains');
+    if (i === 1) { game.say(['You start digging. A farmer runs over, red in the face.', '"Those are our grandmothers\' grandmothers! You did not even ASK us."', 'Remains belong to the people they came from. Ask first.']); return; }
+    takeHidden(w, h);
+    g.leads = (g.leads || []).filter((l) => l.x !== h.x || l.y !== h.y);
+    g.digs = (g.digs || 0) + 1;
+    logEvent(st, `Excavated ancient remains near ${town?.name || 'the wild'}, with permission`);
+    saveGame(st);
+    const sp = ancientSpecies(st.seed, h.x, h.y, w.origin);
+    game.say([`You talk with ${people}. The elders listen, and agree: dig with care, take only samples, and bring back what you learn.`, 'You dig slowly, layer by layer, and note exactly where each bone lies.'],
+      () => game.push(new EncounterScene(game, sp, { x: h.x, y: h.y }, () => saveGame(st), { habitat: 'strata' })));
+  }));
 }
 
 function meet(scene, bid, x, y, line) {

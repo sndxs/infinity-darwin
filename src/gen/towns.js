@@ -4,6 +4,7 @@ import { T, isSolid } from '../tiles.js';
 import { townName, TAGLINES } from './names.js';
 import { RNG, hash32 } from '../rng.js';
 import { guildFor, PROFS } from './professions.js';
+import { coastDistance } from './geo.js';
 
 const HAIR = ['#3a2a1a', '#8a5a2a', '#e0c050', '#c04030', '#303030', '#d0d0d0', '#2a4a8a'];
 const SKIN = ['#f8d0a8', '#e0a878', '#a86a48', '#f0c098', '#7a4a30'];
@@ -22,13 +23,25 @@ export function buildTown(seed, node, r) {
   };
   // The four inner slots are the original layout; the outer four were added
   // later for markets and railway stations (and more houses).
-  const slots = townSlots(seed, node);
+  // v4: a HOSPITAL (a big building, so the town grows one tile) in about half
+  // the towns, an ANIMAL SHELTER in some, and a secret guild in others.
+  let gid = guildFor(seed, node);
+  if (gid === 'marine' && !shoreSpot(seed, node)) gid = 'bot'; // no shore in reach: the herbalists move in
+  const origin = node.rx === 0 && node.ry === 0;
+  const capital = node.rx === CAPITAL.rx && node.ry === CAPITAL.ry;
+  const hosp = gid === 'doctor' || origin || capital || hash32(seed, node.rx, node.ry, 7171) % 100 < 45;
+  const shelter = gid === 'vet' || capital || hash32(seed, node.rx, node.ry, 7272) % 100 < 35;
+  const slots = townSlots(seed, node, hosp);
   const { W, H0, H1 } = node.townBox;
   town.bounds = { x0: x - W, y0: y - H0, x1: x + W, y1: y + H1 };
   const lab = r.int(0, 3);
   town.buildings = slots.map(([dx, dy], i) => ({
-    x: x + dx, y: y + dy, lab: i === lab, door: { x: x + dx + 1, y: y + dy + 2 },
+    x: x + dx, y: y + dy, w: 4, h: 3, lab: i === lab, door: { x: x + dx + 1, y: y + dy + 2 },
   }));
+  if (hosp) {
+    const b5 = town.buildings[5];
+    Object.assign(b5, { w: 5, h: 4, hospital: true, door: { x: b5.x + 2, y: b5.y + 3 } });
+  }
   // Every town has every service: field station, LIBRARY, market,
   // railway station and BIOTECH LAB. The rolls that once decided whether a
   // town had them are still drawn, so the layout of older towns is kept.
@@ -37,10 +50,10 @@ export function buildTown(seed, node, r) {
     const options = [0, 1, 2, 3].filter((i) => i !== lab);
     town.buildings[options[tr.int(0, options.length - 1)]].test = true;
   }
-  const origin = node.rx === 0 && node.ry === 0;
-  const outer = [4, 5, 6, 7];
-  const take = () => outer.splice(tr.int(0, outer.length - 1), 1)[0];
-  const capital = node.rx === CAPITAL.rx && node.ry === CAPITAL.ry;
+  const outer = [4, 5, 6, 7].filter((i) => !town.buildings[i].hospital);
+  const free = (bd) => !bd.lab && !bd.test && !bd.shop && !bd.train && !bd.bio && !bd.tower && !bd.hospital && !bd.shelter && !bd.museum;
+  // an outer slot if one is left, else an inner house
+  const take = () => (outer.length ? outer.splice(tr.int(0, outer.length - 1), 1)[0] : town.buildings.findIndex(free));
   if (capital) {
     town.capital = true;
     town.name = CAPITAL.name;
@@ -51,15 +64,29 @@ export function buildTown(seed, node, r) {
   if (origin || capital || tr.next() < 2) town.buildings[take()].train = true;
   // BIOTECH LAB (own RNG so older towns keep their other buildings)
   const br = new RNG(hash32(seed, node.rx, node.ry, 919));
-  if (outer.length && (origin || capital || br.next() < 2)) town.buildings[outer.splice(br.int(0, outer.length - 1), 1)[0]].bio = true;
+  if (origin || capital || br.next() < 2) { const i = outer.length ? outer.splice(br.int(0, outer.length - 1), 1)[0] : town.buildings.findIndex(free); town.buildings[i].bio = true; }
   town.train = town.buildings.some((bd) => bd.train);
-  // v4: a secret guild behind an ordinary shop in some towns (own RNG)
-  const gid = guildFor(seed, node);
-  const homes = town.buildings.filter((bd) => !bd.lab && !bd.test && !bd.shop && !bd.train && !bd.bio && !bd.tower);
-  if (gid && homes.length) {
-    homes[hash32(seed, node.rx, node.ry, 4243) % homes.length].prof = gid;
-    town.guild = gid;
-    town.tagline = PROFS[gid].tagline;
+  const homes = () => town.buildings.filter(free);
+  const pickHome = (salt) => { const h = homes(); return h.length ? h[hash32(seed, node.rx, node.ry, salt) % h.length] : null; };
+  if (shelter) { const h = pickHome(7373); if (h) h.shelter = true; }
+  // v4: a secret guild in some towns, behind the place where its science is
+  // done: the field station (microbes), the hospital, the animal shelter, a
+  // museum (insects or rocks), or an ordinary-looking shop. The marine
+  // biologists keep a boathouse on the shore outside town.
+  if (gid) {
+    let gb = null;
+    if (gid === 'micro') gb = town.buildings[lab];
+    else if (gid === 'doctor') gb = town.buildings.find((bd) => bd.hospital);
+    else if (gid === 'vet') gb = town.buildings.find((bd) => bd.shelter);
+    else if (gid === 'marine') {
+      const s = shoreSpot(seed, node);
+      town.boathouse = { x: s.x, y: s.y, w: 4, h: 3, boat: true, prof: 'marine', jetty: s.jetty, door: { x: s.x + 1, y: s.y + 2 } };
+    } else {
+      gb = pickHome(4243);
+      if (gb && (gid === 'ento' || gid === 'geo')) gb.museum = true;
+    }
+    if (gb) gb.prof = gid;
+    if (gb || town.boathouse) { town.guild = gid; town.tagline = PROFS[gid].tagline; }
   }
   const st = town.buildings[lab];
   town.stationFront = { x: st.door.x, y: st.door.y + 1 };
@@ -87,10 +114,10 @@ export function buildTown(seed, node, r) {
 // outer, left or right) and a row (above or below the main street), but its
 // exact place shifts, so no two towns look alike. Constraints keep every door
 // reachable: an outer building never sits higher than its inner neighbour.
-function townSlots(seed, node) {
+function townSlots(seed, node, big = false) {
   const r = new RNG(hash32(seed, node.rx, node.ry, 5151));
   const W = r.int(13, 16), H0 = r.int(7, 9), H1 = r.int(6, 8); // the town's size varies too
-  node.townBox = { W, H0, H1 };
+  node.townBox = { W: W + (big ? 1 : 0), H0, H1 }; // a hospital (5 wide) needs one more column
   const top = () => r.int(-(H0 - 1), -5), bot = () => r.int(1, H1 - 4); // row y-1 stays free for the sign and board
   const oL = r.int(-(W - 1), -(W - 1) + 2), iL = r.int(Math.max(oL + 5, -9), -5);
   const oR = r.int(W - 6, W - 4), iR = r.int(2, Math.min(6, oR - 5));
@@ -111,12 +138,8 @@ export function townTile(town, x, y, cur) {
     return cur === T.PATH || cur === T.BRIDGE ? T.PATH : T.TREE; // gaps where roads enter
   }
   for (const bd of town.buildings) {
-    if (x >= bd.x && x < bd.x + 4 && y >= bd.y && y < bd.y + 3) {
-      const ly = y - bd.y;
-      if (bd.tower) return ly < 2 ? T.TOWER : x - bd.x === 1 ? T.DOOR : T.TOWER;
-      if (ly < 2) return bd.lab ? T.ROOF_LAB : bd.test ? T.ROOF_TEST : bd.shop ? T.ROOF_SHOP : bd.train ? T.ROOF_TRAIN : bd.bio ? T.ROOF_BIO : T.ROOF;
-      return [T.WINDOW, T.DOOR, T.WALL, T.WINDOW][x - bd.x];
-    }
+    const v = buildingTile(bd, x, y);
+    if (v != null) return v;
   }
   if (x === town.sign.x && y === town.sign.y) return T.SIGN;
   if (town.board && x === town.board.x && y === town.board.y) return T.BOARD_Q;
@@ -128,7 +151,7 @@ export function townTile(town, x, y, cur) {
   const st = town.style || (town.style = townStyle(0, town));
   const dx = x - town.x, dy = y - town.y;
   // keep a free ring around buildings and doors so nothing gets walled in
-  const nearB = town.buildings.some((bd) => x >= bd.x - 1 && x <= bd.x + 4 && y >= bd.y - 1 && y <= bd.y + 4);
+  const nearB = town.buildings.some((bd) => x >= bd.x - 1 && x <= bd.x + (bd.w || 4) && y >= bd.y - 1 && y <= bd.y + (bd.h || 3) + 1);
   if (st.kind === 'plaza' && !nearB && Math.abs(dx) <= 4 && Math.abs(dy) <= 3) return (dx + dy) % 2 ? T.PATH : T.DIRT;
   if (!nearB && Math.abs(dx) > 1 && Math.abs(dy) > 1) {
     const h = hash32(st.salt, x, y) % 100;
@@ -136,6 +159,82 @@ export function townTile(town, x, y, cur) {
     if (st.kind === 'orchard' && (x + y) % 3 === 0 && x % 2 === 0) return T.TREE;
   }
   return T.GRASS;
+}
+
+// One building's tile at (x, y), or null when (x, y) is outside it.
+export function buildingTile(bd, x, y) {
+  const w = bd.w || 4, h = bd.h || 3;
+  if (x < bd.x || x >= bd.x + w || y < bd.y || y >= bd.y + h) return null;
+  const lx = x - bd.x, ly = y - bd.y;
+  if (bd.tower) return ly < 2 ? T.TOWER : lx === 1 ? T.DOOR : T.TOWER;
+  if (bd.hospital) {
+    if (ly < 3) return lx === 2 && ly === 1 ? T.HOSP_CROSS : T.ROOF_HOSP;
+    return [T.WINDOW, T.WINDOW, T.DOOR, T.WINDOW, T.WINDOW][lx];
+  }
+  if (ly < 2) {
+    return bd.lab ? T.ROOF_LAB : bd.test ? T.ROOF_TEST : bd.shop ? T.ROOF_SHOP : bd.train ? T.ROOF_TRAIN : bd.bio ? T.ROOF_BIO
+      : bd.museum ? T.ROOF_MUSEUM : bd.shelter ? T.ROOF_SHELTER : bd.boat ? T.ROOF_BOAT : bd.prof === 'bot' ? T.GLASS : T.ROOF;
+  }
+  return [T.WINDOW, T.DOOR, T.WALL, T.WINDOW][lx];
+}
+
+// The marine biologists' BOATHOUSE: on the shore nearest the town, inside the
+// town's region, facing the sea. Null when the region has no shore (then no
+// marine guild settles there). Cached per region.
+const shoreCache = new Map();
+export function shoreSpot(seed, node) {
+  const key = `${seed}:${node.rx},${node.ry}`;
+  if (shoreCache.has(key)) return shoreCache.get(key);
+  const x0 = node.rx * REGION, y0 = node.ry * REGION;
+  const cd = new Float32Array(REGION * REGION);
+  for (let j = 0; j < REGION; j++) for (let i = 0; i < REGION; i++) cd[j * REGION + i] = coastDistance(seed, x0 + i, y0 + j);
+  const at = (i, j) => (i < 0 || j < 0 || i >= REGION || j >= REGION ? -99 : cd[j * REGION + i]);
+  // two tries: first a spot with the sea right in front of the door (the
+  // boathouse faces it); else one with the sea beside it
+  let best = null;
+  for (const front of [true, false]) {
+    let bd = 1e9;
+    for (let j = 2; j < REGION - 7; j++) {
+      for (let i = 2; i < REGION - 6; i++) {
+        const x = x0 + i, y = y0 + j;
+        // well outside the biggest town (and its tree ring)
+        if (x + 5 > node.x - 24 && x - 1 < node.x + 24 && y + 5 > node.y - 15 && y < node.y + 14) continue;
+        let ok = true;
+        // the building and the strip in front of it on land, close to the sea
+        for (let dy = 0; dy < 4 && ok; dy++) for (let dx = -1; dx < 5 && ok; dx++) { const c = at(i + dx, j + dy); if (c < 1.5 || c > 10) ok = false; }
+        if (!ok) continue;
+        let sea = false;
+        if (front) { for (let dy = 4; dy < 12 && !sea; dy++) if (at(i + 1, j + dy) < 0) sea = true; }
+        else for (let dy = -3; dy < 5 && !sea; dy++) for (let dx = -3; dx < 7 && !sea; dx++) if (at(i + dx, j + dy) < 0) sea = true; // right behind or beside it
+        if (!sea) continue;
+        const d = Math.hypot(x - node.x, y - node.y);
+        let jetty = 0; // boardwalk length: down to the sea, then 2 tiles out
+        if (front) { while (jetty < 10 && at(i + 1, j + 4 + jetty) >= 0) jetty++; jetty = Math.min(12, jetty + 2); }
+        if (d < bd) { bd = d; best = { x, y, jetty }; }
+      }
+    }
+    if (best) break;
+  }
+  shoreCache.set(key, best);
+  return best;
+}
+
+// Stamps the boathouse (and the shore path in front of it) into its chunk.
+export function boathousePass(chunk, world) {
+  const town = world.node(Math.floor(chunk.x0 / REGION), Math.floor(chunk.y0 / REGION)).town;
+  const b = town?.boathouse;
+  if (!b) return;
+  for (let ly = 0; ly < CHUNK; ly++) {
+    for (let lx = 0; lx < CHUNK; lx++) {
+      const x = chunk.x0 + lx, y = chunk.y0 + ly;
+      if (x < b.x - 1 || x > b.x + 4 || y < b.y || y > b.y + 13) continue;
+      const v = buildingTile(b, x, y);
+      const cur = chunk.tiles[ly * CHUNK + lx];
+      // a path along the front; a boardwalk from the door down to the water
+      // and two tiles out over it
+      chunk.tiles[ly * CHUNK + lx] = v ?? (y === b.y + 3 && x >= b.x - 1 && x <= b.x + 4 ? T.PATH : x === b.door.x && y >= b.y + 4 && y < b.y + 4 + (b.jetty || 0) ? T.DOCK : cur);
+    }
+  }
 }
 
 export function townPass(chunk, world) {

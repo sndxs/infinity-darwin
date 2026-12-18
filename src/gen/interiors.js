@@ -81,7 +81,10 @@ const CREATOR_PAL = { hair: '#2a2a2a', skin: '#d8a878', shirt: '#2a3a5a', pants:
 
 export function buildInterior(seed, town, b) {
   if (b.test) return buildLibrary(seed, town, b);
-  if (b.prof) return buildGuildShop(seed, town, b);
+  if (b.hospital) return buildHospital(seed, town, b);
+  if (b.shelter) return buildShelter(seed, town, b);
+  if (b.museum) return buildMuseum(seed, town, b);
+  if (b.prof && !b.lab) return buildGuildShop(seed, town, b);
   const r = new RNG(hash32(seed, b.door.x, b.door.y, 555));
   const W = ROOM_W, H = ROOM_H;
   const lab = b.lab || b.bio;
@@ -134,6 +137,12 @@ export function buildInterior(seed, town, b) {
     set(1, 5, T.MICROSCOPE); set(8, 5, T.MICROSCOPE);
     set(0, 6, T.PLANT); set(9, 6, T.PLANT);
     room.npcs.push({ x: 4, y: 2, pal: SCIENTIST_PAL, role: 'scientist', fixed: true, dir: 'down' });
+    if (b.prof === 'micro') {
+      // the microbiologist works at the bench by the microscope
+      set(7, 5, T.TABLE);
+      room.clue = { x: 7, y: 5 };
+      room.npcs.push({ x: 6, y: 5, pal: PROFS.micro.owner, role: 'guildmaster', prof: 'micro', fixed: true, dir: 'down' });
+    }
     const v = freeTile(room, r, [2, 7], [4, 6]);
     if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(VISITOR_LINES) });
   } else {
@@ -165,6 +174,153 @@ export function buildInterior(seed, town, b) {
     if (tile === T.SHELF) return BOOKS[hash32(seed, b.door.x, x, y) % BOOKS.length];
     const opts = table[tile] || (lab ? null : null);
     return opts ? opts[hash32(seed, b.door.y, x, y) % opts.length] : null;
+  };
+  return room;
+}
+
+// ---------------------------------------------------------------- v4 places
+// Big rooms (the camera scrolls) for the hospital and the museum, and the
+// animal shelter. Anyone can use their services; in some towns one of the
+// people inside is also the keeper of a secret guild.
+export const NURSE_PAL = { hair: '#3a2a1a', skin: '#e0a878', shirt: '#7ac0d0', pants: '#7ac0d0' };
+export const VETNURSE_PAL = { hair: '#c04030', skin: '#f8d0a8', shirt: '#60a060', pants: '#404858' };
+const CURATOR_PAL = { hair: '#d0d0d0', skin: '#c88a5a', shirt: '#4a3a5a', pants: '#303030', coat: '#6a5a7a', outfit: 'field' };
+const DOCTOR_PAL = { hair: '#5a5a5a', skin: '#f0c098', shirt: '#7ac0d0', pants: '#404858', coat: '#f4f4ee', outfit: 'field' };
+const PATIENT_LINES = [
+  ['The nurse says I can go home tomorrow.', 'I only wanted to see the deep sea... and I swam for two hours.'],
+  ['Wash your hands, researcher. It sounds boring.', 'It saves more lives than any medicine.'],
+  ['I got a rash from a plant I tried to sample.', 'Next time: gloves.'],
+  ['They gave me a fever tea. It tastes like old socks.', 'It works, though.'],
+];
+const SHELTER_LINES = [
+  ['I found this little one by the road with a hurt leg.', 'The shelter splinted it. Look at it run now!'],
+  ['Farm animals get sick too. The vet here visits farms.', 'Mine had worms. Not a nice week.'],
+];
+const MUSEUM_LINES = [
+  ['A museum is a library of things.', 'Every label says where and when. Without that, a specimen is just a curiosity.'],
+  ['I come here to draw the beetles.', 'They hold very still.'],
+  ['That shell came from the top of a hill. A HILL!', 'How does a sea shell get up there?'],
+];
+
+function bigRoom(W, H, floorT, wallT, b) {
+  const t = new Array(W * H).fill(floorT);
+  const room = {
+    W, H, lab: false, big: true, floorT, wallT, tiles: t, npcs: [], gift: null,
+    mat: { x: Math.floor(W / 2), y: H - 1 },
+    tile(x, y) { return x < 0 || y < 0 || x >= W || y >= H ? T.VOID : t[y * W + x]; },
+    key: `${b.door.x},${b.door.y}`,
+  };
+  const set = (x, y, v) => { t[y * W + x] = v; };
+  for (let x = 0; x < W; x++) set(x, 0, wallT);
+  return [room, set];
+}
+
+// The HOSPITAL: a ward of beds, the reception desk (the nurse treats your
+// illnesses and runs the pharmacy for people) and the head doctor's office.
+function buildHospital(seed, town, b) {
+  const r = new RNG(hash32(seed, b.door.x, b.door.y, 557));
+  const [room, set] = bigRoom(16, 12, T.FLOOR_LAB, T.IWALL_LAB, b);
+  for (const x of [2, 5, 10]) set(x, 0, T.IWINDOW);
+  set(13, 0, T.BOARD); // the ward board
+  // the ward: two rows of beds
+  for (const y of [2, 4, 6]) { set(0, y, T.BED); set(3, y, T.BED); }
+  // the reception desk facing the door, the pharmacy shelves behind it
+  for (let x = 6; x <= 9; x++) set(x, 7, T.DESK);
+  set(6, 5, T.SHELF); set(7, 5, T.SHELF); set(9, 5, T.SHELF);
+  // the head doctor's office
+  set(12, 4, T.DESK); set(13, 4, T.DESK); set(15, 2, T.SHELF); set(15, 3, T.SHELF); set(11, 2, T.PLANT);
+  for (const [x, y] of [[0, 11], [15, 11], [5, 11], [10, 11], [15, 8]]) set(x, y, T.PLANT);
+  set(12, 8, T.BENCH); set(13, 8, T.BENCH);
+  set(room.mat.x, room.mat.y, T.MAT);
+  room.npcs.push({ x: 7, y: 6, pal: NURSE_PAL, role: 'nurse', fixed: true, dir: 'down' });
+  if (b.prof === 'doctor') {
+    room.npcs.push({ x: 12, y: 3, pal: PROFS.doctor.owner, role: 'guildmaster', prof: 'doctor', fixed: true, dir: 'down' });
+    room.clue = { x: 13, y: 0 };
+  } else room.npcs.push({ x: 12, y: 3, pal: DOCTOR_PAL, role: 'visitor', fixed: true, dir: 'down', lines: ['"Most of medicine is listening. The rest is washing your hands."', '"If you feel unwell out there, come to the desk. That is what we are here for."'] });
+  for (const [x, y] of [[1, 3], [2, 5]].slice(0, r.int(1, 2))) room.npcs.push({ x, y, pal: randomPal(r), role: 'visitor', lines: r.pick(PATIENT_LINES) });
+  room.thing = (x, y) => {
+    const k = room.tile(x, y);
+    if (k === T.BED) return 'A hospital bed with clean white sheets.';
+    if (k === T.BOARD) return 'The ward board: names, beds and treatments, in neat marker.';
+    if (k === T.SHELF) return x > 10 ? 'Heavy books on anatomy and a box of stethoscopes.' : 'The pharmacy shelves: medicines for PEOPLE, each with a label and a dose.';
+    if (k === T.DESK) return x > 10 ? 'The head doctor\'s desk: charts, a lamp, a cold cup of tea.' : 'The reception desk. A bell, a pen on a string, a jar of plasters.';
+    if (k === T.BENCH) return 'A waiting bench.';
+    if (k === T.PLANT) return 'A potted plant. Someone waters it every morning.';
+    if (k === T.IWINDOW) return 'Bright light, open windows: good for patients.';
+    return null;
+  };
+  return room;
+}
+
+// The ANIMAL SHELTER: the vet nurse runs the pharmacy for ANIMALS, heals your
+// friend and visits your farms. In some towns the keeper is a vet of the guild.
+function buildShelter(seed, town, b) {
+  const r = new RNG(hash32(seed, b.door.x, b.door.y, 558));
+  const W = ROOM_W, H = ROOM_H;
+  const t = new Array(W * H).fill(T.FLOOR);
+  const set = (x, y, v) => { t[y * W + x] = v; };
+  const room = {
+    W, H, lab: false, tiles: t, npcs: [], gift: null, mat: { x: 4, y: H - 1 },
+    tile(x, y) { return x < 0 || y < 0 || x >= W || y >= H ? T.VOID : t[y * W + x]; },
+    key: `${b.door.x},${b.door.y}`,
+  };
+  for (let x = 0; x < W; x++) set(x, 0, T.IWALL);
+  set(2, 0, T.IWINDOW); set(7, 0, T.IWINDOW);
+  set(0, 1, T.SHELF); set(1, 1, T.TANK); set(8, 1, T.SHELF); set(9, 1, T.SHELF);
+  for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+  set(0, 5, T.BED); set(1, 6, T.RUG); set(9, 6, T.PLANT); set(8, 5, T.BED);
+  set(room.mat.x, room.mat.y, T.MAT);
+  room.npcs.push({ x: 6, y: 2, pal: VETNURSE_PAL, role: 'vetnurse', fixed: true, dir: 'down' });
+  if (b.prof === 'vet') {
+    room.npcs.push({ x: 3, y: 2, pal: PROFS.vet.owner, role: 'guildmaster', prof: 'vet', fixed: true, dir: 'down' });
+    room.clue = { x: 8, y: 5 };
+  }
+  const v = freeTile(room, r, [2, 7], [4, 6]);
+  if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(SHELTER_LINES) });
+  room.thing = (x, y) => {
+    const k = room.tile(x, y);
+    if (k === T.BED) return x === 8 && b.prof === 'vet' ? PROFS.vet.clueText : 'A basket with a blanket. A sleepy stray lifts its head and yawns.';
+    if (k === T.SHELF) return x < 4 ? 'Bags of feed, bowls and a box of collars.' : 'The animal pharmacy: medicines for ANIMALS only. "Never give these to people," says a sign.';
+    if (k === T.TANK) return 'A tank with a recovering newt.';
+    if (k === T.RUG) return 'A rug covered in fur.';
+    if (k === T.PLANT) return 'A potted plant, slightly chewed.';
+    if (k === T.IWINDOW) return 'In the yard, two rescued creatures chase each other around a post.';
+    return null;
+  };
+  return room;
+}
+
+// The MUSEUM: an INSECT HALL on the left and a ROCK HALL on the right. In a
+// museum town, one of the two keepers is a guild keeper.
+function buildMuseum(seed, town, b) {
+  const [room, set] = bigRoom(18, 10, T.LIBFLOOR, T.LIBWALL, b);
+  set(2, 0, T.IWINDOW); set(15, 0, T.IWINDOW); set(8, 0, T.IWINDOW); set(9, 0, T.IWINDOW);
+  for (const x of [1, 2, 4, 5]) { set(x, 2, T.DISPLAY); set(x, 5, T.DISPLAY); }
+  set(6, 2, T.DISPLAY);
+  for (const x of [11, 12, 14, 15]) { set(x, 2, T.ROCKCASE); set(x, 5, T.ROCKCASE); }
+  set(16, 2, T.SHELF);
+  set(8, 3, T.TABLE); set(9, 3, T.TABLE); // the cast of a giant skeleton
+  set(8, 6, T.BENCH); set(9, 6, T.BENCH);
+  for (const [x, y] of [[0, 9], [17, 9], [0, 1], [17, 1]]) set(x, y, T.PLANT);
+  set(room.mat.x, room.mat.y, T.MAT);
+  const keeper = (id, x) => (b.prof === id
+    ? { x, y: 7, pal: PROFS[id].owner, role: 'guildmaster', prof: id, fixed: true, dir: 'down' }
+    : { x, y: 7, pal: CURATOR_PAL, role: 'visitor', fixed: true, dir: 'down', lines: [id === 'ento' ? '"The insect hall. Every drawer has a label: where, when, who. Without that, a beetle is just a pretty thing."' : '"The rock hall. Look at the layers: the bottom ones came first."'] });
+  room.npcs.push(keeper('ento', 3), keeper('geo', 14));
+  room.npcs.push({ x: 7, y: 4, pal: randomPal(new RNG(hash32(seed, b.door.x, 559))), role: 'visitor', lines: MUSEUM_LINES[hash32(seed, b.door.y, 560) % MUSEUM_LINES.length] });
+  if (b.prof === 'ento') room.clue = { x: 6, y: 2 };
+  if (b.prof === 'geo') room.clue = { x: 16, y: 2 };
+  room.thing = (x, y) => {
+    const k = room.tile(x, y);
+    if (k === T.DISPLAY && x < 8) return ['Pinned beetles in rows, from tiny to as big as your hand. Each label: place, date, collector.', 'Butterflies with their wings spread. The same species, from twenty different towns: no two quite alike.', 'A case of ants, bees and wasps. A sign: "All one family tree."'][(x + y) % 3];
+    if (k === T.ROCKCASE) return y < 4 ? ['Rocks sorted in three rows: IGNEOUS (from fire), SEDIMENTARY (from layers), METAMORPHIC (changed by heat and pressure).', 'Crystals of quartz, mica and feldspar, with a hand lens on a chain.'][x % 2]
+      : ['Fossil shells in a slab of grey rock, all lying in the same layer.', 'A fossil fern, pressed flat into black shale.', 'A fossil footprint. Something walked here when this rock was mud.'][(x + y) % 3];
+    if (k === T.SHELF) return 'A shelf of stones still waiting for their labels. One is split open: a sea shell, inside a rock.';
+    if (k === T.TABLE) return 'The cast of a giant skeleton, as long as the hall. A sign: "Found in a quarry, layer by layer, by 30 people over 4 summers."';
+    if (k === T.BENCH) return 'A bench for looking. Museums are for slowing down.';
+    if (k === T.IWINDOW) return x < 9 && x > 7 ? 'Above the door, carved in stone: "EVERY LABEL A STORY".' : 'Soft light falls on the cases.';
+    if (k === T.PLANT) return 'A tall potted palm.';
+    return null;
   };
   return room;
 }

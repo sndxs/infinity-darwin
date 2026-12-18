@@ -11,6 +11,7 @@
 // every possible rule. Someone could re-run the code with the seed and work a
 // rule out: that is reverse-engineering, not science, and the game says so.
 import { INK, MUTED } from '../ui.js';
+import { hiddenAt } from '../gen/secrets.js';
 import { T, isSolid } from '../tiles.js';
 import { logEvent } from '../ecd/model.js';
 import { saveGame } from '../save.js';
@@ -26,6 +27,7 @@ export const SOURCES = [
   ['ENCOUNTERS', 'src/scenes/encounter.js', 'Everything that happens when you meet a creature.'],
   ['YOUR SKILLS', 'src/ecd/model.js', 'How the game gathers evidence about what you can do.'],
   ['RANDOMNESS', 'src/rng.js', 'Where "random" numbers really come from.'],
+  ['SECRETS', 'src/gen/secrets.js', 'Where hidden things are buried in the world, and why only code can see them.'],
   ['THIS VIEWER', 'src/scenes/code.js', 'The code you are reading right now.'],
 ];
 
@@ -97,6 +99,19 @@ export function drawCodeVision(ui, scene) {
     if (sx < -8 || sx > 184 || sy < -8 || sy > 150) continue;
     ui.text(String(tile), sx, sy, { size: 4, color: isSolid(tile) ? DIM : GREEN });
   }
+  // hidden things: invisible on the map, but the code knows where they are
+  for (let cy = Math.floor(y0 / 16); cy <= Math.floor((y0 + 9) / 16); cy++) {
+    for (let cx = Math.floor(x0 / 16); cx <= Math.floor((x0 + 11) / 16); cx++) {
+      for (const h of scene.world.getChunk(cx, cy).hidden || []) {
+        if (scene.world.picked[`h:${h.x},${h.y}`]) continue;
+        const sx = h.x * 16 - cam.x, sy = h.y * 16 - cam.y;
+        if (sx < -16 || sx > 176 || sy < -16 || sy > 144) continue;
+        const blink = Math.floor(t * 3) % 2;
+        ui.rect(sx + 1, sy + 1, 14, 14, blink ? 'rgba(255,255,255,0.35)' : 'rgba(200,255,216,0.2)');
+        ui.text(h.kind === 'dig' ? 'bones' : 'hidden', sx + 8, sy + 9, { size: 4, align: 'center', color: '#ffffff' });
+      }
+    }
+  }
   for (const n of scene.npcs || []) ui.text('npc', n.x * 16 - cam.x + 8, n.y * 16 - cam.y - 4, { size: 4, align: 'center', color: '#c8ffd8' });
   ui.text('@you', p.x * 16 - cam.x + 8, p.y * 16 - cam.y - 4, { size: 4, align: 'center', color: '#ffffff' });
   ui.rect(0, 133, 176, 11, 'rgba(0,12,4,0.8)');
@@ -119,6 +134,7 @@ export function readTile(scene, x, y) {
     `isSolid(${t}) === ${isSolid(t)}   // ${isSolid(t) ? 'you cannot walk here' : 'you can walk here'}`,
     `world.biome(${x}, ${y}) === "${w.biome(x, y)}"${town ? ` · town: "${town.name}"` : ''}`,
     `world.seed === ${w.seed}   // every tile comes from this one number. Same seed, same world.`,
+    ...(() => { const h = hiddenAt(w, x, y); return h ? [`hiddenAt(${x}, ${y}) === { kind: "${h.kind}" }   // ${h.kind === 'dig' ? 'ancient human remains lie under this tile' : 'something is buried here: stop code vision (C), face it and press A'}`] : []; })(),
   ];
 }
 

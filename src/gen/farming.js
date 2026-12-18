@@ -21,6 +21,7 @@ export const FARM_COST = 40;
 export const FARM_EVERY = 90;
 export const RESERVE_EVERY = 150;
 export const STIPEND = 6;
+export const FARM_SICK = 0.06; // chance a farm falls ill at each harvest
 
 const WILD_REASONS = [
   'It needs a huge territory to find enough food.',
@@ -40,6 +41,7 @@ export function farmability(sp) {
   if (sp.kind === 'plant') return { farm: true, reason: 'Plants grow from cuttings and seeds: you can keep them in a GARDEN.' };
   const br = branchOf(sp)?.id;
   if (br === 'automata') return { farm: true, reason: 'It is a program: you can keep it running on a computer, a little SERVER FARM.' };
+  if (sp.ancient) return { farm: false, never: true, reason: 'Ancient remains are never kept. When the study is done they go back to the earth, or to a museum, as the people of the region decide.' };
   if (br === 'human') return { farm: false, never: true, reason: 'People are never kept or farmed. What an anthropologist tends is a PARTNERSHIP with a community (at the teahouse): favours, gifts and knowledge, built on trust.' };
   if (br === 'fossil') return { farm: false, reason: 'It is extinct: you can only protect its fossil bed, and the rocks around it.' };
   if (br === 'germ' || br === 'parasite' || br === 'microbe') return { farm: true, reason: 'It can be grown as a CULTURE, sealed in a safe cabinet at the lab.' };
@@ -102,6 +104,16 @@ export function stepFarms(st) {
     const t = steps - f.at;
     if (t <= 0 || t % yieldEvery(f.kind)) continue;
     const sp = speciesById(st.seed, f.sp);
+    // v4: farms (not reserves) can fall ill: no harvest until the animal
+    // shelter's vet has been (FARM VISIT)
+    if (f.kind === 'farm') {
+      if (f.sick) { out.push(`${sp.name} ${sp.kind === 'plant' ? 'garden' : 'farm'} is SICK, no harvest (animal shelter: FARM VISIT)`); continue; }
+      if (Math.random() < FARM_SICK) {
+        f.sick = sp.kind === 'plant' ? 'blight' : ['parasites', 'flu', 'injury'][Math.floor(Math.random() * 3)];
+        out.push(`your ${sp.name} ${sp.kind === 'plant' ? 'garden' : 'farm'} fell SICK (animal shelter: FARM VISIT)`);
+        continue;
+      }
+    }
     const kind = f.kind === 'farm' ? (f.n % 2 ? 'essence' : 'part') : RESERVE_CYCLE[f.n % RESERVE_CYCLE.length];
     f.n++;
     // an extinct species sheds nothing: a protected fossil bed gives only its

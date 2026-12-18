@@ -1,7 +1,8 @@
 // SECRET PROFESSIONS (v4). Nine fields that do not come right away. Each one
-// hides behind an ordinary-looking business in SOME towns (a garden shop, a
-// stonemason, a boathouse, an animal shelter, an inn, a bakery). The owner is
-// a retired scientist. A player who NOTICES the odd detail in the shop, talks
+// hides in SOME towns, in the place where its science is done: the insect and
+// rock halls of a museum, a boathouse on the shore, the animal shelter, the
+// hospital, the field station's microscopes, a glasshouse garden, a teahouse,
+// a repair shop. The keeper is a scientist. A player who NOTICES the odd detail in the shop, talks
 // about it, and proves themselves in the field is initiated: from then on the
 // shop is their guild base, where they publish, follow their guild path and use
 // the guild's special service. Every profession opens a hidden branch of the
@@ -24,13 +25,13 @@ const pal = (hair, skin, shirt, pants, coat) => ({ hair, skin, shirt, pants, coa
 
 export const PROFS = {
   ento: {
-    title: 'ENTOMOLOGIST', field: 'ENTOMOLOGY', branch: 'insect', front: 'GARDEN SHOP',
-    tagline: 'Known for its old garden shop.',
+    title: 'ENTOMOLOGIST', field: 'ENTOMOLOGY', branch: 'insect', front: 'MUSEUM', place: 'insect hall', wing: 'INSECT HALL',
+    tagline: 'Its museum keeps a famous hall of insects.',
     owner: pal('#d0d0d0', '#e0a878', '#50a050', '#5a4030', '#6a8a40'),
-    shopLines: ['Seeds, pots, twine. Have a look around.', 'Mind the ferns, they are older than me.'],
+    shopLines: ['The insect hall. Two hundred years of collecting, drawer after drawer.', 'Mind the cases. Some of these beetles are older than me.'],
     gift: 'bait', giftLine: 'A tin of bait, on the house. The beetles in it are not for sale, though.',
-    clue: 'PLANT',
-    clueText: 'A potted fern. On one frond a beetle with seven spots is cleaning its antennae, one leg at a time. The shopkeeper is watching you watch it.',
+    clue: 'DISPLAY',
+    clueText: 'Drawers of pinned beetles, each with a tiny label: place, date, collector. The last drawer is labelled "ALIVE. DO NOT PIN." Inside, a beetle with seven spots is cleaning its antennae, one leg at a time. The keeper is watching you watch it.',
     ability: 'You can climb into the trees (walk over them) and meet INSECTS in the canopy. Face a tree and press A to search it.',
     service: null,
     path: [
@@ -43,17 +44,17 @@ export const PROFS = {
     ],
   },
   geo: {
-    title: 'GEOLOGIST', field: 'GEOLOGY', branch: 'fossil', front: 'STONEMASON',
-    tagline: 'Its stonemason cuts the finest stone.',
+    title: 'GEOLOGIST', field: 'GEOLOGY', branch: 'fossil', front: 'MUSEUM', place: 'rock hall', wing: 'ROCK HALL',
+    tagline: 'Its museum has a hall of rocks from every corner of the land.',
     owner: pal('#5a5a5a', '#c88a5a', '#a07050', '#404858', '#8a7a6a'),
-    shopLines: ['Gravestones, doorsteps, millstones. What can I cut for you?'],
+    shopLines: ['The rock hall. I cut stone for forty years before I learned to read it.'],
     gift: 'lens', giftLine: 'Here, an old hand lens. I used it for looking at grains of sand. Long story.',
     clue: 'SHELF',
     clueText: 'On the shelf, a stone split in two. Inside: a spiral sea shell, turned to stone. A label: "From the TOP of the quarry, 300 m above the sea".',
     ability: 'Every rock on the map can be studied: face a rock and press A. Sedimentary rock may hold FOSSILS.',
     service: null,
     quiz: { obs: 'hyp_consistent', // what the riddle is evidence of (null: logged only)
-      q: ['The mason taps the stone.', '"A sea shell, inside a rock, on top of a hill. How did it get there?"'],
+      q: ['The keeper taps the stone.', '"A sea shell, inside a rock, on top of a hill. How did it get there?"'],
       options: ['OLD SEA MUD, LIFTED', 'A BIRD DROPPED IT', 'ROCKS GROW SHELLS'], right: 0,
       yes: '"Yes! Mud settled on an old sea floor, layer on layer, became rock, and was pushed up into hills. Every rock tells a story."',
       no: '"Hm. Then why are there thousands of them, all in the same layer? Look again: what does a layer of shells tell you?"',
@@ -69,7 +70,7 @@ export const PROFS = {
   },
   marine: {
     title: 'MARINE BIOLOGIST', field: 'MARINE BIOLOGY', branch: 'abyss', front: 'BOATHOUSE',
-    tagline: 'Fishermen still meet at the boathouse.',
+    tagline: 'Fishermen still meet at the boathouse on the shore.',
     owner: pal('#e0c050', '#a86a48', '#2a4a8a', '#303030', '#4070a0'),
     shopLines: ['Ropes, nets, oars. The tide is turning.'],
     gift: 'bait', giftLine: 'Bait for the shallows. The deep fish do not take bait. They have their own lights.',
@@ -112,23 +113,23 @@ export const PROFS = {
     ],
   },
   doctor: {
-    title: 'PHYSICIAN', field: 'MEDICINE', branch: 'germ', front: 'INN',
-    tagline: 'Travellers rest well at its inn.',
+    title: 'PHYSICIAN', field: 'MEDICINE', branch: 'germ', front: 'HOSPITAL', place: 'hospital', joinTitle: 'MEDICAL STUDENT',
+    tagline: 'People come from far away to its hospital.',
     owner: pal('#303030', '#7a4a30', '#9050b0', '#303030', '#f4f4ee'),
-    shopLines: ['A bed and a hot meal. Rest as long as you need.'],
+    shopLines: ['The ward is quiet today. If you are ill, the nurse at the desk will see you.'],
     gift: null, giftLine: '',
-    clue: 'TABLE',
-    clueText: 'The guest book lies open. Next to three names someone has written "fever" in neat red ink. Below: "East well? Ask."',
-    ability: 'At the inn, the CLINIC: when people fall ill, you track down the HUMAN PATHOGEN like a detective.',
+    clue: 'BOARD',
+    clueText: 'The ward board. Next to three patients\' names someone has written "fever" in neat red ink. Below: "East well? Ask."',
+    ability: 'At the hospital, the CLINIC: when people fall ill, you track down the HUMAN PATHOGEN like a detective.',
     service: 'CLINIC',
     quiz: { obs: 'sur_cause', // what the riddle is evidence of (null: logged only)
-      q: ['"Three guests had fever. All three drank from the EAST well. Five healthy guests drank from the WEST well. Everyone ate my soup."', '"What would you look at first?"'],
+      q: ['"Three patients came in with fever. All three drank from the EAST well. Five healthy visitors drank from the WEST well. Everyone ate the hospital soup."', '"What would you look at first?"'],
       options: ['THE EAST WELL', 'THE SOUP', 'BAD LUCK'], right: 0,
       yes: '"Right: the soup was the same for the sick and the healthy, so it cannot explain the difference. The well can. That is how John Snow stopped cholera in London."',
-      no: '"But the healthy guests ate the soup too. What do ONLY the sick guests share?"',
+      no: '"But the healthy visitors ate the soup too. What do ONLY the sick share?"',
     },
     path: [
-      'INITIATE: knows illness has causes and that some spread from person to person.',
+      'MEDICAL STUDENT: knows illness has causes and that some spread from person to person.',
       'HISTORY TAKER: asks the right questions and listens; keeps what patients say private.',
       'DETECTIVE: compares sick and healthy people to find what only the sick share.',
       'EPIDEMIOLOGIST: tests the cause with an intervention (boil the water, close the well).',
@@ -137,14 +138,14 @@ export const PROFS = {
     ],
   },
   micro: {
-    title: 'MICROBIOLOGIST', field: 'MICROBIOLOGY', branch: 'microbe', front: 'BAKERY',
-    tagline: 'People cross the region for its bread.',
+    title: 'MICROBIOLOGIST', field: 'MICROBIOLOGY', branch: 'microbe', front: 'FIELD STATION', place: 'field station',
+    tagline: 'Its field station has the best microscopes in the region.',
     owner: pal('#c04030', '#f8d0a8', '#f4f4ee', '#584070', '#f0e8d8'),
-    shopLines: ['Fresh bread! The sourdough is my grandmother\'s.'],
-    gift: 'roll', giftLine: 'A warm roll. It keeps you going: 3 free TESTs in your next encounter.',
-    clue: 'STOVE',
-    clueText: 'On the stove, a jar of sourdough starter. It is bubbling on its own. It smells sour, and somehow ALIVE.',
-    ability: 'Face water, mud or sea with a DNA SWAB and press A to take a SAMPLE. At the bakery, look at it under the MICROSCOPE.',
+    shopLines: ['Careful with the slides. Everything on this bench is alive, or was.'],
+    gift: 'swab', giftLine: 'Take a clean swab. A dirty sample tells you about the swab, not the pond.',
+    clue: 'TABLE',
+    clueText: 'A glass dish on the bench. Yesterday it held one tiny dot. Today: a ring of spots, hundreds of them. A note: "Started with ONE cell. Doubling every 20 minutes?"',
+    ability: 'Face water, mud or sea with a DNA SWAB and press A to take a SAMPLE. At the field station, look at it under the guild MICROSCOPE.',
     service: 'MICROSCOPE',
     path: [
       'INITIATE: knows there is life too small to see, in water, soil, food and us.',
@@ -158,15 +159,15 @@ export const PROFS = {
 };
 
 PROFS.bot = {
-  title: 'BOTANIST', field: 'BOTANY', branch: 'flora', front: 'HERBALIST',
-  tagline: 'Its herbalist brews the best tea in the region.',
+  title: 'BOTANIST', field: 'BOTANY', branch: 'flora', front: 'GARDEN', place: 'glasshouse garden',
+  tagline: 'Its glasshouse garden brews the best tea in the region.',
   owner: pal('#3a2a1a', '#a86a48', '#5a8a3a', '#5a4030', '#8aa060'),
-  shopLines: ['Mint, chamomile, nettle. A cup for the road?'],
+  shopLines: ['Mint, chamomile, nettle: all grown under this glass. A cup for the road?'],
   gift: 'swab', giftLine: 'Take a swab for your journey. Plants have DNA too, you know.',
   clue: 'SHELF',
   clueText: 'A thick book of pressed plants. Each one has a date, a place and a Latin name in tiny writing. The last page is blank and labelled: "Yours?"',
-  ability: 'Rare plants hide among ordinary ones: face flowers, ferns, cacti or scrub and press A to search for RARE FLORA.',
-  service: null,
+  ability: 'Rare plants hide among ordinary ones: face flowers, ferns, cacti or scrub and press A to search for RARE FLORA. In the garden you can BREW TEA from the plants you grow.',
+  service: 'BREW TEA',
   quiz: { obs: 'hyp_consistent', // what the riddle is evidence of (null: logged only)
     q: ['"Two seedlings. One by the window, never watered. One watered every day, in the dark cupboard. Both are tiny."', '"Which needs what?"'],
     options: ['EACH LACKS ONE THING', 'THE WINDOW ONE IS FINE', 'PLANTS NEED NOTHING'], right: 0,
@@ -216,7 +217,7 @@ PROFS.anth = {
   gift: null, giftLine: '',
   clue: 'SHELF',
   clueText: 'A shelf of worn notebooks, one for each town. Inside, pages and pages of people\'s stories in a careful hand. Each one ends: "Read back to the teller. Approved."',
-  ability: 'People open up to you: townsfolk and people in their homes tell you their STORY (once each). Ask before you write it down. Their knowledge of the creatures can become one of your ideas in the field.',
+  ability: 'People open up to you: townsfolk and people in their homes tell you their STORY (once each). Ask before you write it down. Their knowledge of the creatures can become one of your ideas in the field. Some know where the OLD ONES are buried: find the spot, ask the town, and EXCAVATE ancient human remains like an archaeologist.',
   service: 'STORIES', service2: 'SURVEY',
   quiz: { obs: 'eth_society', // what the riddle is evidence of (null: logged only)
     q: ['"I read every story back to the person who told it before I keep it."', '"Why do you think I do that?"'],
@@ -244,7 +245,7 @@ export const OATHS = {
     then: ['"Right. They live under huge pressure, in the cold and the dark: brought up, they die. A camera takes nothing from them."', '"It would die on the way up. Is a dead fish in a tank worth that?"', '"They would all die, and we know so few of them."'] },
   vet: { q: '"A farmer wants to try a new medicine on his whole herd at once. What do you advise?"', options: ['A FEW FIRST, WATCH', 'ALL AT ONCE', 'NO MEDICINE EVER'], good: 0, obs: 'eth_care',
     then: ['"Yes: a small group first, the right dose for each body, and careful watching. Then the rest."', '"And if the dose is wrong? You could lose the whole herd in a day."', '"Then the sick ones suffer. Careful testing is how medicines become safe."'] },
-  doctor: { q: '"The mayor asks you for the names of the sick guests. What do you say?"', options: ['ONLY WHAT HELPS', 'GIVE ALL THE NAMES', 'REFUSE TO HELP'], good: 0, obs: 'eth_society',
+  doctor: { q: '"The mayor asks you for the names of the sick patients. What do you say?"', options: ['ONLY WHAT HELPS', 'GIVE ALL THE NAMES', 'REFUSE TO HELP'], good: 0, obs: 'eth_society',
     then: ['"Yes: the town needs to know which well to close, not who was ill. Patients trust us with their secrets."', '"Then nobody will tell a doctor the truth again, and the next outbreak will hide."', '"The town does need help: tell them what protects people, without the names."'] },
   bot: { q: '"You find the last three plants of a rare orchid. A collector offers good money for one."', options: ['LEAVE THEM, TELL', 'SELL ONE', 'DIG ALL TO SAVE'], good: 0, obs: 'eth_care',
     then: ['"Right: record where they grow, tell the reserve, and leave them in the soil that suits them."', '"Then there would be two. And the collector will be back."', '"Moved from their soil and their fungi, they would most likely die."'] },
@@ -252,8 +253,8 @@ export const OATHS = {
     then: ['"Right. You tell the people who can fix it, privately, and give them time. That is called responsible disclosure."', '"Then the game is lying to you about how good you are. And so are you."', '"Now everyone can break it before anyone can fix it. Tell the makers first, privately."'] },
   anth: { q: '"A storyteller shows you a sacred grove where a rare creature lives. Will you publish where it is?"', options: ['ASK THEM FIRST', 'YES, SCIENCE IS OPEN', 'NEVER MENTION IT'], good: 0, obs: 'eth_society',
     then: ['"Yes. It is their place and their knowledge. Ask what they want shared, and respect the answer."', '"Open science does not mean taking what people trusted you with. Collectors would strip that grove."', '"Kind, but perhaps they WANT it protected and known. Ask them."'] },
-  micro: { q: '"Someone brings a swab from a very sick patient. Where do you grow it?"', options: ['IN THE SAFE CABINET', 'NEXT TO THE BREAD', 'TAKE IT HOME'], good: 0, obs: 'eth_safety',
-    then: ['"Yes: closed cabinet, gloves, and everything boiled afterwards. Microbes do not stay where you put them."', '"Next to the BREAD? I hope you are joking."', '"Never. What grows in a jar can grow in your family too."'] },
+  micro: { q: '"Someone brings a swab from a very sick patient. Where do you grow it?"', options: ['IN THE SAFE CABINET', 'NEXT TO MY LUNCH', 'TAKE IT HOME'], good: 0, obs: 'eth_safety',
+    then: ['"Yes: closed cabinet, gloves, and everything boiled afterwards. Microbes do not stay where you put them."', '"Next to your LUNCH? I hope you are joking."', '"Never. What grows in a jar can grow in your family too."'] },
 };
 
 // ---------------------------------------------------------------- state
@@ -283,13 +284,14 @@ export function guildRank(st, id, papers) {
 
 // Rumours heard in libraries and houses: indirect, never naming the guild.
 export const RUMOURS = [
-  ['The old woman at the garden shop?', 'They say she knows the name of every beetle on the continent. Not that she tells anyone.'],
-  ['My uncle swears the stonemason can read rocks like a book.', 'He showed him a shell inside a stone once.'],
+  ['The old woman in the museum\'s insect hall?', 'They say she knows the name of every beetle on the continent. Not that she tells anyone.'],
+  ['My uncle swears the keeper of the rock hall can read rocks like a book.', 'He showed him a shell inside a stone once.'],
   ['The boatman keeps a chart with a black circle far out at sea.', 'He says things down there make their own light.'],
   ['The shelter keeper looks at a sick animal for one minute and knows what it has.', 'Spooky.'],
-  ['The innkeeper used to be something else, you know. Before the inn.', 'Ask about the guest book.'],
-  ['The baker says bread is alive.', 'Well, the bread is not. The jar is.'],
-  ['The herbalist presses a flower in her book for every visitor.', 'Mine is on page 212, she says.'],
+  ['The head doctor at the hospital never forgets a patient.', 'Ask about the ward board, if you dare.'],
+  ['The woman with the microscopes at the field station says everything is alive.', 'Well, not everything. But a lot more than you think.'],
+  ['The gardener presses a flower in her book for every visitor.', 'Mine is on page 212, she says.'],
+  ['My grandfather buried his lucky coin somewhere by the road. Never found it again.', 'The world is full of things nobody can see. Unless you know how to look.'],
   ['The old man at the teahouse remembers everyone\'s story.', 'Funny, he never tells his own.'],
   ['The repair shop fixed my clock. Now it runs a little... too right.', 'I swear the shopkeeper talks to their computer.'],
   ['Last week I saw a butterfly fly past me twice. Same butterfly, same way.', 'My grandmother says it means nothing. I am not so sure.'],

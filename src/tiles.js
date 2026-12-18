@@ -16,14 +16,17 @@ export const T = {
   ASH: 58, BASALT: 59, DRYGRASS: 60, SEAFLOOR: 61, KELP: 62, CORAL: 63, REEFROCK: 64, DOCK: 65,
   // the library: a big, cozy reading room
   HEARTH_L: 66, HEARTH_R: 67, ARMCHAIR: 68, LAMP: 69, CARPET: 70, CHALK: 71, LIBFLOOR: 72, LIBWALL: 73, DESK: 74,
+  // v4: hospitals, museums, gardens, animal shelters and boathouses
+  ROOF_HOSP: 75, HOSP_CROSS: 76, ROOF_MUSEUM: 77, GLASS: 78, ROOF_SHELTER: 79, ROOF_BOAT: 80, DISPLAY: 81, ROCKCASE: 82,
 };
-export const TILE_COUNT = 75;
+export const TILE_COUNT = 83;
 
 const SOLID = new Set([T.TREE, T.WATER, T.ROCK, T.ROOF, T.ROOF_LAB, T.WALL, T.DOOR, T.WINDOW, T.SIGN,
   T.IWALL, T.IWINDOW, T.SHELF, T.BED, T.TABLE, T.PLANT, T.STOVE, T.COUNTER, T.SEQUENCER, T.TANK,
   T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER, T.CACTUS, T.ROOF_BIO, T.WORKBENCH,
   T.PINE, T.PALM, T.BASALT, T.CORAL, T.REEFROCK,
-  T.HEARTH_L, T.HEARTH_R, T.ARMCHAIR, T.LAMP, T.CHALK, T.LIBWALL, T.DESK]);
+  T.HEARTH_L, T.HEARTH_R, T.ARMCHAIR, T.LAMP, T.CHALK, T.LIBWALL, T.DESK,
+  T.ROOF_HOSP, T.HOSP_CROSS, T.ROOF_MUSEUM, T.GLASS, T.ROOF_SHELTER, T.ROOF_BOAT, T.DISPLAY, T.ROCKCASE]);
 export const isSolid = (t) => SOLID.has(t);
 
 export const C = {
@@ -65,6 +68,7 @@ export const MAP_COLORS = {
   [T.SNOW]: '#eef4f8', [T.PINE]: '#2f5a4a', [T.SNOWBUSH]: '#b8ccd4', [T.ICE]: '#bfe0f0', [T.MUD]: '#7a6a48', [T.REEDS]: '#8a9a48',
   [T.PALM]: '#1f7a3a', [T.JUNGLE]: '#2a8a40', [T.ASH]: '#5a5458', [T.BASALT]: '#2e2a2e', [T.DRYGRASS]: '#d8c070',
   [T.SEAFLOOR]: '#d8c890', [T.KELP]: '#3a8a5a', [T.CORAL]: '#e8708a', [T.REEFROCK]: '#6a7a8a', [T.DOCK]: '#a8784a',
+  [T.ROOF_HOSP]: '#f4f4ee', [T.HOSP_CROSS]: '#e04040', [T.ROOF_MUSEUM]: '#c8bca8', [T.GLASS]: '#a8e0d0', [T.ROOF_SHELTER]: '#c8a040', [T.ROOF_BOAT]: '#9a7a5a', [T.DISPLAY]: '#9fd0f0', [T.ROCKCASE]: '#a59c92',
 };
 
 const grass = (x, y) => { const h = rand01(11, x, y); return h < 0.06 ? C.grassD : h < 0.11 ? C.grassL : C.grass; };
@@ -275,6 +279,26 @@ const DRAW = {
   [T.ROOF_SHOP]: roof(C.shop, C.shopD, C.shopL),
   [T.ROOF_BIO]: roof('#b04a4a', '#7a2a2a', '#d87a6a'),
   [T.ROOF_TRAIN]: roof(C.train, C.trainD, C.trainL),
+  [T.ROOF_HOSP]: roof('#f4f4ee', '#c4c4bc', '#ffffff'),
+  [T.HOSP_CROSS]: (x, y) => {
+    if ((x >= 6 && x <= 9 && y >= 2 && y <= 13) || (y >= 6 && y <= 9 && x >= 2 && x <= 13)) {
+      const edge = (x === 6 || x === 9) && (y < 6 || y > 9) || (y === 6 || y === 9) && (x < 6 || x > 9) || y === 2 || y === 13 || x === 2 || x === 13;
+      return edge ? '#a02020' : '#e04040';
+    }
+    return roof('#f4f4ee', '#c4c4bc', '#ffffff')(x, y);
+  },
+  [T.ROOF_MUSEUM]: (x, y) => {
+    if (y === 15) return '#6a6050';
+    if (y < 4) return y === 0 ? '#e8dcc8' : y === 3 ? '#8a7e6a' : '#c8bca8';
+    return x % 8 === 1 || x % 8 === 6 ? '#8a7e6a' : x % 8 === 0 || x % 8 === 7 ? '#a89c88' : '#e8dcc8'; // columns
+  },
+  [T.GLASS]: (x, y) => {
+    if (x % 8 === 0 || y % 8 === 0) return '#4a7a5a';
+    if ((x % 8) + (y % 8) < 5) return '#e0f8f0';
+    return (x * 7 + y * 3) % 23 === 0 ? '#5aa860' : '#a8e0d0'; // plants behind the panes
+  },
+  [T.ROOF_SHELTER]: roof('#c8a040', '#8a6a20', '#e8c870'),
+  [T.ROOF_BOAT]: (x, y) => (y % 4 === 3 ? '#5a4a3a' : x % 6 === 0 ? '#6a5a48' : y % 4 === 0 ? '#b89a78' : '#9a7a5a'),
   [T.WALL]: wall,
   [T.DOOR]: (x, y) => {
     if (x >= 4 && x <= 11 && y >= 4) {
@@ -394,6 +418,23 @@ Object.assign(DRAW, {
     if (y === 11 && x === 4) return f ? '#ff5040' : '#602020';
     if (y === 11 && x === 6) return f ? '#602020' : '#40e060';
     return y > 12 ? C.metalD : C.metal;
+  }),
+  [T.DISPLAY]: over(floor, (x, y, f) => {
+    if (!box(x, y, 0, 2, 15, 15)) return null;
+    if (y >= 11) return y === 11 || y === 15 || x === 0 || x === 15 ? C.woodD : C.wood;
+    if (x === 0 || x === 15 || y === 2 || y === 10) return C.ink;
+    if ((x === 4 && y >= 5 && y <= 7) || (x === 10 && y >= 4 && y <= 6)) return C.ink; // pins
+    if ((x >= 3 && x <= 5 && y >= 6 && y <= 8) || (x >= 9 && x <= 11 && y >= 5 && y <= 7)) return x < 8 ? '#5a3a2a' : '#8a7a5a';
+    return x + y < 9 + f ? C.glassL : C.glass;
+  }),
+  [T.ROCKCASE]: over(floor, (x, y) => {
+    if (!box(x, y, 0, 2, 15, 15)) return null;
+    if (y >= 11) return y === 11 || y === 15 || x === 0 || x === 15 ? C.woodD : C.wood;
+    if (x === 0 || x === 15 || y === 2 || y === 10) return C.ink;
+    const d1 = (x - 4.5) ** 2 + (y - 7.5) ** 2, d2 = (x - 10.5) ** 2 + (y - 7) ** 2;
+    if (d1 < 7) return d1 > 4 ? '#5a5248' : (x + y) % 3 ? '#a59c92' : '#d0c8be'; // a rock
+    if (d2 < 9) return Math.abs(Math.atan2(y - 7, x - 10.5) * 2 + Math.sqrt(d2) * 1.5) % 3 < 1 ? '#6a5a40' : '#c8b088'; // a spiral fossil
+    return x + y < 9 ? C.glassL : C.glass;
   }),
   [T.TANK]: over(labFloor, (x, y, f) => {
     if (!box(x, y, 0, 1, 15, 15)) return null;

@@ -3,7 +3,7 @@ import { TILE, VIEW_W, VIEW_H, CHUNK, REGION, STEP_TIME, RUN_TIME, ENCOUNTER_RAT
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS, OPPOSITE } from '../entities.js';
 import { characterSprite, supplySprite, specimenSprite } from '../sprites.js';
-import { petSpecies, openPetMenu, drawSpirit, spiritHue } from '../pet.js';
+import { petSpecies, openPetMenu, drawSpirit, spiritHue, petHealth } from '../pet.js';
 import { drawTiles } from '../render.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS, DISCIPLINES } from '../species.js';
@@ -25,7 +25,8 @@ import { MapScene } from './map.js';
 import { UnderwaterScene } from './underwater.js';
 import { isOcean, continentAt } from '../gen/geo.js';
 import { stepCommunities } from '../gen/community.js';
-import { guildInteract, canopyStep, canClimb, TREE_TILES, storyTalk, glitchStep, codeLifeStep } from './guild.js';
+import { guildInteract, canopyStep, canClimb, TREE_TILES, storyTalk, glitchStep, codeLifeStep, findHidden } from './guild.js';
+import { hiddenAt } from '../gen/secrets.js';
 import { drawCodeVision, readTile } from './code.js';
 import { isMember, PROFS } from '../gen/professions.js';
 import { surpriseTick, surpriseMod } from '../gen/surprises.js';
@@ -39,7 +40,7 @@ export const HAB_TILE = { [T.TALL]: 'grass', [T.FERN]: 'forest', [T.SCRUB]: 'des
   [T.SNOWBUSH]: 'snow', [T.REEDS]: 'swamp', [T.JUNGLE]: 'jungle', [T.DRYGRASS]: 'grass', [T.KELP]: 'reef' };
 const COVER = new Set([T.TALL, T.FERN, T.SCRUB]);
 // a guild hides behind an ordinary shop: its sign shows only the shop (the town's sign says the same)
-const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : b.prof ? PROFS[b.prof].front : '');
+const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : b.hospital ? 'HOSPITAL' : b.shelter ? 'ANIMAL SHELTER' : b.museum ? 'MUSEUM' : b.prof ? PROFS[b.prof].front : '');
 
 // An active scent lure for this habitat, if any.
 export function activeLure(st, habitat) {
@@ -174,9 +175,9 @@ export class OverworldScene {
 
   // Walk through a door into the building's interior.
   enter(dx, dy) {
-    const town = this.world.townAtTile(dx, dy);
-    const b = town && town.buildings.find((bd) => bd.door.x === dx && bd.door.y === dy);
-    if (!b) return;
+    const at = this.world.buildingAt(dx, dy);
+    if (!at) return;
+    const { town, b } = at;
     this.player.dir = 'up';
     audio.sfx('blip');
     this.game.fade(() => this.game.push(new InteriorScene(this.game, this, town, b, playerPal(this.game.state))));
@@ -206,6 +207,8 @@ export class OverworldScene {
     // technology that works while you walk, and illnesses that wear off
     const gains = stepTech(st);
     if (gains.length) this.showBanner(`Your tech: ${gains.join(', ')}`);
+    const petIll = petHealth(st);
+    if (petIll) this.say(petIll);
     const crops = stepFarms(st);
     if (crops.length) this.showBanner(`Farms: ${crops.join(', ')}`);
     const kin = stepCommunities(st, this.world);
@@ -406,6 +409,8 @@ export class OverworldScene {
       this.say(`You found a supply crate. Inside: ${extra ? 2 : 1} ${ITEM_NAMES[item.kind]}!${extra ? ' (Your tech opened it carefully.)' : ''}`);
       return;
     }
+    const hid = hiddenAt(this.world, fx, fy);
+    if (hid && !p.swimming) { findHidden(this, hid); return; }
     const t = this.world.tile(fx, fy);
     if (t === T.FLORA) { this.studyPlant(fx, fy); return; }
     if (guildInteract(this, fx, fy, t)) return;
@@ -495,10 +500,10 @@ export class OverworldScene {
     const p = this.player, cam = this.cam;
     const town = cam && this.world.node(Math.floor(p.x / REGION), Math.floor(p.y / REGION)).town;
     if (town) {
-      for (const b of town.buildings) {
+      for (const b of [...town.buildings, ...(town.boathouse ? [town.boathouse] : [])]) {
         const label = LABELS(b);
         if (!label) continue;
-        const x = b.x * TILE - cam.x + 32, y = (b.y + 2) * TILE - cam.y - 5;
+        const x = b.x * TILE - cam.x + (b.w || 4) * 8, y = (b.y + (b.h || 3) - 1) * TILE - cam.y - 5;
         if (x < -40 || x > 216 || y < -8 || y > 150) continue;
         const w = ui.measure(label, 4.5) + 6;
         ui.rect(x - w / 2, y - 1, w, 7, '#1d2b26');

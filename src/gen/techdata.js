@@ -274,6 +274,11 @@ export const RECIPES = [
   { id: 'splint', name: 'SPLINT GEL', tags: ['sticky', 'salty'], kind: 'medicine', heals: 'injury', desc: 'Heals an injured animal.' },
   { id: 'fluTonic', name: 'FLU TONIC', tags: ['fragrant', 'fizzy'], kind: 'medicine', heals: 'flu', desc: 'Heals an animal with flu.' },
   { id: 'panacea', name: 'PANACEA', tags: ['glowing', 'sweet', 'bitter'], kind: 'medicine', cures: '*', heals: '*', desc: 'Cures any illness, yours or an animal\'s.' },
+  // v4: teas a BOTANIST brews from the leaves of the plants they grow (one per science)
+  { id: 'teaCalm', name: 'CALMING TEA', tags: null, kind: 'tea', as: 'calm', disc: 'Biology', desc: 'Brewed from a BIOLOGY plant. Calm and patient: +2 patience in your next encounter.' },
+  { id: 'teaFocus', name: 'FOCUS TEA', tags: null, kind: 'tea', as: 'gum', disc: 'Math', desc: 'Brewed from a MATH plant. A clear head: 3 free TESTs in your next encounter.' },
+  { id: 'teaWarm', name: 'WARMING TEA', tags: null, kind: 'tea', cures: 'chill', disc: 'Physics', desc: 'Brewed from a PHYSICS plant. Warms you through: cures a chill.' },
+  { id: 'teaBitter', name: 'BITTER TEA', tags: null, kind: 'tea', cures: 'poison', disc: 'Chemistry', desc: 'Brewed from a CHEMISTRY plant. Bitter enough to clear poison from your body.' },
   { id: 'superBait', name: 'SUPER BAIT', tags: ['sweet', 'fragrant'], kind: 'encounter', desc: 'In an encounter: patience +6.' },
   { id: 'smoke', name: 'SMOKE CLOUD', tags: ['fizzy', 'bitter'], kind: 'field', desc: 'No wild encounters for 120 steps: travel in peace.' },
   { id: 'flare', name: 'GLOW FLARE', tags: ['glowing', 'fizzy'], kind: 'field', desc: 'For 200 steps, points to crates and rare plants.' },

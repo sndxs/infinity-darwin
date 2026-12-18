@@ -71,6 +71,16 @@ export function friendArrives(sp, from) {
 }
 export const FRIEND_HINT = '(Face your friend and press A to spend time with it.)';
 
+// v4: an animal friend can fall ill now and then; the animal shelter heals it.
+const PET_ILL = ['flu', 'parasites', 'injury'];
+const SIGNS = { flu: 'coughing and sneezing', parasites: 'scratching and scratching', injury: 'limping' };
+export function petHealth(st) {
+  const pet = st.pet;
+  if (!pet || pet.spirit || pet.sick || petSpecies(st)?.automaton || Math.random() > 1 / 1500) return null;
+  pet.sick = PET_ILL[Math.floor(Math.random() * PET_ILL.length)];
+  return [`${pet.name} is ${SIGNS[pet.sick]}. It does not look well.`, 'An ANIMAL SHELTER can find out what it has and treat it (HEAL MY FRIEND).'];
+}
+
 export function petSpecies(st) { return st.pet && !st.pet.spirit ? speciesById(st.seed, st.pet.spId) : null; }
 
 const BOND = [[0, 'shy'], [5, 'curious'], [15, 'loyal'], [35, 'inseparable']];
@@ -196,6 +206,7 @@ export function openPetMenu(ow, ChoiceScene) {
         cheer();
         return g.say([`You share some BAIT with ${n}. ${feedLine(sp, n)}`, `Bond +2 (${bondLabel(pet)}).`]);
       }
+      if (o === 'PLAY' && pet.sick) return g.say(`${n} is too unwell to play. It curls up beside you. (An ANIMAL SHELTER can help.)`);
       if (o === 'PLAY') {
         cheer();
         const lines = [playLine(sp, n, t)];
@@ -219,7 +230,7 @@ export function openPetMenu(ow, ChoiceScene) {
           `${n}, a ${sp.name} (${sp.disc}). It feels ${bondLabel(pet)} around you (bond ${pet.bond}).`,
           `Together you have watched ${met} kind${met === 1 ? '' : 's'} of creature.${met ? ` Its favourite moment: ${favourite(st, pet)}.` : ''}`,
           rec ? `You know how its kind behaves, so you understand ${n} better than most.` : `You still have not cracked how its own kind behaves. ${n} keeps its secrets.`,
-          sp.automaton ? `It redraws itself, row by row, perfectly content.` : hungry(pet, t) ? `It looks hungry. A little BAIT would make its day.` : `It looks well fed and content.`,
+          sp.automaton ? `It redraws itself, row by row, perfectly content.` : pet.sick ? `It is ${SIGNS[pet.sick]}. It needs a vet: any ANIMAL SHELTER.` : hungry(pet, t) ? `It looks hungry. A little BAIT would make its day.` : `It looks well fed and content.`,
         ]);
       }
       if (o === 'SAY GOODBYE') {

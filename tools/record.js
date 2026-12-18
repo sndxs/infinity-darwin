@@ -155,7 +155,7 @@ function guildTown(prof) {
   const o = ow(), W = o.world, p = o.player;
   let best = null;
   for (let rx = -4; rx <= 4; rx++) for (let ry = -4; ry <= 4; ry++) {
-    const t = W.node(rx, ry)?.town, b = t?.buildings?.find((b) => b.prof === prof);
+    const t = W.node(rx, ry)?.town, b = t?.buildings?.find((b) => b.prof === prof) || (t?.boathouse?.prof === prof ? t.boathouse : null);
     if (!b) continue;
     const d = Math.hypot(t.x - p.x, t.y - p.y);
     if (!best || d < best.d) best = { town: t, bd: b, d };

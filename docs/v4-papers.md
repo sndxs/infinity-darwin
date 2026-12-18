@@ -52,6 +52,7 @@ solo del modelo ECD.
 | 33 | Revisión lógica del código desde cero (4 revisores); Wald 1945 (pruebas secuenciales) para el conteo de fallos | **Corrección de ~45 inconsistencias lógicas** (informe en `docs/revision-logica.md`): el microbiólogo vuelve a nadar; los logros que solo pueden salir bien ya no suben niveles; las variantes se cuentan por individuo (la hipótesis correcta se refutaba 11–14 %, ahora 1–2 %; las falsas caen más); MILK y CELL ya no dan resultados imposibles; misión de replicar, scripts, honestidad en fondos, ADN de ramas, mascotas, pueblos por coordenadas, saber local por especie, acertijos con su propia habilidad, nombres de especie sin repetir, Homo sapiens, materiales con uso, textos y ECD.md al día | `noise.js`, `encounter.js`, `guild.js`, `menu.js`, `model.js`, `community.js`, `stories.js`, `quests.js`, `code.js`, `species.js`, `materials.js`, `techdata.js`, `farming.js`, `pet.js`, `officer.js`, `grants.js`, `journal.js`, `tree.js`, `atlas.js`, `pathspage.js`, `flow.js`, `save.js`, `ECD.md` |
 | 34 | Idea del usuario; Israel 1998 (investigación participativa) | **De mascota a AMIGO, y el espíritu del pueblo.** Las personas nunca se tienen como mascota: un pueblo aliado puede acompañarte con su ESPÍRITU, una lucecita que escucha, recuerda y aprende (sin comida ni juegos). Se queda mientras el pueblo confíe en ti. Los autómatas celulares siguen pudiendo ser amigos | `pet.js`, `community.js`, `guild.js`, `overworld.js`, `surprises.js`, `story.js`, `guilds.html` |
 | 35 | Pedido del usuario (videos); observaciones de juego del usuario | **Videos de los gremios y tres arreglos.** Grabadora de desarrollo (`tools/record.js`, 2x, subtítulos) con un recorrido por gremio desde una partida nueva. Los edificios de gremio ahora muestran su letrero de tienda. Máximo 3 comportamientos por especie, y los no vistos salen primero. La visión de código deja ver el mundo en verde con los números encima. El mar profundo (a más de 25 casillas de la costa) se ve más oscuro | `render.js`, `tools/record.js`, `tools/autopilot.js`, `server.js`, `overworld.js`, `behaviours.js`, `encounter.js`, `code.js` |
+| 36 | Observaciones del usuario sobre los edificios de los gremios | **Cada gremio en su lugar, y secretos en el suelo.** Medicina en un HOSPITAL grande de 5×4 (por dentro: camas, recepción con farmacia para personas, oficina del médico); al iniciarte eres ESTUDIANTE DE MEDICINA. Entomología y geología en las dos alas de un MUSEO. Biología marina en un cobertizo en la ORILLA del mar. Botánica en un JARDÍN que prepara 4 TÉS con las hojas de tus plantas. Microbiología en la estación de campo. Veterinaria en el REFUGIO DE ANIMALES: farmacia solo para animales, cura a tu amigo y a tus granjas (que ahora pueden enfermar), con un diagnóstico. Objetos ocultos y RESTOS HUMANOS ANTIGUOS bajo suelo aparentemente vacío (A); la visión de código los muestra. Los antropólogos reciben pistas al escuchar historias, piden permiso al pueblo y excavan | `tiles.js`, `towns.js`, `pipeline.js`, `world.js`, `overworld.js`, `professions.js`, `guild.js`, `interiors.js`, `interior.js`, `market.js`, `farming.js`, `pet.js`, `techdata.js`, `menu.js`, `encounter.js`, `secrets.js` (nuevo), `species.js`, `behaviours.js`, `disciplines/guilds.js`, `code.js`, `darwin.js`, `guilds.html` |
 
 ---
 
@@ -1313,3 +1314,80 @@ sus propios textos: aparecen en tu computador de campo y vuelven "al código" al
 entomología 2:07, geología 2:16, botánica 2:33, medicina 1:30, microbiología 2:49, biología marina
 3:07 y veterinaria 5:01. Revisé fotogramas de cada uno: subtítulos legibles, cada paso del gremio
 cumplido y la criatura del gremio al final (en marina no aparece siempre: es al azar).
+
+## Ciclo 36: cada gremio en su lugar, y los secretos del mapa
+
+El usuario observó que algunos edificios de gremio no tenían sentido (entomología en una tienda de
+jardín, medicina en una posada) y pidió lugares reales, más dos sistemas nuevos.
+
+**Edificios.**
+- **Hospital** (techo blanco con cruz roja, 5×4). Hay uno en el pueblo de origen, la capital, los
+  pueblos de medicina y cerca del 45 % de los demás. Por dentro es grande (16×12) y la cámara se
+  desplaza:
+  - salas de camas con pacientes;
+  - la recepción, donde la enfermera da TRATAMIENTO (10 cr; si no puedes pagar, te atiende igual) y
+    la FARMACIA de medicinas para personas;
+  - la oficina del médico, con el pizarrón de la sala (la pista del gremio).
+  - Iniciarse aquí te hace ESTUDIANTE DE MEDICINA.
+- **Museo**, con dos alas:
+  - la SALA DE INSECTOS (entomología), con vitrinas y un cajón "ALIVE";
+  - la SALA DE ROCAS (geología), con vitrinas nuevas de rocas y fósiles.
+  - Cada ala tiene su propio encargado.
+- **Cobertizo de botes** (biología marina). Ya no está dentro del pueblo: busca la orilla más cercana
+  de la región, mirando al mar o con el mar al lado, fuera del anillo de árboles del pueblo.
+  - Si un pueblo no tiene costa en su región, su gremio pasa a botánica.
+  - Ejemplo: en la semilla 286, los cobertizos quedan a 22 y 25 casillas de sus pueblos.
+- **Jardín** (botánica). Nuevo servicio PREPARAR TÉ: cada hoja (PART) de una planta da el té de su
+  disciplina:
+  - CALMA (Biología): más paciencia en el próximo encuentro;
+  - CONCENTRACIÓN (Matemáticas): pruebas gratis;
+  - CALOR (Física): cura el frío;
+  - AMARGO (Química): cura el veneno.
+- **Microbiología**: ahora está en la estación de campo, que tiene los microscopios. La pista es una
+  placa de Petri.
+- **Refugio de animales** (veterinaria). Hay uno en los pueblos de veterinaria, la capital y cerca del
+  35 % de los demás. La enfermera veterinaria ofrece:
+  - FARMACIA ANIMAL (medicinas solo para animales);
+  - CURAR A MI AMIGO;
+  - VISITA A LA GRANJA.
+  - Curar a tu amigo o una granja empieza con un diagnóstico: eliges entre 3 enfermedades (es
+    evidencia de `diagnose`). Si te equivocas, te explica qué síntoma no calza.
+  - Tu amigo puede enfermar (1 en 1500 pasos) y no juega mientras esté enfermo.
+  - Las granjas pueden enfermar (6 % por ciclo) y no producen hasta que las curen.
+- El mercado ya no vende medicinas: las de personas están en el hospital y las de animales en el
+  refugio.
+
+**Secretos en el suelo** (`gen/secrets.js`, una nueva etapa del generador). Algunas casillas de suelo
+común esconden algo y se encuentran mirándolas y apretando A:
+- monedas, hisopos, cebo o lentes, en un 25 % de los chunks;
+- restos humanos antiguos, en un 6 %.
+- La visión de código los muestra parpadeando ("hidden" / "bones"), y leer la casilla dice qué hay.
+  Así, el programador puede revelar los secretos del mapa.
+- Hay una fuente nueva en la terminal: SECRETS.
+
+**Antropología como arqueología.**
+- La rama humana ahora tiene 7 especies antiguas, como *Homo placidus*, con nombres del tipo
+  "-anthropus".
+- No se toma ADN de personas vivas: los huesos guardan su ADN por miles de años.
+- Al escuchar historias (ya iniciado), hay un 40 % de chance de recibir una PISTA: "los antiguos
+  están enterrados al noreste de…". Las pistas se ven en STORIES.
+- Al encontrar los restos, eliges:
+  - PREGUNTAR AL PUEBLO PRIMERO: es evidencia `eth_society` correcta; luego excavas y estudias los
+    estratos;
+  - EXCAVAR YA: un agricultor te detiene ("¡son las abuelas de nuestras abuelas!");
+  - DEJARLOS.
+- Quien no es antropólogo los vuelve a cubrir.
+- Los restos nunca se pueden criar ni guardar.
+
+**Pruebas** en el navegador y en node:
+- El hospital tiene un exterior limpio. Tratamiento y farmacia funcionan.
+- En el refugio: el diagnóstico correcto cura a la mascota; el incorrecto explica el síntoma que
+  falta.
+- El cobertizo queda en la orilla, y el museo tiene sus dos alas.
+- Se preparan dos tés.
+- Un objeto oculto se ve en la visión de código y se recoge con A.
+- Una excavación con permiso abre el encuentro con *Homo placidus* (estratos).
+- En 12 tipos de edificio de la semilla 286: puertas despejadas, y todos los NPC y pistas
+  alcanzables.
+- Arreglé un error que ya existía en `guilds.html`: un apóstrofo sin escapar rompía la página.
+

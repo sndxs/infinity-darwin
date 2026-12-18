@@ -54,6 +54,15 @@ export class World {
     return null;
   }
 
+  // The building whose door is at (x, y): in a town, or a boathouse on the shore.
+  buildingAt(x, y) {
+    const town = this.node(Math.floor(x / REGION), Math.floor(y / REGION)).town;
+    if (!town) return null;
+    const b = town.buildings.find((bd) => bd.door.x === x && bd.door.y === y)
+      || (town.boathouse?.door.x === x && town.boathouse?.door.y === y ? town.boathouse : null);
+    return b ? { town, b } : null;
+  }
+
   biome(x, y) { return biomeAt(this.seed, x, y); }
 
   townNPCs(town) {

@@ -66,6 +66,7 @@ export class EncounterScene {
     this.illPatience = (hasStatus(st, 'poison') ? 2 : 0) + (hasStatus(st, 'chill') ? 1 : 0);
     this.patience = Math.max(2, 6 + Math.min(4, Math.max(0, this.degree - 1)) + this.techPatience - this.illPatience);
     this.next = st.next || {};
+    if (this.next.calm) this.patience += 2; // a botanist's calming tea
     // one-encounter boosts are used up now (a net waits for an encounter whose
     // group size it can change)
     st.next = opts.group && this.next.net ? { net: this.next.net } : {};
@@ -135,6 +136,7 @@ export class EncounterScene {
       ? (this.revisit
         ? [`The same ${sp.name} you tagged here before (plant #${tag}). Same individual: it does not grow your sample.`, `It is ${this.B.verb(sp)}...`]
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
+      : sp.ancient ? [`${n > 1 ? `${n} skeletons` : 'A skeleton'} of an ancient human relative: ${sp.name}. ${n > 1 ? 'They are' : 'It is'} ${this.B.verb(sp)}...`, 'Bones can keep their DNA for thousands of years. Work slowly, and record exactly where everything lies.']
       : sp.human ? [`${n > 1 ? `${n} volunteers` : 'A volunteer'} from ${this.where?.name || 'town'} sit${n > 1 ? '' : 's'} down at the table. ${this.B.verb(sp)}...`]
       : [`${opts.lured ? `Your lure worked: a ${sp.name}!` : n > 1 ? `${n} wild ${sp.name}, each a little different!` : `A wild ${sp.name}!`} It is ${this.B.verb(sp)}...`];
     if (this.v > 0) {

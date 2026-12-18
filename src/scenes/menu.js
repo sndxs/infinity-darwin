@@ -90,7 +90,7 @@ function openItems(game) {
 export function useItem(game, r) {
   const st = game.state, steps = st.steps || 0;
   const use = (msg) => { st.items[r.id]--; audio.sfx('item'); game.say(msg); };
-  if (r.kind === 'medicine') {
+  if (r.kind === 'medicine' || (r.kind === 'tea' && r.cures)) {
     if (r.cures && (r.cures === '*' ? activeStatuses(st).length : activeStatuses(st).includes(r.cures))) {
       cureStatus(st, r.cures);
       return use(`You take the ${r.name}. You feel much better!`);
