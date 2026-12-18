@@ -18,15 +18,17 @@ export const T = {
   HEARTH_L: 66, HEARTH_R: 67, ARMCHAIR: 68, LAMP: 69, CARPET: 70, CHALK: 71, LIBFLOOR: 72, LIBWALL: 73, DESK: 74,
   // v4: hospitals, museums, gardens, animal shelters and boathouses
   ROOF_HOSP: 75, HOSP_CROSS: 76, ROOF_MUSEUM: 77, GLASS: 78, ROOF_SHELTER: 79, ROOF_BOAT: 80, DISPLAY: 81, ROCKCASE: 82,
+  // v4: the railway (its own lines, apart from the roads) and the station platform
+  RAIL: 83, RAILBRIDGE: 84, CROSSING: 85, TRACK: 86, PLATFORM: 87,
 };
-export const TILE_COUNT = 83;
+export const TILE_COUNT = 88;
 
 const SOLID = new Set([T.TREE, T.WATER, T.ROCK, T.ROOF, T.ROOF_LAB, T.WALL, T.DOOR, T.WINDOW, T.SIGN,
   T.IWALL, T.IWINDOW, T.SHELF, T.BED, T.TABLE, T.PLANT, T.STOVE, T.COUNTER, T.SEQUENCER, T.TANK,
   T.MICROSCOPE, T.BOARD, T.VOID, T.IWALL_LAB, T.ROOF_TEST, T.TERMINAL, T.ROOF_SHOP, T.ROOF_TRAIN, T.GOODS, T.BENCH, T.RAILMAP, T.FLORA, T.BOARD_Q, T.TOWER, T.CACTUS, T.ROOF_BIO, T.WORKBENCH,
   T.PINE, T.PALM, T.BASALT, T.CORAL, T.REEFROCK,
   T.HEARTH_L, T.HEARTH_R, T.ARMCHAIR, T.LAMP, T.CHALK, T.LIBWALL, T.DESK,
-  T.ROOF_HOSP, T.HOSP_CROSS, T.ROOF_MUSEUM, T.GLASS, T.ROOF_SHELTER, T.ROOF_BOAT, T.DISPLAY, T.ROCKCASE]);
+  T.ROOF_HOSP, T.HOSP_CROSS, T.ROOF_MUSEUM, T.GLASS, T.ROOF_SHELTER, T.ROOF_BOAT, T.DISPLAY, T.ROCKCASE, T.TRACK]);
 export const isSolid = (t) => SOLID.has(t);
 
 export const C = {
@@ -69,6 +71,7 @@ export const MAP_COLORS = {
   [T.PALM]: '#1f7a3a', [T.JUNGLE]: '#2a8a40', [T.ASH]: '#5a5458', [T.BASALT]: '#2e2a2e', [T.DRYGRASS]: '#d8c070',
   [T.SEAFLOOR]: '#d8c890', [T.KELP]: '#3a8a5a', [T.CORAL]: '#e8708a', [T.REEFROCK]: '#6a7a8a', [T.DOCK]: '#a8784a',
   [T.ROOF_HOSP]: '#f4f4ee', [T.HOSP_CROSS]: '#e04040', [T.ROOF_MUSEUM]: '#c8bca8', [T.GLASS]: '#a8e0d0', [T.ROOF_SHELTER]: '#c8a040', [T.ROOF_BOAT]: '#9a7a5a', [T.DISPLAY]: '#9fd0f0', [T.ROCKCASE]: '#a59c92',
+  [T.RAIL]: '#5a4a44', [T.RAILBRIDGE]: '#5a4a44', [T.CROSSING]: '#5a4a44', [T.TRACK]: '#5a4a44', [T.PLATFORM]: '#b8b4aa',
 };
 
 const grass = (x, y) => { const h = rand01(11, x, y); return h < 0.06 ? C.grassD : h < 0.11 ? C.grassL : C.grass; };
@@ -266,6 +269,25 @@ const DRAW = {
       return C.wood;
     }
     return grass(x, y);
+  },
+  // the railway: a bed of gravel (render.js lays the sleepers and the rails
+  // on top, joined toward the neighbouring rail tiles)
+  [T.RAIL]: (x, y) => { const h = rand01(83, x, y); return h < 0.18 ? '#7f766a' : h < 0.3 ? '#b3a998' : '#9a8f80'; },
+  [T.RAILBRIDGE]: (x, y) => {
+    if (x === 0 || x === 15 || y === 0 || y === 15) return '#3a2a1e';
+    return (x + y * 3) % 7 === 0 ? '#4a3424' : '#6a4a2e';
+  },
+  [T.CROSSING]: (x, y) => { const h = rand01(16, x, y); return h < 0.08 ? C.pathD : h < 0.13 ? C.pathL : C.path; },
+  // inside a station: the track along the platform, and the platform edge
+  [T.TRACK]: (x, y) => {
+    if (y === 5 || y === 10) return '#c8ced6';
+    if (y === 6 || y === 11) return '#6a7078';
+    if (y >= 3 && y <= 12 && x % 4 === 1) return y === 12 ? '#3a2818' : '#6a4a2a';
+    const h = rand01(86, x, y); return h < 0.2 ? '#5a524a' : '#7a7066';
+  },
+  [T.PLATFORM]: (x, y) => {
+    if (y <= 1) return y === 0 ? '#3a3a40' : '#e8c840';
+    return rand01(87, x, y) < 0.08 ? '#a8a49a' : '#c4c0b6';
   },
   [T.BRIDGE]: (x, y) => {
     if (y === 0 || y === 15) return C.ink;

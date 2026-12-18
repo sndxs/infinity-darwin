@@ -608,8 +608,13 @@ async function trainFar(reserve = 30) {
   const m0 = money(st);
   await settle(o, (opts) => { const i = opts.indexOf(label); return i >= 0 ? i : exitIndex(opts); });
   await sleep(1200);
-  for (let k = 0; k < 300 && o.ride; k++) await sleep(200); // v4: the train rides along the map
+  // v4: the train pulls in, you board, it rides along the map, and you step
+  // off onto the other platform: wait for all of it, then leave the station
+  const landed = () => g().scenes.some((x) => name(x) === 'InteriorScene' && x.town === want.f.town && !x.script && !x.train);
+  for (let k = 0; k < 400 && !landed(); k++) await sleep(200);
   await settle(o);
+  const off = g().scenes.find((x) => name(x) === 'InteriorScene');
+  if (off) await leave(off);
   const now = nearestTown(o.world, o.player.x, o.player.y).town;
   const ok = now.name === want.f.town.name;
   say(`TRAIN ${town.name} -> ${want.f.town.name} (gen ${want.gen}, ${m0 - money(st)} cr): ${ok ? 'arrived' : 'FAILED'}`);

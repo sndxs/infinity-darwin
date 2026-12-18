@@ -8,7 +8,10 @@ import { money, addMoney, moneyBox, CURRENCY } from './market.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 import { saveGame } from '../save.js';
 import { hash32 } from '../rng.js';
-import { isOcean } from '../gen/geo.js';
+import { coastDistance } from '../gen/geo.js';
+import { railLeg, stationSpur } from '../gen/rails.js';
+import { InteriorScene } from './interior.js';
+import { playerPal } from '../avatar.js';
 
 const COMPASS = (dx, dy) => {
   const a = Math.atan2(dy, dx) * 180 / Math.PI;
@@ -84,35 +87,9 @@ export function openTrain(game, interior) {
 }
 
 // ---------------------------------------------------------------- the ride
-// The train runs on the rails laid along the roads (render.js draws them):
-// from the station, down the main street, then from road node to road node.
-// The route is a shortest path over the road grid, using only stretches that
-// stay on land (the rails do not cross the sea).
-const landCache = new Map();
-function edgeLand(world, a, b, flip) {
-  const k = `${a.rx},${a.ry}>${b.rx},${b.ry}`;
-  if (landCache.has(k)) return landCache.get(k);
-  let ok = !a.sea && !b.sea;
-  const pts = legPoints(a, b, flip);
-  for (let i = 0; ok && i < pts.length - 1; i++) {
-    const p = pts[i], q = pts[i + 1], n = Math.max(1, Math.abs(q.x - p.x), Math.abs(q.y - p.y));
-    for (let s = 0; s <= n && ok; s += 2) if (isOcean(world.seed, Math.round(p.x + (q.x - p.x) * s / n), Math.round(p.y + (q.y - p.y) * s / n))) ok = false;
-  }
-  if (landCache.size > 4000) landCache.clear();
-  landCache.set(k, ok);
-  return ok;
-}
-// the L-shaped road from node a to its east or south neighbour b (roads.js)
-const legPoints = (a, b, flip) => (flip ? [{ x: a.x, y: a.y }, { x: b.x, y: a.y }, { x: b.x, y: b.y }] : [{ x: a.x, y: a.y }, { x: a.x, y: b.y }, { x: b.x, y: b.y }]);
-function leg(world, i, j, di, dj) {
-  // the road between (i, j) and its neighbour; roads are stored east/south
-  const [ai, aj, bi, bj] = di + dj > 0 ? [i, j, i + di, j + dj] : [i + di, j + dj, i, j];
-  const a = world.node(ai, aj), b = world.node(bi, bj);
-  const flip = hash32(world.seed, ai, aj, bi > ai ? 1 : 2) & 1;
-  if (!edgeLand(world, a, b, flip)) return null;
-  const pts = legPoints(a, b, flip);
-  return di + dj > 0 ? pts : pts.reverse();
-}
+// The train runs on the railway's own lines (gen/rails.js): out of the
+// station's side wall along its spur, then from junction to junction (a
+// shortest path over the rail grid), and in along the other town's spur.
 export function railRoute(world, from, to) {
   const [x0, y0, x1, y1] = [from.rx, from.ry, to.rx, to.ry];
   const lo = { x: Math.min(x0, x1) - 3, y: Math.min(y0, y1) - 3 }, hi = { x: Math.max(x0, x1) + 3, y: Math.max(y0, y1) + 3 };
@@ -123,65 +100,70 @@ export function railRoute(world, from, to) {
     for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const ni = i + di, nj = j + dj;
       if (ni < lo.x || nj < lo.y || ni > hi.x || nj > hi.y || prev.has(key(ni, nj))) continue;
-      const L = leg(world, i, j, di, dj);
+      const L = railLeg(world, i, j, di, dj);
       if (!L) continue;
       prev.set(key(ni, nj), { i, j, L });
       q.push([ni, nj]);
     }
   }
-  if (!prev.has(key(x1, y1))) return null;
+  const sa = stationSpur(from), sz = stationSpur(to);
+  if (!prev.has(key(x1, y1)) || !sa || !sz) return null;
   const legs = [];
   for (let k = key(x1, y1), p; (p = prev.get(k)); k = key(p.i, p.j)) legs.unshift(p.L);
-  const out = [];
-  const stationPath = (town) => { const st = town.buildings.find((b) => b.train); return [{ x: st.door.x, y: st.door.y + 1 }, { x: town.x, y: st.door.y + 1 }, { x: town.x, y: town.y }]; };
-  out.push(...stationPath(from));
+  const out = [...sa];
   for (const L of legs) out.push(...L.slice(1));
-  out.push(...stationPath(to).reverse().slice(1));
+  out.push(...sz.slice().reverse().slice(1));
   return out;
 }
 
-// The ferry: from the jetty out to sea, then along open water (a breadth-first
-// search on a coarse grid of the ocean), to the other harbour.
+// The ferry sails from berth to berth over open water: a breadth-first search
+// on a coarse grid of the sea, keeping a tile or more off the coast (only near
+// the two piers may it come close), then the string is pulled straight.
 const STEP = 3;
-function nearestSea(world, x, y) {
-  for (let r = 0; r <= 16; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-    if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-    if (isOcean(world.seed, x + dx, y + dy)) return { x: x + dx, y: y + dy };
-  }
-  return null;
-}
-const dockOf = (b) => ({ x: b.door.x, y: b.door.y + 1 + Math.max(0, (b.jetty || 0)) });
 export function seaRoute(world, fromB, toB) {
-  const a = nearestSea(world, dockOf(fromB).x, dockOf(fromB).y), z = nearestSea(world, dockOf(toB).x, dockOf(toB).y);
+  const a = fromB.berth, z = toB.berth;
   if (!a || !z) return null;
+  const cdc = new Map();
+  const cd = (x, y) => { const k = x * 65536 + y; let v = cdc.get(k); if (v === undefined) cdc.set(k, (v = coastDistance(world.seed, x, y))); return v; };
+  const nearPier = (x, y) => Math.max(Math.abs(x - a.x), Math.abs(y - a.y)) <= 6 || Math.max(Math.abs(x - z.x), Math.abs(y - z.y)) <= 6;
+  const ok = (x, y) => { const c = cd(x, y); return c < -1.5 || (c < 0 && nearPier(x, y)); };
+  const clear = (p, q2) => { const n = Math.max(1, Math.ceil(Math.hypot(q2.x - p.x, q2.y - p.y) * 1.5)); for (let s = 0; s <= n; s++) if (!ok(Math.round(p.x + (q2.x - p.x) * s / n), Math.round(p.y + (q2.y - p.y) * s / n))) return false; return true; };
   const M = 40, gx0 = Math.min(a.x, z.x) - M, gy0 = Math.min(a.y, z.y) - M;
   const GW = Math.ceil((Math.abs(a.x - z.x) + 2 * M) / STEP) + 1, GH = Math.ceil((Math.abs(a.y - z.y) + 2 * M) / STEP) + 1;
   if (GW * GH > 200000) return null;
-  const cell = (x, y) => [Math.round((x - gx0) / STEP), Math.round((y - gy0) / STEP)];
+  const pt = (k) => ({ x: gx0 + (k % GW) * STEP, y: gy0 + Math.floor(k / GW) * STEP });
   const wet = new Int8Array(GW * GH).fill(-1), prev = new Int32Array(GW * GH).fill(-2);
-  const isWet = (i, j) => { const k = j * GW + i; if (wet[k] < 0) wet[k] = isOcean(world.seed, gx0 + i * STEP, gy0 + j * STEP) ? 1 : 0; return wet[k] === 1; };
-  const [si, sj] = cell(a.x, a.y), [ti, tj] = cell(z.x, z.y);
-  const q = [sj * GW + si]; prev[q[0]] = -1;
-  let found = false;
-  for (let h = 0; h < q.length; h++) {
+  const isWet = (k) => { if (wet[k] < 0) { const p = pt(k); wet[k] = ok(p.x, p.y) ? 1 : 0; } return wet[k] === 1; };
+  const cellsNear = (p) => {
+    const out = [], ci = Math.round((p.x - gx0) / STEP), cj = Math.round((p.y - gy0) / STEP);
+    for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) { const i = ci + di, j = cj + dj; if (i >= 0 && j >= 0 && i < GW && j < GH) out.push(j * GW + i); }
+    return out;
+  };
+  const q = [];
+  for (const k of cellsNear(a)) if (isWet(k) && clear(a, pt(k))) { prev[k] = -1; q.push(k); }
+  const goal = new Set(cellsNear(z).filter((k) => isWet(k) && clear(pt(k), z)));
+  let found = -1;
+  for (let h = 0; h < q.length && found < 0; h++) {
     const k = q[h], i = k % GW, j = (k - i) / GW;
-    if (Math.abs(i - ti) <= 1 && Math.abs(j - tj) <= 1) { found = k; break; }
+    if (goal.has(k)) { found = k; break; }
     for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
       const ni = i + di, nj = j + dj, nk = nj * GW + ni;
-      if (ni < 0 || nj < 0 || ni >= GW || nj >= GH || prev[nk] !== -2 || !isWet(ni, nj)) continue;
+      if (ni < 0 || nj < 0 || ni >= GW || nj >= GH || prev[nk] !== -2 || !isWet(nk)) continue;
       prev[nk] = k; q.push(nk);
     }
   }
-  if (found === false) return null;
-  const cells = [];
-  for (let k = found; k >= 0; k = prev[k]) cells.unshift({ x: gx0 + (k % GW) * STEP, y: gy0 + Math.floor(k / GW) * STEP });
-  // pull the string: keep a point only when the straight line past it would touch land
-  const clear = (p, q2) => { const n = Math.max(1, Math.ceil(Math.hypot(q2.x - p.x, q2.y - p.y))); for (let s = 0; s <= n; s++) if (!isOcean(world.seed, Math.round(p.x + (q2.x - p.x) * s / n), Math.round(p.y + (q2.y - p.y) * s / n))) return false; return true; };
-  const water = [a];
-  for (let k = 1; k < cells.length; k++) if (!clear(water[water.length - 1], cells[k]) && k > 1) water.push(cells[k - 1]);
-  water.push(z);
-  const front = (b) => ({ x: b.door.x, y: b.door.y + 1 });
-  return [front(fromB), dockOf(fromB), ...water, dockOf(toB), front(toB)];
+  if (found < 0) return null;
+  const P = [];
+  for (let k = found; k >= 0; k = prev[k]) P.unshift(pt(k));
+  P.unshift(a); P.push(z);
+  // pull the string: from each kept point, jump to the farthest point in clear water
+  const out = [a];
+  for (let i = 0; i < P.length - 1;) {
+    let j = i + 1;
+    for (let k = Math.min(P.length - 1, i + 60); k > i + 1; k--) if (clear(P[i], P[k])) { j = k; break; }
+    out.push(P[j]); i = j;
+  }
+  return out;
 }
 
 // Ride along a path on the overworld (the scene draws the train or the boat).
@@ -196,19 +178,25 @@ function ride(game, interior, kind, path, done) {
 function travel(game, interior, town) {
   const st = game.state;
   const path = railRoute(game.world, interior.town, town);
-  const arrive = () => {
-    const station = town.buildings.find((b) => b.train);
-    interior.outside.teleport(station.door.x, station.door.y + 1);
-    interior.outside.player.dir = 'down';
+  const station = town.buildings.find((b) => b.train);
+  const welcome = () => {
     st.trips = (st.trips || 0) + 1;
     if (once(st, `town:${town.rx},${town.ry}`)) evidence(st, 'explore', true, `${town.name} (train)`);
     logEvent(st, `Took the train to ${town.name}`);
     saveGame(st);
     game.say([`Choo choo! You arrive in ${town.name}.`]);
   };
+  // you step off the train onto the platform of the other station
+  const arrive = () => {
+    const ow = interior.outside;
+    ow.teleport(station.door.x, station.door.y + 1);
+    ow.player.dir = 'down';
+    game.push(new InteriorScene(game, ow, town, station, playerPal(st), { arriving: welcome }));
+  };
   audio.sfx('confirm');
   if (!path) { game.fade(() => { game.pop(); arrive(); }, 0.9); return; }
-  ride(game, interior, 'train', path, arrive);
+  // the train pulls in, you walk on board, it pulls out: then the trip on the map
+  interior.boardTrain(() => ride(game, interior, 'train', path, () => game.fade(arrive, 0.4)));
 }
 
 // ---------------------------------------------------------------- the ferry
@@ -230,7 +218,8 @@ export function harbours(world, town) {
 
 export function openFerry(game, interior) {
   const st = game.state, here = interior.town;
-  const list = harbours(game.world, here);
+  // only the harbours the ferry can really sail to (open water all the way)
+  const list = harbours(game.world, here).map((f) => ({ ...f, path: seaRoute(game.world, interior.building, f.town.boathouse) })).filter((f) => f.path);
   if (!list.length) { game.say('"No ferry sails from here this season. The sea is too wide."'); return; }
   game.say(['"Welcome aboard! The ferry sails along the coast, and across the sea to other lands."', '"Where would you like to go?"'], () => game.push(new ChoiceScene(game, {
     x: 4, y: 26, w: 168, size: 6, lineH: 11,
@@ -249,22 +238,32 @@ export function openFerry(game, interior) {
       const f = list[i];
       if (!f) return;
       if (money(st) < f.fare) { game.say(`The crossing costs ${f.fare} ${CURRENCY}. Publish papers or apply for funding at a LIBRARY computer.`); return; }
-      const path = seaRoute(game.world, interior.building, f.town.boathouse);
-      if (!path) { game.say('"Not that way today: the channels are blocked. Pick another harbour."'); return; }
+      const path = f.path;
       addMoney(st, -f.fare);
+      const to = f.town.boathouse, here = interior.building;
       const arrive = () => {
-        const b = f.town.boathouse;
-        interior.outside.teleport(b.door.x, b.door.y + 1);
-        interior.outside.player.dir = 'down';
-        interior.outside.showBanner?.(`${f.town.name} HARBOUR`);
+        const ow = interior.outside, e = to.pierEnd;
+        ow.teleport(e.x, e.y);
+        ow.player.dir = e.x < to.berth.x ? 'left' : e.x > to.berth.x ? 'right' : e.y < to.berth.y ? 'up' : 'down'; // back toward the shore
+        ow.player.dir = { left: 'right', right: 'left', up: 'down', down: 'up' }[ow.player.dir];
+        ow.showBanner?.(`${f.town.name} HARBOUR`);
         st.trips = (st.trips || 0) + 1;
         if (once(st, `town:${f.town.rx},${f.town.ry}`)) evidence(st, 'explore', true, `${f.town.name} (ferry)`);
         logEvent(st, `Took the ferry to ${f.town.name}`);
         saveGame(st);
         game.say([`The ferry docks at the ${f.town.name} harbour.${f.abroad ? ' A new land: its creatures belong to families you have never seen.' : ''}`]);
       };
+      // out of the office, down the jetty to the pier, on board, and away
+      const walk = here.walk;
       audio.sfx('confirm');
-      game.say([`You pay ${f.fare} ${CURRENCY}.`, `All aboard for ${f.town.name}!`], () => ride(game, interior, 'boat', path, arrive));
+      game.say([`You pay ${f.fare} ${CURRENCY}.`, `All aboard for ${f.town.name}! The ferry is waiting at the end of the pier.`], () => {
+        const ow = interior.outside;
+        game.fade(() => {
+          game.pop();
+          ow.teleport(walk[0].x, walk[0].y);
+          ow.startRide('walk', walk, () => ow.startRide('boat', path, arrive, { from: here.berth, to: to.berth }));
+        }, 0.5);
+      });
     },
   })));
 }

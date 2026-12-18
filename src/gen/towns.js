@@ -4,7 +4,8 @@ import { T, isSolid } from '../tiles.js';
 import { townName, TAGLINES } from './names.js';
 import { RNG, hash32 } from '../rng.js';
 import { guildFor, PROFS } from './professions.js';
-import { coastDistance } from './geo.js';
+import { coastDistance, isOcean } from './geo.js';
+import { spurInTown } from './rails.js';
 
 const HAIR = ['#3a2a1a', '#8a5a2a', '#e0c050', '#c04030', '#303030', '#d0d0d0', '#2a4a8a'];
 const SKIN = ['#f8d0a8', '#e0a878', '#a86a48', '#f0c098', '#7a4a30'];
@@ -82,7 +83,7 @@ export function buildTown(seed, node, r) {
     else if (gid === 'vet') gb = town.buildings.find((bd) => bd.shelter);
     else if (gid === 'marine') {
       const s = shoreSpot(seed, node);
-      town.boathouse = { x: s.x, y: s.y, w: 4, h: 3, boat: true, ferry: true, prof: 'marine', jetty: s.jetty, door: { x: s.x + 1, y: s.y + 2 } };
+      town.boathouse = harbourAt(seed, s, { prof: 'marine' });
     } else {
       gb = pickHome(4243);
       if (gb && (gid === 'ento' || gid === 'geo')) gb.museum = true;
@@ -95,7 +96,7 @@ export function buildTown(seed, node, r) {
   // boathouse is the harbour.
   if (!town.boathouse && coastDistance(seed, x, y) < HARBOUR_REACH) {
     const s = shoreSpot(seed, node);
-    if (s) town.boathouse = { x: s.x, y: s.y, w: 4, h: 3, boat: true, ferry: true, jetty: s.jetty, door: { x: s.x + 1, y: s.y + 2 } };
+    if (s && s.jetty) town.boathouse = harbourAt(seed, s, {});
   }
   const st = town.buildings[lab];
   town.stationFront = { x: st.door.x, y: st.door.y + 1 };
@@ -143,6 +144,7 @@ function townStyle(seed, node) {
 
 export function townTile(town, x, y, cur) {
   const b = town.bounds;
+  if (spurInTown(town).has(`${x},${y}`)) return T.RAIL; // the station's line, out through the tree ring
   if (x === b.x0 || x === b.x1 || y === b.y0 || y === b.y1) {
     return cur === T.PATH || cur === T.BRIDGE ? T.PATH : T.TREE; // gaps where roads enter
   }
@@ -187,6 +189,35 @@ export function buildingTile(bd, x, y) {
   return [T.WINDOW, T.DOOR, T.WALL, T.WINDOW][lx];
 }
 
+// A boathouse on the shore. With a jetty out over the sea it is also a
+// HARBOUR: the ferry moors at its BERTH, the open water just past the end of
+// the jetty, which widens there into a little pier.
+// Jetties start next to the front path (relative to the building's corner).
+const JETTIES = [{ sx: 1, sy: 4, dx: 0, dy: 1 }, { sx: -2, sy: 3, dx: -1, dy: 0 }, { sx: 5, sy: 3, dx: 1, dy: 0 }, { sx: -1, sy: 2, dx: 0, dy: -1 }];
+function harbourAt(seed, s, extra) {
+  const door = { x: s.x + 1, y: s.y + 2 };
+  const b = { x: s.x, y: s.y, w: 4, h: 3, boat: true, ferry: false, berth: null, jetty: s.jetty, door, pier: [], ...extra };
+  b.box = { x0: s.x - 2, y0: s.y - 1, x1: s.x + 5, y1: s.y + 4 };
+  if (!s.J) return b;
+  const J = s.J, sx = s.x + J.sx, sy = s.y + J.sy;
+  for (let k = 0; k < s.jetty; k++) b.pier.push({ x: sx + J.dx * k, y: sy + J.dy * k });
+  const end = b.pier[b.pier.length - 1];
+  for (const p of b.pier.slice(-2)) b.pier.push({ x: p.x + J.dy, y: p.y + J.dx }, { x: p.x - J.dy, y: p.y - J.dx }); // the pier widens at the end
+  // the walk from the door: along the front path, then out along the jetty
+  const rootX = J.dy ? sx : sx - J.dx, py = s.y + 3;
+  b.walk = [];
+  for (let x = door.x; x !== rootX; x += Math.sign(rootX - door.x)) b.walk.push({ x, y: py });
+  b.walk.push({ x: rootX, y: py });
+  if (J.dy > 0) b.walk.pop(); // straight down from the door
+  b.walk.push(...b.pier.slice(0, s.jetty));
+  if (J.dy > 0) b.walk.unshift({ x: door.x, y: py });
+  b.pierEnd = end;
+  b.berth = isOcean(seed, end.x + J.dx, end.y + J.dy) ? { x: end.x + J.dx, y: end.y + J.dy } : null;
+  b.ferry = !!b.berth;
+  for (const p of b.pier) { b.box.x0 = Math.min(b.box.x0, p.x - 1); b.box.y0 = Math.min(b.box.y0, p.y - 1); b.box.x1 = Math.max(b.box.x1, p.x + 1); b.box.y1 = Math.max(b.box.y1, p.y + 1); }
+  return b;
+}
+
 // The marine biologists' BOATHOUSE: on the shore nearest the town, inside the
 // town's region, facing the sea. Null when the region has no shore (then no
 // marine guild settles there). Cached per region.
@@ -197,7 +228,8 @@ export function shoreSpot(seed, node) {
   const x0 = node.rx * REGION, y0 = node.ry * REGION;
   const cd = new Float32Array(REGION * REGION);
   for (let j = 0; j < REGION; j++) for (let i = 0; i < REGION; i++) cd[j * REGION + i] = coastDistance(seed, x0 + i, y0 + j);
-  const at = (i, j) => (i < 0 || j < 0 || i >= REGION || j >= REGION ? -99 : cd[j * REGION + i]);
+  // (past the region's edge, ask the coast itself: the sea is not just 'out there')
+  const at = (i, j) => (i < 0 || j < 0 || i >= REGION || j >= REGION ? coastDistance(seed, x0 + i, y0 + j) : cd[j * REGION + i]);
   // two tries: first a spot with the sea right in front of the door (the
   // boathouse faces it); else one with the sea beside it
   let best = null;
@@ -212,14 +244,26 @@ export function shoreSpot(seed, node) {
         // the building and the strip in front of it on land, close to the sea
         for (let dy = 0; dy < 4 && ok; dy++) for (let dx = -1; dx < 5 && ok; dx++) { const c = at(i + dx, j + dy); if (c < 1.5 || c > 10) ok = false; }
         if (!ok) continue;
-        let sea = false;
-        if (front) { for (let dy = 4; dy < 12 && !sea; dy++) if (at(i + 1, j + dy) < 0) sea = true; }
-        else for (let dy = -3; dy < 5 && !sea; dy++) for (let dx = -3; dx < 7 && !sea; dx++) if (at(i + dx, j + dy) < 0) sea = true; // right behind or beside it
-        if (!sea) continue;
         const d = Math.hypot(x - node.x, y - node.y);
-        let jetty = 0; // boardwalk length: down to the sea, then 2 tiles out
-        if (front) { while (jetty < 10 && at(i + 1, j + 4 + jetty) >= 0) jetty++; jetty = Math.min(12, jetty + 2); }
-        if (d < bd) { bd = d; best = { x, y, jetty }; }
+        if (front) {
+          // a jetty from the front path to the sea, whichever side the sea is
+          // on: down from the door, left or right along the path, or up beside
+          // the building. Over the shore, then 2 tiles out over the water, with
+          // open sea past its end for the ferry to moor.
+          for (const J of JETTIES) {
+            let n = 0;
+            while (n < 10 && at(i + J.sx + J.dx * n, j + J.sy + J.dy * n) >= 0) n++;
+            if (n >= 10) continue;
+            const len = n + 2, ex = i + J.sx + J.dx * (len - 1), ey = j + J.sy + J.dy * (len - 1);
+            if (at(ex + J.dx, ey + J.dy) >= -0.5 || at(ex + 2 * J.dx, ey + 2 * J.dy) >= -1) continue;
+            const score = d + 6 * len; // near the town, right at the water's edge
+            if (score < bd) { bd = score; best = { x, y, jetty: len, J }; }
+          }
+        } else {
+          let sea = false;
+          for (let dy = -3; dy < 5 && !sea; dy++) for (let dx = -3; dx < 7 && !sea; dx++) if (at(i + dx, j + dy) < 0) sea = true; // right behind or beside it
+          if (sea && d < bd) { bd = d; best = { x, y, jetty: 0 }; }
+        }
       }
     }
     if (best) break;
@@ -230,20 +274,18 @@ export function shoreSpot(seed, node) {
 
 // Stamps the boathouse (and the shore path in front of it) into its chunk.
 export function boathousePass(chunk, world) {
-  const town = world.node(Math.floor(chunk.x0 / REGION), Math.floor(chunk.y0 / REGION)).town;
-  const b = town?.boathouse;
-  if (!b) return;
-  for (let ly = 0; ly < CHUNK; ly++) {
-    for (let lx = 0; lx < CHUNK; lx++) {
-      const x = chunk.x0 + lx, y = chunk.y0 + ly;
-      if (x < b.x - 1 || x > b.x + 4 || y < b.y || y > b.y + 13) continue;
-      const v = buildingTile(b, x, y);
-      const cur = chunk.tiles[ly * CHUNK + lx];
-      // a path along the front; a boardwalk from the door down to the water
-      // and two tiles out over it
-      chunk.tiles[ly * CHUNK + lx] = v ?? (y === b.y + 3 && x >= b.x - 1 && x <= b.x + 4 ? T.DIRT : x === b.door.x && y >= b.y + 4 && y < b.y + 4 + (b.jetty || 0) ? T.DOCK : cur);
-    }
+  const rx = Math.floor(chunk.x0 / REGION), ry = Math.floor(chunk.y0 / REGION);
+  // a long jetty can reach into the next region
+  for (let i = rx - 1; i <= rx + 1; i++) for (let j = ry - 1; j <= ry + 1; j++) {
+    const b = world.node(i, j).town?.boathouse;
+    if (b && !(b.box.x1 < chunk.x0 || b.box.x0 >= chunk.x0 + CHUNK || b.box.y1 < chunk.y0 || b.box.y0 >= chunk.y0 + CHUNK)) stampBoathouse(chunk, b);
   }
+}
+function stampBoathouse(chunk, b) {
+  const set = (x, y, t) => { const lx = x - chunk.x0, ly = y - chunk.y0; if (lx >= 0 && ly >= 0 && lx < CHUNK && ly < CHUNK) chunk.tiles[ly * CHUNK + lx] = t; };
+  for (let y = b.y; y < b.y + 3; y++) for (let x = b.x; x < b.x + 4; x++) set(x, y, buildingTile(b, x, y));
+  for (let x = b.x - 1; x <= b.x + 4; x++) set(x, b.y + 3, T.DIRT); // a path along the front
+  for (const p of b.pier) set(p.x, p.y, T.DOCK); // the jetty, out over the water
 }
 
 export function townPass(chunk, world) {

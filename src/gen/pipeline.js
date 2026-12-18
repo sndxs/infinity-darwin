@@ -4,8 +4,9 @@
 // places...), write a new pass and add it here.
 import { terrainPass } from './terrain.js';
 import { roadPass } from './roads.js';
+import { railPass } from './rails.js';
 import { townPass, boathousePass } from './towns.js';
 import { itemPass, floraPass } from './items.js';
 import { secretsPass } from './secrets.js';
 
-export const CHUNK_PASSES = [terrainPass, roadPass, townPass, boathousePass, floraPass, itemPass, secretsPass];
+export const CHUNK_PASSES = [terrainPass, roadPass, railPass, townPass, boathousePass, floraPass, itemPass, secretsPass];

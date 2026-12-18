@@ -446,7 +446,8 @@ export class OverworldScene {
 
     this.cam = { x: camX, y: camY };
     const ents = this.npcs.map((n) => ({ m: n, pal: n.pal }));
-    if (this.ride) { for (const e of ents) g.drawImage(characterSprite(e.pal, e.m.dir, 0), Math.round(e.m.px() - camX), Math.round(e.m.py() - camY) - 2); this.drawRide(g, camX, camY); return; }
+    this.drawMooredBoats(g, camX, camY);
+    if (this.ride && this.ride.kind !== 'walk') { for (const e of ents) g.drawImage(characterSprite(e.pal, e.m.dir, 0), Math.round(e.m.px() - camX), Math.round(e.m.py() - camY) - 2); this.drawRide(g, camX, camY); return; }
     ents.push({ m: p, pal: playerPal(this.game.state) });
     const fr = this.game.state.pet;
     // a town spirit floats, over water too; a creature friend waits on land
@@ -512,7 +513,7 @@ export class OverworldScene {
         ui.text(label, x, y, { size: 4.5, align: 'center', color: '#f8f4e8' });
       }
     }
-    if (this.ride) {
+    if (this.ride && this.ride.kind !== 'walk') {
       const t = this.ride.kind === 'train' ? 'ON THE TRAIN - hold B: faster' : 'ON THE FERRY - hold B: faster', w = ui.measure(t, 5) + 6;
       ui.rect(4, 132, w, 9, '#1d2b26');
       ui.text(t, 7, 133, { size: 5, color: '#f8f4e8' });
@@ -549,14 +550,15 @@ export class OverworldScene {
   // ---------------------------------------------------------- rides
   // A train or ferry trip, seen on the map: the vehicle runs along `path`
   // (tile points) and the camera follows it. Hold B to go faster.
-  startRide(kind, path, done) {
+  startRide(kind, path, done, opts = {}) {
     const cum = [0];
     for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y));
     const total = cum[cum.length - 1];
     const top = kind === 'train' ? Math.min(70, Math.max(18, total / 11)) : Math.min(45, Math.max(10, total / 13));
-    this.ride = { kind, path, cum, total, top, s: 0, done, smoke: [] };
+    this.ride = { kind, path, cum, total, top, s: 0, i: 0, done, smoke: [], face: 1, ...opts };
     this.banner = null;
     this.player.swimming = false;
+    if (kind === 'walk') return; // you walk it, one tile at a time
     audio.sfx(kind === 'train' ? 'confirm' : 'item');
     this.placeRide();
   }
@@ -575,6 +577,16 @@ export class OverworldScene {
   }
   stepRide(dt) {
     const R = this.ride;
+    if (R.kind === 'walk') {
+      const p = this.player;
+      if (p.moving) { p.advance(dt); return; }
+      const next = R.path[++R.i];
+      if (!next) { this.ride = null; R.done?.(); return; }
+      const dx = next.x - p.x, dy = next.y - p.y;
+      p.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
+      p.start(dx, dy, STEP_TIME);
+      return;
+    }
     // speed up out of the station, slow down into the next one
     const edge = Math.min(R.s, R.total - R.s);
     const v = Math.max(3, Math.min(R.top, 3 + edge * 2.2)) * (this.game.input.down('b') ? 3 : 1);
@@ -613,27 +625,44 @@ export class OverworldScene {
         g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fill();
       }
     } else {
-      const q = at(R.s), hor = q.dir === 'left' || q.dir === 'right', bob = Math.round(Math.sin(this.time * 5));
-      // the wake
-      g.fillStyle = 'rgba(230,246,255,0.8)';
-      for (let k = 1; k <= 4; k++) { const w2 = at(R.s - 1 - k * 0.45); g.fillRect(w2.sx + 7 - k, w2.sy + 8, 2 + k * 2 - 2, 1); g.fillRect(w2.sx + 7 - k, w2.sy + 11, 2 + k * 2 - 2, 1); }
-      const x = q.sx, y = q.sy + bob;
-      // a little ferry, about two tiles long: hull, a red stripe, a white cabin
-      if (hor) {
-        const f = q.dir === 'right' ? 1 : -1, x0 = x - 8;
-        g.fillStyle = '#7a4a24'; g.fillRect(x0, y + 7, 32, 7);
-        g.fillRect(f > 0 ? x0 + 32 : x0 - 3, y + 8, 3, 5); // the bow
-        g.fillStyle = '#c83a2a'; g.fillRect(x0, y + 11, 32, 1);
-        g.fillStyle = '#f4f0e4'; g.fillRect(x0 + (f > 0 ? 6 : 14), y + 1, 12, 6);
-        g.fillStyle = '#2a4a8a'; for (let i = 0; i < 3; i++) g.fillRect(x0 + (f > 0 ? 8 : 16) + i * 3, y + 3, 2, 2);
-      } else {
-        const y0 = y - 8;
-        g.fillStyle = '#7a4a24'; g.fillRect(x + 2, y0, 12, 30);
-        g.fillStyle = '#c83a2a'; g.fillRect(x + 2, y0 + 15, 12, 1);
-        g.fillStyle = '#f4f0e4'; g.fillRect(x + 4, y0 + (q.dir === 'down' ? 4 : 14), 8, 9);
-      }
-      // you, on deck
-      g.drawImage(characterSprite(playerPal(this.game.state), q.dir, 0), 0, 0, 16, 9, x + (hor ? 4 : 0), y - 3, 16, 9);
+      const q = at(R.s);
+      if (Math.abs(q.dx) > 0.3 * Math.abs(q.dy)) R.face = q.dx >= 0 ? 1 : -1; // it keeps facing the way it last went sideways
+      // the wake: foam trailing behind
+      g.fillStyle = 'rgba(236,248,255,0.85)';
+      for (let k = 1; k <= 5; k++) { const w2 = at(R.s - 0.7 - k * 0.45); g.fillRect(w2.sx + 8 - k - R.face * 6, w2.sy + 12 + (k % 2), 2 + k, 1); }
+      this.drawBoat(g, q.sx, q.sy, R.face, true);
+    }
+  }
+  // the ferry, seen from the side (like everything on the map): a wooden hull
+  // with a red stripe, a white cabin at the stern, a flag, and you at the bow
+  drawBoat(g, sx, sy, f, withPlayer) {
+    const c = sx + 8, y = sy + Math.round(Math.sin(this.time * 4 + sx * 0.1));
+    const r = (dx, yy, w, h, col) => { g.fillStyle = col; g.fillRect(f > 0 ? c + dx : c - dx - w, yy, w, h); };
+    r(-11, y - 4, 1, 11, '#4a3020'); r(-14, y - 4, 3, 2, '#e04030'); // flagpole and flag
+    r(-9, y + 2, 9, 6, '#f4f0e4'); r(-9, y + 1, 9, 1, '#3a3a48'); // the cabin
+    r(-7, y + 3, 2, 2, '#2a4a8a'); r(-4, y + 3, 2, 2, '#2a4a8a');
+    if (withPlayer) {
+      const spr = characterSprite(playerPal(this.game.state), f > 0 ? 'right' : 'left', 0);
+      g.drawImage(spr, 0, 0, 16, 11, Math.round(c - 8 + 5 * f), y - 3, 16, 11);
+    }
+    // the hull: the bow rakes forward, the stern is square
+    r(-12, y + 8, 25, 1, '#b07a44');
+    r(-12, y + 9, 24, 1, '#7a4422'); r(-12, y + 10, 23, 1, '#c83a2a');
+    r(-11, y + 11, 21, 1, '#6a3a1e'); r(-10, y + 12, 18, 1, '#5a2e16');
+    g.fillStyle = 'rgba(236,248,255,0.9)'; // foam at the waterline
+    r(-12, y + 13, 3, 1, 'rgba(236,248,255,0.9)'); r(8, y + 13, 4, 1, 'rgba(236,248,255,0.9)');
+  }
+  // every harbour in view has its ferry moored at the end of the pier
+  // (not the one you are sailing: that one is out at sea with you)
+  drawMooredBoats(g, camX, camY) {
+    const rx = Math.floor((camX / TILE + 5) / REGION), ry = Math.floor((camY / TILE + 4) / REGION);
+    const R = this.ride?.kind === 'boat' ? this.ride : null;
+    for (let i = rx - 1; i <= rx + 1; i++) for (let j = ry - 1; j <= ry + 1; j++) {
+      const b = this.world.node(i, j).town?.boathouse, e = b?.berth;
+      if (!e || (R && (R.from === e || R.to === e))) continue;
+      const sx = e.x * TILE - camX, sy = e.y * TILE - camY;
+      if (sx < -32 || sy < -32 || sx > 200 || sy > 160) continue;
+      this.drawBoat(g, sx, sy, 1, false);
     }
   }
 

@@ -56,6 +56,7 @@ solo del modelo ECD.
 | 37 | Observación del usuario: los humanos antiguos no deben verse como especie | **La antropología sin vista de especie.** Excavar (con permiso) da un HALLAZGO (aguja de hueso, hoja de piedra, collar de conchas…, que se queda con el pueblo), su profundidad y edad, y una muestra de ADN ANTIGUO. En la casa de té, ADN ANTIGUO compara la muestra con ADN que gente viva dio con consentimiento: ¿quiénes son sus descendientes? (más marcadores compartidos = familia más cercana) y ¿a quién se le cuenta primero? Se quitaron las especies humanas antiguas y su encuentro | `guild.js`, `secrets.js`, `community.js`, `species.js`, `behaviours.js`, `disciplines/guilds.js`, `encounter.js`, `farming.js`, `professions.js`, `guilds.html` |
 | 38 | Observación del usuario: ¿de dónde sale el ADN de personas vivas? Debe enseñar la ética correcta | **Estudio de ADN con consentimiento.** Leer la muestra antigua (edad, que es humana) no necesita ADN de nadie. Saber quiénes son sus descendientes exige un ESTUDIO DE ADN que el pueblo acuerda: solo si ya te conoce (historias escuchadas con permiso) y con 5 decisiones de ética de investigación (propósito único, decir no sin presión, muestras codificadas sin nombres, retirarse cuando quieras, el pueblo decide sobre sus datos). Luego la comparación usa a los voluntarios del pueblo y dos paneles de referencia que consintieron | `guild.js`, `guilds.html` |
 | 39 | Pedido del usuario: ver el tren y los barcos avanzar por el mapa | **Vías, puertos y viajes visibles.** Todos los caminos fuera de los pueblos llevan una vía de tren (dibujada encima, con rectas, curvas y cruces). El tren sale de la estación, recorre la calle principal y sigue las vías de nodo en nodo por la ruta más corta en tierra, con locomotora, dos carros y humo; la cámara lo sigue (B: más rápido). Cada pueblo a menos de 40 casillas de la costa tiene un PUERTO en la orilla con FERRY a los puertos cercanos de la costa y de otros continentes; el barco navega por una ruta de mar (búsqueda en el océano). El tren ya no dice que hay que cruzar el mar nadando | `render.js`, `scenes/train.js`, `scenes/overworld.js`, `gen/towns.js`, `gen/interiors.js`, `scenes/interior.js`, `gen/surprises.js`, `tools/autopilot.js` |
+| 40 | Comentario del usuario sobre el ciclo 39: las vías deben ir aparte de los caminos, la estación debe mostrar cómo uno sube, los puertos deben estar en el mar y los barcos no deben entrar a tierra | **Ferrocarril propio, andén y muelles.** Las vías son líneas aparte (`gen/rails.js`): unen cruces junto a cada pueblo y no tocan pueblos, puertos ni mar; donde cruzan un camino hay paso a nivel y sobre ríos un puente. Cada estación tiene un ramal que sale por su pared lateral. Por dentro, la estación es un andén: el tren llega, caminas a la puerta, subes y parte; al llegar bajas en el andén del otro pueblo. Los puertos tienen un muelle que sale hacia el mar (en cualquier dirección) y un ferry amarrado al final; caminas por el muelle, subes y el barco (visto de lado, con cabina y bandera) navega solo por agua abierta, lejos de la costa | `gen/rails.js` (nuevo), `gen/pipeline.js`, `tiles.js`, `render.js`, `gen/towns.js`, `gen/interiors.js`, `scenes/interior.js`, `scenes/overworld.js`, `scenes/train.js`, `tools/autopilot.js` |
 
 ---
 
@@ -1507,4 +1508,69 @@ rápido por el mapa. Para eso hacían falta líneas de tren y rutas de barco rea
   llegó a cada puerto.
 - No hubo errores nuevos en la consola.
 - El piloto automático (`tools/autopilot.js`) ahora espera a que termine el viaje.
+
+## Ciclo 40: ferrocarril propio, andén y muelles
+
+Esto responde al comentario del usuario sobre el ciclo 39. Pidió tres cosas: que las vías vayan
+aparte de los caminos por donde uno camina; ver cómo uno sube al tren o al barco (al aire libre, o
+con la estación por dentro como un andén); y que los puertos se vean como puertos, en el borde del
+mar, porque los barcos parecían aviones que entraban a tierra.
+
+**Vías aparte** (`gen/rails.js`, una pasada nueva entre los caminos y los pueblos).
+- Cada nodo tiene un cruce de vías: en un pueblo, 4 casillas más allá de la esquina sureste de su
+  anillo de árboles; en los demás nodos, unas casillas al lado del cruce de caminos.
+- Cada cruce se une con el del este y el del sur con una línea en L. La forma está elegida para que
+  nunca atraviese los dos pueblos que une.
+- Una línea que tocaría el mar, cualquier pueblo o un puerto no se construye.
+- Donde la vía cruza un camino hay un paso a nivel (CROSSING); sobre un río, un puente de vía
+  (RAILBRIDGE). Los durmientes y los rieles se dibujan según las casillas vecinas.
+- Cada pueblo tiene un ramal que sale de la pared lateral de la estación, cruza el anillo de árboles
+  y llega a su cruce.
+- En la semilla 286 se construyen 83 de los 162 tramos alrededor del origen. Las 5 rutas desde el
+  pueblo inicial existen.
+
+**La estación es un andén** (`interiors.js` e `interior.js`).
+- Por dentro: la vía junto a la pared del fondo, una línea amarilla en el borde del andén, y la
+  boletería a la derecha.
+- Al comprar el boleto se ve en el andén: entra el tren (locomotora y dos carros vistos de lado), el
+  jugador camina hasta la puerta del carro, sube y el tren parte.
+- Luego el viaje se ve en el mapa, por las vías. Al llegar, el tren está en el andén del otro pueblo,
+  el jugador baja y el tren se va.
+- Son escenas cortas con guion (`runScript`, `walkTo`, `trainTo`); durante ellas no hay control del
+  jugador.
+
+**Puertos en el borde del mar** (`towns.js`).
+- El muelle ahora sale hacia donde esté el mar: hacia abajo desde la puerta, a la izquierda o a la
+  derecha por el camino de enfrente, o hacia arriba por el costado del edificio.
+- Cruza la orilla, avanza 2 casillas sobre el agua y se ensancha al final. Se prefieren los lugares
+  con muelle corto, justo en la orilla.
+- Solo es puerto si hay mar abierto más allá del final del muelle. Ahí está el amarre, donde se ve un
+  ferry amarrado.
+- Se corrigió un error de `shoreSpot`: fuera de su región consideraba todo como mar, y por eso había
+  muelles que no llegaban al agua.
+- Los muelles que cruzan a la región vecina ahora se dibujan completos.
+- En la semilla 286 hay 15 puertos con ferry en las 17×17 regiones alrededor del origen.
+
+**El ferry no entra a tierra** (`seaRoute` en `train.js`).
+- La ruta va de amarre a amarre.
+- Solo usa agua a más de 1,5 casillas de la costa. La única excepción son las 6 casillas alrededor de
+  cada muelle.
+- Cada tramo recto se revisa casilla por casilla, también al estirar la ruta.
+- El menú del ferry solo ofrece destinos a los que de verdad se puede navegar.
+
+**Cómo se ve el viaje en barco.**
+- Al comprar el pasaje, el jugador sale de la oficina y camina por el muelle hasta el ferry; luego el
+  barco zarpa.
+- El barco se ve de lado: casco de madera con franja roja, cabina blanca, bandera, el jugador en la
+  proa y espuma detrás.
+- Al llegar, el ferry queda amarrado y el jugador aparece en el muelle mirando hacia la orilla.
+
+**Pruebas en el navegador** (semilla 286):
+- Las vías se ven aparte de los caminos, con un puente sobre un lago.
+- Tren de Kestrelgate a Pinehaven: llegada al andén, subida, viaje por las vías (168 casillas) y
+  bajada en el andén de Pinehaven, con el mensaje de llegada.
+- Ferry de Goldstead a Juniperwick, en otro continente: caminata por el muelle, navegación por mar
+  abierto y amarre en el muelle de destino.
+- No hubo errores nuevos en la consola.
+- El piloto automático ahora espera hasta bajar en el andén y luego sale de la estación.
 

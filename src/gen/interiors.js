@@ -132,12 +132,15 @@ export function buildInterior(seed, town, b) {
     const v = freeTile(room, r, [1, 8], [4, 6]);
     if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(SAILOR_LINES) });
   } else if (b.train) {
-    set(2, 0, T.RAILMAP); set(7, 0, T.RAILMAP); set(4, 0, T.IWINDOW);
-    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
-    for (const x of [1, 2, 7, 8]) set(x, 5, T.BENCH);
-    set(0, 1, T.PLANT); set(9, 1, T.PLANT);
-    room.npcs.push({ x: 4, y: 2, pal: TICKET_PAL, role: 'ticket', fixed: true, dir: 'down' });
-    const v = freeTile(room, r, [1, 8], [4, 6]);
+    // the PLATFORM: the track runs along the back wall (trains come in from
+    // the side, through the station's wall), the ticket booth is on the right
+    set(2, 0, T.RAILMAP); set(5, 0, T.IWINDOW); set(7, 0, T.RAILMAP);
+    for (let x = 0; x < W; x++) { set(x, 1, T.TRACK); set(x, 2, T.PLATFORM); }
+    for (const x of [7, 8, 9]) set(x, 4, T.COUNTER);
+    set(1, 4, T.BENCH); set(2, 4, T.BENCH); set(0, 6, T.PLANT); set(9, 6, T.PLANT);
+    room.npcs.push({ x: 8, y: 3, pal: TICKET_PAL, role: 'ticket', fixed: true, dir: 'down' });
+    room.platform = { x: 4, y: 2 };
+    const v = freeTile(room, r, [1, 6], [3, 6]);
     if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(TRAVELLER_LINES) });
   } else if (lab) {
     set(1, 0, T.BOARD); set(5, 0, T.BOARD); set(8, 0, T.IWINDOW);
@@ -179,6 +182,7 @@ export function buildInterior(seed, town, b) {
     if (tile === T.GOODS) return 'Shelves of jars, swab kits, bait tins and lenses. Prices are on little tags.';
     if (tile === T.BENCH) return 'A wooden bench, worn smooth by many travellers.';
     if (tile === T.WORKBENCH) return 'A workbench: pliers, a soldering iron, jars of feathers and crystal shards. A sketch reads "FINS v2".';
+    if (tile === T.TRACK) return 'The track. Stand back from the yellow line: trains come through here fast.';
     if (tile === T.RAILMAP) return room.harbour ? 'A sea chart. Dotted lines cross the blue: the ferry routes to every harbour in reach, even across to other continents.' : 'A railway map. The lines run off the edges of the paper.';
     const table = lab ? LAB_THINGS : HOUSE_THINGS;
     if (tile === T.SHELF) return BOOKS[hash32(seed, b.door.x, x, y) % BOOKS.length];

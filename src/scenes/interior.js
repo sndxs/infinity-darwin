@@ -24,7 +24,7 @@ import { openShelf, openTeacher, restInArmchair, readChalkboard, openLibrarian }
 const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
 
 export class InteriorScene {
-  constructor(game, outside, town, building, playerPal) {
+  constructor(game, outside, town, building, playerPal, opts = {}) {
     this.game = game;
     this.opaque = true;
     this.outside = outside;
@@ -34,6 +34,7 @@ export class InteriorScene {
     this.room = buildInterior(game.world.seed, town, building);
     this.music = `${building.lab ? 'lab' : 'home'}|${town.name}`;
     this.player = new Mover(this.room.mat.x, this.room.mat.y - 1, 'up');
+    if (opts.arriving && this.room.platform) this.arriveByTrain(opts.arriving);
     this.npcs = this.room.npcs.map((d) => Object.assign(new Mover(d.x, d.y, d.dir || 'down'), d, { homeX: d.x, homeY: d.y, wait: 1 + Math.random() * 2 }));
     this.time = 0;
     this.turnHold = 0;
@@ -53,6 +54,7 @@ export class InteriorScene {
     this.time += dt;
     if (this.banner && (this.banner.t -= dt) <= 0) this.banner = null;
     for (const n of this.npcs) this.updateNPC(n, dt);
+    if (this.script) { this.runScript(dt); return; }
     const p = this.player, inp = this.game.input;
     if (p.moving) {
       if (!p.advance(dt)) return;
@@ -89,6 +91,112 @@ export class InteriorScene {
     // nobody loiters in front of a counter: that is where you talk to the clerk
     if ((this.room.tile(tx, ty - 1) === T.COUNTER || this.room.tile(tx, ty - 1) === T.DESK) && this.room.npcs.some((m) => m.fixed && m.x === tx && m.y === ty - 2)) return;
     if (!this.blocked(tx, ty, n)) n.start(dx, dy, STEP_TIME * 1.5);
+  }
+
+  // ---------------------------------------------------------- the platform
+  // A short scripted scene: a list of steps, each a function of dt that
+  // returns true when it is done. No input while it runs.
+  runScript(dt) {
+    const p = this.player;
+    if (p.moving) p.advance(dt);
+    while (this.script.length && this.script[0](dt)) { this.script.shift(); dt = 0; }
+    if (!this.script.length) this.script = null;
+  }
+  trainTo(target, secs, easeIn) {
+    let t = 0, from = null;
+    return (dt) => {
+      from ??= this.train.x;
+      t = Math.min(1, t + dt / secs);
+      const e = easeIn ? t * t : 1 - (1 - t) * (1 - t);
+      this.train.x = from + (target - from) * e;
+      return t >= 1;
+    };
+  }
+  waitFor(secs) { let t = 0; return (dt) => (t += dt) >= secs; }
+  walkTo(tx, ty) {
+    let path = null;
+    return () => {
+      const p = this.player;
+      if (p.moving) return false;
+      if (!path) {
+        // breadth-first over the room, around the furniture and the people
+        const key = (x, y) => y * 64 + x, prev = new Map([[key(p.x, p.y), null]]), q = [[p.x, p.y]];
+        while (q.length) {
+          const [x, y] = q.shift();
+          if (x === tx && y === ty) break;
+          for (const [dx, dy] of [[0, -1], [1, 0], [-1, 0], [0, 1]]) {
+            const nx = x + dx, ny = y + dy;
+            if (prev.has(key(nx, ny)) || (this.blocked(nx, ny, p) && !(nx === tx && ny === ty)) || this.room.tile(nx, ny) === T.MAT) continue;
+            prev.set(key(nx, ny), [x, y]); q.push([nx, ny]);
+          }
+        }
+        path = [];
+        for (let k = [tx, ty]; k && prev.has(key(k[0], k[1])); k = prev.get(key(k[0], k[1]))) path.unshift(k);
+        path.shift();
+        if (!prev.has(key(tx, ty))) { p.place(tx, ty); path = []; }
+      }
+      const next = path.shift();
+      if (!next) return true;
+      const dx = next[0] - p.x, dy = next[1] - p.y;
+      p.dir = dx > 0 ? 'right' : dx < 0 ? 'left' : dy > 0 ? 'down' : 'up';
+      p.start(dx, dy, STEP_TIME);
+      return false;
+    };
+  }
+  // after you buy a ticket: the train pulls in, you board, it pulls out
+  boardTrain(then) {
+    const pf = this.room.platform;
+    this.train = { x: -this.room.W * TILE - 40 };
+    audio.sfx('item');
+    this.script = [
+      this.trainTo(0, 1.6, false),
+      this.walkTo(pf.x, pf.y),
+      (() => { let t = 0; return (dt) => { this.player.dir = 'up'; return (t += dt) >= 0.3; }; })(),
+      () => { this.hidePlayer = true; audio.sfx('confirm'); return true; },
+      this.waitFor(0.5),
+      this.trainTo(this.room.W * TILE + 40, 1.4, true),
+      () => { this.script = []; then(); return true; },
+    ];
+  }
+  // off the train at the other end
+  arriveByTrain(then) {
+    const pf = this.room.platform;
+    this.train = { x: 0 };
+    this.player.place(pf.x, pf.y);
+    this.player.dir = 'down';
+    this.hidePlayer = true;
+    this.script = [
+      this.waitFor(0.6),
+      () => { this.hidePlayer = false; return true; },
+      this.walkTo(pf.x, pf.y + 1),
+      this.waitFor(0.2),
+      this.trainTo(this.room.W * TILE + 40, 1.4, true),
+      () => { this.train = null; then?.(); return true; },
+    ];
+  }
+  // the train along the track: an engine and two carriages, seen from the side
+  drawTrain(g, ox, oy) {
+    const tx = ox + Math.round(this.train.x), y = oy + TILE - 6;
+    g.save();
+    g.beginPath(); g.rect(ox, 0, this.room.W * TILE, 144); g.clip();
+    const car = (x, w, engine) => {
+      g.fillStyle = '#1d1d22'; g.fillRect(x + 2, y + 18, w - 4, 3); // the wheels
+      g.fillStyle = engine ? '#3a3a48' : '#2f7a5e'; g.fillRect(x, y + 3, w, 15);
+      g.fillStyle = engine ? '#24242e' : '#245e48'; g.fillRect(x, y + 1, w, 3); // the roof
+      if (engine) {
+        g.fillStyle = '#c83a2a'; g.fillRect(x + w - 5, y + 5, 5, 13);
+        g.fillStyle = '#20202a'; g.fillRect(x + 8, y - 4, 5, 6); // the chimney
+        g.fillStyle = '#f0e6b0'; g.fillRect(x + w - 4, y + 7, 3, 3); // the lamp
+      } else {
+        g.fillStyle = '#f0e6b0';
+        for (let i = 4; i < w - 6; i += 8) g.fillRect(x + i, y + 6, 5, 5);
+        g.fillStyle = '#1d4a3a'; g.fillRect(x + Math.floor(w / 2) - 3, y + 5, 6, 13); // the door
+      }
+    };
+    // carriage doors line up with the boarding spot on the platform
+    const pf = this.room.platform.x * TILE;
+    car(tx + pf - 52, 40, false); car(tx + pf - 6, 28, false); car(tx + pf + 26, 30, true);
+    g.restore();
   }
 
   exit() {
@@ -196,8 +304,9 @@ export class InteriorScene {
       put(t, x, y);
     }
     const ents = this.npcs.map((n) => ({ m: n, pal: n.pal }));
-    ents.push({ m: this.player, pal: this.pal });
+    if (!this.hidePlayer) ents.push({ m: this.player, pal: this.pal });
     ents.sort((a, b) => a.m.py() - b.m.py());
+    if (this.train) this.drawTrain(g, ox, oy);
     for (const e of ents) g.drawImage(characterSprite(e.pal, e.m.dir, e.m.frame()), Math.round(ox + e.m.px()), Math.round(oy + e.m.py()) - 2);
   }
 
