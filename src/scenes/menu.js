@@ -462,6 +462,14 @@ export function publishNotes(game, town, opts = {}) {
           `HOW IT WENT: ${had.conf} confirmation${had.conf === 1 ? '' : 's'} (${had.risky} risky) on ${had.inds} individual${had.inds === 1 ? '' : 's'} supported it, ${sawIt ? 'and your notes even had a case like this one: you set it aside as a variant, but it was the rule.' : 'but none of them tried a case like this one. Your evidence only tested cases where the idea happened to work.'}`,
           ...calibration(st, rec, false),
           'NEXT STEP: the counterexample is now in your notes. Find an idea that fits ALL your notes, and test it where it differs from your old idea before you claim again.');
+        // the first rejection is framed as normal and temporary, the core of
+        // attributional retraining (Wilson & Linville 1982; Perry et al. 1993;
+        // Hamm et al. 2014): early setbacks are common, they come from the
+        // strategy, not from who you are, and they pass with a better plan.
+        // It is also true of real science: the 14 most cited papers in a
+        // study of three top medical journals had all been REJECTED there
+        // first (Siler, Lee & Bero 2015, PNAS).
+        if (once(st, 'review:firstReject')) lines.push('Your first rejection! Every researcher gets them: in one study, the 14 most cited papers sent to three top medical journals had all been rejected there first. A rejection is not a verdict on YOU: it tells you which idea to drop and what to test next.');
       }
     }
   }

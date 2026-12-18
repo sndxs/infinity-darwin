@@ -78,6 +78,7 @@ solo del modelo ECD.
 | 59 | ICO 2020, *Age Appropriate Design Code*, estándar 13 (nada de empujones para alargar el uso; dar pausa y guardado); Przybylski & Weinstein 2017 (hipótesis «Ricitos de Oro»: el juego moderado no daña); regla 20-20-20 (American Optometric Association) | **Recordatorio de descanso.** Tras 45 minutos de juego en una misma sesión, en un paso por el mapa (nunca en medio de un experimento), el juego se guarda, lo dice y sugiere descansar. Sin rachas ni premios por quedarse ni castigos por irse. Se apaga en OPTIONS. | `breaks.js`, `main.js`, `overworld.js`, `menu.js`, `prefs.js` |
 | 60 | WCAG 2.x, criterios 2.3.1 (destellos) y 2.3.3 (animación); Game Accessibility Guidelines (Ellis et al.); `prefers-reduced-motion` (W3C Media Queries 5) | **CALM VISUALS.** Una opción que quita el destello blanco de los relámpagos (el cielo solo se oscurece un poco) y los parpadeos de la visión de código. Viene activada si el sistema del jugador ya pide menos movimiento. | `prefs.js`, `stage.js`, `code.js`, `menu.js` |
 | 61 | Rello, Pielot & Marcos 2016, «Make it big!» (CHI: el tamaño de letra mejora la lectura con dislexia); Rello & Baeza-Yates 2013 (fuentes para dislexia); Game Accessibility Guidelines (tamaño de texto) | **LARGE TEXT.** Una opción que dibuja los diálogos con letra de 10 px y dos líneas por página. La paginación mejoró para todos: una oración larga ya no deja la anterior sola en una página. | `dialog.js`, `prefs.js`, `menu.js` |
+| 62 | Wilson & Linville 1982; Perry et al. 1993; Hamm et al. 2014 (reentrenamiento atribucional); Siler, Lee & Bero 2015, *PNAS* (los 14 papers más citados habían sido rechazados) | **El primer rechazo es normal.** La primera vez que la revisión por pares rechaza una regla, el juego agrega: todos los investigadores reciben rechazos; los 14 papers más citados de un estudio de tres revistas médicas habían sido rechazados primero; un rechazo no dice nada de TI, dice qué idea descartar y qué probar. | `menu.js` |
 
 ---
 
@@ -2117,6 +2118,15 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Prueba: no se pierde texto y ninguna página pasa del máximo de filas.
 - Con CALM VISUALS activado, la flecha de «sigue» ya no parpadea.
 - **Verificación:** captura con letra grande; pruebas de paginación en ambos tamaños.
+
+## Ciclo 62: el primer rechazo (2026-12-18)
+
+- **Fuentes:**
+  - Wilson & Linville 1982, *JPSP*: a estudiantes de primer año se les dijo que las dificultades del comienzo son comunes y pasajeras, y mejoraron sus notas y se retiraron menos;
+  - Perry et al. 1993 y Hamm et al. 2014: el «reentrenamiento atribucional» funciona sobre todo con quienes atribuyen el fracaso a algo fijo de sí mismos;
+  - el dato real: en Siler, Lee & Bero 2015 (*PNAS*), con 1.008 manuscritos enviados a *Annals of Internal Medicine*, *BMJ* y *The Lancet*, los 14 artículos más citados habían sido rechazados por esas revistas (12 sin ir siquiera a revisión).
+- **Cambio:** la retroalimentación del rechazo ya era sobre el proceso (dónde ibas, cómo fue, qué sigue). Ahora el PRIMER rechazo agrega una línea, una sola vez: es normal, les pasa a todos, incluso a los mejores trabajos, y no es un veredicto sobre la persona sino información sobre qué idea dejar y qué probar.
+- **Verificación:** se forzó una afirmación incorrecta y se llevó a revisión. Aparece «REJECTED… HOW IT WENT…» seguido de la línea nueva.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
