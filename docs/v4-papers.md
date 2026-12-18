@@ -1574,3 +1574,52 @@ mar, porque los barcos parecían aviones que entraban a tierra.
 - No hubo errores nuevos en la consola.
 - El piloto automático ahora espera hasta bajar en el andén y luego sale de la estación.
 
+
+## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
+
+Decisiones del usuario, una por una, sobre las dos listas de inconsistencias.
+
+**Mundo**
+- Por arreglar:
+  - **1. Bioma del pueblo:** el suelo, los árboles y la decoración siguen el bioma (nieve y pinos en
+    la tundra, arena y cactus en el desierto, etc.).
+  - **2. Nombres:** se arman con partes que calzan con el lugar (costa, tundra, desierto, volcán...).
+  - **3. Lemas:** describen algo real del pueblo (bioma, puerto, gremio, especie común, capital).
+  - **6. Complejidad de las especies:** la decide el modelo de flow (`ecd/flow.js`), no la distancia
+    al origen. Cuando las reglas fáciles ya no desafían al jugador, aparecen especies con reglas más
+    difíciles en cualquier parte; si le cuesta, aparecen más fáciles. Se quita la idea de «más
+    evolucionadas».
+  - **8. Gremios:** cada gremio se instala donde tiene sentido según el paisaje; si no hay lugar
+    adecuado, el pueblo tiene otro gremio.
+  - **10. Tiempo:** ciclo de día y noche, y estaciones del año que cambian la vegetación y las
+    migraciones.
+- Se dejan así: 5 (todos los pueblos con todas las instituciones), 7 (granjas solo en el menú) y 9
+  (edificios más grandes por dentro).
+- La 4 (solo nadando se cruza el mar) quedó resuelta con los ferries (ciclos 39 y 40).
+
+**Historias**
+- Por arreglar:
+  - **H1. Parientes, no ancestros:** hablar de parientes y de linajes que se separaron hace más o
+    menos tiempo. La feria de ciencias premia el mejor árbol de parentesco respaldado con ADN.
+  - **H3. Nombres locales:** la gente usa nombres locales y tiene su propio saber. El nombre
+    científico aparece cuando el jugador describe la especie.
+  - **H4. Financiamiento:** se sigue pagando por publicar, pero «Royal Society» se cambia por algo
+    menos británico. Además, cada continente tiene un edificio que representa a la entidad que
+    financia la investigación.
+  - **H6. Ética sin pago:** se quitan el dinero y los puntos de las decisiones éticas. Tienen
+    consecuencias de historia y de confianza. El modelo ECD sigue registrando la evidencia, sin
+    mostrarla como premio.
+  - **H7. Té y veneno:** el té ya no cura el veneno (eso se trata en el hospital); el té de calma
+    queda igual.
+  - **H8. Monedas antiguas:** el jugador elige entre quedárselas o tratarlas como objeto de estudio
+    (registrar el lugar y llevarlas al museo). La elección es una señal de ética de investigación
+    para el modelo ECD, sin pago ni puntos a la vista.
+  - **H9. Plazos:** se reescriben los textos con plazos largos («un mes», «todo el verano») para que
+    no los mencionen.
+  - **H10. Pronombres:** cada personaje recibe su pronombre junto con su nombre (she, he o they).
+  - **Menor, retracción:** el rival publica una retracción en vez de «romper su artículo».
+  - **Menor, persona perdida:** el pueblo la busca y el reencuentro es creíble.
+  - **Menor, especies criadas:** las especies salvajes viven en zonas protegidas o parques
+    nacionales. Donde se cría una especie salvaje hay un guardabosques, y la crianza sigue las reglas
+    de esa zona.
+- Se dejan así: H2 (Darwin conoce el ADN) y H5 (revisión por pares instantánea).
