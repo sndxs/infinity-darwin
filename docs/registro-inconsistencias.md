@@ -91,3 +91,30 @@ juego concuerda.
 
 Verificado (semilla 286): el continente de casa se llama Vesavia; genomas doble hélice de 4
 letras; Charles ausente al llegar a otro continente y aparece 250 pasos después con el cartel.
+
+## Ciclo 50: ciencia, tecnología, instituciones y presentación
+
+| # | Decisión | Dónde |
+|---|----------|-------|
+| 43 | Ningún objeto descarta ideas «por magia». La lupa (y Predator Eye, Fibonacci Engine, Tally Feather) hace una **observación real** de un caso en que una idea equivocada falla; esa nota entra a tus apuntes y es ella la que descarta la idea (si el individuo es una variante y no la contradice, no se descarta nada). Colony Brain y Golden Gauge ya no «hacen los experimentos»: te ayudan a trabajar sin gastar paciencia. | `encounter.js` (`caseAgainst`), `menu.js`, `techdata.js` |
+| 44 | Sin tecnología mágica ni seudomédica: «te vuelves pez» → Rebreather (equipo con forma de branquias); «tu sangre aprende el veneno» → Antivenom Kit; «la piel aprende» → antihistamínico que calma la reacción; los objetos que evitan la fiebre ahora son **barreras e higiene** contra gérmenes (máscara, malla, moho antiséptico), no «reflejar calor». | `techdata.js` |
+| 45 | Los aparatos que «venden solos» ahora son **diseños tuyos** que el laboratorio de biotecnología (o apicultores, un taller de tintes) fabrica y vende: tú recibes una **regalía**. El cartel dice «+15 cr royalty». | `techdata.js`, `gadgets.js` |
+| 46 | La disciplina de una especie es **la ciencia con que se estudia** (el tipo de acertijo), no lo que la criatura «es». Los tés dicen «hecho con hojas de una planta que estudiaste (sus acertijos eran de MATEMÁTICA)». Las etiquetas de la interfaz (MATH, BIOLOGY...) se mantienen como tipo de acertijo. | `techdata.js` |
+| 47 | Los gremios publican abierto; lo que no regalan es el **método**, que se aprende practicando con ellos. Los revisores de la estación no revisan temas de un gremio porque no son expertos y no podrían hacerlo con justicia (revisión por especialistas, como en la ciencia real); una vez publicado, cualquiera lo lee. | `guild.js`, `menu.js` |
+| 49 | Sin «National Science Fund» (no hay naciones): el fondo público de las becas es **el Fondo de Ciencia de este continente**, el mismo que paga los vínculos. La «Frontier Society» pasa a «Explorers' Society» (sin «frontera»). La Helix Trust queda (fundación privada). La videollamada desde la computadora de la biblioteca se mantiene: el mundo tiene computadoras. | `grants.js`, `officer.js` |
+| 50 | Si falla la conexión, el jugador solo oye cosas del mundo («nadie contesta: la oficina está cerrada hoy», «la línea está muerta»); la causa técnica (credenciales, servidor) va a la consola. | `grants.js` |
+| 51 | Los botones se llaman A y B (estilo Game Boy) en todo el juego; la intro ahora dice que **A es Z (o ESPACIO) y B es X (o ESC)**. | `flow.js` |
+| 52 | Los consejos de Darwin, los vecinos y la intro nombran los 8 hábitats reales (pasto alto, helechos, juncos, selva, matorral, nieve, agua abierta y kelp). La intro dice que el mar está «a poco más de cien pasos al oeste» (medido: 103 a 121 en cinco semillas). | `darwin.js`, `dialogue.js`, `flow.js` |
+
+Además: el creador menciona que los animales de granja y las abejas son las especies
+conocidas de siempre (completa el punto 33).
+
+Verificado (semillas 286 y 311): la lupa agrega una observación y descarta la idea que esa
+observación contradice; una partida automática de 150 s (8 encuentros, una estación de
+campo) sin fricción ni errores de consola. Partidas de prueba borradas.
+
+## Resumen
+
+Las 52 inconsistencias de la segunda lista quedaron resueltas en los ciclos 46 a 50. Dos se
+resolvieron solo con texto porque la mecánica ya era coherente (27: el señuelo; 31: quién
+paga el vínculo). Ninguna se dejó sin decisión.

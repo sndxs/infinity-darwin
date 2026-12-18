@@ -151,7 +151,7 @@ export function patienceBonus(f, sp, habitat) {
 // Called every step: income and item generators.
 export function stepTech(st) {
   const f = fx(st), steps = st.steps || 0, out = [];
-  for (const inc of f.income) if (steps % inc.every === 0) { st.money = (st.money ?? 0) + inc.cr; out.push(`+${inc.cr} cr`); }
+  for (const inc of f.income) if (steps % inc.every === 0) { st.money = (st.money ?? 0) + inc.cr; out.push(`+${inc.cr} cr royalty`); }
   for (const g of f.gen) if (steps % g.every === 0) { st.bag[g.item] = (st.bag[g.item] || 0) + 1; out.push(`+1 ${g.item}`); }
   return out;
 }

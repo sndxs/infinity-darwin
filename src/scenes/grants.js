@@ -19,7 +19,7 @@ export const COOLDOWN = 200; // steps before you can apply to the same funder ag
 
 export const FUNDERS = [
   {
-    id: 'gov', name: 'NATIONAL SCIENCE FUND', kind: 'Government agency', officer: 'Officer Valcarcel',
+    id: 'gov', name: 'SCIENCE FUND GRANTS', kind: 'This continent\'s public science fund', officer: 'Officer Valcarcel',
     likes: 'A clear question, a solid method and a big enough sample.',
     pays: 'Pays money for supplies.',
   },
@@ -29,7 +29,7 @@ export const FUNDERS = [
     pays: 'Sends DNA swabs and bait directly.',
   },
   {
-    id: 'frontier', name: 'FRONTIER SOCIETY', kind: 'Private explorers club', officer: 'Captain Okoro',
+    id: 'frontier', name: 'EXPLORERS\' SOCIETY', kind: 'Private explorers club', officer: 'Captain Okoro',
     likes: 'Expeditions: distant places, new species, later splits of the tree of life.',
     pays: 'Gives money and free train passes.',
   },
@@ -119,10 +119,16 @@ export function openFunding(game, onDone) {
   }));
 }
 
+// cycle 50: the player only hears what happens in the world; the technical
+// cause goes to the console for whoever runs the game
 const OFFLINE = {
-  'no-auth': 'The funding office has no connection (no Claude API credentials). Start the server with ANTHROPIC_API_KEY set (see README).',
+  'no-auth': 'Nobody answers the call: the funding office is closed today. Try again another day.',
   'rate-limit': 'The funding office is very busy right now. Please try again in a minute.',
-  network: 'The funding office cannot be reached. Is the game server running?',
+  network: 'The line is dead: the call does not go through. Try again later.',
+};
+const TECH = {
+  'no-auth': 'Grants: no Claude API credentials. Start the server with ANTHROPIC_API_KEY set (see README).',
+  network: 'Grants: the game server cannot be reached. Is it running?',
 };
 
 // A chat with the funding officer. The log is drawn on the canvas; you type in
@@ -219,7 +225,8 @@ export class GrantChatScene {
     } catch (err) {
       // drop the unanswered message so the conversation stays valid
       this.api.pop();
-      this.log.push({ who: 'note', text: OFFLINE[err.message] || `The office had a problem (${err.message}). Try again.` });
+      if (TECH[err.message] || !OFFLINE[err.message]) console.warn(TECH[err.message] || `Grants error: ${err.message}`);
+      this.log.push({ who: 'note', text: OFFLINE[err.message] || 'The call drops halfway. Try again.' });
       this.ta && (this.ta.value = text);
       audio.sfx('no');
     }

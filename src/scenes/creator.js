@@ -17,7 +17,7 @@ export const CREATOR = 'Sergio Araneda';
 // glimpse the code underneath.
 export const WORLD_TRUTH = [
   'This world is a MODEL: a world I built so you can do real science in it. It runs on a computer, so the computer science guild sometimes glimpses the code underneath.',
-  'Its creatures are invented, but they follow real rules that you can discover, and real biology: DNA, cells, relatives that split apart over time.',
+  'Its wild creatures are invented, but they follow real rules that you can discover, and real biology: DNA, cells, relatives that split apart over time. The farm animals and bees in town are the old, well-known kinds, as on Earth.',
   'Its people have lived here for thousands of years. They have their own names for the creatures and their own knowledge, long before any field station.',
   'The history in its libraries happened on EARTH, the real world: Eratosthenes, Semmelweis, John Snow, Rosalind Franklin. People here study it, as you do.',
   'And Charles? He is a portrait of the real Charles Darwin (1809-1882), written from his own letters and books, so that he could walk beside you. This tower carries his name in his honour.',

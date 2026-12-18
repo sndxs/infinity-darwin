@@ -29,7 +29,7 @@ function tip(st) {
     [Object.keys(st.ecd?.flags || {}).some((k) => k.startsWith('variants:') && k !== 'variants:first') && !(st.evo?.variants), 'Tip: in some species a few individuals carry a VARIANT and break their species\' rule. SAMPLE them: DNA tells variants from typical ones.'],
     [!(st.farms || []).length, 'Tip: publish EVERY behaviour of a species and you know enough to keep it. Tame ones can be FARMED; wild ones protected in a RESERVE. Both send you what the animals shed, by post.'],
     [!st.lure, 'Tip: once you know what a species eats, a BIOTECH LAB can mix a scent lure that draws it closer, in its own habitat.'],
-    [true, 'Tip: each species lives in its own habitat: tall grass, forest ferns, desert scrub or open water. Swim to find the water ones.'],
+    [true, 'Tip: each species lives in its own habitat: tall grass, forest ferns, swamp reeds, jungle, desert scrub, snowy brush, open water or the kelp under the sea. Swim to find the water ones, and snorkel for the kelp.'],
   ];
   return list.find(([ok]) => ok)[1];
 }
@@ -130,7 +130,7 @@ export function talkToDarwin(ow) {
       'Let me tell you how I work. When I was young I sailed around the world for five years. My most important tool was not a microscope: it was my notebook.',
       'Watch a creature patiently. Write down what it does. Then make a guess, a HYPOTHESIS, about the rule behind it, and test it where it could fail.',
       'One observation proves nothing. Look at several individuals: if one disagrees with your idea, your idea is wrong, however much you like it.',
-      'Creatures live in their own habitats: tall grass, forest ferns, reeds, jungle, desert scrub, snowy bushes, dry grass, open water, even the kelp under the sea. Try swimming!',
+      'Creatures live in their own habitats: tall grass, forest ferns, swamp reeds, jungle, desert scrub, snowy brush, open water, even the kelp under the sea. Try swimming!',
       'Bring your best-tested ideas and DNA samples to a FIELD STATION. Other scientists will review them before anything is published.',
       'And keep whatever creatures leave behind. Their parts and essences inspire clever technology at the BIOTECH LABS... and medicines for sick animals.',
       'Oh! Look over there, what a magnificent beetle!',

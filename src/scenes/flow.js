@@ -44,8 +44,8 @@ export function newGame(game, seed, profile = defaultProfile(), classCode = null
     'Observe, propose a HYPOTHESIS, then test it where it could FAIL. You need several confirmations from different individuals.',
     'Take well-tested hypotheses and DNA samples to a FIELD STATION: peer review decides what gets published.',
     'Here are 3 BAIT, 1 LENS and 5 DNA SWABS. Tall grass is just outside town. Good luck!',
-    `The SEA is about 120 steps WEST: swim out and press A to snorkel. Far to the east, in ${CAPITAL.name}, stands the DARWIN TOWER.`,
-    'Arrows walk, Z acts, X goes back, SHIFT runs, ENTER menu, M map, N sound.',
+    `The SEA is a little over a hundred steps WEST: swim out and press A to snorkel. Far to the east, in ${CAPITAL.name}, stands the DARWIN TOWER.`,
+    'Arrows walk. The A button is Z (or SPACE): it acts. The B button is X (or ESC): it goes back. SHIFT runs, ENTER menu, M map, N sound.',
   ], () => saveGame(game.state));
 }
 

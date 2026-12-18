@@ -138,7 +138,7 @@ function openBag(game) {
     drawExtra: (ui) => moneyBox(ui, game.state),
     onSelect: (i) => {
       if (i === 0) game.say('BAIT: toss it during an encounter to give a specimen +3 patience.');
-      if (i === 1) game.say('LENS: use it during an encounter to rule out one wrong hypothesis.');
+      if (i === 1) game.say('LENS: look closely during an encounter. It finds a detail, a real observation, that breaks one wrong idea.');
       if (i === 2) game.say('DNA SWAB: choose SAMPLE in an encounter to collect DNA. Field stations sequence it.');
       if (i === 3) game.say('TRAIN PASS: one free trip at any RAILWAY STATION (grey roof).');
       if (i === 4) openItems(game);
@@ -410,7 +410,7 @@ export function publishNotes(game, town, opts = {}) {
     st.notes[disc] = 0;
     notes.push(`${n} ${disc}`);
   }
-  if (held.size) lines.push(`The reviewers frown at your notes on ${[...held].join(' and ')}: "Nobody here studies those. Whoever taught you must know where to publish them."`);
+  if (held.size) lines.push(`The reviewers frown at your notes on ${[...held].join(' and ')}: "Nobody here is an expert in those: we could not review them fairly. Take them to the guild that taught you; once published, anyone can read them."`);
   if (lines.length === 1) lines.push('Nothing to analyse or review yet. Bring DNA samples and well-tested hypotheses!');
   // little left to discover among the species you know: point outward
   const met = Object.keys(st.journal).map((id) => [speciesById(st.seed, id), st.journal[id]]);

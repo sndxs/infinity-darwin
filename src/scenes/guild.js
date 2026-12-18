@@ -88,10 +88,10 @@ function join(game, id, town) {
     saveGame(st);
     game.say([O.then[i],
       id === 'anth' ? '"Then welcome. This teahouse is your guild base now: publish your studies of people here. We never take DNA from living people just like that: only in a DNA STUDY that a whole community agrees to, where each person chooses freely and can leave at any time. But BONES keep their DNA for thousands of years: if you ever excavate ancient remains, with permission, bring me a sample: ANCIENT DNA."'
-        : P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here, and we sequence their DNA samples. The field station reviewers would not know what to do with them."`
+        : P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here, and we sequence their DNA samples. The field station reviewers are not experts in them: we review them fairly, and publish them openly."`
         : `"Then welcome. This ${P.front.toLowerCase()} is your base now. Keep your notebook here."`,
       `YOU ARE NOW ${/^[AEIOU]/.test(P.joinTitle || P.title) ? "AN" : "A"} ${P.joinTitle || P.title}!`, P.ability,
-      'Guild findings are a secret of the trade. Other researchers may find their own way in.']);
+      'What the guild publishes is open to everyone. What it cannot hand over is the method: that you learn here, by doing it with us.']);
   });
 }
 

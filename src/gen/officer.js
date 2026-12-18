@@ -84,9 +84,9 @@ function understand(st, funder, messages) {
 const L = {
   en: {
     greet: {
-      gov: 'Good day. I am Officer Valcarcel of the National Science Fund. Please describe the research you wish to carry out.',
+      gov: 'Good day. I am Officer Valcarcel, of this continent\'s Science Fund, grants office. Please describe the research you wish to carry out.',
       trust: 'Welcome! I am Dr. Hale. The Helix Trust loves genetics. What would you like to study?',
-      frontier: 'Captain Okoro here. The Frontier Society funds bold expeditions. Where are you headed, and why?',
+      frontier: 'Captain Okoro here. The Explorers\' Society funds bold expeditions. Where are you headed, and why?',
     },
     ack: {
       species: (n) => `${n}, noted.`,
@@ -137,9 +137,9 @@ const L = {
   },
   es: {
     greet: {
-      gov: 'Buenos días. Soy la oficial Valcarcel, del Fondo Nacional de Ciencia. Describa la investigación que desea realizar.',
+      gov: 'Buenos días. Soy la oficial Valcarcel, de la oficina de becas del Fondo de Ciencia de este continente. Describa la investigación que desea realizar.',
       trust: '¡Bienvenida, bienvenido! Soy el Dr. Hale. En la Fundación Helix nos encanta la genética. ¿Qué quiere estudiar?',
-      frontier: 'Capitana Okoro. La Sociedad de la Frontera financia expediciones audaces. ¿Adónde va y por qué?',
+      frontier: 'Capitana Okoro. La Sociedad de Exploradores financia expediciones audaces. ¿Adónde va y por qué?',
     },
     ack: {
       species: (n) => `${n}, anotado.`,

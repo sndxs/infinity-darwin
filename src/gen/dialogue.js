@@ -27,7 +27,7 @@ export function npcLines(world, npc) {
   const sp = wildSpecies(world.seed, town.x + 12, town.y + 12, r.pick(HAB_LIST), world.origin, r);
   const info = DISC_INFO[sp.disc];
   opts.push([`I saw a ${localName(sp)} in ${HABITATS[sp.habitat].where} near town the other day. That is what we call it here.`, `It seems to care a lot about ${info.tool}. You scientists will want to give it a proper name.`]);
-  opts.push(['Each kind of ground has its own creatures: tall grass, forest ferns, desert scrub and open water.', 'You can swim out into lakes: face the water and press A.']);
+  opts.push(['Each kind of ground has its own creatures: tall grass, forest ferns, reeds, jungle, desert scrub, snowy brush, open water, and the kelp under the sea.', 'You can swim out into lakes: face the water and press A.']);
   opts.push(['The BIOTECH LAB engineers build instruments from remnants... but only if you bring the science too.']);
   return r.pick(opts);
 }

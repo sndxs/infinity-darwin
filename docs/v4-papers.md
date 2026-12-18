@@ -66,6 +66,7 @@ solo del modelo ECD.
 | 47 | Segunda lista, criaturas y ética (8-10, 23-28) | **Nada se le quita a un ser vivo.** Partes y esencias son cosas que mudan o dejan; la mascota solo de especies domesticables y ya no interviene en experimentos; voluntarios con té, no cebo; naufragios reportados como patrimonio; jardines con pocas semillas; cosechas por correo dentro del continente y paquetes en la estación de campo al otro lado del mar; informe del parque con el guardaparques. Detalle en `docs/registro-inconsistencias.md` | `pet.js`, `remnants.js`, `gen/farming.js`, `gen/techdata.js`, `scenes/encounter.js`, `scenes/underwater.js`, `scenes/farms.js`, `scenes/menu.js`, `gen/quests.js`, `gen/gadgets.js` |
 | 48 | Segunda lista, linaje y premios (11-13, 29-31) | **SPLIT en vez de GEN.** El nivel de un linaje se llama SPLIT (cuántas veces se dividió la familia desde el primer pueblo); se explica por qué las especies cambian con la distancia (poblaciones que se separan, como los pinzones); la feria premia explicar el árbol, no vuelve a pagar los vínculos; los consejos de Darwin y la estación ya no atan variantes ni premios a la distancia. Detalle en `docs/registro-inconsistencias.md` | `scenes/encounter.js`, `scenes/menu.js`, `gen/surprises.js`, `darwin.js`, `gen/knowledge.js` y textos en 15 archivos |
 | 49 | Segunda lista, qué mundo es este (14-16, 32-42, 48) | **Un mundo modelo, dicho una vez.** El creador responde «WHAT IS THIS WORLD?»: un modelo para hacer ciencia, con criaturas inventadas y biología real, gente que vive ahí hace milenios, la historia de la Tierra en las bibliotecas y Charles como retrato de Darwin. El espíritu del pueblo es una lámpara con historias escritas; biología solo real (doble hélice); papers ajenos usan el nombre local; Charles cruza el mar en ferry; el continente de casa tiene nombre; monedas al museo más cercano. Detalle en `docs/registro-inconsistencias.md` | `scenes/creator.js`, `darwin.js`, `pet.js`, `scenes/guild.js`, `genetics.js`, `scenes/library.js`, `gen/geo.js`, `gen/fund.js`, `gen/interiors.js`, `scenes/overworld.js` y otros |
+| 50 | Segunda lista, ciencia, tecnología, instituciones y presentación (43-47, 49-52) | **Sin atajos mágicos.** La lupa y la tecnología descartan ideas con una observación real que entra a tus notas; objetos médicos como barreras e higiene, no «la sangre aprende»; ingresos pasivos como regalías por tus diseños; gremios con publicación abierta y revisión por especialistas; becas del fondo del continente; errores de conexión dichos dentro del mundo; A = Z y B = X explicado; los 8 hábitats nombrados. Detalle en `docs/registro-inconsistencias.md` | `scenes/encounter.js`, `gen/techdata.js`, `gen/gadgets.js`, `scenes/guild.js`, `scenes/menu.js`, `scenes/grants.js`, `gen/officer.js`, `scenes/flow.js`, `darwin.js`, `gen/dialogue.js`, `scenes/creator.js` |
 
 ---
 
@@ -1852,6 +1853,14 @@ bibliotecas es la de la Tierra y Charles es un retrato del Darwin real. Todo lo 
 ajustó a eso (sin magia: el espíritu es una lámpara con historias; Charles cruza en ferry).
 Registro por punto en `docs/registro-inconsistencias.md`.
 
+## Ciclo 50: ciencia, tecnología, instituciones y presentación (segunda lista, 43-47 y 49-52)
+
+Regla que ordena el ciclo: **en un juego que enseña a creer solo con evidencia, nada puede
+saber la respuesta por ti.** Por eso la lupa y la tecnología ya no descartan ideas en
+secreto: hacen una observación real, que queda en tus notas, y esa observación es la que
+descarta. El resto son textos y nombres que ahora concuerdan con el mundo del ciclo 49.
+Con esto la segunda lista queda completa (registro en `docs/registro-inconsistencias.md`).
+
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
 Decisiones del usuario, una por una, sobre las dos listas de inconsistencias.
@@ -1901,7 +1910,7 @@ Decisiones del usuario, una por una, sobre las dos listas de inconsistencias.
     de esa zona.
 - Se dejan así: H2 (Darwin conoce el ADN) y H5 (revisión por pares instantánea).
 
-## Pendientes: segunda lista de inconsistencias (2026-12-18)
+## Resuelto: segunda lista de inconsistencias (2026-12-18; ciclos 46 a 50)
 
 Lista pedida por el usuario: inconsistencias narrativas en sentido amplio, incluidas las mecánicas y
 cómo se relacionan con la historia. Todavía no se decide nada. ⚠️ = salió de un cambio de los

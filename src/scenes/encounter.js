@@ -225,11 +225,13 @@ export class EncounterScene {
     }
     this.lensStruck = new Set();
     // technology that rules out wrong hypotheses before you start
+    // cycle 50: never by magic. The technology records a real case that one
+    // wrong idea gets wrong; that observation is what rules the idea out.
     if (F.strike && this.rec.status !== 'done') {
       const wrong = this.candidates.map((c, k) => k).filter((k) => !sameRule(this.B, this.candidates[k], this.truth));
       let n = 0;
-      for (let k = 0; k < F.strike && wrong.length; k++, n++) this.lensStruck.add(wrong.splice(r.int(0, wrong.length - 1), 1)[0]);
-      if (n) intro.push(`Your technology rules out ${n} wrong idea${n > 1 ? 's' : ''}.`);
+      for (let k = 0; k < F.strike && wrong.length; k++) { const lines = this.caseAgainst(wrong.splice(r.int(0, wrong.length - 1), 1)[0], r); if (lines) { n++; intro.push(...lines); } }
+      if (n) intro.push(`Your technology recorded ${n} case${n > 1 ? 's' : ''} that break${n > 1 ? '' : 's'} a wrong idea.`);
     }
     if (this.freeTests) intro.push(`Your first ${this.freeTests} TEST${this.freeTests > 1 ? 'S' : ''} cost no patience.`);
 
@@ -838,9 +840,23 @@ export class EncounterScene {
     if (!wrong.length) return this.say('Your lens shows nothing new.');
     evidence(this.game.state, 'lens_use', wrong.length >= 2);
     bag.lens--;
-    const k = this.r.pick(wrong);
+    const lines = this.caseAgainst(this.r.pick(wrong), this.r);
+    this.say(['You study it closely through the lens...', ...(lines || ['You see nothing that settles anything this time.'])]);
+  }
+
+  // cycle 50: a real observation of a case where idea k and the creature's
+  // true rule disagree. If what it did contradicts k (a variant may not), k is
+  // ruled out BY that observation, which goes into your notes like any other.
+  caseAgainst(k, r) {
+    const { B, sp } = this, c = this.candidates[k];
+    let inp = null;
+    for (let t = 0; t < 80 && !inp; t++) { const x = B.randomInput(r, sp, this.truth); if (B.outcome(c, x) !== B.outcome(this.truth, x)) inp = x; }
+    if (!inp) return null;
+    const seen = this.observe(inp, 'natural');
+    const last = this.rec.obs[this.rec.obs.length - 1];
+    if (!last || JSON.stringify(last.o) === JSON.stringify(B.outcome(c, inp))) return seen;
     this.lensStruck.add(k);
-    this.say(['You study it through the lens...', `Ruled out: "${this.B.ruleText(this.sp, this.candidates[k])}"`]);
+    return [...seen, `That case breaks "${B.ruleText(sp, c)}": ruled out by what you saw.`];
   }
 
   // The sick individual you are looking at (or the first sick one).
