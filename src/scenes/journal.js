@@ -8,6 +8,7 @@ import { discSummary } from '../ecd/model.js';
 import { evidenceGoal } from '../noise.js';
 import { MUTED, INK } from '../ui.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
+import { speak } from '../prefs.js';
 
 const ROWS = 6;
 const GREEN = '#00805a'; // colour-blind safe (cycle 56)
@@ -24,8 +25,28 @@ export class JournalScene {
     this.detail = false;
     this.page = 0;
   }
+  // READ ALOUD (cycle 101): the journal described in words, once per view
+  voice() {
+    const key = `${this.detail}:${this.cursor}:${this.page}`;
+    if (this.said === key || !this.list.length) return;
+    this.said = key;
+    const { sp, e } = this.list[this.cursor];
+    if (!this.detail) return speak(`${sp.name}. Seen ${e.seen} times.${this.game.state.focus?.includes(sp.id) ? ' Focus.' : ''}`);
+    if (this.page === 1) return speak(`${sp.name}, genome. ${e.dna?.inds?.length || 0} DNA samples analysed.`);
+    const parts = speciesBehaviours(sp).map((k) => {
+      const B = behaviourFor(sp, k), rec = e.beh?.[k];
+      if (!rec || (!rec.obs?.length && rec.status !== 'done')) return 'one behaviour not observed yet';
+      const what = B.label(sp).toLowerCase();
+      if (rec.status === 'done') return `${what}: established, ${B.ruleText(sp, ruleOf(sp, k))}`;
+      if (rec.status === 'claim') return `${what}: awaiting peer review`;
+      if (rec.hyp) return `${what}: your hypothesis, ${B.ruleText(sp, rec.hyp)}`;
+      return `${what}: ${rec.obs.length} observations, no hypothesis yet`;
+    });
+    speak(`${sp.name}. ${parts.join('. ')}.`);
+  }
   update() {
     const inp = this.game.input, n = this.list.length;
+    this.voice();
     if (this.detail) {
       if (inp.pressed('left') || inp.pressed('right')) {
         this.page ^= 1;
