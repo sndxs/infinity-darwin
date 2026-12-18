@@ -101,6 +101,7 @@ solo del modelo ECD.
 | 82 | Altmann & Trafton 2002 (memoria de metas: retomar una tarea necesita una pista); Iqbal & Horvitz 2007, CHI (recuperarse de interrupciones); Game Accessibility Guidelines («recordar el objetivo actual») | **«WELCOME BACK».** Al CONTINUAR una partida, una página resume lo que habías dejado abierto: la idea que estabas probando, las afirmaciones listas para revisión y tu plan. Si no hay nada abierto, no aparece. | `flow.js` |
 | 83 | Ainsworth 2006, *Learning and Instruction* (marco DeFT: funciones de las representaciones múltiples); Tabak & Reiser 2008 y Lehrer & Schauble 2004 (organizar datos para ver patrones) | **Las notas en TABLA.** En la pantalla de hipótesis, ◀▶ cambia entre la lista (las 10 últimas notas) y una tabla con TODAS las notas agrupadas por caso, con su cuenta («EATS x2») y los casos con resultados que chocan arriba. | `encounter.js` |
 | 84 | Wood, Moxley, Tighe & Wagner 2018, *Journal of Learning Disabilities* (metaanálisis de texto a voz, d ≈ 0,35 en comprensión); Game Accessibility Guidelines («salida de voz del texto en pantalla») | **READ ALOUD.** Nueva opción (apagada por defecto): cada página de diálogo se lee con la voz del propio navegador. Las palabras en MAYÚSCULAS de énfasis se dicen como palabras, no letra por letra, y el ritmo sigue la velocidad de texto. Nada sale del dispositivo. | `prefs.js`, `dialog.js`, `menu.js` |
+| 85 | Prueba de regresión (sin paper nuevo: control de calidad después de 31 ciclos) | **Partida automática larga** con el mundo 2027, texto instantáneo: unos 2,5 minutos, 109 pasos, 10 encuentros, 1 paper aceptado, y visitas a la estación de campo, el mercado, el laboratorio de biotecnología y la estación de pruebas. **Cero errores** en la consola. | (ninguno) |
 
 ---
 
@@ -2480,6 +2481,17 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - **`dialog.js`:** lee cada página una vez al aparecer y calla al cerrar el diálogo.
   - **OPTIONS:** nueva fila READ ALOUD. Si el navegador no tiene voz, lo explica y sugiere el lector de pantalla del dispositivo. El menú sube 6 px para que entren las 9 filas.
 - **Verificación:** con `speechSynthesis.speak` interceptado, la página se dice una sola vez como «Take your notes to a field station. The DNA swab is ready.». Captura de OPTIONS con las 9 filas dentro del recuadro.
+
+## Ciclo 85: prueba de regresión (2026-12-18)
+
+- **Por qué:** desde el ciclo 54 se tocaron casi todas las escenas: colores, diálogo, menú, encuentros, guardado y pantalla de inicio. Los ciclos se probaron uno por uno, pero no juntos en una partida real.
+- **Cómo:** el piloto automático de `tools/autopilot.js` jugó una partida nueva con el mundo 2027 y la velocidad de texto en INSTANT. Antes se interceptaron `console.error`, `window.onerror` y las promesas rechazadas.
+- **Resultado:**
+  - unos 2,5 minutos de juego, 109 pasos y 10 encuentros (alimentación y hábitat);
+  - una afirmación revisada y aceptada en la estación de campo (paper 1);
+  - visitas al mercado, al laboratorio de biotecnología y a la estación de pruebas;
+  - **0 errores.**
+  - Junto con la partida del ciclo 78 (semilla 4242, unos 80 s, 0 errores), cubre el camino principal del juego.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
