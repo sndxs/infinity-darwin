@@ -97,3 +97,54 @@ export function fieldDebrief(st) {
     ...(open ? [`STILL OPEN: ${open}`] : []),
   ];
 }
+
+// ---------------------------------------------------------------- the plan
+// TOMORROW'S PLAN (cycle 67). Planning is the first phase of self-regulated
+// learning (Zimmerman 2002), and a plan phrased as WHEN-THEN ("when I meet
+// X, I will test Y") roughly doubles follow-through (implementation
+// intentions: Gollwitzer & Sheeran 2006, meta-analysis of 94 studies,
+// d = .65). After the dusk debrief the player may pick tomorrow's target;
+// at dawn the game repeats it as a when-then plan, and says so when the
+// target is met. Optional and never scored.
+export function planOptions(st, max = 3) {
+  const out = [];
+  for (const [id, e] of Object.entries(st.journal || {})) {
+    let sp;
+    try { sp = speciesById(st.seed, id); } catch { continue; }
+    if (!sp) continue;
+    for (const [key, rec] of Object.entries(e.beh || {})) {
+      if (rec.status === 'done' || rec.status === 'claim') continue;
+      let B;
+      try { B = behaviourFor(sp, key); } catch { continue; }
+      const notes = (rec.obs || []).length;
+      const then = rec.hyp ? 'test it where your idea and a rival idea DISAGREE'
+        : notes ? 'look at what the cases where it happens have in common, and pick an idea'
+        : 'collect a few notes, changing ONE thing at a time';
+      out.push({ w: (rec.hyp ? 50 : 10) + notes, id, key, name: sp.name, what: lbl(B, sp) || key, then });
+    }
+  }
+  return out.sort((a, b) => b.w - a.w).slice(0, max);
+}
+
+export function setPlan(st, o) {
+  st.plan = o ? { id: o.id, key: o.key, name: o.name, what: o.what, then: o.then, day: timeOf(st).day + 1, met: false } : null;
+  if (o) logEvent(st, `Plan for tomorrow: ${o.name} ${o.what}`);
+}
+
+// at dawn: the plan as a when-then sentence, once
+export function planReminder(st) {
+  const p = st.plan;
+  if (!p || p.told === timeOf(st).day) return null;
+  if (st.journal?.[p.id]?.beh?.[p.key]?.status === 'done') { st.plan = null; return null; }
+  p.told = timeOf(st).day;
+  return [`TODAY'S PLAN: WHEN you meet a ${p.name}, THEN ${p.then} (its ${p.what}).`];
+}
+
+// an encounter started: is it the planned species?
+export function planMet(st, sp) {
+  const p = st.plan;
+  if (!p || p.id !== sp.id || p.met === timeOf(st).day) return false;
+  p.met = timeOf(st).day;
+  logEvent(st, `Plan met: ${p.name}`);
+  return true;
+}

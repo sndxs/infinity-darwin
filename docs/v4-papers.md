@@ -83,6 +83,7 @@ solo del modelo ECD.
 | 64 | Shneiderman (reglas de oro: permitir deshacer, prevenir errores); Norman 2013, *The Design of Everyday Things* (los «deslices»); Nielsen 1994 (heurística 5: prevenir errores) | **Auditoría de acciones irreversibles.** Empezar un mundo nuevo, abandonar un encargo, vender y soltar una granja ya pedían confirmación. Solo el diálogo de soltar granja dejaba el cursor sobre la opción destructiva; ahora KEEP va primero, como en los demás. | `farms.js` |
 | 65 | Rhodes, Leslie, Yee & Saunders 2019, *Psychological Science* («hacer ciencia» y no «ser científico»); Lei et al. 2019; Mueller & Dweck 1998 (elogiar el proceso, no la capacidad) | **Lenguaje de acción.** Auditoría de los textos: «My daughter wants to be a scientist» pasa a «has started doing experiments of her own», y Darwin ya no dice «You have a naturalist's eye» (capacidad) sino «You looked closely before you answered» (proceso). | `dialogue.js`, `darwin.js` |
 | 66 | Miller, Nolla, Eagly & Uttal 2018, *Child Development* (metaanálisis Draw-a-Scientist, 78 estudios); Dasgupta & Asgari 2004 (modelos contraestereotípicos) | **Cinco libros nuevos de historia de la ciencia.** De unos 17 científicos nombrados, solo 2 eran mujeres y casi todos europeos. Se agregan Chien-Shiung Wu y Ibn al-Haytham (física), Barbara McClintock (biología), y Florence Nightingale y Katherine Johnson (matemática), cada uno con su lección de método. | `knowledge.js` |
+| 67 | Gollwitzer & Sheeran 2006 (intenciones de implementación «cuando… entonces…», metaanálisis de 94 estudios, d ≈ 0,65); Zimmerman 2002 (la planificación abre el ciclo de autorregulación) | **Un plan para mañana.** Tras el resumen del atardecer, el jugador puede elegir qué estudiar mañana (entre sus tres preguntas abiertas más avanzadas) o seguir sin plan. Al amanecer, el juego lo repite como «WHEN you meet X, THEN …», y un aviso aparece al encontrar esa especie. Opcional y sin puntaje. | `debrief.js`, `overworld.js` |
 
 ---
 
@@ -2183,6 +2184,23 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - Van en los estantes de su disciplina y no en el de historia, porque con ocho libros la lista de historia se salía de la pantalla.
 - **Exactitud:** fechas y hechos verificados. Se evitan citas textuales y las leyendas dudosas (por ejemplo, la locura fingida de al-Haytham).
 - **Verificación:** captura del estante de matemática (6 libros, cabe) y del libro de Wu en el lector.
+
+## Ciclo 67: el plan de mañana (2026-12-18)
+
+- **Fuentes:**
+  - Gollwitzer & Sheeran 2006, metaanálisis de 94 estudios: un plan con la forma «cuando pase X, haré Y» (intención de implementación) mejora claramente el cumplimiento de metas (d ≈ 0,65), porque la situación misma dispara la acción;
+  - Zimmerman 2002: el ciclo de autorregulación del aprendizaje empieza con la planificación, antes de actuar y de reflexionar. El resumen del ciclo 53 ya cubría la reflexión; faltaba el plan.
+- **Cambio:**
+  - **Al atardecer,** después del resumen del día, aparece «A PLAN FOR TOMORROW?» con las tres preguntas abiertas más avanzadas (especie y comportamiento) y NO PLAN.
+  - El «entonces» depende de en qué punto estás: si ya tienes una idea, probarla donde discrepa de una rival; si tienes notas, buscar qué tienen en común; si no, juntar notas cambiando UNA cosa a la vez.
+  - **Al amanecer,** una sola vez: «TODAY'S PLAN: WHEN you meet a Pavar, THEN test it where your idea and a rival idea DISAGREE (its feeding).»
+  - **Al encontrar la especie del plan,** aparece el aviso «Your plan: a Pavar!» (una vez por día). Si la regla ya quedó resuelta, el plan se borra solo.
+  - Todo va al registro, sin puntaje.
+- **Verificación:**
+  - captura del menú;
+  - al elegir, el plan se guarda y se confirma;
+  - al día siguiente, el recordatorio sale una vez;
+  - el encuentro con la especie se marca una vez.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

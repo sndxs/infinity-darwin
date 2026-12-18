@@ -10,7 +10,7 @@ import { drawTiles } from '../render.js';
 import { drawArchitecture } from '../architecture.js';
 import { keepClear } from '../clearway.js';
 import { getPrefs } from '../prefs.js';
-import { countEncounter, startDay, fieldDebrief } from '../debrief.js';
+import { countEncounter, startDay, fieldDebrief, planOptions, setPlan, planReminder, planMet } from '../debrief.js';
 import { cultureOfContinent } from '../gen/culture.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS, DISCIPLINES } from '../species.js';
@@ -93,6 +93,22 @@ export class OverworldScene {
 
   showBanner(text) { this.banner = { text, t: 2.5 }; }
   say(pages, cb) { this.game.say(pages, cb); }
+
+  // after the dusk debrief: pick tomorrow's research target (debrief.js)
+  askPlan(st) {
+    const opts = planOptions(st, 3);
+    if (!opts.length) return;
+    this.game.push(new ChoiceScene(this.game, {
+      x: 8, y: 30, w: 160, size: 6, lineH: 11,
+      options: [...opts.map((o) => `${o.name}: ${o.what}`.toUpperCase()), 'NO PLAN'],
+      drawExtra: (ui) => { ui.box(8, 4, 160, 24); ui.text('A PLAN FOR TOMORROW?', 88, 9, { size: 6, align: 'center' }); ui.text('Choose what to study next, or no plan.', 88, 18, { size: 4.8, align: 'center', color: '#6a7a70' }); },
+      onSelect: (i) => {
+        const o = opts[i];
+        setPlan(st, o || null);
+        if (o) this.say([`Plan made: WHEN you meet a ${o.name}, THEN ${o.then}.`, 'You will be reminded at dawn.']);
+      },
+    }));
+  }
 
   npcsNear() {
     const rx = Math.floor(this.player.x / REGION), ry = Math.floor(this.player.y / REGION);
@@ -325,6 +341,7 @@ export class OverworldScene {
     rd.push(sp.disc);
     if (rd.length > 2) rd.shift();
     countEncounter(this.game.state);
+    if (planMet(this.game.state, sp)) this.showBanner('Your plan: a ' + sp.name + '!');
     this.justMoved = false;
     this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat, lured: !!lure }));
   }
@@ -525,7 +542,8 @@ export class OverworldScene {
     this.lastTime = now;
     if (!was || now.day !== was.day) startDay(st); // the field day starts counting (debrief.js)
     if (!was) return;
-    if (now.phase === 'DUSK' && was.phase !== 'DUSK') { const d = fieldDebrief(st); if (d) this.say(d); }
+    if (now.phase === 'DUSK' && was.phase !== 'DUSK') { const d = fieldDebrief(st); if (d) this.say(d, () => this.askPlan(st)); }
+    if (now.phase === 'DAWN' && was.phase !== 'DAWN') { const r = planReminder(st); if (r) this.say(r); }
     const cont = now.local.cont, wasCont = was.local.cont;
     if (cont.i !== wasCont.i || cont.j !== wasCont.j) {
       if (now.local.name !== was.local.name) {
