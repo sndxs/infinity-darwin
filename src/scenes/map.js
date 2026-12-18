@@ -2,7 +2,7 @@
 import { REGION } from '../config.js';
 import { MAP_COLORS } from '../tiles.js';
 import { MUTED } from '../ui.js';
-import { getPrefs } from '../prefs.js';
+import { getPrefs, speak } from '../prefs.js';
 import { ChoiceScene } from './dialog.js';
 
 // PINS (cycle 72): your own marks on the map. In large virtual worlds,
@@ -50,13 +50,29 @@ export class MapScene {
     for (let rx = Math.floor(this.ox / REGION); rx <= Math.floor((this.ox + tw) / REGION); rx++) {
       for (let ry = Math.floor(this.oy / REGION); ry <= Math.floor((this.oy + th) / REGION); ry++) {
         const t = world.node(rx, ry).town;
-        if (t) this.towns.push({ name: t.name, sx: (t.x - this.ox) * z, sy: (t.y - this.oy) * z });
+        if (t) this.towns.push({ name: t.name, x: t.x, y: t.y, sx: (t.x - this.ox) * z, sy: (t.y - this.oy) * z });
       }
     }
+  }
+  // READ ALOUD (cycle 102): the map in words: zoom, and the nearest town
+  // with its distance and direction from you
+  voice() {
+    if (this.said === this.zoom) return;
+    this.said = this.zoom;
+    const p = this.game.state.player || { x: 0, y: 0 };
+    const near = this.towns.map((t) => ({ t, d: Math.abs(t.x - p.x) + Math.abs(t.y - p.y) })).sort((a, b) => a.d - b.d)[0];
+    let where = 'No town in view.';
+    if (near) {
+      const dx = near.t.x - p.x, dy = near.t.y - p.y;
+      const dir = [dy < -2 ? 'north' : dy > 2 ? 'south' : '', dx > 2 ? 'east' : dx < -2 ? 'west' : ''].filter(Boolean).join('-');
+      where = near.d <= 3 ? `You are in ${near.t.name}.` : `Nearest town: ${near.t.name}, about ${near.d} steps ${dir}.`;
+    }
+    speak(`Map, zoom ${this.zoom}. ${where}`);
   }
   update(dt) {
     this.t += dt;
     const inp = this.game.input;
+    this.voice();
     if (inp.pressed('a')) { this.zoom = this.zoom === 1 ? 2 : this.zoom === 2 ? 4 : 1; this.build(); }
     else if (inp.pressed('start')) this.pinMenu();
     else if (inp.pressed('b') || inp.pressed('map')) this.game.pop();

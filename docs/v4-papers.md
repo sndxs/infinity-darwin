@@ -118,6 +118,7 @@ solo del modelo ECD.
 | 99 | Las de los ciclos 61 y 98 (Rello, Pielot & Marcos 2016; WCAG 1.4.4) | **LARGE TEXT en los libros.** El lector de libros y documentos usaba letra fija de 5. Con LARGE TEXT, ahora todo se agranda 1,3 veces (cuerpo, títulos y viñetas) y el interlineado y las líneas por pantalla se ajustan. Se sigue desplazando con ↑↓. | `reader.js` |
 | 100 | Auditoría de cobertura de READ ALOUD y LARGE TEXT (después de los ciclos 84 y 89 a 99) | **Lo que falta, por escrito.** Se listaron las pantallas que dibujan texto propio sin pasar por el diálogo, los menús ni el lector. Siguen sin voz ni letra grande el diario, el mapa, el árbol de familias, la creación de personaje, el formulario de opinión, los desafíos de Darwin y el escenario de historias. Quedan anotadas como trabajo pendiente. | `docs/v4-papers.md` |
 | 101 | Las del ciclo 84; primer punto de la lista pendiente del ciclo 100 | **El diario, con voz.** Con READ ALOUD, el diario describe con palabras lo que muestra. En la lista: nombre y veces visto. En la ficha: cada comportamiento con su estado (establecido y la regla, en revisión, tu hipótesis, o cuántas observaciones). En el genoma: cuántas muestras de ADN. | `journal.js` |
+| 102 | Las del ciclo 84; Darken & Sibert 1996 (orientarse con puntos de referencia, ciclo 72); segundo punto de la lista del ciclo 100 | **El mapa, con voz.** Con READ ALOUD, al abrir el mapa o cambiar el zoom se dice el zoom y el pueblo más cercano, con la distancia en pasos y la dirección («Nearest town: Heronford, about 69 steps south-west»), o «You are in …» si estás en él. | `map.js` |
 
 ---
 
@@ -2672,6 +2673,19 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - El dibujo del cariotipo no se describe; queda para después.
 - **Pendiente actualizado:** del ciclo 100 quedan el mapa, el árbol, la creación de personaje, el formulario de opinión, los desafíos de Darwin y el escenario.
 - **Verificación:** con la voz interceptada se oyó «Pavar. Seen 3 times.», luego «Pavar. feeding: your hypothesis, Eats leaves and fruit. one behaviour not observed yet.» y luego «Pavar, genome. 0 DNA samples analysed.».
+
+## Ciclo 102: el mapa, en palabras (2026-12-18)
+
+- **Fuentes:**
+  - las del ciclo 84;
+  - Darken & Sibert 1996, ya usado en el ciclo 72: la gente se orienta con puntos de referencia y direcciones, no con píxeles.
+  - Es el segundo punto pendiente del ciclo 100. Un mapa es lo menos accesible para quien no ve bien la pantalla, así que la voz da lo esencial: dónde estás y hacia dónde queda lo más cercano.
+- **Cambio:**
+  - `map.js` guarda las coordenadas reales de los pueblos visibles.
+  - `voice()` habla al abrir el mapa y en cada cambio de zoom. Dice el zoom y el pueblo más cercano a la vista, con la distancia en pasos (sumando lo horizontal y lo vertical) y una dirección de 8 rumbos, o «You are in …» si estás a 3 pasos o menos.
+  - Sin pueblos a la vista, dice «No town in view.».
+- **Pendiente actualizado:** quedan el árbol, la creación de personaje, el formulario de opinión, los desafíos de Darwin y el escenario.
+- **Verificación:** se oyó «Map, zoom 2. You are in Heronford.». Tras mover al jugador 40 pasos al este y 30 al norte: «Map, zoom 2. Nearest town: Heronford, about 69 steps south-west.»
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
