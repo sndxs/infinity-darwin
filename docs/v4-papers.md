@@ -112,6 +112,7 @@ solo del modelo ECD.
 | 93 | Las del ciclo 92 (Game Accessibility Guidelines; WCAG 4.1.2) | **Voz en los menús propios del encuentro.** El menú de acciones (OBSERVE, TEST…) y la lista de hipótesis se dibujan aparte de `ChoiceScene`. Ahora dicen la acción marcada (la primera vez con la paciencia que queda) y la idea marcada, avisando si está tachada. | `encounter.js` |
 | 94 | Las del ciclo 92 (Game Accessibility Guidelines; WCAG 4.1.2: nombre y valor de cada control) | **Voz en el diseño de pruebas.** La pantalla TEST, donde se arma el caso a probar, dice la fila marcada y su valor («food: berry») y vuelve a hablar al cambiarlos. Con esto, todo el ciclo observar → proponer → probar se puede jugar de oído. | `encounter.js` |
 | 95 | WCAG 1.3.1 (información y relaciones: lo que la pantalla muestra con el formato debe estar también en el texto); Game Accessibility Guidelines (identificar quién habla en los subtítulos) | **La voz dice quién habla.** La pestaña con el nombre del hablante (ciclo 70) era solo visual. Ahora READ ALOUD empieza la primera página con «Raler, Nether Suncross: …» o «Charles Darwin: …». | `dialog.js` |
+| 96 | WCAG 2.2.1 (tiempo suficiente) y 4.1.3 (mensajes de estado); Game Accessibility Guidelines | **Los avisos breves también se oyen.** Los carteles del mapa (nombre del pueblo al entrar, amanecer, estación nueva, «Your plan…», mejoras de tecnología) duran 2,5 s y eran solo visuales. Con READ ALOUD ahora se dicen. | `overworld.js` |
 
 ---
 
@@ -2599,6 +2600,15 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Game Accessibility Guidelines: los subtítulos deben indicar quién habla.
 - **Cambio:** cuando el diálogo tiene hablante, la voz antepone el nombre en la primera página. El separador «·» de la pestaña se lee como una coma: «Raler, Nether Suncross: Good morning!». Los carteles y textos sin hablante se leen igual que antes.
 - **Verificación:** con la voz interceptada se oyó «Raler, Nether Suncross: Good morning! The tide is low today.» y, sin hablante, «A sign: field station ahead.».
+
+## Ciclo 96: los avisos que se van solos (2026-12-18)
+
+- **Fuentes:**
+  - WCAG 2.2.1: el contenido que desaparece por tiempo puede perderse si uno lee lento;
+  - WCAG 4.1.3: los mensajes de estado deben llegar a quien usa tecnología de apoyo, aunque no tengan el foco;
+  - Game Accessibility Guidelines.
+- **Cambio:** `showBanner()` del mapa, que se usa para el nombre del pueblo al entrar, el amanecer y el atardecer, la estación nueva, el plan del ciclo 67, «Back on land» y los avisos de tecnología, granjas y comunidad, llama ahora a `speak()`. Con READ ALOUD apagado no cambia nada.
+- **Verificación:** con la voz apagada, un cartel no dijo nada; con la voz prendida, «Dawnbrook» se dijo una vez.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

@@ -9,7 +9,7 @@ import { petSpecies, openPetMenu, drawSpirit, spiritHue, petHealth } from '../pe
 import { drawTiles } from '../render.js';
 import { drawArchitecture } from '../architecture.js';
 import { keepClear } from '../clearway.js';
-import { getPrefs } from '../prefs.js';
+import { getPrefs, speak } from '../prefs.js';
 import { countEncounter, startDay, fieldDebrief, planOptions, setPlan, planReminder, planMet } from '../debrief.js';
 import { cultureOfContinent } from '../gen/culture.js';
 import { RNG, hash32 } from '../rng.js';
@@ -93,7 +93,8 @@ export class OverworldScene {
     if (this.currentTown) this.showBanner(this.currentTown.name);
   }
 
-  showBanner(text) { this.banner = { text, t: 2.5 }; }
+  // a banner lasts 2.5 s: READ ALOUD says it too, so nobody misses it (cycle 96)
+  showBanner(text) { this.banner = { text, t: 2.5 }; speak(text); }
   say(pages, cb, speaker) { this.game.say(pages, cb, speaker); }
 
   // after the dusk debrief: pick tomorrow's research target (debrief.js)
