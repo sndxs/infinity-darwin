@@ -99,6 +99,7 @@ solo del modelo ECD.
 | 80 | Nielsen 1994 (heurística 9: ayudar a reconocer, diagnosticar y recuperarse de los errores); Shneiderman (manejo simple de errores) | **Errores que explican y ayudan.** «Saving failed!» pasa a decir qué pasó, por qué puede pasar (ventana privada, almacenamiento lleno) y qué hacer. Antes, si el autoguardado fallaba, solo quedaba en la consola; ahora se avisa una vez por sesión. | `save.js`, `menu.js`, `overworld.js` |
 | 81 | Mayer 2009/2021 (coherencia y segmentación); Flesch-Kincaid como medida gruesa; Plain Language guidelines (frases de una idea) | **Auditoría de legibilidad.** Se midieron 3.333 frases del juego: 10,1 palabras por frase, grado Flesch-Kincaid 5,1 (adecuado para 12+). Las seis frases más largas (31 a 38 palabras), que mezclaban dos o tres ideas, se partieron en frases de una idea. | `encounter.js`, `guild.js`, `knowledge.js`, `remnants.js` |
 | 82 | Altmann & Trafton 2002 (memoria de metas: retomar una tarea necesita una pista); Iqbal & Horvitz 2007, CHI (recuperarse de interrupciones); Game Accessibility Guidelines («recordar el objetivo actual») | **«WELCOME BACK».** Al CONTINUAR una partida, una página resume lo que habías dejado abierto: la idea que estabas probando, las afirmaciones listas para revisión y tu plan. Si no hay nada abierto, no aparece. | `flow.js` |
+| 83 | Ainsworth 2006, *Learning and Instruction* (marco DeFT: funciones de las representaciones múltiples); Tabak & Reiser 2008 y Lehrer & Schauble 2004 (organizar datos para ver patrones) | **Las notas en TABLA.** En la pantalla de hipótesis, ◀▶ cambia entre la lista (las 10 últimas notas) y una tabla con TODAS las notas agrupadas por caso, con su cuenta («EATS x2») y los casos con resultados que chocan arriba. | `encounter.js` |
 
 ---
 
@@ -2449,6 +2450,20 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 
   Termina con «(Your JOURNAL has the details.)». Si no hay nada abierto, no dice nada.
 - **Verificación:** con una idea abierta, una afirmación y un plan, al continuar aparece «WELCOME BACK. Last time you were testing an idea about the Pavar feeding; your claim on the Wasanut feeding is ready for a FIELD STATION; your plan was to look for a Pavar.» En una partida sin nada abierto no aparece.
+
+## Ciclo 83: dos maneras de ver la misma evidencia (2026-12-18)
+
+- **Fuentes:**
+  - Ainsworth 2006 (marco DeFT): una segunda representación ayuda cuando muestra algo que la primera oculta;
+  - Lehrer & Schauble 2004 y Tabak & Reiser 2008: cuando los estudiantes organizan sus datos (agrupar, contar), los patrones y las excepciones se ven mejor que en una lista cronológica.
+- **Problema:** la pantalla de hipótesis mostraba solo las 10 últimas notas. Con 20 notas, la mitad de la evidencia quedaba fuera de vista, y un caso repetido o contradictorio no se distinguía.
+- **Cambio:** en esa pantalla, ◀▶ alterna entre la LISTA de siempre y una TABLA:
+  - agrupa todas las notas por caso, sin contar las variantes marcadas;
+  - cuenta cada resultado («EATS x2»);
+  - pone primero los casos con resultados que chocan («EATS NO»), y en la cabecera dice cuántos casos hay y cuántos se ven.
+  - La pista «<>: table» aparece arriba a la derecha.
+  - Si el nombre del caso choca con los resultados, se escribe con letra más chica.
+- **Verificación:** captura con 20 notas, 16 casos y un caso contradictorio arriba; los resultados no se tapan.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

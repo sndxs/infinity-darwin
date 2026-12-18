@@ -27,7 +27,7 @@ import {
 import { individualSprite, sizeScale, drawStimulus, drawForm } from '../sprites.js';
 import { ChoiceScene, paginate } from './dialog.js';
 import { nearestTown } from '../gen/wanderers.js';
-import { INK, MUTED } from '../ui.js';
+import { INK, MUTED, PAPER } from '../ui.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd, once, discSummary, setTask } from '../ecd/model.js';
 import { difficultyOf, taskShift, flowEncounter, flowSolved } from '../ecd/flow.js';
@@ -996,6 +996,7 @@ export class EncounterScene {
       const n = this.candidates.length;
       if (inp.pressed('up')) this.theoryIdx = (this.theoryIdx + n - 1) % n;
       if (inp.pressed('down')) this.theoryIdx = (this.theoryIdx + 1) % n;
+      if (inp.pressed('left') || inp.pressed('right')) this.notesTable = !this.notesTable; // cycle 83
       if (inp.pressed('a')) this.theorize(this.theoryIdx);
       else if (inp.pressed('b')) this.mode = 'menu';
     }
@@ -1197,11 +1198,43 @@ export class EncounterScene {
     lines.slice(0, 2).forEach((l, k) => ui.text(l, 6, 83 + k * 6, { size }));
   }
 
+  drawNotesTable(ui) {
+    const { sp, B, rec } = this;
+    const rows = new Map();
+    for (const o of rec.obs) {
+      if (this.known(o) === true) continue; // variants are set apart
+      const [l, r, good] = B.obsText(sp, o);
+      const row = rows.get(l) || rows.set(l, { l, outs: new Map() }).get(l);
+      const c = row.outs.get(r) || row.outs.set(r, { n: 0, good }).get(r);
+      c.n++;
+    }
+    ui.rect(6, 3, 120, 7, PAPER);
+    ui.text(`NOTES (${rec.obs.length}) · ${rows.size} CASES${rows.size > 10 ? ', 10 SHOWN' : ''}`, 6, 4, { size: 5, color: MUTED });
+    const list = [...rows.values()].sort((a, b) => b.outs.size - a.outs.size || a.l.localeCompare(b.l)).slice(0, 10);
+    list.forEach((row, k) => {
+      const col = k % 2, y = 11 + Math.floor(k / 2) * 7, x = 6 + col * 84;
+      const outs = [...row.outs.entries()];
+      const outW = outs.reduce((w, [r, c]) => w + ui.measure(`${r}${c.n > 1 ? ` x${c.n}` : ''}`, 5) + 3, 0);
+      ui.text(row.l, x, y, { size: ui.measure(row.l, 5) + outW > 80 ? 4 : 5 });
+      let rx = x + 78;
+      for (let j = outs.length - 1; j >= 0; j--) {
+        const [r, c] = outs[j];
+        const s = `${r}${c.n > 1 ? ` x${c.n}` : ''}`;
+        ui.text(s, rx, y, { size: 5, align: 'right', color: c.good ? YES : NO });
+        rx -= ui.measure(s, 5) + 3;
+      }
+    });
+  }
+
   drawTheory(ui) {
     const { sp, B, rec } = this;
     ui.box(0, 0, 176, 48);
-    ui.text(`${this.label} NOTES (${rec.obs.length})`, 6, 4, { size: 5, color: MUTED });
-    if (this.key === 'court') ui.text(B.legend || 'size/shade/marks', 170, 4, { size: 5, align: 'right', color: MUTED });
+    ui.text(`${this.label} NOTES (${rec.obs.length})${this.notesTable ? ' · TABLE' : ''}`, 6, 4, { size: 5, color: MUTED });
+    ui.text(this.key === 'court' && !this.notesTable ? (B.legend || 'size/shade/marks') : `<>: ${this.notesTable ? 'list' : 'table'}`, 170, 4, { size: 5, align: 'right', color: MUTED });
+    // a second view of the same evidence (cycle 83): every note, grouped by
+    // case with a count, so repeats, conflicts and gaps stand out (Ainsworth
+    // 2006, multiple representations; Tabak & Reiser on data tables)
+    if (this.notesTable) return this.drawNotesTable(ui);
     const recent = rec.obs.slice(-10);
     recent.forEach((o, k) => {
       const col = k % 2, y = 11 + Math.floor(k / 2) * 7, x = 6 + col * 84;
