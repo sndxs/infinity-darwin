@@ -1000,7 +1000,9 @@ export class EncounterScene {
       if (inp.pressed('up')) this.menuIdx = (i + 4) % 6;
       if (inp.pressed('down')) this.menuIdx = (i + 2) % 6;
       if (this.menuIdx !== i) audio.sfx('blip');
-      if (inp.pressed('a')) this.choose(MENU[this.menuIdx]);
+      // READ ALOUD (cycle 93): the action under the cursor, and the patience left
+      if (this.saidMenu !== this.menuIdx) { speak(`${this.saidMenu === undefined ? `Patience ${Math.max(0, this.patience)}. ` : ''}${MENU[this.menuIdx]}`); this.saidMenu = this.menuIdx; }
+      if (inp.pressed('a')) { this.saidMenu = undefined; this.choose(MENU[this.menuIdx]); }
       return;
     }
     if (this.mode === 'test') {
@@ -1019,6 +1021,7 @@ export class EncounterScene {
       if (inp.pressed('up')) this.theoryIdx = (this.theoryIdx + n - 1) % n;
       if (inp.pressed('down')) this.theoryIdx = (this.theoryIdx + 1) % n;
       if (inp.pressed('left') || inp.pressed('right')) this.notesTable = !this.notesTable; // cycle 83
+      if (this.saidIdea !== this.theoryIdx) { const c = this.candidates[this.theoryIdx]; speak(`${this.struck(this.theoryIdx) ? 'Crossed out: ' : ''}${this.B.ruleText(this.sp, c)}`); this.saidIdea = this.theoryIdx; } // cycle 93
       if (inp.pressed('start')) return this.hint(); // cycle 86
       if (inp.pressed('a')) this.theorize(this.theoryIdx);
       else if (inp.pressed('b')) this.mode = 'menu';
@@ -1034,7 +1037,7 @@ export class EncounterScene {
     else if (opt === 'SAMPLE') this.sample();
     else if (opt === 'HYPOTHESIS') {
       if (this.rec.status === 'done') this.say(`You already established this: "${this.B.ruleText(this.sp, this.truth)}".`);
-      else { this.mode = 'theory'; this.theoryIdx = 0; }
+      else { this.mode = 'theory'; this.theoryIdx = 0; this.saidIdea = undefined; }
     } else if (opt === 'BAG') this.openBag();
     else if (opt === 'LEAVE') this.say('You quietly step away.', () => this.end('left'));
   }

@@ -109,6 +109,7 @@ solo del modelo ECD.
 | 90 | Buzick & Stone 2014, *Educational Measurement* (metaanálisis de la lectura en voz alta como acomodación en pruebas); Li 2014 (metaanálisis) | **READ ALOUD en el autodiagnóstico.** La prueba de la evaluadora dibuja su propia pantalla, así que no tenía voz. Ahora lee cada pregunta con sus opciones numeradas y, al responder, la respuesta correcta y su explicación. Se calla al salir. | `assessment.js` |
 | 91 | Las del ciclo 84 (Wood et al. 2018; Game Accessibility Guidelines); auditoría de cobertura | **READ ALOUD en los encuentros.** Los encuentros, el corazón del juego, muestran sus mensajes en su propio recuadro y no en el diálogo común, así que no tenían voz. Ahora cada página se lee al aparecer. Se revisaron las demás escenas: solo el visor de código tiene texto propio, y es código, no prosa. | `encounter.js` |
 | 92 | Game Accessibility Guidelines («menús usables con salida de voz»); WCAG 4.1.2 (nombre, rol y posición de cada control) | **Menús con voz.** Con READ ALOUD, todo menú de opciones (`ChoiceScene`) dice cuántas opciones hay al abrirse y, al mover el cursor, la opción marcada. Así un jugador que no ve bien la pantalla puede navegar. | `dialog.js` |
+| 93 | Las del ciclo 92 (Game Accessibility Guidelines; WCAG 4.1.2) | **Voz en los menús propios del encuentro.** El menú de acciones (OBSERVE, TEST…) y la lista de hipótesis se dibujan aparte de `ChoiceScene`. Ahora dicen la acción marcada (la primera vez con la paciencia que queda) y la idea marcada, avisando si está tachada. | `encounter.js` |
 
 ---
 
@@ -2572,6 +2573,15 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Con los ciclos 84 y 89 a 91 se oía todo el texto, pero no las opciones. Quien depende de la voz podía oír una pregunta y no saber qué podía elegir.
 - **Cambio:** `ChoiceScene`, que usan todos los menús del juego, llama a `speak()` cuando cambia la opción bajo el cursor. La primera vez agrega cuántas opciones hay («12 choices. journal»). Con READ ALOUD apagado no cambia nada.
 - **Verificación:** con la voz interceptada, al abrir el menú se oyó «12 choices. journal», y al bajar una opción, «questions».
+
+## Ciclo 93: el encuentro, navegable de oído (2026-12-18)
+
+- **Fuentes:** las del ciclo 92. La misma auditoría del ciclo 91, aplicada ahora a los menús: el encuentro tiene dos listas propias que `ChoiceScene` no cubre.
+- **Cambio:**
+  - **Menú de acciones:** al cambiar la acción marcada dice su nombre («sample»). La primera vez agrega la paciencia que queda («Patience 6. observe»), porque en pantalla es una barra que no se oye.
+  - **Lista de hipótesis:** dice la idea marcada; si ya fue descartada, empieza con «Crossed out:», ya que en pantalla se ve tachada.
+  - Ambas vuelven a hablar al regresar a esa pantalla.
+- **Verificación:** con la voz interceptada se oyó «Patience 6. observe», luego «sample» (el menú es de dos columnas: abajo salta dos) y luego «Eats leaves and fruit» en la lista de hipótesis.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
