@@ -2,6 +2,16 @@
 import { REGION } from '../config.js';
 import { MAP_COLORS } from '../tiles.js';
 import { MUTED } from '../ui.js';
+import { getPrefs } from '../prefs.js';
+import { ChoiceScene } from './dialog.js';
+
+// PINS (cycle 72): your own marks on the map. In large virtual worlds,
+// maps plus landmarks and the user's own markers are what keep people from
+// getting lost (Darken & Sibert 1996, CHI; Chen & Stanney 1999), and field
+// scientists mark their sites. START on the map: pin this spot, or remove the
+// nearest pin. A pin out of view shows as an arrow at the edge.
+const PIN_KINDS = [['NEST', '#c84e00'], ['CAMP', '#3d7fd6'], ['RARE ONE', '#7a48b8'], ['COME BACK', '#00805a']];
+const MAX_PINS = 12;
 
 const RGB = {};
 for (const [k, hex] of Object.entries(MAP_COLORS)) {
@@ -48,12 +58,27 @@ export class MapScene {
     this.t += dt;
     const inp = this.game.input;
     if (inp.pressed('a')) { this.zoom = this.zoom === 1 ? 2 : this.zoom === 2 ? 4 : 1; this.build(); }
-    else if (inp.pressed('b') || inp.pressed('map') || inp.pressed('start')) this.game.pop();
+    else if (inp.pressed('start')) this.pinMenu();
+    else if (inp.pressed('b') || inp.pressed('map')) this.game.pop();
+  }
+  pinMenu() {
+    const st = this.game.state, p = st.player, pins = (st.pins ||= []);
+    const near = pins.map((q, i) => ({ i, d: Math.abs(q.x - p.x) + Math.abs(q.y - p.y) })).sort((a, b) => a.d - b.d)[0];
+    const opts = [...PIN_KINDS.map(([k]) => `PIN: ${k}`), ...(near ? [`REMOVE ${pins[near.i].label} (${near.d} away)`] : []), 'BACK'];
+    this.game.push(new ChoiceScene(this.game, {
+      x: 60, y: 30, w: 112, size: 6, lineH: 11, options: opts,
+      onSelect: (i) => {
+        if (i < PIN_KINDS.length) {
+          if (pins.length >= MAX_PINS) pins.shift(); // the oldest goes
+          pins.push({ x: p.x, y: p.y, label: PIN_KINDS[i][0] });
+        } else if (near && i === PIN_KINDS.length) pins.splice(near.i, 1);
+      },
+    }));
   }
   draw(g) {
     g.drawImage(this.img, 0, 0);
     for (const t of this.towns) { g.fillStyle = '#1d2b26'; g.fillRect(t.sx - 2, t.sy - 2, 5, 5); g.fillStyle = '#e04838'; g.fillRect(t.sx - 1, t.sy - 1, 3, 3); }
-    if (Math.floor(this.t * 4) % 2 === 0) {
+    if (getPrefs().calm || Math.floor(this.t * 4) % 2 === 0) { // steady with calm visuals
       const p = this.game.state.player, z = this.zoom;
       g.fillStyle = '#ffffff';
       g.fillRect((p.x - this.ox) * z - 2, (p.y - this.oy) * z - 2, 4 + z - 1, 4 + z - 1);
@@ -67,8 +92,26 @@ export class MapScene {
       ui.rect(t.sx + 4, t.sy - 9, w, 8, 'rgba(248,244,232,0.85)');
       ui.text(t.name, t.sx + 6, t.sy - 8, { size: 5 });
     }
-    const st = this.game.state;
+    const st = this.game.state, z = this.zoom;
+    for (const q of st.pins || []) {
+      const col = (PIN_KINDS.find(([k]) => k === q.label) || PIN_KINDS[0])[1];
+      let sx = (q.x - this.ox) * z, sy = (q.y - this.oy) * z;
+      const out = sx < 3 || sx > 173 || sy < 3 || sy > 131;
+      if (out) {
+        // an arrow at the edge, pointing the way
+        const cx = 88, cy = 67, dx = sx - cx, dy = sy - cy, k = Math.min(83 / Math.abs(dx || 1e-9), 62 / Math.abs(dy || 1e-9));
+        sx = cx + dx * k; sy = cy + dy * k;
+        const a = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? '\u25b6' : '\u25c0') : (dy > 0 ? '\u25bc' : '\u25b2');
+        ui.text(a, sx, sy - 3, { size: 6, align: 'center', color: col });
+        continue;
+      }
+      ui.rect(sx - 1, sy - 7, 1, 7, '#1d2b26');
+      ui.rect(sx, sy - 7, 5, 4, col);
+      const lw = ui.measure(q.label, 4.5) + 4;
+      ui.rect(sx + 5, sy - 9, lw, 7, 'rgba(248,244,232,0.9)');
+      ui.text(q.label, sx + 7, sy - 8, { size: 4.5, color: col });
+    }
     ui.rect(0, 134, 176, 10, 'rgba(29,43,38,0.8)');
-    ui.text(`SEED ${st.seed}  POS ${st.player.x},${st.player.y}  A:zoom B:close`, 88, 136, { size: 5, align: 'center', color: '#f8f4e8' });
+    ui.text(`POS ${st.player.x},${st.player.y}  A:zoom  START:pins  B:close`, 88, 136, { size: 5, align: 'center', color: '#f8f4e8' });
   }
 }

@@ -88,6 +88,7 @@ solo del modelo ECD.
 | 69 | Nielsen 1994 (heurística 6: reconocer antes que recordar); Game Accessibility Guidelines («dar el detalle de todos los controles») | **Tarjeta CONTROLS.** En OPTIONS, una sola pantalla con todas las teclas, el juego a una mano y el mando, con las palabras clave resaltadas. | `menu.js` |
 | 70 | Game Accessibility Guidelines y guías de subtítulos de la BBC (mostrar quién habla) | **Quién habla.** El cuadro de diálogo tiene una pestaña con el nombre de quien habla: los habitantes con un nombre inventado fijo y su pueblo («Raler · Nether Suncross»), los viajeros con su nombre y oficio, y los residentes de los interiores con su nombre. | `gen/people.js`, `dialog.js`, `main.js`, `overworld.js`, `interior.js` |
 | 71 | Jant, Haden, Uttal & Babcock 2014, *Child Development*; Pagano, Haden, Uttal & Cohen 2019, *Science Education* (conversar en casa después); Fiorella & Mayer 2013, 2014 (aprender explicando) | **«TALK ABOUT IT».** El resumen del atardecer termina con una forma de empezar una conversación sobre la criatura del día: describirla a alguien en casa y pedirle que adivine su regla, y luego explicarle cómo la PROBARÍAS. | `debrief.js`, `overworld.js` |
+| 72 | Darken & Sibert 1996, CHI (orientarse en mundos virtuales grandes: mapas, puntos de referencia y marcas propias); Chen & Stanney 1999 | **Marcas en el mapa.** START en el mapa abre PINS: marcar el lugar actual como NEST, CAMP, RARE ONE o COME BACK, o quitar la marca más cercana (máximo 12). Una marca fuera de vista se ve como una flecha de su color en el borde. Con CALM VISUALS, el jugador ya no parpadea en el mapa. | `map.js` |
 
 ---
 
@@ -2268,6 +2269,20 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Las otras dos variantes: preguntar qué probaría la otra persona primero, y explicar algo que notaste y algo que aún no sabes.
   - No se pide nada a cambio y no tiene puntaje.
 - **Verificación:** el resumen de un día con un encuentro incluye la línea con el nombre de la criatura.
+
+## Ciclo 72: tus propias marcas en el mapa (2026-12-18)
+
+- **Fuentes:**
+  - Darken & Sibert 1996, «Wayfinding strategies and behaviors in large virtual worlds» (CHI): en mundos grandes la gente se pierde, y la ayudan el mapa, los puntos de referencia y la posibilidad de dejar sus propias marcas;
+  - Chen & Stanney 1999: modelo de ayudas para orientarse.
+  - Además, la ciencia de campo es anotar DÓNDE: lo dice uno de los investigadores errantes del juego.
+- **Cambio:**
+  - En el mapa, START abre un menú para marcar el punto donde estás con una de cuatro etiquetas de color: NEST (bermellón), CAMP (azul), RARE ONE (violeta) o COME BACK (verde azulado). También permite quitar la marca más cercana, indicando a qué distancia está.
+  - Hay un máximo de 12 marcas: al pasar el límite se va la más vieja. Se guardan en la partida (`st.pins`).
+  - Las marcas fuera de la vista se dibujan como una flecha de su color en el borde, apuntando hacia ellas.
+  - La barra inferior ahora dice «A:zoom START:pins B:close», y ya no muestra la semilla.
+  - Con CALM VISUALS, el marcador del jugador queda fijo (ciclo 60).
+- **Verificación:** captura con una marca cercana con etiqueta, una flecha ▶ hacia una marca lejana al este y una ▲ hacia otra al norte; el menú ofrece quitar la más cercana.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
