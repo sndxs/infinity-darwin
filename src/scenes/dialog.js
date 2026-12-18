@@ -103,6 +103,13 @@ export class ChoiceScene {
     const inp = this.game.input, n = this.options.length;
     if (inp.pressed('up')) this.cursor = (this.cursor + n - 1) % n;
     if (inp.pressed('down')) this.cursor = (this.cursor + 1) % n;
+    // READ ALOUD (cycle 92): menus say the option under the cursor, and
+    // how many there are the first time (Game Accessibility Guidelines:
+    // menus usable with speech output; WCAG 4.1.2 name and position)
+    if (this.spoken !== this.cursor) {
+      speak(`${this.spoken === undefined ? `${n} choices. ` : ''}${this.options[this.cursor]}`);
+      this.spoken = this.cursor;
+    }
     if (inp.pressed('a')) { this.game.pop(); this.onSelect?.(this.cursor); }
     else if (inp.pressed('b') && this.cancelable) { this.game.pop(); this.onCancel?.(); }
   }

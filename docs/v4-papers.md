@@ -108,6 +108,7 @@ solo del modelo ECD.
 | 89 | Las mismas fuentes del ciclo 84 (Wood et al. 2018; Game Accessibility Guidelines): la voz debe cubrir todo el texto, no solo una parte | **READ ALOUD también en los libros.** La biblioteca y los documentos (ReaderScene) leen cada sección al abrirla (título y cuerpo, sin las marcas de estilo) y se callan al cerrar el libro. | `reader.js` |
 | 90 | Buzick & Stone 2014, *Educational Measurement* (metaanálisis de la lectura en voz alta como acomodación en pruebas); Li 2014 (metaanálisis) | **READ ALOUD en el autodiagnóstico.** La prueba de la evaluadora dibuja su propia pantalla, así que no tenía voz. Ahora lee cada pregunta con sus opciones numeradas y, al responder, la respuesta correcta y su explicación. Se calla al salir. | `assessment.js` |
 | 91 | Las del ciclo 84 (Wood et al. 2018; Game Accessibility Guidelines); auditoría de cobertura | **READ ALOUD en los encuentros.** Los encuentros, el corazón del juego, muestran sus mensajes en su propio recuadro y no en el diálogo común, así que no tenían voz. Ahora cada página se lee al aparecer. Se revisaron las demás escenas: solo el visor de código tiene texto propio, y es código, no prosa. | `encounter.js` |
+| 92 | Game Accessibility Guidelines («menús usables con salida de voz»); WCAG 4.1.2 (nombre, rol y posición de cada control) | **Menús con voz.** Con READ ALOUD, todo menú de opciones (`ChoiceScene`) dice cuántas opciones hay al abrirse y, al mover el cursor, la opción marcada. Así un jugador que no ve bien la pantalla puede navegar. | `dialog.js` |
 
 ---
 
@@ -2562,6 +2563,15 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - ya cubiertos en los ciclos 84, 89 y 90: diálogos, libros y documentos, y la prueba.
 - **Cambio:** `nextMsg()` llama a `speak(this.msg)` en cada página nueva. Cada página nueva interrumpe la anterior, igual que en el diálogo.
 - **Verificación:** con la voz interceptada y un Pavar, se leyeron «Field note: the Pavar is active by day.» y la página siguiente, una vez cada una.
+
+## Ciclo 92: menús que se escuchan (2026-12-18)
+
+- **Fuentes:**
+  - Game Accessibility Guidelines: si hay salida de voz, los menús también deben poder usarse con ella;
+  - WCAG 4.1.2: cada control debe exponer su nombre y su estado.
+  - Con los ciclos 84 y 89 a 91 se oía todo el texto, pero no las opciones. Quien depende de la voz podía oír una pregunta y no saber qué podía elegir.
+- **Cambio:** `ChoiceScene`, que usan todos los menús del juego, llama a `speak()` cuando cambia la opción bajo el cursor. La primera vez agrega cuántas opciones hay («12 choices. journal»). Con READ ALOUD apagado no cambia nada.
+- **Verificación:** con la voz interceptada, al abrir el menú se oyó «12 choices. journal», y al bajar una opción, «questions».
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
