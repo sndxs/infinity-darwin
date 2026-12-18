@@ -92,10 +92,13 @@ export function openFarms(game) {
   };
 
   const confirmRelease = (sp, on, j) => game.push(new ChoiceScene(game, {
-    x: 100, y: 4, w: 72, size: 7, lineH: 13, options: ['RELEASE', 'KEEP'],
+    // the safe choice comes first and holds the cursor (cycle 64): a quick
+    // double press must never undo hours of work (Shneiderman: permit easy
+    // reversal; Norman 2013 on slips), as in the title screen and quests
+    x: 100, y: 4, w: 72, size: 7, lineH: 13, options: ['KEEP', 'RELEASE'],
     onCancel: () => open(j),
     onSelect: (i) => {
-      if (i !== 0) return open(j);
+      if (i !== 1) return open(j);
       release(st, sp.id);
       game.say(on.kind === 'farm' ? `You release the ${sp.name} back into the wild. The ${kindName(sp, 'farm').toLowerCase()} is free for another species.` : `You hand the ${sp.name} reserve over to the rangers for good. You can start another reserve.`, () => open(j));
     },

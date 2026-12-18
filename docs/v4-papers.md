@@ -80,6 +80,7 @@ solo del modelo ECD.
 | 61 | Rello, Pielot & Marcos 2016, «Make it big!» (CHI: el tamaño de letra mejora la lectura con dislexia); Rello & Baeza-Yates 2013 (fuentes para dislexia); Game Accessibility Guidelines (tamaño de texto) | **LARGE TEXT.** Una opción que dibuja los diálogos con letra de 10 px y dos líneas por página. La paginación mejoró para todos: una oración larga ya no deja la anterior sola en una página. | `dialog.js`, `prefs.js`, `menu.js` |
 | 62 | Wilson & Linville 1982; Perry et al. 1993; Hamm et al. 2014 (reentrenamiento atribucional); Siler, Lee & Bero 2015, *PNAS* (los 14 papers más citados habían sido rechazados) | **El primer rechazo es normal.** La primera vez que la revisión por pares rechaza una regla, el juego agrega: todos los investigadores reciben rechazos; los 14 papers más citados de un estudio de tres revistas médicas habían sido rechazados primero; un rechazo no dice nada de TI, dice qué idea descartar y qué probar. | `menu.js` |
 | 63 | Nielsen 1994 (heurística 1: visibilidad del estado del sistema); Shneiderman, *Designing the User Interface* (las 8 reglas de oro: retroalimentación informativa) | **«SAVED ✓» visible.** El juego se guardaba solo cada 40 pasos sin decirlo. Ahora, junto a la fecha, aparece «SAVED ✓» durante 2 segundos (como mucho una vez por minuto), para que se sepa que se puede parar en cualquier momento. | `save.js`, `overworld.js` |
+| 64 | Shneiderman (reglas de oro: permitir deshacer, prevenir errores); Norman 2013, *The Design of Everyday Things* (los «deslices»); Nielsen 1994 (heurística 5: prevenir errores) | **Auditoría de acciones irreversibles.** Empezar un mundo nuevo, abandonar un encargo, vender y soltar una granja ya pedían confirmación. Solo el diálogo de soltar granja dejaba el cursor sobre la opción destructiva; ahora KEEP va primero, como en los demás. | `farms.js` |
 
 ---
 
@@ -2139,6 +2140,20 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - `saveGame` anota la hora del último guardado (`savedAt`);
   - el mapa muestra «SAVED ✓» en verde azulado a la izquierda de la fecha durante 2 segundos, como mucho una vez por minuto (el autoguardado cada 40 pasos haría ruido si saliera siempre).
 - **Verificación:** captura de «SAVED ✓» junto a «SPRING 1 · DAY».
+
+## Ciclo 64: que un doble clic no borre horas de trabajo (2026-12-18)
+
+- **Fuentes:**
+  - Shneiderman: permitir revertir acciones con facilidad y prevenir errores;
+  - Norman 2013, *The Design of Everyday Things*: los «deslices» de quien sabe lo que quiere pero aprieta dos veces;
+  - Nielsen 1994, heurística 5: prevenir errores.
+- **Auditoría:** se buscaron todas las acciones que no se pueden deshacer.
+  - Empezar un mundo nuevo con partida guardada pide confirmación, con KEEP MY SAVE primero.
+  - Abandonar un encargo pide confirmación, con KEEP primero.
+  - SELL ALL va primero, pero ahí ya entraste a vender.
+  - Soltar una granja o reserva pedía confirmación, pero con RELEASE primero: un doble toque de A soltaba la especie.
+- **Cambio:** en la confirmación de soltar, KEEP pasa a ser la primera opción y la que tiene el cursor, igual que en los demás diálogos.
+- **Verificación:** revisión de los demás diálogos de confirmación; `node --check`.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
