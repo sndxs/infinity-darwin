@@ -116,6 +116,7 @@ solo del modelo ECD.
 | 97 | Prueba de regresión con READ ALOUD prendido (control de calidad de los ciclos 84 y 89 a 96) | **Partida automática con voz** (voz interceptada; mundo 7777, texto instantáneo): unos 90 s, 43 pasos, 6 encuentros (alimentación y la tecla misteriosa REPEAT), 191 frases dichas. **Cero errores.** | (ninguno) |
 | 98 | Las del ciclo 61 (Rello, Pielot & Marcos 2016; WCAG 1.4.4, cambiar el tamaño del texto); auditoría de cobertura como en el ciclo 91 | **LARGE TEXT en los encuentros.** El recuadro de mensajes del encuentro tenía su propio formato fijo (letra 8, 3 renglones) e ignoraba la opción LARGE TEXT. Ahora usa el mismo `LOOK()` del diálogo: letra 10 en 2 renglones, paginada igual. | `dialog.js`, `encounter.js` |
 | 99 | Las de los ciclos 61 y 98 (Rello, Pielot & Marcos 2016; WCAG 1.4.4) | **LARGE TEXT en los libros.** El lector de libros y documentos usaba letra fija de 5. Con LARGE TEXT, ahora todo se agranda 1,3 veces (cuerpo, títulos y viñetas) y el interlineado y las líneas por pantalla se ajustan. Se sigue desplazando con ↑↓. | `reader.js` |
+| 100 | Auditoría de cobertura de READ ALOUD y LARGE TEXT (después de los ciclos 84 y 89 a 99) | **Lo que falta, por escrito.** Se listaron las pantallas que dibujan texto propio sin pasar por el diálogo, los menús ni el lector. Siguen sin voz ni letra grande el diario, el mapa, el árbol de familias, la creación de personaje, el formulario de opinión, los desafíos de Darwin y el escenario de historias. Quedan anotadas como trabajo pendiente. | `docs/v4-papers.md` |
 
 ---
 
@@ -2642,6 +2643,23 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - El interlineado pasa de 7 a 9 px y las líneas por pantalla se calculan con el alto disponible (105 px): 15 líneas normales, 11 grandes.
   - Con la opción apagada no cambia nada.
 - **Verificación:** captura del libro de Wu con LARGE TEXT: el texto entra a lo ancho y queda dentro del recuadro, con la indicación «v more» para seguir.
+
+## Ciclo 100: lo que todavía no cubren la voz y la letra grande (2026-12-18)
+
+- **Por qué:** los ciclos 84 y 89 a 99 llevaron READ ALOUD y LARGE TEXT a los diálogos, los menús, los libros, la prueba, los encuentros y los carteles. Una opción de accesibilidad promete algo, así que conviene escribir con honestidad dónde todavía no llega.
+- **Cómo:** se buscaron las escenas con `drawUI` propio que no usan `speak()`, `ChoiceScene` ni `game.say()` para su texto principal.
+- **Ya cubierto:** diálogos y carteles (con quién habla), todos los menús de opciones, libros y documentos, el autodiagnóstico, los mensajes, acciones, hipótesis y diseño de pruebas del encuentro, y los avisos del mapa.
+- **Pendiente** (pantallas con texto propio):
+  - `journal.js`: fichas de especies y ADN;
+  - `map.js`: etiquetas y barra inferior;
+  - `tree.js`: árbol de familias;
+  - `create.js`: creación de personaje;
+  - `feedback.js`: formulario de opinión;
+  - `challenge.js`: desafíos de Darwin;
+  - `stage.js`: escenario de las historias;
+  - `code.js`: visor de código, que no es prosa y puede quedar así.
+
+  Lo más útil sería empezar por el diario, la pantalla de referencia del jugador: una función que arme una descripción hablada de cada ficha, más una versión de letra grande con menos datos por pantalla.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
