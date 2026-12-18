@@ -106,6 +106,7 @@ solo del modelo ECD.
 | 87 | Nielsen 1994 (heurística 6: reconocer antes que recordar; heurística 10: ayuda y documentación); Game Accessibility Guidelines («detallar todos los controles») | **CONTROLS al día.** La tarjeta de controles del ciclo 69 suma las teclas de los ciclos 72, 83 y 86: START da una PISTA (hipótesis) o pone MARCAS (mapa), y ◀▶ muestra las notas como TABLA. El interlineado se ajusta para que todo quepa en una pantalla. | `menu.js` |
 | 88 | Zimmerman 2002 (fase de autorreflexión del aprendizaje autorregulado); Bannert & Reimann 2012 (indicaciones de reflexión); Di Stefano, Gino, Pisano & Staats 2016 (reflexionar después de practicar mejora el rendimiento) | **«THIS SITTING».** Al GUARDAR, una línea con lo que hiciste desde que te sentaste a jugar (especies nuevas, notas nuevas, papers aceptados) y una pregunta: ¿qué probarías primero la próxima vez? Solo cuentas reales; si no hubo avance, no aparece. | `save.js`, `menu.js`, `overworld.js` |
 | 89 | Las mismas fuentes del ciclo 84 (Wood et al. 2018; Game Accessibility Guidelines): la voz debe cubrir todo el texto, no solo una parte | **READ ALOUD también en los libros.** La biblioteca y los documentos (ReaderScene) leen cada sección al abrirla (título y cuerpo, sin las marcas de estilo) y se callan al cerrar el libro. | `reader.js` |
+| 90 | Buzick & Stone 2014, *Educational Measurement* (metaanálisis de la lectura en voz alta como acomodación en pruebas); Li 2014 (metaanálisis) | **READ ALOUD en el autodiagnóstico.** La prueba de la evaluadora dibuja su propia pantalla, así que no tenía voz. Ahora lee cada pregunta con sus opciones numeradas y, al responder, la respuesta correcta y su explicación. Se calla al salir. | `assessment.js` |
 
 ---
 
@@ -2537,6 +2538,19 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Fuentes:** las del ciclo 84. Si la voz cubre solo los diálogos, el jugador que la necesita queda fuera de los libros, que son justamente donde está el contenido más largo: biografías, glosario, explicaciones.
 - **Cambio:** `ReaderScene`, que muestra los libros de la biblioteca y los documentos del creador, llama a `speak()` una vez por sección cuando se abre. Lee el nombre de la sección y las líneas sin las marcas de estilo (#, +, !). Al cerrar, `hush()` detiene la voz.
 - **Verificación:** con la voz interceptada, el libro de Wu leyó «A LAW. Left and right. For a long time physicists took it for granted…». Al pasar a la segunda sección leyó «THE test. Cold cobalt. Chien-Shiung Wu…». Al cerrar con B se llamó a `cancel()` una vez.
+
+## Ciclo 90: la voz también en la prueba (2026-12-18)
+
+- **Fuentes:**
+  - Buzick & Stone 2014 y Li 2014: dos metaanálisis sobre leer en voz alta como acomodación en pruebas. Ayuda sobre todo a estudiantes con dificultades de lectura, porque así la prueba mide lo que saben y no cuánto les cuesta leer.
+  - Es justo el caso del autodiagnóstico: sus respuestas son evidencia para el perfil ECD, y una barrera de lectura la sesgaría.
+- **Revisión previa:** la prueba ya daba retroalimentación elaborada (respuesta correcta y explicación de cada ítem), así que no faltaba eso. Faltaba la voz, porque `TestScene` dibuja su propia pantalla y no usa el diálogo.
+- **Cambio:** `voice()` en `TestScene` habla una vez por estado:
+  - la pregunta, con «Option 1… Option 2…»;
+  - la respuesta: «Correct!», o «Not quite. The answer is: …», y luego la explicación;
+  - el resultado final.
+  - `hush()` al salir.
+- **Verificación:** con la voz interceptada, la pregunta se leyó con sus 4 opciones («Question 1. How do you collect DNA? Option 1: Read a book. …») y, tras una respuesta equivocada, «Not quite. The answer is: Choose sample in an encounter… Swab during an encounter, then sequence at a field station.».
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

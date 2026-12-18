@@ -9,6 +9,7 @@ import { INK, MUTED } from '../ui.js';
 import { ReaderScene } from './reader.js';
 import { ASSESSMENT_ARGUMENT } from '../validity.js';
 import { playerName } from '../avatar.js';
+import { speak, hush } from '../prefs.js';
 
 const LEVEL_COLORS = ['#d04040', '#e0a030', '#2a6dc6', '#2e9a46', '#1f7a7a', '#7a48b8', '#b0308a', '#1d2b26'];
 const GREEN = '#00805a', RED = '#bb4900', BLUE = '#2a6dc6'; // colour-blind safe (cycle 56)
@@ -217,9 +218,24 @@ export class TestScene {
 
   get item() { return this.items[this.i]; }
 
+  // READ ALOUD (cycles 84, 89) for the self-check too (cycle 90): reading the
+  // questions aloud is a standard test accommodation, and it helps most the
+  // students whose reading would otherwise hide what they know (Buzick &
+  // Stone 2014, meta-analysis; Li 2014, meta-analysis of read-aloud).
+  voice() {
+    const it = this.item, key = this.done ? 'done' : `${this.i}:${this.answered}`;
+    if (this.said === key) return;
+    this.said = key;
+    if (this.done) return speak(`Test complete. ${this.score} of ${this.items.length} correct.`);
+    if (this.answered === null) return speak(`Question ${this.i + 1}. ${it.prompt} ${it.options.map((o, k) => `Option ${k + 1}: ${o}.`).join(' ')}`);
+    const ok = this.answered === it.answer;
+    speak(`${ok ? 'Correct!' : `Not quite. The answer is: ${it.options[it.answer]}.`} ${it.explain}`);
+  }
+
   update() {
     const inp = this.game.input;
-    if (this.done) { if (inp.pressed('a') || inp.pressed('b')) this.game.pop(); return; }
+    this.voice();
+    if (this.done) { if (inp.pressed('a') || inp.pressed('b')) { hush(); this.game.pop(); } return; }
     if (this.answered !== null) {
       if (inp.pressed('a') || inp.pressed('b')) {
         this.answered = null;
@@ -228,7 +244,7 @@ export class TestScene {
       }
       return;
     }
-    if (inp.pressed('b')) { this.game.pop(); return; }
+    if (inp.pressed('b')) { hush(); this.game.pop(); return; }
     const n = this.item.options.length;
     if (inp.pressed('up')) this.cursor = (this.cursor + n - 1) % n;
     if (inp.pressed('down')) this.cursor = (this.cursor + 1) % n;
