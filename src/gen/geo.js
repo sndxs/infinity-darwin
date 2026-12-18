@@ -24,6 +24,8 @@ function centre(seed, i, j) {
   return { x: i * CONT_CELL + 32 + r.int(-170, 170), y: j * CONT_CELL + 32 + r.int(-170, 170) };
 }
 
+export const continentCentre = (seed, i, j) => centre(seed, i, j);
+
 // Which continent cell a point belongs to, and how far it is from the border.
 export function cellAt(seed, x, y) {
   const ci = Math.floor((x + CONT_CELL / 2 - 32) / CONT_CELL), cj = Math.floor((y + CONT_CELL / 2 - 32) / CONT_CELL);

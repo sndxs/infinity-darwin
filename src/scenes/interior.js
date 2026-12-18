@@ -14,6 +14,7 @@ import { openAssessment, ProfileScene } from './assessment.js';
 import { ChoiceScene } from './dialog.js';
 import { openMarket, openHospital, openShelter } from './market.js';
 import { openFunding } from './grants.js';
+import { fundNameAt } from '../gen/fund.js';
 import { openTrain, openFerry } from './train.js';
 import { openCreator } from './creator.js';
 import { openMicroscope } from './microscope.js';
@@ -39,7 +40,7 @@ export class InteriorScene {
     this.time = 0;
     this.turnHold = 0;
     this.justMoved = false;
-    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.bio ? `${town.name} BIOTECH LAB` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} LIBRARY` : building.hospital ? `${town.name} HOSPITAL` : building.shelter ? `${town.name} ANIMAL SHELTER` : building.museum ? `${town.name} MUSEUM` : building.boat ? (building.prof ? 'THE BOATHOUSE' : `${town.name} HARBOUR`) : building.prof ? `${town.name} ${PROFS[building.prof].front}` : `A house in ${town.name}`, t: 2 };
+    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.bio ? `${town.name} BIOTECH LAB` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} LIBRARY` : building.hospital ? `${town.name} HOSPITAL` : building.shelter ? `${town.name} ANIMAL SHELTER` : building.museum ? `${town.name} MUSEUM` : building.fund ? fundNameAt(game.world.seed, town.x, town.y) : building.boat ? (building.prof ? 'THE BOATHOUSE' : `${town.name} HARBOUR`) : building.prof ? `${town.name} ${PROFS[building.prof].front}` : `A house in ${town.name}`, t: 2 };
   }
 
   blocked(x, y, self) {
@@ -244,6 +245,13 @@ export class InteriorScene {
       if (npc.role === 'engineer') { openBiotech(this.game); return; }
       if (npc.role === 'ticket') { openTrain(this.game, this); return; }
       if (npc.role === 'ferry') { openFerry(this.game, this); return; }
+      if (npc.role === 'fund') {
+        const name = fundNameAt(this.game.world.seed, this.town.x, this.town.y).replace(/\b\w+/g, (w) => w[0] + w.slice(1).toLowerCase());
+        this.game.say([`Welcome to the ${name}. We are the public agency that pays for research on this continent.`,
+          'The prizes for your published papers and lineage links come from us, paid by the people of every town here.',
+          'You can apply for a grant right here, or at any LIBRARY computer.'], () => openFunding(this.game));
+        return;
+      }
       if (npc.role === 'resident') {
         const giftKey = `gift:${this.room.key}`;
         st.gifts = st.gifts || {};

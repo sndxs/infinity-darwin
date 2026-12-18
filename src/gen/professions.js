@@ -15,6 +15,7 @@
 // epistemic games: a profession is a way of knowing (skills, knowledge,
 // values, identity), so each initiation asks for a practice, a piece of
 // reasoning AND a professional value.
+import { townLand } from './land.js';
 import { RNG, hash32 } from '../rng.js';
 import { CAPITAL } from '../config.js';
 
@@ -266,12 +267,27 @@ export const isMember = (st, id) => !!st.guild?.[id]?.joined;
 export const memberships = (st) => PROF_IDS.filter((id) => isMember(st, id));
 
 // Which towns hide a guild: half of the towns (never the first one), one each.
+// Each guild settles where its science is: geologists where rock shows
+// (hills, volcanoes, deserts, tundra), botanists where plants thrive, the
+// insect hall where insects abound; the marine biologists need a shore (towns.js
+// checks it). Doctors, vets, microbiologists, anthropologists and the repair
+// shop can be anywhere people live.
+const SUITS = {
+  ento: ['meadow', 'forest', 'jungle', 'savanna', 'swamp', 'shore'],
+  geo: ['highland', 'volcanic', 'desert', 'tundra'],
+  marine: null, // set by the coast, not the biome
+  bot: ['meadow', 'forest', 'jungle', 'swamp', 'savanna', 'highland', 'shore'],
+};
+export function guildsFor(land) {
+  return PROF_IDS.filter((id) => (id === 'marine' ? land.coastal : !SUITS[id] || SUITS[id].includes(land.biome)));
+}
 export function guildFor(seed, node) {
   if (node.rx === 0 && node.ry === 0) return null;
   if (node.rx === CAPITAL.rx && node.ry === CAPITAL.ry) return null; // the capital keeps its Darwin Tower motto
   const r = new RNG(hash32(seed, node.rx, node.ry, 4242));
   if (r.next() >= 0.5) return null;
-  return PROF_IDS[r.int(0, PROF_IDS.length - 1)];
+  const ok = guildsFor(townLand(seed, node));
+  return ok[r.int(0, ok.length - 1)];
 }
 
 // The guild path: rank from the papers published on the guild's branch.

@@ -1,4 +1,5 @@
 // Start menu, bag, career screen and field-station publishing.
+import { fundNameAt } from '../gen/fund.js';
 import { DISCIPLINES, DISC_INFO, speciesById, getSpecies, branchOf } from '../species.js';
 import { PROFS } from '../gen/professions.js';
 import { sameRule, behaviourFor, counterexample, equivalent, ruleOf, speciesBehaviours, SAMPLE_TIERS, tierFor, paperTier, nextSample, paperPoints } from '../behaviours.js';
@@ -437,7 +438,7 @@ function evolutionRewards(st, sp, e, first, bySp, lines, add) {
       const prize = 15 + 5 * difficultyOf(sp); // harder puzzles pay more
       addMoney(st, prize);
       evidence(st, 'evo_link', true, sp.name, { b: 0.6 + 0.1 * sp.tier });
-      lines.push(`LINEAGE LINK! ${sp.name} and ${rel.map((x) => x.name).join(' and ')} are now joined in your tree of life. The Royal Society sends ${prize} ${CURRENCY}.`);
+      lines.push(`LINEAGE LINK! ${sp.name} and ${rel.map((x) => x.name).join(' and ')} are now joined in your tree of life. The ${fundNameAt(st.seed, st.player?.x ?? 0, st.player?.y ?? 0).replace(/\b\w+/g, (w) => w[0] + w.slice(1).toLowerCase())} sends ${prize} ${CURRENCY}.`);
     }
     // the longest run of sequenced generations through this species
     let lo = sp.tier, hi = sp.tier;

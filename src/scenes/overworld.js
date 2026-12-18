@@ -40,7 +40,7 @@ export const HAB_TILE = { [T.TALL]: 'grass', [T.FERN]: 'forest', [T.SCRUB]: 'des
   [T.SNOWBUSH]: 'snow', [T.REEDS]: 'swamp', [T.JUNGLE]: 'jungle', [T.DRYGRASS]: 'grass', [T.KELP]: 'reef' };
 const COVER = new Set([T.TALL, T.FERN, T.SCRUB]);
 // a guild hides behind an ordinary shop: its sign shows only the shop (the town's sign says the same)
-const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : b.hospital ? 'HOSPITAL' : b.shelter ? 'ANIMAL SHELTER' : b.museum ? 'MUSEUM' : b.prof ? PROFS[b.prof].front : b.boat ? 'HARBOUR' : '');
+const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : b.hospital ? 'HOSPITAL' : b.shelter ? 'ANIMAL SHELTER' : b.museum ? 'MUSEUM' : b.fund ? 'SCIENCE FUND' : b.prof ? PROFS[b.prof].front : b.boat ? 'HARBOUR' : '');
 
 // An active scent lure for this habitat, if any.
 export function activeLure(st, habitat) {

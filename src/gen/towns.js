@@ -1,7 +1,9 @@
 // Towns (research outposts) — generated per road node, then stamped into chunks.
 import { CHUNK, REGION, CAPITAL } from '../config.js';
 import { T, isSolid } from '../tiles.js';
-import { townName, TAGLINES } from './names.js';
+import { townName, LAND_LINES, PLACE_LINES } from './names.js';
+import { townLand, lookOf } from './land.js';
+import { isFundSeat } from './fund.js';
 import { RNG, hash32 } from '../rng.js';
 import { guildFor, PROFS } from './professions.js';
 import { coastDistance, isOcean } from './geo.js';
@@ -20,16 +22,18 @@ export const HARBOUR_REACH = 40; // a town this close to the coast has a harbour
 
 export function buildTown(seed, node, r) {
   const { x, y } = node;
+  const land = townLand(seed, node);
   const town = {
-    rx: node.rx, ry: node.ry, x, y,
-    name: townName(r), tagline: r.pick(TAGLINES),
+    rx: node.rx, ry: node.ry, x, y, land, look: lookOf(land),
+    name: townName(r, land), tagline: '',
   };
+  r.next(); // (the draw the old random tagline used: keeps the rest of the town as it was)
   // The four inner slots are the original layout; the outer four were added
   // later for markets and railway stations (and more houses).
   // v4: a HOSPITAL (a big building, so the town grows one tile) in about half
   // the towns, an ANIMAL SHELTER in some, and a secret guild in others.
   let gid = guildFor(seed, node);
-  if (gid === 'marine' && !shoreSpot(seed, node)) gid = 'bot'; // no shore in reach: the herbalists move in
+  if (gid === 'marine' && !shoreSpot(seed, node)) gid = 'anth'; // no shore in reach after all: the teahouse instead
   const origin = node.rx === 0 && node.ry === 0;
   const capital = node.rx === CAPITAL.rx && node.ry === CAPITAL.ry;
   const hosp = gid === 'doctor' || origin || capital || hash32(seed, node.rx, node.ry, 7171) % 100 < 45;
@@ -54,7 +58,7 @@ export function buildTown(seed, node, r) {
     town.buildings[options[tr.int(0, options.length - 1)]].test = true;
   }
   const outer = [4, 5, 6, 7].filter((i) => !town.buildings[i].hospital);
-  const free = (bd) => !bd.lab && !bd.test && !bd.shop && !bd.train && !bd.bio && !bd.tower && !bd.hospital && !bd.shelter && !bd.museum;
+  const free = (bd) => !bd.lab && !bd.test && !bd.shop && !bd.train && !bd.bio && !bd.tower && !bd.hospital && !bd.shelter && !bd.museum && !bd.fund;
   // an outer slot if one is left, else an inner house
   const take = () => (outer.length ? outer.splice(tr.int(0, outer.length - 1), 1)[0] : town.buildings.findIndex(free));
   if (capital) {
@@ -72,6 +76,8 @@ export function buildTown(seed, node, r) {
   const homes = () => town.buildings.filter(free);
   const pickHome = (salt) => { const h = homes(); return h.length ? h[hash32(seed, node.rx, node.ry, salt) % h.length] : null; };
   if (shelter) { const h = pickHome(7373); if (h) h.shelter = true; }
+  // the continent's SCIENCE FUND has its office here (gen/fund.js)
+  if (isFundSeat(seed, node)) { const h = pickHome(7474) || town.buildings.find((bd) => bd.shelter); if (h) { h.shelter = false; h.fund = true; town.fund = true; } }
   // v4: a secret guild in some towns, behind the place where its science is
   // done: the field station (microbes), the hospital, the animal shelter, a
   // museum (insects or rocks), or an ordinary-looking shop. The marine
@@ -107,6 +113,17 @@ export function buildTown(seed, node, r) {
   for (let i = 0; i < 6; i++) town.flowers.add(`${tr.int(x - 12, x + 12)},${tr.int(y - 6, y + 5)}`);
 
   town.style = townStyle(seed, node);
+  // the tagline says something true: the guild's clue, or else the land, the
+  // harbour or a building the town really has
+  if (!town.tagline) {
+    const facts = [...LAND_LINES[land.biome] || LAND_LINES.meadow];
+    if (town.boathouse?.ferry) facts.push(...PLACE_LINES.harbour, ...PLACE_LINES.harbour);
+    if (town.buildings.some((bd) => bd.hospital) && !origin) facts.push(...PLACE_LINES.hospital);
+    if (town.buildings.some((bd) => bd.shelter)) facts.push(...PLACE_LINES.shelter);
+    const green = ['meadow', 'forest', 'shore', 'jungle', 'swamp'].includes(land.biome); // an orchard of cactus feeds nobody
+    if (PLACE_LINES[town.style.kind] && (green || town.style.kind === 'plaza')) facts.push(...PLACE_LINES[town.style.kind]);
+    town.tagline = origin ? 'Where every expedition begins.' : facts[hash32(seed, node.rx, node.ry, 6161) % facts.length];
+  }
   town.npcDefs = [];
   const want = r.int(2, 4);
   for (let tries = 0; tries < 60 && town.npcDefs.length < want; tries++) {
@@ -146,7 +163,7 @@ export function townTile(town, x, y, cur) {
   const b = town.bounds;
   if (spurInTown(town).has(`${x},${y}`)) return T.RAIL; // the station's line, out through the tree ring
   if (x === b.x0 || x === b.x1 || y === b.y0 || y === b.y1) {
-    return cur === T.PATH || cur === T.BRIDGE ? T.PATH : T.TREE; // gaps where roads enter
+    return cur === T.PATH || cur === T.BRIDGE ? T.PATH : (town.look?.ring ?? T.TREE); // gaps where roads enter
   }
   for (const bd of town.buildings) {
     const v = buildingTile(bd, x, y);
@@ -158,7 +175,8 @@ export function townTile(town, x, y, cur) {
   for (const bd of town.buildings) {
     if (y === bd.door.y + 1 && x >= Math.min(bd.door.x, town.x) && x <= Math.max(bd.door.x, town.x)) return T.PATH;
   }
-  if (town.flowers.has(`${x},${y}`)) return T.FLOWER;
+  const look = town.look || lookOf(null);
+  if (town.flowers.has(`${x},${y}`)) return look.flower;
   const st = town.style || (town.style = townStyle(0, town));
   const dx = x - town.x, dy = y - town.y;
   // keep a free ring around buildings and doors so nothing gets walled in
@@ -166,10 +184,10 @@ export function townTile(town, x, y, cur) {
   if (st.kind === 'plaza' && !nearB && Math.abs(dx) <= 4 && Math.abs(dy) <= 3) return (dx + dy) % 2 ? T.PATH : T.DIRT;
   if (!nearB && Math.abs(dx) > 1 && Math.abs(dy) > 1) {
     const h = hash32(st.salt, x, y) % 100;
-    if (st.kind === 'park' && h < 14) return T.TREE;
-    if (st.kind === 'orchard' && (x + y) % 3 === 0 && x % 2 === 0) return T.TREE;
+    if (st.kind === 'park' && h < 14) return look.tree;
+    if (st.kind === 'orchard' && (x + y) % 3 === 0 && x % 2 === 0) return look.tree;
   }
-  return T.GRASS;
+  return look.ground;
 }
 
 // One building's tile at (x, y), or null when (x, y) is outside it.
@@ -184,7 +202,7 @@ export function buildingTile(bd, x, y) {
   }
   if (ly < 2) {
     return bd.lab ? T.ROOF_LAB : bd.test ? T.ROOF_TEST : bd.shop ? T.ROOF_SHOP : bd.train ? T.ROOF_TRAIN : bd.bio ? T.ROOF_BIO
-      : bd.museum ? T.ROOF_MUSEUM : bd.shelter ? T.ROOF_SHELTER : bd.boat ? T.ROOF_BOAT : bd.prof === 'bot' ? T.GLASS : T.ROOF;
+      : bd.museum || bd.fund ? T.ROOF_MUSEUM : bd.shelter ? T.ROOF_SHELTER : bd.boat ? T.ROOF_BOAT : bd.prof === 'bot' ? T.GLASS : T.ROOF;
   }
   return [T.WINDOW, T.DOOR, T.WALL, T.WINDOW][lx];
 }

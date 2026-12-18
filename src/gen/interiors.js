@@ -121,6 +121,14 @@ export function buildInterior(seed, town, b) {
     room.npcs.push({ x: 4, y: 2, pal: CLERK_PAL, role: 'clerk', fixed: true, dir: 'down' });
     const v = freeTile(room, r, [2, 7], [4, 6]);
     if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(SHOPPER_LINES) });
+  } else if (b.fund) {
+    // the continent's SCIENCE FUND: an office with the programme officer
+    set(1, 0, T.BOARD); set(4, 0, T.IWINDOW); set(5, 0, T.IWINDOW); set(8, 0, T.BOARD);
+    set(0, 1, T.SHELF); set(1, 1, T.SHELF); set(8, 1, T.TERMINAL); set(9, 1, T.PLANT);
+    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+    for (const x of [1, 2, 7, 8]) set(x, 5, T.BENCH);
+    set(0, 6, T.PLANT); set(9, 6, T.PLANT);
+    room.npcs.push({ x: 4, y: 2, pal: TICKET_PAL, role: 'fund', fixed: true, dir: 'down' });
   } else if (b.boat) {
     // the HARBOUR: a ferry office with a sea chart on the wall
     set(2, 0, T.RAILMAP); set(7, 0, T.IWINDOW); set(4, 0, T.IWINDOW);

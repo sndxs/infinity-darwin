@@ -57,6 +57,7 @@ solo del modelo ECD.
 | 38 | Observación del usuario: ¿de dónde sale el ADN de personas vivas? Debe enseñar la ética correcta | **Estudio de ADN con consentimiento.** Leer la muestra antigua (edad, que es humana) no necesita ADN de nadie. Saber quiénes son sus descendientes exige un ESTUDIO DE ADN que el pueblo acuerda: solo si ya te conoce (historias escuchadas con permiso) y con 5 decisiones de ética de investigación (propósito único, decir no sin presión, muestras codificadas sin nombres, retirarse cuando quieras, el pueblo decide sobre sus datos). Luego la comparación usa a los voluntarios del pueblo y dos paneles de referencia que consintieron | `guild.js`, `guilds.html` |
 | 39 | Pedido del usuario: ver el tren y los barcos avanzar por el mapa | **Vías, puertos y viajes visibles.** Todos los caminos fuera de los pueblos llevan una vía de tren (dibujada encima, con rectas, curvas y cruces). El tren sale de la estación, recorre la calle principal y sigue las vías de nodo en nodo por la ruta más corta en tierra, con locomotora, dos carros y humo; la cámara lo sigue (B: más rápido). Cada pueblo a menos de 40 casillas de la costa tiene un PUERTO en la orilla con FERRY a los puertos cercanos de la costa y de otros continentes; el barco navega por una ruta de mar (búsqueda en el océano). El tren ya no dice que hay que cruzar el mar nadando | `render.js`, `scenes/train.js`, `scenes/overworld.js`, `gen/towns.js`, `gen/interiors.js`, `scenes/interior.js`, `gen/surprises.js`, `tools/autopilot.js` |
 | 40 | Comentario del usuario sobre el ciclo 39: las vías deben ir aparte de los caminos, la estación debe mostrar cómo uno sube, los puertos deben estar en el mar y los barcos no deben entrar a tierra | **Ferrocarril propio, andén y muelles.** Las vías son líneas aparte (`gen/rails.js`): unen cruces junto a cada pueblo y no tocan pueblos, puertos ni mar; donde cruzan un camino hay paso a nivel y sobre ríos un puente. Cada estación tiene un ramal que sale por su pared lateral. Por dentro, la estación es un andén: el tren llega, caminas a la puerta, subes y parte; al llegar bajas en el andén del otro pueblo. Los puertos tienen un muelle que sale hacia el mar (en cualquier dirección) y un ferry amarrado al final; caminas por el muelle, subes y el barco (visto de lado, con cabina y bandera) navega solo por agua abierta, lejos de la costa | `gen/rails.js` (nuevo), `gen/pipeline.js`, `tiles.js`, `render.js`, `gen/towns.js`, `gen/interiors.js`, `scenes/interior.js`, `scenes/overworld.js`, `scenes/train.js`, `tools/autopilot.js` |
+| 41 | Decisiones del usuario sobre las inconsistencias: mundo 1, 2, 3 y 8, e historia H4 | **Pueblos coherentes con su lugar.** Cada pueblo mira su bioma dominante y si tiene la costa cerca (`gen/land.js`). Su suelo, sus árboles, sus flores y su anillo usan los materiales del bioma (nieve y pinos, arena y cactus, ceniza y basalto...). El nombre se arma con partes del lugar (Frostholm, Dunewell, Saltport). El lema dice algo verdadero del pueblo. Cada gremio se instala donde está su ciencia. Cada continente tiene una oficina de su SCIENCE FUND (en casa, en el pueblo inicial), que reemplaza a la «Royal Society» | `gen/land.js` y `gen/fund.js` (nuevos), `gen/names.js`, `gen/towns.js`, `gen/professions.js`, `gen/nodes.js`, `gen/geo.js`, `gen/interiors.js`, `scenes/interior.js`, `scenes/overworld.js`, `scenes/menu.js`, `darwin.js` |
 
 ---
 
@@ -1574,6 +1575,71 @@ mar, porque los barcos parecían aviones que entraban a tierra.
 - No hubo errores nuevos en la consola.
 - El piloto automático ahora espera hasta bajar en el andén y luego sale de la estación.
 
+
+## Ciclo 41: pueblos coherentes con su lugar
+
+Este ciclo aplica 5 de las decisiones del usuario sobre las inconsistencias (ver la sección siguiente).
+
+**El lugar de cada pueblo** (`townLand` en `gen/land.js`).
+- Se miran 25 puntos alrededor del pueblo y el centro cuenta triple. El bioma que más aparece es el
+  del pueblo.
+- También se anota si la costa está a menos de 40 casillas.
+
+**1. Aspecto.** `townTile` usa los materiales del bioma (`TOWN_LOOK`):
+- tundra: nieve, pinos y un anillo de pinos;
+- desierto: arena y cactus;
+- sabana: tierra y palmeras;
+- volcán: ceniza y basalto;
+- selva: palmeras;
+- tierras altas: un anillo de rocas;
+- pantano: barro en vez de flores.
+
+No se usan tiles de hábitat (matorral, juncos, pasto seco), para que no aparezcan criaturas salvajes
+en las calles.
+
+**2. Nombres** (`names.js`).
+- La primera parte viene del bioma (Frost-, Dune-, Cinder-, Vine-, Fen-, Crag-...).
+- La segunda viene de la forma del lugar: -port, -haven, -cove o -bay si hay costa cerca; -crest,
+  -ridge o -peak en tierras altas y volcanes; -mere o -marsh en lo húmedo; -well o -spring en lo
+  seco.
+- Ejemplos de la semilla 286: Frostholm, Smokeridge, Saltford, Icehaven y Dustton. La capital sigue
+  llamándose Meridian.
+
+**3. Lemas.**
+- Ya no son al azar. Un pueblo con gremio usa la pista de su gremio, como antes.
+- Los demás eligen entre hechos verdaderos: frases de su bioma, su puerto con ferry, su hospital, su
+  refugio, su plaza, y su parque o huerto (solo en biomas verdes: un huerto de cactus no alimenta a
+  nadie).
+- El pueblo inicial sigue diciendo «Where every expedition begins.»
+
+**8. Gremios** (`guildsFor` en `professions.js`).
+- Geólogos: tierras altas, volcanes, desierto y tundra.
+- Botánicos: biomas con plantas, no en desierto, tundra ni volcán.
+- Entomólogos: praderas, bosque, selva, sabana, pantano y costa.
+- Biólogos marinos: solo con la costa cerca.
+- Los demás gremios pueden estar en cualquier parte.
+- Si el gremio marino no encuentra orilla, el pueblo tiene la casa de té (antropología) en vez de
+  botánicos.
+
+**H4. El fondo de ciencia de cada continente** (`gen/fund.js`).
+- Cada continente tiene su SCIENCE FUND, la agencia pública que paga la investigación ahí.
+- Su oficina está en el pueblo más cercano al centro del continente. En el continente de inicio es
+  el pueblo inicial; `nodeSpot` en `nodes.js` decide dónde hay pueblo sin necesitar el mundo.
+- La oficina tiene techo de piedra y el letrero SCIENCE FUND.
+- Dentro, una funcionaria explica que el fondo paga los premios por artículos y por vínculos de
+  parentesco con dinero de la gente de todos los pueblos, y abre la postulación a becas.
+- El mensaje de LINEAGE LINK y el consejo de Darwin nombran al fondo del continente, en vez de a la
+  Royal Society.
+
+**Pruebas en el navegador** (semilla 286):
+- 149 pueblos en 21×21 regiones.
+- Los gremios quedan en biomas que tienen sentido; por ejemplo, ningún botánico en tundra.
+- Hay 5 sedes del fondo en la zona revisada, y cada una tiene su oficina.
+- Frostholm (tundra) se ve de nieve con pinos.
+- La oficina del fondo en el pueblo inicial funciona.
+- No hubo errores nuevos en la consola.
+- Detalle menor que queda: el letrero y el tablón de anuncios del pueblo tienen el pasto verde
+  dibujado como fondo.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
