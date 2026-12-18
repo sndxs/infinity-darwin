@@ -467,6 +467,7 @@ export function publishNotes(game, town, opts = {}) {
       if (rec.status !== 'claim') continue;
       const truth = ruleOf(sp, key);
       const study = `${sp.name} ${B.label(sp).toLowerCase()}: "${B.ruleText(sp, rec.hyp)}"`;
+      const cer = { conf: rec.conf || 0, risky: rec.risky || 0, inds: (rec.inds || []).length, notes: (rec.obs || []).length }; // for the CER summary (cycle 78)
       if (equivalent(B, rec.hyp, truth)) {
         evidence(st, 'peer_review', true, `${sp.name} ${B.label(sp).toLowerCase()}`, { task: taskOf(sp) });
         rec.status = 'done';
@@ -479,6 +480,11 @@ export function publishNotes(game, town, opts = {}) {
         const prize = 15 + 5 * difficultyOf(sp); // harder puzzles pay more
         addMoney(st, prize);
         lines.push(`ACCEPTED: ${study} (n=${SAMPLE_TIERS[rec.paper]}). +${prize} ${CURRENCY}.`, ...calibration(st, rec, true));
+        // CLAIM, EVIDENCE, REASONING (cycle 78): the structure of a scientific
+        // explanation, made visible for the first three papers and then faded
+        // (McNeill, Lizotte, Krajcik & Marx 2006; McNeill & Krajcik 2008;
+        // fading as in Renkl & Atkinson 2003, cycle 7).
+        if (st.papers <= 3) lines.push(`YOUR PAPER, IN THREE PARTS. CLAIM: ${B.ruleText(sp, truth)}. EVIDENCE: ${cer.notes} note${cer.notes === 1 ? '' : 's'} on ${cer.inds} individual${cer.inds === 1 ? '' : 's'}, ${cer.risky} of them risky tests the idea could have failed. REASONING: ${cer.risky ? 'it fit every case, including the ones where the rival ideas predicted something else.' : 'it fit every case you collected. (Tests where rival ideas disagree would make it stronger.)'}`);
         { const g = goalTick(st, 'paper'); if (g) lines.push(g); }
         if (vf > 0) lines.push(`You found the rule despite the variants (about ${Math.round(vf * 100)}% of individuals): a hard-won result.`);
         if (nextSample(rec) && !sampleTip) { sampleTip = true; lines.push(`Bigger samples make stronger papers: reach n=${nextSample(rec)} individuals for a follow-up paper.`); }

@@ -94,6 +94,7 @@ solo del modelo ECD.
 | 75 | Andersen et al. 2012, CHI («The impact of tutorials on games of varying complexity»); principio de preentrenamiento de Mayer | **Ayuda justo a tiempo en el menú.** La primera vez que abres JOURNAL, QUESTIONS, JOURNALS, QUESTS, CAREER o FARMS, una sola línea explica para qué sirve esa pantalla (por ejemplo, que JOURNALS son papers de OTROS investigadores y no tu diario). | `menu.js` |
 | 76 | Game Accessibility Guidelines («ninguna información esencial solo por sonido»); WCAG 1.1/1.3.3 (no depender de un solo sentido); ICO 2020, estándar 8 | **Nunca solo sonido.** Auditoría de los 85 efectos de sonido: solo uno avisaba un error únicamente con un pitido (el nombre vacío al crear personaje). Ahora también lo dice en pantalla. Esa pantalla agrega «A nickname is fine!»: no hace falta el nombre real. | `create.js` |
 | 77 | Butterfield & Metcalfe 2001 (efecto de hipercorrección); Metcalfe 2017, *Annual Review of Psychology* («Learning from errors») | **«REMEMBER?»** Cuando la revisión rechaza una afirmación hecha con FAIRLY o VERY SURE, el contraejemplo se guarda. La próxima vez que te encuentras con esa especie en ese puzzle, vuelve una sola vez: la pregunta en una página y la respuesta en la siguiente. | `menu.js`, `encounter.js` |
+| 78 | McNeill, Lizotte, Krajcik & Marx 2006, *Journal of the Learning Sciences*; McNeill & Krajcik 2008 (afirmación, evidencia y razonamiento); desvanecimiento como en Renkl & Atkinson 2003 | **Tu paper en tres partes.** En los tres primeros papers aceptados, el veredicto agrega «CLAIM / EVIDENCE / REASONING» con tus datos reales (notas, individuos, pruebas arriesgadas). Después el andamio desaparece. | `menu.js` |
 
 ---
 
@@ -2362,6 +2363,20 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - **En el próximo encuentro** con esa especie en ese puzzle, la introducción agrega en una página «REMEMBER? Last time you were sure, but a reviewer found this case: green berry 1. What did the Pavar do? (Think first, then press A.)». En la página siguiente: «It was: EATS. Your old idea said: NO.»
   - Sale una sola vez, sin puntaje, y queda en el registro.
 - **Verificación:** con una afirmación equivocada marcada VERY SURE, la revisión guarda el caso. En el siguiente encuentro con el Pavar (alimentación), pregunta y respuesta quedan en páginas separadas y después el caso se borra.
+
+## Ciclo 78: afirmación, evidencia, razonamiento (2026-12-18)
+
+- **Fuentes:**
+  - McNeill, Lizotte, Krajcik & Marx 2006, *Journal of the Learning Sciences*: enseñar la estructura de una explicación científica (afirmación, evidencia, razonamiento) mejoró las explicaciones escritas de los estudiantes, sobre todo cuando el andamio se retiraba poco a poco;
+  - McNeill & Krajcik 2008;
+  - el desvanecimiento de los ejemplos resueltos del ciclo 7 (Renkl & Atkinson 2003).
+- **Cambio:** en los tres primeros papers aceptados, después de ACCEPTED se agrega «YOUR PAPER, IN THREE PARTS» con datos reales del jugador:
+  - **CLAIM:** la regla;
+  - **EVIDENCE:** cuántas notas, sobre cuántos individuos y cuántas fueron pruebas arriesgadas;
+  - **REASONING:** si hubo pruebas arriesgadas, «encajó en todos los casos, incluso donde las ideas rivales predecían otra cosa». Si no las hubo, lo dice con honestidad y sugiere hacerlas.
+  - Desde el cuarto paper el andamio ya no aparece.
+- **Prueba de regresión** (después de los ciclos 54 a 77): el piloto automático jugó unos 80 segundos (seis encuentros y una afirmación lista para revisión) sin ningún error en la consola.
+- **Verificación:** con una afirmación correcta de 7 notas, 3 individuos y 3 pruebas arriesgadas, aparece «YOUR PAPER, IN THREE PARTS. CLAIM: Eats leaves and fruit. EVIDENCE: 7 notes on 3 individuals, 3 of them risky tests…».
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
