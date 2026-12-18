@@ -84,6 +84,7 @@ solo del modelo ECD.
 | 65 | Rhodes, Leslie, Yee & Saunders 2019, *Psychological Science* («hacer ciencia» y no «ser científico»); Lei et al. 2019; Mueller & Dweck 1998 (elogiar el proceso, no la capacidad) | **Lenguaje de acción.** Auditoría de los textos: «My daughter wants to be a scientist» pasa a «has started doing experiments of her own», y Darwin ya no dice «You have a naturalist's eye» (capacidad) sino «You looked closely before you answered» (proceso). | `dialogue.js`, `darwin.js` |
 | 66 | Miller, Nolla, Eagly & Uttal 2018, *Child Development* (metaanálisis Draw-a-Scientist, 78 estudios); Dasgupta & Asgari 2004 (modelos contraestereotípicos) | **Cinco libros nuevos de historia de la ciencia.** De unos 17 científicos nombrados, solo 2 eran mujeres y casi todos europeos. Se agregan Chien-Shiung Wu y Ibn al-Haytham (física), Barbara McClintock (biología), y Florence Nightingale y Katherine Johnson (matemática), cada uno con su lección de método. | `knowledge.js` |
 | 67 | Gollwitzer & Sheeran 2006 (intenciones de implementación «cuando… entonces…», metaanálisis de 94 estudios, d ≈ 0,65); Zimmerman 2002 (la planificación abre el ciclo de autorregulación) | **Un plan para mañana.** Tras el resumen del atardecer, el jugador puede elegir qué estudiar mañana (entre sus tres preguntas abiertas más avanzadas) o seguir sin plan. Al amanecer, el juego lo repite como «WHEN you meet X, THEN …», y un aviso aparece al encontrar esa especie. Opcional y sin puntaje. | `debrief.js`, `overworld.js` |
+| 68 | Game Accessibility Guidelines (más de un dispositivo de entrada; juego con una mano); Xbox Accessibility Guidelines; Yuan, Folmer & Harris 2011 | **Mando y una sola mano.** Soporte para cualquier mando estándar (cruceta o palanca, A/B, START, SELECT = mapa, gatillo = correr) y teclas Q = B y E = START, para jugar solo con la mano izquierda (WASD + ESPACIO + Q + E + SHIFT) o solo con la derecha (flechas + J + K + ENTER). | `input.js`, `main.js` |
 
 ---
 
@@ -2201,6 +2202,26 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - al elegir, el plan se guarda y se confirma;
   - al día siguiente, el recordatorio sale una vez;
   - el encuentro con la especie se marca una vez.
+
+## Ciclo 68: más de una forma de jugar (2026-12-18)
+
+- **Fuentes:**
+  - las Game Accessibility Guidelines («admitir más de un dispositivo de entrada», «permitir jugar con una mano»);
+  - las Xbox Accessibility Guidelines (entrada);
+  - Yuan, Folmer & Harris 2011, la revisión de accesibilidad en juegos que ya usamos en el ciclo 53.
+- **Auditoría:** el teclado ya tenía dos juegos de teclas (flechas o WASD, Z/ESPACIO/J para A, X/ESC/K para B), pero:
+  - B y START quedaban lejos de la mano izquierda;
+  - no había mando.
+- **Cambio:**
+  - Q = B y E = START. Con la mano izquierda sola: WASD + ESPACIO + Q + E + SHIFT. Con la derecha sola: flechas + J + K + ENTER.
+  - **Mando estándar (Gamepad API):**
+    - la cruceta o la palanca izquierda mueven;
+    - los botones de abajo y de la izquierda hacen A, y los de la derecha y de arriba hacen B;
+    - START abre el menú, SELECT el mapa y los gatillos superiores corren (respetan RUN como interruptor);
+    - se lee una vez por cuadro (`input.poll` desde `main.js`).
+- **Verificación con un mando simulado:**
+  - la palanca mueve 2 casillas y al soltarla se detiene;
+  - START abre el menú y B lo cierra.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

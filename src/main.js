@@ -69,6 +69,7 @@ class Game {
     const dt = Math.min(0.05, (t - this.last) / 1000);
     this.last = t;
     try {
+      this.input.poll?.(); // gamepads (input.js)
       if (this.input.pressed('mute')) this.toast = { text: audio.toggleMute() ? 'SOUND OFF' : 'SOUND ON', t: 1.2 };
       if (this.state && this.scenes.length) {
         this.state.playTime = (this.state.playTime || 0) + dt; // time played, for Darwin's visits
