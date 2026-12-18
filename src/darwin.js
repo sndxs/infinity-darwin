@@ -149,7 +149,7 @@ export function talkToDarwin(ow) {
     finishChallenge(st, D, id, lvl, !!ok);
     saveGame(st);
     ow.game.say([
-      ok ? 'Splendid work! You have a naturalist\'s eye.' : 'Never mind: that one was tricky. We will try something like it again before long.',
+      ok ? 'Splendid work! You looked closely before you answered: that is how naturalists work.' : 'Never mind: that one was tricky. We will try something like it again before long.',
       tip(st),
       `Here, take ${gift[2]}. I must be going... there is so much to see!`,
       'Charles waves his hat and wanders off into the field. You will meet him again.',

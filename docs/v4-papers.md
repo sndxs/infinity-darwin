@@ -81,6 +81,7 @@ solo del modelo ECD.
 | 62 | Wilson & Linville 1982; Perry et al. 1993; Hamm et al. 2014 (reentrenamiento atribucional); Siler, Lee & Bero 2015, *PNAS* (los 14 papers más citados habían sido rechazados) | **El primer rechazo es normal.** La primera vez que la revisión por pares rechaza una regla, el juego agrega: todos los investigadores reciben rechazos; los 14 papers más citados de un estudio de tres revistas médicas habían sido rechazados primero; un rechazo no dice nada de TI, dice qué idea descartar y qué probar. | `menu.js` |
 | 63 | Nielsen 1994 (heurística 1: visibilidad del estado del sistema); Shneiderman, *Designing the User Interface* (las 8 reglas de oro: retroalimentación informativa) | **«SAVED ✓» visible.** El juego se guardaba solo cada 40 pasos sin decirlo. Ahora, junto a la fecha, aparece «SAVED ✓» durante 2 segundos (como mucho una vez por minuto), para que se sepa que se puede parar en cualquier momento. | `save.js`, `overworld.js` |
 | 64 | Shneiderman (reglas de oro: permitir deshacer, prevenir errores); Norman 2013, *The Design of Everyday Things* (los «deslices»); Nielsen 1994 (heurística 5: prevenir errores) | **Auditoría de acciones irreversibles.** Empezar un mundo nuevo, abandonar un encargo, vender y soltar una granja ya pedían confirmación. Solo el diálogo de soltar granja dejaba el cursor sobre la opción destructiva; ahora KEEP va primero, como en los demás. | `farms.js` |
+| 65 | Rhodes, Leslie, Yee & Saunders 2019, *Psychological Science* («hacer ciencia» y no «ser científico»); Lei et al. 2019; Mueller & Dweck 1998 (elogiar el proceso, no la capacidad) | **Lenguaje de acción.** Auditoría de los textos: «My daughter wants to be a scientist» pasa a «has started doing experiments of her own», y Darwin ya no dice «You have a naturalist's eye» (capacidad) sino «You looked closely before you answered» (proceso). | `dialogue.js`, `darwin.js` |
 
 ---
 
@@ -2154,6 +2155,17 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Soltar una granja o reserva pedía confirmación, pero con RELEASE primero: un doble toque de A soltaba la especie.
 - **Cambio:** en la confirmación de soltar, KEEP pasa a ser la primera opción y la que tiene el cursor, igual que en los demás diálogos.
 - **Verificación:** revisión de los demás diálogos de confirmación; `node --check`.
+
+## Ciclo 65: hacer ciencia, no ser científico (2026-12-18)
+
+- **Fuentes:**
+  - Rhodes, Leslie, Yee & Saunders 2019, *Psychological Science* 30(3): presentar la ciencia como algo que se HACE («vamos a hacer ciencia») y no como una identidad («ser científicos») hizo que las niñas siguieran jugando un juego de ciencia tras equivocarse; en un estudio, abandonaron un 56 % menos. En los niños el efecto fue más variable. Los estudios fueron con niños pequeños; a los 12 o más años la evidencia es menor, pero el cambio no cuesta nada.
+  - Lei et al. 2019 (misma línea).
+  - Mueller & Dweck 1998: elogiar la capacidad («eres listo») baja la persistencia tras un fracaso; elogiar el proceso la sube (base del ciclo 1).
+- **Auditoría:** se buscó en todo el texto «be a scientist», «a natural», «genius», «talented» y similares. Hubo dos casos:
+  - una frase del ciclo 57: «My daughter wants to be a scientist now» pasa a «My daughter has started doing experiments of her own…»;
+  - el elogio de Darwin «You have a naturalist's eye» pasa a «You looked closely before you answered: that is how naturalists work».
+- **Verificación:** la búsqueda no encuentra más casos; `node --check`.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

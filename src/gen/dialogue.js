@@ -16,7 +16,10 @@ const NEWS_LINES = [
   (n, f) => [`Are you ${n}? You are the one who worked out ${f}!`, 'My cousin read your paper at the field station. Now the whole street is checking for themselves.'],
   (n, f) => [`${n}! I heard about your paper: ${f}.`, 'I always wondered about that. I never thought of TESTING it.'],
   (n, f) => [`Everyone at the market is talking about ${f}.`, `They say a researcher called ${n} found it. One careful test at a time, I suppose?`],
-  (n, f) => [`My daughter wants to be a scientist now, after hearing how you worked out ${f}.`, 'She has started a notebook. She writes down what she sees BEFORE she guesses why.'],
+  // "doing" science, not "being" a scientist: action words keep children,
+  // girls most of all, trying after a setback (Rhodes, Leslie, Yee & Saunders
+  // 2019; Lei et al. 2019). Cycle 65.
+  (n, f) => [`My daughter has started doing experiments of her own, after hearing how you worked out ${f}.`, 'She keeps a notebook now. She writes down what she sees BEFORE she guesses why.'],
 ];
 export function newsLine(st, npc, nowTicks) {
   const news = st?.news || [];
