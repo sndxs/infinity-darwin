@@ -63,6 +63,7 @@ solo del modelo ECD.
 | 44 | Decisión del usuario, mundo 10: día/noche y estaciones (vegetación, migraciones) | **Reloj del mundo.** El tiempo avanza con tus pasos y con los viajes (un día = 360 pasos; una estación = 4 días). Amanecer, día, atardecer y noche oscurecen el mapa, y de noche las ventanas brillan. La vegetación templada cambia: verde fresco con flores en primavera, dorada en otoño, escarchada en invierno. Cada especie animal tiene su horario (de día, de noche o al amanecer y atardecer) y algunas son migrantes que pasan el invierno lejos. De noche puedes descansar en cualquier edificio hasta el amanecer. La fecha y la hora se ven abajo a la derecha | `clock.js` (nuevo), `scenes/overworld.js`, `scenes/interior.js`, `scenes/encounter.js`, `scenes/underwater.js`, `tools/autopilot.js` |
 | 45 | Dos detalles menores del ciclo 41 | **Letreros sobre el suelo del pueblo y nombres sin repetir cerca.** El letrero y el tablón de anuncios ya no traen pasto pintado: se dibujan sobre el suelo vecino (nieve, arena, ceniza...). Los nombres de pueblo no se repiten dentro de 7 regiones en ninguna dirección, y lejos llevan un prefijo por bloque (New, Old, Upper...): un nombre solo vuelve a 21 regiones o más | `tiles.js`, `render.js`, `gen/names.js`, `gen/towns.js` |
 | 46 | Segunda lista de inconsistencias, tiempo y clima (1-7, 17-22) | **Estaciones locales, clima y tiempo real.** Hemisferios (al sur, estaciones al revés), estación húmeda y seca en tierras cálidas, lluvia/nieve/niebla en el mapa, granjas que descansan en la estación magra, duraciones en horas y días, ventanas que muestran el paisaje, encuentros y mar que oscurecen, regreso a la estación sin teletransporte. Detalle de cada decisión en `docs/registro-inconsistencias.md` | `clock.js`, `scenes/overworld.js`, `scenes/encounter.js`, `scenes/underwater.js`, `scenes/interior.js`, `scenes/menu.js`, `gen/farming.js`, `gen/surprises.js`, `gen/techdata.js`, otros textos |
+| 47 | Segunda lista, criaturas y ética (8-10, 23-28) | **Nada se le quita a un ser vivo.** Partes y esencias son cosas que mudan o dejan; la mascota solo de especies domesticables y ya no interviene en experimentos; voluntarios con té, no cebo; naufragios reportados como patrimonio; jardines con pocas semillas; cosechas por correo dentro del continente y paquetes en la estación de campo al otro lado del mar; informe del parque con el guardaparques. Detalle en `docs/registro-inconsistencias.md` | `pet.js`, `remnants.js`, `gen/farming.js`, `gen/techdata.js`, `scenes/encounter.js`, `scenes/underwater.js`, `scenes/farms.js`, `scenes/menu.js`, `gen/quests.js`, `gen/gadgets.js` |
 
 ---
 
@@ -1822,6 +1823,14 @@ archivos. En resumen, el reloj del ciclo 44 ahora es **local**: cada continente 
 estación (hemisferio sur al revés; tierras tropicales y secas con estación húmeda y seca) y
 su clima del día (lluvia, nieve, niebla), y todo lo que duraba «N pasos» dura horas o días
 del reloj. Granjas, migrantes, sorpresas, ventanas, encuentros y el mar siguen al reloj.
+
+## Ciclo 47: criaturas y ética (segunda lista, 8-10 y 23-28)
+
+Regla general que ordena las decisiones: **nada se le quita a un ser vivo, y nada que no
+sea tuyo se lleva**. Partes y esencias pasan a ser cosas mudadas o dejadas; la mascota solo
+observa; las personas son voluntarias; los naufragios se reportan. Las cosechas viajan por
+correo en el continente y en paquete por mar. Registro por punto en
+`docs/registro-inconsistencias.md`.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

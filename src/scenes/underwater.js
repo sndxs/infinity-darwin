@@ -153,11 +153,14 @@ export class UnderwaterScene {
     st.bag[item] = (st.bag[item] || 0) + 2;
     audio.sfx('item');
     evidence(st, 'forage', true, 'shipwreck');
-    logEvent(st, 'Salvaged a shipwreck');
-    const tales = ['The captain\'s log is soaked, but one page is readable: "Saw creatures no chart has named."',
-      'A brass compass, still pointing north.', 'A crate of jars: a naturalist\'s specimens, long ago dissolved.',
-      'A ship\'s bell, green with age. You leave it for the fish.'];
-    this.game.say([`A SHIPWRECK! You salvage ${cash} cr and 2 ${item === 'swab' ? 'DNA SWABS' : item.toUpperCase() + 'S'}.`, r.pick(tales)]);
+    logEvent(st, 'Found and reported a shipwreck');
+    // cycle 47: an old wreck is heritage, like the old coins: you leave it as
+    // it is and report it. What you bring up is the lost cargo of a supply
+    // boat (sealed crates), and the harbour pays a finder's fee for the report.
+    const tales = ['You note its position and leave the old hull as it is: the harbour museum will want to know.',
+      'A brass compass lies in the sand. You sketch it and leave it there: a wreck is a site, not a shop.',
+      'Its bell is green with age. You leave it for the fish and the archaeologists.'];
+    this.game.say([`A SHIPWRECK! Beside it, sealed crates from a lost supply boat: 2 ${item === 'swab' ? 'DNA SWABS' : item.toUpperCase() + 'S'}. The harbour pays you ${cash} cr for reporting the wreck.`, r.pick(tales)]);
   }
 
   draw(g) {
@@ -197,6 +200,6 @@ export class UnderwaterScene {
     ui.text('AIR', 10, 9, { size: 6 });
     ui.bar(28, 10, 40, this.air / this.maxAir, this.air < 15 ? '#d04040' : '#3d9ad0');
     ui.text(`under the ${this.cont.home ? 'home sea' : `sea of ${this.cont.name}`}`, 172, 6, { size: 4.5, align: 'right', color: '#ffffff' });
-    ui.text('A: salvage  B: surface', 172, 134, { size: 4.5, align: 'right', color: '#ffffff' });
+    ui.text('A: look closer  B: surface', 172, 134, { size: 4.5, align: 'right', color: '#ffffff' });
   }
 }

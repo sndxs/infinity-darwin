@@ -46,7 +46,7 @@ export function openFarms(game) {
       row: (it) => {
         if (it === 'how') return { name: 'HOW?', sub: 'farms and reserves' };
         const { sp, k, on } = it;
-        if (on) return { sp, name: sp.name, sub: `${kindName(sp, on.kind)} · next in ${nextYield(st, on)}`, subColor: GOOD };
+        if (on) return { sp, name: sp.name, sub: `${kindName(sp, on.kind)} · next in ${span(nextYield(st, on))}${on.held ? ` · ${on.held} parcel${on.held > 1 ? "s" : ""} waiting` : ""}`, subColor: GOOD };
         if (k.ready) return { sp, name: sp.name, sub: `ready: ${k.farm ? kindName(sp, 'farm') : 'RESERVE'}`, subColor: BLUE };
         return { sp, name: sp.name, sub: `behaviours ${k.done}/${k.total}${k.needDna && !k.dna ? ' · DNA' : ''}` };
       },
@@ -83,10 +83,10 @@ export function openFarms(game) {
         logEvent(st, `Started a ${kindName(sp, on2.kind).toLowerCase()} for the ${sp.name}`);
         saveGame(st);
         game.say(on2.kind === 'farm'
-          ? [`You set up a ${kindName(sp, 'farm').toLowerCase()} for the ${sp.name}, using everything you know about what it eats and where it settles.`, `Every ${span(yieldEvery('farm')).replace("about ", "")} or so of travel it gives you ${remnantName(sp, 'part')} or ${remnantName(sp, 'essence')}, wherever you are.`]
+          ? [`You set up a ${kindName(sp, 'farm').toLowerCase()} for the ${sp.name}, using everything you know about what it eats and where it settles.`, `Every ${span(yieldEvery('farm')).replace("about ", "")} or so of travel it gives you ${remnantName(sp, 'part')} or ${remnantName(sp, 'essence')}, by the post, anywhere on this continent. (Across the sea, it waits for you at any FIELD STATION.)`]
           : [`The ${sp.name}'s home becomes a protected zone of the national park. Its ranger, ${withPronoun(rangerOf(st, sp))}, meets you there.`,
             branchOf(sp)?.id === 'fossil' ? '"Park rules: nothing leaves the fossil bed without a record of where it lay. I keep the collectors out."' : '"Park rules: no captures and no cages. They breed wild, here, in their own time. I count them and keep poachers out."',
-            `"Every ${span(yieldEvery('reserve')).replace("about ", "")} or so I will send you what they shed (for a fossil bed, the loose rocks around it). And the park trust pays you ${STIPEND} cr for the counts."`], () => open(j));
+            `"Every ${span(yieldEvery('reserve')).replace("about ", "")} or so I will send you what they shed (for a fossil bed, the loose rocks around it). I count them; you write up the park report from my counts, with both our names on it, and the park trust pays you ${STIPEND} cr for it."`], () => open(j));
       },
     }));
   };

@@ -2,7 +2,7 @@
 // Two kinds:
 //   - a young CREATURE that joins you in a story, follows you around the map
 //     and gets into curious situations with the creatures you observe.
-//     Sometimes its antics are useful: it nudges something toward the
+//     Sometimes it notices something happening on its own near the
 //     creature and you get one more real observation (a cheeky lab assistant).
 //   - the SPIRIT OF A TOWN (anthropology): people are never kept, but a
 //     community you work with can walk with you, as a little light. It has no
@@ -14,6 +14,7 @@ import { specimenSprite as specimenSpriteOf } from './sprites.js';
 import { behaviourFor, ruleOf, buildCandidates } from './behaviours.js';
 import { RNG } from './rng.js';
 import { logEvent } from './ecd/model.js';
+import { farmability } from './gen/farming.js';
 
 const NAMES = ['Pip', 'Biscuit', 'Noodle', 'Mochi', 'Pebble', 'Sprout', 'Waffle', 'Fig', 'Tofu', 'Bean', 'Comet', 'Pickle'];
 
@@ -51,7 +52,10 @@ export function petCandidate(st) {
   // a creature friend is never a person (a community walks with you as its
   // spirit instead), a germ, a fossil or a deep-sea creature. Digital life
   // can be: a little pattern that keeps redrawing itself beside you.
-  const petable = (sp) => sp.kind !== 'plant' && (!branchOf(sp) || sp.automaton);
+  // cycle 47: only a species that can live with people (one you could farm)
+  // becomes a friend. A wild, shy or venomous species stays wild: the park
+  // rules and "it panics behind fences" hold for friends too.
+  const petable = (sp) => sp.kind !== 'plant' && (!branchOf(sp) || sp.automaton) && farmability(sp).farm;
   const farmed = (st.farms || []).map((f) => speciesById(st.seed, f.sp)).filter(petable);
   if (farmed.length) return { sp: farmed[(st.steps || 0) % farmed.length], from: 'farm' };
   const seen = Object.entries(st.journal || {}).filter(([, e]) => e.seen > 0)
@@ -157,22 +161,25 @@ function spiritMoment(enc, when) {
   ])];
 }
 
-// what the pet does when its antics set up a natural experiment, by behaviour
+// what the pet notices when a natural experiment happens on its own, by behaviour
 const NUDGE = {
-  any: ['knocks something toward the creature by accident. You note what happens.'],
-  court: ['starts showing off. The creature is distracted... and a rival turns up.', 'does a little dance. It is terrible, but it gets things going.'],
-  'Biology.feed': ['drops a snack it was hoarding right in front of the creature!', 'rolls a morsel over with its nose, as if offering it.'],
-  'Biology.hunt': ['scares up some prey from the grass!', 'chases something out of a bush, straight toward the creature.'],
-  'Biology.habitat': ['digs a hole. The weather changes while you both watch.', 'curls up to nap; the temperature shifts as the hours go by.'],
-  'Chemistry.feed': ['rolls a shiny crystal over to the creature.', 'licks a salty rock, then pushes it toward the creature.'],
-  'Chemistry.hunt': ['tips a little bowl of mixture over. Whoops, a reaction!', 'mixes two puddles with its paws.'],
-  'Chemistry.habitat': ['splashes the creature with puddle water.', 'dips its tail in a strange puddle and flicks it at the creature.'],
-  'Physics.feed': ['shakes a dewdrop and the light flashes a new colour.', 'moves a leaf; the light on the creature changes.'],
-  'Physics.hunt': ['pushes a stone off a ledge. It bounces!', 'drops something from a branch, on purpose this time.'],
-  'Physics.habitat': ['knocks a pebble into the water. Splash!', 'drops something into the pond to see what happens.'],
-  'Math.feed': ['scatters a pile of seeds. Some get counted, some get eaten.', 'brings a pawful of seeds. How many? Count them!'],
-  'Math.hunt': ['knocks over a pile of stones, and the creature rebuilds it.', 'adds a stone to the pile. The creature sighs and continues.'],
-  'Math.habitat': ['runs through the group and they regroup.', 'herds a few more of them over.'],
+  // cycle 47: the friend never meddles with the creature (no food, no scaring,
+  // no splashing). It NOTICES things that happen on their own, so the note is a
+  // natural observation and the creature is left in peace.
+  any: ['freezes and stares at something. You look too, and note what happens.'],
+  court: ['goes very still: a rival has just turned up on its own.', 'pricks up its ears. Something is about to happen between them.'],
+  'Biology.feed': ['sniffs the air: food has fallen near the creature on its own.', 'points its nose at a morsel the creature has just found.'],
+  'Biology.hunt': ['crouches low: prey is moving in the grass near the creature.', 'stares at a bush where something small is stirring.'],
+  'Biology.habitat': ['curls up beside you while the weather changes.', 'naps; the temperature shifts as the hours go by.'],
+  'Chemistry.feed': ['sits by a shiny crystal the creature has just found.', 'watches the creature lick a salty rock.'],
+  'Chemistry.hunt': ['flinches at a fizz: two puddles have run together after the rain.', 'watches a puddle bubble where the ground is warm.'],
+  'Chemistry.habitat': ['backs away from a puddle the creature has stepped into.', 'watches rain fall into a strange puddle by the creature.'],
+  'Physics.feed': ['blinks: the light has changed on the creature.', 'looks up as a cloud moves and the light shifts.'],
+  'Physics.hunt': ['jumps as a stone falls from a ledge on its own. It bounces!', 'watches a twig drop from a branch.'],
+  'Physics.habitat': ['watches ripples spread in the pond.', 'looks at the water: something just fell in.'],
+  'Math.feed': ['sits quietly while the creature sorts a pile of seeds.', 'watches the creature count its seeds. How many?'],
+  'Math.hunt': ['watches a pile of stones topple, and the creature rebuild it.', 'tilts its head as the creature adds a stone to the pile.'],
+  'Math.habitat': ['watches the group split and regroup.', 'notices a few more of them wandering over.'],
 };
 
 // ---------------------------------------------------------------- the friend menu

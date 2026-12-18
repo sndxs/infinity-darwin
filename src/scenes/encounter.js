@@ -552,12 +552,12 @@ export class EncounterScene {
     if (kind === 'test' && this.freeTests > 0) return false;
     if (kind === 'watch' && this.freeWatches > 0) return false;
     if (this.patience > 0) return false;
-    this.say(this.plant ? 'You have handled this plant enough for one visit: any more and you would damage it. You can still choose a HYPOTHESIS, or LEAVE.' : `${this.sp.name} won't sit still any longer. You can still choose a HYPOTHESIS, or LEAVE.`);
+    this.say(this.plant ? 'You have handled this plant enough for one visit: any more and you would damage it. You can still choose a HYPOTHESIS, or LEAVE.' : (this.sp.human ? 'The volunteers have to get home now: thank them for their time. You can still choose a HYPOTHESIS, or LEAVE.' : `${this.sp.name} won't sit still any longer. You can still choose a HYPOTHESIS, or LEAVE.`));
     return true;
   }
 
   lowPatience(lines) {
-    if (this.patience === 1) lines.push(this.plant ? 'The plant is wilting a little from all the handling...' : `${this.sp.name} is getting restless...`);
+    if (this.patience === 1) lines.push(this.plant ? 'The plant is wilting a little from all the handling...' : (this.sp.human ? 'The volunteers glance at the clock...' : `${this.sp.name} is getting restless...`));
     if (this.patience === 0) lines.push(this.plant ? 'The sun is going down!' : `${this.sp.name} is losing interest!`);
     return lines;
   }
@@ -817,7 +817,8 @@ export class EncounterScene {
     evidence(this.game.state, 'bait_timing', this.patience <= 2, `patience ${this.patience}`);
     bag.bait--;
     this.patience += 3;
-    this.say([`You toss some bait. ${this.sp.name} settles down.`, 'Patience +3!']);
+    // cycle 47: people are volunteers, not animals: you offer them tea, not bait
+    this.say(this.sp.human ? ['You put the kettle on and share some snacks. The volunteers are happy to stay a little longer.', 'Patience +3!'] : [`You toss some bait. ${this.sp.name} settles down.`, 'Patience +3!']);
   }
 
   useSuperBait() {
@@ -825,7 +826,7 @@ export class EncounterScene {
     st.items.superBait--;
     this.patience += 6;
     audio.sfx('item');
-    this.say([`You open the SUPER BAIT. ${this.sp.name} is delighted.`, 'Patience +6!']);
+    this.say(this.sp.human ? ['You bring out a proper lunch for everyone. The volunteers are delighted.', 'Patience +6!'] : [`You open the SUPER BAIT. ${this.sp.name} is delighted.`, 'Patience +6!']);
   }
 
   useLens() {

@@ -26,3 +26,21 @@ Verificado en el navegador (semilla 286): un año completo de estaciones y lluvi
 un continente tropical del sur en ESTACIÓN SECA mientras en casa es primavera; otoño dorado
 con lluvia en el mapa; encuentro nocturno oscurecido; textos de duración; sin errores de
 consola.
+
+## Ciclo 47: criaturas y ética
+
+| # | Decisión | Dónde |
+|---|----------|-------|
+| 8 | Solo una especie **que puede vivir con personas** (una que podrías criar) llega a ser tu amiga. Las salvajes, tímidas, venenosas o migrantes se quedan en el campo. Las mascotas que ya existen en partidas guardadas se mantienen (no se quita una amiga). | `pet.js` (`petCandidate`) |
+| 9 | Las cosechas llegan **por correo** a cualquier punto del continente de la granja. Si estás al otro lado del mar, esperan como paquete y cualquier ESTACIÓN DE CAMPO te las reenvía al entrar. La lista de granjas muestra los paquetes en espera. | `farming.js` (`collectHeld`), `menu.js`, `farms.js` |
+| 10 | Nada se le quita a una criatura viva: las PARTES son cosas que **mudan o dejan** (vaina de garra, colmillo mudado, escama, pelaje de invierno, pétalo caído) y las ESENCIAS salen de eso, de marcas de olor o del néctar. 24 nombres de partes renombrados (adiós «ojo reflectante», «grasa de joroba», «saco de tinta»...). Se explica una vez al encontrar la primera. | `techdata.js`, `remnants.js` |
+| 23 | A los voluntarios humanos no se les tira cebo: se les ofrece té y comida, y al final «tienen que volver a casa» en vez de «no se quedan quietos». | `encounter.js` |
+| 24 | La mascota ya **no interviene** en los experimentos (no deja comida, no espanta presas, no salpica): solo nota cosas que pasan solas, y esa observación natural sigue contando. | `pet.js` (`NUDGE`) |
+| 25 | Los naufragios son patrimonio, como las monedas: los dejas como están y **los reportas**; el puerto paga una recompensa por el aviso. Lo que te llevas son cajas selladas de un bote de suministros perdido. El botón dice «look closer», no «salvage». | `underwater.js` |
+| 26 | Los jardines se hacen **con pocas semillas** de plantas distintas; las plantas silvestres se quedan donde están. La misión del herbario pide notas para una guía de campo y deja las plantas creciendo. | `farming.js`, `quests.js` |
+| 27 | Sin cambio de mecánica: el señuelo ya funcionaba solo en el hábitat propio de la especie. Ahora el texto lo dice («las acerca donde ya viven, nunca las saca de su hogar»). | `gadgets.js` |
+| 28 | El guardaparques cuenta; tú **escribes el informe** del parque con sus conteos, con los dos nombres, y el fondo del parque paga por el informe. | `farms.js` |
+
+Verificado (semilla 286): granja en casa entrega; al otro continente deja paquete y la
+estación lo entrega; una especie migrante no se puede criar; la mascota sale de una especie
+domesticable; el primer resto explica de dónde viene.

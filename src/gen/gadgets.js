@@ -239,5 +239,5 @@ export function makeLure(st, sp) {
   st.money -= LURE_COST;
   const steps = LURE_STEPS * fx(st).lureTime;
   st.lure = { sp: sp.id, until: ticks(st) + steps };
-  return `Lure for ${sp.name} ready. It works in ${HABITATS[sp.habitat].where} for the next ${span(steps)}.`;
+  return `Lure for ${sp.name} ready. It works in ${HABITATS[sp.habitat].where} for the next ${span(steps)}: it only draws them closer where they already live, never out of their home.`;
 }

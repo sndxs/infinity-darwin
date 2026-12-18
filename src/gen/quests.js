@@ -80,7 +80,7 @@ export function boardQuests(world, town, steps) {
       const x = town.x + r.int(-25, 25), y = town.y + r.int(-25, 25);
       const sp = plantAt(world.seed, x, y, biomeAt(world.seed, x, y), origin);
       Object.assign(q, { goal: 3, plant: true, title: 'Botanical survey',
-        text: `${giver.name}, ${giver.role}: "Rare plants grow in the wild around here, like ${sp.name}. Could you study a few for my herbarium?"`,
+        text: `${giver.name}, ${giver.role}: "Rare plants grow in the wild around here, like ${sp.name}. Could you study a few for my field guide? Leave them growing: I only need your notes."`,
         task: (g) => `Study ${g} different rare plants (any species).`,
         reward: { money: 35, swab: 1, journal: 1 } });
     } else {

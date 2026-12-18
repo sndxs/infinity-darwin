@@ -1,8 +1,10 @@
 // Remnants: what creatures and plants leave behind at the end of an encounter.
 // Every species has exactly two:
-//   PART    - a piece of its body (a digging claw, a fin ray, a petal...) used
-//             to build its family's technology and to run its machine;
-//   ESSENCE - a substance (musk, venom, nectar...) with two chemical
+//   PART    - something it SHED or left (a claw sheath, a moulted scale, a
+//             fallen petal...): never cut from a living creature (cycle 47).
+//             Used to build its family's technology and to run its machine;
+//   ESSENCE - a substance taken from what it left (musk on a scent mark,
+//             nectar, a drop of venom on a shed fang...) with two chemical
 //             properties, mixed with other species' essences into special
 //             items and medicines.
 // Both carry DNA: finding one gives a free sample for the sequencer.
@@ -35,6 +37,7 @@ export function rollRemnant(st, sp, group, { force = null, rand = Math.random } 
   const name = remnantName(sp, kind);
   const lines = [sp.kind === 'plant' ? `Before you go, you collect something from the ${sp.name}... ${kind === 'essence' ? 'some' : 'a'} ${name}!` : `As it leaves, the ${sp.name} leaves something behind... ${kind === 'essence' ? 'some' : 'a'} ${name}!`];
   lines.push(kind === 'part' ? 'A PART: the BIOTECH LAB builds technology from it.' : 'An ESSENCE: mix it with other species\' essences at the BIOTECH LAB.');
+  if (!(st.flags ||= {}).remnantEthics) { st.flags.remnantEthics = true; lines.push('Nothing is ever taken from a living creature: PARTS are things they shed or leave behind (moults, sheaths, fallen petals), and ESSENCES come from those, or from scent marks and nectar.'); }
   st.samples ||= [];
   st.samples.push({ sp: sp.id, ind: ind.id, from: kind });
   if (st.samples.length > 60) st.samples.shift();

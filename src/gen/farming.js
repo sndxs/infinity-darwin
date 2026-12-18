@@ -9,6 +9,7 @@
 // only be protected in a RESERVE: rangers collect what they shed (and a
 // conservation trust pays a small stipend), slower than a farm.
 import { localSeason, isMigrant } from '../clock.js';
+import { continentAt } from './geo.js';
 import { hash32 } from '../rng.js';
 import { speciesById, branchOf } from '../species.js';
 import { harvest, yieldsOf, MATS } from './materials.js';
@@ -39,7 +40,7 @@ const TAME_REASONS = [
 
 // Can this species be farmed, and why (not)?
 export function farmability(sp) {
-  if (sp.kind === 'plant') return { farm: true, reason: 'Plants grow from cuttings and seeds: you can keep them in a GARDEN.' };
+  if (sp.kind === 'plant') return { farm: true, reason: 'Plants grow from seeds: you can keep them in a GARDEN. A few seeds from different plants are allowed; the wild plants stay where they are.' };
   const br = branchOf(sp)?.id;
   if (br === 'automata') return { farm: true, reason: 'It is a program: you can keep it running on a computer, a little SERVER FARM.' };
   if (br === 'human') return { farm: false, never: true, reason: 'People are never kept or farmed. What an anthropologist tends is a PARTNERSHIP with a community (at the teahouse): favours, gifts and knowledge, built on trust.' };
@@ -112,6 +113,14 @@ export function stepFarms(st) {
       out.push(`${sp.name} ${f.kind === 'farm' ? (sp.kind === 'plant' ? 'garden rests' : 'farm rests') : 'reserve is empty (migrants away)'} for the ${L.name.toLowerCase()}`);
       continue;
     }
+    // cycle 47: the post carries a harvest anywhere on the farm's continent.
+    // Across the sea it waits, and a field station forwards it (collectHeld).
+    if (!sameContinent(st, f)) {
+      if (f.kind === 'farm' && f.sick) continue;
+      f.held = (f.held || 0) + 1;
+      out.push(`${sp.name} ${f.kind === 'reserve' ? 'reserve' : sp.kind === 'plant' ? 'garden' : 'farm'}: a parcel waits for you (any FIELD STATION)`);
+      continue;
+    }
     // v4: farms (not reserves) can fall ill: no harvest until the animal
     // shelter's vet has been (FARM VISIT)
     if (f.kind === 'farm') {
@@ -135,6 +144,30 @@ export function stepFarms(st) {
     if (f.kind === 'reserve') { st.money = (st.money ?? 0) + STIPEND; out.push(`+${STIPEND} cr`); }
   }
   return out;
+}
+
+const sameContinent = (st, f) => {
+  const a = continentAt(st.seed, f.x ?? 0, f.y ?? 0), b = continentAt(st.seed, st.player?.x ?? 0, st.player?.y ?? 0);
+  return a.i === b.i && a.j === b.j;
+};
+
+// At a field station: parcels from farms on other continents arrive.
+export function collectHeld(st) {
+  const lines = [];
+  for (const f of st.farms || []) {
+    if (!f.held) continue;
+    const sp = speciesById(st.seed, f.sp), got = [];
+    for (let k = 0; k < f.held; k++) {
+      const kind = f.kind === 'farm' ? (f.n % 2 ? 'essence' : 'part') : RESERVE_CYCLE[f.n % RESERVE_CYCLE.length];
+      f.n++;
+      if (branchOf(sp)?.id !== 'fossil') { st.remnants ||= {}; (st.remnants[sp.id] ||= []).push(kind); got.push(remnantName(sp, kind)); }
+      got.push(harvest(st, sp, f.n));
+      if (f.kind === 'reserve') { st.money = (st.money ?? 0) + STIPEND; got.push(`${STIPEND} cr`); }
+    }
+    f.held = 0;
+    lines.push(`PARCEL from your ${sp.name} ${f.kind === 'reserve' ? 'reserve' : sp.kind === 'plant' ? 'garden' : 'farm'}: ${got.filter(Boolean).join(', ')}.`);
+  }
+  return lines;
 }
 
 // Steps until a farm's next yield.

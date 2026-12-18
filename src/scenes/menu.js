@@ -27,7 +27,7 @@ import { variantFreq, isVariant } from '../noise.js';
 import { difficultyOf, taskShift } from '../ecd/flow.js';
 import { careerTitle, discTitle, discSummary, summary, LEVELS, THETA, CORE, CONSTRUCT } from '../ecd/model.js';
 import { openFarms } from './farms.js';
-import { stewardNews, nextYield } from '../gen/farming.js';
+import { stewardNews, nextYield, collectHeld } from '../gen/farming.js';
 import { MATS, matLabel } from '../gen/materials.js';
 
 export function openStartMenu(game) {
@@ -264,6 +264,7 @@ export function publishNotes(game, town, opts = {}) {
   const guild = opts.guild ? PROFS[opts.guild] : null;
   const held = new Set();
   const lines = [guild ? `The ${guild.field} GUILD reviews your work.` : `Welcome to the ${town.name} FIELD STATION.`];
+  if (!guild) lines.push(...collectHeld(st)); // cycle 47: parcels from farms across the sea
   const add = (disc, n) => { st.published[disc] = (st.published[disc] || 0) + n; };
   const hadWork = (st.samples || []).some((s) => (guild ? branchOf(speciesById(st.seed, s.sp))?.id === guild.branch : !branchOf(speciesById(st.seed, s.sp)))) || Object.values(st.journal).some((e) => e.beh && Object.values(e.beh).some((r) => r.status === 'claim'));
   if (hadWork) { evidence(st, 'station_use', true, town.name); logEvent(st, `Visited the ${town.name} field station`); }
