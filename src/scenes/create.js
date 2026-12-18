@@ -55,7 +55,7 @@ export class CreateScene {
 
   nameDone() {
     const name = this.inp.value.trim().replace(/\s+/g, ' ');
-    if (!name) { audio.sfx('no'); return; }
+    if (!name) { audio.sfx('no'); this.nameHint = true; return; } // never sound alone (cycle 76): the hint shows too
     this.p.name = name;
     this.inp.remove();
     this.inp = null;
@@ -92,6 +92,9 @@ export class CreateScene {
       ui.text('WELCOME, NEW RESEARCHER', 88, 30, { size: 8, align: 'center' });
       ui.text('What is your name?', 88, 48, { size: 7, align: 'center', color: MUTED });
       ui.text('Type it and press Enter', 88, 90, { size: 6, align: 'center', color: MUTED });
+      // a nickname is enough: no real name needed (cycle 74, data minimisation)
+      ui.text('A nickname is fine!', 88, 99, { size: 5, align: 'center', color: MUTED });
+      if (this.nameHint) ui.text('Type at least one letter first.', 88, 110, { size: 5.5, align: 'center', color: '#c84e00' });
       return;
     }
     ui.text(this.p.name.toUpperCase(), 6, 5, { size: 8 });

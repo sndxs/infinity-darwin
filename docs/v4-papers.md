@@ -92,6 +92,7 @@ solo del modelo ECD.
 | 73 | Brown & Ryoo 2008, *JRST* («la ciencia como lenguaje»: primero la idea, después el término); Brown & Spang 2008 | **Libro «Words Scientists Use».** Un glosario en el estante de MÉTODO donde cada entrada dice la idea con palabras de todos los días y recién al final le da su nombre (17 términos del juego). El lector de libros ahora resalta las palabras en MAYÚSCULAS, como los diálogos. | `knowledge.js`, `reader.js` |
 | 74 | ICO 2020, *Age Appropriate Design Code*, estándar 8 (minimizar datos); COPPA (16 CFR 312: el correo y el teléfono de un niño son datos personales) | **Privacidad en FEEDBACK.** Antes de que el mensaje salga del dispositivo (y también en la copia local) se borra lo que parece un correo, un teléfono o un enlace, salvo el número de mundo. La opción pública de GitHub ahora dice que es PÚBLICA y que requiere cuenta (13 años o más). | `feedback.js` |
 | 75 | Andersen et al. 2012, CHI («The impact of tutorials on games of varying complexity»); principio de preentrenamiento de Mayer | **Ayuda justo a tiempo en el menú.** La primera vez que abres JOURNAL, QUESTIONS, JOURNALS, QUESTS, CAREER o FARMS, una sola línea explica para qué sirve esa pantalla (por ejemplo, que JOURNALS son papers de OTROS investigadores y no tu diario). | `menu.js` |
+| 76 | Game Accessibility Guidelines («ninguna información esencial solo por sonido»); WCAG 1.1/1.3.3 (no depender de un solo sentido); ICO 2020, estándar 8 | **Nunca solo sonido.** Auditoría de los 85 efectos de sonido: solo uno avisaba un error únicamente con un pitido (el nombre vacío al crear personaje). Ahora también lo dice en pantalla. Esa pantalla agrega «A nickname is fine!»: no hace falta el nombre real. | `create.js` |
 
 ---
 
@@ -2334,6 +2335,20 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - JOURNALS muestra la ayuda y al cerrarla abre la biblioteca;
   - la segunda vez se abre directo;
   - MAP, que no tiene ayuda, se abre directo.
+
+## Ciclo 76: nunca solo sonido (2026-12-18)
+
+- **Fuentes:**
+  - las Game Accessibility Guidelines: ninguna información esencial debe transmitirse solo con sonido, porque hay jugadores sordos o con hipoacusia y gente que juega sin volumen en clase;
+  - WCAG 1.3.3: no depender de un solo sentido.
+  - Es la contracara del ciclo 56 (nunca solo color).
+- **Auditoría:** el juego usa 85 efectos de sonido: item 32, blip 29, fanfare 12, confirm 8 y no 4. Se revisaron los cuatro «no».
+  - El del microscopio, el de las becas y el de las hipótesis contradichas ya iban con texto.
+  - Al crear el personaje con el nombre vacío, en cambio, solo sonaba un pitido y no pasaba nada más.
+- **Cambio:**
+  - con el nombre vacío ahora aparece en bermellón «Type at least one letter first.»;
+  - la misma pantalla dice «A nickname is fine!» (minimización de datos, ciclo 74): no hace falta escribir el nombre real.
+- **Verificación:** captura con el aviso tras enviar un nombre vacío.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
