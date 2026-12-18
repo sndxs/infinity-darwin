@@ -23,7 +23,7 @@ import { npcLines } from '../gen/dialogue.js';
 import { wanderersOf, wandererTalk } from '../gen/wanderers.js';
 import { darwinTick, idleDarwin, talkToDarwin } from '../darwin.js';
 import { InteriorScene } from './interior.js';
-import { saveGame, savedAt } from '../save.js';
+import { saveGame, savedAt, SAVE_FAILED } from '../save.js';
 import { breakDue } from '../breaks.js';
 import { personName } from '../gen/people.js';
 import { EncounterScene } from './encounter.js';
@@ -275,7 +275,8 @@ export class OverworldScene {
         questEvent(st, 'town', { town });
       }
     }
-    if (++this.stepsSinceSave >= 40) { this.stepsSinceSave = 0; saveGame(st); }
+    // a silent autosave failure would make the SAVED mark a lie: say it once (cycle 80)
+    if (++this.stepsSinceSave >= 40) { this.stepsSinceSave = 0; if (!saveGame(st) && !this.game.saveWarned) { this.game.saveWarned = true; this.say(SAVE_FAILED); } }
     if (canopyStep(this, here)) return;
     if (glitchStep(this) || codeLifeStep(this)) return;
     const hab = HAB_TILE[here];

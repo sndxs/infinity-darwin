@@ -96,6 +96,7 @@ solo del modelo ECD.
 | 77 | Butterfield & Metcalfe 2001 (efecto de hipercorrección); Metcalfe 2017, *Annual Review of Psychology* («Learning from errors») | **«REMEMBER?»** Cuando la revisión rechaza una afirmación hecha con FAIRLY o VERY SURE, el contraejemplo se guarda. La próxima vez que te encuentras con esa especie en ese puzzle, vuelve una sola vez: la pregunta en una página y la respuesta en la siguiente. | `menu.js`, `encounter.js` |
 | 78 | McNeill, Lizotte, Krajcik & Marx 2006, *Journal of the Learning Sciences*; McNeill & Krajcik 2008 (afirmación, evidencia y razonamiento); desvanecimiento como en Renkl & Atkinson 2003 | **Tu paper en tres partes.** En los tres primeros papers aceptados, el veredicto agrega «CLAIM / EVIDENCE / REASONING» con tus datos reales (notas, individuos, pruebas arriesgadas). Después el andamio desaparece. | `menu.js` |
 | 79 | WCAG 2.x, criterio 1.4.3 (contraste mínimo de 4,5:1 para texto); Game Accessibility Guidelines («contraste suficiente») | **Auditoría de contraste.** El gris de las pistas (MUTED) tenía 2,74:1 sobre el papel crema, muy por debajo de 4,5:1. Pasa a #736e62 (4,6:1). Otros seis colores de texto que estaban entre 3,7 y 4,2 se oscurecieron manteniendo el tono, hasta unos 4,6:1. | `ui.js` y 16 escenas |
+| 80 | Nielsen 1994 (heurística 9: ayudar a reconocer, diagnosticar y recuperarse de los errores); Shneiderman (manejo simple de errores) | **Errores que explican y ayudan.** «Saving failed!» pasa a decir qué pasó, por qué puede pasar (ventana privada, almacenamiento lleno) y qué hacer. Antes, si el autoguardado fallaba, solo quedaba en la consola; ahora se avisa una vez por sesión. | `save.js`, `menu.js`, `overworld.js` |
 
 ---
 
@@ -2395,6 +2396,23 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Se cambió en `ui.js` y en las escenas, incluidas tres copias locales de MUTED.
   - NO se tocaron los colores del dibujo de sprites ni los rellenos de los puzzles, porque no son texto.
 - **Verificación:** todos los archivos pasan `node --check`; captura de la biblioteca con el gris nuevo, legible.
+
+## Ciclo 80: errores que ayudan (2026-12-18)
+
+- **Fuentes:**
+  - la heurística 9 de Nielsen (1994): los mensajes de error deben decir en lenguaje simple qué pasó y sugerir una solución;
+  - Shneiderman: el sistema debe ofrecer un manejo de errores sencillo.
+- **Auditoría:** se revisaron todos los mensajes de fallo del juego.
+  - Casi todos ya explicaban y sugerían; por ejemplo, «You can't afford that. Publish papers or apply for a grant!».
+  - Fallaba el más importante: «Saving failed!», sin causa ni salida.
+  - Peor: si el AUTOguardado fallaba, solo quedaba un aviso en la consola. El jugador creía que su avance estaba a salvo, aunque la marca SAVED ✓ del ciclo 63 no aparecía.
+- **Cambio:** nuevo `SAVE_FAILED` en `save.js`, en dos páginas:
+  - qué pasó: «SAVING DID NOT WORK»;
+  - una causa probable: ventana privada o almacenamiento lleno;
+  - qué hacer: el avance sigue mientras la pestaña esté abierta; jugar en una ventana normal o liberar espacio y volver a guardar.
+
+  Lo usa SAVE del menú, y también el autoguardado, una vez por sesión.
+- **Verificación:** con `localStorage.setItem` bloqueado a propósito, el autoguardado muestra el aviso una vez y no lo repite (el otro diálogo que apareció era el aviso de lluvia).
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

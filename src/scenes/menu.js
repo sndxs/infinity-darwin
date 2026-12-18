@@ -8,7 +8,7 @@ import { geneticsOf, chromosomeCount, ploidyName, similarity } from '../genetics
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd, once } from '../ecd/model.js';
 import { atHome } from '../gen/athome.js';
-import { saveGame } from '../save.js';
+import { saveGame, SAVE_FAILED } from '../save.js';
 import { getPrefs, setPref } from '../prefs.js';
 import { openQuestions } from '../debrief.js';
 import { ChoiceScene } from './dialog.js';
@@ -76,7 +76,7 @@ function openMenuItem(game, opt) {
       else if (opt === 'questions') showQuestions(game);
       else if (opt === 'options') openOptions(game);
       else if (opt === 'feedback') { const p = game.state.player; game.push(new FeedbackScene(game, { where: `In game (${p.x}, ${p.y})` })); }
-      else if (opt === 'save') game.say(saveGame(game.state) ? 'Your journey has been saved.' : 'Saving failed!');
+      else if (opt === 'save') game.say(saveGame(game.state) ? 'Your journey has been saved.' : SAVE_FAILED);
     }
   }
 }
