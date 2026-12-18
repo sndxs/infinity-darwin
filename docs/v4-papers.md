@@ -75,6 +75,7 @@ solo del modelo ECD.
 | 56 | Okabe & Ito 2002 (paleta segura para daltonismo); WCAG 2.x, criterio 1.4.1 (no usar solo el color); Yuan, Folmer & Harris 2011 | **Nunca solo el color.** Auditoría: todas las notas ya dicen su resultado con palabras. Verde y rojo pasan a verde azulado y bermellón (seguros para daltonismo), y en el cortejo el pretendiente elegido lleva además una marca ▲. | `encounter.js`, `assessment.js`, `journal.js` |
 | 57 | Ryan, Rigby & Przybylski 2006; Przybylski, Rigby & Ryan 2010 (autodeterminación en juegos: relación con otros) | **La gente se entera de tu trabajo.** Cada paper aceptado se vuelve noticia: los pueblos cerca de la estación la saben al instante; los demás, dos días después. Los habitantes la comentan, con tu nombre, una vez cada uno. | `dialogue.js`, `menu.js`, `overworld.js`, `interior.js` |
 | 58 | Bennett, Lubben & Hogarth 2007 (síntesis de 17 experimentos: enseñanza en contexto); Hulleman & Harackiewicz 2009, *Science* (valor de utilidad generado por el alumno) | **«TRY IT AT HOME» y «WHERE ELSE?».** La primera vez que publicas una regla de cada tipo y disciplina, el veredicto agrega un experimento seguro de cocina (siempre con un adulto) y una pregunta para que pienses dónde importa eso en tu vida, con un ejemplo después. | `gen/athome.js`, `menu.js` |
+| 59 | ICO 2020, *Age Appropriate Design Code*, estándar 13 (nada de empujones para alargar el uso; dar pausa y guardado); Przybylski & Weinstein 2017 (hipótesis «Ricitos de Oro»: el juego moderado no daña); regla 20-20-20 (American Optometric Association) | **Recordatorio de descanso.** Tras 45 minutos de juego en una misma sesión, en un paso por el mapa (nunca en medio de un experimento), el juego se guarda, lo dice y sugiere descansar. Sin rachas ni premios por quedarse ni castigos por irse. Se apaga en OPTIONS. | `breaks.js`, `main.js`, `overworld.js`, `menu.js`, `prefs.js` |
 
 ---
 
@@ -2066,6 +2067,23 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - nada caliente, cortante ni enchufado a la pared;
   - a los animales solo se los observa, y se devuelven donde estaban.
 - **Verificación:** la actividad sale una sola vez; las combinaciones sin actividad no muestran nada; captura del diálogo.
+
+## Ciclo 59: ayudar a parar (2026-12-18)
+
+- **Fuentes:**
+  - ICO 2020, *Age Appropriate Design Code* del Reino Unido, estándar 13 («técnicas de empujón»): los servicios para menores no deben empujar a usar más, y deben ofrecer herramientas como pausar y guardar.
+  - Przybylski & Weinstein 2017, *Psychological Science* (hipótesis «Ricitos de Oro»): el uso moderado de pantallas no se asocia a menor bienestar; las sesiones muy largas sí, levemente.
+  - Regla 20-20-20 para la vista (American Optometric Association): cada 20 minutos, mirar algo a 6 metros durante 20 segundos.
+- **Cambio:** nuevo `breaks.js`.
+  - `game.sessionPlay` cuenta solo el juego de esta sesión. No se guarda, y con la pestaña oculta no avanza.
+  - A los 45 minutos, en el siguiente paso por el mapa y sin nada abierto encima, el juego se guarda y lo dice («The game is SAVED»).
+  - Luego sugiere un descanso. Hay tres variantes: estirarse, tomar agua y mirar lejos 20 segundos; «las ideas suelen llegar caminando»; o probar un TRY IT AT HOME o contarle a alguien lo que encontraste hoy.
+  - Se repite cada 45 minutos.
+- **Lo que NO hace:** no hay rachas, no premia quedarse y no castiga irse.
+- **Opción:** BREAK REMINDERS ON/OFF en OPTIONS (activado por defecto).
+- **Verificación:**
+  - a los 45 minutos sale una vez, y no se repite en el paso siguiente;
+  - apagado en OPTIONS, no sale.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

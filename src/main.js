@@ -70,7 +70,10 @@ class Game {
     this.last = t;
     try {
       if (this.input.pressed('mute')) this.toast = { text: audio.toggleMute() ? 'SOUND OFF' : 'SOUND ON', t: 1.2 };
-      if (this.state && this.scenes.length) this.state.playTime = (this.state.playTime || 0) + dt; // time played, for Darwin's visits
+      if (this.state && this.scenes.length) {
+        this.state.playTime = (this.state.playTime || 0) + dt; // time played, for Darwin's visits
+        this.sessionPlay = (this.sessionPlay || 0) + dt; // this sitting only (breaks.js)
+      }
       if (this.fading) this.updateFade(dt);
       else this.top?.update(dt);
       this.input.endFrame();

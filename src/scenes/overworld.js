@@ -24,6 +24,7 @@ import { wanderersOf, wandererTalk } from '../gen/wanderers.js';
 import { darwinTick, idleDarwin, talkToDarwin } from '../darwin.js';
 import { InteriorScene } from './interior.js';
 import { saveGame } from '../save.js';
+import { breakDue } from '../breaks.js';
 import { EncounterScene } from './encounter.js';
 import { audio } from '../audio.js';
 import { evidence, once, logEvent, progressNews } from '../ecd/model.js';
@@ -217,6 +218,7 @@ export class OverworldScene {
     st.steps++;
     ticks(st); st.clock++;
     this.clockNews(st);
+    { const b = breakDue(this.game); if (b) { saveGame(st); this.say(b); } }
     // technology that works while you walk, and illnesses that wear off
     const gains = stepTech(st);
     if (gains.length) this.showBanner(`Your tech: ${gains.join(', ')}`);

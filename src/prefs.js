@@ -6,7 +6,7 @@
 // survey"; Porter & Kientz 2013, ASSETS). So: text speed, weather effects on
 // or off, and RUN as a toggle instead of a held button.
 const KEY = 'infinity-darwin-prefs';
-const DEFAULTS = { text: 'normal', weather: true, run: 'hold' };
+const DEFAULTS = { text: 'normal', weather: true, run: 'hold', breaks: true };
 let prefs = null;
 
 export function getPrefs() {
