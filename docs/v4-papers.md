@@ -72,6 +72,7 @@ solo del modelo ECD.
 | 53 | Kornell & Bjork 2008; Brunmair & Richter 2019; Firth et al. 2021 (intercalar) · Loewenstein 1994 vía To et al. 2016; Kang et al. 2009; Gruber et al. 2014 (curiosidad) · Garris et al. 2002; Crookall 2010, 2014; Roungas et al. 2018 (debriefing) · Yuan et al. 2011; Porter & Kientz 2013 (accesibilidad) | **Cuatro ideas con varios estudios detrás:** disciplinas intercaladas en los encuentros; OPEN QUESTIONS en el menú; un debrief del día al atardecer (sin puntaje); OPTIONS de accesibilidad (velocidad del texto, efectos del clima, correr con un toque). | `overworld.js`, `debrief.js`, `prefs.js`, `menu.js`, `dialog.js`, `input.js` |
 | 54 | Mayer 2009 (principio de señalización); Richter, Scheiter & Eitel 2016; Alpizar, Adesope & Wong 2020 (metaanálisis, d ≈ 0,38) | **Palabras clave resaltadas.** En los diálogos, las palabras en MAYÚSCULAS (pasos, botones, herramientas) se dibujan en azul; si la página es casi toda mayúsculas, no se resalta nada (señalar poco para que sirva). | `ui.js`, `dialog.js` |
 | 55 | Gentner, Loewenstein & Thompson 2003 (codificación analógica); Alfieri, Nokes-Malach & Schunn 2013 (metaanálisis de comparación de casos, d ≈ 0,50) | **«SAME SHAPE!»: la misma ley en dos disciplinas.** Cuando la revisión por pares acepta una regla de tipo «varias causas», «comparar dos lados» o «REPEAT» y ya publicaste una del mismo tipo en OTRA disciplina, el juego las pone lado a lado y nombra el patrón común (una vez por par). | `menu.js` |
+| 56 | Okabe & Ito 2002 (paleta segura para daltonismo); WCAG 2.x, criterio 1.4.1 (no usar solo el color); Yuan, Folmer & Harris 2011 | **Nunca solo el color.** Auditoría: todas las notas ya dicen su resultado con palabras. Verde y rojo pasan a verde azulado y bermellón (seguros para daltonismo), y en el cortejo el pretendiente elegido lleva además una marca ▲. | `encounter.js`, `assessment.js`, `journal.js` |
 
 ---
 
@@ -2022,6 +2023,19 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - Sale una vez por par de disciplinas y tipo (`once`), y queda en el registro.
 - **Cuidado de contenido:** el texto de «comparar dos lados» dice «combinar dos cantidades (una POR la otra, o una proporción)», porque los estanques y el jugo comparan proporciones, no productos.
 - **Verificación:** los tres tipos dan su mensaje con especies reales de la semilla 311; la segunda vez no se repite.
+
+## Ciclo 56: nunca solo el color (2026-12-18)
+
+- **Fuentes:**
+  - Okabe & Ito 2002: paleta que se distingue con los tipos comunes de daltonismo;
+  - WCAG 2.x, criterio 1.4.1: el color no puede ser el único medio para transmitir información;
+  - Yuan, Folmer & Harris 2011: pautas de accesibilidad en juegos.
+  - Cerca del 8 % de los hombres tiene alguna deficiencia de visión de los colores.
+- **Auditoría:** se generaron los textos de resultado de 32 combinaciones de disciplina y puzzle. Todas dicen el resultado con palabras (EATS/NO, FLOATS/SINKS, CHASES/IGNORES, números…), así que el verde y el rojo eran redundantes. La única excepción era el cortejo: el pretendiente elegido se marcaba solo en verde.
+- **Cambios:**
+  - el verde (#2e9a46) y el rojo (#d04040) pasan a verde azulado (#00805a) y bermellón (#c84e00) en encuentros, evaluación y diario;
+  - el pretendiente elegido lleva además un ▲ bajo su etiqueta.
+- **Verificación:** captura de un encuentro de cortejo con el ▲; sin errores.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

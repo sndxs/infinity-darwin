@@ -34,7 +34,9 @@ import { difficultyOf, taskShift, flowEncounter, flowSolved } from '../ecd/flow.
 import { variantFreq, isVariant, outcomeFor, allowedMiss, fitOf, noiseWord, evidenceGoal } from '../noise.js';
 
 const MENU = ['OBSERVE', 'TEST', 'SAMPLE', 'HYPOTHESIS', 'BAG', 'LEAVE'];
-const YES = '#2e9a46', NO = '#d04040';
+// colour-blind safe pair (Okabe & Ito): bluish green and vermillion, and
+// every result also SAYS what happened in words (cycle 56)
+const YES = '#00805a', NO = '#c84e00';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const MAX_OBS = 40;
 
@@ -1133,6 +1135,7 @@ export class EncounterScene {
         const x = 128 + k * 32;
         ui.sprite(individualSprite(sp, individualFromTraits(t, 1000 + k)), x, 88, 26 * sizeScale(individualFromTraits(t)), k === 0);
         ui.text(this.B.suitorText ? this.B.suitorText(t) : t.join('/'), x, 89, { size: this.B.suitorText ? 4 : 5, align: 'center', color: this.shown.o === k ? YES : INK });
+        if (this.shown.o === k) ui.text('\u25b2', x, 95, { size: 5, align: 'center', color: YES }); // a mark, not only a colour
       });
       if (this.mode === 'test') ui.text('DECOY', 160, 63, { size: 5, align: 'center', color: MUTED });
     }

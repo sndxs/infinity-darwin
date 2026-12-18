@@ -10,7 +10,7 @@ import { MUTED, INK } from '../ui.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 
 const ROWS = 6;
-const GREEN = '#2e9a46';
+const GREEN = '#00805a'; // colour-blind safe (cycle 56)
 
 export class JournalScene {
   constructor(game) {
