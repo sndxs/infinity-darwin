@@ -8,6 +8,7 @@ import { newGame, continueGame } from './flow.js';
 import { CreateScene } from './create.js';
 import { MUTED, INK } from '../ui.js';
 import { FeedbackScene } from './feedback.js';
+import { getPrefs, setPref, speak, canSpeak } from '../prefs.js';
 
 function seedFromUrl() {
   const s = new URLSearchParams(location.search).get('seed');
@@ -24,7 +25,9 @@ export class TitleScene {
     const t = this.demo.node(0, 0).town;
     this.start = { x: t.x * 16 - 80, y: t.y * 16 - 72 };
     this.t = 0;
-    this.options = [...(hasSave() ? ['CONTINUE'] : []), 'NEW WORLD', 'CLASSROOM', 'FEEDBACK'];
+    // READ ALOUD from the very first screen (cycle 104), so it helps with
+    // character creation too, not only after it
+    this.options = [...(hasSave() ? ['CONTINUE'] : []), 'NEW WORLD', 'CLASSROOM', 'FEEDBACK', ...(canSpeak() ? ['READ ALOUD'] : [])];
     this.cursor = 0;
   }
   update(dt) {
@@ -32,14 +35,17 @@ export class TitleScene {
     const inp = this.game.input, n = this.options.length;
     if (inp.pressed('up')) this.cursor = (this.cursor + n - 1) % n;
     if (inp.pressed('down')) this.cursor = (this.cursor + 1) % n;
+    if (this.said !== this.cursor) { speak(this.label(this.options[this.cursor])); this.said = this.cursor; }
     if (inp.pressed('a') || inp.pressed('start')) this.choose(this.options[this.cursor]);
   }
+  label(o) { return o === 'READ ALOUD' ? `READ ALOUD: ${getPrefs().speak ? 'ON' : 'OFF'}` : o; }
   choose(opt) {
     const g = this.game;
     const seed = opt === 'NEW WORLD!' ? this.classSeed : null;
     const begin = () => g.push(new CreateScene(g, (profile) => newGame(g, seed ?? seedFromUrl() ?? ((Math.random() * 4294967296) >>> 0), profile, seed != null ? this.classCode : null)));
     if (opt === 'CONTINUE') { if (!continueGame(g)) begin(); return; }
     if (opt === 'FEEDBACK') { g.push(new FeedbackScene(g, { where: 'Title screen' })); return; }
+    if (opt === 'READ ALOUD') { setPref('speak', !getPrefs().speak); this.said = null; speak(getPrefs().speak ? 'Read aloud is on.' : ''); return; }
     if (opt === 'CLASSROOM') {
       g.push(new CodeScene(g, (code) => { this.classCode = code; this.classSeed = hashStr(`class:${code}`); this.choose('NEW WORLD!'); }));
       return;
@@ -64,7 +70,7 @@ export class TitleScene {
     ui.text(GAME_VERSION, 88, 50, { size: 5, align: 'center', color: '#2a6e9a' });
     const h = this.options.length * 11 + 8;
     ui.box(48, 140 - h - 2, 80, h);
-    this.options.forEach((o, i) => ui.text(o, 62, 140 - h + 4 + i * 11, { size: 7 }));
+    this.options.forEach((o, i) => ui.text(this.label(o), 62, 140 - h + 4 + i * 11, { size: 7 }));
     ui.cursor(53, 140 - h + 5 + this.cursor * 11);
   }
 }

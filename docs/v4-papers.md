@@ -120,6 +120,7 @@ solo del modelo ECD.
 | 101 | Las del ciclo 84; primer punto de la lista pendiente del ciclo 100 | **El diario, con voz.** Con READ ALOUD, el diario describe con palabras lo que muestra. En la lista: nombre y veces visto. En la ficha: cada comportamiento con su estado (establecido y la regla, en revisión, tu hipótesis, o cuántas observaciones). En el genoma: cuántas muestras de ADN. | `journal.js` |
 | 102 | Las del ciclo 84; Darken & Sibert 1996 (orientarse con puntos de referencia, ciclo 72); segundo punto de la lista del ciclo 100 | **El mapa, con voz.** Con READ ALOUD, al abrir el mapa o cambiar el zoom se dice el zoom y el pueblo más cercano, con la distancia en pasos y la dirección («Nearest town: Heronford, about 69 steps south-west»), o «You are in …» si estás en él. | `map.js` |
 | 103 | Las de los ciclos 84 y 92 (WCAG 4.1.2: nombre y valor); tercer punto de la lista del ciclo 100 | **Creación de personaje con voz.** Con READ ALOUD, cada fila de la creación de personaje dice su nombre y su valor al cambiar («pronouns: he/him», «skin tone: 2 / 8»). La casilla del nombre ya es un campo de texto real, que los lectores de pantalla anuncian solos. | `create.js` |
+| 104 | Game Accessibility Guidelines («las opciones de accesibilidad deben estar disponibles antes de empezar a jugar»); límite anotado en el ciclo 103 | **READ ALOUD desde la pantalla de título.** Una nueva opción del título prende o apaga la voz antes de crear el personaje, así ayuda desde el primer minuto. El menú del título también se lee. | `title.js` |
 
 ---
 
@@ -2696,6 +2697,15 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Límite conocido:** READ ALOUD se prende desde OPTIONS, dentro del juego, así que durante la primera creación de personaje todavía está apagado; sirve al crear otro personaje después. Una mejora futura es ofrecer la voz en la pantalla de título.
 - **Pendiente actualizado:** quedan el árbol, el formulario de opinión, los desafíos de Darwin y el escenario.
 - **Verificación:** se oyó «pronouns: she/her», luego «pronouns: he/him» (derecha) y luego «skin tone: 2 / 8» (abajo).
+
+## Ciclo 104: la voz antes de empezar (2026-12-18)
+
+- **Fuentes:** Game Accessibility Guidelines: las opciones de accesibilidad deben poder elegirse antes de empezar, no solo dentro del juego. Esto resuelve el límite anotado en el ciclo 103.
+- **Cambio:**
+  - el título agrega «READ ALOUD: OFF/ON», solo si el navegador tiene voz. Al prenderla dice «Read aloud is on.»;
+  - el menú del título dice la opción marcada (con la voz prendida);
+  - la preferencia es la misma de OPTIONS, así que la elección se mantiene en la partida.
+- **Verificación:** captura del título con las cuatro opciones dentro del recuadro. Al elegir la opción, la voz se prende, dice «Read aloud is on.», la etiqueta pasa a ON, y al elegirla otra vez vuelve a OFF.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 
