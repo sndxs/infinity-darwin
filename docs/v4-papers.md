@@ -97,6 +97,7 @@ solo del modelo ECD.
 | 78 | McNeill, Lizotte, Krajcik & Marx 2006, *Journal of the Learning Sciences*; McNeill & Krajcik 2008 (afirmación, evidencia y razonamiento); desvanecimiento como en Renkl & Atkinson 2003 | **Tu paper en tres partes.** En los tres primeros papers aceptados, el veredicto agrega «CLAIM / EVIDENCE / REASONING» con tus datos reales (notas, individuos, pruebas arriesgadas). Después el andamio desaparece. | `menu.js` |
 | 79 | WCAG 2.x, criterio 1.4.3 (contraste mínimo de 4,5:1 para texto); Game Accessibility Guidelines («contraste suficiente») | **Auditoría de contraste.** El gris de las pistas (MUTED) tenía 2,74:1 sobre el papel crema, muy por debajo de 4,5:1. Pasa a #736e62 (4,6:1). Otros seis colores de texto que estaban entre 3,7 y 4,2 se oscurecieron manteniendo el tono, hasta unos 4,6:1. | `ui.js` y 16 escenas |
 | 80 | Nielsen 1994 (heurística 9: ayudar a reconocer, diagnosticar y recuperarse de los errores); Shneiderman (manejo simple de errores) | **Errores que explican y ayudan.** «Saving failed!» pasa a decir qué pasó, por qué puede pasar (ventana privada, almacenamiento lleno) y qué hacer. Antes, si el autoguardado fallaba, solo quedaba en la consola; ahora se avisa una vez por sesión. | `save.js`, `menu.js`, `overworld.js` |
+| 81 | Mayer 2009/2021 (coherencia y segmentación); Flesch-Kincaid como medida gruesa; Plain Language guidelines (frases de una idea) | **Auditoría de legibilidad.** Se midieron 3.333 frases del juego: 10,1 palabras por frase, grado Flesch-Kincaid 5,1 (adecuado para 12+). Las seis frases más largas (31 a 38 palabras), que mezclaban dos o tres ideas, se partieron en frases de una idea. | `encounter.js`, `guild.js`, `knowledge.js`, `remnants.js` |
 
 ---
 
@@ -2413,6 +2414,25 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 
   Lo usa SAVE del menú, y también el autoguardado, una vez por sesión.
 - **Verificación:** con `localStorage.setItem` bloqueado a propósito, el autoguardado muestra el aviso una vez y no lo repite (el otro diálogo que apareció era el aviso de lluvia).
+
+## Ciclo 81: frases de una idea (2026-12-18)
+
+- **Fuentes:**
+  - el principio de segmentación de Mayer (2009, 2021): presentar la información en partes que el aprendiz pueda manejar;
+  - las guías de lenguaje claro (*plain language*): una idea por frase;
+  - la fórmula Flesch-Kincaid, usada solo como medida gruesa.
+- **Medición:** un script extrajo los textos en prosa del código (cadenas de 40 caracteres o más, sin código):
+  - 3.333 frases con 4 palabras o más;
+  - 10,1 palabras por frase y 1,42 sílabas por palabra, lo que da un **grado 5,1**, cómodo para el público de 12 años o más;
+  - 28 frases pasaban de 25 palabras y 9 de 30.
+- **Cambio:** las seis frases más largas que ve el jugador, de 31 a 38 palabras, se partieron en dos o tres frases, sin cambiar el contenido:
+  - la meta para establecer una regla;
+  - el favor de los pueblos asociados;
+  - el panel de referencia del estudio de ADN;
+  - las especiaciones en el libro de las familias;
+  - el ADN humano solo con estudio consentido;
+  - qué son PARTES y ESENCIAS.
+- **Verificación:** `node --check` pasa en los archivos tocados.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

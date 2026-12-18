@@ -809,7 +809,7 @@ export class EncounterScene {
     const out = this.patience <= 0 && !this.plant ? () => this.say(`${sp.name} wanders off. Test your idea next time you meet one.`, () => this.end('left')) : undefined;
     this.say([
       `${had ? 'You drop your old idea. ' : ''}New working hypothesis: "${B.ruleText(sp, c)}".`,
-      `To establish it you need ${this.need} confirmed predictions from at least ${this.indsNeeded} individuals, and at least one RISKY test: a case where your idea predicts something different from the rival ideas.`,
+      `To establish it you need ${this.need} confirmed predictions from at least ${this.indsNeeded} individuals. You also need at least one RISKY test: a case where your idea predicts something different from the rival ideas.`,
       'Only observations made AFTER proposing it count as evidence. Use TEST and OBSERVE!',
     ], out);
   }

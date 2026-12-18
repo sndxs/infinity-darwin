@@ -37,7 +37,7 @@ export function rollRemnant(st, sp, group, { force = null, rand = Math.random } 
   const name = remnantName(sp, kind);
   const lines = [sp.kind === 'plant' ? `Before you go, you collect something from the ${sp.name}... ${kind === 'essence' ? 'some' : 'a'} ${name}!` : `As it leaves, the ${sp.name} leaves something behind... ${kind === 'essence' ? 'some' : 'a'} ${name}!`];
   lines.push(kind === 'part' ? 'A PART: the BIOTECH LAB builds technology from it.' : 'An ESSENCE: mix it with other species\' essences at the BIOTECH LAB.');
-  if (!(st.flags ||= {}).remnantEthics) { st.flags.remnantEthics = true; lines.push('Nothing is ever taken from a living creature: PARTS are things they shed or leave behind (moults, sheaths, fallen petals), and ESSENCES come from those, or from scent marks and nectar.'); }
+  if (!(st.flags ||= {}).remnantEthics) { st.flags.remnantEthics = true; lines.push('Nothing is ever taken from a living creature. PARTS are things they shed or leave behind (moults, sheaths, fallen petals). ESSENCES come from those, or from scent marks and nectar.'); }
   st.samples ||= [];
   st.samples.push({ sp: sp.id, ind: ind.id, from: kind });
   if (st.samples.length > 60) st.samples.shift();

@@ -87,7 +87,7 @@ function join(game, id, town) {
     audio.sfx('fanfare');
     saveGame(st);
     game.say([O.then[i],
-      id === 'anth' ? '"Then welcome. This teahouse is your guild base now: publish your studies of people here. We never take DNA from living people just like that: only in a DNA STUDY that a whole community agrees to, where each person chooses freely and can leave at any time. But BONES keep their DNA for thousands of years: if you ever excavate ancient remains, with permission, bring me a sample: ANCIENT DNA."'
+      id === 'anth' ? '"Then welcome. This teahouse is your guild base now: publish your studies of people here. We never take DNA from living people just like that. It happens only in a DNA STUDY that a whole community agrees to, where each person chooses freely and can leave at any time. But BONES keep their DNA for thousands of years. If you ever excavate ancient remains, with permission, bring me a sample: ANCIENT DNA."'
         : P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here, and we sequence their DNA samples. The field station reviewers are not experts in them: we review them fairly, and publish them openly."`
         : `"Then welcome. This ${P.front.toLowerCase()} is your base now. Keep your notebook here."`,
       `YOU ARE NOW ${/^[AEIOU]/.test(P.joinTitle || P.title) ? "AN" : "A"} ${P.joinTitle || P.title}!`, P.ability,
@@ -330,7 +330,7 @@ function communities(game, then) {
     x: 60, y: 4, w: 112, size: 6, lineH: 12, options: opts,
     onSelect: (i) => {
       if (opts[i] === 'BACK') { then(); return; }
-      if (opts[i] === 'HOW?') { game.say(['People are never farmed. An anthropologist tends a PARTNERSHIP with a community.', `Every ${span(PARTNER_EVERY).replace("about ", "")} or so, a partner town shares something: a FAVOUR (a train pass, bait, a swab), a GIFT of what it makes (bread, soap, candles), or KNOWLEDGE (a letter about a creature: a new idea to test).`, 'It runs on TRUST (T): +1 per story kept with permission, +2 when you credit their knowledge in a paper, -3 when you do not. At zero, they stop sharing.', `* marks a partner town. At most ${MAX_PARTNERS}.`], () => communities(game, then)); return; }
+      if (opts[i] === 'HOW?') { game.say(['People are never farmed. An anthropologist tends a PARTNERSHIP with a community.', `Every ${span(PARTNER_EVERY).replace("about ", "")} or so, a partner town shares something. It may be a FAVOUR (a train pass, bait, a swab) or a GIFT of what it makes (bread, soap, candles). Or it may be KNOWLEDGE: a letter about a creature, with a new idea to test.`, 'It runs on TRUST (T): +1 per story kept with permission, +2 when you credit their knowledge in a paper, -3 when you do not. At zero, they stop sharing.', `* marks a partner town. At most ${MAX_PARTNERS}.`], () => communities(game, then)); return; }
       const c = list[i];
       if (c.partner) {
         const walking = st.pet?.spirit && st.pet.town === c.town;
@@ -622,7 +622,7 @@ function ancientDna(game, then) {
   const right = order.indexOf(0);
   game.say([
     ...read,
-    `Now it is compared with the DNA study of ${home} (${study.n} volunteers, coded, no names), and with two reference panels: people far away who agreed it could be used for comparisons like this.`,
+    `Now it is compared with the DNA study of ${home} (${study.n} volunteers, coded, no names). It is also compared with two reference panels: people far away who agreed their DNA could be used for comparisons like this.`,
     `Genetic markers shared: ${names.map((n, k) => `${n} ${pct[k]}%`).join(', ')}.`,
   ], () => ask(game, 'ANCIENT DNA', 'Who are most likely their descendants?', names.map((n) => n.replace(' volunteers', '').slice(0, 14).toUpperCase()), (i) => {
     evidence(st, 'hyp_consistent', i === right, 'ancient DNA');
