@@ -6,8 +6,11 @@ function adoptPrevious() {
 }
 adoptPrevious();
 
+// when the game last saved (ms), so the map can say so (cycle 63)
+let lastSave = 0;
+export const savedAt = () => lastSave;
 export function saveGame(state) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); return true; } catch (e) { console.warn('save failed', e); return false; }
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); lastSave = performance.now(); return true; } catch (e) { console.warn('save failed', e); return false; }
 }
 export function loadGame() {
   try {

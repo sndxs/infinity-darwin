@@ -79,6 +79,7 @@ solo del modelo ECD.
 | 60 | WCAG 2.x, criterios 2.3.1 (destellos) y 2.3.3 (animación); Game Accessibility Guidelines (Ellis et al.); `prefers-reduced-motion` (W3C Media Queries 5) | **CALM VISUALS.** Una opción que quita el destello blanco de los relámpagos (el cielo solo se oscurece un poco) y los parpadeos de la visión de código. Viene activada si el sistema del jugador ya pide menos movimiento. | `prefs.js`, `stage.js`, `code.js`, `menu.js` |
 | 61 | Rello, Pielot & Marcos 2016, «Make it big!» (CHI: el tamaño de letra mejora la lectura con dislexia); Rello & Baeza-Yates 2013 (fuentes para dislexia); Game Accessibility Guidelines (tamaño de texto) | **LARGE TEXT.** Una opción que dibuja los diálogos con letra de 10 px y dos líneas por página. La paginación mejoró para todos: una oración larga ya no deja la anterior sola en una página. | `dialog.js`, `prefs.js`, `menu.js` |
 | 62 | Wilson & Linville 1982; Perry et al. 1993; Hamm et al. 2014 (reentrenamiento atribucional); Siler, Lee & Bero 2015, *PNAS* (los 14 papers más citados habían sido rechazados) | **El primer rechazo es normal.** La primera vez que la revisión por pares rechaza una regla, el juego agrega: todos los investigadores reciben rechazos; los 14 papers más citados de un estudio de tres revistas médicas habían sido rechazados primero; un rechazo no dice nada de TI, dice qué idea descartar y qué probar. | `menu.js` |
+| 63 | Nielsen 1994 (heurística 1: visibilidad del estado del sistema); Shneiderman, *Designing the User Interface* (las 8 reglas de oro: retroalimentación informativa) | **«SAVED ✓» visible.** El juego se guardaba solo cada 40 pasos sin decirlo. Ahora, junto a la fecha, aparece «SAVED ✓» durante 2 segundos (como mucho una vez por minuto), para que se sepa que se puede parar en cualquier momento. | `save.js`, `overworld.js` |
 
 ---
 
@@ -2127,6 +2128,17 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - el dato real: en Siler, Lee & Bero 2015 (*PNAS*), con 1.008 manuscritos enviados a *Annals of Internal Medicine*, *BMJ* y *The Lancet*, los 14 artículos más citados habían sido rechazados por esas revistas (12 sin ir siquiera a revisión).
 - **Cambio:** la retroalimentación del rechazo ya era sobre el proceso (dónde ibas, cómo fue, qué sigue). Ahora el PRIMER rechazo agrega una línea, una sola vez: es normal, les pasa a todos, incluso a los mejores trabajos, y no es un veredicto sobre la persona sino información sobre qué idea dejar y qué probar.
 - **Verificación:** se forzó una afirmación incorrecta y se llevó a revisión. Aparece «REJECTED… HOW IT WENT…» seguido de la línea nueva.
+
+## Ciclo 63: se ve que el juego está guardado (2026-12-18)
+
+- **Fuentes:**
+  - la primera heurística de usabilidad de Nielsen (1994): visibilidad del estado del sistema;
+  - las ocho reglas de oro de Shneiderman: retroalimentación informativa para cada acción importante.
+  - Encaja con el ciclo 59: un niño que sabe que su avance está a salvo puede dejar de jugar sin miedo a perderlo.
+- **Cambio:**
+  - `saveGame` anota la hora del último guardado (`savedAt`);
+  - el mapa muestra «SAVED ✓» en verde azulado a la izquierda de la fecha durante 2 segundos, como mucho una vez por minuto (el autoguardado cada 40 pasos haría ruido si saliera siempre).
+- **Verificación:** captura de «SAVED ✓» junto a «SPRING 1 · DAY».
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

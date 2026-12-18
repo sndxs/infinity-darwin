@@ -23,7 +23,7 @@ import { npcLines } from '../gen/dialogue.js';
 import { wanderersOf, wandererTalk } from '../gen/wanderers.js';
 import { darwinTick, idleDarwin, talkToDarwin } from '../darwin.js';
 import { InteriorScene } from './interior.js';
-import { saveGame } from '../save.js';
+import { saveGame, savedAt } from '../save.js';
 import { breakDue } from '../breaks.js';
 import { EncounterScene } from './encounter.js';
 import { audio } from '../audio.js';
@@ -704,6 +704,16 @@ export class OverworldScene {
       const tm = timeOf(st), t = `${localSeason(st).short} ${tm.dayOfSeason} · ${tm.phase}`, w = ui.measure(t, 4.5) + 6;
       ui.rect(172 - w, 134, w, 7, '#1d2b26');
       ui.text(t, 169, 135, { size: 4.5, align: 'right', color: tm.phase === 'NIGHT' ? '#b8c8ff' : '#f8f4e8' });
+      // SAVED, left of the date (cycle 63): visibility of system status
+      // (Nielsen 1994; Shneiderman's "informative feedback"), so a child
+      // knows it is safe to stop. At most once a minute, for 2 seconds.
+      const now = performance.now(), at = savedAt();
+      if (at && at !== this.saveSeen && now - (this.saveShown || -1e9) > 60000) { this.saveSeen = at; this.saveShown = now; }
+      if (now - (this.saveShown || -1e9) < 2000) {
+        const s = 'SAVED \u2713', sw = ui.measure(s, 4.5) + 6;
+        ui.rect(170 - w - sw, 134, sw, 7, '#00805a');
+        ui.text(s, 167 - w, 135, { size: 4.5, align: 'right', color: '#f8f4e8' });
+      }
     }
     if (this.game.debug) {
       const p = this.player;
