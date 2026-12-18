@@ -85,9 +85,9 @@ export const ANIMAL_LINES = {
           L('Grid Map', 'Divides the land into squares and finds the crates in them.', { crateRadar: 1 }),
           L('Mirage Solver', 'Sees past illusions: two extra observations at the start.', { extraObs: 2 })] },
       { id: 'star', name: 'Star Navigator', part: 'star-spot skin', essence: { name: 'night ink', tags: ['glowing', 'sour'] }, product: 'star charts',
-        items: [L('Star Chart', 'Reads the sky: tells you who lives in each place you meet.', { sense: 1 }),
-          L('Night Compass', 'Rare night species show themselves more often.', { rare: 0.3 }),
-          L('Astrolabe', 'From your menu, travel back to the last field station you used.', { beacon: 1 })] },
+        items: [L('Track Chart', 'Reads tracks and droppings: tells you who lives in each place you meet.', { sense: 1 }),
+          L('Owl Ear', 'Hears the quiet ones rustle: rare species show themselves more often.', { rare: 0.3 }),
+          L('Astrolabe', 'Finds the quickest way back to the last field station (menu: RETURN). The trip still takes time.', { beacon: 1 })] },
     ],
     water: [
       { id: 'shoal', name: 'Shoal Mind', part: 'lateral line', essence: { name: 'shoal oil', tags: ['salty', 'fizzy'] }, product: 'sonar buoys',
@@ -95,8 +95,8 @@ export const ANIMAL_LINES = {
           L('Shoal Counter', 'Counts a whole shoal at a glance: one extra observation.', { extraObs: 1 }),
           L('School Sonar', 'Calls the school: more water encounters and more rare ones.', { attract: { hab: 'water', x: 1.5 }, rare: 0.3 })] },
       { id: 'tide', name: 'Tide Table', part: 'tide shell', essence: { name: 'tide salt', tags: ['salty', 'bitter'] }, product: 'tide tables',
-        items: [L('Tide Clock', 'The tide washes up a lens now and then.', { gen: { item: 'lens', every: 300 } }),
-          L('Moon Chart', 'Lures timed to the moon last twice as long.', { lureTime: 2 }),
+        items: [L('Beach Comb', 'Combing the tideline turns up a lens now and then.', { gen: { item: 'lens', every: 300 } }),
+          L('Rhythm Chart', 'Lures timed to the creatures\' daily rhythm last twice as long.', { lureTime: 2 }),
           L('Tidal Predictor', 'Predicts market tides: products sell for 25% more.', { sell: 0.25 })] },
     ],
   },
@@ -129,7 +129,7 @@ export const ANIMAL_LINES = {
       { id: 'sand', name: 'Sand Swimmer', part: 'smooth scale', essence: { name: 'sand oil', tags: ['sticky', 'salty'] }, product: 'sand skis',
         items: [L('Sand Skis', 'Slide over the dunes: run through desert scrub.', { stride: ['desert'] }),
           L('Vibration Sensor', 'Feels footsteps under the sand: rare species more often.', { rare: 0.3 }),
-          L('Dune Glider', 'From your menu, glide back to the last field station.', { beacon: 1 })] },
+          L('Dune Glider', 'Glide fast over the sand on the way back to the last field station (menu: RETURN).', { beacon: 1 })] },
     ],
     water: [
       { id: 'fin', name: 'Hydro Fin', part: 'fin ray', essence: { name: 'fin oil', tags: ['salty', 'sweet'] }, product: 'flippers',
@@ -221,7 +221,7 @@ export const PLANT_LINES = {
     { id: 'tess', name: 'Tessellate Cactus', part: 'areole', essence: { name: 'cactus water', tags: ['salty', 'sticky'] }, product: 'hex tiles',
       items: [L('Hex Tile Sandals', 'Tiles of cactus skin: run through desert scrub.', { stride: ['desert'] }),
         L('Water Lattice', 'Keeps you cool: never a fever.', { immune: 'fever' }),
-        L('Tiling Shelter', 'From your menu, return to the last field station.', { beacon: 1 })] },
+        L('Tiling Shelter', 'A folding shelter: rest anywhere, then head straight back to the last field station (menu: RETURN).', { beacon: 1 })] },
   ],
   Physics: [
     { id: 'solar', name: 'Solar Leaf', part: 'chloroplast film', essence: { name: 'green sap', tags: ['glowing', 'sour'] }, product: 'leaf cells',
@@ -281,16 +281,16 @@ export const RECIPES = [
   // (no tea cures poison: herbal teas comfort, they do not treat. Poison is for a doctor.)
   { id: 'teaBitter', name: 'BITTER TEA', tags: null, kind: 'tea', as: 'focus', disc: 'Chemistry', desc: 'Brewed from a CHEMISTRY plant. Bitter and bracing: 2 extra observations in your next encounter. It does NOT treat poison: for that, see a HOSPITAL doctor.' },
   { id: 'superBait', name: 'SUPER BAIT', tags: ['sweet', 'fragrant'], kind: 'encounter', desc: 'In an encounter: patience +6.' },
-  { id: 'smoke', name: 'SMOKE CLOUD', tags: ['fizzy', 'bitter'], kind: 'field', desc: 'No wild encounters for 120 steps: travel in peace.' },
-  { id: 'flare', name: 'GLOW FLARE', tags: ['glowing', 'fizzy'], kind: 'field', desc: 'For 200 steps, points to crates and rare plants.' },
+  { id: 'smoke', name: 'SMOKE CLOUD', tags: ['fizzy', 'bitter'], kind: 'field', desc: 'No wild encounters for about 8 hours: travel in peace.' },
+  { id: 'flare', name: 'GLOW FLARE', tags: ['glowing', 'fizzy'], kind: 'field', desc: 'For about half a day, points to crates and rare plants.' },
   { id: 'focus', name: 'FOCUS DROPS', tags: ['sour', 'fragrant'], kind: 'next', desc: 'Your next encounter starts with 2 extra observations.' },
   { id: 'preserve', name: 'PRESERVATIVE', tags: ['salty', 'sour'], kind: 'next', desc: 'Your next product sale pays 50% more.' },
   { id: 'netGlue', name: 'NET GLUE', tags: ['sticky', 'sweet'], kind: 'next', desc: 'Your next encounter is a group of three.' },
   { id: 'gum', name: 'STAMINA GUM', tags: ['sticky', 'glowing'], kind: 'next', desc: 'In your next encounter, the first 3 TESTS are free.' },
   // v4: products of the LAB BENCH (gen/materials.js). tags: null = they never
   // form from essences. `as` borrows an effect above; `fx` is a new effect.
-  { id: 'telescope', name: 'TELESCOPE', tags: null, kind: 'field', as: 'flare', desc: 'Two lenses: see far. For 200 steps, crates and rare plants are marked.' },
-  { id: 'compass', name: 'COMPASS', tags: null, kind: 'field', fx: 'beacon', desc: 'Find your way: takes you back to the last field station.' },
+  { id: 'telescope', name: 'TELESCOPE', tags: null, kind: 'field', as: 'flare', desc: 'Two lenses: see far. For about half a day, crates and rare plants are marked.' },
+  { id: 'compass', name: 'COMPASS', tags: null, kind: 'field', fx: 'beacon', desc: 'Find your way: guides you back to the last field station.' },
   { id: 'battery', name: 'BATTERY', tags: null, kind: 'goods', fx: 'money', price: 25, desc: 'Copper, iron and acid: a voltaic cell. Traders pay 25 cr.' },
   { id: 'dynamo', name: 'DYNAMO', tags: null, kind: 'goods', fx: 'money', price: 60, desc: 'Turns motion into electricity. A mill will pay 60 cr.' },
   { id: 'spectro', name: 'SPECTROSCOPE', tags: null, kind: 'field', fx: 'reveal', desc: 'Reads the colours of a substance: reveals the properties of every essence you carry.' },
@@ -299,7 +299,7 @@ export const RECIPES = [
   { id: 'codebook', name: 'CODEBOOK', tags: null, kind: 'goods', fx: 'money', price: 50, desc: 'A prime-number cipher. The railway company buys it for 50 cr.' },
   { id: 'sliderule', name: 'SLIDE RULE', tags: null, kind: 'next', as: 'gum', desc: 'Fast calculation: in your next encounter the first 3 TESTS are free.' },
   { id: 'graph', name: 'GRAPH PAPER', tags: null, kind: 'next', as: 'focus', desc: 'Patterns jump out of a grid: your next encounter starts with 2 extra observations.' },
-  { id: 'survey', name: 'SURVEY MAP', tags: null, kind: 'field', as: 'flare', desc: 'A map at every scale: for 200 steps, crates and rare plants are marked.' },
+  { id: 'survey', name: 'SURVEY MAP', tags: null, kind: 'field', as: 'flare', desc: 'A map at every scale: for about half a day, crates and rare plants are marked.' },
   { id: 'planner', name: 'SEED PLANNER', tags: null, kind: 'field', fx: 'farms', desc: 'Golden-angle planting: every farm and garden gives its next harvest now.' },
   { id: 'soap', name: 'SOAP', tags: null, kind: 'medicine', cures: 'rash', desc: 'Washes the irritant off your skin: cures a rash.' },
   { id: 'yogurt', name: 'YOGURT', tags: null, kind: 'next', as: 'gum', desc: 'Good food for a long day: in your next encounter the first 3 TESTS are free.' },
@@ -307,7 +307,7 @@ export const RECIPES = [
   { id: 'penicillin', name: 'PENICILLIN', tags: null, kind: 'medicine', heals: 'injury', desc: 'Kills bacteria: keeps an animal\'s wound from getting infected (heals INJURY). Useless against viruses like flu.' },
   { id: 'inoculant', name: 'INOCULATED SEEDS', tags: null, kind: 'field', fx: 'farms', desc: 'Nitrogen-fixing bacteria for your gardens: every farm gives its next harvest now.' },
   { id: 'fertiliser', name: 'FERTILISER', tags: null, kind: 'field', fx: 'farms', desc: 'Nitrogen and potassium: every farm gives its next harvest now.' },
-  { id: 'vaccine', name: 'VACCINE', tags: null, kind: 'field', fx: 'vaccine', desc: 'Your body learns the germ: no FEVER for the next 1000 steps. It prevents; it does not cure.' },
+  { id: 'vaccine', name: 'VACCINE', tags: null, kind: 'field', fx: 'vaccine', desc: 'Your body learns the germ: no FEVER for about three days. It prevents; it does not cure.' },
   { id: 'candle', name: 'BEESWAX CANDLE', tags: null, kind: 'goods', fx: 'money', price: 15, desc: 'Burns clean and long. The inn buys it for 15 cr.' },
   { id: 'suture', name: 'STERILE SUTURE', tags: null, kind: 'medicine', heals: 'injury', desc: 'Silk thread to close a wound: heals an injured animal.' },
   { id: 'beebread', name: 'BEE BREAD', tags: null, kind: 'next', as: 'net', desc: 'Creatures smell it from afar: your next encounter is a group of three.' },
@@ -317,7 +317,7 @@ export const RECIPES = [
   { id: 'heatpack', name: 'HEAT PACK', tags: null, kind: 'medicine', cures: 'chill', desc: 'Warms you up: cures a chill.' },
   { id: 'antacid', name: 'MILK OF MAGNESIA', tags: null, kind: 'goods', fx: 'money', price: 15, desc: 'A remedy for heartburn. A pharmacy pays 15 cr.' },
   { id: 'paint', name: 'RED OCHRE PAINT', tags: null, kind: 'goods', fx: 'money', price: 20, desc: 'The oldest paint there is. A painter pays 20 cr.' },
-  { id: 'coldlight', name: 'COLD LIGHT', tags: null, kind: 'field', as: 'flare', desc: 'Light without heat: for 200 steps, crates and rare plants are marked.' },
+  { id: 'coldlight', name: 'COLD LIGHT', tags: null, kind: 'field', as: 'flare', desc: 'Light without heat: for about half a day, crates and rare plants are marked.' },
 ];
 
 // ------------------------------------------------------------ medicine
@@ -370,8 +370,8 @@ export function fxText(fx) {
     else if (k === 'crateRadar') out.push('points to supply crates');
     else if (k === 'floraRadar') out.push('points to rare plants');
     else if (k === 'forage') out.push(`${pct(v)} chance of an extra item in crates`);
-    else if (k === 'income') out.push(`+${v.cr} cr every ${v.every} steps`);
-    else if (k === 'gen') [].concat(v).forEach((g) => out.push(`+1 ${g.item} every ${g.every} steps`));
+    else if (k === 'income') out.push(`+${v.cr} cr every ${Math.round(v.every / 15)} hours of walking`);
+    else if (k === 'gen') [].concat(v).forEach((g) => out.push(`+1 ${g.item} every ${Math.round(g.every / 15)} hours of walking`));
     else if (k === 'sell') out.push(`products sell for +${pct(v)}`);
     else if (k === 'product') out.push(`machine products worth +${pct(v)}`);
     else if (k === 'immune') out.push(`immune to ${STATUSES[v].name.toLowerCase()}`);

@@ -116,6 +116,7 @@ export function buildTown(seed, node, r) {
   for (let i = 0; i < 8; i++) town.flowers.add(`${r.int(x - 8, x + 8)},${r.int(y - 6, y + 5)}`);
   for (let i = 0; i < 6; i++) town.flowers.add(`${tr.int(x - 12, x + 12)},${tr.int(y - 6, y + 5)}`);
 
+  town.biome = land.biome; // what you see from the windows
   town.style = townStyle(seed, node);
   // the tagline says something true: the guild's clue, or else the land, the
   // harbour or a building the town really has

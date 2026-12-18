@@ -1,6 +1,6 @@
 // Walking around the infinite world.
 import { flowWeight } from '../ecd/flow.js';
-import { ticks, timeOf, skyTint, darkness, seasonTileset, timeWeight, advance } from '../clock.js';
+import { ticks, timeOf, skyTint, darkness, seasonTileset, timeWeight, advance, localSeason, weatherOf } from '../clock.js';
 import { TILE, VIEW_W, VIEW_H, CHUNK, REGION, STEP_TIME, RUN_TIME, ENCOUNTER_RATE } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS, OPPOSITE } from '../entities.js';
@@ -46,7 +46,7 @@ const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? '
 
 // An active scent lure for this habitat, if any.
 export function activeLure(st, habitat) {
-  if (!st.lure || st.lure.until <= (st.steps || 0)) return null;
+  if (!st.lure || st.lure.until <= ticks(st)) return null;
   const sp = speciesById(st.seed, st.lure.sp);
   return sp.habitat === habitat ? sp : null;
 }
@@ -220,7 +220,7 @@ export class OverworldScene {
     if (kin.length) this.showBanner(`Community: ${kin.join(', ')}`);
     for (const k of Object.keys(st.status || {})) if (!hasStatus(st, k)) { delete st.status[k]; this.showBanner(`${STATUSES[k].name} wore off`); }
     this.swimSteps = p.swimming ? (this.swimSteps || 0) + 1 : 0;
-    if (this.swimSteps === 45) { const ill = catchStatus(st, 'chill', 0.7); if (ill) this.say(['The water is cold...', ill]); }
+    if (this.swimSteps === (localSeason(st).cold ? 20 : 45)) { const ill = catchStatus(st, 'chill', localSeason(st).cold ? 0.95 : 0.7); if (ill) this.say(['The water is cold...', ill]); }
     // crossing into another continent, or out onto the open sea
     const cont = continentAt(this.world.seed, p.x, p.y);
     if (cont !== this.continent) {
@@ -260,7 +260,8 @@ export class OverworldScene {
       const M = surpriseMod(st);
       if (M?.rate) rate *= M.rate;
       if (lure) rate = 0.3;
-      if ((st.buffs?.smoke || 0) > st.steps) rate = 0; // SMOKE CLOUD: nothing comes near, lure or not
+      if (weatherOf(st) === 'rain' || weatherOf(st) === 'snow') rate *= 0.6; // most creatures shelter from the rain
+      if ((st.buffs?.smoke || 0) > ticks(st)) rate = 0; // SMOKE CLOUD: nothing comes near, lure or not
       if (Math.random() < rate) this.startEncounter(hab, lure, Math.min(0.9, (F.rare || 0) + (M?.rare || 0)));
     }
   }
@@ -435,16 +436,30 @@ export class OverworldScene {
   // dawn, dusk and a new season get a banner; the very first night and the
   // first change of season are explained once
   clockNews(st) {
-    const now = timeOf(st), was = this.lastTime;
+    const now = { ...timeOf(st), local: localSeason(st) }, was = this.lastTime;
     this.lastTime = now;
     if (!was) return;
-    if (now.season !== was.season) {
-      this.showBanner(`${now.season} begins`);
-      if (once(st, 'clock:season')) this.say([`The season turns: ${now.season.toLowerCase()} has come.`, 'The leaves and grass change colour, and some creatures leave or come back: MIGRANTS spend the winter in warmer lands.', 'A good naturalist notes the date and the season with every observation.']);
+    const cont = now.local.cont, wasCont = was.local.cont;
+    if (cont.i !== wasCont.i || cont.j !== wasCont.j) {
+      if (now.local.name !== was.local.name) {
+        this.showBanner(`Here it is ${now.local.name}`);
+        if (once(st, 'clock:hemisphere')) this.say([`On ${cont.name} it is ${now.local.name.toLowerCase()}, not ${was.local.name.toLowerCase()}.`,
+          now.local.south !== was.local.south ? 'This land lies on the other side of the world: when it is summer at home, it is winter here.'
+            : 'Warm lands have no winter: their year is a WET season and a DRY season.']);
+      }
+    } else if (now.local.name !== was.local.name) {
+      this.showBanner(`${now.local.name} begins`);
+      if (once(st, 'clock:season')) this.say([`The season turns: ${now.local.name.toLowerCase()} has come.`, 'The leaves and grass change colour, and some creatures leave or come back: MIGRANTS leave in the lean season (winter, or the dry season in warm lands). Farms and gardens rest then too.', 'A good naturalist notes the date and the season with every observation.']);
     } else if (now.phase !== was.phase) {
       const msg = { DAWN: 'Dawn', DAY: 'Morning', DUSK: 'Dusk', NIGHT: 'Night falls' }[now.phase];
       this.showBanner(msg);
-      if (now.phase === 'NIGHT' && once(st, 'clock:night')) this.say(['Night falls. Different creatures come out in the dark: some species are only active at NIGHT, others at dawn and dusk.', 'Town windows glow: you can rest in any building until it gets light.']);
+      if (now.phase === 'NIGHT' && once(st, 'clock:night')) this.say(['Night falls. Different creatures come out in the dark: some species are only active at NIGHT, others at dawn and dusk.', 'Town windows glow. Markets, stations and hospitals keep a NIGHT SHIFT, and you can rest in any building until it gets light.']);
+    }
+    const w = weatherOf(st);
+    if (w !== this.lastWeather) {
+      if (this.lastWeather && w !== 'clear') this.showBanner({ rain: 'Rain', snow: 'Snow', mist: 'Mist' }[w]);
+      if ((w === 'rain' || w === 'snow') && once(st, 'clock:rain')) this.say(['It starts to rain. Most creatures take shelter: you will meet fewer of them until it clears.']);
+      this.lastWeather = w;
     }
   }
 
@@ -453,6 +468,7 @@ export class OverworldScene {
     // the sky over the land: warm at dawn and dusk, deep blue at night; town
     // windows light up in the dark
     const f = timeOf(this.game.state).f, tint = skyTint(f);
+    this.drawWeather(g);
     if (!tint) return;
     g.fillStyle = tint;
     g.fillRect(0, 0, 176, 144);
@@ -465,11 +481,26 @@ export class OverworldScene {
     }
   }
 
+  // rain, snow and dawn mist over the map (cycle 46)
+  drawWeather(g) {
+    const w = weatherOf(this.game.state);
+    if (w === 'clear') return;
+    if (w === 'mist') { g.fillStyle = 'rgba(235,240,245,0.32)'; g.fillRect(0, 0, 176, 144); return; }
+    g.fillStyle = w === 'rain' ? 'rgba(40,60,90,0.18)' : 'rgba(220,230,240,0.12)';
+    g.fillRect(0, 0, 176, 144);
+    g.fillStyle = w === 'rain' ? 'rgba(200,220,255,0.7)' : 'rgba(255,255,255,0.9)';
+    const t = this.time || 0;
+    for (let k = 0; k < 60; k++) {
+      const sx = (k * 53 + Math.floor(t * (w === 'rain' ? 40 : 8))) % 176, sy = (k * 97 + Math.floor(t * (w === 'rain' ? 160 : 24))) % 144;
+      if (w === 'rain') g.fillRect(sx, sy, 1, 4); else g.fillRect(sx, sy, 2, 2);
+    }
+  }
+
   drawScene(g) {
     const p = this.player;
     const camX = Math.round(p.px() - 80), camY = Math.round(p.py() - 64);
     const frame = Math.floor(this.time * 1.5) % 2;
-    const ts = seasonTileset(this.game.tileset, timeOf(this.game.state).si);
+    const ts = seasonTileset(this.game.tileset, localSeason(this.game.state).si);
     drawTiles(g, this.world, ts, camX, camY, frame);
 
     const tx0 = Math.floor(camX / TILE), ty0 = Math.floor(camY / TILE);
@@ -581,7 +612,7 @@ export class OverworldScene {
     }
     // the date and the time of day, small, bottom right
     {
-      const tm = timeOf(st), t = `${tm.season} ${tm.dayOfSeason} · ${tm.phase}`, w = ui.measure(t, 4.5) + 6;
+      const tm = timeOf(st), t = `${localSeason(st).short} ${tm.dayOfSeason} · ${tm.phase}`, w = ui.measure(t, 4.5) + 6;
       ui.rect(172 - w, 134, w, 7, '#1d2b26');
       ui.text(t, 169, 135, { size: 4.5, align: 'right', color: tm.phase === 'NIGHT' ? '#b8c8ff' : '#f8f4e8' });
     }

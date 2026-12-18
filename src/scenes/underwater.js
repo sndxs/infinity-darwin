@@ -3,8 +3,8 @@
 // salvage. You can stay down while your breath lasts; then you surface where
 // you are. The underwater map shares the surface coordinates, so the coastline
 // above is the wall of rock below.
+import { timeOf, darkness, advance, timeWeight } from '../clock.js';
 import { flowWeight } from '../ecd/flow.js';
-import { timeWeight } from '../clock.js';
 import { TILE, STEP_TIME } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { Mover, DIRS } from '../entities.js';
@@ -119,6 +119,7 @@ export class UnderwaterScene {
   onStep() {
     const p = this.player, st = this.game.state;
     this.air--;
+    advance(st, 1); // time passes under water too
     if (this.air === 15) audio.sfx('blip');
     if (this.air <= 0) { this.surfaceUp('Out of breath! You kick back up to the surface.'); return; }
     // the deep: far from every shore (only the marine guild knows to look)
@@ -167,7 +168,9 @@ export class UnderwaterScene {
     // light from above and a blue haze
     g.fillStyle = 'rgba(40, 110, 170, 0.28)';
     g.fillRect(0, 0, 176, 144);
-    for (let i = 0; i < 5; i++) {
+    const dk = darkness(timeOf(this.game.state).f); // cycle 46: the sea gets dark at night too
+    if (dk > 0) { g.fillStyle = `rgba(4,10,40,${(0.5 * dk).toFixed(3)})`; g.fillRect(0, 0, 176, 144); }
+    for (let i = 0; i < (dk > 0.5 ? 0 : 5); i++) {
       const x = ((i * 47 + this.time * 6) % 200) - 12;
       g.fillStyle = 'rgba(220, 240, 255, 0.07)';
       g.fillRect(x, 0, 8, 144);

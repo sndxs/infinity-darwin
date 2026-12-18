@@ -2,6 +2,7 @@
 // LLM agent run by the local server, see /grant-officer.js). The officer
 // interviews you about your proposal and finally scores it with a rubric.
 // Awards are computed here from that rubric, and the scores feed the ECD model.
+import { span } from '../clock.js';
 import { ChoiceScene } from './dialog.js';
 import { audio } from '../audio.js';
 import { evidence, logEvent } from '../ecd/model.js';
@@ -110,7 +111,7 @@ export function openFunding(game, onDone) {
       if (!f) return onDone?.();
       const last = st.grants.last[f.id];
       if (last != null && st.steps - last < COOLDOWN) {
-        game.say(`The ${f.name} is still reviewing other applications. Come back after ${COOLDOWN - (st.steps - last)} more steps of fieldwork.`, onDone);
+        game.say(`The ${f.name} is still reviewing other applications. Come back after ${span(COOLDOWN - (st.steps - last)).replace('about ', 'about ')} more of fieldwork.`, onDone);
         return;
       }
       game.push(new GrantChatScene(game, f, onDone));

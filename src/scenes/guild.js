@@ -1,6 +1,7 @@
 // The secret professions in play: the guild shops' owners, the clue in each
 // shop, the initiation steps, the guild base (publish, guild path, service)
 // and the field abilities (overworld and sea). Data: gen/professions.js.
+import { span } from '../clock.js';
 import { T } from '../tiles.js';
 import { ChoiceScene } from './dialog.js';
 import { EncounterScene } from './encounter.js';
@@ -251,7 +252,7 @@ function showPath(game, id, then) {
 function patient(game, town, id) {
   const st = game.state, g = guildState(st, id);
   const wait = 40 - ((st.steps || 0) - (g.lastPatient ?? -1e9));
-  if (wait > 0) { game.say(`No patients right now. Come back after about ${wait} more steps.`); return; }
+  if (wait > 0) { game.say(`No patients right now. Come back in ${span(wait)}.`); return; }
   g.lastPatient = st.steps || 0;
   const sp = branchSpecies(st.seed, PROFS[id].branch, town.x, town.y, game.world?.origin || { x: 0, y: 0 }, rnd());
   const intro = id === 'vet'
@@ -329,7 +330,7 @@ function communities(game, then) {
     x: 60, y: 4, w: 112, size: 6, lineH: 12, options: opts,
     onSelect: (i) => {
       if (opts[i] === 'BACK') { then(); return; }
-      if (opts[i] === 'HOW?') { game.say(['People are never farmed. An anthropologist tends a PARTNERSHIP with a community.', `Every ${PARTNER_EVERY} steps, a partner town shares something: a FAVOUR (a train pass, bait, a swab), a GIFT of what it makes (bread, soap, candles), or KNOWLEDGE (a letter about a creature: a new idea to test).`, 'It runs on TRUST (T): +1 per story kept with permission, +2 when you credit their knowledge in a paper, -3 when you do not. At zero, they stop sharing.', `* marks a partner town. At most ${MAX_PARTNERS}.`], () => communities(game, then)); return; }
+      if (opts[i] === 'HOW?') { game.say(['People are never farmed. An anthropologist tends a PARTNERSHIP with a community.', `Every ${span(PARTNER_EVERY).replace("about ", "")} or so, a partner town shares something: a FAVOUR (a train pass, bait, a swab), a GIFT of what it makes (bread, soap, candles), or KNOWLEDGE (a letter about a creature: a new idea to test).`, 'It runs on TRUST (T): +1 per story kept with permission, +2 when you credit their knowledge in a paper, -3 when you do not. At zero, they stop sharing.', `* marks a partner town. At most ${MAX_PARTNERS}.`], () => communities(game, then)); return; }
       const c = list[i];
       if (c.partner) {
         const walking = st.pet?.spirit && st.pet.town === c.town;
@@ -354,7 +355,7 @@ function communities(game, then) {
       if (once(st, `partner:${c.town}`)) evidence(st, 'eth_society', true, `partnership with ${c.name}`);
       saveGame(st);
       audio.sfx('fanfare');
-      game.say([`You sit down with the people of ${c.name} and agree on how to work together: what you may write, what stays private, and that they read your papers first.`, `PARTNERSHIP with ${c.name}! Every ${PARTNER_EVERY} steps they share a favour, a gift or knowledge, while their trust lasts.`], () => communities(game, then));
+      game.say([`You sit down with the people of ${c.name} and agree on how to work together: what you may write, what stays private, and that they read your papers first.`, `PARTNERSHIP with ${c.name}! Every ${span(PARTNER_EVERY).replace("about ", "")} or so they share a favour, a gift or knowledge, while their trust lasts.`], () => communities(game, then));
     },
   }));
 }
@@ -363,7 +364,7 @@ function communities(game, then) {
 function survey(game, town) {
   const st = game.state, g = guildState(st, 'anth');
   const wait = 40 - ((st.steps || 0) - (g.lastSurvey ?? -1e9));
-  if (wait > 0) { game.say(`Everyone at the teahouse has answered already. Come back after about ${wait} more steps.`); return; }
+  if (wait > 0) { game.say(`Everyone at the teahouse has answered already. Come back in ${span(wait)}.`); return; }
   g.lastSurvey = st.steps || 0;
   const sp = branchSpecies(st.seed, 'human', town.x, town.y, game.world?.origin || { x: 0, y: 0 }, rnd());
   const first = once(st, 'humanTree');

@@ -8,6 +8,7 @@
 // Darwin wrote about: few have the temperament for domestication. Those can
 // only be protected in a RESERVE: rangers collect what they shed (and a
 // conservation trust pays a small stipend), slower than a farm.
+import { localSeason, isMigrant } from '../clock.js';
 import { hash32 } from '../rng.js';
 import { speciesById, branchOf } from '../species.js';
 import { harvest, yieldsOf, MATS } from './materials.js';
@@ -27,7 +28,7 @@ const WILD_REASONS = [
   'It needs a huge territory to find enough food.',
   'It stops breeding when it is kept in an enclosure.',
   'It panics behind fences and stops eating.',
-  'It migrates with the seasons and cannot be held in one place.',
+  'It is too shy: it hides and stops feeding when people are near.',
   'It depends on a web of other species that a farm cannot copy.',
 ];
 const TAME_REASONS = [
@@ -47,6 +48,7 @@ export function farmability(sp) {
   if (br === 'abyss') return { farm: false, reason: 'It lives under crushing pressure in the dark: it would die at the surface.' };
   const h = hash32(sp.seed, sp.family, sp.tier, 6161);
   if (lineOfSp(sp).venomous) return { farm: false, reason: 'It is venomous: far too dangerous to keep, but it can be protected.' };
+  if (isMigrant(sp)) return { farm: false, reason: 'It is a MIGRANT: it leaves with the seasons and cannot be held in one place.' };
   if (h % 3 === 0) return { farm: false, reason: WILD_REASONS[(h >>> 4) % WILD_REASONS.length] };
   return { farm: true, reason: TAME_REASONS[(h >>> 4) % TAME_REASONS.length] };
 }
@@ -81,7 +83,7 @@ export function establish(st, sp) {
     if ((st.money ?? 0) < FARM_COST) return `Setting up a ${kindName(sp, kind).toLowerCase()} costs ${FARM_COST} cr.`;
     st.money -= FARM_COST;
   }
-  (st.farms ||= []).push({ sp: sp.id, kind, at: st.steps || 0, n: 0 });
+  (st.farms ||= []).push({ sp: sp.id, kind, at: st.steps || 0, n: 0, x: st.player?.x ?? 0, y: st.player?.y ?? 0 });
   return null;
 }
 
@@ -103,6 +105,13 @@ export function stepFarms(st) {
     const t = steps - f.at;
     if (t <= 0 || t % yieldEvery(f.kind)) continue;
     const sp = speciesById(st.seed, f.sp);
+    // cycle 46: in the lean season (winter, or the dry season in warm lands)
+    // farms and gardens rest, and migrants have left their reserve
+    const L = localSeason(st, f.x ?? 0, f.y ?? 0);
+    if (L.lean && (f.kind === 'farm' ? branchOf(sp)?.id !== 'automata' && !['germ', 'parasite', 'microbe'].includes(branchOf(sp)?.id) : isMigrant(sp))) {
+      out.push(`${sp.name} ${f.kind === 'farm' ? (sp.kind === 'plant' ? 'garden rests' : 'farm rests') : 'reserve is empty (migrants away)'} for the ${L.name.toLowerCase()}`);
+      continue;
+    }
     // v4: farms (not reserves) can fall ill: no harvest until the animal
     // shelter's vet has been (FARM VISIT)
     if (f.kind === 'farm') {

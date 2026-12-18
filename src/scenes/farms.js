@@ -1,5 +1,6 @@
 // FARMS: the species you know well enough to keep (farm / garden) or to
 // protect (reserve). Opened from the start menu.
+import { span } from '../clock.js';
 import { ChoiceScene } from './dialog.js';
 import { ListScene, wrapTo } from './biotech.js';
 import { audio } from '../audio.js';
@@ -58,7 +59,7 @@ export function openFarms(game) {
         y += 2;
         if (on) {
           const kinds = on.kind === 'farm' ? `${remnantName(sp, 'part')} or ${remnantName(sp, 'essence')}, in turn` : branchOf(sp)?.id === 'fossil' ? `minerals, +${STIPEND} cr` : `mostly ${remnantName(sp, 'part')}, +${STIPEND} cr`;
-          y = wrapTo(ui, `Your ${kindName(sp, on.kind).toLowerCase()} gives ${kinds} every ${yieldEvery(on.kind)} steps.`, y, 4.5, BLUE);
+          y = wrapTo(ui, `Your ${kindName(sp, on.kind).toLowerCase()} gives ${kinds} every ${span(yieldEvery(on.kind)).replace("about ", "")} or so of travel.`, y, 4.5, BLUE);
           wrapTo(ui, `Given so far: ${on.n}. A: release`, y + 1, 4.5, MUTED);
           return;
         }
@@ -82,10 +83,10 @@ export function openFarms(game) {
         logEvent(st, `Started a ${kindName(sp, on2.kind).toLowerCase()} for the ${sp.name}`);
         saveGame(st);
         game.say(on2.kind === 'farm'
-          ? [`You set up a ${kindName(sp, 'farm').toLowerCase()} for the ${sp.name}, using everything you know about what it eats and where it settles.`, `Every ${yieldEvery('farm')} steps it gives you ${remnantName(sp, 'part')} or ${remnantName(sp, 'essence')}, wherever you are.`]
+          ? [`You set up a ${kindName(sp, 'farm').toLowerCase()} for the ${sp.name}, using everything you know about what it eats and where it settles.`, `Every ${span(yieldEvery('farm')).replace("about ", "")} or so of travel it gives you ${remnantName(sp, 'part')} or ${remnantName(sp, 'essence')}, wherever you are.`]
           : [`The ${sp.name}'s home becomes a protected zone of the national park. Its ranger, ${withPronoun(rangerOf(st, sp))}, meets you there.`,
             branchOf(sp)?.id === 'fossil' ? '"Park rules: nothing leaves the fossil bed without a record of where it lay. I keep the collectors out."' : '"Park rules: no captures and no cages. They breed wild, here, in their own time. I count them and keep poachers out."',
-            `"Every ${yieldEvery('reserve')} steps I will send you what they shed (for a fossil bed, the loose rocks around it). And the park trust pays you ${STIPEND} cr for the counts."`], () => open(j));
+            `"Every ${span(yieldEvery('reserve')).replace("about ", "")} or so I will send you what they shed (for a fossil bed, the loose rocks around it). And the park trust pays you ${STIPEND} cr for the counts."`], () => open(j));
       },
     }));
   };

@@ -20,7 +20,21 @@ import { openCreator } from './creator.js';
 import { openMicroscope } from './microscope.js';
 import { talkGuild, examineClue, storyTalk } from './guild.js';
 import { PROFS } from '../gen/professions.js';
-import { timeOf, ticks, advance, DAY } from '../clock.js';
+import { timeOf, ticks, advance, DAY, weatherOf, localSeason } from '../clock.js';
+
+// What you see from a window (cycle 46): the land around this town, at this
+// time of day, in this weather and season.
+const VIEWS = { meadow: 'meadows rolling away', forest: 'the tall trees around town', shore: 'the sea beyond the roofs', jungle: 'the jungle pressing up to the houses',
+  swamp: 'reeds and still water', highland: 'hills under a wide sky', tundra: 'snowfields to the horizon', desert: 'dunes shimmering in the heat', savanna: 'golden plains', volcanic: 'black lava fields, smoking a little' };
+export function windowView(st, town) {
+  const { phase } = timeOf(st), w = weatherOf(st), L = localSeason(st);
+  if (phase === 'NIGHT') return w === 'rain' ? 'Rain taps on the dark glass. Lamps glow in the windows across the street.' : 'It is dark outside. Lamps glow in the windows across the street, and the stars are out.';
+  const view = VIEWS[town?.biome] || 'the road going on and on';
+  const when = phase === 'DAWN' ? 'In the dawn light you can see' : phase === 'DUSK' ? 'In the evening light you can see' : 'Outside you can see';
+  const wx = w === 'rain' ? ' Rain streams down the glass.' : w === 'snow' ? ' Snow is falling.' : w === 'mist' ? ' Mist hangs over everything.' : '';
+  const season = L.name === 'AUTUMN' && ['meadow', 'forest'].includes(town?.biome) ? ' The leaves have turned gold.' : L.name === 'WINTER' && town?.biome !== 'desert' ? ' Frost whitens the ground.' : '';
+  return `${when} ${view}.${wx}${season}`;
+}
 import { openShelf, openTeacher, restInArmchair, readChalkboard, openLibrarian } from './library.js';
 
 const ITEM_NAMES = { bait: 'BAIT', lens: 'LENS', swab: 'DNA SWAB' };
@@ -70,7 +84,7 @@ export class InteriorScene {
           const t = ticks(st), next = (Math.floor(t / DAY) + 1) * DAY + 1; // just after dawn begins
           advance(st, next - t);
           audio.sfx('item');
-          this.game.say(['You sleep well. When you wake up, the sun is rising.', `${timeOf(st).season} ${timeOf(st).dayOfSeason}: a new day of fieldwork.`]);
+          this.game.say(['You sleep well. When you wake up, the sun is rising.', `${localSeason(st).name} ${timeOf(st).dayOfSeason}: a new day of fieldwork.`]);
         },
       }));
     }
@@ -290,7 +304,8 @@ export class InteriorScene {
     }
     if (this.room.clue && [[p.x + dx, p.y + dy], [fx, fy]].some(([x, y]) => x === this.room.clue.x && y === this.room.clue.y)) { examineClue(this.game, this.building.prof); return; }
     if (this.room.tile(p.x + dx, p.y + dy) === T.MICROSCOPE || this.room.tile(fx, fy) === T.MICROSCOPE) { openMicroscope(this.game); return; }
-    const text = this.room.thing(p.x + dx, p.y + dy) || this.room.thing(fx, fy);
+    const win = [this.room.tile(p.x + dx, p.y + dy), this.room.tile(fx, fy)].includes(T.IWINDOW);
+    const text = win ? windowView(this.game.state, this.town) : this.room.thing(p.x + dx, p.y + dy) || this.room.thing(fx, fy);
     if (text === 'TERMINAL') {
       const kind = this.room.terminalKind?.(p.x + dx, p.y + dy) || this.room.terminalKind?.(fx, fy);
       audio.sfx('blip');

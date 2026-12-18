@@ -2,6 +2,7 @@
 // content). Three levels, each a different item; built items stay active. This
 // module also aggregates every active effect (fx), runs machines, and mixes
 // essences into special items and medicines.
+import { ticks, span, seasonCount } from '../clock.js';
 import { speciesById, getSpecies, familyHabitat, DISCIPLINES, PLANT_BASE, HABITATS, isPlantFamily } from '../species.js';
 import { ANIMAL_LINES, PLANT_LINES, RECIPES, fxText } from './techdata.js';
 
@@ -121,7 +122,7 @@ export function fx(st) {
     }
   }
   const steps = st.steps || 0;
-  if ((st.buffs?.flare || 0) > steps) { f.crateRadar = true; f.floraRadar = true; }
+  if ((st.buffs?.flare || 0) > ticks(st)) { f.crateRadar = true; f.floraRadar = true; }
   return f;
 }
 
@@ -173,7 +174,7 @@ export function runMachine(st, family) {
 export function marketDemand(st, town) {
   const fams = Object.keys(st.techs || {}).map(Number);
   if (!fams.length) return null;
-  let h = Math.floor((st.steps || 0) / 500) * 31;
+  let h = seasonCount(st) * 31;
   for (const ch of town?.name || '') h = (h * 33 + ch.charCodeAt(0)) >>> 0;
   return fams[h % fams.length];
 }
@@ -237,6 +238,6 @@ export function makeLure(st, sp) {
   st.bag.bait--;
   st.money -= LURE_COST;
   const steps = LURE_STEPS * fx(st).lureTime;
-  st.lure = { sp: sp.id, until: (st.steps || 0) + steps };
-  return `Lure for ${sp.name} ready. It works in ${HABITATS[sp.habitat].where} for the next ${steps} steps.`;
+  st.lure = { sp: sp.id, until: ticks(st) + steps };
+  return `Lure for ${sp.name} ready. It works in ${HABITATS[sp.habitat].where} for the next ${span(steps)}.`;
 }

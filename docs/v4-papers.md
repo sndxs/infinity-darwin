@@ -62,6 +62,7 @@ solo del modelo ECD.
 | 43 | Decisión del usuario, mundo 6: la complejidad de las especies la decide el modelo de flow | **Quién aparece según tu zona de flow.** La dificultad de cada especie ya se fijaba con el flow (`ecd/flow.js`) la primera vez que la encontrabas. Ahora además los encuentros se inclinan hacia las especies que encajan con tu zona: cuando las reglas fáciles ya no te desafían, aparecen más las de reglas difíciles, en cualquier lugar; cuando te cuesta, las que están sobre tu zona retroceden. Las especies dominadas siguen apareciendo, menos. Los puntos por secuenciar y por genética de poblaciones siguen la dificultad, no la generación. Los textos ya no atan la dificultad ni las variantes a la distancia | `ecd/flow.js`, `species.js`, `scenes/overworld.js`, `scenes/underwater.js`, `scenes/menu.js`, `ecd/items.js`, `gen/wanderers.js` |
 | 44 | Decisión del usuario, mundo 10: día/noche y estaciones (vegetación, migraciones) | **Reloj del mundo.** El tiempo avanza con tus pasos y con los viajes (un día = 360 pasos; una estación = 4 días). Amanecer, día, atardecer y noche oscurecen el mapa, y de noche las ventanas brillan. La vegetación templada cambia: verde fresco con flores en primavera, dorada en otoño, escarchada en invierno. Cada especie animal tiene su horario (de día, de noche o al amanecer y atardecer) y algunas son migrantes que pasan el invierno lejos. De noche puedes descansar en cualquier edificio hasta el amanecer. La fecha y la hora se ven abajo a la derecha | `clock.js` (nuevo), `scenes/overworld.js`, `scenes/interior.js`, `scenes/encounter.js`, `scenes/underwater.js`, `tools/autopilot.js` |
 | 45 | Dos detalles menores del ciclo 41 | **Letreros sobre el suelo del pueblo y nombres sin repetir cerca.** El letrero y el tablón de anuncios ya no traen pasto pintado: se dibujan sobre el suelo vecino (nieve, arena, ceniza...). Los nombres de pueblo no se repiten dentro de 7 regiones en ninguna dirección, y lejos llevan un prefijo por bloque (New, Old, Upper...): un nombre solo vuelve a 21 regiones o más | `tiles.js`, `render.js`, `gen/names.js`, `gen/towns.js` |
+| 46 | Segunda lista de inconsistencias, tiempo y clima (1-7, 17-22) | **Estaciones locales, clima y tiempo real.** Hemisferios (al sur, estaciones al revés), estación húmeda y seca en tierras cálidas, lluvia/nieve/niebla en el mapa, granjas que descansan en la estación magra, duraciones en horas y días, ventanas que muestran el paisaje, encuentros y mar que oscurecen, regreso a la estación sin teletransporte. Detalle de cada decisión en `docs/registro-inconsistencias.md` | `clock.js`, `scenes/overworld.js`, `scenes/encounter.js`, `scenes/underwater.js`, `scenes/interior.js`, `scenes/menu.js`, `gen/farming.js`, `gen/surprises.js`, `gen/techdata.js`, otros textos |
 
 ---
 
@@ -1812,6 +1813,15 @@ izquierda, derecha o arriba: pasto, arena, nieve, tierra, ceniza, barro, camino 
 **Pruebas (semilla 286).** En 29×29 regiones hay 311 pueblos y 289 nombres distintos; los 20
 repetidos están a 21 regiones o más. Captura del letrero y el tablón en Redstead (desierto),
 sobre arena.
+
+## Ciclo 46: tiempo y clima (segunda lista, 1-7 y 17-22)
+
+El usuario pidió resolver yo mismo la segunda lista y dejar un registro revisable:
+`docs/registro-inconsistencias.md` tiene una fila por inconsistencia con la decisión y los
+archivos. En resumen, el reloj del ciclo 44 ahora es **local**: cada continente tiene su
+estación (hemisferio sur al revés; tierras tropicales y secas con estación húmeda y seca) y
+su clima del día (lluvia, nieve, niebla), y todo lo que duraba «N pasos» dura horas o días
+del reloj. Granjas, migrantes, sorpresas, ventanas, encuentros y el mar siguen al reloj.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

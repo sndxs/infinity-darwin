@@ -1,4 +1,5 @@
 // Start menu, bag, career screen and field-station publishing.
+import { ticks, span, advance } from '../clock.js';
 import { fundNameAt } from '../gen/fund.js';
 import { DISCIPLINES, DISC_INFO, speciesById, getSpecies, branchOf } from '../species.js';
 import { PROFS } from '../gen/professions.js';
@@ -65,10 +66,14 @@ export function toolUsed(st, tool) {
 // (a COMPASS is used up instead: it does not touch the beacon's recharge)
 function returnToStation(game, compass = false) {
   const st = game.state, ow = game.scenes.find((s) => s.teleport);
-  if (compass) { game.say('You follow the compass needle back to the field station.', () => game.fade(() => ow.teleport(st.lastStation.x, st.lastStation.y))); return; }
-  if ((st.steps || 0) - (st.beaconAt ?? -999) < 200) { game.say(`Your beacon is recharging: ${200 - ((st.steps || 0) - st.beaconAt)} more steps.`); return; }
+  // cycle 46: no magic jump. Your tech finds the quickest way back, and the
+  // walk takes the time it takes (the map fades while you travel)
+  const d = Math.abs((st.player?.x ?? 0) - st.lastStation.x) + Math.abs((st.player?.y ?? 0) - st.lastStation.y);
+  const trip = () => { advance(st, d * 0.8); game.fade(() => ow.teleport(st.lastStation.x, st.lastStation.y)); };
+  if (compass) { game.say(`You follow the compass needle back to the field station. The way takes ${span(d * 0.8)}.`, trip); return; }
+  if ((st.steps || 0) - (st.beaconAt ?? -999) < 200) { game.say(`Your guide needs a rest before the next long trip: ${span(200 - ((st.steps || 0) - st.beaconAt))} more.`); return; }
   st.beaconAt = st.steps || 0;
-  game.say('Your beacon hums... and carries you back to the field station.', () => game.fade(() => ow.teleport(st.lastStation.x, st.lastStation.y)));
+  game.say(`Your tech finds the quickest way back to the field station. You set off, and get there in ${span(d * 0.8)}.`, trip);
 }
 
 function openItems(game) {
@@ -89,7 +94,7 @@ function openItems(game) {
 }
 
 export function useItem(game, r) {
-  const st = game.state, steps = st.steps || 0;
+  const st = game.state, steps = ticks(st);
   const use = (msg) => { st.items[r.id]--; audio.sfx('item'); game.say(msg); };
   if (r.kind === 'medicine' || (r.kind === 'tea' && r.cures)) {
     if (r.cures && (r.cures === '*' ? activeStatuses(st).length : activeStatuses(st).includes(r.cures))) {
@@ -101,7 +106,7 @@ export function useItem(game, r) {
   if (r.id === 'superBait') return game.say('Use SUPER BAIT during an encounter (BAG).');
   // v4 bench products: their own effects, or one borrowed from a mixture
   if (r.fx === 'money') { addMoney(st, r.price); return use(`You sell the ${r.name} to a trader: +${r.price} ${CURRENCY}.`); }
-  if (r.fx === 'vaccine') { st.buffs ||= {}; st.buffs.vaccine = steps + 1000; return use('A small prick. For 1000 steps your body is ready for the fever germ.'); }
+  if (r.fx === 'vaccine') { st.buffs ||= {}; st.buffs.vaccine = steps + 1000; return use(`A small prick. For ${span(1000)} your body is ready for the fever germ.`); }
   if (r.fx === 'reveal') {
     st.knownEss ||= {};
     for (const id of Object.keys(st.remnants || {})) st.knownEss[speciesById(st.seed, id).family] = 1;
@@ -116,8 +121,8 @@ export function useItem(game, r) {
   }
   if (r.fx === 'beacon') { if (!st.lastStation) return game.say('You have not used a field station yet.'); st.items[r.id]--; return returnToStation(game, true); }
   const k = r.as || r.id;
-  if (k === 'smoke') { st.buffs ||= {}; st.buffs.smoke = steps + 120; return use('A thick smoke surrounds you: no wild encounters for 120 steps.'); }
-  if (k === 'flare') { st.buffs ||= {}; st.buffs.flare = steps + 200; return use('The flare lights up the land: crates and rare plants are marked for 200 steps.'); }
+  if (k === 'smoke') { st.buffs ||= {}; st.buffs.smoke = steps + 120; return use(`A thick smoke surrounds you: no wild encounters for ${span(120)}.`); }
+  if (k === 'flare') { st.buffs ||= {}; st.buffs.flare = steps + 200; return use(`The flare lights up the land: crates and rare plants are marked for ${span(200)}.`); }
   if (k === 'preserve') { st.preserve = 1; return use('Your products are preserved: your next product sale pays 50% more.'); }
   st.next ||= {};
   st.next[k === 'netGlue' ? 'net' : k] = 1;

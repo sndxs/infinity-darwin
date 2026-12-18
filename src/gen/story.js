@@ -30,6 +30,7 @@ import { evidence, logEvent, summary, CONSTRUCTS } from '../ecd/model.js';
 import { playerName } from '../avatar.js';
 import { adoptPet, petName, petCandidate, FRIEND_HINT } from '../pet.js';
 import { T } from '../tiles.js';
+import { ticks, advance, DAY } from '../clock.js';
 import { pronounOf, withPronoun, v } from './pronouns.js';
 
 // the same table as the overworld's HAB_TILE (copied: importing it would be circular)
@@ -181,10 +182,10 @@ const VARIANTS = {
         { who: 'narrator', text: 'You cross, one stone at a time. Your boots are wet. Your notebook is not. Priorities.' },
       ] },
     { id: 'night', uses: [], needs: () => true,
-      lines: (s) => [
+      lines: (s, c) => [
         { who: 'narrator', act: 'night', text: `Night falls over ${s.where}. A thousand small eyes shine in the dark.` },
         { who: 'player', emote: '?', text: `Which of them belong to a ${s.spName}?` },
-        { who: 'narrator', text: 'You wait until dawn. Patience is also a scientific instrument.' },
+        { who: 'narrator', text: 'You wait until dawn. Patience is also a scientific instrument.', effect: () => { if (c?.st) { const t = ticks(c.st); advance(c.st, (Math.floor(t / DAY) + 1) * DAY - t); } } },
       ] },
   ],
   ORDEAL: [

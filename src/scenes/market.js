@@ -1,4 +1,5 @@
 // Money, the market (buy supplies, sell spare remnants) and honoraria.
+import { seasonCount } from '../clock.js';
 import { ChoiceScene } from './dialog.js';
 import { audio } from '../audio.js';
 import { evidence } from '../ecd/model.js';
@@ -164,7 +165,7 @@ const forAnimals = (r) => !!r.heals;
 const MEDS = RECIPES.filter((r) => MED_PRICES[r.id]);
 
 export function pharmacyOffer(st, town) {
-  let h = Math.floor((st.steps || 0) / 500) * 17 + 5;
+  let h = seasonCount(st) * 17 + 5;
   for (const ch of town?.name || '') h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return MEDS[h % (MEDS.length - 1)].id; // never the panacea
 }

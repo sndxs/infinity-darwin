@@ -220,7 +220,7 @@ export function openFerry(game, interior) {
   const st = game.state, here = interior.town;
   // only the harbours the ferry can really sail to (open water all the way)
   const list = harbours(game.world, here).map((f) => ({ ...f, path: seaRoute(game.world, interior.building, f.town.boathouse) })).filter((f) => f.path);
-  if (!list.length) { game.say('"No ferry sails from here this season. The sea is too wide."'); return; }
+  if (!list.length) { game.say('"No ferry sails from this harbour: the open sea here is too wide for our boats."'); return; }
   game.say(['"Welcome aboard! The ferry sails along the coast, and across the sea to other lands."', '"Where would you like to go?"'], () => game.push(new ChoiceScene(game, {
     x: 4, y: 26, w: 168, size: 6, lineH: 11,
     options: [...list.map((f) => `${f.abroad ? 'ACROSS: ' : ''}${f.town.name} ${f.dir}`.slice(0, 24)), 'CANCEL'],

@@ -1,5 +1,6 @@
 // Medicine: the researcher's own illnesses (statuses), wildlife diseases with
 // symptoms to diagnose, and the medical career.
+import { ticks, span } from '../clock.js';
 import { STATUSES, STATUS_STEPS, DISEASES, MED_RANKS, RECIPES } from './techdata.js';
 import { hash32 } from '../rng.js';
 import { fx } from './gadgets.js';
@@ -7,19 +8,19 @@ import { fx } from './gadgets.js';
 export { STATUSES, DISEASES, MED_RANKS };
 
 // ------------------------------------------------------------ the researcher
-export const hasStatus = (st, k) => (st.status?.[k] || 0) > (st.steps || 0);
+export const hasStatus = (st, k) => (st.status?.[k] || 0) > ticks(st);
 export const activeStatuses = (st) => Object.keys(STATUSES).filter((k) => hasStatus(st, k));
 
 // Tries to make the researcher ill. Returns a line to show, or null.
 export function catchStatus(st, kind, chance) {
   if (hasStatus(st, kind) || Math.random() >= chance) return null;
-  if (kind === 'fever' && (st.buffs?.vaccine || 0) > (st.steps || 0)) return null; // vaccinated
+  if (kind === 'fever' && (st.buffs?.vaccine || 0) > ticks(st)) return null; // vaccinated
   const f = fx(st);
   if (f.immune.has(kind)) return null;
   if (Math.random() < f.resist) return null;
   const steps = medRank(st) >= 4 ? STATUS_STEPS / 2 : STATUS_STEPS;
-  (st.status ||= {})[kind] = (st.steps || 0) + steps;
-  return `You feel unwell: ${STATUSES[kind].name}! (${STATUSES[kind].effect}). It wears off in ${steps} steps, or cure it with medicine.`;
+  (st.status ||= {})[kind] = ticks(st) + steps;
+  return `You feel unwell: ${STATUSES[kind].name}! (${STATUSES[kind].effect}). It wears off in ${span(steps)}, or cure it with medicine.`;
 }
 
 export function cureStatus(st, kind) {

@@ -3,6 +3,7 @@
 // Design and the full catalogue: docs/sorpresas.md. Many surprises are science
 // in disguise: a choice that a good scientist would make (and that counts as
 // evidence for the assessment), so the fun keeps the learning on track.
+import { ticks, timeOf, localSeason } from '../clock.js';
 import { continentAt, isOcean } from './geo.js';
 import { randomPal } from './towns.js';
 import { adoptPet, petName, petCandidate, friendArrives, FRIEND_HINT } from '../pet.js';
@@ -24,7 +25,7 @@ export function surpriseState(st) {
 // Temporary changes to the world (encounter rate, rare finds).
 export function surpriseMod(st) {
   const m = st.surprises?.mod;
-  if (!m || (st.playTime || 0) > m.until) return null;
+  if (!m || (m.clock ? ticks(st) : st.playTime || 0) > m.until) return null;
   return m;
 }
 
@@ -37,12 +38,12 @@ const sequenced = (st) => Object.values(st.journal || {}).filter((e) => e.dna?.i
 // Each story: when (eligible), and run(ctx) that returns pages and optionally a
 // choice { q, options: [{ text, good?, obs?, then: pages, reward(st) }] }.
 export const STORIES = [
-  { id: 'eclipse', title: 'The eclipse', when: (c) => !c.town,
-    run: (c) => { c.mod({ rare: 0.6 }, 120); return ['The sky darkens at midday... an ECLIPSE!', 'For a couple of minutes the rarer creatures of this place come out. Are they reacting to the light, or to the time of day?']; } },
-  { id: 'migration', title: 'The migration', when: (c) => !c.town && described(c.st) >= 2,
-    run: (c) => { c.mod({ rate: 2.5 }, 180); return ['The ground trembles: a great MIGRATION crosses your path!', 'For three minutes, creatures are everywhere. A good moment to sample DNA from many individuals: bigger samples, stronger claims.']; } },
+  { id: 'eclipse', title: 'The eclipse', when: (c) => !c.town && timeOf(c.st).phase === 'DAY',
+    run: (c) => { c.mod({ rare: 0.6 }, 20); return ['The sky darkens in the middle of the day... an ECLIPSE!', 'For a little while the rarer creatures of this place come out. Are they reacting to the light, or to the time of day?']; } },
+  { id: 'migration', title: 'The migration', when: (c) => !c.town && described(c.st) >= 2 && !localSeason(c.st).lean,
+    run: (c) => { c.mod({ rate: 2.5 }, 120); return ['The ground trembles: a great seasonal MIGRATION crosses your path!', 'For a few hours, creatures are everywhere. A good moment to sample DNA from many individuals: bigger samples, stronger claims.']; } },
   { id: 'storm', title: 'The storm', when: (c) => !c.town,
-    run: (c) => { c.mod({ rate: 0.3 }, 90); give(c.st, 'bait', 2); return ['Dark clouds... a STORM! The animals hide.', 'A ranger shares her shelter and two BAITS: "They will come out again when it passes."']; } },
+    run: (c) => { c.mod({ rate: 0.3, weather: 'rain' }, 90); give(c.st, 'bait', 2); return ['Dark clouds... a STORM! The animals hide.', 'A ranger shares her shelter and two BAITS: "They will come out again when it passes."']; } },
   { id: 'old_naturalist', title: 'The old naturalist', when: (c) => c.st.playTime > 900,
     run: (c) => { give(c.st, 'lens', 1); give(c.st, 'swab', 2); const sp = c.species(); return [`An old naturalist sits by the road. "Fifty years I've studied this land."`, `"Look for ${sp.name} in ${HABITATS[sp.habitat].where}. I never cracked its rule. Maybe you will."`, 'She gives you a LENS and 2 DNA SWABS.']; } },
   { id: 'stray', title: 'The little stray', when: (c) => !c.st.pet && !!petCandidate(c.st),
@@ -209,7 +210,7 @@ export function surpriseTick(scene) {
   const ctx = {
     st, world, town: world.townAtTile(p.x, p.y),
     coastNear: isOcean(world.seed, p.x + 40, p.y) || isOcean(world.seed, p.x - 40, p.y) || isOcean(world.seed, p.x, p.y + 40) || isOcean(world.seed, p.x, p.y - 40),
-    mod: (m, secs) => { S.mod = { ...m, until: t + secs }; },
+    mod: (m, n) => { S.mod = { ...m, until: ticks(st) + n, clock: true }; },
     studied: !!sc.studied.length,
     species: () => sc.studied[0]?.sp || wildSpecies(world.seed, p.x, p.y, new RNG(t | 0).pick(HAB_LIST), world.origin, new RNG((t * 7) | 0)),
   };

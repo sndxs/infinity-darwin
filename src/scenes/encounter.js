@@ -1,4 +1,4 @@
-import { activityOf, isMigrant, ACTIVITY_TEXT } from '../clock.js';
+import { activityOf, isMigrant, ACTIVITY_TEXT, advance, timeOf, darkness } from '../clock.js';
 import { petMoment } from '../pet.js';
 import { isMember } from '../gen/professions.js';
 import { canScript } from './guild.js';
@@ -149,7 +149,7 @@ export class EncounterScene {
     if (once(st, `hours:${sp.id}`)) {
       const act = ACTIVITY_TEXT[activityOf(sp)];
       const mig = isMigrant(sp);
-      if (act || mig) intro.push(`Field note: the ${sp.name} is ${[act, mig ? 'a MIGRANT that spends the winter in warmer lands' : ''].filter(Boolean).join(', and ')}.`);
+      if (act || mig) intro.push(`Field note: the ${sp.name} is ${[act, mig ? 'a MIGRANT that leaves in the lean season (winter, or the dry season in warm lands)' : ''].filter(Boolean).join(', and ')}.`);
     }
     if (this.techPatience) intro.push(`Your technology keeps it calm: patience +${this.techPatience}.`);
     if (this.illPatience) intro.push(`You feel ill, and it notices: patience -${this.illPatience}.`);
@@ -552,12 +552,12 @@ export class EncounterScene {
     if (kind === 'test' && this.freeTests > 0) return false;
     if (kind === 'watch' && this.freeWatches > 0) return false;
     if (this.patience > 0) return false;
-    this.say(this.plant ? 'The sun is setting: no more tests today. You can still choose a HYPOTHESIS, or LEAVE.' : `${this.sp.name} won't sit still any longer. You can still choose a HYPOTHESIS, or LEAVE.`);
+    this.say(this.plant ? 'You have handled this plant enough for one visit: any more and you would damage it. You can still choose a HYPOTHESIS, or LEAVE.' : `${this.sp.name} won't sit still any longer. You can still choose a HYPOTHESIS, or LEAVE.`);
     return true;
   }
 
   lowPatience(lines) {
-    if (this.patience === 1) lines.push(this.plant ? 'The light is fading...' : `${this.sp.name} is getting restless...`);
+    if (this.patience === 1) lines.push(this.plant ? 'The plant is wilting a little from all the handling...' : `${this.sp.name} is getting restless...`);
     if (this.patience === 0) lines.push(this.plant ? 'The sun is going down!' : `${this.sp.name} is losing interest!`);
     return lines;
   }
@@ -644,6 +644,7 @@ export class EncounterScene {
     const hypSays = hasGuess ? this.B.outcome(this.rec.hyp, this.testInput) : null;
     const said = (v) => this.B.outText(this.sp, { i: this.testInput, o: v });
     if (this.freeTests > 0) this.freeTests--; else this.patience--;
+    advance(this.game.state, 3); // fieldwork takes time: each test about 12 minutes
     this.acts++;
     this.scoreTest(this.testInput);
     const lines = this.observe(this.testInput, 'test');
@@ -675,6 +676,7 @@ export class EncounterScene {
   watch() {
     if (this.tired('watch')) return;
     if (this.freeWatches > 0) this.freeWatches--; else this.patience--;
+    advance(this.game.state, 3);
     this.acts++;
     const lines = ['You watch quietly from behind a bush...'];
     for (let i = 0; i < 2; i++) lines.push(...this.observe(this.naturalInput(), 'natural'));
@@ -992,6 +994,9 @@ export class EncounterScene {
       const w = Math.round(30 * Math.sqrt(1 - (y * y) / 25));
       g.fillRect(146 - w, 56 + y, w * 2, 1);
     }
+    // the time of day reaches the encounter too (cycle 46): dusk, dawn and
+    // night darken the scene a little (the creature stays easy to see)
+    { const f = timeOf(this.game.state).f, dk = darkness(f); if (dk > 0) { g.fillStyle = f < 0.08 || f < 0.64 ? `rgba(90,40,90,${(0.18 * dk).toFixed(3)})` : `rgba(20,28,80,${(0.3 * dk).toFixed(3)})`; g.fillRect(0, 0, 176, 144); } }
     if (this.mode === 'theory' || !this.shown) return;
     const sp = this.sp, i = this.shown.i;
     if (this.B.draw) this.B.draw(g, sp, i);
