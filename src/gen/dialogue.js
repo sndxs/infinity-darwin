@@ -5,9 +5,39 @@ import { wildSpecies, DISC_INFO, HABITATS, HAB_LIST, localName } from '../specie
 
 const DIRS = [[1, 0, 'east'], [-1, 0, 'west'], [0, 1, 'south'], [0, -1, 'north']];
 
-export function npcLines(world, npc) {
+// RECOGNITION (cycle 57): people notice your work. Self-determination theory
+// finds that feeling related to others, next to competence and autonomy,
+// predicts enjoyment and coming back to a game (Ryan, Rigby & Przybylski
+// 2006; Przybylski, Rigby & Ryan 2010). So the news of a published paper
+// travels: towns near the field station hear it at once, everywhere else
+// two days later, and townsfolk bring it up (each of them once).
+const NEWS_FAR = 720; // ticks: two days
+const NEWS_LINES = [
+  (n, f) => [`Are you ${n}? You are the one who worked out ${f}!`, 'My cousin read your paper at the field station. Now the whole street is checking for themselves.'],
+  (n, f) => [`${n}! I heard about your paper: ${f}.`, 'I always wondered about that. I never thought of TESTING it.'],
+  (n, f) => [`Everyone at the market is talking about ${f}.`, `They say a researcher called ${n} found it. One careful test at a time, I suppose?`],
+  (n, f) => [`My daughter wants to be a scientist now, after hearing how you worked out ${f}.`, 'She has started a notebook. She writes down what she sees BEFORE she guesses why.'],
+];
+export function newsLine(st, npc, nowTicks) {
+  const news = st?.news || [];
+  const t = npc.town;
+  if (!t || !news.length) return null;
+  const heard = (p) => Math.abs(p.x - t.x) + Math.abs(p.y - t.y) < 150 || nowTicks - p.t > NEWS_FAR;
+  const key = `${t.rx},${t.ry}:${npc.lineSeed}`;
+  st.newsTold ||= {};
+  const told = (st.newsTold[key] ||= []);
+  const p = [...news].reverse().find((x) => heard(x) && !told.includes(x.id));
+  if (!p) return null;
+  told.push(p.id);
+  if (told.length > 8) told.shift();
+  const name = st.profile?.name || 'the researcher';
+  return NEWS_LINES[(npc.lineSeed + p.id) % NEWS_LINES.length](name, p.what);
+}
+
+export function npcLines(world, npc, st = null, nowTicks = 0) {
   const r = new RNG(npc.lineSeed);
   const town = npc.town;
+  if (st && Math.random() < 0.6) { const n = newsLine(st, npc, nowTicks); if (n) return n; }
   const opts = [
     [`Welcome to ${town.name}!`, town.tagline],
     ['Wild specimens hide in tall grass.', 'Watch how they react, form a hypothesis, then test it!'],

@@ -322,7 +322,7 @@ export class InteriorScene {
           return;
         }
         if (storyTalk(this.game, { ...npc, lineSeed: `${this.room.key}@${npc.x},${npc.y}` }, this.town)) return;
-        const lines = Math.random() < 0.5 ? npc.lines : npcLines(this.game.world, { ...npc, town: this.town });
+        const lines = Math.random() < 0.5 ? npc.lines : npcLines(this.game.world, { ...npc, town: this.town }, this.game.state, ticks(this.game.state));
         this.game.say(lines);
         return;
       }

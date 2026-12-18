@@ -73,6 +73,7 @@ solo del modelo ECD.
 | 54 | Mayer 2009 (principio de señalización); Richter, Scheiter & Eitel 2016; Alpizar, Adesope & Wong 2020 (metaanálisis, d ≈ 0,38) | **Palabras clave resaltadas.** En los diálogos, las palabras en MAYÚSCULAS (pasos, botones, herramientas) se dibujan en azul; si la página es casi toda mayúsculas, no se resalta nada (señalar poco para que sirva). | `ui.js`, `dialog.js` |
 | 55 | Gentner, Loewenstein & Thompson 2003 (codificación analógica); Alfieri, Nokes-Malach & Schunn 2013 (metaanálisis de comparación de casos, d ≈ 0,50) | **«SAME SHAPE!»: la misma ley en dos disciplinas.** Cuando la revisión por pares acepta una regla de tipo «varias causas», «comparar dos lados» o «REPEAT» y ya publicaste una del mismo tipo en OTRA disciplina, el juego las pone lado a lado y nombra el patrón común (una vez por par). | `menu.js` |
 | 56 | Okabe & Ito 2002 (paleta segura para daltonismo); WCAG 2.x, criterio 1.4.1 (no usar solo el color); Yuan, Folmer & Harris 2011 | **Nunca solo el color.** Auditoría: todas las notas ya dicen su resultado con palabras. Verde y rojo pasan a verde azulado y bermellón (seguros para daltonismo), y en el cortejo el pretendiente elegido lleva además una marca ▲. | `encounter.js`, `assessment.js`, `journal.js` |
+| 57 | Ryan, Rigby & Przybylski 2006; Przybylski, Rigby & Ryan 2010 (autodeterminación en juegos: relación con otros) | **La gente se entera de tu trabajo.** Cada paper aceptado se vuelve noticia: los pueblos cerca de la estación la saben al instante; los demás, dos días después. Los habitantes la comentan, con tu nombre, una vez cada uno. | `dialogue.js`, `menu.js`, `overworld.js`, `interior.js` |
 
 ---
 
@@ -2036,6 +2037,20 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - el verde (#2e9a46) y el rojo (#d04040) pasan a verde azulado (#00805a) y bermellón (#c84e00) en encuentros, evaluación y diario;
   - el pretendiente elegido lleva además un ▲ bajo su etiqueta.
 - **Verificación:** captura de un encuentro de cortejo con el ▲; sin errores.
+
+## Ciclo 57: los pueblos reconocen tu investigación (2026-12-18)
+
+- **Fuentes:**
+  - Ryan, Rigby & Przybylski 2006, *Motivation and Emotion*: en cuatro estudios, las necesidades de autonomía, competencia y RELACIÓN con otros predicen por separado el disfrute y las ganas de seguir jugando;
+  - Przybylski, Rigby & Ryan 2010, *Review of General Psychology*: el modelo motivacional del compromiso con los videojuegos.
+- El juego cubría bien la competencia y la autonomía, pero los habitantes no reaccionaban a lo que hacías.
+- **Cambio:** cuando la revisión por pares acepta una regla, queda una noticia (`st.news`: qué, dónde, cuándo):
+  - los pueblos a menos de 150 casillas de la estación la saben de inmediato; el resto, dos días de juego después;
+  - al hablar con un habitante (afuera o en un interior), hay 60 % de probabilidad de que la comente, una vez por habitante y por noticia, con el nombre del jugador. Ejemplo: «Are you Ada? You are the one who worked out the rule behind the Wasanut's courtship!».
+- Las cuatro variantes muestran también lo que la ciencia contagia: alguien que empezó a TESTEAR por su cuenta, o una niña que anota lo que ve ANTES de adivinar por qué.
+- **Verificación:**
+  - el pueblo cercano comenta la noticia y no la repite;
+  - un pueblo lejano no la sabe al principio y sí dos días después.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

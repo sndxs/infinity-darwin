@@ -435,6 +435,10 @@ export function publishNotes(game, town, opts = {}) {
         news(sp);
         lines.push(...judgeClaims(st, sp, key, rec));
         lines.push(...sameShape(st, sp, key, B));
+        // the news travels (gen/dialogue.js newsLine)
+        st.news ||= [];
+        st.news.push({ id: (st.papers || 0), what: `the rule behind the ${sp.name}'s ${B.label(sp).toLowerCase()}`, x: town.x, y: town.y, t: ticks(st) });
+        if (st.news.length > 12) st.news.shift();
         questEvent(st, 'paper', { sp, key });
       } else {
         evidence(st, 'peer_review', false, `${sp.name} ${B.label(sp).toLowerCase()}`, { task: taskOf(sp) });

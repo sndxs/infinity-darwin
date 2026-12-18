@@ -486,7 +486,7 @@ export class OverworldScene {
         return;
       }
       if (storyTalk(this, npc, npc.town)) return;
-      this.say(npcLines(this.world, npc));
+      this.say(npcLines(this.world, npc, this.game.state, ticks(this.game.state)));
       return;
     }
     const item = this.world.itemAt(fx, fy);
