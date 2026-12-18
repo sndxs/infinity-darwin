@@ -40,7 +40,7 @@ class Game {
   push(s) { this.scenes.push(s); }
   pop() { return this.scenes.pop(); }
   get top() { return this.scenes[this.scenes.length - 1]; }
-  say(pages, cb) { this.push(new DialogScene(this, pages, cb)); }
+  say(pages, cb, speaker) { this.push(new DialogScene(this, pages, cb, speaker)); }
 
   // Fade to black, run `cb` (e.g. swap scenes) while dark, hold a moment so the
   // eyes can adjust, then fade back in. Input is ignored during the fade.

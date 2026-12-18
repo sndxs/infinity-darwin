@@ -86,6 +86,7 @@ solo del modelo ECD.
 | 67 | Gollwitzer & Sheeran 2006 (intenciones de implementación «cuando… entonces…», metaanálisis de 94 estudios, d ≈ 0,65); Zimmerman 2002 (la planificación abre el ciclo de autorregulación) | **Un plan para mañana.** Tras el resumen del atardecer, el jugador puede elegir qué estudiar mañana (entre sus tres preguntas abiertas más avanzadas) o seguir sin plan. Al amanecer, el juego lo repite como «WHEN you meet X, THEN …», y un aviso aparece al encontrar esa especie. Opcional y sin puntaje. | `debrief.js`, `overworld.js` |
 | 68 | Game Accessibility Guidelines (más de un dispositivo de entrada; juego con una mano); Xbox Accessibility Guidelines; Yuan, Folmer & Harris 2011 | **Mando y una sola mano.** Soporte para cualquier mando estándar (cruceta o palanca, A/B, START, SELECT = mapa, gatillo = correr) y teclas Q = B y E = START, para jugar solo con la mano izquierda (WASD + ESPACIO + Q + E + SHIFT) o solo con la derecha (flechas + J + K + ENTER). | `input.js`, `main.js` |
 | 69 | Nielsen 1994 (heurística 6: reconocer antes que recordar); Game Accessibility Guidelines («dar el detalle de todos los controles») | **Tarjeta CONTROLS.** En OPTIONS, una sola pantalla con todas las teclas, el juego a una mano y el mando, con las palabras clave resaltadas. | `menu.js` |
+| 70 | Game Accessibility Guidelines y guías de subtítulos de la BBC (mostrar quién habla) | **Quién habla.** El cuadro de diálogo tiene una pestaña con el nombre de quien habla: los habitantes con un nombre inventado fijo y su pueblo («Raler · Nether Suncross»), los viajeros con su nombre y oficio, y los residentes de los interiores con su nombre. | `gen/people.js`, `dialog.js`, `main.js`, `overworld.js`, `interior.js` |
 
 ---
 
@@ -2239,6 +2240,19 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   Las palabras clave van resaltadas con la señalización del ciclo 54. Se cierra con A o B y vuelve a OPTIONS.
   - El primer intento fue un diálogo: con texto grande daba 10 páginas, por eso se hizo una tarjeta.
 - **Verificación:** captura de la tarjeta completa.
+
+## Ciclo 70: quién habla (2026-12-18)
+
+- **Fuentes:** las Game Accessibility Guidelines y las guías de subtítulos de la BBC piden indicar quién habla. Sin eso, quien lee despacio o usa texto grande no sabe si una línea es de un habitante, de Darwin o del propio juego.
+- **Cambio:**
+  - `game.say(pages, cb, speaker)` y `DialogScene` aceptan un hablante, que se dibuja en una pestaña sobre el cuadro.
+  - **Habitantes:** un nombre inventado, siempre el mismo para la misma persona, seguido del nombre del pueblo.
+  - **Viajeros:** el nombre que ya tenían y su oficio.
+  - **Residentes de los interiores:** un nombre.
+  - Los mensajes del juego no llevan pestaña, así se distinguen de las personas.
+- **Nombres:** nuevo `gen/people.js` con `personName`. Arma 2 o 3 sílabas neutras a partir de la semilla de la persona y no imita ninguna cultura real (ejemplos: Domo, Peza, Jolon, Midin).
+- **Error corregido en el camino:** el archivo se creó primero como `gen/names.js` y pisó el generador de nombres de lugares que ya existía. Se restauró desde git antes de hacer commit y la función nueva pasó a `people.js`.
+- **Verificación:** captura de la pestaña «Raler · Nether Suncross» sobre el diálogo.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

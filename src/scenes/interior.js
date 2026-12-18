@@ -1,3 +1,5 @@
+import { personName } from '../gen/people.js';
+import { hash32 } from '../rng.js';
 import { openBiotech } from './biotech.js';
 // Inside a building: walk around a small room, talk to people, read books,
 // and (in a Field Station) hand your work to the station scientist.
@@ -323,7 +325,7 @@ export class InteriorScene {
         }
         if (storyTalk(this.game, { ...npc, lineSeed: `${this.room.key}@${npc.x},${npc.y}` }, this.town)) return;
         const lines = Math.random() < 0.5 ? npc.lines : npcLines(this.game.world, { ...npc, town: this.town }, this.game.state, ticks(this.game.state));
-        this.game.say(lines);
+        this.game.say(lines, undefined, personName(hash32(npc.x, npc.y, this.room.key.length, (this.town?.x || 0) & 0xffff)));
         return;
       }
       this.game.say(npc.lines);

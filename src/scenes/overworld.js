@@ -25,6 +25,7 @@ import { darwinTick, idleDarwin, talkToDarwin } from '../darwin.js';
 import { InteriorScene } from './interior.js';
 import { saveGame, savedAt } from '../save.js';
 import { breakDue } from '../breaks.js';
+import { personName } from '../gen/people.js';
 import { EncounterScene } from './encounter.js';
 import { audio } from '../audio.js';
 import { evidence, once, logEvent, progressNews } from '../ecd/model.js';
@@ -92,7 +93,7 @@ export class OverworldScene {
   }
 
   showBanner(text) { this.banner = { text, t: 2.5 }; }
-  say(pages, cb) { this.game.say(pages, cb); }
+  say(pages, cb, speaker) { this.game.say(pages, cb, speaker); }
 
   // after the dusk debrief: pick tomorrow's research target (debrief.js)
   askPlan(st) {
@@ -501,11 +502,11 @@ export class OverworldScene {
       if (npc.wanderer) {
         const { pages, gift } = wandererTalk(this.world, st, npc);
         if (gift) audio.sfx('item');
-        this.say(pages);
+        this.say(pages, undefined, `${npc.name || personName(npc.lineSeed)} \u00b7 ${npc.role || 'traveller'}`);
         return;
       }
       if (storyTalk(this, npc, npc.town)) return;
-      this.say(npcLines(this.world, npc, this.game.state, ticks(this.game.state)));
+      this.say(npcLines(this.world, npc, this.game.state, ticks(this.game.state)), undefined, `${personName(npc.lineSeed)} \u00b7 ${npc.town?.name || 'local'}`);
       return;
     }
     const item = this.world.itemAt(fx, fy);

@@ -40,8 +40,9 @@ export function paginate(ui, msgs, width = 158, rows = 3, size = 8) {
 }
 
 export class DialogScene {
-  constructor(game, pages, onDone) {
+  constructor(game, pages, onDone, speaker = null) {
     this.game = game;
+    this.speaker = speaker; // who is talking (cycle 70), shown on a tab
     this.opaque = false;
     this.onDone = onDone;
     this.look = LOOK();
@@ -66,6 +67,11 @@ export class DialogScene {
   drawUI(ui) {
     const page = this.pages[Math.min(this.i, this.pages.length - 1)];
     ui.box(0, 96, 176, 48);
+    if (this.speaker) {
+      const w = ui.measure(this.speaker, 5.5) + 10;
+      ui.box(4, 86, w, 12);
+      ui.text(this.speaker, 9, 89, { size: 5.5, color: '#1f5fa8' });
+    }
     let rem = Math.floor(this.chars);
     // signaling only works when it is rare: a page that is mostly capitals
     // (a heading, a sign) is drawn plain
