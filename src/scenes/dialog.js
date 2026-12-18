@@ -1,10 +1,16 @@
 // Text box and generic choice list. Both are overlay scenes (drawn over the scene below).
-import { textSpeed } from '../prefs.js';
+import { textSpeed, getPrefs } from '../prefs.js';
+
+// LARGE TEXT (cycle 61): bigger letters help readers with dyslexia and low
+// vision more than any font change (Rello, Pielot & Marcos 2016, "Make it
+// big!", CHI; Rello & Baeza-Yates 2013), and the BBC/Ubisoft game
+// accessibility guidelines put text size first. Two bigger rows per page.
+const LOOK = () => (getPrefs().big ? { size: 10, rows: 2, lineH: 16, y: 102 } : { size: 8, rows: 3, lineH: 12, y: 101 });
 
 // Split messages into pages of up to `rows` lines. Pages end at a sentence when
 // possible (no sentence cut in half unless it is longer than a page), and short
 // messages share a page, so the player presses A fewer times.
-export function paginate(ui, msgs, width = 158, rows = 3) {
+export function paginate(ui, msgs, width = 158, rows = 3, size = 8) {
   const pages = [];
   let cur = [];
   const add = (chunk) => {
@@ -16,13 +22,18 @@ export function paginate(ui, msgs, width = 158, rows = 3) {
     let para = '';
     for (const s of sentences) {
       const t = para ? `${para} ${s}` : s;
-      if (ui.wrap(t, width).length <= rows) { para = t; continue; }
-      if (para) add(ui.wrap(para, width));
-      const w = ui.wrap(s, width);
-      if (w.length <= rows) para = s;
-      else { for (let i = 0; i < w.length; i += rows) add(w.slice(i, i + rows)); para = ''; }
+      if (ui.wrap(t, width, size).length <= rows) { para = t; continue; }
+      const w = ui.wrap(s, width, size);
+      if (w.length <= rows) { if (para) add(ui.wrap(para, width, size)); para = s; continue; }
+      // a sentence longer than a page is cut anyway: let it start right after
+      // the text before it instead of leaving that text alone on a page
+      // and its last, partial page stays open for the next sentence
+      const all = ui.wrap(t, width, size);
+      const tail = all.length % rows || rows;
+      for (let i = 0; i < all.length - tail; i += rows) add(all.slice(i, i + rows));
+      para = all.slice(all.length - tail).join(' ');
     }
-    if (para) add(ui.wrap(para, width));
+    if (para) add(ui.wrap(para, width, size));
   }
   if (cur.length) pages.push(cur);
   return pages.length ? pages : [['']];
@@ -33,7 +44,8 @@ export class DialogScene {
     this.game = game;
     this.opaque = false;
     this.onDone = onDone;
-    this.pages = paginate(game.ui, pages);
+    this.look = LOOK();
+    this.pages = paginate(game.ui, pages, 158, this.look.rows, this.look.size);
     this.i = 0;
     this.chars = 0;
     this.t = 0;
@@ -62,10 +74,11 @@ export class DialogScene {
     const mark = caps <= Math.max(1, words.length * 0.3);
     page.forEach((line, k) => {
       const vis = line.slice(0, Math.max(0, rem));
-      if (mark) ui.textMarked(vis, 8, 101 + k * 12); else ui.text(vis, 8, 101 + k * 12);
+      const { size, lineH, y } = this.look;
+      if (mark) ui.textMarked(vis, 8, y + k * lineH, { size }); else ui.text(vis, 8, y + k * lineH, { size });
       rem -= line.length;
     });
-    if (this.chars >= page.join('').length && Math.floor(this.t * 3) % 2 === 0) {
+    if (this.chars >= page.join('').length && (getPrefs().calm || Math.floor(this.t * 3) % 2 === 0)) {
       ui.rect(162, 134, 5, 1, '#1d2b26'); ui.rect(163, 135, 3, 1, '#1d2b26'); ui.rect(164, 136, 1, 1, '#1d2b26');
     }
   }

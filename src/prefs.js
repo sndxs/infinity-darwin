@@ -12,7 +12,7 @@ const KEY = 'infinity-darwin-prefs';
 // "avoid flickering images" and "allow motion to be reduced". A player whose
 // system already asks for less motion (prefers-reduced-motion) starts calm.
 const reducedMotion = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
-const DEFAULTS = { text: 'normal', weather: true, run: 'hold', breaks: true, calm: reducedMotion() };
+const DEFAULTS = { text: 'normal', weather: true, run: 'hold', breaks: true, calm: reducedMotion(), big: false };
 let prefs = null;
 
 export function getPrefs() {

@@ -77,6 +77,7 @@ solo del modelo ECD.
 | 58 | Bennett, Lubben & Hogarth 2007 (síntesis de 17 experimentos: enseñanza en contexto); Hulleman & Harackiewicz 2009, *Science* (valor de utilidad generado por el alumno) | **«TRY IT AT HOME» y «WHERE ELSE?».** La primera vez que publicas una regla de cada tipo y disciplina, el veredicto agrega un experimento seguro de cocina (siempre con un adulto) y una pregunta para que pienses dónde importa eso en tu vida, con un ejemplo después. | `gen/athome.js`, `menu.js` |
 | 59 | ICO 2020, *Age Appropriate Design Code*, estándar 13 (nada de empujones para alargar el uso; dar pausa y guardado); Przybylski & Weinstein 2017 (hipótesis «Ricitos de Oro»: el juego moderado no daña); regla 20-20-20 (American Optometric Association) | **Recordatorio de descanso.** Tras 45 minutos de juego en una misma sesión, en un paso por el mapa (nunca en medio de un experimento), el juego se guarda, lo dice y sugiere descansar. Sin rachas ni premios por quedarse ni castigos por irse. Se apaga en OPTIONS. | `breaks.js`, `main.js`, `overworld.js`, `menu.js`, `prefs.js` |
 | 60 | WCAG 2.x, criterios 2.3.1 (destellos) y 2.3.3 (animación); Game Accessibility Guidelines (Ellis et al.); `prefers-reduced-motion` (W3C Media Queries 5) | **CALM VISUALS.** Una opción que quita el destello blanco de los relámpagos (el cielo solo se oscurece un poco) y los parpadeos de la visión de código. Viene activada si el sistema del jugador ya pide menos movimiento. | `prefs.js`, `stage.js`, `code.js`, `menu.js` |
+| 61 | Rello, Pielot & Marcos 2016, «Make it big!» (CHI: el tamaño de letra mejora la lectura con dislexia); Rello & Baeza-Yates 2013 (fuentes para dislexia); Game Accessibility Guidelines (tamaño de texto) | **LARGE TEXT.** Una opción que dibuja los diálogos con letra de 10 px y dos líneas por página. La paginación mejoró para todos: una oración larga ya no deja la anterior sola en una página. | `dialog.js`, `prefs.js`, `menu.js` |
 
 ---
 
@@ -2102,6 +2103,20 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - los resaltados de la visión de código quedan fijos.
   - Viene activada si el sistema operativo del jugador pide menos movimiento.
 - **Verificación:** el menú de opciones muestra las seis filas y cabe en pantalla. Sin errores nuevos: los de la consola eran de una prueba anterior que forzó un tipo de puzzle a mano.
+
+## Ciclo 61: texto grande (2026-12-18)
+
+- **Fuentes:**
+  - Rello, Pielot & Marcos 2016, «Make it big! The effect of font size and line spacing on online readability», CHI: con dislexia, el tamaño de letra es lo que más mejora la lectura (desde 18 pt);
+  - Rello & Baeza-Yates 2013, «Good fonts for dyslexia», ASSETS: las fuentes sin serifa y monoespaciadas leen mejor; la del juego es monoespaciada;
+  - las Game Accessibility Guidelines, que ponen el tamaño de texto entre lo básico.
+- **Cambio:** LARGE TEXT ON/OFF en OPTIONS. Con la opción activada, el cuadro de diálogo usa letra de 10 px (antes 8), 16 px entre líneas y dos líneas por página. `paginate` recibe filas y tamaño.
+- **Mejora para todos:**
+  - antes, si una oración no cabía en una página, la anterior quedaba sola (por ejemplo, «SAME SHAPE!» en una página aparte);
+  - ahora la oración larga sigue justo después, y su última parte queda abierta para la siguiente oración.
+  - Prueba: no se pierde texto y ninguna página pasa del máximo de filas.
+- Con CALM VISUALS activado, la flecha de «sigue» ya no parpadea.
+- **Verificación:** captura con letra grande; pruebas de paginación en ambos tamaños.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

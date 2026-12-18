@@ -101,13 +101,14 @@ function openOptions(game, at = 0) {
   const SPEEDS = ['slow', 'normal', 'fast', 'instant'];
   game.push(new ChoiceScene(game, {
     x: 40, y: 20, w: 132, size: 7, lineH: 12, cursor: at,
-    options: [`TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, `BREAK REMINDERS: ${p.breaks ? 'ON' : 'OFF'}`, `CALM VISUALS: ${p.calm ? 'ON' : 'OFF'}`, 'DONE'],
+    options: [`TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, `BREAK REMINDERS: ${p.breaks ? 'ON' : 'OFF'}`, `CALM VISUALS: ${p.calm ? 'ON' : 'OFF'}`, `LARGE TEXT: ${p.big ? 'ON' : 'OFF'}`, 'DONE'],
     onSelect: (i) => {
       if (i === 0) setPref('text', SPEEDS[(SPEEDS.indexOf(p.text) + 1) % SPEEDS.length]);
       else if (i === 1) setPref('weather', !p.weather);
       else if (i === 2) setPref('run', p.run === 'toggle' ? 'hold' : 'toggle');
       else if (i === 3) setPref('breaks', !p.breaks);
       else if (i === 4) setPref('calm', !p.calm);
+      else if (i === 5) setPref('big', !p.big);
       else return;
       openOptions(game, i); // show the new value
     },
