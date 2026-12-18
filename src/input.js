@@ -1,4 +1,5 @@
 // Keyboard input with Game Boy style buttons.
+import { getPrefs } from './prefs.js';
 const MAP = {
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down',
   ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right',
@@ -22,6 +23,7 @@ export class Input {
       e.preventDefault();
       if (e.repeat) return;
       this.codes.add(e.code);
+      if (k === 'run') this.runOn = !this.runOn; // RUN as a toggle (prefs.js)
       // two quick taps of the same button within one frame: keep the second for the next frame
       if (this.just.has(k)) this.queued.push(k); else this.just.add(k);
       if (DIRS.includes(k)) {
@@ -37,7 +39,11 @@ export class Input {
     });
     addEventListener('blur', () => { this.codes.clear(); this.dirStack = []; });
   }
-  down(k) { for (const c of this.codes) if (MAP[c] === k) return true; return false; }
+  down(k) {
+    if (k === 'run' && getPrefs().run === 'toggle') return !!this.runOn;
+    for (const c of this.codes) if (MAP[c] === k) return true;
+    return false;
+  }
   pressed(k) { return this.just.has(k); }
   dirHeld() { return this.dirStack[this.dirStack.length - 1] || null; }
   endFrame() {

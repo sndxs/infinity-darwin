@@ -1,4 +1,5 @@
 // Text box and generic choice list. Both are overlay scenes (drawn over the scene below).
+import { textSpeed } from '../prefs.js';
 
 // Split messages into pages of up to `rows` lines. Pages end at a sentence when
 // possible (no sentence cut in half unless it is longer than a page), and short
@@ -42,7 +43,7 @@ export class DialogScene {
     const inp = this.game.input;
     const total = this.pages[this.i].join('').length;
     if (this.chars < total) {
-      this.chars += dt * 60;
+      this.chars += dt * textSpeed(); // the player's text speed (prefs.js)
       if (inp.pressed('a') || inp.pressed('b')) this.chars = total;
     } else if (inp.pressed('a') || inp.pressed('b')) {
       this.i++;

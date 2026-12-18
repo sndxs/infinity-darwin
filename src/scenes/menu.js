@@ -8,6 +8,8 @@ import { geneticsOf, chromosomeCount, ploidyName, similarity } from '../genetics
 import { audio } from '../audio.js';
 import { evidence, logEvent, ensureEcd, once } from '../ecd/model.js';
 import { saveGame } from '../save.js';
+import { getPrefs, setPref } from '../prefs.js';
+import { openQuestions } from '../debrief.js';
 import { ChoiceScene } from './dialog.js';
 import { JournalScene } from './journal.js';
 import { MapScene } from './map.js';
@@ -32,14 +34,14 @@ import { MATS, matLabel } from '../gen/materials.js';
 
 export function openStartMenu(game) {
   const beacon = techFx(game.state).beacon && game.state.lastStation;
-  const keys = ['journal', 'journals', 'quests', 'career', 'bag', 'farms', 'map', ...(beacon ? ['return'] : []), 'save', 'feedback'];
+  const keys = ['journal', 'questions', 'journals', 'quests', 'career', 'bag', 'farms', 'map', ...(beacon ? ['return'] : []), 'save', 'options', 'feedback'];
   game.push(new ChoiceScene(game, {
-    x: 100, y: 4, w: 72, size: 7, lineH: keys.length > 9 ? 11 : 12,
+    x: 100, y: 4, w: 72, size: 7, lineH: keys.length > 10 ? 10 : keys.length > 9 ? 11 : 12,
     options: [...keys.map((k) => k.toUpperCase()), 'EXIT'],
     onSelect: (i) => {
       const opt = keys[i];
       if (opt === 'return') { returnToStation(game); return; }
-      if (opt && opt !== 'bag' && opt !== 'save' && opt !== 'feedback') toolUsed(game.state, opt);
+      if (opt && opt !== 'bag' && opt !== 'save' && opt !== 'feedback' && opt !== 'options' && opt !== 'questions') toolUsed(game.state, opt);
       if (opt === 'journal') game.push(new JournalScene(game));
       else if (opt === 'journals') game.push(new LibraryScene(game));
       else if (opt === 'quests') game.push(new QuestLogScene(game));
@@ -47,8 +49,35 @@ export function openStartMenu(game) {
       else if (opt === 'bag') openBag(game);
       else if (opt === 'farms') openFarms(game);
       else if (opt === 'map') game.push(new MapScene(game));
+      else if (opt === 'questions') showQuestions(game);
+      else if (opt === 'options') openOptions(game);
       else if (opt === 'feedback') { const p = game.state.player; game.push(new FeedbackScene(game, { where: `In game (${p.x}, ${p.y})` })); }
       else if (opt === 'save') game.say(saveGame(game.state) ? 'Your journey has been saved.' : 'Saving failed!');
+    },
+  }));
+}
+
+// OPEN QUESTIONS (cycle 53, debrief.js): the gaps in what you know, the ones
+// closest to an answer first.
+function showQuestions(game) {
+  const qs = openQuestions(game.state, 5);
+  game.say(qs.length ? ['OPEN QUESTIONS, the ones you are closest to answering first:', ...qs.map((q, i) => `${i + 1}. ${q}`)]
+    : ['No open questions yet. Meet a creature and watch what it does: every scientist starts with "I wonder why..."']);
+}
+
+// OPTIONS (cycle 53, prefs.js): accessibility settings kept on this device.
+function openOptions(game, at = 0) {
+  const p = getPrefs();
+  const SPEEDS = ['slow', 'normal', 'fast', 'instant'];
+  game.push(new ChoiceScene(game, {
+    x: 40, y: 20, w: 132, size: 7, lineH: 12, cursor: at,
+    options: [`TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, 'DONE'],
+    onSelect: (i) => {
+      if (i === 0) setPref('text', SPEEDS[(SPEEDS.indexOf(p.text) + 1) % SPEEDS.length]);
+      else if (i === 1) setPref('weather', !p.weather);
+      else if (i === 2) setPref('run', p.run === 'toggle' ? 'hold' : 'toggle');
+      else return;
+      openOptions(game, i); // show the new value
     },
   }));
 }

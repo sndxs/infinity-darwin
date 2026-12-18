@@ -69,6 +69,7 @@ solo del modelo ECD.
 | 50 | Segunda lista, ciencia, tecnología, instituciones y presentación (43-47, 49-52) | **Sin atajos mágicos.** La lupa y la tecnología descartan ideas con una observación real que entra a tus notas; objetos médicos como barreras e higiene, no «la sangre aprende»; ingresos pasivos como regalías por tus diseños; gremios con publicación abierta y revisión por especialistas; becas del fondo del continente; errores de conexión dichos dentro del mundo; A = Z y B = X explicado; los 8 hábitats nombrados. Detalle en `docs/registro-inconsistencias.md` | `scenes/encounter.js`, `gen/techdata.js`, `gen/gadgets.js`, `scenes/guild.js`, `scenes/menu.js`, `scenes/grants.js`, `gen/officer.js`, `scenes/flow.js`, `darwin.js`, `gen/dialogue.js`, `scenes/creator.js` |
 | 51 | Culturas por continente (pedido del usuario) | **Cada continente construye y se viste a su manera.** Motor `gen/culture.js`: 12 tradiciones (11 inspiradas en tradiciones humanas reales y 2 inventadas, más la de casa) elegidas según el clima, mezcladas con un socio comercial; `architecture.js` pinta techos, muros, ventanas, puertas, bases y adornos; la ropa (prendas, sombreros, tramas) en `sprites.js`. |
 | 52 | NPC que bloquean caminos y puertas (pedido del usuario) | **La gente deja libre el paso.** Regla única `clearway.js`; ubicación inicial y movimiento la respetan; abren paso si chocas con ellos y vuelven a casa por el camino más corto. |
+| 53 | Kornell & Bjork 2008; Brunmair & Richter 2019; Firth et al. 2021 (intercalar) · Loewenstein 1994 vía To et al. 2016; Kang et al. 2009; Gruber et al. 2014 (curiosidad) · Garris et al. 2002; Crookall 2010, 2014; Roungas et al. 2018 (debriefing) · Yuan et al. 2011; Porter & Kientz 2013 (accesibilidad) | **Cuatro ideas con varios estudios detrás:** disciplinas intercaladas en los encuentros; OPEN QUESTIONS en el menú; un debrief del día al atardecer (sin puntaje); OPTIONS de accesibilidad (velocidad del texto, efectos del clima, correr con un toque). | `overworld.js`, `debrief.js`, `prefs.js`, `menu.js`, `dialog.js`, `input.js` |
 
 ---
 
@@ -1939,6 +1940,61 @@ Pedido: a veces los NPC se paraban en caminos o frente a las puertas y bloqueaba
   - nadie se detiene en un camino salvo el fotograma entre dos pasos;
   - los empujados al otro lado de la calle vuelven a casa en 0,7 a 6,9 s.
 - 24 interiores simulados: nadie se detiene en la entrada ni frente al mostrador.
+
+## Ciclo 53: educación en general, HCI y estudios de juegos (2026-12-18)
+
+Pedido: una última ronda de mejoras con papers, que busque también fuera de la didáctica de las ciencias (educación en general, interacción humano-computador y estudios de juegos) y prefiera ideas respaldadas por más de un paper. Elegí cuatro ideas; cada una tiene al menos dos fuentes independientes.
+
+**1. Intercalar en vez de agrupar.**
+- Fuentes:
+  - Kornell & Bjork 2008, *Psychological Science*: intercalar ejemplos de categorías distintas mejora la inducción, aunque los aprendices crean que agrupar les sirvió más.
+  - Brunmair & Richter 2019, *Psychological Bulletin*: metaanálisis de 59 estudios, g ≈ 0,42, con un efecto mayor cuando las categorías se parecen.
+  - Firth et al. 2021: revisión sistemática.
+- **Cambio:** al elegir qué criatura aparece, una disciplina que acabas de encontrar dos veces pesa 0,4, y una vez pesa 0,7 (`overworld.js`, `st.recentDisc`). Los tipos de puzzle se alternan, pero la proporción de cada disciplina se mantiene.
+- Simulación de 2000 encuentros: las rachas de 3 o más encuentros de la misma disciplina bajan de 100 a 46; los totales por disciplina casi no cambian.
+
+**2. Preguntas abiertas: la curiosidad como un vacío de información.**
+- Fuentes:
+  - Loewenstein 1994, llevado al diseño de juegos por To, Ali, Kaufman & Hammer 2016 (DiGRA/FDG): el vacío debe notarse y parecer resoluble.
+  - Kang et al. 2009, *Psychological Science*: la curiosidad mejora el recuerdo.
+  - Gruber, Gelman & Ranganath 2014, *Neuron*: también mejora el recuerdo de lo aprendido mientras uno tiene curiosidad.
+- **Cambio:** la opción **QUESTIONS** del menú muestra tus preguntas abiertas, primero las que tienen más evidencia (las más cerca de cerrarse):
+  - «tu idea resiste: ¿lo aceptarán otros investigadores?»;
+  - «tienes una idea: ¿qué test podría probar que está MAL?»;
+  - «N notas, sin idea: ¿qué tienen en común los casos donde ocurre?»;
+  - «la has visto, pero ¿qué hace?».
+- Archivos: `debrief.js` (`openQuestions`) y `menu.js`.
+
+**3. Debrief del día de campo.**
+- Fuentes:
+  - Garris, Ahlers & Driskell 2002, *Simulation & Gaming*: el debriefing lleva lo aprendido en el juego al mundo real.
+  - Crookall 2010 y 2014: el debriefing es donde ocurre buena parte del aprendizaje.
+  - Roungas et al. 2018: errores frecuentes al hacer debriefing.
+- **Cambio:** al atardecer, después de un día con trabajo de campo, aparece:
+  - «FIELD DAY n: … Today you met 3 creatures, took 7 notes and settled 1 rule»;
+  - «LOOKING BACK», una de 7 preguntas de reflexión (qué test te dijo más, qué te enseñó equivocarte, dónde verías algo así cerca de tu casa…), con «Nothing to answer here: think it over, or talk it over with someone»;
+  - «STILL OPEN», la pregunta abierta más cercana a resolverse.
+- No se puntúa. Queda en el registro para el docente o la familia.
+- Archivos: `debrief.js` (con una foto de los contadores al empezar el día) y `overworld.js` (`clockNews`).
+
+**4. Opciones de accesibilidad.**
+- Fuentes:
+  - Yuan, Folmer & Harris 2011, *Universal Access in the Information Society*: revisión de las barreras y las pautas de accesibilidad en juegos.
+  - Porter & Kientz 2013, ASSETS: encuesta a 55 jugadores con discapacidad. Muchas barreras son pequeñas y evitables.
+- **Cambio:** la opción **OPTIONS** del menú se guarda en el dispositivo, no en la partida (`prefs.js`):
+  - TEXT: SLOW, NORMAL, FAST o INSTANT;
+  - WEATHER FX: ON u OFF (lluvia, nieve y niebla);
+  - RUN: mantener SHIFT, o tocarlo una vez para alternar (no obliga a mantener dos teclas a la vez).
+
+Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hicks et al. 2019). Kao 2020 encontró que una cantidad extrema empeora la experiencia, y el juego ya da una respuesta moderada.
+
+**Verificación (semilla 311).**
+- Partida con autopiloto: el debrief del día 1 salió al atardecer con sus tres partes.
+- El menú cabe en pantalla (12 opciones, alto 130 px).
+- Las opciones cambian y se guardan.
+- El modo de correr alterna con un toque.
+- Sin lluvia cuando WEATHER FX está apagado.
+- Sin errores nuevos en la consola.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

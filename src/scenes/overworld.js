@@ -9,6 +9,8 @@ import { petSpecies, openPetMenu, drawSpirit, spiritHue, petHealth } from '../pe
 import { drawTiles } from '../render.js';
 import { drawArchitecture } from '../architecture.js';
 import { keepClear } from '../clearway.js';
+import { getPrefs } from '../prefs.js';
+import { countEncounter, startDay, fieldDebrief } from '../debrief.js';
 import { cultureOfContinent } from '../gen/culture.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS, DISCIPLINES } from '../species.js';
@@ -303,7 +305,12 @@ export class OverworldScene {
       this.game.push(new EncounterScene(this.game, f, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat }));
       return;
     }
-    const fit = (s) => flowWeight(this.game.state, s) * timeWeight(this.game.state, s);
+    // INTERLEAVING (cycle 53): a discipline you just met twice steps back, so
+    // kinds of puzzle alternate instead of coming in blocks (Kornell & Bjork
+    // 2008; Brunmair & Richter 2019; Firth et al. 2021)
+    const lastDisc = this.game.state.recentDisc || [];
+    const mix = (s) => [1, 0.7, 0.4][lastDisc.filter((d) => d === s.disc).length] ?? 0.4;
+    const fit = (s) => flowWeight(this.game.state, s) * timeWeight(this.game.state, s) * mix(s);
     let sp = lure || wildSpecies(this.world.seed, p.x, p.y, habitat, this.world.origin, new RNG((Math.random() * 4294967296) >>> 0), rare, fit);
     // variety: the same species at most twice in a row (a lure still brings its species)
     const recent = (this.recentSp ||= []);
@@ -312,6 +319,10 @@ export class OverworldScene {
     recent.push(sp.id);
     if (recent.length > 2) recent.shift();
     if (lure) { this.game.state.lure = null; evidence(this.game.state, 'lure_use', true, lure.name); } // used up when it works
+    const rd = (this.game.state.recentDisc ||= []);
+    rd.push(sp.disc);
+    if (rd.length > 2) rd.shift();
+    countEncounter(this.game.state);
     this.justMoved = false;
     this.game.push(new EncounterScene(this.game, sp, { x: p.x, y: p.y }, () => saveGame(this.game.state), { habitat, lured: !!lure }));
   }
@@ -510,7 +521,9 @@ export class OverworldScene {
   clockNews(st) {
     const now = { ...timeOf(st), local: localSeason(st) }, was = this.lastTime;
     this.lastTime = now;
+    if (!was || now.day !== was.day) startDay(st); // the field day starts counting (debrief.js)
     if (!was) return;
+    if (now.phase === 'DUSK' && was.phase !== 'DUSK') { const d = fieldDebrief(st); if (d) this.say(d); }
     const cont = now.local.cont, wasCont = was.local.cont;
     if (cont.i !== wasCont.i || cont.j !== wasCont.j) {
       if (now.local.name !== was.local.name) {
@@ -555,6 +568,7 @@ export class OverworldScene {
 
   // rain, snow and dawn mist over the map (cycle 46)
   drawWeather(g) {
+    if (!getPrefs().weather) return; // weather effects off (OPTIONS)
     const w = weatherOf(this.game.state);
     if (w === 'clear') return;
     if (w === 'mist') { g.fillStyle = 'rgba(235,240,245,0.32)'; g.fillRect(0, 0, 176, 144); return; }
