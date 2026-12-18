@@ -6,6 +6,7 @@ import {
 } from '../avatar.js';
 import { INK, MUTED } from '../ui.js';
 import { speak } from '../prefs.js';
+import { T } from '../i18n.js';
 
 const ROWS = [
   { key: 'pronoun', label: 'PRONOUNS', n: PRONOUNS.length, show: (p) => PRONOUNS[p.pronoun] },
@@ -52,7 +53,7 @@ export class CreateScene {
     this.step = 'name';
     const inp = document.createElement('input');
     inp.maxLength = 14;
-    inp.placeholder = 'Your name';
+    inp.placeholder = T('Your name');
     Object.assign(inp.style, { position: 'fixed', background: '#fffdf4', color: INK, outline: 'none', zIndex: 10, boxSizing: 'border-box', textAlign: 'center' });
     inp.addEventListener('keydown', (e) => {
       e.stopPropagation();

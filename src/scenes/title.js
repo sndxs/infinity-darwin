@@ -9,6 +9,7 @@ import { CreateScene } from './create.js';
 import { MUTED, INK } from '../ui.js';
 import { FeedbackScene } from './feedback.js';
 import { notifyNewPlayer } from '../research.js';
+import { langInfo, nextLang } from '../i18n.js';
 import { getPrefs, setPref, speak, canSpeak } from '../prefs.js';
 
 function seedFromUrl() {
@@ -28,7 +29,7 @@ export class TitleScene {
     this.t = 0;
     // READ ALOUD from the very first screen (cycle 104), so it helps with
     // character creation too, not only after it
-    this.options = [...(hasSave() ? ['CONTINUE'] : []), 'NEW WORLD', 'CLASSROOM', 'FEEDBACK', ...(canSpeak() ? ['READ ALOUD'] : [])];
+    this.options = [...(hasSave() ? ['CONTINUE'] : []), 'NEW WORLD', 'CLASSROOM', 'FEEDBACK', 'LANGUAGE', ...(canSpeak() ? ['READ ALOUD'] : [])];
     this.cursor = 0;
   }
   update(dt) {
@@ -39,13 +40,14 @@ export class TitleScene {
     if (this.said !== this.cursor) { speak(this.label(this.options[this.cursor])); this.said = this.cursor; }
     if (inp.pressed('a') || inp.pressed('start')) this.choose(this.options[this.cursor]);
   }
-  label(o) { return o === 'READ ALOUD' ? `READ ALOUD: ${getPrefs().speak ? 'ON' : 'OFF'}` : o; }
+  label(o) { return o === 'READ ALOUD' ? `READ ALOUD: ${getPrefs().speak ? 'ON' : 'OFF'}` : o === 'LANGUAGE' ? `LANGUAGE: ${langInfo().name}` : o; }
   choose(opt) {
     const g = this.game;
     const seed = opt === 'NEW WORLD!' ? this.classSeed : null;
     const begin = () => g.push(new CreateScene(g, (profile) => { newGame(g, seed ?? seedFromUrl() ?? ((Math.random() * 4294967296) >>> 0), profile, seed != null ? this.classCode : null); notifyNewPlayer(g.state); }));
     if (opt === 'CONTINUE') { if (!continueGame(g)) begin(); return; }
     if (opt === 'FEEDBACK') { g.push(new FeedbackScene(g, { where: 'Title screen' })); return; }
+    if (opt === 'LANGUAGE') { nextLang(); this.said = null; return; }
     if (opt === 'READ ALOUD') { setPref('speak', !getPrefs().speak); this.said = null; speak(getPrefs().speak ? 'Read aloud is on.' : ''); return; }
     if (opt === 'CLASSROOM') {
       g.push(new CodeScene(g, (code) => { this.classCode = code; this.classSeed = hashStr(`class:${code}`); this.choose('NEW WORLD!'); }));

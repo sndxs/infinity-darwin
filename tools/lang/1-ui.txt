@@ -1,0 +1,157 @@
+# Stage 1: title, character creation, consent, menus, options, controls,
+# saving, breaks and the opening tutorial.
+# English ||| Spanish ||| Chinese
+
+# --- values used inside other texts
+ON ||| SÍ ||| 开
+OFF ||| NO ||| 关
+SLOW ||| LENTO ||| 慢
+NORMAL ||| NORMAL ||| 正常
+FAST ||| RÁPIDO ||| 快
+INSTANT ||| INSTANTÁNEO ||| 立即
+HOLD SHIFT ||| MANTENER SHIFT ||| 按住 SHIFT
+TAP TO TOGGLE ||| TOCAR PARA CAMBIAR ||| 点按切换
+YES ||| SÍ ||| 是
+NO ||| NO ||| 否
+BACK ||| VOLVER ||| 返回
+DONE ||| LISTO ||| 完成
+EXIT ||| SALIR ||| 退出
+
+# --- title
+CONTINUE ||| CONTINUAR ||| 继续
+NEW WORLD ||| MUNDO NUEVO ||| 新世界
+CLASSROOM ||| AULA ||| 课堂
+FEEDBACK ||| OPINIONES ||| 反馈
+LANGUAGE: {0} ||| IDIOMA: {0} ||| 语言：{0}
+READ ALOUD: {0} ||| LEER EN VOZ ALTA: {0} ||| 朗读：{0}
+Read aloud is on. ||| La lectura en voz alta está activada. ||| 朗读已开启。
+KEEP MY SAVE ||| CONSERVAR MI PARTIDA ||| 保留存档
+ERASE & START ||| BORRAR Y EMPEZAR ||| 删除并开始
+Start a new world? Your saved ||| ¿Empezar un mundo nuevo? Tu partida ||| 开始一个新世界？你保存的
+journey will be overwritten. ||| guardada se borrará. ||| 旅程将被覆盖。
+a field guide to an endless world ||| guía de campo de un mundo sin fin ||| 无尽世界的野外指南
+v4 SELF-IMPROVEMENT VIA PAPERS ||| v4 MEJORAS A PARTIR DE ARTÍCULOS ||| v4 依据论文的自我改进
+Type the class code your teacher gave you. ||| Escribe el código de clase que te dio tu profe. ||| 输入老师给你的班级代码。
+Everyone with the same code explores ||| Todos los que usan el mismo código exploran ||| 使用同一代码的人
+the SAME world and the same species. ||| el MISMO mundo y las mismas especies. ||| 探索同一个世界和同样的物种。
+Enter: start   Esc: back ||| Enter: empezar   Esc: volver ||| Enter：开始   Esc：返回
+Teachers: pick any code (e.g. your class name). ||| Profes: elijan cualquier código (p. ej., el nombre del curso). ||| 老师：任选一个代码（例如班级名称）。
+Students can EXPORT MY DATA at any town Library. ||| Los alumnos pueden EXPORTAR SUS DATOS en cualquier biblioteca. ||| 学生可以在任何城镇图书馆导出自己的数据。
+
+# --- character creation and consent
+WELCOME, NEW RESEARCHER ||| TE DAMOS LA BIENVENIDA ||| 欢迎你，新研究员
+How old are you? ||| ¿Cuántos años tienes? ||| 你多大了？
+UNDER 13 ||| MENOS DE 13 ||| 13 岁以下
+13 TO 17 ||| DE 13 A 17 ||| 13 至 17 岁
+18 OR OLDER ||| 18 O MÁS ||| 18 岁或以上
+When you start, the creator gets a short note that someone new is playing: no name, only your language and age band. ||| Al empezar, el creador recibe un aviso breve de que alguien nuevo está jugando: sin nombre, solo tu idioma y tu franja de edad. ||| 开始游戏时，作者会收到一条简短通知，说明有新玩家：不含姓名，只有你的语言和年龄段。
+up/down choose   A: ok ||| arriba/abajo elegir   A: ok ||| 上/下 选择   A：确定
+HELP SCIENCE? (OPTIONAL) ||| ¿AYUDAS A LA CIENCIA? (OPCIONAL) ||| 帮助科学研究？（可选）
+The creator of this game studies how people learn science by playing. You can help by sharing your GAME LOGS: what you do in the game (tests, ideas, answers), with the time. ||| El creador de este juego estudia cómo se aprende ciencia jugando. Puedes ayudar compartiendo tus REGISTROS DE JUEGO: lo que haces en el juego (pruebas, ideas, respuestas), con la hora. ||| 本游戏的作者研究人们如何通过游戏学习科学。你可以分享你的游戏记录来帮忙：你在游戏中做的事（实验、想法、回答）及其时间。
+The logs carry a random code, never your name or where you live. Sharing is voluntary: the game is exactly the same either way. ||| Los registros llevan un código al azar, nunca tu nombre ni dónde vives. Compartir es voluntario: el juego es exactamente igual en ambos casos. ||| 记录只带一个随机代码，绝不包含你的姓名或住址。分享完全自愿：无论是否分享，游戏都完全一样。
+You can stop sharing at any time in MENU > OPTIONS. ||| Puedes dejar de compartir cuando quieras en MENÚ > OPCIONES. ||| 你可以随时在 菜单 > 选项 中停止分享。
+YES, SHARE ||| SÍ, COMPARTIR ||| 是，分享
+NO, THANKS ||| NO, GRACIAS ||| 不，谢谢
+left/right choose   A: ok ||| izq./der. elegir   A: ok ||| 左/右 选择   A：确定
+Yes, share my logs ||| Sí, compartir mis registros ||| 是，分享我的记录
+No, do not share ||| No, no compartir ||| 不，不分享
+What is your name? ||| ¿Cómo te llamas? ||| 你叫什么名字？
+Your name ||| Tu nombre ||| 你的名字
+Type it and press Enter ||| Escríbelo y pulsa Enter ||| 输入后按 Enter
+A nickname is fine! ||| ¡Un apodo está bien! ||| 用昵称也可以！
+Type at least one letter first. ||| Escribe al menos una letra. ||| 请至少输入一个字。
+PRONOUNS ||| PRONOMBRES ||| 人称代词
+SKIN TONE ||| TONO DE PIEL ||| 肤色
+HAIR ||| PELO ||| 发型
+HAIR COLOUR ||| COLOR DE PELO ||| 发色
+OUTFIT ||| ROPA ||| 服装
+COLOURS ||| COLORES ||| 颜色
+SURPRISE ME ||| SORPRÉNDEME ||| 随机
+START! ||| ¡EMPEZAR! ||| 开始！
+Style from: {0} ||| Estilo de: {0} ||| 风格来自：{0}
+up/down choose   left/right change   A: ok ||| arriba/abajo elegir   izq./der. cambiar   A: ok ||| 上/下 选择   左/右 更改   A：确定
+pronouns: {0} ||| pronombres: {0} ||| 人称代词：{0}
+she/her ||| ella ||| 她
+he/him ||| él ||| 他
+they/them ||| elle ||| TA
+
+# --- start menu and menu help
+JOURNAL ||| DIARIO ||| 日志
+QUESTIONS ||| PREGUNTAS ||| 问题
+JOURNALS ||| REVISTAS ||| 期刊
+QUESTS ||| ENCARGOS ||| 任务
+CAREER ||| CARRERA ||| 生涯
+BAG ||| BOLSA ||| 背包
+FARMS ||| GRANJAS ||| 农场
+MAP ||| MAPA ||| 地图
+RETURN ||| REGRESAR ||| 返回站点
+SAVE ||| GUARDAR ||| 保存
+OPTIONS ||| OPCIONES ||| 选项
+Your JOURNAL: every species you have met, your notes on each behaviour, and your HYPOTHESIS. This is where ideas are built. ||| Tu DIARIO: cada especie que conociste, tus notas sobre cada comportamiento y tu HIPÓTESIS. Aquí se construyen las ideas. ||| 你的日志：你遇到的每个物种、你对每种行为的笔记，以及你的假设。想法就是在这里形成的。
+QUESTIONS lists what you are closest to finding out, so you can choose what to study next. ||| PREGUNTAS muestra lo que estás más cerca de descubrir, para que elijas qué estudiar después. ||| “问题”列出你最接近弄清的事情，方便你选择下一步研究什么。
+JOURNALS are papers by OTHER researchers. Read them, check their data, and decide whether their conclusions really hold. ||| Las REVISTAS traen artículos de OTRAS personas investigadoras. Léelos, revisa sus datos y decide si sus conclusiones se sostienen. ||| 期刊里是其他研究者的论文。阅读它们，检查数据，判断它们的结论是否真的成立。
+QUESTS are requests from people in the towns. You can keep or drop them at any time. ||| Los ENCARGOS son pedidos de la gente de los pueblos. Puedes aceptarlos o dejarlos cuando quieras. ||| 任务是城镇居民的请求。你可以随时保留或放弃。
+CAREER shows your research by discipline: what you have published, and the titles your work has earned. ||| CARRERA muestra tu investigación por disciplina: lo que publicaste y los títulos que ganó tu trabajo. ||| “生涯”按学科展示你的研究：你发表了什么，以及你的工作赢得的头衔。
+FARMS are the species you look after. Each one gives you something now and then. ||| Las GRANJAS son las especies que cuidas. Cada una te da algo de vez en cuando. ||| 农场里是你照料的物种。每一种都会不时给你一些东西。
+Your journey has been saved. ||| Tu viaje se ha guardado. ||| 你的旅程已保存。
+Your progress has been saved. ||| Tu progreso se ha guardado. ||| 你的进度已保存。
+
+# --- options and controls
+LANGUAGE ||| IDIOMA ||| 语言
+TEXT: {0} ||| TEXTO: {0} ||| 文字速度：{0}
+WEATHER FX: {0} ||| EFECTOS DE CLIMA: {0} ||| 天气效果：{0}
+RUN: {0} ||| CORRER: {0} ||| 奔跑：{0}
+BREAK REMINDERS: {0} ||| AVISOS DE DESCANSO: {0} ||| 休息提醒：{0}
+CALM VISUALS: {0} ||| IMAGEN TRANQUILA: {0} ||| 柔和画面：{0}
+LARGE TEXT: {0} ||| TEXTO GRANDE: {0} ||| 大号文字：{0}
+RESEARCH LOGS: {0} ||| COMPARTIR REGISTROS: {0} ||| 研究记录：{0}
+CONTROLS ||| CONTROLES ||| 操作
+This browser has no voice to read with. Try another browser, or the screen reader of your device. ||| Este navegador no tiene voz para leer. Prueba otro navegador o el lector de pantalla de tu dispositivo. ||| 这个浏览器没有朗读语音。请换一个浏览器，或使用设备自带的屏幕阅读器。
+Research logs are OFF. Nothing more will be sent. ||| Los registros para investigación están APAGADOS. No se enviará nada más. ||| 研究记录已关闭。不会再发送任何内容。
+Share your game logs from now on? ||| ¿Compartir tus registros de juego desde ahora? ||| 从现在起分享你的游戏记录吗？
+MOVE: arrow keys or WASD. RUN: hold SHIFT (or tap it, see RUN in OPTIONS). ||| MOVERSE: flechas o WASD. CORRER: mantener SHIFT (o tocarlo, ver CORRER en OPCIONES). ||| 移动：方向键或 WASD。奔跑：按住 SHIFT（或点按，见选项中的“奔跑”）。
+A (talk, choose, next): Z, SPACE or J. B (back, cancel): X, ESC, Q or K. ||| A (hablar, elegir, seguir): Z, ESPACIO o J. B (volver, cancelar): X, ESC, Q o K. ||| A（交谈、选择、继续）：Z、空格或 J。B（返回、取消）：X、ESC、Q 或 K。
+MENU: ENTER or E. MAP: M. SOUND ON/OFF: N. ||| MENÚ: ENTER o E. MAPA: M. SONIDO SÍ/NO: N. ||| 菜单：ENTER 或 E。地图：M。声音开/关：N。
+ONE HAND, left: WASD, SPACE, Q, E and SHIFT. ONE HAND, right: arrows, J, K and ENTER. ||| UNA MANO, izquierda: WASD, ESPACIO, Q, E y SHIFT. UNA MANO, derecha: flechas, J, K y ENTER. ||| 单手（左）：WASD、空格、Q、E 和 SHIFT。单手（右）：方向键、J、K 和 ENTER。
+GAMEPAD: d-pad or left stick to move, bottom button = A, right button = B, START = menu, SELECT = map, shoulder buttons = run. ||| MANDO: cruceta o palanca izquierda para moverse, botón de abajo = A, botón derecho = B, START = menú, SELECT = mapa, gatillos = correr. ||| 手柄：十字键或左摇杆移动，下方按钮 = A，右侧按钮 = B，START = 菜单，SELECT = 地图，肩键 = 奔跑。
+ON SOME SCREENS: START gives a HINT (hypotheses) or places PINS (map). LEFT/RIGHT shows your notes as a TABLE. ||| EN ALGUNAS PANTALLAS: START da una PISTA (hipótesis) o pone MARCAS (mapa). IZQ./DER. muestra tus notas como TABLA. ||| 在某些界面：START 给出提示（假设界面）或放置标记（地图）。左/右 把笔记显示为表格。
+A or B: close ||| A o B: cerrar ||| A 或 B：关闭
+
+# --- review confidence
+NOT SURE ||| POCA SEGURIDAD ||| 不确定
+FAIRLY SURE ||| BASTANTE SEGURIDAD ||| 比较确定
+VERY SURE ||| MUCHA SEGURIDAD ||| 非常确定
+BEFORE THE REVIEW: HOW SURE ARE YOU? ||| ANTES DE LA REVISIÓN: ¿CUÁNTA SEGURIDAD TIENES? ||| 评审之前：你有多确定？
+
+# --- saving, sittings, breaks
+SAVING DID NOT WORK. This browser is not letting the game store data: maybe it is a private window, or its storage is full. ||| NO SE PUDO GUARDAR. Este navegador no deja que el juego guarde datos: quizá es una ventana privada o su espacio está lleno. ||| 保存失败。浏览器不允许游戏存储数据：可能是隐私窗口，或者存储空间已满。
+Your progress is still here while this tab stays open. To keep it, play in a normal (not private) window, or free some space, then choose SAVE in the menu again. ||| Tu progreso sigue aquí mientras esta pestaña esté abierta. Para conservarlo, juega en una ventana normal (no privada) o libera espacio, y vuelve a elegir GUARDAR en el menú. ||| 只要这个标签页不关，你的进度都还在。要保留它，请在普通（非隐私）窗口中游戏，或清理一些空间，然后再次在菜单中选择“保存”。
+{0} new species ||| {0} especies nuevas ||| {0} 个新物种
+1 new species ||| 1 especie nueva ||| 1 个新物种
+{0} new note{1} ||| {0} notas nuevas ||| {0} 条新笔记
+1 new note ||| 1 nota nueva ||| 1 条新笔记
+{0} paper{1} accepted ||| {0} artículos aceptados ||| {0} 篇论文被接收
+1 paper accepted ||| 1 artículo aceptado ||| 1 篇论文被接收
+THIS SITTING: {0}. Before you stop, think: what would you test first next time? ||| EN ESTA SESIÓN: {0}. Antes de parar, piensa: ¿qué probarías primero la próxima vez? ||| 本次游戏：{0}。停下之前想一想：下次你会先测试什么？
+You have been exploring for a while. The game is SAVED. ||| Llevas un buen rato explorando. El juego está GUARDADO. ||| 你已经探索了一段时间。游戏已保存。
+A good moment for a break: stretch, drink some water, and look at something far away for 20 seconds. Your notes will be here when you come back. ||| Buen momento para un descanso: estírate, toma agua y mira algo lejano durante 20 segundos. Tus notas estarán aquí cuando vuelvas. ||| 现在适合休息一下：伸展身体，喝点水，看看远处 20 秒。你回来时笔记还在这里。
+Time check: you have been researching for a good while. The game is SAVED. ||| Mira la hora: llevas un buen rato investigando. El juego está GUARDADO. ||| 看看时间：你已经研究了好一阵子。游戏已保存。
+Real scientists take breaks too: ideas often come while walking. Rest your eyes, then come back fresh. ||| Los científicos de verdad también descansan: las ideas suelen llegar caminando. Descansa la vista y vuelve con energía. ||| 真正的科学家也会休息：灵感常在散步时出现。让眼睛休息一下，再精神饱满地回来。
+A long research session! The game is SAVED. ||| ¡Una sesión de investigación larga! El juego está GUARDADO. ||| 好长的一次研究！游戏已保存。
+Maybe go and try one of your TRY IT AT HOME experiments, or tell someone what you found today. ||| Quizá puedes probar uno de tus experimentos PRUÉBALO EN CASA, o contarle a alguien lo que descubriste hoy. ||| 也许可以去试试“在家试一试”的实验，或者告诉别人你今天发现了什么。
+SAVED ✓ ||| GUARDADO ✓ ||| 已保存 ✓
+
+# --- opening tutorial and welcome back
+Welcome to {0}, {1}! ||| ¡Te damos la bienvenida a {0}, {1}! ||| 欢迎来到{0}，{1}！
+You joined class {0}: your classmates explore this very same world. ||| Te uniste a la clase {0}: tus compañeros exploran este mismo mundo. ||| 你加入了班级 {0}：你的同学探索的是同一个世界。
+This world goes on forever, and it is full of species nobody has ever described. Each one follows hidden rules: how it feeds, courts, hunts, where it settles. ||| Este mundo no tiene fin y está lleno de especies que nadie ha descrito. Cada una sigue reglas ocultas: cómo se alimenta, cómo corteja, cómo caza, dónde se instala. ||| 这个世界无边无际，到处都是从未被描述过的物种。每个物种都遵循隐藏的规则：怎样进食、求偶、捕猎、在哪里安家。
+Observe, propose a HYPOTHESIS, then test it where it could FAIL. You need several confirmations from different individuals. ||| Observa, propón una HIPÓTESIS y pruébala donde podría FALLAR. Necesitas varias confirmaciones con individuos distintos. ||| 观察，提出假设，然后在它可能失败的地方检验它。你需要来自不同个体的多次证实。
+Take well-tested hypotheses and DNA samples to a FIELD STATION: peer review decides what gets published. ||| Lleva las hipótesis bien probadas y las muestras de ADN a una ESTACIÓN DE CAMPO: la revisión por pares decide qué se publica. ||| 把经过充分检验的假设和 DNA 样本带到野外站：同行评审决定哪些可以发表。
+Here are 3 BAIT, 1 LENS and 5 DNA SWABS. Tall grass is just outside town. Good luck! ||| Aquí tienes 3 CEBOS, 1 LUPA y 5 HISOPOS DE ADN. La hierba alta está a la salida del pueblo. ¡Suerte! ||| 这是 3 个诱饵、1 个放大镜和 5 根 DNA 拭子。高草丛就在镇外。祝你好运！
+The SEA is a little over a hundred steps WEST: swim out and press A to snorkel. Far to the east, in {0}, stands the DARWIN TOWER. ||| El MAR está a poco más de cien pasos al OESTE: nada mar adentro y pulsa A para bucear. Lejos, al este, en {0}, se alza la TORRE DARWIN. ||| 大海在西边一百多步远：游出去，按 A 潜水。远在东方的{0}，矗立着达尔文塔。
+Arrows walk. The A button is Z (or SPACE): it acts. The B button is X (or ESC): it goes back. SHIFT runs, ENTER menu, M map, N sound. ||| Las flechas caminan. El botón A es Z (o ESPACIO): actúa. El botón B es X (o ESC): vuelve. SHIFT corre, ENTER menú, M mapa, N sonido. ||| 方向键走路。A 键是 Z（或空格）：执行。B 键是 X（或 ESC）：返回。SHIFT 奔跑，ENTER 菜单，M 地图，N 声音。
+WELCOME BACK. Last time {0}. (Your JOURNAL has the details.) ||| HOLA DE NUEVO. La última vez {0}. (Los detalles están en tu DIARIO.) ||| 欢迎回来。上次{0}。（详情见你的日志。）
+you were testing an idea about the {0} ||| estabas probando una idea sobre {0} ||| 你在检验一个关于{0}的想法
+your plan was to look for a {0} ||| tu plan era buscar un {0} ||| 你的计划是寻找{0}
+your claim on the {0} is ready for a FIELD STATION ||| tu afirmación sobre {0} está lista para una ESTACIÓN DE CAMPO ||| 你关于{0}的结论可以拿去野外站了
+{0} claims are ready for a FIELD STATION ||| {0} afirmaciones están listas para una ESTACIÓN DE CAMPO ||| {0} 个结论可以拿去野外站了

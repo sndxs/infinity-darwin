@@ -1,5 +1,6 @@
 // Text box and generic choice list. Both are overlay scenes (drawn over the scene below).
 import { textSpeed, getPrefs, speak, hush } from '../prefs.js';
+import { T, CJK } from '../i18n.js';
 
 // LARGE TEXT (cycle 61): bigger letters help readers with dyslexia and low
 // vision more than any font change (Rello, Pielot & Marcos 2016, "Make it
@@ -18,10 +19,11 @@ export function paginate(ui, msgs, width = 158, rows = 3, size = 8) {
     else { if (cur.length) pages.push(cur); cur = chunk.slice(); }
   };
   for (const m of [].concat(msgs)) {
-    const sentences = String(m).split(/(?<=[.!?:])\s+(?=[A-Z"'(])/);
+    // translated first (i18n.js); Chinese sentences end in 。！？ without a space
+    const sentences = String(T(m)).split(/(?<=[.!?:])\s+(?=[A-Z¿¡"'(])|(?<=[。！？])/);
     let para = '';
     for (const s of sentences) {
-      const t = para ? `${para} ${s}` : s;
+      const t = para ? `${para}${CJK.test(s) ? '' : ' '}${s}` : s;
       if (ui.wrap(t, width, size).length <= rows) { para = t; continue; }
       const w = ui.wrap(s, width, size);
       if (w.length <= rows) { if (para) add(ui.wrap(para, width, size)); para = s; continue; }
@@ -31,7 +33,7 @@ export function paginate(ui, msgs, width = 158, rows = 3, size = 8) {
       const all = ui.wrap(t, width, size);
       const tail = all.length % rows || rows;
       for (let i = 0; i < all.length - tail; i += rows) add(all.slice(i, i + rows));
-      para = all.slice(all.length - tail).join(' ');
+      para = all.slice(all.length - tail).join(CJK.test(t) ? '' : ' ');
     }
     if (para) add(ui.wrap(para, width, size));
   }
@@ -116,7 +118,13 @@ export class ChoiceScene {
   }
   drawUI(ui) {
     ui.box(this.x, this.y, this.w, this.h);
-    this.options.forEach((o, i) => ui.text(o, this.x + 12, this.y + 6 + i * this.lineH, { size: this.size }));
+    // a translated option longer than the box is drawn a little smaller
+    const room = this.w - 16;
+    this.options.forEach((o, i) => {
+      let size = this.size;
+      while (size > 4.5 && ui.measure(o, size) > room) size -= 0.5;
+      ui.text(o, this.x + 12, this.y + 6 + i * this.lineH + (this.size - size) / 2, { size });
+    });
     ui.cursor(this.x + 5, this.y + 7 + this.cursor * this.lineH);
     this.drawExtra?.(ui, this.cursor);
   }

@@ -13,6 +13,7 @@ import { getPrefs, setPref, canSpeak } from '../prefs.js';
 import { openQuestions } from '../debrief.js';
 import { ChoiceScene } from './dialog.js';
 import { RESEARCH_TEXT, researchId } from './create.js';
+import { langInfo, nextLang } from '../i18n.js';
 import { JournalScene } from './journal.js';
 import { MapScene } from './map.js';
 import { MUTED } from '../ui.js';
@@ -156,26 +157,28 @@ function openOptions(game, at = 0) {
   const research = game.state?.profile?.age === 'adult';
   const SPEEDS = ['slow', 'normal', 'fast', 'instant'];
   game.push(new ChoiceScene(game, {
-    x: 40, y: 10, w: 132, size: 7, lineH: research ? 11 : 12, cursor: at,
-    options: [`TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, `BREAK REMINDERS: ${p.breaks ? 'ON' : 'OFF'}`, `CALM VISUALS: ${p.calm ? 'ON' : 'OFF'}`, `LARGE TEXT: ${p.big ? 'ON' : 'OFF'}`, `READ ALOUD: ${p.speak ? 'ON' : 'OFF'}`, 'CONTROLS', ...(research ? [`RESEARCH LOGS: ${game.state.profile.research ? 'ON' : 'OFF'}`] : []), 'DONE'],
+    x: 40, y: 8, w: 132, size: 7, lineH: 11, cursor: at,
+    options: [`LANGUAGE: ${langInfo().name}`, `TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, `BREAK REMINDERS: ${p.breaks ? 'ON' : 'OFF'}`, `CALM VISUALS: ${p.calm ? 'ON' : 'OFF'}`, `LARGE TEXT: ${p.big ? 'ON' : 'OFF'}`, `READ ALOUD: ${p.speak ? 'ON' : 'OFF'}`, 'CONTROLS', ...(research ? [`RESEARCH LOGS: ${game.state.profile.research ? 'ON' : 'OFF'}`] : []), 'DONE'],
     onSelect: (i) => {
+      if (i === 0) { nextLang(); return openOptions(game, 0); }
+      i--; // rows below LANGUAGE keep their old numbers (reopen at i + 1)
       if (i === 0) setPref('text', SPEEDS[(SPEEDS.indexOf(p.text) + 1) % SPEEDS.length]);
       else if (i === 1) setPref('weather', !p.weather);
       else if (i === 2) setPref('run', p.run === 'toggle' ? 'hold' : 'toggle');
       else if (i === 3) setPref('breaks', !p.breaks);
       else if (i === 4) setPref('calm', !p.calm);
       else if (i === 5) setPref('big', !p.big);
-      else if (i === 6) { if (!canSpeak()) return game.say('This browser has no voice to read with. Try another browser, or the screen reader of your device.', () => openOptions(game, 6)); setPref('speak', !p.speak); }
-      else if (i === 7) return game.push(new ControlsCard(game, () => openOptions(game, 7)));
+      else if (i === 6) { if (!canSpeak()) return game.say('This browser has no voice to read with. Try another browser, or the screen reader of your device.', () => openOptions(game, 7)); setPref('speak', !p.speak); }
+      else if (i === 7) return game.push(new ControlsCard(game, () => openOptions(game, 8)));
       else if (i === 8 && research) {
         // adults only (create.js): start or stop sharing at any time
         const pr = game.state.profile;
-        if (pr.research) { pr.research = false; return game.say('Research logs are OFF. Nothing more will be sent.', () => openOptions(game, 8)); }
+        if (pr.research) { pr.research = false; return game.say('Research logs are OFF. Nothing more will be sent.', () => openOptions(game, 9)); }
         return game.say([...RESEARCH_TEXT, 'Share your game logs from now on?'], () => game.push(new ChoiceScene(game, { x: 60, y: 60, w: 60, size: 7, lineH: 12, options: ['YES', 'NO'], cursor: 1,
-          onSelect: (k) => { if (k === 0) { pr.research = true; pr.rid ||= researchId(); game.state.researchSent = Date.now(); /* only what happens from now on */ } openOptions(game, 8); }, onCancel: () => openOptions(game, 8) })));
+          onSelect: (k) => { if (k === 0) { pr.research = true; pr.rid ||= researchId(); game.state.researchSent = Date.now(); /* only what happens from now on */ } openOptions(game, 9); }, onCancel: () => openOptions(game, 9) })));
       }
       else return;
-      openOptions(game, i); // show the new value
+      openOptions(game, i + 1); // show the new value
     },
   }));
 }

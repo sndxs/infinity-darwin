@@ -5,6 +5,7 @@
 // must be held down (Yuan, Folmer & Harris 2011, "Game accessibility: a
 // survey"; Porter & Kientz 2013, ASSETS). So: text speed, weather effects on
 // or off, and RUN as a toggle instead of a held button.
+import { T, langInfo } from './i18n.js';
 const KEY = 'infinity-darwin-prefs';
 // CALM VISUALS (cycle 60): no lightning flashes and no blinking highlights.
 // WCAG 2.3.1 limits flashes to three a second and 2.3.3 asks that motion can
@@ -37,10 +38,11 @@ export function speak(text) {
   if (!getPrefs().speak || !canSpeak()) return;
   try {
     speechSynthesis.cancel();
+    text = T(text); // in the player's language (i18n.js)
     // words in CAPITALS are emphasis, not acronyms: say them as words
     const said = text.replace(/\b[A-Z][A-Z']{3,}\b/g, (w) => w.toLowerCase()).replace(/[▲▼◀▶✓*]/g, '');
     const u = new SpeechSynthesisUtterance(said);
-    u.lang = 'en'; u.rate = { slow: 0.85, normal: 1, fast: 1.2, instant: 1.3 }[getPrefs().text] || 1;
+    u.lang = langInfo().voice; u.rate = { slow: 0.85, normal: 1, fast: 1.2, instant: 1.3 }[getPrefs().text] || 1;
     speechSynthesis.speak(u);
   } catch { /* no voice here */ }
 }

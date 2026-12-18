@@ -124,6 +124,7 @@ solo del modelo ECD.
 | 105 | Las del ciclo 84; siguiente punto de la lista del ciclo 100 | **Árbol de familias con voz.** Con READ ALOUD, el árbol dice la familia, la especiación y la especie marcada («Math family, split 1: Wasanut»), si su ADN está secuenciado, o «not found yet». | `tree.js` |
 | 106 | Cierre del ciclo 100: las tres pantallas que faltaban (WCAG 4.1.2; Game Accessibility Guidelines) | **READ ALOUD completo.** Los desafíos de Darwin leen la página del cuaderno (notas, ideas, tachadas) y la pregunta, y al mover el cursor dicen la opción y la idea que esa letra representa. El escenario de historias lee cada línea con quién la dice y las opciones. El formulario de opinión anuncia sus instrucciones, el tema y el estado, y su campo de texto tiene nombre accesible. | `challenge.js`, `stage.js`, `feedback.js` |
 | 107 | Pedido del usuario (2026-12-18): consentimiento para compartir registros con fines de investigación, y un aviso por cada jugador nuevo. Decisión del usuario: preguntar la edad a todos y pedir los registros solo a mayores de 18 | **Edad y consentimiento.** La creación de personaje empieza preguntando la edad (menos de 13, 13 a 17, 18 o más). Solo a los adultos se les ofrece compartir sus registros de juego (con NO marcado de entrada), y pueden cambiarlo cuando quieran en OPTIONS. **Aviso de jugador nuevo**, anónimo y anunciado en la pantalla de edad. Ambos se envían a formularios privados de Google y quedan apagados hasta configurarlos. | `create.js`, `research.js`, `config.js`, `save.js`, `title.js`, `menu.js`, `ecd/model.js` |
+| 108 | Pedido del usuario (2026-12-18): versiones en inglés, español y chino. Decisión del usuario: por etapas, y lo no traducido queda en inglés | **Motor de idiomas, etapa 1.** Selector LANGUAGE en el título y en OPTIONS. La traducción se aplica al dibujar el texto, al paginar los diálogos y al leer en voz alta, con la voz del idioma. Diccionarios de 138 entradas para español y chino: título, creación y consentimiento, menús, opciones, controles, guardado, descansos y bienvenida. En chino, las líneas se cortan entre caracteres y se usa la fuente CJK del sistema. Las opciones que no caben se achican | `i18n.js`, `lang/*.js`, `tools/lang/`, `ui.js`, `dialog.js`, `prefs.js`, `title.js`, `menu.js` |
 
 ---
 
@@ -2763,6 +2764,34 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Pendiente del creador:**
   - crear los dos formularios y activar en el de jugadores nuevos «Recibir notificaciones por correo de nuevas respuestas»;
   - antes de usar los registros en un estudio, conseguir la aprobación de un comité de ética y publicar una hoja de información para participantes.
+
+## Ciclo 108: motor de idiomas (EN / ES / 中文), etapa 1 (2026-12-18)
+
+- **Pedido del usuario:** versiones en inglés, español y chino. Decisión del usuario: hacerlo **por etapas**, y que lo que aún no esté traducido quede en inglés.
+- **Diseño:** el texto sigue escrito en inglés en el código. `i18n.js` traduce justo donde el texto llega a la pantalla o a la voz:
+  - `ui.text`, `ui.wrap`, `ui.measure`, `ui.textMarked`;
+  - `paginate`, que usan `game.say` y los encuentros;
+  - `speak`.
+
+  Así no hace falta tocar cada escena, y una frase sin traducir aparece en inglés en vez de fallar.
+  - Las claves pueden llevar `{0}`, `{1}` para las partes que cambian; esas partes también se traducen, incluso si son listas («1 new species, 3 new notes»).
+  - Los diccionarios se escriben en `tools/lang/*.txt` (inglés ||| español ||| chino) y `tools/lang/build.py` genera `src/lang/es.js` y `src/lang/zh.js`.
+- **Chino:**
+  - `ui.wrap` corta entre cualquier par de caracteres, salvo antes de la puntuación de cierre;
+  - `paginate` separa las oraciones en 。！？;
+  - la fuente añade Microsoft YaHei / PingFang SC / Noto Sans CJK SC.
+- **Voz:** la lectura en voz alta usa `es-ES` o `zh-CN` según el idioma.
+- **Elección del idioma:**
+  - por defecto se toma el idioma del navegador;
+  - LANGUAGE en la pantalla de título y en OPTIONS (fila 0) va rotando entre ENGLISH, ESPAÑOL y 中文.
+- **`ChoiceScene`:** una opción más larga que su caja se dibuja un poco más pequeña. En español se acortó «COMPARTIR REGISTROS».
+- **Español neutro en género:** «TE DAMOS LA BIENVENIDA», «POCA / BASTANTE / MUCHA SEGURIDAD», «HOLA DE NUEVO». El juego deja elegir pronombres, así que el texto no supone el género de quien juega.
+- **Verificación:**
+  - capturas del título en chino, del consentimiento en chino, de un diálogo en español y de OPTIONS en español;
+  - plantillas con partes que cambian y listas, revisadas en ambos idiomas;
+  - el texto no traducido aparece en inglés;
+  - recorrido automático de 80 s en chino (semilla 2027, 6 encuentros) con 0 errores.
+- **Siguiente etapa:** encuentros, encargos y diálogos de los pueblos; después libros, cuentos y desafíos.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

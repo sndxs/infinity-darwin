@@ -4,7 +4,9 @@ export const INK = '#1d2b26';
 export const PAPER = '#f8f4e8';
 export const MUTED = '#736e62'; // 4.6:1 on PAPER (WCAG 1.4.3, cycle 79; was #9a9488, 2.7:1)
 export const ACCENT = '#1f5fa8'; // key words in dialog (signaling)
-const FAMILY = '"Consolas", "Lucida Console", "Courier New", monospace';
+// Chinese characters come from the system's CJK font (2026-12-18, languages)
+const FAMILY = '"Consolas", "Lucida Console", "Courier New", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", monospace';
+import { T, CJK } from './i18n.js';
 
 export class UI {
   constructor(ctx) { this.ctx = ctx; this.scale = 1; }
@@ -24,7 +26,9 @@ export class UI {
     this.rect(x + 2.5, y + 2.5, w - 5, h - 5, PAPER);
   }
 
-  text(str, x, y, opts = {}) {
+  // every text is shown in the player's language (i18n.js)
+  text(str, x, y, opts = {}) { this.draw(T(str), x, y, opts); }
+  draw(str, x, y, opts = {}) {
     const { color = INK, size = 8, align = 'left' } = opts;
     const c = this.ctx;
     this.font(size);
@@ -40,25 +44,36 @@ export class UI {
   // Alpizar, Adesope & Wong 2020). Monospace, so every part keeps its place.
   textMarked(str, x, y, opts = {}) {
     const { color = INK, mark = ACCENT, size = 8 } = opts;
-    const parts = String(str).split(/(\b[A-Z][A-Z0-9'-]*[A-Z0-9]\b)/);
+    const parts = String(T(str)).split(/(\b[A-Z][A-Z0-9'-]*[A-Z0-9]\b)/);
     let dx = 0;
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];
       if (!p) continue;
-      this.text(p, x + dx, y, { color: i % 2 ? mark : color, size });
-      dx += this.measure(p, size);
+      this.draw(p, x + dx, y, { color: i % 2 ? mark : color, size });
+      dx += this.ctx.measureText(p).width / this.scale;
     }
   }
 
-  measure(str, size = 8) { this.font(size); return this.ctx.measureText(str).width / this.scale; }
+  measure(str, size = 8) { this.font(size); return this.ctx.measureText(T(str)).width / this.scale; }
+  rawMeasure(str, size = 8) { this.font(size); return this.ctx.measureText(str).width / this.scale; }
 
   wrap(text, maxW, size = 8) {
     const out = [];
-    for (const para of String(text).split('\n')) {
+    for (const para of String(T(text)).split('\n')) {
       let line = '';
+      if (CJK.test(para)) {
+        // Chinese: a line may break before any character, except before
+        // closing punctuation, which stays with the text it ends
+        for (const tok of para.match(/[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef]|[^\s\u2e80-\u9fff\u3000-\u303f\uff00-\uffef]+|\s+/g) || []) {
+          const test = line + tok;
+          if (line.trim() && !/^[，。！？：；、）」』\s]/.test(tok) && this.rawMeasure(test, size) > maxW) { out.push(line); line = tok.trimStart(); } else line = test;
+        }
+        out.push(line.trimEnd());
+        continue;
+      }
       for (const word of para.split(' ')) {
         const test = line ? `${line} ${word}` : word;
-        if (line && this.measure(test, size) > maxW) { out.push(line); line = word; } else line = test;
+        if (line && this.rawMeasure(test, size) > maxW) { out.push(line); line = word; } else line = test;
       }
       out.push(line);
     }
