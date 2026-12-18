@@ -85,6 +85,7 @@ solo del modelo ECD.
 | 66 | Miller, Nolla, Eagly & Uttal 2018, *Child Development* (metaanálisis Draw-a-Scientist, 78 estudios); Dasgupta & Asgari 2004 (modelos contraestereotípicos) | **Cinco libros nuevos de historia de la ciencia.** De unos 17 científicos nombrados, solo 2 eran mujeres y casi todos europeos. Se agregan Chien-Shiung Wu y Ibn al-Haytham (física), Barbara McClintock (biología), y Florence Nightingale y Katherine Johnson (matemática), cada uno con su lección de método. | `knowledge.js` |
 | 67 | Gollwitzer & Sheeran 2006 (intenciones de implementación «cuando… entonces…», metaanálisis de 94 estudios, d ≈ 0,65); Zimmerman 2002 (la planificación abre el ciclo de autorregulación) | **Un plan para mañana.** Tras el resumen del atardecer, el jugador puede elegir qué estudiar mañana (entre sus tres preguntas abiertas más avanzadas) o seguir sin plan. Al amanecer, el juego lo repite como «WHEN you meet X, THEN …», y un aviso aparece al encontrar esa especie. Opcional y sin puntaje. | `debrief.js`, `overworld.js` |
 | 68 | Game Accessibility Guidelines (más de un dispositivo de entrada; juego con una mano); Xbox Accessibility Guidelines; Yuan, Folmer & Harris 2011 | **Mando y una sola mano.** Soporte para cualquier mando estándar (cruceta o palanca, A/B, START, SELECT = mapa, gatillo = correr) y teclas Q = B y E = START, para jugar solo con la mano izquierda (WASD + ESPACIO + Q + E + SHIFT) o solo con la derecha (flechas + J + K + ENTER). | `input.js`, `main.js` |
+| 69 | Nielsen 1994 (heurística 6: reconocer antes que recordar); Game Accessibility Guidelines («dar el detalle de todos los controles») | **Tarjeta CONTROLS.** En OPTIONS, una sola pantalla con todas las teclas, el juego a una mano y el mando, con las palabras clave resaltadas. | `menu.js` |
 
 ---
 
@@ -2222,6 +2223,22 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 - **Verificación con un mando simulado:**
   - la palanca mueve 2 casillas y al soltarla se detiene;
   - START abre el menú y B lo cierra.
+
+## Ciclo 69: todos los controles a la vista (2026-12-18)
+
+- **Fuentes:**
+  - la sexta heurística de Nielsen (1994): reconocer en lugar de recordar;
+  - las Game Accessibility Guidelines, que piden «dar el detalle de todos los controles».
+  - Con el ciclo 68 hay muchas formas de jugar, y no sirven si nadie sabe que existen.
+- **Cambio:** CONTROLS en OPTIONS abre una tarjeta de una sola pantalla con:
+  - mover y correr;
+  - A y B, el menú, el mapa y el sonido;
+  - las dos variantes a una mano;
+  - el mando.
+
+  Las palabras clave van resaltadas con la señalización del ciclo 54. Se cierra con A o B y vuelve a OPTIONS.
+  - El primer intento fue un diálogo: con texto grande daba 10 páginas, por eso se hizo una tarjeta.
+- **Verificación:** captura de la tarjeta completa.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

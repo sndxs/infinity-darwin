@@ -95,13 +95,43 @@ function showQuestions(game) {
     : ['No open questions yet. Meet a creature and watch what it does: every scientist starts with "I wonder why..."']);
 }
 
+// CONTROLS (cycle 69): every binding in one place, so nobody has to remember
+// them (Nielsen 1994, heuristic 6: recognition rather than recall; Game
+// Accessibility Guidelines: "provide details of all controls").
+const CONTROLS = [
+  'MOVE: arrow keys or WASD. RUN: hold SHIFT (or tap it, see RUN in OPTIONS).',
+  'A (talk, choose, next): Z, SPACE or J. B (back, cancel): X, ESC, Q or K.',
+  'MENU: ENTER or E. MAP: M. SOUND ON/OFF: N.',
+  'ONE HAND, left: WASD, SPACE, Q, E and SHIFT. ONE HAND, right: arrows, J, K and ENTER.',
+  'GAMEPAD: d-pad or left stick to move, bottom button = A, right button = B, START = menu, SELECT = map, shoulder buttons = run.',
+];
+
+// one card with everything, closed with A or B
+class ControlsCard {
+  constructor(game, onClose) { this.game = game; this.opaque = false; this.onClose = onClose; }
+  update() {
+    const inp = this.game.input;
+    if (inp.pressed('a') || inp.pressed('b') || inp.pressed('start')) { this.game.pop(); this.onClose?.(); }
+  }
+  drawUI(ui) {
+    ui.box(4, 4, 168, 136);
+    ui.text('CONTROLS', 88, 9, { size: 7, align: 'center' });
+    let y = 21;
+    for (const line of CONTROLS) {
+      for (const l of ui.wrap(line, 156, 5)) { ui.textMarked(l, 10, y, { size: 5 }); y += 7; }
+      y += 3;
+    }
+    ui.text('A or B: close', 88, 131, { size: 4.5, align: 'center', color: MUTED });
+  }
+}
+
 // OPTIONS (cycle 53, prefs.js): accessibility settings kept on this device.
 function openOptions(game, at = 0) {
   const p = getPrefs();
   const SPEEDS = ['slow', 'normal', 'fast', 'instant'];
   game.push(new ChoiceScene(game, {
     x: 40, y: 20, w: 132, size: 7, lineH: 12, cursor: at,
-    options: [`TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, `BREAK REMINDERS: ${p.breaks ? 'ON' : 'OFF'}`, `CALM VISUALS: ${p.calm ? 'ON' : 'OFF'}`, `LARGE TEXT: ${p.big ? 'ON' : 'OFF'}`, 'DONE'],
+    options: [`TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, `BREAK REMINDERS: ${p.breaks ? 'ON' : 'OFF'}`, `CALM VISUALS: ${p.calm ? 'ON' : 'OFF'}`, `LARGE TEXT: ${p.big ? 'ON' : 'OFF'}`, 'CONTROLS', 'DONE'],
     onSelect: (i) => {
       if (i === 0) setPref('text', SPEEDS[(SPEEDS.indexOf(p.text) + 1) % SPEEDS.length]);
       else if (i === 1) setPref('weather', !p.weather);
@@ -109,6 +139,7 @@ function openOptions(game, at = 0) {
       else if (i === 3) setPref('breaks', !p.breaks);
       else if (i === 4) setPref('calm', !p.calm);
       else if (i === 5) setPref('big', !p.big);
+      else if (i === 6) return game.push(new ControlsCard(game, () => openOptions(game, 6)));
       else return;
       openOptions(game, i); // show the new value
     },
