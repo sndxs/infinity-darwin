@@ -91,6 +91,7 @@ solo del modelo ECD.
 | 72 | Darken & Sibert 1996, CHI (orientarse en mundos virtuales grandes: mapas, puntos de referencia y marcas propias); Chen & Stanney 1999 | **Marcas en el mapa.** START en el mapa abre PINS: marcar el lugar actual como NEST, CAMP, RARE ONE o COME BACK, o quitar la marca más cercana (máximo 12). Una marca fuera de vista se ve como una flecha de su color en el borde. Con CALM VISUALS, el jugador ya no parpadea en el mapa. | `map.js` |
 | 73 | Brown & Ryoo 2008, *JRST* («la ciencia como lenguaje»: primero la idea, después el término); Brown & Spang 2008 | **Libro «Words Scientists Use».** Un glosario en el estante de MÉTODO donde cada entrada dice la idea con palabras de todos los días y recién al final le da su nombre (17 términos del juego). El lector de libros ahora resalta las palabras en MAYÚSCULAS, como los diálogos. | `knowledge.js`, `reader.js` |
 | 74 | ICO 2020, *Age Appropriate Design Code*, estándar 8 (minimizar datos); COPPA (16 CFR 312: el correo y el teléfono de un niño son datos personales) | **Privacidad en FEEDBACK.** Antes de que el mensaje salga del dispositivo (y también en la copia local) se borra lo que parece un correo, un teléfono o un enlace, salvo el número de mundo. La opción pública de GitHub ahora dice que es PÚBLICA y que requiere cuenta (13 años o más). | `feedback.js` |
+| 75 | Andersen et al. 2012, CHI («The impact of tutorials on games of varying complexity»); principio de preentrenamiento de Mayer | **Ayuda justo a tiempo en el menú.** La primera vez que abres JOURNAL, QUESTIONS, JOURNALS, QUESTS, CAREER o FARMS, una sola línea explica para qué sirve esa pantalla (por ejemplo, que JOURNALS son papers de OTROS investigadores y no tu diario). | `menu.js` |
 
 ---
 
@@ -2318,6 +2319,21 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - Si se borró algo, el mensaje de confirmación lo dice.
   - El pie del formulario separa las dos vías: el envío privado, y «Ctrl+G: PUBLIC post on GitHub (needs an account, age 13+)».
 - **Verificación:** seis casos de prueba (correo, dos teléfonos, enlaces, semillas con «WORLD» y «seed», y números del juego), todos correctos; captura del pie del formulario.
+
+## Ciclo 75: ayuda justo a tiempo (2026-12-18)
+
+- **Fuentes:**
+  - Andersen, O'Rourke, Liu, Snider, Lowdermilk, Truong, Cooper & Popović 2012, CHI: en un experimento a gran escala, los tutoriales largos al principio casi no sirvieron; la ayuda en contexto, cuando se usa algo por primera vez, sí ayudó en juegos complejos;
+  - el principio de preentrenamiento de Mayer: conocer las piezas antes de usarlas.
+- **Problema:** el menú tiene 12 opciones y algunas se confunden. JOURNAL es tu diario, mientras que JOURNALS son revistas con papers de otros.
+- **Cambio:** `MENU_HELP` tiene una línea para JOURNAL, QUESTIONS, JOURNALS, QUESTS, CAREER y FARMS.
+  - La primera vez que eliges una de ellas sale esa línea y luego se abre la pantalla.
+  - Las veces siguientes se abre directo (`once`).
+  - El cuerpo del menú pasó a `openMenuItem`.
+- **Verificación:**
+  - JOURNALS muestra la ayuda y al cerrarla abre la biblioteca;
+  - la segunda vez se abre directo;
+  - MAP, que no tiene ayuda, se abre directo.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

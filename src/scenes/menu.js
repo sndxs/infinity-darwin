@@ -33,6 +33,19 @@ import { openFarms } from './farms.js';
 import { stewardNews, nextYield, collectHeld } from '../gen/farming.js';
 import { MATS, matLabel } from '../gen/materials.js';
 
+// JUST-IN-TIME HELP (cycle 75): explanations given when a feature is first
+// used help in complex games, while long tutorials up front mostly do not
+// (Andersen et al. 2012, CHI, "The impact of tutorials on games of varying
+// complexity"; Mayer's pre-training principle). One line, once per screen.
+const MENU_HELP = {
+  journal: 'Your JOURNAL: every species you have met, your notes on each behaviour, and your HYPOTHESIS. This is where ideas are built.',
+  questions: 'QUESTIONS lists what you are closest to finding out, so you can choose what to study next.',
+  journals: 'JOURNALS are papers by OTHER researchers. Read them, check their data, and decide whether their conclusions really hold.',
+  quests: 'QUESTS are requests from people in the towns. You can keep or drop them at any time.',
+  career: 'CAREER shows your research by discipline: what you have published, and the titles your work has earned.',
+  farms: 'FARMS are the species you look after. Each one gives you something now and then.',
+};
+
 export function openStartMenu(game) {
   const beacon = techFx(game.state).beacon && game.state.lastStation;
   const keys = ['journal', 'questions', 'journals', 'quests', 'career', 'bag', 'farms', 'map', ...(beacon ? ['return'] : []), 'save', 'options', 'feedback'];
@@ -41,6 +54,16 @@ export function openStartMenu(game) {
     options: [...keys.map((k) => k.toUpperCase()), 'EXIT'],
     onSelect: (i) => {
       const opt = keys[i];
+      // the first time, one line on what this screen is for (cycle 75)
+      if (MENU_HELP[opt] && once(game.state, `help:${opt}`)) { game.say([MENU_HELP[opt]], () => openMenuItem(game, opt)); return; }
+      openMenuItem(game, opt);
+    },
+  }));
+}
+
+function openMenuItem(game, opt) {
+  {
+    {
       if (opt === 'return') { returnToStation(game); return; }
       if (opt && opt !== 'bag' && opt !== 'save' && opt !== 'feedback' && opt !== 'options' && opt !== 'questions') toolUsed(game.state, opt);
       if (opt === 'journal') game.push(new JournalScene(game));
@@ -54,8 +77,8 @@ export function openStartMenu(game) {
       else if (opt === 'options') openOptions(game);
       else if (opt === 'feedback') { const p = game.state.player; game.push(new FeedbackScene(game, { where: `In game (${p.x}, ${p.y})` })); }
       else if (opt === 'save') game.say(saveGame(game.state) ? 'Your journey has been saved.' : 'Saving failed!');
-    },
-  }));
+    }
+  }
 }
 
 // SAME SHAPE (cycle 55): when a rule you just published has the same
