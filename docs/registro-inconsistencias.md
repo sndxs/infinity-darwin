@@ -60,3 +60,34 @@ También: dos consejos de Darwin quedaban de antes y contradecían el ciclo 47 (
 
 Verificado (semilla 286): encuentro a 300 casillas al este (SPLIT 2) muestra la explicación;
 sin errores de consola.
+
+## Ciclo 49: qué mundo es este
+
+**Decisión central.** El mundo es un **modelo**: un mundo construido (por el creador, en el
+penthouse) para hacer ciencia de verdad. Corre en un computador, por eso el gremio de
+computación ve el código. Sus criaturas son inventadas pero siguen reglas reales y biología
+real. Su gente vive ahí hace miles de años, con sus nombres y saberes. La historia de las
+bibliotecas ocurrió en la **Tierra**. Charles es un **retrato** del Darwin real, escrito a
+partir de sus cartas y libros; la torre lleva el nombre del Darwin real en su honor. Nada es
+magia. El creador lo dice entero en una opción nueva, «WHAT IS THIS WORLD?», y el resto del
+juego concuerda.
+
+| # | Decisión | Dónde |
+|---|----------|-------|
+| 14 | Las monedas van al **museo más cercano que exista** (hasta 3 regiones), por correo si queda lejos, o al museo de la capital. | `guild.js` |
+| 15 | Cuatro lecturas distintas de la curadora según el hallazgo (acuñadas lejos, acuñadas aquí, bolsa de comerciante, gastadas). La opción dice **SELL THEM** y el texto «se las vendes a un comerciante». | `guild.js` |
+| 16, 48 | El «espíritu» del pueblo es una **lámpara** real que te da la comunidad, con un fajo de historias escritas; «espíritu» es como ellos la llaman. Ya no brilla ni zumba sola, ni «muestra recuerdos»: lees una historia que alguien escribió hace mucho, y esa nota cuenta como registro escrito, con crédito a la comunidad. | `pet.js`, `guild.js` |
+| 32 | La bibliotecaria dice que el estante de historia cuenta la historia de la **Tierra**, donde se inventó la ciencia; el creador lo confirma. | `library.js`, `creator.js` |
+| 33 | Animales de granja y abejas: especies conocidas desde hace mucho (en este mundo como en la Tierra); las silvestres que estudias son las no descritas. Lo dicen Darwin y el creador. | `darwin.js`, `creator.js` |
+| 34 | Biología real: todo genoma es **doble hélice con código de 4 letras** (se mantienen los sorteos para que el mundo no cambie). El microscopio de adorno muestra células de cebolla y diatomeas (conchas de vidrio reales). | `genetics.js`, `interiors.js` |
+| 35 | El museo de insectos tiene «doscientos años de especies que la ciencia describió hace mucho»; las criaturas que estudias «no están en ningún cajón todavía». | `interiors.js` |
+| 36 | Los papers de otros sobre una especie que nadie describió la llaman por su **nombre local** («not yet described»); el nombre científico llega con tu descripción formal. | `library.js` |
+| 37 | Sin «first outpost»: el pueblo inicial es «where your fieldwork begins». Darwin ya no dice «todo es nuevo para la ciencia» a secas: la gente los conoce con sus nombres; a la ciencia le faltan notas y papers. Al llegar a otro continente: la gente vive allí hace miles de años. | `towns.js`, `darwin.js`, `overworld.js`, `interiors.js`, `ecd/items.js`, `ecd/model.js` |
+| 38 | El origen se llama por su nombre (Ironfall) o «the first town»; desaparecen «first outpost» y «Home Continent». | varios |
+| 39 | Las tres ideas del mundo quedan unidas por la respuesta del creador; las píldoras del gremio de computación dicen «este mundo es un MODELO» y te mandan a preguntarle al creador. | `creator.js`, `guild.js` |
+| 40 | La torre lleva el nombre del Darwin real (1809-1882); Charles es su retrato. Charles ya no desaparece por arte de magia: sale corriendo tras un escarabajo y te deja su lupa. | `creator.js`, `darwin.js` |
+| 41 | Charles te sigue por tierra, pero **cruza el mar en el ferry siguiente**: llega un rato (250 pasos) después que tú, con un cartel. Su carta ahora dice que te seguirá en el próximo ferry. | `darwin.js`, `surprises.js` |
+| 42 | El continente de casa tiene nombre propio (p. ej. Vesavia), y su fondo también. En cada continente la gente habla su lengua y usa con los viajeros la «lengua franca de los puertos»; por eso todos te entienden. | `geo.js`, `fund.js`, `overworld.js`, `underwater.js` |
+
+Verificado (semilla 286): el continente de casa se llama Vesavia; genomas doble hélice de 4
+letras; Charles ausente al llegar a otro continente y aparece 250 pasos después con el cartel.

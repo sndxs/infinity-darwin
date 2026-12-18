@@ -33,10 +33,12 @@ function base(seed, family) {
   for (let i = 0; i < nf; i++) features.push(pool.splice(r.int(0, pool.length - 1), 1)[0]);
   if (r.next() < 0.15) features.push(r.pick(GENERAL));
   return {
-    ploidy, lengths, bases,
-    helix: r.next() < 0.9 ? 'double' : 'triple',
+    // cycle 49: real biology only. Every genome is a double helix with a
+    // four-letter code (the random draws are kept so worlds stay the same)
+    ploidy, lengths, bases: 4,
+    helix: (r.next(), 'double'),
     sizeMb: r.int(80, 3000),
-    code: Array.from({ length: CODE_LEN }, () => r.int(0, bases - 1)),
+    code: Array.from({ length: CODE_LEN }, () => r.int(0, bases - 1) % 4),
     features,
     events: [],
   };

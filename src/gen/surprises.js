@@ -91,7 +91,7 @@ export const STORIES = [
       { text: 'Yes! Name it right away.', good: false, obs: 'sur_stat', then: ['The station checks its DNA: same species, just a big individual. Better to test before naming.'] },
     ] } }; } },
   { id: 'darwin_letter', title: 'A letter from Darwin', when: (c) => c.st.darwin?.met && c.st.playTime > 2400,
-    run: (c) => { cash(c.st, 25); return ['A letter from Darwin! "Dear friend, I have crossed the sea. On the far continents every creature is new to me: new families, new rules.', 'Enclosed, a little money for your own voyage: the FERRY sails from every HARBOUR on the coast. And dive too: the sea hides worlds of its own."']; } },
+    run: (c) => { cash(c.st, 25); return ['A letter from Charles! "Dear friend, the people at the harbour tell me of the far continents: other families of creatures, other rules, and people with knowledge of their own. When you cross the sea, I shall follow on the next ferry.', 'Enclosed, a little money for your voyage: the FERRY sails from every HARBOUR on the coast. And dive too: the sea hides worlds of its own."']; } },
   { id: 'fisher', title: 'The fisher\'s tale', when: (c) => !c.st.flags?.snorkeled && c.coastNear,
     run: (c) => ['A fisher mends her net. "There are shipwrecks out past the coast, you know. Swim out to the open sea and dive.', 'The old ships carried naturalists. Some of their cargo might still be down there."'] },
   { id: 'fair', title: 'The science fair', when: (c) => c.town && described(c.st) >= 3,

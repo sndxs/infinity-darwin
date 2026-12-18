@@ -227,11 +227,12 @@ export class OverworldScene {
       const first = this.continent !== undefined;
       this.continent = cont;
       if (first) {
-        this.showBanner(cont.home ? 'Home Continent' : `${cont.name} (${cont.climate})`);
+        this.showBanner(cont.home ? `${cont.name} (home)` : `${cont.name} (${cont.climate})`);
         if (!cont.home && once(st, `continent:${cont.i},${cont.j}`)) {
           logEvent(st, `Reached the continent of ${cont.name}`);
           evidence(st, 'explore', true, cont.name);
-          this.say([`LAND HO! You reach ${cont.name}, a ${cont.climate} continent.`, 'Its plants and animals are not the ones from home: a whole new tree of life to map.']);
+          this.say([`LAND HO! You reach ${cont.name}, a ${cont.climate} continent.`, 'Its plants and animals are not the ones from home: a whole new tree of life for science to map.',
+            ...(once(st, 'continent:people') ? [`People have lived on ${cont.name} for thousands of years. Among themselves they speak their own language and call the creatures by their own names; with travellers they use the trade tongue of the harbours, as you do.`] : [])]);
         }
       }
     }

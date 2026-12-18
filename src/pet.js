@@ -134,30 +134,32 @@ export function petMoment(enc, when) {
   ])];
 }
 
-// The town spirit in an encounter: no antics. It remembers how the people of
-// its town watched this creature, and sometimes that memory is a real case.
+// The town spirit in an encounter: no antics. Cycle 49: the 'spirit' is what a
+// community calls the LAMP it gives you, with a bundle of its written stories.
+// Nothing supernatural: a story someone wrote down long ago can be a real case
+// (a written record, credited to the people who kept it).
 function spiritMoment(enc, when) {
   const st = enc.game.state, pet = st.pet, sp = enc.sp, r = enc.r;
   const town = townName(pet.town), n = pet.name;
   if (when === 'intro') {
     pet.met[sp.id] = (pet.met[sp.id] || 0) + 1;
-    if (sp.human) return [`The ${spiritLc(n)} glows warmly: these are people, like the ones it comes from.`];
+    if (sp.human) return [`The lamp of ${town} burns steadily: these are people, like the ones who gave it to you.`];
     if (pet.met[sp.id] === 1) return [r.pick([
-      `The ${spiritLc(n)} flickers. Nobody in ${town} ever saw a ${sp.name}: a new story for them.`,
-      `The little light of ${town} drifts closer to the ${sp.name}, curious.`,
+      `None of the stories from ${town} mentions a ${sp.name}: a new story for them.`,
+      `You hold up the lamp of ${town}. The ${sp.name} looks at the light, curious.`,
     ])];
-    return r.next() < 0.5 ? [`The ${spiritLc(n)} hums softly. It has seen the ${sp.name}s before, with you.`] : [];
+    return r.next() < 0.5 ? [`The lamp of ${town} has lit your way to ${sp.name}s before.`] : [];
   }
   pet.bond++;
   if (pet.bond === 5 || pet.bond === 15 || pet.bond === 35) logEvent(st, `The ${spiritLc(n)} is now ${bondLabel(pet)}`);
   if (r.next() < 0.35) {
     const input = enc.B.randomInput(r, sp, enc.truth);
-    return [`The ${spiritLc(n)} shows you a memory: someone from ${town}, long ago, watching ${/^[AEIOU]/i.test(sp.name) ? 'an' : 'a'} ${sp.name}. You see what it did.`, ...enc.observe(input, 'natural'), `(A real note: a memory of ${town}, kept by its people.)`];
+    return [`One of the stories from ${town} is about ${/^[AEIOU]/i.test(sp.name) ? 'an' : 'a'} ${sp.name}: someone long ago wrote down what it did.`, ...enc.observe(input, 'natural'), `(A real note: a written record kept by the people of ${town}. You credit them.)`];
   }
   return [r.pick([
-    `The ${spiritLc(n)} hums a song they sing in ${town}. The ${sp.name} goes still to listen.`,
-    `The ${spiritLc(n)} floats over your notebook, as if reading along.`,
-    `The light of ${town} dims while the ${sp.name} is near, then glows again. Shy, both of them.`,
+    `You hum a song they sing in ${town}. The ${sp.name} goes still to listen.`,
+    `The lamp of ${town} lights up your notebook as you write.`,
+    `You shade the lamp of ${town} so the light does not bother the ${sp.name}.`,
   ])];
 }
 
@@ -285,7 +287,7 @@ function openSpiritMenu(ow, ChoiceScene) {
         const node = pet.rx != null && ow.world?.node(pet.rx, pet.ry)?.town;
         pet.heard = (pet.heard || 0) + 1;
         const S = node ? lifeStory(ow.world, node, `${pet.town}:spirit:${pet.heard}`) : null;
-        const lines = S ? [`The ${spiritLc(n)} glows, and you hear a voice from ${town}:`, S.pages[2], S.pages[3]] : [`The ${spiritLc(n)} hums a tune from ${town}.`];
+        const lines = S ? [`By the light of the lamp you read one of the stories from ${town}:`, S.pages[2], S.pages[3]] : [`You hum a tune from ${town} by the lamp's light.`];
         if (t - (pet.listenAt ?? -1e9) >= LISTEN_EVERY) { pet.listenAt = t; pet.bond++; lines.push(`Bond +1 (${bondLabel(pet)}).`); }
         logEvent(st, `Listened to the ${spiritLc(n)}`);
         return g.say(lines);
@@ -295,7 +297,7 @@ function openSpiritMenu(ow, ChoiceScene) {
         const met = Object.keys(pet.met || {}).length;
         const partner = (st.partners || []).some((p) => p.town === pet.town);
         return g.say([
-          `The ${spiritLc(n)}: the memory and good will of the people of ${town}, walking with you as a little light. It feels ${bondLabel(pet)} around you (bond ${pet.bond}).`,
+          `The ${spiritLc(n)}: the lamp the people of ${town} gave you, and their stories. It carries their memory and good will with you. It feels ${bondLabel(pet)} around you (bond ${pet.bond}).`,
           `Together you have watched ${met} kind${met === 1 ? '' : 's'} of creature. ${partner ? `It stays while ${town} trusts you.` : `${town} is no longer your partner: it will go home soon.`}`,
         ]);
       }

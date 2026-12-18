@@ -65,6 +65,7 @@ solo del modelo ECD.
 | 46 | Segunda lista de inconsistencias, tiempo y clima (1-7, 17-22) | **Estaciones locales, clima y tiempo real.** Hemisferios (al sur, estaciones al revés), estación húmeda y seca en tierras cálidas, lluvia/nieve/niebla en el mapa, granjas que descansan en la estación magra, duraciones en horas y días, ventanas que muestran el paisaje, encuentros y mar que oscurecen, regreso a la estación sin teletransporte. Detalle de cada decisión en `docs/registro-inconsistencias.md` | `clock.js`, `scenes/overworld.js`, `scenes/encounter.js`, `scenes/underwater.js`, `scenes/interior.js`, `scenes/menu.js`, `gen/farming.js`, `gen/surprises.js`, `gen/techdata.js`, otros textos |
 | 47 | Segunda lista, criaturas y ética (8-10, 23-28) | **Nada se le quita a un ser vivo.** Partes y esencias son cosas que mudan o dejan; la mascota solo de especies domesticables y ya no interviene en experimentos; voluntarios con té, no cebo; naufragios reportados como patrimonio; jardines con pocas semillas; cosechas por correo dentro del continente y paquetes en la estación de campo al otro lado del mar; informe del parque con el guardaparques. Detalle en `docs/registro-inconsistencias.md` | `pet.js`, `remnants.js`, `gen/farming.js`, `gen/techdata.js`, `scenes/encounter.js`, `scenes/underwater.js`, `scenes/farms.js`, `scenes/menu.js`, `gen/quests.js`, `gen/gadgets.js` |
 | 48 | Segunda lista, linaje y premios (11-13, 29-31) | **SPLIT en vez de GEN.** El nivel de un linaje se llama SPLIT (cuántas veces se dividió la familia desde el primer pueblo); se explica por qué las especies cambian con la distancia (poblaciones que se separan, como los pinzones); la feria premia explicar el árbol, no vuelve a pagar los vínculos; los consejos de Darwin y la estación ya no atan variantes ni premios a la distancia. Detalle en `docs/registro-inconsistencias.md` | `scenes/encounter.js`, `scenes/menu.js`, `gen/surprises.js`, `darwin.js`, `gen/knowledge.js` y textos en 15 archivos |
+| 49 | Segunda lista, qué mundo es este (14-16, 32-42, 48) | **Un mundo modelo, dicho una vez.** El creador responde «WHAT IS THIS WORLD?»: un modelo para hacer ciencia, con criaturas inventadas y biología real, gente que vive ahí hace milenios, la historia de la Tierra en las bibliotecas y Charles como retrato de Darwin. El espíritu del pueblo es una lámpara con historias escritas; biología solo real (doble hélice); papers ajenos usan el nombre local; Charles cruza el mar en ferry; el continente de casa tiene nombre; monedas al museo más cercano. Detalle en `docs/registro-inconsistencias.md` | `scenes/creator.js`, `darwin.js`, `pet.js`, `scenes/guild.js`, `genetics.js`, `scenes/library.js`, `gen/geo.js`, `gen/fund.js`, `gen/interiors.js`, `scenes/overworld.js` y otros |
 
 ---
 
@@ -1840,6 +1841,16 @@ número pasa a llamarse **SPLIT**: las veces que la familia se dividió desde el
 pueblo. El juego explica, una vez, por qué hay más divisiones lejos (poblaciones que se
 separan y cambian, como los pinzones de las islas). La feria premia explicar, no vuelve a
 pagar lo que pagó el fondo. Registro por punto en `docs/registro-inconsistencias.md`.
+
+## Ciclo 49: qué mundo es este (segunda lista, 14-16, 32-42 y 48)
+
+Había tres ideas del mundo que no encajaban (la Tierra real de los libros, la simulación del
+gremio de computación y el creador). Las uní en una sola respuesta que da el creador en el
+penthouse: el mundo es un **modelo** construido para hacer ciencia, sus criaturas son
+inventadas pero su biología es real, su gente vive ahí hace milenios, la historia de las
+bibliotecas es la de la Tierra y Charles es un retrato del Darwin real. Todo lo demás se
+ajustó a eso (sin magia: el espíritu es una lámpara con historias; Charles cruza en ferry).
+Registro por punto en `docs/registro-inconsistencias.md`.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

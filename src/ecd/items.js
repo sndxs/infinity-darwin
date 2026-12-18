@@ -170,8 +170,8 @@ function itemEVO(r, seed) {
   }
   return shuffleItem(r,
     `You want to find a newer relative of the ${sp.name} (a lineage that branched off later). Where should you look?`,
-    'Farther away from the first outpost', ['Closer to the first outpost', 'Only inside field stations', 'In the same patch of grass'], 'EVO',
-    'In this world, lineages that branched off later live farther from the first outpost.');
+    'Farther away from the first town', ['Closer to the first town', 'Only inside field stations', 'In the same patch of grass'], 'EVO',
+    'In this world, lineages that split off later live farther from the first town.');
 }
 
 // Game understanding.

@@ -66,7 +66,8 @@ export function continentInfo(seed, i, j) {
   const r = new RNG(hash32(seed, i, j, 8802));
   const kind = home ? 0 : 1 + (hash32(seed, i, j, 8803) % (CONTINENT_KINDS - 1));
   const climate = home ? CLIMATES[0] : CLIMATES[r.int(1, CLIMATES.length - 1)];
-  const name = home ? 'Home Continent' : SYL1[r.int(0, SYL1.length - 1)] + SYL2[r.int(0, SYL2.length - 1)];
+  // cycle 49: home has a name of its own too (its people named it long ago)
+  const name = home ? SYL1[hash32(seed, 0, 0, 8804) % SYL1.length] + SYL2[hash32(seed, 0, 0, 8805) % SYL2.length] : SYL1[r.int(0, SYL1.length - 1)] + SYL2[r.int(0, SYL2.length - 1)];
   c = { i, j, home, kind, name, climate: climate.name, tBias: climate.t, mBias: climate.m || 0 };
   cache.set(key, c);
   return c;

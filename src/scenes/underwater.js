@@ -199,7 +199,7 @@ export class UnderwaterScene {
     ui.box(4, 4, 70, 18);
     ui.text('AIR', 10, 9, { size: 6 });
     ui.bar(28, 10, 40, this.air / this.maxAir, this.air < 15 ? '#d04040' : '#3d9ad0');
-    ui.text(`under the ${this.cont.home ? 'home sea' : `sea of ${this.cont.name}`}`, 172, 6, { size: 4.5, align: 'right', color: '#ffffff' });
+    ui.text(`under the sea of ${this.cont.name}`, 172, 6, { size: 4.5, align: 'right', color: '#ffffff' });
     ui.text('A: look closer  B: surface', 172, 134, { size: 4.5, align: 'right', color: '#ffffff' });
   }
 }

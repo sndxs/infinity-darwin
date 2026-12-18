@@ -135,7 +135,7 @@ function chooseKey(game, town) {
     () => ask(game, 'TWO PILLS', 'Which pill do you take?', ['THE BLUE PILL', 'THE RED PILL'], (i) => {
       logEvent(st, `Repair shop: took the ${i ? 'red' : 'blue'} pill`);
       if (i === 0) { game.say(['"Sweet dreams, then." The keeper goes back to the radio.', '(You can come back. The red pill will wait.)']); return; }
-      game.say(['It tastes of sugar. Then the shop flickers. The walls, the counter, your own hands: for a moment they are made of tiny green numbers, falling like rain.', 'Then it is a shop again. But now you know.', '"One more thing," says the keeper. "Power to read the code is power. Tell me what you would do with it."'], () => {
+      game.say(['It tastes of sugar. Then the shop flickers. The walls, the counter, your own hands: for a moment they are made of tiny green numbers, falling like rain.', 'Then it is a shop again. But now you know: this world is a MODEL, running on a computer. (The person who built it lives at the top of the DARWIN TOWER, in the capital. Ask them.)', '"One more thing," says the keeper. "Power to read the code is power. Tell me what you would do with it."'], () => {
         join(game, 'cs', town);
         st.codeVision = false;
       });
@@ -335,7 +335,7 @@ function communities(game, then) {
       if (c.partner) {
         const walking = st.pet?.spirit && st.pet.town === c.town;
         const o2 = ['KEEP IT', walking ? 'SPIRIT: GO HOME' : 'WALK WITH SPIRIT', 'END IT'];
-        ask(game, c.name, `You work with the people of ${c.name} (trust ${c.trust}). Its spirit, the memory and good will of its people, can walk with you as a FRIEND.`, o2, (k) => {
+        ask(game, c.name, `You work with the people of ${c.name} (trust ${c.trust}). Its SPIRIT, a lamp with the stories and good will of its people, can travel with you as a FRIEND.`, o2, (k) => {
           if (k === 1) {
             if (walking) { st.pet = null; saveGame(st); game.say(`The light of ${c.name} drifts home. You can call it again any time.`, () => communities(game, then)); return; }
             if (st.pet) { game.say([`${st.pet.name} already walks with you: one friend at a time.`, 'Face your friend and press A to say goodbye first.'], () => communities(game, then)); return; }
@@ -343,7 +343,7 @@ function communities(game, then) {
             adoptSpirit(st, c.town, g.towns?.[c.town]);
             saveGame(st);
             audio.sfx('fanfare');
-            game.say([`An old woman of ${c.name} lights a small lamp and blows on it. The flame becomes a little LIGHT that floats up and settles beside you.`, `"Our spirit goes with you. Show it the world, and bring our stories back."`, `The SPIRIT OF ${c.name.toUpperCase()} is your FRIEND now. It remembers, it listens, it learns. It stays while ${c.name} trusts you.`], () => communities(game, then));
+            game.say([`An old woman of ${c.name} lights a small lamp and hands it to you, with a bundle of stories the town has written down. You hang the lamp from your pack.`, `"We call it our spirit. Show it the world, and bring our stories back."`, `The SPIRIT OF ${c.name.toUpperCase()} travels with you now: a real lamp, and the stories of its people. It stays while ${c.name} trusts you.`], () => communities(game, then));
             return;
           }
           if (k === 2) { endPartnership(st, c.town); saveGame(st); game.say(`You thank the people of ${c.name} and end the partnership. Your notebook keeps their stories.`, () => communities(game, then)); } else communities(game, then); });
@@ -531,18 +531,27 @@ export function findHidden(scene, h) {
     if (h.kind === 'coins') {
       // very old coins: a piece of the past. Yours to decide (an ethics signal,
       // with nothing shown for it)
-      const town = townsNear(w, h.x, h.y, 2)[0];
-      const museum = town ? `the ${town.name} museum` : 'the nearest museum';
+      // cycle 49: only some towns have a museum; the coins go to the nearest
+      // one, by post if it is far, and the curator's reading depends on them
+      const near = townsNear(w, h.x, h.y, 49);
+      const mt = near.find((t) => t.buildings?.some((b) => b.museum));
+      const museum = mt ? `the ${mt.name} museum` : 'the museum in the capital';
+      const posted = !mt || mt !== near[0];
+      const READINGS = ['"Minted far away... so people here traded across the sea, long ago."',
+        '"Minted right here, before this town had its name. Someone saved these and never came back for them."',
+        '"Three different mints in one pouch: a trader\'s purse. This was a road long before it was a road."',
+        '"Worn almost smooth: these changed hands for a lifetime before someone buried them."'];
+      const reading = READINGS[(Math.abs(h.x * 7 + h.y * 13)) % READINGS.length];
       game.say(['The ground here is a little loose. You dig with your hands...', 'A pouch of VERY old coins, green with age. Nobody has touched them for centuries.'], () => ask(game, 'OLD COINS',
-        'Who traded here, and with whom? Coins can tell, but only together with where they lay. What do you do?', ['RECORD, TO MUSEUM', 'KEEP THEM'], (i) => {
+        'Who traded here, and with whom? Coins can tell, but only together with where they lay. What do you do?', ['RECORD, TO MUSEUM', 'SELL THEM'], (i) => {
           if (i === 0) {
             evidence(st, 'eth_heritage', true, 'old coins');
             logEvent(st, `Gave old coins to ${museum}`);
-            game.say(['You note the exact spot and how deep they lay, and sketch each coin.', `At ${museum} the curator turns them over slowly. "Minted far away... so people here traded across the sea, long ago. Thank you: now everyone can learn from them."`]);
+            game.say(['You note the exact spot and how deep they lay, and sketch each coin.', posted ? `You post them, with your notes, to ${museum}. A letter from the curator comes back: ${reading} "Thank you: now everyone can learn from them."` : `At ${museum} the curator turns them over slowly. ${reading} "Thank you: now everyone can learn from them."`]);
           } else {
             evidence(st, 'eth_heritage', false, 'old coins');
             st.money = (st.money ?? 0) + h.n;
-            game.say([`You sell them for ${h.n} cr.`, 'Whatever they could have told about the people who lived here is gone with them.']);
+            game.say([`You sell them to a dealer for ${h.n} cr.`, 'Whatever they could have told about the people who lived here is gone with them.']);
           }
           saveGame(st);
         }));

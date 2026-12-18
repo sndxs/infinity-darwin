@@ -22,5 +22,5 @@ export function fundSeat(seed, cont) {
   return best;
 }
 export const isFundSeat = (seed, node) => { const s = fundSeat(seed, continentAt(seed, node.x, node.y)); return !!s && s.rx === node.rx && s.ry === node.ry; };
-export const fundName = (cont) => (cont.home ? 'HOME CONTINENT SCIENCE FUND' : `${cont.name.toUpperCase()} SCIENCE FUND`);
+export const fundName = (cont) => `${cont.name.toUpperCase()} SCIENCE FUND`;
 export const fundNameAt = (seed, x, y) => fundName(continentAt(seed, x, y));

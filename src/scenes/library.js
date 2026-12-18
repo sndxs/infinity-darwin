@@ -7,7 +7,7 @@
 //   restInArmchair, readChalkboard: the cozy corners of the reading room.
 import { GOALS, goalOf, goalChoices, setGoal } from '../gen/goals.js';
 import { getIssue, litState, citeOf } from '../gen/literature.js';
-import { speciesById } from '../species.js';
+import { speciesById, localName } from '../species.js';
 import { behaviourFor, behaviourRecord } from '../behaviours.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 import { SHELVES, allBooks, bookById } from '../gen/knowledge.js';
@@ -127,7 +127,11 @@ export class LibraryScene {
     W(`${p.authors.join(', ')}`, MUTED);
     W(`${p.journal}, vol ${p.vol}`, BLUE);
     rows.push({ t: '' });
-    W(`We studied ${B.label(sp).toLowerCase()} in ${sp.name} (${sp.sci}, ${sp.disc}, split ${sp.tier}) with a sample of n=${p.n} individual${p.n > 1 ? 's' : ''}.`);
+    // cycle 49: before anyone has described the species, other researchers
+    // can only call it by its local name (the scientific name comes with the
+    // first formal description, which is yours to write)
+    const described = this.game.state.journal?.[sp.id]?.documented;
+    W(`We studied ${B.label(sp).toLowerCase()} in ${described ? `${sp.name} (${sp.sci}` : `the creature known locally as the "${localName(sp)}" (not yet described`}, ${sp.disc}, split ${sp.tier}) with a sample of n=${p.n} individual${p.n > 1 ? 's' : ''}.`);
     W('Data:', MUTED);
     for (const o of p.data) { const [l, r] = B.obsText(sp, o); rows.push({ t: `  ${l}  ->  ${r}`, color: INK, size: 5 }); }
     W(`Conclusion: "${B.ruleText(sp, p.claim)}"`, INK, 5);
@@ -369,6 +373,6 @@ export function openLibrarian(game, town) {
   }));
   if (!S.metLibrarian) {
     S.metLibrarian = 1;
-    game.say([`Welcome to the ${town.name} library! Shh... just kidding, talk all you like.`, 'Everything here is free: books, lessons, the fire. I will keep your reading card.'], menu);
+    game.say([`Welcome to the ${town.name} library! Shh... just kidding, talk all you like.`, 'Everything here is free: books, lessons, the fire. I will keep your reading card.', 'Our history shelf tells of EARTH, the world where people first worked out how to do science. Its story is everyone\'s to learn from.'], menu);
   } else game.say(['Welcome back! Have a look around.'], menu);
 }

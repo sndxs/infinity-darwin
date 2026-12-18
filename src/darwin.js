@@ -9,6 +9,7 @@ import { ChoiceScene } from './scenes/dialog.js';
 import { runChallenge } from './scenes/challenge.js';
 import { challengeDue, pickChallenge, finishChallenge, postponeChallenge, challengeState } from './gen/challenges.js';
 import { saveGame } from './save.js';
+import { continentAt } from './gen/geo.js';
 
 export const DARWIN_PAL = { hair: '#e8e4da', skin: '#e8b898', shirt: '#f4f0e4', pants: '#3a3228', coat: '#5a4030', hairStyle: 'short', outfit: 'field', acc: '#5a4030' };
 
@@ -72,11 +73,21 @@ export function placeFirstMeeting(world, st, town) {
 export function darwinTick(ow) {
   const st = ow.game.state, D = darwinState(st), p = ow.player;
   if (!D.met && !D.at) D.at = findSpot(ow.world, p.x, p.y, 8, 14); // older saves: meet him now
+  // cycle 49: he follows you overland (by the next train), but across the sea
+  // he has to take a ferry too: he turns up a while after you land
+  const c = continentAt(st.seed, p.x, p.y), here = `${c.i},${c.j}`;
+  D.cont ??= here;
+  if (D.met && D.cont !== here) {
+    D.landedAt ??= st.steps || 0;
+    if ((st.steps || 0) - D.landedAt < 250) { D.at = null; ow.darwin = null; if (ow.npcs) ow.npcs = ow.npcs.filter((n) => !n.darwin); return; }
+    D.cont = here; D.landedAt = null;
+    D.at = findSpot(ow.world, p.x, p.y, 10, 20);
+    ow.showBanner('Charles came over on the next ferry!');
+  } else D.landedAt = null;
   if (ow.game.top === ow && challengeDue(st, D)) {
     D.at = findSpot(ow.world, p.x, p.y, 10, 20);
     ow.showBanner('You hear a familiar whistle nearby...');
   }
-  // he follows you across the world if you travel far (by train, for example)
   if (D.at && Math.abs(D.at.x - p.x) + Math.abs(D.at.y - p.y) > 90) D.at = findSpot(ow.world, p.x, p.y, 10, 20);
   if (!D.at) { ow.darwin = null; return; }
   if (!ow.darwin || ow.darwin.x !== D.at.x || ow.darwin.y !== D.at.y) {
@@ -115,15 +126,15 @@ export function talkToDarwin(ow) {
     pages = [
       'Ah, hello there! Careful, you nearly stepped on a beetle.',
       `${name}, you say? A pleasure. My name is Charles. Charles Darwin, he/him. I am a naturalist: I study living things.`,
-      'Is this not extraordinary? This land seems to go on forever, and every creature in it is new to science. We are going to be friends, I can tell. A naturalist needs friends.',
+      'Is this not extraordinary? This land seems to go on forever. The people here know its creatures by their own names, but science has not described them yet: no notes, no tests, no papers. We are going to be friends, I can tell. A naturalist needs friends.',
       'Let me tell you how I work. When I was young I sailed around the world for five years. My most important tool was not a microscope: it was my notebook.',
       'Watch a creature patiently. Write down what it does. Then make a guess, a HYPOTHESIS, about the rule behind it, and test it where it could fail.',
       'One observation proves nothing. Look at several individuals: if one disagrees with your idea, your idea is wrong, however much you like it.',
-      'Creatures live in their own habitats: tall grass, forest ferns, desert scrub, even open water. Try swimming!',
+      'Creatures live in their own habitats: tall grass, forest ferns, reeds, jungle, desert scrub, snowy bushes, dry grass, open water, even the kelp under the sea. Try swimming!',
       'Bring your best-tested ideas and DNA samples to a FIELD STATION. Other scientists will review them before anything is published.',
       'And keep whatever creatures leave behind. Their parts and essences inspire clever technology at the BIOTECH LABS... and medicines for sick animals.',
       'Oh! Look over there, what a magnificent beetle!',
-      'You turn to look. When you look back, Charles is gone. Only his old hand lens remains on the grass. (+1 LENS)',
+      'He hurries off after it, notebook in hand, and calls over his shoulder: "Keep my old hand lens! I have another." (+1 LENS)',
       'Something tells you that you will meet him again, somewhere out in the field. Until then, the world is yours to explore.',
     ];
     ow.game.say(pages, () => { leave(['lens', 1]); });

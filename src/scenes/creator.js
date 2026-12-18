@@ -10,13 +10,30 @@ import { saveGame } from '../save.js';
 
 export const CREATOR = 'Sergio Araneda';
 
+// What this world is, said once and plainly (cycle 49). Everything else in the
+// game agrees with it: the libraries' history happened on Earth; the people
+// here have lived here for thousands of years; Charles is a portrait of the
+// real Darwin; and the creatures follow rules I wrote, so the CS guild can
+// glimpse the code underneath.
+export const WORLD_TRUTH = [
+  'This world is a MODEL: a world I built so you can do real science in it. It runs on a computer, so the computer science guild sometimes glimpses the code underneath.',
+  'Its creatures are invented, but they follow real rules that you can discover, and real biology: DNA, cells, relatives that split apart over time.',
+  'Its people have lived here for thousands of years. They have their own names for the creatures and their own knowledge, long before any field station.',
+  'The history in its libraries happened on EARTH, the real world: Eratosthenes, Semmelweis, John Snow, Rosalind Franklin. People here study it, as you do.',
+  'And Charles? He is a portrait of the real Charles Darwin (1809-1882), written from his own letters and books, so that he could walk beside you. This tower carries his name in his honour.',
+  'Nothing here is magic. If something looks like magic, that is a question worth testing.',
+];
+
 export function openCreator(game) {
   const st = game.state;
   const first = once(st, 'met:creator');
   const menu = () => game.push(new ChoiceScene(game, {
     x: 60, y: 4, w: 112, size: 6.5, lineH: 12,
-    options: ["THE GAME'S ARGUMENT", "THE TEST'S ARGUMENT", 'WHY A GAME?', 'LEAVE FEEDBACK', 'BYE'],
-    onSelect: (i) => {
+    options: ['WHAT IS THIS WORLD?', "THE GAME'S ARGUMENT", "THE TEST'S ARGUMENT", 'WHY A GAME?', 'LEAVE FEEDBACK', 'BYE'],
+    onSelect: (j) => {
+      // cycle 49: one honest answer that ties the world together
+      if (j === 0) return game.say(WORLD_TRUTH, menu);
+      const i = j - 1;
       if (i === 0) game.push(new ReaderScene(game, SYSTEM_ARGUMENT, menu));
       else if (i === 1) game.push(new ReaderScene(game, ASSESSMENT_ARGUMENT, menu));
       else if (i === 2) game.say([
@@ -36,7 +53,7 @@ export function openCreator(game) {
     saveGame(st);
     game.say([
       `Oh, a visitor all the way up here! Welcome to the penthouse, ${playerName(st)}. I'm ${CREATOR}: I made this world.`,
-      'From up here you can see the whole capital. Out there, the species keep changing the farther you travel.',
+      'From up here you can see the whole capital. Out there, the species keep changing the farther you travel: lineages split as they spread.',
       'I built this place to make playing feel like doing science. But a tool for learning has to earn trust, so I keep my arguments here for anyone to read.',
       'Take this LENS as a thank-you for climbing all those stairs. Then ask me anything.',
     ], menu);

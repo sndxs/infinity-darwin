@@ -127,7 +127,7 @@ export function buildTown(seed, node, r) {
     if (town.buildings.some((bd) => bd.shelter)) facts.push(...PLACE_LINES.shelter);
     const green = ['meadow', 'forest', 'shore', 'jungle', 'swamp'].includes(land.biome); // an orchard of cactus feeds nobody
     if (PLACE_LINES[town.style.kind] && (green || town.style.kind === 'plaza')) facts.push(...PLACE_LINES[town.style.kind]);
-    town.tagline = origin ? 'Where every expedition begins.' : facts[hash32(seed, node.rx, node.ry, 6161) % facts.length];
+    town.tagline = origin ? 'Where your fieldwork begins.' : facts[hash32(seed, node.rx, node.ry, 6161) % facts.length];
   }
   town.npcDefs = [];
   const want = r.int(2, 4);

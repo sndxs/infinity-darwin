@@ -45,14 +45,14 @@ const HOUSE_THINGS = {
 const LAB_THINGS = {
   [T.SEQUENCER]: ['The DNA SEQUENCER hums. The scientist runs your samples through it.'],
   [T.TANK]: ['A specimen tank. Something orange and very calm floats inside.'],
-  [T.MICROSCOPE]: ['A microscope. On the slide: cells with three strands of DNA!', 'A microscope. Someone left a slide of crystal-lattice shell.'],
+  [T.MICROSCOPE]: ['A microscope. On the slide: onion cells, each with its dark nucleus.', 'A microscope. Someone left a slide of diatoms: tiny algae with shells of glass.'],
   [T.BOARD]: ['A whiteboard: "HYPOTHESIS -> PREDICTION -> TEST -> REPEAT".', 'A chart of titles: B.Sc., M.Sc., Ph.D., Professor, Laureate. "Earned by how you do research, not by what you collect."'],
   [T.PLANT]: ['A lab plant. Its label reads: "Do not feed to specimens".'],
 };
 
 const HOUSE_LINES = [
   ['I used to be a field researcher, like you.', 'My knees retired before I did.'],
-  ['My grandmother swore the beasts near the first outpost were the ancestors of all the others.', 'Funny how they look a bit alike. My teacher says they are cousins, not grandparents: the real ancestors died out long ago.'],
+  ['My grandmother swore the beasts near the first town were the ancestors of all the others.', 'Funny how they look a bit alike. My teacher says they are cousins, not grandparents: the real ancestors died out long ago.'],
   ['When I was little I thought one sighting was enough to know a creature.', 'Then I met its cousin. Completely different habits!'],
   ['I collect DNA swabs in case a researcher passes by.', 'Science should be shared.'],
   ['Make yourself at home. Just do not touch the specimen jars.'],
@@ -327,7 +327,7 @@ function buildMuseum(seed, town, b) {
   set(room.mat.x, room.mat.y, T.MAT);
   const keeper = (id, x) => (b.prof === id
     ? { x, y: 7, pal: PROFS[id].owner, role: 'guildmaster', prof: id, fixed: true, dir: 'down' }
-    : { x, y: 7, pal: CURATOR_PAL, role: 'visitor', fixed: true, dir: 'down', lines: [id === 'ento' ? '"The insect hall. Every drawer has a label: where, when, who. Without that, a beetle is just a pretty thing."' : '"The rock hall. Look at the layers: the bottom ones came first."'] });
+    : { x, y: 7, pal: CURATOR_PAL, role: 'visitor', fixed: true, dir: 'down', lines: [id === 'ento' ? '"The insect hall: two hundred years of species that science described long ago. Every drawer has a label: where, when, who. The creatures you study out there are not in any drawer yet."' : '"The rock hall. Look at the layers: the bottom ones came first."'] });
   room.npcs.push(keeper('ento', 3), keeper('geo', 14));
   room.npcs.push({ x: 7, y: 4, pal: randomPal(new RNG(hash32(seed, b.door.x, 559))), role: 'visitor', lines: MUSEUM_LINES[hash32(seed, b.door.y, 560) % MUSEUM_LINES.length] });
   if (b.prof === 'ento') room.clue = { x: 6, y: 2 };

@@ -114,7 +114,7 @@ export const OBSERVABLES = {
     tip: 'Open a species in the JOURNAL and press right to study its genome and compare it with its older relative.' },
   explore_tier: { c: { EVO: 1, GAME: 0.3 }, a: 0.8, oneSided: true, b: 0,
     good: 'travelled far enough to meet later branches of the tree of life', bad: '',
-    tip: 'Lineages branch off farther from the first outpost. Travel farther to meet their newer relatives.' },
+    tip: 'Lineages split again the farther they spread from the first town. Travel farther to meet their newer relatives.' },
   bait_timing: { c: { GAME: 1 }, a: 1, b: 0,
     good: 'used bait when patience was low', bad: 'used bait while the specimen still had plenty of patience',
     tip: 'Save BAIT for when patience is nearly gone.' },
