@@ -14,7 +14,7 @@ import { openAssessment, ProfileScene } from './assessment.js';
 import { ChoiceScene } from './dialog.js';
 import { openMarket, openHospital, openShelter } from './market.js';
 import { openFunding } from './grants.js';
-import { openTrain } from './train.js';
+import { openTrain, openFerry } from './train.js';
 import { openCreator } from './creator.js';
 import { openMicroscope } from './microscope.js';
 import { talkGuild, examineClue, storyTalk } from './guild.js';
@@ -38,7 +38,7 @@ export class InteriorScene {
     this.time = 0;
     this.turnHold = 0;
     this.justMoved = false;
-    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.bio ? `${town.name} BIOTECH LAB` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} LIBRARY` : building.hospital ? `${town.name} HOSPITAL` : building.shelter ? `${town.name} ANIMAL SHELTER` : building.museum ? `${town.name} MUSEUM` : building.boat ? 'THE BOATHOUSE' : building.prof ? `${town.name} ${PROFS[building.prof].front}` : `A house in ${town.name}`, t: 2 };
+    this.banner = { text: building.tower ? `${town.name}: DARWIN TOWER PENTHOUSE` : building.shop ? `${town.name} MARKET` : building.train ? `${town.name} RAILWAY STATION` : building.bio ? `${town.name} BIOTECH LAB` : building.lab ? `${town.name} FIELD STATION` : building.test ? `${town.name} LIBRARY` : building.hospital ? `${town.name} HOSPITAL` : building.shelter ? `${town.name} ANIMAL SHELTER` : building.museum ? `${town.name} MUSEUM` : building.boat ? (building.prof ? 'THE BOATHOUSE' : `${town.name} HARBOUR`) : building.prof ? `${town.name} ${PROFS[building.prof].front}` : `A house in ${town.name}`, t: 2 };
   }
 
   blocked(x, y, self) {
@@ -135,6 +135,7 @@ export class InteriorScene {
       if (npc.role === 'vetnurse') { openShelter(this.game, this.town); return; }
       if (npc.role === 'engineer') { openBiotech(this.game); return; }
       if (npc.role === 'ticket') { openTrain(this.game, this); return; }
+      if (npc.role === 'ferry') { openFerry(this.game, this); return; }
       if (npc.role === 'resident') {
         const giftKey = `gift:${this.room.key}`;
         st.gifts = st.gifts || {};

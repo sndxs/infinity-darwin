@@ -84,7 +84,7 @@ export function buildInterior(seed, town, b) {
   if (b.hospital) return buildHospital(seed, town, b);
   if (b.shelter) return buildShelter(seed, town, b);
   if (b.museum) return buildMuseum(seed, town, b);
-  if (b.prof && !b.lab) return buildGuildShop(seed, town, b);
+  if (b.prof && !b.lab) { const room = buildGuildShop(seed, town, b); if (b.ferry) room.npcs.push({ x: 7, y: 2, pal: TICKET_PAL, role: 'ferry', fixed: true, dir: 'down' }); return room; }
   const r = new RNG(hash32(seed, b.door.x, b.door.y, 555));
   const W = ROOM_W, H = ROOM_H;
   const lab = b.lab || b.bio;
@@ -121,6 +121,16 @@ export function buildInterior(seed, town, b) {
     room.npcs.push({ x: 4, y: 2, pal: CLERK_PAL, role: 'clerk', fixed: true, dir: 'down' });
     const v = freeTile(room, r, [2, 7], [4, 6]);
     if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(SHOPPER_LINES) });
+  } else if (b.boat) {
+    // the HARBOUR: a ferry office with a sea chart on the wall
+    set(2, 0, T.RAILMAP); set(7, 0, T.IWINDOW); set(4, 0, T.IWINDOW);
+    for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
+    for (const x of [1, 2, 7, 8]) set(x, 5, T.BENCH);
+    set(0, 1, T.PLANT); set(9, 1, T.SHELF);
+    room.npcs.push({ x: 4, y: 2, pal: TICKET_PAL, role: 'ferry', fixed: true, dir: 'down' });
+    room.harbour = true;
+    const v = freeTile(room, r, [1, 8], [4, 6]);
+    if (v) room.npcs.push({ ...v, pal: randomPal(r), role: 'visitor', lines: r.pick(SAILOR_LINES) });
   } else if (b.train) {
     set(2, 0, T.RAILMAP); set(7, 0, T.RAILMAP); set(4, 0, T.IWINDOW);
     for (let x = 0; x < W; x++) set(x, 3, T.COUNTER);
@@ -169,7 +179,7 @@ export function buildInterior(seed, town, b) {
     if (tile === T.GOODS) return 'Shelves of jars, swab kits, bait tins and lenses. Prices are on little tags.';
     if (tile === T.BENCH) return 'A wooden bench, worn smooth by many travellers.';
     if (tile === T.WORKBENCH) return 'A workbench: pliers, a soldering iron, jars of feathers and crystal shards. A sketch reads "FINS v2".';
-    if (tile === T.RAILMAP) return 'A railway map. The lines run off the edges of the paper.';
+    if (tile === T.RAILMAP) return room.harbour ? 'A sea chart. Dotted lines cross the blue: the ferry routes to every harbour in reach, even across to other continents.' : 'A railway map. The lines run off the edges of the paper.';
     const table = lab ? LAB_THINGS : HOUSE_THINGS;
     if (tile === T.SHELF) return BOOKS[hash32(seed, b.door.x, x, y) % BOOKS.length];
     const opts = table[tile] || (lab ? null : null);
@@ -391,6 +401,11 @@ export const SHELF_TOPICS = {
 };
 export const LIBRARIAN_PAL = ASSESSOR_PAL;
 export const TEACHER_PAL = { hair: '#5a3a2a', skin: '#c88a5a', shirt: '#e8d8b0', pants: '#4a3a5a', coat: '#3a6a5a', outfit: 'field' };
+const SAILOR_LINES = [
+  ['"The ferry follows the deep channels. The captain knows every one."'],
+  ['"I get seasick on the ferry. Every time. I still go."', '"The creatures on the other side are worth it."'],
+  ['"Across the sea, every family of creatures is different. Different land, different history."'],
+];
 const READER_LINES = [
   ...RUMOURS,
   ['Shh... I am on the best chapter.', 'The one where the hypothesis survives!'],

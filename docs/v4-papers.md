@@ -55,6 +55,7 @@ solo del modelo ECD.
 | 36 | Observaciones del usuario sobre los edificios de los gremios | **Cada gremio en su lugar, y secretos en el suelo.** Medicina en un HOSPITAL grande de 5×4 (por dentro: camas, recepción con farmacia para personas, oficina del médico); al iniciarte eres ESTUDIANTE DE MEDICINA. Entomología y geología en las dos alas de un MUSEO. Biología marina en un cobertizo en la ORILLA del mar. Botánica en un JARDÍN que prepara 4 TÉS con las hojas de tus plantas. Microbiología en la estación de campo. Veterinaria en el REFUGIO DE ANIMALES: farmacia solo para animales, cura a tu amigo y a tus granjas (que ahora pueden enfermar), con un diagnóstico. Objetos ocultos y RESTOS HUMANOS ANTIGUOS bajo suelo aparentemente vacío (A); la visión de código los muestra. Los antropólogos reciben pistas al escuchar historias, piden permiso al pueblo y excavan | `tiles.js`, `towns.js`, `pipeline.js`, `world.js`, `overworld.js`, `professions.js`, `guild.js`, `interiors.js`, `interior.js`, `market.js`, `farming.js`, `pet.js`, `techdata.js`, `menu.js`, `encounter.js`, `secrets.js` (nuevo), `species.js`, `behaviours.js`, `disciplines/guilds.js`, `code.js`, `darwin.js`, `guilds.html` |
 | 37 | Observación del usuario: los humanos antiguos no deben verse como especie | **La antropología sin vista de especie.** Excavar (con permiso) da un HALLAZGO (aguja de hueso, hoja de piedra, collar de conchas…, que se queda con el pueblo), su profundidad y edad, y una muestra de ADN ANTIGUO. En la casa de té, ADN ANTIGUO compara la muestra con ADN que gente viva dio con consentimiento: ¿quiénes son sus descendientes? (más marcadores compartidos = familia más cercana) y ¿a quién se le cuenta primero? Se quitaron las especies humanas antiguas y su encuentro | `guild.js`, `secrets.js`, `community.js`, `species.js`, `behaviours.js`, `disciplines/guilds.js`, `encounter.js`, `farming.js`, `professions.js`, `guilds.html` |
 | 38 | Observación del usuario: ¿de dónde sale el ADN de personas vivas? Debe enseñar la ética correcta | **Estudio de ADN con consentimiento.** Leer la muestra antigua (edad, que es humana) no necesita ADN de nadie. Saber quiénes son sus descendientes exige un ESTUDIO DE ADN que el pueblo acuerda: solo si ya te conoce (historias escuchadas con permiso) y con 5 decisiones de ética de investigación (propósito único, decir no sin presión, muestras codificadas sin nombres, retirarse cuando quieras, el pueblo decide sobre sus datos). Luego la comparación usa a los voluntarios del pueblo y dos paneles de referencia que consintieron | `guild.js`, `guilds.html` |
+| 39 | Pedido del usuario: ver el tren y los barcos avanzar por el mapa | **Vías, puertos y viajes visibles.** Todos los caminos fuera de los pueblos llevan una vía de tren (dibujada encima, con rectas, curvas y cruces). El tren sale de la estación, recorre la calle principal y sigue las vías de nodo en nodo por la ruta más corta en tierra, con locomotora, dos carros y humo; la cámara lo sigue (B: más rápido). Cada pueblo a menos de 40 casillas de la costa tiene un PUERTO en la orilla con FERRY a los puertos cercanos de la costa y de otros continentes; el barco navega por una ruta de mar (búsqueda en el océano). El tren ya no dice que hay que cruzar el mar nadando | `render.js`, `scenes/train.js`, `scenes/overworld.js`, `gen/towns.js`, `gen/interiors.js`, `scenes/interior.js`, `gen/surprises.js`, `tools/autopilot.js` |
 
 ---
 
@@ -1464,4 +1465,46 @@ mostrar esa habilidad, siempre que el juego enseñe con claridad lo correcto.
 - 21 de 24 aceptaron. La comparación mostró a los voluntarios de Kestrelgate (69 %) y dos paneles
   (23 % y 30 %).
 - Contarle primero al pueblo dejó el registro marcado como compartido.
+
+## Ciclo 39: el tren y el ferry se ven avanzar por el mapa
+
+El usuario pidió que al tomar el tren o un barco uno se vea en un trencito o un barquito avanzando
+rápido por el mapa. Para eso hacían falta líneas de tren y rutas de barco reales.
+
+**Vías.**
+- Todos los caminos fuera de los pueblos llevan una vía. Se dibuja encima del camino (`drawRail` en
+  `render.js`) según los vecinos de cada casilla, así que las rectas, las curvas y los cruces se
+  unen solos.
+- Los caminos siguen siendo caminables; la vía es solo dibujo, así que no cambia nada del juego.
+- El sendero frente a los cobertizos ahora es de tierra, para que no aparezca una vía suelta.
+
+**Tren** (`railRoute` en `scenes/train.js`).
+- La ruta es la más corta sobre la grilla de caminos (búsqueda en anchura entre nodos). Usa solo los
+  tramos que quedan enteramente en tierra; el resultado se guarda en caché.
+- El viaje va de la puerta de la estación a la calle principal y de ahí de nodo en nodo, hasta la
+  estación de destino.
+- La escena del mapa (`startRide` en `overworld.js`) mueve una locomotora con dos carros y humo, y la
+  cámara la sigue. Acelera al salir, frena al llegar, y con B va 3 veces más rápido.
+- Ejemplo: de la semilla 286 a la capital son 318 casillas, y el viaje dura unos 9 segundos.
+
+**Puertos y ferry.**
+- Cada pueblo a menos de 40 casillas de la costa (`HARBOUR_REACH`) tiene un **puerto** en la orilla:
+  el mismo edificio y muelle que el cobertizo marino. En un pueblo marino, el cobertizo es el puerto.
+- Dentro hay una oficina con un mapa marítimo y un empleado del ferry (`openFerry`). Ofrece los 3
+  puertos más cercanos de la misma costa y los 3 más cercanos de otros continentes.
+- La ruta de mar (`seaRoute`) sale del muelle y busca un camino en una grilla gruesa del océano
+  (cada 3 casillas), luego se suaviza en líneas rectas que no tocan tierra.
+- El barco es un ferry pequeño con cabina y estela. Al llegar aparece el letrero "PUERTO de X".
+- En la semilla 286 hay 20 puertos entre 149 pueblos. Calcular las rutas de un puerto toma entre 80
+  y 160 ms.
+- Se quitaron las frases que decían que a otro continente se llega nadando: lo dice ahora el tren y
+  la carta de Darwin.
+
+**Pruebas en el navegador** (semilla 286):
+- Tren del pueblo inicial a Meridian (la capital): se vio en el mapa y llegó a su estación.
+- Las 5 rutas desde el pueblo inicial no tocan el agua.
+- Ferry de Ambercrest a Goldstead y a Mossfield, en otro continente: se vio el barco en el mar y
+  llegó a cada puerto.
+- No hubo errores nuevos en la consola.
+- El piloto automático (`tools/autopilot.js`) ahora espera a que termine el viaje.
 

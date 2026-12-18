@@ -15,6 +15,8 @@ export function randomPal(r) {
   return { hair: r.pick(HAIR), skin: r.pick(SKIN), shirt: r.pick(SHIRT), pants: r.pick(PANTS) };
 }
 
+export const HARBOUR_REACH = 40; // a town this close to the coast has a harbour
+
 export function buildTown(seed, node, r) {
   const { x, y } = node;
   const town = {
@@ -80,13 +82,20 @@ export function buildTown(seed, node, r) {
     else if (gid === 'vet') gb = town.buildings.find((bd) => bd.shelter);
     else if (gid === 'marine') {
       const s = shoreSpot(seed, node);
-      town.boathouse = { x: s.x, y: s.y, w: 4, h: 3, boat: true, prof: 'marine', jetty: s.jetty, door: { x: s.x + 1, y: s.y + 2 } };
+      town.boathouse = { x: s.x, y: s.y, w: 4, h: 3, boat: true, ferry: true, prof: 'marine', jetty: s.jetty, door: { x: s.x + 1, y: s.y + 2 } };
     } else {
       gb = pickHome(4243);
       if (gb && (gid === 'ento' || gid === 'geo')) gb.museum = true;
     }
     if (gb) gb.prof = gid;
     if (gb || town.boathouse) { town.guild = gid; town.tagline = PROFS[gid].tagline; }
+  }
+  // v4: a coastal town has a HARBOUR on the nearest shore, with a FERRY to
+  // other harbours (other continents too). In a marine-guild town the
+  // boathouse is the harbour.
+  if (!town.boathouse && coastDistance(seed, x, y) < HARBOUR_REACH) {
+    const s = shoreSpot(seed, node);
+    if (s) town.boathouse = { x: s.x, y: s.y, w: 4, h: 3, boat: true, ferry: true, jetty: s.jetty, door: { x: s.x + 1, y: s.y + 2 } };
   }
   const st = town.buildings[lab];
   town.stationFront = { x: st.door.x, y: st.door.y + 1 };
@@ -232,7 +241,7 @@ export function boathousePass(chunk, world) {
       const cur = chunk.tiles[ly * CHUNK + lx];
       // a path along the front; a boardwalk from the door down to the water
       // and two tiles out over it
-      chunk.tiles[ly * CHUNK + lx] = v ?? (y === b.y + 3 && x >= b.x - 1 && x <= b.x + 4 ? T.PATH : x === b.door.x && y >= b.y + 4 && y < b.y + 4 + (b.jetty || 0) ? T.DOCK : cur);
+      chunk.tiles[ly * CHUNK + lx] = v ?? (y === b.y + 3 && x >= b.x - 1 && x <= b.x + 4 ? T.DIRT : x === b.door.x && y >= b.y + 4 && y < b.y + 4 + (b.jetty || 0) ? T.DOCK : cur);
     }
   }
 }

@@ -40,7 +40,7 @@ export const HAB_TILE = { [T.TALL]: 'grass', [T.FERN]: 'forest', [T.SCRUB]: 'des
   [T.SNOWBUSH]: 'snow', [T.REEDS]: 'swamp', [T.JUNGLE]: 'jungle', [T.DRYGRASS]: 'grass', [T.KELP]: 'reef' };
 const COVER = new Set([T.TALL, T.FERN, T.SCRUB]);
 // a guild hides behind an ordinary shop: its sign shows only the shop (the town's sign says the same)
-const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : b.hospital ? 'HOSPITAL' : b.shelter ? 'ANIMAL SHELTER' : b.museum ? 'MUSEUM' : b.prof ? PROFS[b.prof].front : '');
+const LABELS = (b) => (b.lab ? 'FIELD STATION' : b.test ? 'LIBRARY' : b.shop ? 'MARKET' : b.train ? 'RAILWAY' : b.tower ? 'DARWIN TOWER' : b.bio ? 'BIOTECH LAB' : b.hospital ? 'HOSPITAL' : b.shelter ? 'ANIMAL SHELTER' : b.museum ? 'MUSEUM' : b.prof ? PROFS[b.prof].front : b.boat ? 'HARBOUR' : '');
 
 // An active scent lure for this habitat, if any.
 export function activeLure(st, habitat) {
@@ -111,6 +111,7 @@ export class OverworldScene {
 
   update(dt) {
     this.time += dt;
+    if (this.ride) { this.stepRide(dt); return; }
     this.npcs = this.npcsNear();
     darwinTick(this);
     surpriseTick(this);
@@ -445,6 +446,7 @@ export class OverworldScene {
 
     this.cam = { x: camX, y: camY };
     const ents = this.npcs.map((n) => ({ m: n, pal: n.pal }));
+    if (this.ride) { for (const e of ents) g.drawImage(characterSprite(e.pal, e.m.dir, 0), Math.round(e.m.px() - camX), Math.round(e.m.py() - camY) - 2); this.drawRide(g, camX, camY); return; }
     ents.push({ m: p, pal: playerPal(this.game.state) });
     const fr = this.game.state.pet;
     // a town spirit floats, over water too; a creature friend waits on land
@@ -510,6 +512,12 @@ export class OverworldScene {
         ui.text(label, x, y, { size: 4.5, align: 'center', color: '#f8f4e8' });
       }
     }
+    if (this.ride) {
+      const t = this.ride.kind === 'train' ? 'ON THE TRAIN - hold B: faster' : 'ON THE FERRY - hold B: faster', w = ui.measure(t, 5) + 6;
+      ui.rect(4, 132, w, 9, '#1d2b26');
+      ui.text(t, 7, 133, { size: 5, color: '#f8f4e8' });
+      return;
+    }
     // illnesses and radars
     const st = this.game.state;
     if (st.codeVision && isMember(st, 'cs')) { drawCodeVision(ui, this); return; }
@@ -535,6 +543,97 @@ export class OverworldScene {
     if (this.game.debug) {
       const p = this.player;
       ui.text(`${p.x},${p.y} ${this.world.biome(p.x, p.y)}`, 172, 134, { size: 6, align: 'right', color: '#ffffff' });
+    }
+  }
+
+  // ---------------------------------------------------------- rides
+  // A train or ferry trip, seen on the map: the vehicle runs along `path`
+  // (tile points) and the camera follows it. Hold B to go faster.
+  startRide(kind, path, done) {
+    const cum = [0];
+    for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y));
+    const total = cum[cum.length - 1];
+    const top = kind === 'train' ? Math.min(70, Math.max(18, total / 11)) : Math.min(45, Math.max(10, total / 13));
+    this.ride = { kind, path, cum, total, top, s: 0, done, smoke: [] };
+    this.banner = null;
+    this.player.swimming = false;
+    audio.sfx(kind === 'train' ? 'confirm' : 'item');
+    this.placeRide();
+  }
+  rideAt(s) {
+    const R = this.ride, P = R.path;
+    s = Math.max(0, Math.min(R.total, s));
+    let i = 1;
+    while (i < P.length - 1 && R.cum[i] < s) i++;
+    const a = P[i - 1], b = P[i], L = R.cum[i] - R.cum[i - 1] || 1, f = (s - R.cum[i - 1]) / L;
+    const dx = b.x - a.x, dy = b.y - a.y;
+    return { x: a.x + dx * f, y: a.y + dy * f, dir: Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'down' : 'up'), dx, dy };
+  }
+  placeRide() {
+    const q = this.rideAt(this.ride.s), p = this.player;
+    p.x = p.fromX = q.x; p.y = p.fromY = q.y; p.t = 1; p.moving = false; p.dir = q.dir;
+  }
+  stepRide(dt) {
+    const R = this.ride;
+    // speed up out of the station, slow down into the next one
+    const edge = Math.min(R.s, R.total - R.s);
+    const v = Math.max(3, Math.min(R.top, 3 + edge * 2.2)) * (this.game.input.down('b') ? 3 : 1);
+    R.s = Math.min(R.total, R.s + v * dt);
+    if (R.kind === 'train' && (R.puff = (R.puff || 0) - dt) <= 0) { R.puff = 0.12; const q = this.rideAt(R.s); R.smoke.push({ x: q.x, y: q.y, t: 0 }); }
+    for (const m of R.smoke) m.t += dt;
+    R.smoke = R.smoke.filter((m) => m.t < 1.2);
+    this.placeRide();
+    if (R.s >= R.total) { const done = R.done; this.ride = null; this.player.place(Math.round(this.player.x), Math.round(this.player.y)); done?.(); }
+  }
+  drawRide(g, camX, camY) {
+    const R = this.ride, TL = TILE;
+    const at = (s) => { const q = this.rideAt(s); return { ...q, sx: Math.round(q.x * TL - camX), sy: Math.round(q.y * TL - camY) }; };
+    if (R.kind === 'train') {
+      // two carriages behind the engine, then the engine, and its smoke
+      for (const k of [2, 1, 0]) {
+        const q = at(R.s - k * 1.05);
+        const hor = q.dir === 'left' || q.dir === 'right';
+        const w = hor ? 15 : 11, h = hor ? 11 : 15, x = q.sx + (16 - w) / 2, y = q.sy + (16 - h) / 2 + 1;
+        g.fillStyle = '#1d1d22'; g.fillRect(x, y + h - 2, w, 2); // wheels and shadow
+        g.fillStyle = k === 0 ? '#3a3a48' : '#2f7a5e'; g.fillRect(x, y, w, h - 2);
+        if (k === 0) {
+          g.fillStyle = '#c83a2a'; // the red front of the engine
+          if (q.dir === 'right') g.fillRect(x + w - 3, y, 3, h - 2); else if (q.dir === 'left') g.fillRect(x, y, 3, h - 2);
+          else if (q.dir === 'down') g.fillRect(x, y + h - 5, w, 3); else g.fillRect(x, y, w, 3);
+          g.fillStyle = '#20202a'; g.fillRect(x + w / 2 - 2, y + 2, 4, 4); // the chimney
+        } else {
+          g.fillStyle = '#f0e6b0'; // lit windows
+          if (hor) for (let i = 2; i < w - 2; i += 4) g.fillRect(x + i, y + 2, 2, 3);
+          else for (let i = 2; i < h - 4; i += 4) g.fillRect(x + 2, y + i, 3, 2);
+        }
+      }
+      for (const m of R.smoke) {
+        const sx = m.x * TL - camX + 8, sy = m.y * TL - camY + 2 - m.t * 10, r = 1.5 + m.t * 3;
+        g.fillStyle = `rgba(240,240,236,${(0.8 * (1 - m.t / 1.2)).toFixed(2)})`;
+        g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fill();
+      }
+    } else {
+      const q = at(R.s), hor = q.dir === 'left' || q.dir === 'right', bob = Math.round(Math.sin(this.time * 5));
+      // the wake
+      g.fillStyle = 'rgba(230,246,255,0.8)';
+      for (let k = 1; k <= 4; k++) { const w2 = at(R.s - 1 - k * 0.45); g.fillRect(w2.sx + 7 - k, w2.sy + 8, 2 + k * 2 - 2, 1); g.fillRect(w2.sx + 7 - k, w2.sy + 11, 2 + k * 2 - 2, 1); }
+      const x = q.sx, y = q.sy + bob;
+      // a little ferry, about two tiles long: hull, a red stripe, a white cabin
+      if (hor) {
+        const f = q.dir === 'right' ? 1 : -1, x0 = x - 8;
+        g.fillStyle = '#7a4a24'; g.fillRect(x0, y + 7, 32, 7);
+        g.fillRect(f > 0 ? x0 + 32 : x0 - 3, y + 8, 3, 5); // the bow
+        g.fillStyle = '#c83a2a'; g.fillRect(x0, y + 11, 32, 1);
+        g.fillStyle = '#f4f0e4'; g.fillRect(x0 + (f > 0 ? 6 : 14), y + 1, 12, 6);
+        g.fillStyle = '#2a4a8a'; for (let i = 0; i < 3; i++) g.fillRect(x0 + (f > 0 ? 8 : 16) + i * 3, y + 3, 2, 2);
+      } else {
+        const y0 = y - 8;
+        g.fillStyle = '#7a4a24'; g.fillRect(x + 2, y0, 12, 30);
+        g.fillStyle = '#c83a2a'; g.fillRect(x + 2, y0 + 15, 12, 1);
+        g.fillStyle = '#f4f0e4'; g.fillRect(x + 4, y0 + (q.dir === 'down' ? 4 : 14), 8, 9);
+      }
+      // you, on deck
+      g.drawImage(characterSprite(playerPal(this.game.state), q.dir, 0), 0, 0, 16, 9, x + (hor ? 4 : 0), y - 3, 16, 9);
     }
   }
 

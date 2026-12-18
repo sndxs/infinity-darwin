@@ -607,7 +607,9 @@ async function trainFar(reserve = 30) {
   if (!(await talk(room, 'ticket'))) { await leave(room); return false; }
   const m0 = money(st);
   await settle(o, (opts) => { const i = opts.indexOf(label); return i >= 0 ? i : exitIndex(opts); });
-  await sleep(1200); await settle(o);
+  await sleep(1200);
+  for (let k = 0; k < 300 && o.ride; k++) await sleep(200); // v4: the train rides along the map
+  await settle(o);
   const now = nearestTown(o.world, o.player.x, o.player.y).town;
   const ok = now.name === want.f.town.name;
   say(`TRAIN ${town.name} -> ${want.f.town.name} (gen ${want.gen}, ${m0 - money(st)} cr): ${ok ? 'arrived' : 'FAILED'}`);
