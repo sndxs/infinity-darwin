@@ -3,6 +3,7 @@
 // Each page includes it with <script type="module" src="src/site.js">.
 const PAGES = [
   ['./', '▶ PLAY'],
+  ['wiki.html', 'Wiki'],
   ['guide.html', 'Guide'],
   ['atlas.html', 'Species'],
   ['techs.html', 'Techs'],
@@ -12,6 +13,7 @@ const PAGES = [
   ['paths.html', 'Skills'],
   ['teachers.html', 'Teachers'],
   ['privacy.html', 'Privacy'],
+  ['versions.html', 'Versions'],
 ];
 
 const here = location.pathname.split('/').pop() || 'index.html';

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity Darwin · Versions</title>
+  <meta name="description" content="Every version of Infinity Darwin, where to play it, its source code and its design notes.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/pages.css">
+  <style>.wrap { max-width: 980px; } .play { display: inline-block; background: #e0a030; color: #10140f; font-weight: bold; padding: 4px 12px; border-radius: 4px; text-decoration: none; margin: 2px 6px 2px 0; font-size: 13px; }
+    .card { margin: 12px 0; } .card h3 { margin: 0 0 2px; } .now { background: #e4f1dc; border-color: #b9d6a5; }
+    .lock { font-size: 11px; color: var(--muted); } ul.tight li { margin: 3px 0; }</style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Versions</h1>
+    <p class="lead">Every version of the game, newest first: where to play it, its source code and the notes written while it was built.
+      Each version keeps its own saved games, and a new version copies your save from the one before (the old one is left untouched).
+      Back to the <a href="wiki.html">wiki</a>.</p>
+  </header>
+  <nav class="toc"><div class="wrap"><a href="#v4">v4 · Papers</a><a href="#v3">v3 · Oceana</a><a href="#v1">Original</a><a href="#extras">Other apps</a><a href="#local">Run any version yourself</a></div></nav>
+  <main class="wrap">
+
+  <div class="card now" id="v4">
+    <h3>v4 · Self-improvement via papers <span class="tag">current · official</span></h3>
+    <p class="meta">December 17–18, 2026 · branch <code>v4-papers</code> (in <code>main</code> since the public launch)</p>
+    <p>Each cycle reads a research paper on game-based learning or science teaching and turns what holds up into the game:
+      better feedback on your process, predicting before testing, spaced review, teaching your pet, research ethics,
+      nine hidden guilds, new puzzles in every science, the Darwin Tower, and the game in English, Español and 中文.</p>
+    <p><a class="play" href="./">▶ PLAY v4</a><a class="play" href="https://claude.ai/artifact/UWhN2g3qHYKFMHHeqcoGqZ">▶ PLAY v4 on Claude</a></p>
+    <ul class="tight">
+      <li>Source: <a href="https://github.com/sndxs/infinity-darwin/tree/v4-papers">branch v4-papers</a> (newest) · <a href="https://github.com/sndxs/infinity-darwin/tree/main">main</a> (what this site serves)</li>
+      <li>Build journal, one row per cycle and paper: <a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/v4-papers.md">docs/v4-papers.md</a> (in Spanish)</li>
+      <li>Work-in-progress preview, ahead of the public build: <a href="https://claude.ai/artifact/5xeg26KmFnPK4PjtgZZWdj">v4 preview on Claude</a> <span class="lock">(private: opens only for the author)</span></li>
+    </ul>
+  </div>
+
+  <div class="card" id="v3">
+    <h3>v3 · Oceana</h3>
+    <p class="meta">December 17, 2026 · branch <code>v3-oceana</code></p>
+    <p>The world splits into continents with open seas between them. Each continent has a name, a climate and its own fauna;
+      there are no trains across the sea, so you swim, snorkel and dive. Underwater life, coastlines and "LAND HO!".</p>
+    <ul class="tight">
+      <li>Source: <a href="https://github.com/sndxs/infinity-darwin/tree/v3-oceana">branch v3-oceana</a></li>
+      <li>Design notes: <a href="https://github.com/sndxs/infinity-darwin/blob/v3-oceana/docs/v3-oceana.md">docs/v3-oceana.md</a> (in Spanish)</li>
+      <li>Preview: <a href="https://claude.ai/artifact/1mpoGGxjgvwPbHrR31czRi">v3 Oceana on Claude</a> <span class="lock">(private: opens only for the author)</span></li>
+    </ul>
+  </div>
+
+  <div class="card" id="v1">
+    <h3>The original game</h3>
+    <p class="meta">December 13–16, 2026 · the first commits of <code>main</code></p>
+    <p>The heart of the game, built in its first days: the endless world, species with hidden rules, hypotheses and tests,
+      DNA and peer review, papers and degrees, the biotech lab and tech lines, markets and farms, Charles Darwin in the field,
+      Darwin's challenges, the learning paths and the embedded assessment (Evidence-Centered Design).</p>
+    <ul class="tight">
+      <li>Source: <a href="https://github.com/sndxs/infinity-darwin/tree/079f873">the first commit</a> · <a href="https://github.com/sndxs/infinity-darwin/commits/main">full history</a></li>
+      <li>Design notes: <a href="https://github.com/sndxs/infinity-darwin/blob/main/docs/ECD.md">ECD</a>, <a href="https://github.com/sndxs/infinity-darwin/blob/main/docs/desafios-darwin.md">Darwin's challenges</a>, <a href="https://github.com/sndxs/infinity-darwin/blob/main/docs/techo-doctorado.md">beyond Expert</a> (Spanish)</li>
+      <li>Preview: <a href="https://claude.ai/artifact/EjWphyDuT9XkHjVsCNEGAJ">Infinity Darwin (dev) on Claude</a> <span class="lock">(private: opens only for the author)</span></li>
+    </ul>
+  </div>
+
+  <h2 id="extras">Other apps</h2>
+  <table>
+    <tr><th>App</th><th>What it is</th><th>Where</th></tr>
+    <tr><td>Species Atlas</td><td>A god's-eye view of every species in a world: lineages, habitats, puzzles, DNA, technology.</td><td><a href="atlas.html">atlas.html</a> · early version: <a href="https://claude.ai/artifact/WB5FdqvDaSmc57kcMr2kQW">on Claude</a> <span class="lock">(private)</span></td></tr>
+    <tr><td>Tech Catalogue</td><td>Every tech line, essence mixture, medicine and disease.</td><td><a href="techs.html">techs.html</a></td></tr>
+    <tr><td>Learning Paths</td><td>The eight skills, their levels, and your place on each path if you have a save.</td><td><a href="paths.html">paths.html</a></td></tr>
+  </table>
+  <p class="note">Links marked <i>private</i> are working previews on Claude that only the author can open. Everyone can play v4 here,
+    and every version can be run from its source code.</p>
+
+  <h2 id="local">Run any version yourself</h2>
+  <ol>
+    <li>Download the code of a version: open its branch or commit on GitHub, then <b>Code › Download ZIP</b>.</li>
+    <li>In the unzipped folder, run <kbd>node server.js</kbd> (or any static file server).</li>
+    <li>Open <code>http://localhost:8080</code>. No build step, no account.</li>
+  </ol>
+  </main>
+  <footer class="wrap">Infinity Darwin · <a href="wiki.html">Wiki</a> · <a href="privacy.html">Privacy</a> · <a href="teachers.html">For teachers</a></footer>
+  <script type="module" src="src/site.js"></script>
+</body>
+</html>

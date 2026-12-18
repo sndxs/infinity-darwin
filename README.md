@@ -2,7 +2,7 @@
 
 **Play it in your browser: https://sndxs.github.io/infinity-darwin/** (installable as an app, works offline)
 
-In **English, Español and 中文**. Free, no account, no ads. New here? Read the **[Guide](https://sndxs.github.io/infinity-darwin/guide.html)**, or the page **[for teachers](https://sndxs.github.io/infinity-darwin/teachers.html)**. What the game keeps and sends: **[Privacy and research](https://sndxs.github.io/infinity-darwin/privacy.html)**.
+In **English, Español and 中文**. Free, no account, no ads. **Start at the [wiki](https://sndxs.github.io/infinity-darwin/wiki.html)**: every page about the game in one place, and [all versions](https://sndxs.github.io/infinity-darwin/versions.html). New here? Read the **[Guide](https://sndxs.github.io/infinity-darwin/guide.html)**, or the page **[for teachers](https://sndxs.github.io/infinity-darwin/teachers.html)**. What the game keeps and sends: **[Privacy and research](https://sndxs.github.io/infinity-darwin/privacy.html)**.
 
 **Species Atlas: https://sndxs.github.io/infinity-darwin/atlas.html**: a god's-eye view of every species in a world
 (lineages, habitats, behaviour puzzles with blurred answers, remnants, DNA and the technology each species inspires).

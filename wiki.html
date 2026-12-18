@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity Darwin · Wiki</title>
+  <meta name="description" content="Start here: what Infinity Darwin is, and every page about the game: guide, catalogues, skills, teachers, research, design notes and versions.">
+  <meta property="og:title" content="Infinity Darwin wiki">
+  <meta property="og:description" content="Everything about Infinity Darwin, a free Game Boy-style science RPG, in one place.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/pages.css">
+  <style>.wrap { max-width: 980px; } .big { font-size: 17px; }
+    .play { display: inline-block; background: #e0a030; color: #10140f; font-weight: bold; padding: 8px 18px; border-radius: 4px; text-decoration: none; margin: 8px 0; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+    a.card { display: block; text-decoration: none; color: inherit; } a.card:hover { border-color: var(--accent); }
+    a.card h4 { color: var(--accent); } .es { font-size: 11px; color: var(--muted); }</style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Infinity Darwin wiki</h1>
+    <p class="big">Infinity Darwin is a free, Game Boy-style adventure about <b>how science works</b>. You are a field researcher in a world
+      that never ends, full of species nobody has described. You watch them, guess the hidden rules they live by, test your
+      ideas where they could fail, collect DNA and publish what holds up. No battles: the challenge is thinking like a scientist.</p>
+    <a class="play" href="./">▶ PLAY NOW, free in your browser</a>
+    <p>Ages 12 and up · English, Español, 中文 · keyboard, gamepad or one hand · installable, works offline · no account, no ads.
+      Made by Sergio Araneda.</p>
+  </header>
+  <nav class="toc"><div class="wrap"><a href="#new">New here</a><a href="#world">The world</a><a href="#learn">Learning</a><a href="#teach">Classrooms &amp; research</a><a href="#design">Design notes</a><a href="#versions">Versions</a><a href="#help">Help</a></div></nav>
+  <main class="wrap">
+
+  <h2 id="new">New here</h2>
+  <div class="grid">
+    <a class="card" href="guide.html"><h4>Guide</h4><p>How to start, the controls, the research loop, the places in each town, languages and accessibility, and the FAQ.</p></a>
+    <a class="card" href="./"><h4>▶ Play</h4><p>Choose your language on the title screen, then NEW WORLD. The game saves on its own.</p></a>
+  </div>
+
+  <h2 id="world">The world</h2>
+  <p class="lead">Catalogues of what you can find. They contain spoilers, some hidden until you click.</p>
+  <div class="grid">
+    <a class="card" href="atlas.html"><h4>Species Atlas</h4><p>Every species in a world: lineages, habitats, behaviour puzzles, remnants, DNA and the technology each one inspires.</p></a>
+    <a class="card" href="techs.html"><h4>Tech Catalogue</h4><p>Every tech line and its items, essence mixtures, medicines, diseases and the medical career.</p></a>
+    <a class="card" href="items.html"><h4>Items</h4><p>The field kit and its prices, every medicine, tea and special item, and the materials.</p></a>
+    <a class="card" href="library.html"><h4>Library</h4><p>Every book, the science journals, Darwin's challenges and experiments to try at home.</p></a>
+    <a class="card" href="guilds.html"><h4>Hidden guilds</h4><p>The nine secret professions, as riddles, with optional spoilers.</p></a>
+  </div>
+
+  <h2 id="learn">Learning</h2>
+  <div class="grid">
+    <a class="card" href="paths.html"><h4>Learning Paths</h4><p>The eight skills the game assesses, their levels from Novice to an open Frontier, and where you are on each one.</p></a>
+    <a class="card" href="guide.html#loop"><h4>The research loop</h4><p>Observe, hypothesise, test where it could fail, replicate, publish, grow.</p></a>
+  </div>
+
+  <h2 id="teach">Classrooms and research</h2>
+  <div class="grid">
+    <a class="card" href="teachers.html"><h4>For teachers</h4><p>Classroom codes (the whole class in the same world), short resumable sessions, and how the assessment works.</p></a>
+    <a class="card" href="privacy.html"><h4>Privacy and research</h4><p>What the game keeps, what it sends, and how research logs are shared only with consent.</p></a>
+    <a class="card" href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/whitepaper-assessment.md"><h4>White paper: the assessment</h4><p>The embedded assessment and its validity argument.</p></a>
+    <a class="card" href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/whitepaper-system.md"><h4>White paper: the system</h4><p>The game as a socio-technical artifact for gameful science learning.</p></a>
+  </div>
+
+  <h2 id="design">Design notes</h2>
+  <p class="lead">Working documents written while the game was built, on GitHub. Most are in Spanish <span class="es">(ES)</span>.</p>
+  <table>
+    <tr><th>Document</th><th>About</th></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/ECD.md">ECD</a></td><td>Technical design of the assessment (Evidence-Centered Design).</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/mapa-constructos.md">Construct map</a> <span class="es">ES</span></td><td>The learning progressions behind the eight skills, with standards.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/flujo.md">Titles and flow</a> <span class="es">ES</span></td><td>Why titles come only from the evidence model, and how the game keeps you in flow.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/desafios-darwin.md">Darwin's challenges</a> <span class="es">ES</span></td><td>Adaptive challenges that close gaps after free play.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/techo-doctorado.md">Beyond Expert</a> <span class="es">ES</span></td><td>Progression to PhD level and an open-ended ceiling.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/puzles-por-disciplina.md">Puzzles by discipline</a> <span class="es">ES</span></td><td>A puzzle type for each science.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/biblioteca.md">The library</a> <span class="es">ES</span></td><td>Books, journals and the skills terminal in every town.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/sorpresas.md">Surprises</a> <span class="es">ES</span></td><td>Something unexpected every ten minutes.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/revision-logica.md">Logic review</a> <span class="es">ES</span></td><td>Four independent reviews of the game's logic, and what was fixed.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/registro-inconsistencias.md">Decision log</a> <span class="es">ES</span></td><td>How each reported inconsistency was resolved.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/playtest-autopilot-2026-12-16.md">Autopilot playtest</a> <span class="es">ES</span></td><td>A full game played by a test autopilot, and what it found.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/v3-oceana.md">v3 Oceana</a> <span class="es">ES</span></td><td>Seas, continents and underwater life.</td></tr>
+    <tr><td><a href="https://github.com/sndxs/infinity-darwin/blob/v4-papers/docs/v4-papers.md">v4 journal</a> <span class="es">ES</span></td><td>Each improvement cycle and the paper behind it.</td></tr>
+  </table>
+
+  <h2 id="versions">Versions</h2>
+  <div class="grid">
+    <a class="card" href="versions.html"><h4>All versions</h4><p>v4 (current), v3 Oceana and the original game: where to play each one, its source code and its notes.</p></a>
+    <a class="card" href="https://github.com/sndxs/infinity-darwin"><h4>Source code</h4><p>The whole game on GitHub: plain JavaScript, no build step.</p></a>
+  </div>
+
+  <h2 id="help">Help and feedback</h2>
+  <ul>
+    <li>Questions about playing: the <a href="guide.html#faq">FAQ</a>.</li>
+    <li>Ideas, bugs, classroom stories or science corrections: <b>FEEDBACK</b> on the title screen, or
+      <a href="https://github.com/sndxs/infinity-darwin/issues/new?labels=feedback">open an issue</a>. English, Español or 中文.</li>
+  </ul>
+  </main>
+  <footer class="wrap">Infinity Darwin · <a href="versions.html">Versions</a> · <a href="privacy.html">Privacy</a> · <a href="teachers.html">For teachers</a></footer>
+  <script type="module" src="src/site.js"></script>
+</body>
+</html>
