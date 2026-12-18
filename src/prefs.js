@@ -6,7 +6,13 @@
 // survey"; Porter & Kientz 2013, ASSETS). So: text speed, weather effects on
 // or off, and RUN as a toggle instead of a held button.
 const KEY = 'infinity-darwin-prefs';
-const DEFAULTS = { text: 'normal', weather: true, run: 'hold', breaks: true };
+// CALM VISUALS (cycle 60): no lightning flashes and no blinking highlights.
+// WCAG 2.3.1 limits flashes to three a second and 2.3.3 asks that motion can
+// be turned off; the Game Accessibility Guidelines (Ellis et al.) list
+// "avoid flickering images" and "allow motion to be reduced". A player whose
+// system already asks for less motion (prefers-reduced-motion) starts calm.
+const reducedMotion = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
+const DEFAULTS = { text: 'normal', weather: true, run: 'hold', breaks: true, calm: reducedMotion() };
 let prefs = null;
 
 export function getPrefs() {

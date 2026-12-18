@@ -10,6 +10,7 @@
 // it, at a difficulty chosen for you, ecd/flow.js); the code is the shape of
 // every possible rule. Someone could re-run the code with the seed and work a
 // rule out: that is reverse-engineering, not science, and the game says so.
+import { getPrefs } from '../prefs.js';
 import { INK, MUTED } from '../ui.js';
 import { hiddenAt } from '../gen/secrets.js';
 import { T, isSolid } from '../tiles.js';
@@ -106,7 +107,7 @@ export function drawCodeVision(ui, scene) {
         if (scene.world.picked[`h:${h.x},${h.y}`]) continue;
         const sx = h.x * 16 - cam.x, sy = h.y * 16 - cam.y;
         if (sx < -16 || sx > 176 || sy < -16 || sy > 144) continue;
-        const blink = Math.floor(t * 3) % 2;
+        const blink = getPrefs().calm ? 1 : Math.floor(t * 3) % 2;
         ui.rect(sx + 1, sy + 1, 14, 14, blink ? 'rgba(255,255,255,0.35)' : 'rgba(200,255,216,0.2)');
         ui.text(h.kind === 'dig' ? 'bones' : 'hidden', sx + 8, sy + 9, { size: 4, align: 'center', color: '#ffffff' });
       }

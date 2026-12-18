@@ -8,6 +8,7 @@
 //   cast:   [{ id, kind: 'person'|'species'|'crowd', pal, spId, name }]
 //   script: steps { who, text, emote?, act?: 'enter'|'storm'|'fog'|'night'|'exit', effect?() }
 //           or { choice: { q, options: [{ text, good?, obs?, then: steps, reward?(st) }] } }
+import { getPrefs } from '../prefs.js';
 import { characterSprite, specimenSprite } from '../sprites.js';
 import { speciesById } from '../species.js';
 import { randomPal } from '../gen/towns.js';
@@ -125,7 +126,8 @@ export class StageScene {
     if (this.weather === 'night') ui.rect(0, 0, 176, 144, 'rgba(10,20,60,0.35)');
     if (this.weather === 'fog') for (let k = 0; k < 5; k++) { c.fillStyle = 'rgba(235,240,240,0.22)'; c.beginPath(); c.ellipse(((k * 47 + this.t * 8) % 230 - 30) * s, (30 + k * 22) * s, 60 * s, 14 * s, 0, 0, Math.PI * 2); c.fill(); }
     if (this.weather === 'storm') { ui.rect(0, 0, 176, 144, 'rgba(20,30,50,0.25)'); c.fillStyle = 'rgba(200,220,255,0.6)'; for (const d of this.drops) c.fillRect(d.x * s, d.y * s, 1 * s, 4 * s); }
-    if (this.flash > 0) ui.rect(0, 0, 176, 144, `rgba(255,255,255,${this.flash * 0.6})`);
+    // calm visuals: the lightning only darkens the sky a little, no white flash
+    if (this.flash > 0) ui.rect(0, 0, 176, 144, getPrefs().calm ? `rgba(20,30,50,${this.flash * 0.15})` : `rgba(255,255,255,${this.flash * 0.6})`);
     // actors
     const speaker = this.step?.who;
     const talking = (id) => speaker === id && !this.choice && this.chars < (this.step?.text?.length || 0);
