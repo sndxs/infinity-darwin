@@ -39,6 +39,7 @@ export function trustOf(st, town) {
     if (rec.folkCredit === 1) t += 2;
     if (rec.folkCredit === 0) t -= 3;
   }
+  for (const b of st.guild?.anth?.bones || []) if (b.town === town && b.done) t += b.shared ? 2 : -1; // told them first, or not
   return t;
 }
 

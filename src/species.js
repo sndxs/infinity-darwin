@@ -298,15 +298,7 @@ function commonName(seed, family, tier) {
 }
 
 // ---------------------------------------------------------------- species
-// The human branch: family 0 is us (Homo sapiens); the others are ANCIENT
-// relatives, known only from remains an anthropologist excavates (secrets.js).
-export const isAncientFamily = (family) => BRANCHES[branchIndex(family)]?.id === 'human' && (family - BRANCH_BASE) % BRANCH_STRIDE !== 0;
 function branchName(seed, family, tier) {
-  if (isAncientFamily(family)) {
-    let root = familyRoot(seed, family);
-    if (VOWELS.includes(root[root.length - 1])) root = root.slice(0, -1);
-    return cap(root + ['anthrop', 'anth', 'hom'][(hash32(seed, family, 0, 307) + tier) % 3] + 'us');
-  }
   if (BRANCHES[branchIndex(family)].fixed) return BRANCHES[branchIndex(family)].fixed;
   const ends = BRANCHES[branchIndex(family)].ends;
   let root = familyRoot(seed, family);
@@ -353,14 +345,6 @@ export function branchSpecies(seed, bid, x, y, origin, r) {
   const di = r.int(0, DISCIPLINES.length - 1);
   const k = hash32(seed, Math.floor(x / 64), Math.floor(y / 64), di, b, 81) % BRANCH_FAMILIES;
   return getSpecies(seed, BRANCH_BASE + b * BRANCH_STRIDE + di + DISCIPLINES.length * k, tier);
-}
-// The ancient human relative whose remains lie at (x, y): one of seven
-// families of the human branch, older lineages farther from home.
-export function ancientSpecies(seed, x, y, origin) {
-  const b = BRANCHES.findIndex((B) => B.id === 'human');
-  const tier = Math.floor(Math.hypot(x - origin.x, y - origin.y) / TIER_DISTANCE);
-  const k = 1 + (hash32(seed, Math.floor(x / 64), Math.floor(y / 64), 83) % (BRANCH_STRIDE - 1 > 7 ? 7 : BRANCH_STRIDE - 1));
-  return getSpecies(seed, BRANCH_BASE + b * BRANCH_STRIDE + k, tier);
 }
 // How each branch looks: the usual body plan, bent toward its kind.
 const BRANCH_LOOK = [
@@ -443,10 +427,10 @@ export function getSpecies(seed, family, tier) {
     seed, family, tier, disc,
     kind: plant ? 'plant' : 'animal',
     habitat: familyHabitat(seed, family),
-    ...(isAncientFamily(family) ? { ancient: true } : BRANCHES[branchIndex(family)]?.fixed ? { human: true } : {}),
+    ...(BRANCHES[branchIndex(family)]?.fixed ? { human: true } : {}),
     ...(BRANCHES[branchIndex(family)]?.automaton ? { automaton: true } : {}),
     name: family >= BRANCH_BASE ? branchName(seed, family, tier) : plant ? plantName(seed, family, tier) : commonName(seed, family, tier),
-    sci: isAncientFamily(family) ? `Homo ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}` : BRANCHES[branchIndex(family)]?.sci || `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
+    sci: BRANCHES[branchIndex(family)]?.sci || `${cap(familyRoot(seed, family).replace(/[aeiouy]$/, ''))}ia ${EPITHETS[hash32(seed, family, tier, 305) % EPITHETS.length]}`,
     genome: g,
     rule: makeRule(new RNG(hash32(seed, family, tier, 404)), disc, tier),
     color: `hsl(${g.hue},${g.sat}%,${g.lit}%)`,

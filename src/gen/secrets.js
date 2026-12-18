@@ -59,3 +59,20 @@ export function leadText(town, h) {
   const part = (n, a, b) => (n ? `${Math.abs(n)} step${Math.abs(n) === 1 ? '' : 's'} ${n > 0 ? a : b}` : '');
   return [part(dx, 'east', 'west'), part(dy, 'south', 'north')].filter(Boolean).join(' and ') + ` of the centre of ${town.name}`;
 }
+
+// What an excavation turns up: one object people made, how deep it lay and
+// how old that layer is (deeper is older). The same site always gives the same.
+const FINDS = ['a stone blade', 'a bone needle', 'a necklace of shell beads', 'a pot shard with finger marks', 'a carved antler', 'a grinding stone'];
+export function ancientFind(seed, h) {
+  const r = new RNG(hash32(seed, h.x, h.y, 919));
+  const depth = r.int(1, 4);
+  return { find: r.pick(FINDS), depth, age: depth * 3 + r.int(0, 2) }; // thousand years
+}
+
+// The towns around (x, y), nearest first: the first is where the descendants
+// of the people buried here most likely live.
+export function townsNear(world, x, y, n = 3) {
+  const rx = Math.floor(x / REGION), ry = Math.floor(y / REGION), out = [];
+  for (let j = -3; j <= 3; j++) for (let i = -3; i <= 3; i++) { const t = world.node(rx + i, ry + j)?.town; if (t) out.push(t); }
+  return out.sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y)).slice(0, n);
+}

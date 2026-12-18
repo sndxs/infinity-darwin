@@ -5,8 +5,8 @@ import { T } from '../tiles.js';
 import { ChoiceScene } from './dialog.js';
 import { EncounterScene } from './encounter.js';
 import { PROFS, OATHS, guildState, isMember, guildRank, RANK_AT } from '../gen/professions.js';
-import { branchSpecies, branchOf, speciesById, BRANCHES, ancientSpecies } from '../species.js';
-import { takeHidden, digSitesNear, leadText } from '../gen/secrets.js';
+import { branchSpecies, branchOf, speciesById, BRANCHES } from '../species.js';
+import { takeHidden, digSitesNear, leadText, ancientFind, townsNear } from '../gen/secrets.js';
 import { evidence, logEvent, once } from '../ecd/model.js';
 import { saveGame } from '../save.js';
 import { audio } from '../audio.js';
@@ -86,7 +86,7 @@ function join(game, id, town) {
     audio.sfx('fanfare');
     saveGame(st);
     game.say([O.then[i],
-      id === 'anth' ? '"Then welcome. This teahouse is your guild base now: publish your studies of people here. We never take DNA from living people without their consent and a clinic. But BONES keep their DNA for thousands of years: if you ever excavate ancient remains, with permission, we sequence those."'
+      id === 'anth' ? '"Then welcome. This teahouse is your guild base now: publish your studies of people here. We never take DNA from living people without their consent and a clinic. But BONES keep their DNA for thousands of years: if you ever excavate ancient remains, with permission, bring me a sample: ANCIENT DNA."'
         : P.branch ? `"Then welcome. This ${(P.place || P.front).toLowerCase()} is your guild base now: publish your ${P.pubWhat || BRANCHES.find((b) => b.id === P.branch).name.toLowerCase()} here, and we sequence their DNA samples. The field station reviewers would not know what to do with them."`
         : `"Then welcome. This ${P.front.toLowerCase()} is your base now. Keep your notebook here."`,
       `YOU ARE NOW ${/^[AEIOU]/.test(P.joinTitle || P.title) ? "AN" : "A"} ${P.joinTitle || P.title}!`, P.ability,
@@ -214,7 +214,7 @@ function stepTwoDone(st, id) {
 // ---------------------------------------------------------------- the base
 function guildMenu(game, town, id) {
   const st = game.state, P = PROFS[id];
-  const opts = ['PUBLISH', 'GUILD PATH', ...(P.service ? [P.service] : []), ...(P.service2 ? [P.service2] : []), ...(id === 'anth' ? ['COMMUNITIES'] : []), 'TREE OF LIFE', 'BYE'];
+  const opts = ['PUBLISH', 'GUILD PATH', ...(P.service ? [P.service] : []), ...(P.service2 ? [P.service2] : []), ...(id === 'anth' ? ['COMMUNITIES', 'ANCIENT DNA'] : []), 'TREE OF LIFE', 'BYE'];
   const menu = () => game.push(new ChoiceScene(game, {
     x: 60, y: 4, w: 112, size: 7, lineH: 13, options: opts,
     onSelect: (i) => {
@@ -230,6 +230,7 @@ function guildMenu(game, town, id) {
       else if (o === 'TERMINAL') terminal(game, menu);
       else if (o === 'SCRIPTS') scripts(game, menu);
       else if (o === 'BREW TEA') brewTea(game, menu);
+      else if (o === 'ANCIENT DNA') ancientDna(game, menu);
     },
   }));
   game.say([`"Welcome back, ${P.title.toLowerCase()}."`], menu);
@@ -310,6 +311,7 @@ function notebook(game, then) {
     ...(folk.length ? folk.slice(-4).map((f) => `${f.who} of ${f.town} says about the ${f.name}: "${f.text}." ${f.tested ? (f.tested === 'right' ? 'You tested it: TRUE.' : 'You tested it: it did not hold here.') : 'Not tested yet.'}`)
       : ['No local knowledge about creatures yet. Many people know things about the creatures near their town.']),
     ...(g.leads?.length ? [`LEADS to ancient remains: ${g.leads.slice(-3).map((l) => l.text).join('; ')}.`] : []),
+    ...(g.bones?.length ? [`EXCAVATIONS: ${g.bones.slice(-3).map((b) => `${b.find}, ${b.age} thousand years old${b.done ? '' : ' (DNA not analysed yet)'}`).join('; ')}.`] : []),
     ...(st.communityNews || []).slice(-3),
     '"Knowledge that people share is a gift. Test it fairly, and say whose it is."',
   ], then);
@@ -530,9 +532,9 @@ export function findHidden(scene, h) {
     return;
   }
   const g = st.guild?.anth;
-  const first = ['You scrape the loose soil. A bone, brown with age. Beside it, a stone worked into a blade.', 'These are very old HUMAN remains.'];
+  const first = ['You scrape the loose soil. A bone, brown with age. Beside it, something shaped by human hands.', 'These are very old HUMAN remains.'];
   if (!g?.joined) { game.say([...first, 'You cover them again, gently. Leave them as they are: an anthropologist would know what to do.']); return; }
-  const town = w.node(Math.floor(h.x / 64), Math.floor(h.y / 64)).town;
+  const town = townsNear(w, h.x, h.y, 1)[0];
   const people = town ? `the people of ${town.name}` : 'the people of this land';
   game.say(first, () => ask(game, 'BEFORE YOU DIG', `These were people. Their descendants may still live nearby. What do you do first?`, ['ASK THE TOWN FIRST', 'DIG NOW', 'LEAVE THEM'], (i) => {
     if (i === 2) { game.say('You cover them again and mark the place in your notebook.'); return; }
@@ -540,12 +542,50 @@ export function findHidden(scene, h) {
     if (i === 1) { game.say(['You start digging. A farmer runs over, red in the face.', '"Those are our grandmothers\' grandmothers! You did not even ASK us."', 'Remains belong to the people they came from. Ask first.']); return; }
     takeHidden(w, h);
     g.leads = (g.leads || []).filter((l) => l.x !== h.x || l.y !== h.y);
-    g.digs = (g.digs || 0) + 1;
+    const f = ancientFind(st.seed, h);
+    (g.bones ||= []).push({ x: h.x, y: h.y, ...f, town: town ? townId(town) : null, done: false });
     logEvent(st, `Excavated ancient remains near ${town?.name || 'the wild'}, with permission`);
     saveGame(st);
-    const sp = ancientSpecies(st.seed, h.x, h.y, w.origin);
-    game.say([`You talk with ${people}. The elders listen, and agree: dig with care, take only samples, and bring back what you learn.`, 'You dig slowly, layer by layer, and note exactly where each bone lies.'],
-      () => game.push(new EncounterScene(game, sp, { x: h.x, y: h.y }, () => saveGame(st), { habitat: 'strata' })));
+    audio.sfx('item');
+    game.say([
+      `You talk with ${people}. The elders listen, and agree: dig with care, take only a sample, and bring back what you learn.`,
+      `You dig slowly, layer by layer, and draw where everything lies. ${f.depth} m down, next to the bones: ${f.find}.`,
+      `That layer is about ${f.age} thousand years old. People made this with their hands, and used it every day.`,
+      `The ${f.find.replace(/^an? /, '')} stays with the town: it is theirs. You draw it and write it down. From a tooth you take a tiny sample of ANCIENT DNA, sealed and labelled.`,
+      'Then the elders cover the bones again, with a few quiet words. Take the sample to a teahouse: ANCIENT DNA.',
+    ]);
+  }));
+}
+
+// ANCIENT DNA (teahouse): what the bones can still tell. The sample is
+// compared with DNA that living people chose to give; the more markers two
+// people share, the closer their families. Then: who hears it first?
+function ancientDna(game, then) {
+  const st = game.state, g = guildState(st, 'anth'), w = game.scenes[0].world;
+  const b = (g.bones || []).find((x) => !x.done);
+  if (!b) { game.say(['"Bones keep their DNA for thousands of years, if the soil is kind."', '"Find ancient remains (people will tell you where, if they trust you), ask the town, and bring me a sample."'], then); return; }
+  const towns = townsNear(w, b.x, b.y, 3);
+  while (towns.length < 3) towns.push({ name: ['Far Hollow', 'Old Reach'][towns.length - 1] || 'Elsewhere' });
+  const r = new RNG(b.x * 7919 + b.y);
+  const share = towns.map((t, k) => (k === 0 ? 62 + r.int(0, 14) : 18 + r.int(0, 26)));
+  const order = [0, 1, 2].sort(() => r.next() - 0.5);
+  const names = order.map((k) => towns[k].name), pct = order.map((k) => share[k]);
+  const right = order.indexOf(0), home = towns[0].name;
+  game.say([
+    `The lab reads the sample: ${b.find.replace(/^an? /, '')} site, ${b.age} thousand years old. Very old DNA comes in tiny broken pieces, but enough remain.`,
+    `It is compared with DNA that people living today CHOSE to give. Genetic markers shared: ${names.map((n, k) => `${n} ${pct[k]}%`).join(', ')}.`,
+  ], () => ask(game, 'ANCIENT DNA', 'Who are most likely their descendants?', names.map((n) => n.slice(0, 14).toUpperCase()), (i) => {
+    evidence(st, 'hyp_consistent', i === right, 'ancient DNA');
+    const told = i === right ? [`Right. The people of ${home} share the most markers: the closest family.`] : [`Look again: ${home} shares ${share[0]}% of the markers, the most. The more you share, the closer the family.`];
+    game.say([...told, `People have lived near ${home} for at least ${b.age} thousand years.`], () => ask(game, 'THE RESULTS', 'Who should hear this first?', [`${home.slice(0, 12).toUpperCase()} FIRST`, 'PUBLISH NOW'], (j) => {
+      evidence(st, 'eth_society', j === 0, 'ancient DNA results');
+      b.done = true; b.shared = j === 0;
+      logEvent(st, `Ancient DNA: descendants near ${home}${j === 0 ? ', told them first' : ''}`);
+      saveGame(st);
+      game.say(j === 0
+        ? [`You walk to ${home} and tell the elders first.`, '"We always said our grandmothers\' grandmothers lived here. Now the bones say it too."', 'They will trust you more.']
+        : ['Your paper goes out. The people of ' + home + ' read about their own ancestors in it before anyone told them.', 'Next time, tell the people first: it is their family.'], then);
+    }));
   }));
 }
 

@@ -53,6 +53,7 @@ solo del modelo ECD.
 | 34 | Idea del usuario; Israel 1998 (investigación participativa) | **De mascota a AMIGO, y el espíritu del pueblo.** Las personas nunca se tienen como mascota: un pueblo aliado puede acompañarte con su ESPÍRITU, una lucecita que escucha, recuerda y aprende (sin comida ni juegos). Se queda mientras el pueblo confíe en ti. Los autómatas celulares siguen pudiendo ser amigos | `pet.js`, `community.js`, `guild.js`, `overworld.js`, `surprises.js`, `story.js`, `guilds.html` |
 | 35 | Pedido del usuario (videos); observaciones de juego del usuario | **Videos de los gremios y tres arreglos.** Grabadora de desarrollo (`tools/record.js`, 2x, subtítulos) con un recorrido por gremio desde una partida nueva. Los edificios de gremio ahora muestran su letrero de tienda. Máximo 3 comportamientos por especie, y los no vistos salen primero. La visión de código deja ver el mundo en verde con los números encima. El mar profundo (a más de 25 casillas de la costa) se ve más oscuro | `render.js`, `tools/record.js`, `tools/autopilot.js`, `server.js`, `overworld.js`, `behaviours.js`, `encounter.js`, `code.js` |
 | 36 | Observaciones del usuario sobre los edificios de los gremios | **Cada gremio en su lugar, y secretos en el suelo.** Medicina en un HOSPITAL grande de 5×4 (por dentro: camas, recepción con farmacia para personas, oficina del médico); al iniciarte eres ESTUDIANTE DE MEDICINA. Entomología y geología en las dos alas de un MUSEO. Biología marina en un cobertizo en la ORILLA del mar. Botánica en un JARDÍN que prepara 4 TÉS con las hojas de tus plantas. Microbiología en la estación de campo. Veterinaria en el REFUGIO DE ANIMALES: farmacia solo para animales, cura a tu amigo y a tus granjas (que ahora pueden enfermar), con un diagnóstico. Objetos ocultos y RESTOS HUMANOS ANTIGUOS bajo suelo aparentemente vacío (A); la visión de código los muestra. Los antropólogos reciben pistas al escuchar historias, piden permiso al pueblo y excavan | `tiles.js`, `towns.js`, `pipeline.js`, `world.js`, `overworld.js`, `professions.js`, `guild.js`, `interiors.js`, `interior.js`, `market.js`, `farming.js`, `pet.js`, `techdata.js`, `menu.js`, `encounter.js`, `secrets.js` (nuevo), `species.js`, `behaviours.js`, `disciplines/guilds.js`, `code.js`, `darwin.js`, `guilds.html` |
+| 37 | Observación del usuario: los humanos antiguos no deben verse como especie | **La antropología sin vista de especie.** Excavar (con permiso) da un HALLAZGO (aguja de hueso, hoja de piedra, collar de conchas…, que se queda con el pueblo), su profundidad y edad, y una muestra de ADN ANTIGUO. En la casa de té, ADN ANTIGUO compara la muestra con ADN que gente viva dio con consentimiento: ¿quiénes son sus descendientes? (más marcadores compartidos = familia más cercana) y ¿a quién se le cuenta primero? Se quitaron las especies humanas antiguas y su encuentro | `guild.js`, `secrets.js`, `community.js`, `species.js`, `behaviours.js`, `disciplines/guilds.js`, `encounter.js`, `farming.js`, `professions.js`, `guilds.html` |
 
 ---
 
@@ -1390,4 +1391,32 @@ común esconden algo y se encuentran mirándolas y apretando A:
 - En 12 tipos de edificio de la semilla 286: puertas despejadas, y todos los NPC y pistas
   alcanzables.
 - Arreglé un error que ya existía en `guilds.html`: un apóstrofo sin escapar rompía la página.
+
+## Ciclo 37: la antropología sin vista de especie
+
+El usuario consideró que no es adecuado mostrar a los humanos antiguos como una especie más, con su
+pantalla de encuentro. Los antropólogos son una excepción: encuentran objetos y ADN para analizar.
+
+- Se quitaron las 7 especies humanas antiguas. `species.js`, `behaviours.js` y
+  `disciplines/guilds.js` volvieron a como estaban antes del ciclo 36. La rama humana vuelve a tener
+  solo a *Homo sapiens*.
+- **Excavar** (después de PREGUNTAR AL PUEBLO PRIMERO) da tres cosas:
+  - un hallazgo hecho por personas (`ancientFind` en `secrets.js`, siempre el mismo para cada sitio);
+  - su profundidad (1 a 4 m) y la edad de esa capa (más hondo es más antiguo);
+  - una muestra de **ADN antiguo** tomada de un diente.
+  - El objeto se queda con el pueblo: el antropólogo solo lo dibuja y lo anota. Los ancianos vuelven
+    a cubrir los huesos.
+- **ADN ANTIGUO** es un servicio nuevo de la casa de té. La muestra se compara con el ADN que gente
+  viva de los 3 pueblos más cercanos dio con consentimiento. Luego hay dos preguntas:
+  1. ¿Quiénes son sus descendientes más probables? El pueblo que comparte más marcadores (62–76 %,
+     contra 18–44 %). Es evidencia `hyp_consistent`.
+  2. ¿A quién se le cuenta primero? Al pueblo, antes de publicar. Es evidencia `eth_society`.
+  - Contarle primero sube la confianza con ese pueblo en 2; publicar sin avisar la baja en 1
+    (`trustOf`).
+- El cuaderno (STORIES) muestra las EXCAVACIONES, cada una con su hallazgo, su edad y si falta
+  analizar el ADN.
+- **Pruebas en el navegador** (semilla 286):
+  - Excavar con permiso dio "a bone needle", a 4 m y de 13 mil años, sin pantalla de encuentro.
+  - El análisis mostró tres pueblos; al elegir el equivocado explicó por qué.
+  - Contarle primero a Kestrelgate dejó el registro marcado como compartido.
 

@@ -340,7 +340,7 @@ export function migratePuzzles(st, speciesById) {
 export function speciesBehaviours(sp) {
   if (sp._behs) return sp._behs;
   const br = branchOf(sp);
-  if (br) return (sp._behs = sp.ancient ? ['strata'] : br.puzzles.slice()); // remains are dated by their layer
+  if (br) return (sp._behs = br.puzzles.slice());
   const r = new RNG(hash32(sp.seed, sp.family, 909));
   const order = isPlant(sp) ? ['hunt', 'habitat'] : EXTRA.slice();
   for (let i = order.length - 1; i > 0; i--) { const j = r.int(0, i); [order[i], order[j]] = [order[j], order[i]]; }

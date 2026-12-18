@@ -94,7 +94,7 @@ function age(rule, i) {
 export const STRATA = {
   key: 'strata', pv: 1,
   label: () => 'LAYER AGE',
-  verb: (sp) => (sp?.ancient ? 'buried in layered soil, with stone tools beside them' : 'locked in layered rock'),
+  verb: () => 'locked in layered rock',
   makeRule(r, sp, tier) {
     const rate = pick(r, [1, 2, 3, 5]);
     const gap = tier >= 1 && r.next() < 0.7 ? { at: pick(r, [30, 40, 50, 60, 70]), add: pick(r, [100, 200, 300]) } : null;
@@ -121,7 +121,7 @@ export const STRATA = {
   },
   obsText: (sp, o) => [`${o.i.d} m down`, `${o.o} ka`, true],
   outText: (sp, o) => `${o.o} thousand years`,
-  narrate: (sp, o) => `${sp.ancient ? 'Bones and stone tools lie' : 'A fossil sits'} in the layer ${o.i.d} m down. Its tiny radioactive clock reads: ${o.o} thousand years.`,
+  narrate: (sp, o) => `A fossil sits in the layer ${o.i.d} m down. Its tiny radioactive clock reads: ${o.o} thousand years.`,
   testNarrate: (sp, o) => `You dig to ${o.i.d} m and date the layer: ${o.o} thousand years old!`,
   testHint: () => 'A: date the layer',
   refuteTip: () => ['TIP: layers settle one on top of another, so the bottom ones came first. Compare neighbouring depths: does the age always grow by the same amount, or is there a jump where layers are missing?'],

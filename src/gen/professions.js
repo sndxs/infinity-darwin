@@ -217,7 +217,7 @@ PROFS.anth = {
   gift: null, giftLine: '',
   clue: 'SHELF',
   clueText: 'A shelf of worn notebooks, one for each town. Inside, pages and pages of people\'s stories in a careful hand. Each one ends: "Read back to the teller. Approved."',
-  ability: 'People open up to you: townsfolk and people in their homes tell you their STORY (once each). Ask before you write it down. Their knowledge of the creatures can become one of your ideas in the field. Some know where the OLD ONES are buried: find the spot, ask the town, and EXCAVATE ancient human remains like an archaeologist.',
+  ability: 'People open up to you: townsfolk and people in their homes tell you their STORY (once each). Ask before you write it down. Their knowledge of the creatures can become one of your ideas in the field. Some know where the OLD ONES are buried: find the spot, ask the town, EXCAVATE like an archaeologist, and read the ANCIENT DNA at the teahouse.',
   service: 'STORIES', service2: 'SURVEY',
   quiz: { obs: 'eth_society', // what the riddle is evidence of (null: logged only)
     q: ['"I read every story back to the person who told it before I keep it."', '"Why do you think I do that?"'],

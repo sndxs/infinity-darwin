@@ -136,7 +136,6 @@ export class EncounterScene {
       ? (this.revisit
         ? [`The same ${sp.name} you tagged here before (plant #${tag}). Same individual: it does not grow your sample.`, `It is ${this.B.verb(sp)}...`]
         : [`You kneel by a wild ${sp.name} and tie a small tag on it (#${tag}).`, this.entry.seen === 1 ? 'Each plant is one individual and always grows in the same spot: study different plants to build a sample.' : `It is ${this.B.verb(sp)}...`])
-      : sp.ancient ? [`${n > 1 ? `${n} skeletons` : 'A skeleton'} of an ancient human relative: ${sp.name}. ${n > 1 ? 'They are' : 'It is'} ${this.B.verb(sp)}...`, 'Bones can keep their DNA for thousands of years. Work slowly, and record exactly where everything lies.']
       : sp.human ? [`${n > 1 ? `${n} volunteers` : 'A volunteer'} from ${this.where?.name || 'town'} sit${n > 1 ? '' : 's'} down at the table. ${this.B.verb(sp)}...`]
       : [`${opts.lured ? `Your lure worked: a ${sp.name}!` : n > 1 ? `${n} wild ${sp.name}, each a little different!` : `A wild ${sp.name}!`} It is ${this.B.verb(sp)}...`];
     if (this.v > 0) {
