@@ -40,3 +40,12 @@ export const FEEDBACK_FORM = {
   message: 'entry.1736615236',
 };
 export const FEEDBACK_REPO = 'sndxs/infinity-darwin';
+
+// RESEARCH LOGS and NEW-PLAYER NOTICES (research.js) go to two more private
+// Google Forms of the creator, the same way as feedback. Left as null, the
+// game sends nothing. Each form needs two "paragraph" questions; their
+// entry ids (from the form's pre-filled link) go in `a` and `b`.
+// Research logs: a = the random player code, b = the batch of events (JSON).
+export const RESEARCH_FORM = null; // { action: 'https://docs.google.com/forms/d/e/.../formResponse', a: 'entry.…', b: 'entry.…' }
+// New players: a = what kind of start, b = details (language, version, age band).
+export const NEW_PLAYER_FORM = null; // { action: '…/formResponse', a: 'entry.…', b: 'entry.…' }

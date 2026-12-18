@@ -123,6 +123,7 @@ solo del modelo ECD.
 | 104 | Game Accessibility Guidelines («las opciones de accesibilidad deben estar disponibles antes de empezar a jugar»); límite anotado en el ciclo 103 | **READ ALOUD desde la pantalla de título.** Una nueva opción del título prende o apaga la voz antes de crear el personaje, así ayuda desde el primer minuto. El menú del título también se lee. | `title.js` |
 | 105 | Las del ciclo 84; siguiente punto de la lista del ciclo 100 | **Árbol de familias con voz.** Con READ ALOUD, el árbol dice la familia, la especiación y la especie marcada («Math family, split 1: Wasanut»), si su ADN está secuenciado, o «not found yet». | `tree.js` |
 | 106 | Cierre del ciclo 100: las tres pantallas que faltaban (WCAG 4.1.2; Game Accessibility Guidelines) | **READ ALOUD completo.** Los desafíos de Darwin leen la página del cuaderno (notas, ideas, tachadas) y la pregunta, y al mover el cursor dicen la opción y la idea que esa letra representa. El escenario de historias lee cada línea con quién la dice y las opciones. El formulario de opinión anuncia sus instrucciones, el tema y el estado, y su campo de texto tiene nombre accesible. | `challenge.js`, `stage.js`, `feedback.js` |
+| 107 | Pedido del usuario (2026-12-18): consentimiento para compartir registros con fines de investigación, y un aviso por cada jugador nuevo. Decisión del usuario: preguntar la edad a todos y pedir los registros solo a mayores de 18 | **Edad y consentimiento.** La creación de personaje empieza preguntando la edad (menos de 13, 13 a 17, 18 o más). Solo a los adultos se les ofrece compartir sus registros de juego (con NO marcado de entrada), y pueden cambiarlo cuando quieran en OPTIONS. **Aviso de jugador nuevo**, anónimo y anunciado en la pantalla de edad. Ambos se envían a formularios privados de Google y quedan apagados hasta configurarlos. | `create.js`, `research.js`, `config.js`, `save.js`, `title.js`, `menu.js`, `ecd/model.js` |
 
 ---
 
@@ -2735,6 +2736,33 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - las instrucciones del formulario y luego «Topic: Bug».
 
   Sin errores en la consola.
+
+## Ciclo 107: edad, consentimiento y aviso de jugador nuevo (2026-12-18)
+
+- **Pedido del usuario:** preguntar al empezar si los registros pueden compartirse para investigación, y recibir un correo cada vez que alguien empieza. Decisiones del usuario: preguntar la edad y pedir los registros **solo a mayores de 18**; usar formularios de Google nuevos, como el de opiniones, para que su correo no aparezca en el código.
+- **Cambio:**
+  - **`create.js`:**
+    - el primer paso es «How old are you?» (UNDER 13 / 13 TO 17 / 18 OR OLDER). Debajo, en claro, dice que al empezar el creador recibe una nota sin nombre;
+    - solo con 18 o más aparece «HELP SCIENCE? (OPTIONAL)», con un texto simple: qué se comparte, para qué, que lleva un código al azar y no el nombre, que es voluntario, que el juego no cambia y cómo dejar de compartir. NO está marcado de entrada;
+    - el código al azar sale de `crypto.getRandomValues`.
+  - **`research.js` (nuevo):**
+    - `notifyNewPlayer` envía «new player» con el idioma, la versión, la franja de edad, si es un mundo de clase y la hora. Se llama solo desde la creación en la pantalla de título, nunca desde el piloto automático;
+    - `sendLogs` envía, en cada guardado, los eventos nuevos del registro de evidencia (en tandas de 100) con el código al azar, y solo si el perfil es adulto y aceptó.
+  - **`ecd/model.js`:** cada evento del registro guarda la hora (`at`), para enviar solo lo nuevo.
+  - **OPTIONS:** para adultos agrega «RESEARCH LOGS: ON/OFF».
+    - Al apagarlo no se envía nada más.
+    - Al prenderlo se vuelve a mostrar la explicación, y solo se envía lo que ocurra desde ese momento. Lo registrado mientras estaba apagado nunca sale.
+  - **`config.js`:** `RESEARCH_FORM` y `NEW_PLAYER_FORM` quedan en `null`. Así el juego no envía nada hasta que el creador pegue los enlaces de sus formularios.
+- **Verificación** (con formularios falsos y `fetch` interceptado):
+  - un adulto que acepta recibe un código y pasa al nombre; al empezar se envió un solo aviso «new player» sin nombre;
+  - los guardados envían una sola vez cada evento nuevo;
+  - no se envía nada al rechazar, al apagar ni con 13 a 17;
+  - un evento registrado con la opción apagada no se envió al prenderla.
+
+  Hay capturas de las dos pantallas. Después se restauró `config.js` con los valores en `null`.
+- **Pendiente del creador:**
+  - crear los dos formularios y activar en el de jugadores nuevos «Recibir notificaciones por correo de nuevas respuestas»;
+  - antes de usar los registros en un estudio, conseguir la aprobación de un comité de ética y publicar una hoja de información para participantes.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

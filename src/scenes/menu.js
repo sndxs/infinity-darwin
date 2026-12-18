@@ -12,6 +12,7 @@ import { saveGame, SAVE_FAILED, sittingSummary } from '../save.js';
 import { getPrefs, setPref, canSpeak } from '../prefs.js';
 import { openQuestions } from '../debrief.js';
 import { ChoiceScene } from './dialog.js';
+import { RESEARCH_TEXT, researchId } from './create.js';
 import { JournalScene } from './journal.js';
 import { MapScene } from './map.js';
 import { MUTED } from '../ui.js';
@@ -152,10 +153,11 @@ class ControlsCard {
 // OPTIONS (cycle 53, prefs.js): accessibility settings kept on this device.
 function openOptions(game, at = 0) {
   const p = getPrefs();
+  const research = game.state?.profile?.age === 'adult';
   const SPEEDS = ['slow', 'normal', 'fast', 'instant'];
   game.push(new ChoiceScene(game, {
-    x: 40, y: 14, w: 132, size: 7, lineH: 12, cursor: at,
-    options: [`TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, `BREAK REMINDERS: ${p.breaks ? 'ON' : 'OFF'}`, `CALM VISUALS: ${p.calm ? 'ON' : 'OFF'}`, `LARGE TEXT: ${p.big ? 'ON' : 'OFF'}`, `READ ALOUD: ${p.speak ? 'ON' : 'OFF'}`, 'CONTROLS', 'DONE'],
+    x: 40, y: 10, w: 132, size: 7, lineH: research ? 11 : 12, cursor: at,
+    options: [`TEXT: ${p.text.toUpperCase()}`, `WEATHER FX: ${p.weather ? 'ON' : 'OFF'}`, `RUN: ${p.run === 'toggle' ? 'TAP TO TOGGLE' : 'HOLD SHIFT'}`, `BREAK REMINDERS: ${p.breaks ? 'ON' : 'OFF'}`, `CALM VISUALS: ${p.calm ? 'ON' : 'OFF'}`, `LARGE TEXT: ${p.big ? 'ON' : 'OFF'}`, `READ ALOUD: ${p.speak ? 'ON' : 'OFF'}`, 'CONTROLS', ...(research ? [`RESEARCH LOGS: ${game.state.profile.research ? 'ON' : 'OFF'}`] : []), 'DONE'],
     onSelect: (i) => {
       if (i === 0) setPref('text', SPEEDS[(SPEEDS.indexOf(p.text) + 1) % SPEEDS.length]);
       else if (i === 1) setPref('weather', !p.weather);
@@ -165,6 +167,13 @@ function openOptions(game, at = 0) {
       else if (i === 5) setPref('big', !p.big);
       else if (i === 6) { if (!canSpeak()) return game.say('This browser has no voice to read with. Try another browser, or the screen reader of your device.', () => openOptions(game, 6)); setPref('speak', !p.speak); }
       else if (i === 7) return game.push(new ControlsCard(game, () => openOptions(game, 7)));
+      else if (i === 8 && research) {
+        // adults only (create.js): start or stop sharing at any time
+        const pr = game.state.profile;
+        if (pr.research) { pr.research = false; return game.say('Research logs are OFF. Nothing more will be sent.', () => openOptions(game, 8)); }
+        return game.say([...RESEARCH_TEXT, 'Share your game logs from now on?'], () => game.push(new ChoiceScene(game, { x: 60, y: 60, w: 60, size: 7, lineH: 12, options: ['YES', 'NO'], cursor: 1,
+          onSelect: (k) => { if (k === 0) { pr.research = true; pr.rid ||= researchId(); game.state.researchSent = Date.now(); /* only what happens from now on */ } openOptions(game, 8); }, onCancel: () => openOptions(game, 8) })));
+      }
       else return;
       openOptions(game, i); // show the new value
     },

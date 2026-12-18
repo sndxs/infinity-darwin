@@ -8,6 +8,7 @@ import { newGame, continueGame } from './flow.js';
 import { CreateScene } from './create.js';
 import { MUTED, INK } from '../ui.js';
 import { FeedbackScene } from './feedback.js';
+import { notifyNewPlayer } from '../research.js';
 import { getPrefs, setPref, speak, canSpeak } from '../prefs.js';
 
 function seedFromUrl() {
@@ -42,7 +43,7 @@ export class TitleScene {
   choose(opt) {
     const g = this.game;
     const seed = opt === 'NEW WORLD!' ? this.classSeed : null;
-    const begin = () => g.push(new CreateScene(g, (profile) => newGame(g, seed ?? seedFromUrl() ?? ((Math.random() * 4294967296) >>> 0), profile, seed != null ? this.classCode : null)));
+    const begin = () => g.push(new CreateScene(g, (profile) => { newGame(g, seed ?? seedFromUrl() ?? ((Math.random() * 4294967296) >>> 0), profile, seed != null ? this.classCode : null); notifyNewPlayer(g.state); }));
     if (opt === 'CONTINUE') { if (!continueGame(g)) begin(); return; }
     if (opt === 'FEEDBACK') { g.push(new FeedbackScene(g, { where: 'Title screen' })); return; }
     if (opt === 'READ ALOUD') { setPref('speak', !getPrefs().speak); this.said = null; speak(getPrefs().speak ? 'Read aloud is on.' : ''); return; }

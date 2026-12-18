@@ -350,14 +350,14 @@ export function evidence(st, id, good, detail = '', opts = {}) {
   s.n++;
   if (good) s.g++;
   s.r = (s.r + (good ? '1' : '0')).slice(-12);
-  e.log.push({ s: st.steps || 0, o: id, g: good ? 1 : 0, d: detail });
+  e.log.push({ s: st.steps || 0, at: Date.now(), o: id, g: good ? 1 : 0, d: detail });
   if (e.log.length > LOG_MAX) e.log.shift();
 }
 
 // Non-scored events (context for the activity log).
 export function logEvent(st, text) {
   const e = ensureEcd(st);
-  e.log.push({ s: st.steps || 0, o: null, d: text });
+  e.log.push({ s: st.steps || 0, at: Date.now(), o: null, d: text });
   if (e.log.length > LOG_MAX) e.log.shift();
 }
 

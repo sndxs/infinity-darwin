@@ -1,4 +1,5 @@
 import { SAVE_KEY, PREV_SAVE_KEY } from './config.js';
+import { sendLogs } from './research.js';
 
 // First run of a new version: start from a copy of the previous version's save.
 function adoptPrevious() {
@@ -41,7 +42,7 @@ export function sittingSummary(game) {
 let lastSave = 0;
 export const savedAt = () => lastSave;
 export function saveGame(state) {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); lastSave = performance.now(); return true; } catch (e) { console.warn('save failed', e); return false; }
+  try { sendLogs(state); localStorage.setItem(SAVE_KEY, JSON.stringify(state)); lastSave = performance.now(); return true; } catch (e) { console.warn('save failed', e); return false; }
 }
 export function loadGame() {
   try {
