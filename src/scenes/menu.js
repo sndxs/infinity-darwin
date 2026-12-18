@@ -173,7 +173,7 @@ function openOptions(game, at = 0) {
       else if (i === 8 && research) {
         // adults only (create.js): start or stop sharing at any time
         const pr = game.state.profile;
-        if (pr.research) { pr.research = false; return game.say('Research logs are OFF. Nothing more will be sent.', () => openOptions(game, 9)); }
+        if (pr.research) { pr.research = false; return game.say(['Research logs are OFF. Nothing more will be sent.', `Your research code is ${pr.rid}. To have the logs you already shared deleted, send this code with FEEDBACK.`], () => openOptions(game, 9)); }
         return game.say([...RESEARCH_TEXT, 'Share your game logs from now on?'], () => game.push(new ChoiceScene(game, { x: 60, y: 60, w: 60, size: 7, lineH: 12, options: ['YES', 'NO'], cursor: 1,
           onSelect: (k) => { if (k === 0) { pr.research = true; pr.rid ||= researchId(); game.state.researchSent = Date.now(); /* only what happens from now on */ } openOptions(game, 9); }, onCancel: () => openOptions(game, 9) })));
       }

@@ -6,7 +6,7 @@
 // A text belongs to the last box drawn (this frame) that contains its
 // starting point; it overflows when it passes that box's inner edge.
 import { UI } from '../src/ui.js';
-import { SCREEN_W } from '../src/config.js';
+import { SCREEN_W, SCREEN_H } from '../src/config.js';
 
 const found = new Map();
 let boxes = [];
@@ -31,7 +31,8 @@ export function watch() {
         if (x >= q.x && x <= q.x + q.w && cy >= q.y && cy <= q.y + q.h) { b = q; break; }
       }
       const lo = b ? b.x + 2 : 0, hi = b ? b.x + b.w - 2 : SCREEN_W;
-      const over = Math.max(right - hi, lo - left);
+      // past the right or left edge, or below the box / the screen
+      const over = Math.max(right - hi, lo - left, y + size * 0.85 - Math.min(SCREEN_H, b ? b.y + b.h : SCREEN_H));
       if (over > 0.75 && String(str).trim()) {
         const scene = window.game?.scenes?.at(-1)?.constructor?.name;
         const key = `${scene}|${str}`;
@@ -40,8 +41,9 @@ export function watch() {
     } catch { /* measuring never breaks the game */ }
     return r;
   };
-  const tick = () => { boxes = []; if (on) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
+  // boxes belong to one frame: forget them when a new frame starts
+  const g = window.game, render = g.render.bind(g);
+  g.render = () => { boxes = []; return render(); };
 }
 export const report = () => [...found.values()];
 export const clear = () => found.clear();

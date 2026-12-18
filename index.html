@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Infinity Darwin v4</title>
+  <title>Infinity Darwin</title>
   <meta name="claude:search" content="A Game Boy style pixel-art RPG about how science works. You explore an endless procedurally generated world as a field researcher, observe creatures and plants, propose hypotheses, run experiments, collect DNA and publish papers. Keyboard controlled, retro handheld look, like a monster-collecting adventure without battles.">
-  <meta name="description" content="A Game Boy style science RPG: explore an endless world, discover species, and learn how science works.">
+  <meta name="description" content="A free Game Boy-style science RPG: explore an endless world, discover species nobody has described, test your ideas and publish. In English, Spanish and Chinese.">
+  <meta property="og:title" content="Infinity Darwin: a science RPG about how science works">
+  <meta property="og:description" content="Explore an endless world, discover species, test your ideas where they could fail, and publish. Free, in your browser, no account.">
   <meta name="theme-color" content="#10140f">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -16,7 +18,8 @@
   </style>
 </head>
 <body>
-  <canvas id="screen"></canvas>
+  <canvas id="screen" role="img" aria-label="Infinity Darwin game screen"></canvas>
+  <noscript><p style="color:#f8f4e8;font-family:monospace;padding:20px">Infinity Darwin needs JavaScript. Read the <a style="color:#e0a030" href="guide.html">guide</a>.</p></noscript>
   <script type="module" src="src/main.js"></script>
   <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
 </body>

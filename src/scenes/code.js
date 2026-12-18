@@ -215,7 +215,7 @@ export function runScript(enc, code) {
   } catch (e) { err = String(e.message || e); }
   st.scripts = { ...(st.scripts || {}), last: code };
   st.scriptRuns = (st.scriptRuns || 0) + 1;
-  logEvent(st, `Ran a script: ${tests} test${tests === 1 ? '' : 's'}${err ? `, stopped (${err.slice(0, 60)})` : ''}`);
+  logEvent(st, `Ran a script: ${tests} test${tests === 1 ? '' : 's'}${err ? ', stopped by an error' : ''}`);
   saveGame(st);
   const pages = [`Your script ran ${tests} test${tests === 1 ? '' : 's'}.`];
   if (out.length) pages.push(...chunk(out));

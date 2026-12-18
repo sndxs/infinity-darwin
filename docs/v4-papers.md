@@ -126,6 +126,9 @@ solo del modelo ECD.
 | 107 | Pedido del usuario (2026-12-18): consentimiento para compartir registros con fines de investigación, y un aviso por cada jugador nuevo. Decisión del usuario: preguntar la edad a todos y pedir los registros solo a mayores de 18 | **Edad y consentimiento.** La creación de personaje empieza preguntando la edad (menos de 13, 13 a 17, 18 o más). Solo a los adultos se les ofrece compartir sus registros de juego (con NO marcado de entrada), y pueden cambiarlo cuando quieran en OPTIONS. **Aviso de jugador nuevo**, anónimo y anunciado en la pantalla de edad. Ambos se envían a formularios privados de Google y quedan apagados hasta configurarlos. | `create.js`, `research.js`, `config.js`, `save.js`, `title.js`, `menu.js`, `ecd/model.js` |
 | 108 | Pedido del usuario (2026-12-18): versiones en inglés, español y chino. Decisión del usuario: por etapas, y lo no traducido queda en inglés | **Motor de idiomas, etapa 1.** Selector LANGUAGE en el título y en OPTIONS. La traducción se aplica al dibujar el texto, al paginar los diálogos y al leer en voz alta, con la voz del idioma. Diccionarios de 138 entradas para español y chino: título, creación y consentimiento, menús, opciones, controles, guardado, descansos y bienvenida. En chino, las líneas se cortan entre caracteres y se usa la fuente CJK del sistema. Las opciones que no caben se achican | `i18n.js`, `lang/*.js`, `tools/lang/`, `ui.js`, `dialog.js`, `prefs.js`, `title.js`, `menu.js` |
 | 109 | Comentario del usuario (2026-12-18, con captura): «LANGUAGE: ENGLISH» se salía del menú del título | **Desbordes de texto.** El menú del título toma el ancho de su opción más larga. Las etiquetas del MAPA no salen de la pantalla. Nuevo detector `tools/overflow.js`: revisado en EN/ES/ZH, sin desbordes | `title.js`, `map.js`, `tools/overflow.js` |
+| 110 | Pedido del usuario (2026-12-18): crear los formularios y dejar el juego listo para el público | **Formularios conectados.** Se crearon en la cuenta del creador «Infinity Darwin - Research logs» (con una hoja de cálculo vinculada) y «Infinity Darwin - New players» (con aviso por correo en cada respuesta). El juego no envía nada desde localhost. Quien apaga los registros ve su código para pedir que se borren. Los errores de los scripts del jugador ya no se registran | `config.js`, `research.js`, `menu.js`, `code.js` |
+| 111 | Pedido del usuario: «seguir buscando desbordes» | **Detector más completo.** El detector ahora dibuja los cuadros por su cuenta y revisa también el borde inferior. `tools/screens.js` recorre unas 80 pantallas en EN/ES/ZH. Se corrigieron dos desbordes | `tools/overflow.js`, `tools/screens.js`, `assessment.js`, `market.js` |
+| 112 | Pedido del usuario: «páginas con catálogos… y cualquier página extra necesaria para que el juego tenga éxito», y publicarlo | **Páginas para el lanzamiento.** Nuevas: Guía, Objetos, Biblioteca, Docentes y Privacidad (EN/ES/中文). Una barra común en todas las páginas. README corregido. Versión pública «v4 · DECEMBER 2026» | `guide.html`, `items.html`, `library.html`, `teachers.html`, `privacy.html`, `src/site.js`, `src/pages.css`, `src/itemspage.js`, `src/librarypage.js`, `README.md`, `index.html`, `config.js` |
 
 ---
 
@@ -2813,6 +2816,58 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
 
   Resultado: sin desbordes. Además se tomaron capturas del título en inglés y en español.
 - **Sin revisar todavía:** libros, cuentos, desafíos y el árbol. Se revisarán con el detector cuando se traduzcan, en la etapa 2.
+
+## Ciclo 110: formularios de investigación y de jugadores nuevos (2026-12-18)
+
+- **Pedido del usuario:** «¿puedes crear esos Google Forms por mí?».
+- **Hecho**, en el navegador integrado, con la sesión de Google del creador:
+  - **«Infinity Darwin - Research logs»:** preguntas `code` (respuesta corta) y `events` (párrafo). Las respuestas van a la hoja «Infinity Darwin - Research logs (responses)».
+  - **«Infinity Darwin - New players»:** preguntas `kind` y `details`, con «Recibir por correo electrónico notificaciones de respuestas nuevas» activado.
+  - Ambos están publicados para «cualquier persona con el enlace», que es lo que permite enviarlos sin cuenta. Sin validación ni preguntas obligatorias.
+  - En `config.js` solo van las URL de envío y los IDs de las preguntas; ningún correo.
+- **Prueba de punta a punta** (con `?sendtest`): llegó una respuesta de prueba a cada formulario, marcada como TEST.
+- **Al desarrollar en localhost no se envía nada**, salvo con `?sendtest`. Así las pruebas no llenan las hojas ni la bandeja de entrada.
+- **Ética:**
+  - al apagar los registros, el juego muestra el código de investigación y explica cómo pedir que se borre lo ya compartido (por OPINIONES);
+  - `code.js` ya no registra el mensaje de error de los scripts del jugador, porque podía citar texto escrito por él. La página de privacidad promete que el texto libre nunca se comparte.
+
+## Ciclo 111: barrido de desbordes en todas las pantallas (2026-12-18)
+
+- **Hallazgo sobre el método:** con el panel del navegador oculto, el navegador no da cuadros de animación. El juego no dibujaba nada y un barrido salía «limpio» sin haber visto nada. Se detectó con un desborde hecho a propósito que no aparecía.
+- **Arreglo del método:**
+  - `tools/overflow.js` olvida las cajas al empezar cada `render()`, en vez de usar `requestAnimationFrame`;
+  - `tools/screens.js` llama a `game.render()` a mano;
+  - el detector revisa además el borde inferior de la caja o de la pantalla.
+- **`tools/screens.js` recorre, en cada idioma:**
+  - diario, árbol de la vida, encargos, carrera, perfil de habilidades y prueba;
+  - opiniones, mapa, mercado, farmacia, hospital, refugio, granjas, laboratorio de biotecnología, financiamiento, el ático del creador y el microscopio;
+  - profesor, bibliotecario y pizarra;
+  - los 6 estantes y los 36 libros, página por página;
+  - los 4 desafíos de Darwin en sus 3 niveles;
+  - una entrevista con cada financista, el fondo del mar, el visor de código y el menú de inicio.
+- **Desbordes encontrados y corregidos:**
+  - «Open rating: … (Expert ~1.5, Doctor ~3.5, no upper limit)» en el perfil: ahora se ajusta en varias líneas;
+  - la descripción de la GUÍA DE CAMPO en el mercado se pasaba 33 px: ahora la descripción ocupa hasta 3 líneas y «You have» baja.
+- **Resultado:** sin desbordes en inglés, español ni chino. Antes de los arreglos, la pasada con el panel visible y juego automático ya había cubierto los encuentros.
+
+## Ciclo 112: páginas para el lanzamiento público (2026-12-18)
+
+- **Catálogos** (se generan con los datos del propio juego, así que siempre coinciden con él):
+  - ya existían: Especies (`atlas.html`), Tecnologías (`techs.html`), Gremios (`guilds.html`), Habilidades (`paths.html`);
+  - **`items.html` (nuevo):** equipo de campo con precios, todas las mezclas (medicinas, tés, objetos de campo, mercancías, mejoras) y los materiales;
+  - **`library.html` (nuevo):** los 36 libros, que se pueden leer en la página, las revistas, los desafíos de Darwin y los experimentos para hacer en casa (`AT_HOME` ahora se exporta).
+- **Páginas de información:**
+  - **`guide.html`:** cómo empezar, controles (teclado, una mano, mando), el ciclo de investigación, lugares, idiomas y accesibilidad, preguntas frecuentes y créditos;
+  - **`teachers.html`:** qué enseña, mundos de clase, una primera clase de 45 min, evaluación formativa, datos y acceso;
+  - **`privacy.html`**, en inglés, español y chino: qué queda en el dispositivo, qué se envía y cuándo, y los registros de investigación (solo 18+, voluntarios, código al azar, cómo dejar de compartir y pedir el borrado, y aprobación ética antes de publicar).
+- **`src/site.js`:** una barra común (▶ PLAY, Guide, Species, Techs, Items, Library, Guilds, Skills, Teachers, Privacy) en las 9 páginas. Ninguna página tiene errores ni enlaces rotos.
+- **Correcciones encontradas al verificar:**
+  - el README decía «Nothing is ever sent anywhere», y eso ya no es cierto;
+  - el README mencionaba una «Testing Station» que ya no existe: el perfil y EXPORTAR MIS DATOS están en el terminal SKILLS de la Biblioteca.
+- **Para el público:**
+  - `GAME_VERSION` pasa a «v4 · DECEMBER 2026», traducida;
+  - `<title>` pasa a «Infinity Darwin»;
+  - metadatos Open Graph, `aria-label` en el canvas y `<noscript>` con un enlace a la guía.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

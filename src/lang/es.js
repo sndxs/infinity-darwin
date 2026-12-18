@@ -25,7 +25,7 @@ export default {
 "Start a new world? Your saved": "¿Empezar un mundo nuevo? Tu partida",
 "journey will be overwritten.": "guardada se borrará.",
 "a field guide to an endless world": "guía de campo de un mundo sin fin",
-"v4 SELF-IMPROVEMENT VIA PAPERS": "v4 MEJORAS A PARTIR DE ARTÍCULOS",
+"v4 · DECEMBER 2026": "v4 · DICIEMBRE 2026",
 "Type the class code your teacher gave you.": "Escribe el código de clase que te dio tu profe.",
 "Everyone with the same code explores": "Todos los que usan el mismo código exploran",
 "the SAME world and the same species.": "el MISMO mundo y las mismas especies.",
@@ -137,5 +137,6 @@ export default {
 "you were testing an idea about the {0}": "estabas probando una idea sobre {0}",
 "your plan was to look for a {0}": "tu plan era buscar un {0}",
 "your claim on the {0} is ready for a FIELD STATION": "tu afirmación sobre {0} está lista para una ESTACIÓN DE CAMPO",
-"{0} claims are ready for a FIELD STATION": "{0} afirmaciones están listas para una ESTACIÓN DE CAMPO"
+"{0} claims are ready for a FIELD STATION": "{0} afirmaciones están listas para una ESTACIÓN DE CAMPO",
+"Your research code is {0}. To have the logs you already shared deleted, send this code with FEEDBACK.": "Tu código de investigación es {0}. Para que se borren los registros que ya compartiste, envía este código con OPINIONES."
 };

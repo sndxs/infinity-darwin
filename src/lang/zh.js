@@ -25,7 +25,7 @@ export default {
 "Start a new world? Your saved": "开始一个新世界？你保存的",
 "journey will be overwritten.": "旅程将被覆盖。",
 "a field guide to an endless world": "无尽世界的野外指南",
-"v4 SELF-IMPROVEMENT VIA PAPERS": "v4 依据论文的自我改进",
+"v4 · DECEMBER 2026": "v4 · 2026 年 12 月",
 "Type the class code your teacher gave you.": "输入老师给你的班级代码。",
 "Everyone with the same code explores": "使用同一代码的人",
 "the SAME world and the same species.": "探索同一个世界和同样的物种。",
@@ -137,5 +137,6 @@ export default {
 "you were testing an idea about the {0}": "你在检验一个关于{0}的想法",
 "your plan was to look for a {0}": "你的计划是寻找{0}",
 "your claim on the {0} is ready for a FIELD STATION": "你关于{0}的结论可以拿去野外站了",
-"{0} claims are ready for a FIELD STATION": "{0} 个结论可以拿去野外站了"
+"{0} claims are ready for a FIELD STATION": "{0} 个结论可以拿去野外站了",
+"Your research code is {0}. To have the logs you already shared deleted, send this code with FEEDBACK.": "你的研究代码是 {0}。如果想删除你已经分享的记录，请通过“反馈”发送这个代码。"
 };

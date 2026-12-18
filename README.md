@@ -2,11 +2,19 @@
 
 **Play it in your browser: https://sndxs.github.io/infinity-darwin/** (installable as an app, works offline)
 
+In **English, Español and 中文**. Free, no account, no ads. New here? Read the **[Guide](https://sndxs.github.io/infinity-darwin/guide.html)**, or the page **[for teachers](https://sndxs.github.io/infinity-darwin/teachers.html)**. What the game keeps and sends: **[Privacy and research](https://sndxs.github.io/infinity-darwin/privacy.html)**.
+
 **Species Atlas: https://sndxs.github.io/infinity-darwin/atlas.html**: a god's-eye view of every species in a world
 (lineages, habitats, behaviour puzzles with blurred answers, remnants, DNA and the technology each species inspires).
 
 **Tech Catalogue: https://sndxs.github.io/infinity-darwin/techs.html**: every tech line and its items, essence
 mixtures, medicines, diseases and the medical career.
+
+**Items: https://sndxs.github.io/infinity-darwin/items.html**: the field kit and prices, every medicine, tea and special item, and the materials.
+
+**Library: https://sndxs.github.io/infinity-darwin/library.html**: every book, the science journals, Darwin's challenges and the experiments to try at home.
+
+**Hidden guilds: https://sndxs.github.io/infinity-darwin/guilds.html**: the nine professions, as riddles with optional spoilers.
 
 **Learning Paths: https://sndxs.github.io/infinity-darwin/paths.html**: the eight skills the game assesses, their
 eight levels (Novice to an open Frontier), and every game action placed on the path at its difficulty. With a saved
@@ -31,16 +39,18 @@ Darwin Tower, in the capital city of Meridian.
 Use **FEEDBACK** on the title screen (or in the creator's penthouse). Messages go privately to the
 creator, with no account needed. Press Ctrl+G there to post it publicly as a GitHub issue instead,
 or [open an issue](https://github.com/sndxs/infinity-darwin/issues/new?labels=feedback) directly.
-Ideas, bugs, classroom experiences and science corrections are all welcome, in English or Spanish.
+Ideas, bugs, classroom experiences and science corrections are all welcome, in English, Spanish or Chinese.
 
 ## For teachers
 
 - **CLASSROOM** on the title screen: every student who types the same class code (for example
   `7B-BIOLOGY`) gets the *same* world, so the class can compare notes about the same species.
 - Sessions are short and resumable: the game saves automatically in the browser.
-- **EXPORT MY DATA** at any Testing Station (purple roof) downloads the student's evidence log and skill
-  estimates as a JSON file. Nothing is ever sent anywhere: all data stays on the device.
-- Scores are **formative and low-stakes**. Read **IS IT VALID?** at a Testing Station before using them.
+- **EXPORT MY DATA** at the SKILLS terminal of any town Library downloads the student's evidence log and skill
+  estimates as a JSON file. Games stay on the device: only an anonymous new-player note (language, version, age band)
+  and feedback the student writes are sent. Research logs are asked for only from players aged 18 or older
+  ([privacy](https://sndxs.github.io/infinity-darwin/privacy.html)).
+- Scores are **formative and low-stakes**. Read **IS IT VALID?** at the SKILLS terminal before using them.
   Please do not use them as grades.
 
 ## Run it locally
@@ -137,8 +147,8 @@ server also works. To play a specific world, use `?seed=anything`.
   and essence every 90 steps. Wild-only species (venomous, shy, migratory...) can only be protected in a
   **reserve**: rangers send what they shed every 150 steps, plus a small stipend. Up to 3 of each.
 - Every building has its **name on the facade**. The market also buys your spare supplies.
-- **Testing Stations** (purple roofs) show your skills profile on 7 inquiry constructs, coaching
-  tips, an evidence log, a short diagnostic test, and the assessment's validity argument.
+- The **SKILLS terminal** in every town Library shows your skills profile, coaching tips, an evidence log,
+  a short diagnostic test, and the assessment's validity argument.
 
 ## Architecture
 

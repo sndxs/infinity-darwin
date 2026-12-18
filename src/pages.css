@@ -1,0 +1,31 @@
+/* Shared look of the pages around the game (guide, library, items, teachers, privacy). */
+:root { --paper: #f8f4e8; --card: #fffdf6; --ink: #1d2b26; --muted: #6b675d; --line: #e2dccb; --accent: #8a5a08; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, "Microsoft YaHei", "PingFang SC", monospace; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+header { padding-top: 26px; }
+h1 { margin: 0; font-size: 26px; }
+header p, .lead { color: var(--muted); max-width: 85ch; }
+a { color: var(--accent); }
+nav.toc { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav.toc .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 10px; padding-bottom: 10px; font-size: 13px; }
+h2 { font-size: 19px; margin: 36px 0 6px; scroll-margin-top: 50px; }
+h3 { font-size: 15px; margin: 22px 0 8px; }
+h3 small { color: var(--muted); font-weight: normal; font-size: 12px; }
+h5 { margin: 12px 0 4px; font-size: 13px; }
+h5.sec { color: var(--accent); border-top: 1px dashed var(--line); padding-top: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.card h4 { margin: 0; font-size: 15px; }
+.card p { font-size: 13px; margin: 4px 0; }
+.card p.key { font-weight: bold; }
+.meta { color: var(--muted); font-size: 12px; margin: 2px 0 8px; }
+.tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 10px; background: #efe9d8; margin: 1px 2px 1px 0; }
+details summary { cursor: pointer; color: var(--accent); margin-top: 8px; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); font-size: 13px; margin: 6px 0; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: normal; font-size: 12px; }
+.note { background: #fff6dc; border: 1px solid #ecd9a0; border-radius: 6px; padding: 10px 14px; }
+kbd { background: var(--card); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: inherit; font-size: 13px; }
+footer { margin: 40px auto; color: var(--muted); font-size: 12px; }
+:lang(zh) { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }

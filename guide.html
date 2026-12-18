@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity Darwin · Guide</title>
+  <meta name="description" content="How to play Infinity Darwin, a free Game Boy-style science RPG: controls, the research loop, places, languages, accessibility and FAQ.">
+  <meta property="og:title" content="Infinity Darwin: a science RPG about how science works">
+  <meta property="og:description" content="Explore an endless world, discover species nobody has described, test your ideas and publish. Free, in the browser, in English, Spanish and Chinese.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/pages.css">
+  <style>.wrap { max-width: 900px; } .big { font-size: 17px; } .play { display: inline-block; background: #e0a030; color: #10140f; font-weight: bold; padding: 8px 18px; border-radius: 4px; text-decoration: none; margin: 8px 0; }
+    ol.loop li { margin: 6px 0; } .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }</style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>Infinity Darwin</h1>
+    <p class="big">A Game Boy-style adventure about <b>how science works</b>. You are a field researcher in a world that never ends,
+      full of species nobody has ever described. Find the hidden rules behind how they live, test your ideas where they could fail,
+      and publish what holds up.</p>
+    <a class="play" href="./">▶ PLAY NOW, free in your browser</a>
+    <p>For ages 12 and up · English, Español, 中文 · keyboard, gamepad or one hand · installable, works offline · no account, no ads.</p>
+  </header>
+  <nav class="toc"><div class="wrap"><a href="#start">Getting started</a><a href="#controls">Controls</a><a href="#loop">The research loop</a><a href="#places">Places</a><a href="#options">Languages &amp; accessibility</a><a href="#more">Catalogues</a><a href="#faq">FAQ</a><a href="#credits">Credits</a></div></nav>
+  <main class="wrap">
+
+  <h2 id="start">Getting started</h2>
+  <ol>
+    <li>Press <b>PLAY</b>. On the title screen, choose your <b>LANGUAGE</b> (and READ ALOUD if you like), then <b>NEW WORLD</b>.</li>
+    <li>Tell the game your age band, then create your researcher: a name (a nickname is fine), pronouns and a look.</li>
+    <li>Talk to people in the first town, then walk into the <b>tall grass</b> just outside. Charles Darwin is waiting there.</li>
+    <li>When a creature appears, <b>OBSERVE</b> it, <b>TEST</b> it, and propose a <b>HYPOTHESIS</b>.</li>
+    <li>The game saves on its own; you can also SAVE from the menu. Come back any time: it remembers what you were doing.</li>
+  </ol>
+  <p>Playing with a class? Choose <b>CLASSROOM</b> and type the code your teacher gives you: everyone gets the same world.
+    See the <a href="teachers.html">page for teachers</a>.</p>
+
+  <h2 id="controls">Controls</h2>
+  <table>
+    <tr><th>Action</th><th>Keyboard</th><th>One hand (left / right)</th><th>Gamepad</th></tr>
+    <tr><td>Move</td><td><kbd>←↑↓→</kbd> or <kbd>WASD</kbd></td><td><kbd>WASD</kbd> / arrows</td><td>d-pad or left stick</td></tr>
+    <tr><td>A: talk, choose, next</td><td><kbd>Z</kbd>, <kbd>Space</kbd> or <kbd>J</kbd></td><td><kbd>Space</kbd> / <kbd>J</kbd></td><td>bottom button</td></tr>
+    <tr><td>B: back, cancel</td><td><kbd>X</kbd>, <kbd>Esc</kbd>, <kbd>Q</kbd> or <kbd>K</kbd></td><td><kbd>Q</kbd> / <kbd>K</kbd></td><td>right button</td></tr>
+    <tr><td>Menu</td><td><kbd>Enter</kbd> or <kbd>E</kbd></td><td><kbd>E</kbd> / <kbd>Enter</kbd></td><td>START</td></tr>
+    <tr><td>Run</td><td>hold <kbd>Shift</kbd></td><td><kbd>Shift</kbd></td><td>shoulder buttons</td></tr>
+    <tr><td>Map · sound</td><td><kbd>M</kbd> · <kbd>N</kbd></td><td></td><td>SELECT = map</td></tr>
+  </table>
+  <p>On some screens, START gives a <b>hint</b> (hypotheses) or places <b>pins</b> (map), and LEFT/RIGHT shows your notes as a table.</p>
+
+  <h2 id="loop">The research loop</h2>
+  <ol class="loop">
+    <li><b>Observe.</b> Every species follows hidden rules: what it eats, whom it courts, how it reacts to a number, where it settles.</li>
+    <li><b>Hypothesise.</b> Propose an idea that fits <i>all</i> your notes. The game keeps every idea you crossed out.</li>
+    <li><b>Test where it could fail.</b> Design a test that would prove your idea wrong if it is wrong. One failed prediction refutes it.</li>
+    <li><b>Replicate.</b> Confirm it with several different individuals. Later generations have variants that break the rule: DNA tells them apart.</li>
+    <li><b>Publish.</b> Take your claim and DNA samples to a FIELD STATION. Peer review decides. Rejections happen to every scientist: they tell you what to test next.</li>
+    <li><b>Grow.</b> Papers earn degrees and titles, open tech lines, guilds and grants. Your career screen shows the evidence behind each title.</li>
+  </ol>
+  <p class="note">Teaching in the game is never scored. Titles come only from the evidence of what you did, and the game shows that evidence.</p>
+
+  <h2 id="places">Places</h2>
+  <div class="cols">
+    <div class="card"><h4>Field Station</h4><p>Peer review, DNA sequencing, papers, degrees and the tree of life.</p></div>
+        <div class="card"><h4>Library</h4><p>Books, science journals, the teacher, and the SKILLS terminal: your profile, short tests and EXPORT MY DATA. <a href="library.html">All books</a>.</p></div>
+    <div class="card"><h4>Market</h4><p>Bait, lenses, DNA swabs, journals and field guides. <a href="items.html">All items</a>.</p></div>
+    <div class="card"><h4>Biotech Lab</h4><p>Build the tech each species inspires; mix essences into medicines. <a href="techs.html">All techs</a>.</p></div>
+    <div class="card"><h4>Railway station &amp; ferries</h4><p>Travel far: the farther you go, the more evolved the species.</p></div>
+    <div class="card"><h4>Hidden guilds</h4><p>Museums, hospitals, gardens, teahouses, boathouses… each hides a profession. <a href="guilds.html">Riddles</a>.</p></div>
+    <div class="card"><h4>The sea</h4><p>Swim out and press A to snorkel: a whole world underwater.</p></div>
+  </div>
+
+  <h2 id="options">Languages and accessibility</h2>
+  <ul>
+    <li><b>Languages:</b> English, Español and 中文, on the title screen or in MENU &gt; OPTIONS. The menus, tutorial and main screens are translated;
+      more of the game's stories and books are being translated, and appear in English until then.</li>
+    <li><b>READ ALOUD:</b> the game reads every page, menu and choice with your device's voice, in your language.</li>
+    <li><b>LARGE TEXT</b>, three text speeds (or instant), <b>CALM VISUALS</b> (fewer effects), weather on/off.</li>
+    <li><b>Break reminders</b> every so often (you can turn them off); the game is always saved before.</li>
+    <li>Play with one hand on either side of the keyboard, or with a gamepad.</li>
+  </ul>
+
+  <h2 id="more">Catalogues</h2>
+  <p>For the curious, and for teachers preparing a lesson. They are spoilers, so read them when you want to.</p>
+  <ul>
+    <li><a href="atlas.html">Species Atlas</a>: every family of a world, generation by generation, with blurred answers.</li>
+    <li><a href="techs.html">Tech Catalogue</a>: the 48 tech lines, mixtures and medicine.</li>
+    <li><a href="items.html">Items</a>: field kit, prices, medicines, teas, special items and materials.</li>
+    <li><a href="library.html">Library</a>: every book, the journals, Darwin's challenges and experiments to try at home.</li>
+    <li><a href="guilds.html">The hidden guilds</a>: nine professions, as riddles with optional spoilers.</li>
+    <li><a href="paths.html">Learning paths</a>: the skills the game assesses and the levels of each.</li>
+  </ul>
+
+  <h2 id="faq">FAQ</h2>
+  <h3>Is it free? Do I need an account?</h3>
+  <p>Free, no account, no ads, no in-game purchases. The money in the game is earned by doing research.</p>
+  <h3>Where is my game saved?</h3>
+  <p>In your browser, on your device. Playing in a private window, or clearing site data, loses it. The game warns you if saving fails.</p>
+  <h3>Can I play offline, or install it?</h3>
+  <p>Yes: once loaded, it works offline. Use your browser's "Install app" or "Add to Home Screen".</p>
+  <h3>Does it send any data?</h3>
+  <p>Very little, and never your name. Adults can choose to share research logs. Details: <a href="privacy.html">Privacy and research</a>.</p>
+  <h3>I found a bug, or a science mistake.</h3>
+  <p>Please tell us: FEEDBACK on the title screen or in the menu, or <a href="https://github.com/sndxs/infinity-darwin/issues/new?labels=feedback">open an issue</a>.</p>
+  <h3>Is the science real?</h3>
+  <p>The species are invented, but the method is real: hypotheses that could fail, fair tests, replication, peer review, inheritance and evolution.
+    The books and Darwin's challenges retell real studies. Each design choice in the game is backed by research on learning; see the
+    <a href="https://github.com/sndxs/infinity-darwin">white papers</a>.</p>
+
+  <h2 id="credits">Credits</h2>
+  <p>Created by <b>Sergio Araneda</b>. You can meet him in the game, in the penthouse of the Darwin Tower in Meridian.
+    Built with plain JavaScript and no game engine; the code is on <a href="https://github.com/sndxs/infinity-darwin">GitHub</a>.</p>
+  </main>
+  <footer class="wrap">Infinity Darwin · <a href="privacy.html">Privacy</a> · <a href="teachers.html">For teachers</a></footer>
+  <script type="module" src="src/site.js"></script>
+</body>
+</html>

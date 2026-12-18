@@ -13,7 +13,7 @@
 // electric from the wall, and animals are watched, never kept.
 import { once } from '../ecd/model.js';
 
-const A = {
+export const AT_HOME = {
   'balance:Physics': ['Balance a ruler on a pencil. Put 2 coins on one side; where must 1 coin go on the other side to balance them?',
     'a door handle, a wheelbarrow or scissors'],
   'balance:Chemistry': ['With an adult: put a spoon of baking soda in two cups. Add a little vinegar to one and more to the other. Which fizzes longer?',
@@ -54,7 +54,7 @@ const A = {
 
 // Lines to add after a rule about (key, discipline) is published, or [].
 export function atHome(st, key, disc) {
-  const a = A[`${key}:${disc}`];
+  const a = AT_HOME[`${key}:${disc}`];
   if (!a || !once(st, `home:${key}:${disc}`)) return [];
   return [`TRY IT AT HOME (ask an adult first): ${a[0]}`,
     `WHERE ELSE? Think of one place in your own life where this matters. (One idea: ${a[1]}.)`];

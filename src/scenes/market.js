@@ -62,8 +62,8 @@ export function openMarket(game, town) {
         ui.box(4, 96, 168, 44);
         const k = keys[cur];
         const desc = { bait: 'Gives a specimen +3 patience.', swab: 'Collect a DNA sample in an encounter.', lens: 'Rules out one wrong hypothesis.', journal: 'A new journal issue with 3 papers.', guide: 'Which species live around this town, and in which habitat.' }[k];
-        ui.text(desc || '', 12, 104, { size: 6 });
-        if (k !== 'journal' && k !== 'guide') ui.text(`You have: ${st.bag[k] || 0}`, 12, 118, { size: 6, color: '#736e62' });
+        ui.wrap(desc || '', 152, 6).slice(0, 3).forEach((l, n) => ui.text(l, 12, 102 + n * 8, { size: 6 }));
+        if (k !== 'journal' && k !== 'guide') ui.text(`You have: ${st.bag[k] || 0}`, 12, 128, { size: 6, color: '#736e62' });
       },
       onCancel: menu,
       onSelect: (j) => {

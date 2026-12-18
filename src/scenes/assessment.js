@@ -184,7 +184,7 @@ export class ProfileScene {
     out.push({ t: 'BELIEF ABOUT YOUR LEVEL', color: BLUE, size: 6 });
     s.p.forEach((p, l) => out.push({ t: `${LEVELS[l].padEnd(11)} ${'#'.repeat(Math.round(p * 20)).padEnd(20, '.')} ${Math.round(p * 100)}%`, color: LEVEL_COLORS[l], indent: 2 }));
     out.push({ t: `based on ${s.n} pieces of evidence`, color: MUTED, indent: 2 });
-    out.push({ t: `Open rating: ${s.rating.toFixed(2)}  (Expert ~1.5, Doctor ~3.5, no upper limit)`, color: MUTED, indent: 2 });
+    this.wrapInto(ui, out, `Open rating: ${s.rating.toFixed(2)}  (Expert ~1.5, Doctor ~3.5, no upper limit)`, { color: MUTED, indent: 2 });
     out.push({ t: '' });
     out.push({ t: 'EVIDENCE', color: BLUE, size: 6 });
     const e = ensureEcd(st);

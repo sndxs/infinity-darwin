@@ -3,7 +3,7 @@ export const GAME_TITLE = 'INFINITY DARWIN';
 // Version 3 (OCEANA): seas, ports, ship voyages, islands, libraries and the
 // flow model. Its saves use their own key: v1 saves stay in the browser but
 // are not loaded, because the world and the ECD model changed too much.
-export const GAME_VERSION = 'v4 SELF-IMPROVEMENT VIA PAPERS';
+export const GAME_VERSION = 'v4 · DECEMBER 2026';
 
 export const TILE = 16;            // pixels per tile
 export const VIEW_W = 11;          // tiles visible horizontally

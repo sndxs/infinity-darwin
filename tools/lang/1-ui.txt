@@ -30,7 +30,7 @@ ERASE & START ||| BORRAR Y EMPEZAR ||| 删除并开始
 Start a new world? Your saved ||| ¿Empezar un mundo nuevo? Tu partida ||| 开始一个新世界？你保存的
 journey will be overwritten. ||| guardada se borrará. ||| 旅程将被覆盖。
 a field guide to an endless world ||| guía de campo de un mundo sin fin ||| 无尽世界的野外指南
-v4 SELF-IMPROVEMENT VIA PAPERS ||| v4 MEJORAS A PARTIR DE ARTÍCULOS ||| v4 依据论文的自我改进
+v4 · DECEMBER 2026 ||| v4 · DICIEMBRE 2026 ||| v4 · 2026 年 12 月
 Type the class code your teacher gave you. ||| Escribe el código de clase que te dio tu profe. ||| 输入老师给你的班级代码。
 Everyone with the same code explores ||| Todos los que usan el mismo código exploran ||| 使用同一代码的人
 the SAME world and the same species. ||| el MISMO mundo y las mismas especies. ||| 探索同一个世界和同样的物种。
@@ -155,3 +155,4 @@ you were testing an idea about the {0} ||| estabas probando una idea sobre {0} |
 your plan was to look for a {0} ||| tu plan era buscar un {0} ||| 你的计划是寻找{0}
 your claim on the {0} is ready for a FIELD STATION ||| tu afirmación sobre {0} está lista para una ESTACIÓN DE CAMPO ||| 你关于{0}的结论可以拿去野外站了
 {0} claims are ready for a FIELD STATION ||| {0} afirmaciones están listas para una ESTACIÓN DE CAMPO ||| {0} 个结论可以拿去野外站了
+Your research code is {0}. To have the logs you already shared deleted, send this code with FEEDBACK. ||| Tu código de investigación es {0}. Para que se borren los registros que ya compartiste, envía este código con OPINIONES. ||| 你的研究代码是 {0}。如果想删除你已经分享的记录，请通过“反馈”发送这个代码。
