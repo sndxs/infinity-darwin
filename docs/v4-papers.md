@@ -121,6 +121,7 @@ solo del modelo ECD.
 | 102 | Las del ciclo 84; Darken & Sibert 1996 (orientarse con puntos de referencia, ciclo 72); segundo punto de la lista del ciclo 100 | **El mapa, con voz.** Con READ ALOUD, al abrir el mapa o cambiar el zoom se dice el zoom y el pueblo más cercano, con la distancia en pasos y la dirección («Nearest town: Heronford, about 69 steps south-west»), o «You are in …» si estás en él. | `map.js` |
 | 103 | Las de los ciclos 84 y 92 (WCAG 4.1.2: nombre y valor); tercer punto de la lista del ciclo 100 | **Creación de personaje con voz.** Con READ ALOUD, cada fila de la creación de personaje dice su nombre y su valor al cambiar («pronouns: he/him», «skin tone: 2 / 8»). La casilla del nombre ya es un campo de texto real, que los lectores de pantalla anuncian solos. | `create.js` |
 | 104 | Game Accessibility Guidelines («las opciones de accesibilidad deben estar disponibles antes de empezar a jugar»); límite anotado en el ciclo 103 | **READ ALOUD desde la pantalla de título.** Una nueva opción del título prende o apaga la voz antes de crear el personaje, así ayuda desde el primer minuto. El menú del título también se lee. | `title.js` |
+| 105 | Las del ciclo 84; siguiente punto de la lista del ciclo 100 | **Árbol de familias con voz.** Con READ ALOUD, el árbol dice la familia, la especiación y la especie marcada («Math family, split 1: Wasanut»), si su ADN está secuenciado, o «not found yet». | `tree.js` |
 
 ---
 
@@ -2706,6 +2707,13 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - el menú del título dice la opción marcada (con la voz prendida);
   - la preferencia es la misma de OPTIONS, así que la elección se mantiene en la partida.
 - **Verificación:** captura del título con las cuatro opciones dentro del recuadro. Al elegir la opción, la voz se prende, dice «Read aloud is on.», la etiqueta pasa a ON, y al elegirla otra vez vuelve a OFF.
+
+## Ciclo 105: el árbol, de oído (2026-12-18)
+
+- **Fuentes:** las del ciclo 84. Es el siguiente punto pendiente del ciclo 100. El árbol es un dibujo de casillas y líneas, así que la voz dice en palabras lo que la casilla marcada representa.
+- **Cambio:** `TreeScene.update` habla cada vez que cambian la fila o la especiación marcadas. Dice la disciplina de la familia y el número de especiación, y luego el nombre de la especie (con «DNA sequenced» si corresponde) o «not found yet».
+- **Pendiente actualizado:** quedan el formulario de opinión (su campo de texto ya es un elemento real del navegador), los desafíos de Darwin y el escenario.
+- **Verificación:** se oyó «Math family, split 1: Wasanut.» y, a la derecha, «Math family, split 2: not found yet.».
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

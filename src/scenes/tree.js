@@ -6,6 +6,7 @@
 import { speciesById, getSpecies, DISCIPLINES, DISC_INFO, PLANT_BASE, TIER_DISTANCE, isPlantFamily, branchOf } from '../species.js';
 import { variantFreq } from '../noise.js';
 import { INK, MUTED } from '../ui.js';
+import { speak } from '../prefs.js';
 
 const GREEN = '#2e9a4a', GREY = '#b8b0a0';
 const X0 = 22, DX = 11, Y0 = 24, DY = 9, ROWS = 9, COLS = 14;
@@ -50,6 +51,13 @@ export class TreeScene {
     if (inp.pressed('left')) this.tier = Math.max(0, this.tier - 1);
     if (inp.pressed('right')) this.tier = Math.min(r.last, this.tier + 1);
     this.tier = Math.min(this.tier, r.last);
+    // READ ALOUD (cycle 105): the species under the cursor, or that it is unknown
+    const key = `${this.row}:${this.tier}`;
+    if (this.said !== key) {
+      this.said = key;
+      const st = this.game.state, sp = getSpecies(st.seed, r.family, this.tier), known = !!st.journal[sp.id];
+      speak(`${r.disc} family, split ${this.tier}: ${known ? `${sp.name}${this.seqd(r.family, this.tier) ? ', DNA sequenced' : ''}` : 'not found yet'}.`);
+    }
     if (this.row < this.top) this.top = this.row;
     if (this.row >= this.top + ROWS) this.top = this.row - ROWS + 1;
     if (this.tier < this.left) this.left = this.tier;
