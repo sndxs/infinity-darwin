@@ -106,12 +106,39 @@ export class InteriorScene {
     if (!this.blocked(p.x + dx, p.y + dy, p)) {
       p.start(dx, dy, inp.down('run') ? RUN_TIME : STEP_TIME);
       this.justMoved = true;
-    } else this.justMoved = false;
+    } else {
+      this.justMoved = false;
+      // walking into someone: after a moment they make way
+      const who = this.npcs.find((n) => n.x === p.x + dx && n.y === p.y + dy && !n.moving && !n.fixed);
+      if (who) { this.pushT = (this.pushT || 0) + dt; if (this.pushT > 0.35) { this.pushT = 0; this.stepAside(who); } } else this.pushT = 0;
+    }
+  }
+
+  // The doorway inside (the mat and the tiles around it) stays clear.
+  entryway(x, y) {
+    const m = this.room.mat;
+    return Math.abs(x - m.x) + Math.abs(y - m.y) <= 1;
+  }
+
+  // nobody loiters in front of a counter: that is where you talk to the clerk
+  counterFront(x, y) {
+    return (this.room.tile(x, y - 1) === T.COUNTER || this.room.tile(x, y - 1) === T.DESK) && this.room.npcs.some((m) => m.fixed && m.x === x && m.y === y - 2);
+  }
+
+  stepAside(n) {
+    const opts = Object.entries(DIRS).map(([d, [dx, dy]]) => ({ d, dx, dy, x: n.x + dx, y: n.y + dy }))
+      .filter((o) => !this.blocked(o.x, o.y, n) && !this.entryway(o.x, o.y) && !this.counterFront(o.x, o.y));
+    if (!opts.length) return false;
+    const o = opts[Math.floor(Math.random() * opts.length)];
+    n.dir = o.d; n.start(o.dx, o.dy, STEP_TIME * 1.2);
+    n.wait = 2 + Math.random() * 2;
+    return true;
   }
 
   updateNPC(n, dt) {
     if (n.moving) { n.advance(dt); return; }
     if (n.fixed) return;
+    if ((this.entryway(n.x, n.y) || this.counterFront(n.x, n.y)) && this.stepAside(n)) return;
     n.wait -= dt;
     if (n.wait > 0) return;
     n.wait = 1.5 + Math.random() * 2.5;
@@ -121,8 +148,8 @@ export class InteriorScene {
     const [dx, dy] = DIRS[n.dir];
     const tx = n.x + dx, ty = n.y + dy;
     if (Math.abs(tx - n.homeX) > 2 || Math.abs(ty - n.homeY) > 2) return;
-    // nobody loiters in front of a counter: that is where you talk to the clerk
-    if ((this.room.tile(tx, ty - 1) === T.COUNTER || this.room.tile(tx, ty - 1) === T.DESK) && this.room.npcs.some((m) => m.fixed && m.x === tx && m.y === ty - 2)) return;
+    if (this.counterFront(tx, ty) || this.entryway(tx, ty)) return;
+    if (Math.abs(tx - this.player.x) + Math.abs(ty - this.player.y) <= 1) return; // not right next to you
     if (!this.blocked(tx, ty, n)) n.start(dx, dy, STEP_TIME * 1.5);
   }
 

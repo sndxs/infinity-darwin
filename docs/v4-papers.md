@@ -68,6 +68,7 @@ solo del modelo ECD.
 | 49 | Segunda lista, qué mundo es este (14-16, 32-42, 48) | **Un mundo modelo, dicho una vez.** El creador responde «WHAT IS THIS WORLD?»: un modelo para hacer ciencia, con criaturas inventadas y biología real, gente que vive ahí hace milenios, la historia de la Tierra en las bibliotecas y Charles como retrato de Darwin. El espíritu del pueblo es una lámpara con historias escritas; biología solo real (doble hélice); papers ajenos usan el nombre local; Charles cruza el mar en ferry; el continente de casa tiene nombre; monedas al museo más cercano. Detalle en `docs/registro-inconsistencias.md` | `scenes/creator.js`, `darwin.js`, `pet.js`, `scenes/guild.js`, `genetics.js`, `scenes/library.js`, `gen/geo.js`, `gen/fund.js`, `gen/interiors.js`, `scenes/overworld.js` y otros |
 | 50 | Segunda lista, ciencia, tecnología, instituciones y presentación (43-47, 49-52) | **Sin atajos mágicos.** La lupa y la tecnología descartan ideas con una observación real que entra a tus notas; objetos médicos como barreras e higiene, no «la sangre aprende»; ingresos pasivos como regalías por tus diseños; gremios con publicación abierta y revisión por especialistas; becas del fondo del continente; errores de conexión dichos dentro del mundo; A = Z y B = X explicado; los 8 hábitats nombrados. Detalle en `docs/registro-inconsistencias.md` | `scenes/encounter.js`, `gen/techdata.js`, `gen/gadgets.js`, `scenes/guild.js`, `scenes/menu.js`, `scenes/grants.js`, `gen/officer.js`, `scenes/flow.js`, `darwin.js`, `gen/dialogue.js`, `scenes/creator.js` |
 | 51 | Culturas por continente (pedido del usuario) | **Cada continente construye y se viste a su manera.** Motor `gen/culture.js`: 12 tradiciones (11 inspiradas en tradiciones humanas reales y 2 inventadas, más la de casa) elegidas según el clima, mezcladas con un socio comercial; `architecture.js` pinta techos, muros, ventanas, puertas, bases y adornos; la ropa (prendas, sombreros, tramas) en `sprites.js`. |
+| 52 | NPC que bloquean caminos y puertas (pedido del usuario) | **La gente deja libre el paso.** Regla única `clearway.js`; ubicación inicial y movimiento la respetan; abren paso si chocas con ellos y vuelven a casa por el camino más corto. |
 
 ---
 
@@ -1912,6 +1913,32 @@ Pedido: expresar la cultura de cada continente en la arquitectura de las casas y
 - Nieve sobre pasto en un continente helado.
 - Los NPC de interiores visten la ropa local.
 - Sin errores de consola.
+
+## Ciclo 52: los NPC no bloquean caminos ni entradas (2026-12-18)
+
+Pedido: a veces los NPC se paraban en caminos o frente a las puertas y bloqueaban el paso.
+
+- **Regla única (`src/clearway.js`).** Nadie se queda quieto en:
+  - caminos, puentes, rieles, cruces, muelles, andenes, puertas y felpudos;
+  - la casilla frente a una puerta, un letrero o un tablón de anuncios.
+- **Ubicación inicial.**
+  - Los habitantes de los pueblos (`towns.js`) y los caminantes (`wanderers.js`) nunca aparecen en esas casillas.
+  - Los viajeros y guardaparques, que antes se paraban en el camino, ahora se ponen al lado.
+  - Dentro de los edificios (`interiors.js`), el felpudo y las casillas que lo rodean quedan libres.
+- **Movimiento (`overworld.js`, `interior.js`).**
+  - Al pasear, un NPC nunca entra a esas casillas, ni a una casilla junto al jugador, así que siempre se puede pasar.
+  - En los interiores tampoco se acerca al felpudo ni se para frente al mostrador.
+- **Abrir paso.**
+  - Si caminas contra alguien, tras 0,35 s se corre a una casilla libre.
+  - Si quedó lejos de casa, vuelve por el camino más corto (búsqueda en anchura dentro del pueblo).
+  - Puede cruzar un camino, pero nunca se detiene en él.
+
+**Verificación (semilla 286).**
+- 49 pueblos y 412 caminantes: ningún NPC aparece en una casilla libre de paso.
+- 4 pueblos simulados unos 10 minutos de paseo cada uno:
+  - nadie se detiene en un camino salvo el fotograma entre dos pasos;
+  - los empujados al otro lado de la calle vuelven a casa en 0,7 a 6,9 s.
+- 24 interiores simulados: nadie se detiene en la entrada ni frente al mostrador.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

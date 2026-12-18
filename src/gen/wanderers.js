@@ -4,6 +4,7 @@
 // their spot, share local news and tips, and some give you a small gift the
 // first time you talk to them.
 import { cultureAt, dressPal } from './culture.js';
+import { keepClear } from '../clearway.js';
 import { REGION } from '../config.js';
 import { T, isSolid } from '../tiles.js';
 import { RNG, hash32 } from '../rng.js';
@@ -52,7 +53,11 @@ export function wanderersOf(world, node) {
       if (inTown(x, y) || list.some((w) => Math.abs(w.homeX - x) + Math.abs(w.homeY - y) < 6)) continue;
       const t = world.tile(x, y);
       if (!walkable(t) || world.itemAt(x, y)) continue;
-      if (onRoad && t !== T.PATH && tries < 30) continue;
+      // nobody stands on the road itself (clearway.js); travellers and rangers
+      // keep to its side
+      if (keepClear((a, b) => world.tile(a, b), x, y)) continue;
+      const besideRoad = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => world.tile(x + dx, y + dy) === T.PATH);
+      if (onRoad && !besideRoad && tries < 30) continue;
       spot = { x, y };
     }
     if (!spot) continue;

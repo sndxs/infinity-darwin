@@ -8,6 +8,7 @@ import { characterSprite, supplySprite, specimenSprite } from '../sprites.js';
 import { petSpecies, openPetMenu, drawSpirit, spiritHue, petHealth } from '../pet.js';
 import { drawTiles } from '../render.js';
 import { drawArchitecture } from '../architecture.js';
+import { keepClear } from '../clearway.js';
 import { cultureOfContinent } from '../gen/culture.js';
 import { RNG, hash32 } from '../rng.js';
 import { wildSpecies, focusedSpecies, plantAt, speciesById, HABITATS, DISCIPLINES } from '../species.js';
@@ -174,6 +175,9 @@ export class OverworldScene {
       this.justMoved = true;
     } else {
       this.justMoved = false;
+      // walking into someone: after a moment they make way
+      const who = this.npcs.find((n) => n.x === p.x + dx && n.y === p.y + dy && !n.moving && !n.darwin);
+      if (who) { this.pushT = (this.pushT || 0) + dt; if (this.pushT > 0.35) { this.pushT = 0; this.stepAside(who); } } else this.pushT = 0;
       if (d === 'up' && this.world.tile(p.x, p.y - 1) === T.DOOR) this.enter(p.x, p.y - 1);
     }
   }
@@ -367,8 +371,79 @@ export class OverworldScene {
     }));
   }
 
+  // Roads, bridges, rails and the fronts of doors, signs and boards are
+  // never where people stand (clearway.js).
+  clearWay(x, y) { return keepClear((a, b) => this.world.tile(a, b), x, y); }
+
+  // A tile an NPC may step onto. Wandering on its own it also keeps within
+  // reach of home and never steps right next to you (so you can always walk
+  // past); making way for you (roam false) it only needs a free, clear tile.
+  npcCanStep(n, tx, ty, roam = true) {
+    if (n.town) {
+      const b = n.town.bounds;
+      if (tx <= b.x0 || tx >= b.x1 || ty <= b.y0 || ty >= b.y1) return false;
+    } else if (this.world.townAtTile(tx, ty)) return false; // wanderers stay out in the wild
+    if (this.clearWay(tx, ty) || this.blocked(tx, ty, n)) return false;
+    if (!roam) return true;
+    const R = n.wanderer ? 4 : 3;
+    if (Math.abs(tx - n.homeX) > R || Math.abs(ty - n.homeY) > R) return false;
+    return Math.abs(tx - this.player.x) + Math.abs(ty - this.player.y) > 1;
+  }
+
+  // Step off the way: to the free tile nearest home (false if there is none).
+  stepAside(n) {
+    if (n.moving || n.darwin) return false;
+    const opts = Object.entries(DIRS).map(([d, [dx, dy]]) => ({ d, dx, dy, x: n.x + dx, y: n.y + dy }))
+      .filter((o) => this.npcCanStep(n, o.x, o.y, false))
+      .sort((a, b) => (Math.abs(a.x - n.homeX) + Math.abs(a.y - n.homeY)) - (Math.abs(b.x - n.homeX) + Math.abs(b.y - n.homeY)));
+    if (!opts.length) return false;
+    const o = opts[0];
+    n.dir = o.d; n.start(o.dx, o.dy, STEP_TIME * 1.2);
+    n.wait = 2 + Math.random() * 2;
+    return true;
+  }
+
+  // The first step of the shortest walk back into an NPC's home range (a
+  // breadth-first search; roads may be walked along, never stood on).
+  homeStep(n) {
+    const R = n.wanderer ? 4 : 3, LIM = 24;
+    const goal = (x, y) => Math.abs(x - n.homeX) <= R && Math.abs(y - n.homeY) <= R && !this.clearWay(x, y);
+    const key = (x, y) => `${x},${y}`;
+    const seen = new Map([[key(n.x, n.y), null]]);
+    const q = [[n.x, n.y]];
+    for (let qi = 0; qi < q.length && qi < 1500; qi++) {
+      const [x, y] = q[qi];
+      if (goal(x, y) && (x !== n.x || y !== n.y)) {
+        let k = key(x, y), prev = seen.get(k);
+        while (prev && prev.from !== key(n.x, n.y)) { k = prev.from; prev = seen.get(k); }
+        return prev ? prev.d : null;
+      }
+      for (const [d, [dx, dy]] of Object.entries(DIRS)) {
+        const nx = x + dx, ny = y + dy, k = key(nx, ny);
+        if (seen.has(k) || Math.abs(nx - n.homeX) > LIM || Math.abs(ny - n.homeY) > LIM) continue;
+        if (n.town) { const bb = n.town.bounds; if (nx <= bb.x0 || nx >= bb.x1 || ny <= bb.y0 || ny >= bb.y1) continue; }
+        if (this.blocked(nx, ny, n)) continue;
+        seen.set(k, { from: key(x, y), d });
+        q.push([nx, ny]);
+      }
+    }
+    return null;
+  }
+
   updateNPC(n, dt) {
     if (n.moving) { n.advance(dt); return; }
+    const R = n.wanderer ? 4 : 3;
+    const away = Math.abs(n.x - n.homeX) > R || Math.abs(n.y - n.homeY) > R;
+    const onWay = this.clearWay(n.x, n.y);
+    // on a road or in a doorway: off it at once (to the side, or on toward
+    // home); made way far from home: walk back
+    if (onWay || away) {
+      if (onWay && !away && this.stepAside(n)) return;
+      if (n.wait > 0 && !onWay) { n.wait -= dt; return; }
+      const d = this.homeStep(n);
+      if (d) { const [dx, dy] = DIRS[d]; n.dir = d; n.start(dx, dy, STEP_TIME * 1.3); n.wait = 0.4; return; }
+      if (onWay && this.stepAside(n)) return;
+    }
     n.wait -= dt;
     if (n.wait > 0) return;
     n.wait = 1 + Math.random() * 2.5;
@@ -378,13 +453,7 @@ export class OverworldScene {
     if (Math.random() < 0.35) return; // just look around
     const [dx, dy] = DIRS[d];
     const tx = n.x + dx, ty = n.y + dy;
-    if (n.town) {
-      const b = n.town.bounds;
-      if (tx <= b.x0 || tx >= b.x1 || ty <= b.y0 || ty >= b.y1) return;
-    } else if (this.world.townAtTile(tx, ty)) return; // wanderers stay out in the wild
-    const R = n.wanderer ? 4 : 3;
-    if (Math.abs(tx - n.homeX) > R || Math.abs(ty - n.homeY) > R) return;
-    if (!this.blocked(tx, ty, n)) n.start(dx, dy, STEP_TIME * 1.4);
+    if (this.npcCanStep(n, tx, ty)) n.start(dx, dy, STEP_TIME * 1.4);
   }
 
   interact() {

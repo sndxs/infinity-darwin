@@ -10,6 +10,7 @@ import { guildFor, PROFS } from './professions.js';
 import { coastDistance, isOcean } from './geo.js';
 import { spurInTown } from './rails.js';
 import { cultureAt, dressPal } from './culture.js';
+import { keepClear } from '../clearway.js';
 
 const HAIR = ['#3a2a1a', '#8a5a2a', '#e0c050', '#c04030', '#303030', '#d0d0d0', '#2a4a8a'];
 const SKIN = ['#f8d0a8', '#e0a878', '#a86a48', '#f0c098', '#7a4a30'];
@@ -139,6 +140,7 @@ export function buildTown(seed, node, r) {
     if (nx === x && (ny === y + 1 || ny === y)) continue;
     if (town.npcDefs.some((d) => d.x === nx && d.y === ny)) continue;
     if (town.buildings.some((b) => b.door.x === nx && b.door.y + 1 === ny)) continue;
+    if (keepClear((tx, ty) => townTile(town, tx, ty, T.GRASS), nx, ny)) continue; // off the streets and doorways
     town.npcDefs.push({ x: nx, y: ny, pal: dressPal(randomPal(r), town.culture, nx * 7 + ny), lineSeed: r.int(0, 1e9) });
   }
   return town;
