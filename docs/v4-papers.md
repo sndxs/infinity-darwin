@@ -1861,3 +1861,114 @@ Decisiones del usuario, una por una, sobre las dos listas de inconsistencias.
     nacionales. Donde se cría una especie salvaje hay un guardabosques, y la crianza sigue las reglas
     de esa zona.
 - Se dejan así: H2 (Darwin conoce el ADN) y H5 (revisión por pares instantánea).
+
+## Pendientes: segunda lista de inconsistencias (2026-12-18)
+
+Lista pedida por el usuario: inconsistencias narrativas en sentido amplio, incluidas las mecánicas y
+cómo se relacionan con la historia. Todavía no se decide nada. ⚠️ = salió de un cambio de los
+ciclos 41 a 45.
+
+**Primera tanda (1 a 16)**
+1. ⚠️ Con calendario, muchas duraciones siguen en pasos (vacuna 1000, humo 120, granjas, enfermedades).
+2. ⚠️ «Esta temporada» del mercado y la farmacia cambia cada 500 pasos (la estación dura 1440); el
+   ferry dice «no sale esta temporada» sin relación con las estaciones.
+3. ⚠️ Granjas y jardines producen igual en invierno; las reservas de migrantes envían lo que sueltan
+   aunque la especie se haya ido.
+4. ⚠️ «Migrante» (reloj) y «migra, no se puede criar» (granjas) se deciden por separado y no
+   coinciden.
+5. ⚠️ Mismas estaciones en todo el mundo: escarcha en continentes tropicales, sin hemisferios ni
+   temporada seca.
+6. ⚠️ Los encuentros siempre se ven de día, también los nocturnos; bajo el mar no oscurece.
+7. ⚠️ La noche no cambia tiendas, trenes ni vecinos; nadar en invierno enfría igual; el capítulo
+   «esperas hasta el amanecer» no mueve el reloj.
+8. La mascota: una criatura salvaje (incluso venenosa o «solo salvaje») te acompaña, contra «sin
+   capturas»; y el juego dice que esa especie no se puede tener porque entra en pánico tras las cercas.
+9. Granjas y reservas te envían cosas a cualquier lugar, también a otro continente.
+10. Partes y esencias de criaturas salvajes como materiales, sin explicar si se las quitas o las
+    sueltan solas.
+11. ⚠️ Vocabulario de generaciones tras «primos, no abuelos»: «GEN 3», «parent generation», «parent
+    or child generation» (árbol), «tres generaciones seguidas», «across N generations».
+12. Nadie explica por qué los linajes cambian con la distancia al primer pueblo.
+13. ⚠️ El fondo y la feria pagan dos veces por los mismos vínculos de linaje.
+14. ⚠️ Las monedas van «al museo del pueblo», pero solo hay museo en pueblos con gremio de
+    entomología o geología.
+15. ⚠️ La curadora dice siempre «acuñadas lejos, comercio al otro lado del mar»; la opción dice
+    «quedártelas» y el texto dice que las vendes.
+16. El espíritu del pueblo brilla, zumba y recuerda: no queda claro si es real o un símbolo, en un
+    juego que enseña a creer solo con evidencia.
+
+**Tiempo y clima**
+17. ⚠️ El eclipse «a mediodía» puede salir de noche; la gran migración puede pasar en invierno; ambos
+    duran minutos reales.
+18. Tormenta, niebla y río crecido existen solo en las escenas de historia: el mapa nunca tiene clima.
+19. En los encuentros con plantas «se pone el sol: no más pruebas hoy» a cualquier hora, y los
+    encuentros no gastan tiempo del reloj.
+20. ⚠️ Night Compass, Moon Chart, Tide Clock y Star Chart: no hay luna, mareas ni cielo; el Night
+    Compass funciona igual de día; el Star Chart «lee el cielo» para saber quién vive ahí (suena a
+    astrología).
+21. Las ventanas de las casas muestran «hierba alta meciéndose» en pueblos de desierto o nieve, y de
+    día aunque sea de noche.
+22. Los teletransportes (baliza, Astrolabe, Dune Glider) chocan con los viajes visibles en tren y
+    ferry, y no avanzan el reloj.
+
+**Criaturas y ética**
+23. A los voluntarios humanos se les «tira cebo» («You toss some bait. Humans settles down») y
+    «no se quedan quietos» como un animal: las mecánicas de criaturas aplicadas a personas.
+24. La mascota interviene en los experimentos (deja comida, espanta presas, salpica agua): variables
+    sin control y molestias al animal estudiado.
+25. Los naufragios se saquean («salvage 30 cr»), mientras que las monedas antiguas se tratan como
+    patrimonio.
+26. Las plantas raras silvestres se recolectan para jardines o herbarios sin permiso ni
+    guardaparques, aunque los animales salvajes están protegidos.
+27. El señuelo saca a una especie de su hábitat, en contra de la idea de zonas protegidas.
+28. El fondo del parque te paga por los conteos que hace el guardaparques.
+
+**Linaje y premios**
+29. ⚠️ El consejo de Darwin dice que las variantes están «lejos de aquí» y se activa por distancia;
+    ahora dependen de la dificultad (flow).
+30. ⚠️ La estación de campo dice que «especies nuevas, con papers y premios más grandes, viven cerca
+    de otros pueblos»; con flow aparecen en cualquier parte.
+31. El premio por vínculo lo paga el fondo del continente donde estás parado, no el de donde vive la
+    especie.
+
+**Qué mundo es este**
+32. Libros de historia real (el Beagle, Londres, Viena, Eratóstenes y «la Tierra redonda») en un
+    mundo infinito donde «nadie encontró el borde».
+33. Animales reales conocidos (cabras, vacas, gallinas, abejas, mariquitas, pavo real) conviven con
+    criaturas salvajes que son todas nuevas.
+34. Biología inventada (ADN de triple hélice, conchas de cristal) mientras se enseña biología real.
+35. Museos con 200 años de insectos y herbarios con nombres en latín, pero ninguna especie está
+    descrita.
+36. Otros investigadores publican papers sobre especies que solo tú «describes» y nombras.
+37. Lenguaje de colonia («primer puesto», «expedición», «Frontier Society») junto a pueblos que
+    viven ahí hace miles de años y conocen a las criaturas.
+38. El origen se llama «first outpost», «first town», «home» y también tiene nombre propio
+    (Ironfall).
+39. Tres ideas del mundo que no encajan: el mundo real (Darwin, John Snow), la simulación (glitch,
+    números verdes, píldoras) y el creador en el penthouse («yo hice este mundo»).
+40. La Darwin Tower lleva el nombre de un Darwin que está vivo y pasea por el campo.
+41. Darwin aparece a tu lado aunque cruces el mar, y aun así escribe una carta diciendo que «cruzó
+    el mar».
+42. El continente de casa no tiene nombre; todos los continentes tienen la misma cultura (nombres en
+    inglés, las mismas instituciones) aunque «todo es nuevo» al llegar.
+
+**Ciencia y tecnología**
+43. Objetos que descartan hipótesis sin evidencia: la lupa («rule out one wrong hypothesis»),
+    Predator Eye, Fibonacci Engine, Tally Feather. Colony Brain hace experimentos por ti.
+44. Tecnología sobrehumana o seudomédica: «te vuelves pez», un suero da inmunidad para siempre, un
+    espejo evita la fiebre (la fiebre es un germen).
+45. Aparatos que venden solos mientras viajas (molino, alambique, espejo solar, baterías): ¿a quién?
+46. Las especies y plantas son «de Matemática» o «de Física» («té de una planta de MATEMÁTICA»): la
+    categoría escolar se cuela en la historia.
+47. Los gremios guardan «secretos del oficio» y los revisores no revisan temas de otro gremio,
+    mientras que los dilemas enseñan ciencia abierta.
+48. El espíritu te «muestra un recuerdo» que cuenta como observación: un dato de fuente sobrenatural.
+
+**Instituciones y presentación**
+49. Fondos paralelos: «National Science Fund» (no hay naciones), Helix Trust y Frontier Society por
+    videollamada desde la biblioteca, además de las oficinas del fondo de cada continente.
+50. Si falla la conexión, la oficina de becas habla de «Claude API credentials» y del README: se rompe
+    la ficción.
+51. Los textos dicen A y B, pero las teclas son Z y X.
+52. Los consejos de Darwin y la intro listan 4 hábitats; hay 9 (nieve, juncos, selva, pasto seco,
+    kelp...).
