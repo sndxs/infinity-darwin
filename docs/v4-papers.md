@@ -102,6 +102,7 @@ solo del modelo ECD.
 | 83 | Ainsworth 2006, *Learning and Instruction* (marco DeFT: funciones de las representaciones múltiples); Tabak & Reiser 2008 y Lehrer & Schauble 2004 (organizar datos para ver patrones) | **Las notas en TABLA.** En la pantalla de hipótesis, ◀▶ cambia entre la lista (las 10 últimas notas) y una tabla con TODAS las notas agrupadas por caso, con su cuenta («EATS x2») y los casos con resultados que chocan arriba. | `encounter.js` |
 | 84 | Wood, Moxley, Tighe & Wagner 2018, *Journal of Learning Disabilities* (metaanálisis de texto a voz, d ≈ 0,35 en comprensión); Game Accessibility Guidelines («salida de voz del texto en pantalla») | **READ ALOUD.** Nueva opción (apagada por defecto): cada página de diálogo se lee con la voz del propio navegador. Las palabras en MAYÚSCULAS de énfasis se dicen como palabras, no letra por letra, y el ritmo sigue la velocidad de texto. Nada sale del dispositivo. | `prefs.js`, `dialog.js`, `menu.js` |
 | 85 | Prueba de regresión (sin paper nuevo: control de calidad después de 31 ciclos) | **Partida automática larga** con el mundo 2027, texto instantáneo: unos 2,5 minutos, 109 pasos, 10 encuentros, 1 paper aceptado, y visitas a la estación de campo, el mercado, el laboratorio de biotecnología y la estación de pruebas. **Cero errores** en la consola. | (ninguno) |
+| 86 | Wood & Wood 1999 (tutoría contingente: ayudar solo lo necesario); Aleven, Stahl, Schworm, Fischer & Wallace 2003, *Review of Educational Research* (búsqueda de ayuda en entornos de aprendizaje) | **PISTA a pedido.** En la pantalla de hipótesis, START da una pista que cada vez dice un poco más: (1) cuántas ideas siguen en pie y qué prueba las haría discrepar; (2) dos ideas concretas para comparar; (3) un caso que las separa. Nunca cuenta en contra. | `encounter.js` |
 
 ---
 
@@ -2492,6 +2493,21 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - visitas al mercado, al laboratorio de biotecnología y a la estación de pruebas;
   - **0 errores.**
   - Junto con la partida del ciclo 78 (semilla 4242, unos 80 s, 0 errores), cubre el camino principal del juego.
+
+## Ciclo 86: pistas que crecen solo si las pides (2026-12-18)
+
+- **Fuentes:**
+  - Wood & Wood 1999: la tutoría contingente funciona mejor. Se da poca ayuda primero y más solo si el aprendiz sigue atascado; después se vuelve a retirar;
+  - Aleven et al. 2003: los entornos de aprendizaje ayudan más cuando la ayuda es fácil de pedir y está graduada, de la pista general a la concreta.
+  - El juego guiaba mucho la primera vez (ciclos 4 y 7), pero quien se atascaba más tarde no tenía a quién preguntar.
+- **Cambio:** en la pantalla de hipótesis, START pide una pista. Cada pedido dice un poco más:
+  1. «4 ideas still fit all your notes. Which test would make them DISAGREE?»
+  2. «Compare these two: "Eats leaves; size 3 max" and "Eats leaves and fruit".»
+  3. «Try green berry 1. The first idea says NO, the second says EATS. Whatever happens, one of them falls.» El caso se busca entre todas las entradas del puzzle.
+  - Hay casos especiales para cuando queda una sola idea («pruébala donde las tachadas decían otra cosa») o ninguna («¿hay VARIANTES?»).
+  - La línea de ayuda de la pantalla dice «START: hint».
+  - Las pistas NO se registran como evidencia ni bajan nada: pedir ayuda es parte de investigar.
+- **Verificación:** los tres pasos, con el Pavar y 4 ideas en pie.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

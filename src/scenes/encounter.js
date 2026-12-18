@@ -555,6 +555,26 @@ export class EncounterScene {
       'NEXT STEP: pick an idea that also fits this new case (check your notes), then test where it differs from the one that just failed.'];
   }
 
+  // HINT on demand (cycle 86), in three steps that say a little more each
+  // time: a question, then two ideas to compare, then a test that splits
+  // them. Help that grows only as far as needed (Wood & Wood 1999,
+  // contingent tutoring; Aleven, Stahl, Schworm, Fischer & Wallace 2003,
+  // help seeking in learning environments). Never counted against you.
+  hint() {
+    const { sp, B } = this;
+    const alive = this.candidates.filter((c, i) => !this.struck(i));
+    this.hintStep = Math.min(3, (this.hintStep || 0) + 1);
+    if (alive.length <= 1) return this.say(alive.length ? 'HINT: only one idea still fits all your notes. Now test it where the crossed-out ideas would have said something else, on new individuals.' : 'HINT: no idea on this list fits every note. Are some notes from VARIANTS? A DNA sample tells.');
+    const [a, b] = alive;
+    if (this.hintStep === 1) return this.say(`HINT: ${alive.length} ideas still fit all your notes. Which test would make them DISAGREE? (START again for more help.)`);
+    if (this.hintStep === 2) return this.say([`HINT: compare these two. "${B.ruleText(sp, a)}"`, `and "${B.ruleText(sp, b)}". Think of a case where one says one thing and the other says another. (START again for more help.)`]);
+    const split = B.inputs().find((i) => B.outcome(a, i) !== B.outcome(b, i));
+    if (!split) return this.say('HINT: these ideas agree on every case: either one will do.');
+    const [l, ra] = B.obsText(sp, { i: split, o: B.outcome(a, split) });
+    const [, rb] = B.obsText(sp, { i: split, o: B.outcome(b, split) });
+    return this.say(`HINT: try ${l}. The first idea says ${ra}, the second says ${rb}. Whatever happens, one of them falls.`);
+  }
+
   struck(i) {
     if (this.lensStruck.has(i)) return true;
     if (!this.autoStrike) return false;
@@ -997,6 +1017,7 @@ export class EncounterScene {
       if (inp.pressed('up')) this.theoryIdx = (this.theoryIdx + n - 1) % n;
       if (inp.pressed('down')) this.theoryIdx = (this.theoryIdx + 1) % n;
       if (inp.pressed('left') || inp.pressed('right')) this.notesTable = !this.notesTable; // cycle 83
+      if (inp.pressed('start')) return this.hint(); // cycle 86
       if (inp.pressed('a')) this.theorize(this.theoryIdx);
       else if (inp.pressed('b')) this.mode = 'menu';
     }
@@ -1244,7 +1265,7 @@ export class EncounterScene {
       ui.text(r, x + 78, y, { size: 5, align: 'right', color: good ? YES : NO });
     });
     ui.box(0, 48, 176, 96);
-    ui.text('PICK A HYPOTHESIS  (A = propose, B = back)', 88, 53, { size: 5, align: 'center', color: MUTED });
+    ui.text('PICK A HYPOTHESIS   A: propose  B: back  START: hint', 88, 53, { size: 5, align: 'center', color: MUTED });
     let y = 62;
     this.candidates.forEach((c, i) => {
       const lines = ui.wrap(B.ruleText(sp, c), this.v > 0 ? 126 : 148, 6);
