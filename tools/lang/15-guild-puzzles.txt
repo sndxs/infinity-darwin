@@ -1,0 +1,208 @@
+# Stage 3d: the guild puzzles (disciplines/guilds.js): chirps, rock layers,
+# deep-sea glow, doses, outbreaks, colonies, plant growth, milk and cells.
+# English ||| Spanish ||| Chinese
+
+# --- chirps (entomology)
+CHIRP RATE ||| RITMO DE CANTO ||| 鸣叫频率
+chirping in the leaves ||| cantando entre las hojas ||| 在树叶间鸣叫
+Silent at {0}C or colder; above that, {1} more chirps for every degree warmer ||| En silencio a {0}C o menos; por encima, {1} cantos más por cada grado de calor ||| {0}°C 及以下不叫；高于此温度，每升高一度多叫 {1} 声
+Silent at {0}C or colder; above that, 1 more chirp for every degree warmer ||| En silencio a {0}C o menos; por encima, 1 canto más por cada grado de calor ||| {0}°C 及以下不叫；高于此温度，每升高一度多叫 1 声
+Chirps in proportion to the temperature: double the degrees, double the chirps ({0} per 2 degrees) ||| Canta en proporción a la temperatura: el doble de grados, el doble de cantos ({0} cada 2 grados) ||| 鸣叫与温度成正比：温度加倍，叫声也加倍（每 2 度 {0} 声）
+Chirps {0} times whenever it is warmer than {1}C, however warm ||| Canta {0} veces siempre que haga más de {1}C, por mucho calor que haga ||| 只要高于 {1}°C 就叫 {0} 声，不管多热
+Chirps MORE when it is colder: silent at {0}C and above, {1} more chirps for every degree colder ||| Canta MÁS cuando hace frío: en silencio a {0}C o más, {1} cantos más por cada grado de frío ||| 越冷叫得越多：{0}°C 及以上不叫，每降低一度多叫 {1} 声
+Chirps MORE when it is colder: silent at {0}C and above, 1 more chirp for every degree colder ||| Canta MÁS cuando hace frío: en silencio a {0}C o más, 1 canto más por cada grado de frío ||| 越冷叫得越多：{0}°C 及以上不叫，每降低一度多叫 1 声
+{0} chirps ||| {0} cantos ||| {0} 声
+1 chirps ||| 1 canto ||| 1 声
+The air is {0}C. You count its chirps for 15 seconds: {1}. ||| El aire está a {0}C. Cuentas sus cantos durante 15 segundos: {1}. ||| 气温 {0}°C。你数了 15 秒它的叫声：{1} 声。
+You warm the leaf to {0}C and count: {1} chirps in 15 seconds! ||| Calientas la hoja a {0}C y cuentas: ¡{1} cantos en 15 segundos! ||| 你把叶子加热到 {0}°C 并计数：15 秒内叫了 {1} 声！
+A: count chirps ||| A: contar cantos ||| A：数叫声
+TIP: an insect is as warm as the air around it. Try a cold day and a warm day: does doubling the degrees double the chirps, or is there a temperature where it falls silent? ||| CONSEJO: un insecto está tan caliente como el aire que lo rodea. Prueba un día frío y uno cálido: ¿duplicar los grados duplica los cantos, o hay una temperatura en la que se queda en silencio? ||| 提示：昆虫的体温和周围空气一样。试试冷天和暖天：温度加倍叫声也加倍吗？还是存在一个让它不再叫的温度？
+
+# --- rock layers (geology)
+LAYER AGE ||| EDAD DE LA CAPA ||| 地层年代
+locked in layered rock ||| atrapado en roca estratificada ||| 封存在层状岩石中
+DEPTH ||| PROFUNDIDAD ||| 深度
+The whole rock formed at once: every layer is {0} thousand years old ||| Toda la roca se formó de una vez: cada capa tiene {0} mil años ||| 整块岩石同时形成：每一层都是 {0} 千年前的
+Deeper layers are YOUNGER: {0} thousand years less for every metre down ||| Las capas más profundas son MÁS JÓVENES: {0} mil años menos por cada metro hacia abajo ||| 越深的地层越年轻：每往下一米年轻 {0} 千年
+Each metre down is {0} thousand years older ||| Cada metro hacia abajo es {0} mil años más antiguo ||| 每往下一米老 {0} 千年
+Each metre down is {0} thousand years older; below {1} m, {2} thousand years of layers are MISSING (a gap) ||| Cada metro hacia abajo es {0} mil años más antiguo; por debajo de {1} m FALTAN {2} mil años de capas (un hueco) ||| 每往下一米老 {0} 千年；{1} 米以下缺失了 {2} 千年的地层（一个缺口）
+{0} m down ||| {0} m de profundidad ||| 深 {0} 米
+{0} ka ||| {0} mil años ||| {0} 千年
+{0} thousand years ||| {0} mil años ||| {0} 千年
+A fossil sits in the layer {0} m down. Its tiny radioactive clock reads: {1} thousand years. ||| Hay un fósil en la capa a {0} m de profundidad. Su diminuto reloj radiactivo marca: {1} mil años. ||| 一块化石位于 {0} 米深的地层中。它的放射性小时钟显示：{1} 千年。
+You dig to {0} m and date the layer: {1} thousand years old! ||| Excavas hasta {0} m y datas la capa: ¡{1} mil años! ||| 你挖到 {0} 米并测定地层年代：{1} 千年！
+A: date the layer ||| A: datar la capa ||| A：测定地层年代
+TIP: layers settle one on top of another, so the bottom ones came first. Compare neighbouring depths: does the age always grow by the same amount, or is there a jump where layers are missing? ||| CONSEJO: las capas se depositan una sobre otra, así que las de abajo llegaron primero. Compara profundidades vecinas: ¿la edad crece siempre lo mismo, o hay un salto donde faltan capas? ||| 提示：地层一层层叠起来，所以底下的先形成。比较相邻的深度：年代总是增加同样多吗？还是在缺失地层的地方有跳变？
+
+# --- deep-sea glow (marine biology)
+drifting in the dark water ||| a la deriva en el agua oscura ||| 在黑暗的水中漂流
+TIME ||| HORA ||| 时间
+It glows when less than {0}% of the surface daylight reaches it (light halves every 100 m; night is about 1%) ||| Brilla cuando le llega menos del {0}% de la luz del día de la superficie (la luz se reduce a la mitad cada 100 m; la noche es cerca del 1%) ||| 当到达它的地表日光少于 {0}% 时发光（光每 100 米减半；夜晚约为 1%）
+It glows whenever it is {0} m deep or more, day or night ||| Brilla siempre que está a {0} m de profundidad o más, de día o de noche ||| 只要在 {0} 米或更深处就发光，不论白天黑夜
+It glows at night, at any depth, and never by day ||| Brilla de noche, a cualquier profundidad, y nunca de día ||| 夜里发光，任何深度都是，白天从不发光
+It glows all the time ||| Brilla todo el tiempo ||| 一直在发光
+GLOWS ||| BRILLA ||| 发光
+dark ||| oscuro ||| 不发光
+it glows ||| brilla ||| 发光
+it stays dark ||| sigue a oscuras ||| 保持黑暗
+{0} m, day ||| {0} m, día ||| {0} 米，白天
+{0} m, night ||| {0} m, noche ||| {0} 米，夜晚
+At {0} m, by day, its body lights up with cold blue light. ||| A {0} m, de día, su cuerpo se enciende con una fría luz azul. ||| 在 {0} 米深处，白天，它的身体亮起冷冷的蓝光。
+At {0} m, by night, its body lights up with cold blue light. ||| A {0} m, de noche, su cuerpo se enciende con una fría luz azul. ||| 在 {0} 米深处，夜晚，它的身体亮起冷冷的蓝光。
+At {0} m, by day, it stays dark. ||| A {0} m, de día, sigue a oscuras. ||| 在 {0} 米深处，白天，它保持黑暗。
+At {0} m, by night, it stays dark. ||| A {0} m, de noche, sigue a oscuras. ||| 在 {0} 米深处，夜晚，它保持黑暗。
+You lower the bathysphere to {0} m by day: it GLOWS! ||| Bajas la batisfera a {0} m de día: ¡BRILLA! ||| 你在白天把深海球降到 {0} 米：它发光了！
+You lower the bathysphere to {0} m by night: it GLOWS! ||| Bajas la batisfera a {0} m de noche: ¡BRILLA! ||| 你在夜晚把深海球降到 {0} 米：它发光了！
+You lower the bathysphere to {0} m by day: it stays dark. ||| Bajas la batisfera a {0} m de día: sigue a oscuras. ||| 你在白天把深海球降到 {0} 米：它保持黑暗。
+You lower the bathysphere to {0} m by night: it stays dark. ||| Bajas la batisfera a {0} m de noche: sigue a oscuras. ||| 你在夜晚把深海球降到 {0} 米：它保持黑暗。
+A: dive there ||| A: bajar ahí ||| A：潜到那里
+TIP: what the creature senses is LIGHT, not depth itself. Light halves every 100 m, and the night sky is 100 times dimmer than day: try the same depth by day and by night. ||| CONSEJO: lo que la criatura percibe es la LUZ, no la profundidad en sí. La luz se reduce a la mitad cada 100 m, y el cielo nocturno es 100 veces más tenue que el día: prueba la misma profundidad de día y de noche. ||| 提示：生物感受到的是光，而不是深度本身。光每 100 米减半，夜空比白天暗 100 倍：在同一深度分别试试白天和夜晚。
+
+# --- doses (veterinary medicine)
+TREATMENT DOSE ||| DOSIS DE TRATAMIENTO ||| 治疗剂量
+living inside its host ||| viviendo dentro de su huésped ||| 寄生在宿主体内
+HOST ||| HUÉSPED ||| 宿主
+DOSE ||| DOSIS ||| 剂量
+still sick ||| sin curarse ||| 仍然生病
+CURED ||| SANÓ ||| 治愈
+poisoned ||| intoxicación ||| 中毒
+cured ||| sanó ||| 治愈
+It needs at least {0} mg per kg of the host's body; more than {1} mg per kg poisons the host ||| Necesita al menos {0} mg por kg del cuerpo del huésped; más de {1} mg por kg intoxica al huésped ||| 至少需要每公斤宿主体重 {0} 毫克；超过每公斤 {1} 毫克会让宿主中毒
+The same dose for every host, big or small: {0} to {1} mg cures, more poisons ||| La misma dosis para cualquier huésped, grande o pequeño: de {0} a {1} mg cura, más intoxica ||| 不论宿主大小剂量都一样：{0} 到 {1} 毫克能治愈，再多就中毒
+More is always better: {0} mg or more cures any host, and no dose is too much ||| Más siempre es mejor: {0} mg o más curan a cualquier huésped, y ninguna dosis es excesiva ||| 越多越好：{0} 毫克或以上能治愈任何宿主，没有剂量会过量
+{0} kg, {1} mg ||| {0} kg, {1} mg ||| {0} 公斤，{1} 毫克
+A {0} kg patient was given {1} mg: {2}. ||| Un caso de {0} kg recibió {1} mg: {2}. ||| 一位 {0} 公斤的患者用了 {1} 毫克：{2}。
+On a tissue model of a {0} kg host (no animal is harmed) you try {1} mg: {2}! ||| En un modelo de tejido de un huésped de {0} kg (sin dañar a ningún animal) pruebas {1} mg: ¡{2}! ||| 在一个 {0} 公斤宿主的组织模型上（不伤害任何动物）你试了 {1} 毫克：{2}！
+A: try the dose ||| A: probar la dosis ||| A：试剂量
+TIP: a big body dilutes a medicine. Try the same dose on a small host and a big one, then try doubling the dose for the big one. ||| CONSEJO: un cuerpo grande diluye la medicina. Prueba la misma dosis en un huésped pequeño y en uno grande, y luego prueba el doble de dosis para el grande. ||| 提示：体型大的身体会稀释药物。在小宿主和大宿主身上试同样的剂量，再给大宿主试试加倍的剂量。
+
+# --- outbreak (medicine)
+WHO FALLS ILL ||| QUIÉN ENFERMA ||| 谁会生病
+spreading through the town ||| extendiéndose por el pueblo ||| 在镇上传播
+NORTH ||| NORTE ||| 北
+EAST ||| ESTE ||| 东
+RIVER ||| RÍO ||| 河边
+WELL ||| POZO ||| 水井
+BOILS ||| HIERVE ||| 煮沸
+ILL ||| ENFERMÓ ||| 生病
+healthy ||| no enfermó ||| 健康
+ill ||| enfermó ||| 生病
+It travels in the {0} well's water; boiling the water kills it ||| Viaja en el agua del pozo {0}; hervir el agua lo mata ||| 它随{0}井的水传播；把水煮沸能杀死它
+Everyone who drinks from the {0} well falls ill, boiled or not ||| Todo quien bebe del pozo {0} enferma, hervida el agua o no ||| 喝{0}井水的人都会生病，不论是否煮沸
+It travels in the market food; the water is safe ||| Viaja en la comida del mercado; el agua es segura ||| 它随市场的食物传播；水是安全的
+{0} well ||| pozo {0} ||| {0}井
+{0} well, boiled ||| pozo {0}, hervida ||| {0}井，煮沸
+{0} well, market ||| pozo {0}, mercado ||| {0}井，市场
+{0} well, boiled, market ||| pozo {0}, hervida, mercado ||| {0}井，煮沸，市场
+A villager who drinks from the {0} well is {1}. ||| Una persona del pueblo que bebe del pozo {0}: {1}. ||| 一位喝{0}井水的村民{1}了。
+A villager who drinks from the {0} well (boiled) is {1}. ||| Una persona del pueblo que bebe del pozo {0} (hervida): {1}. ||| 一位喝{0}井水（煮沸）的村民{1}了。
+A villager who drinks from the {0} well and eats at the market is {1}. ||| Una persona del pueblo que bebe del pozo {0} y come en el mercado: {1}. ||| 一位喝{0}井水并在市场吃饭的村民{1}了。
+A villager who drinks from the {0} well (boiled) and eats at the market is {1}. ||| Una persona del pueblo que bebe del pozo {0} (hervida) y come en el mercado: {1}. ||| 一位喝{0}井水（煮沸）并在市场吃饭的村民{1}了。
+You find a household: {0} well, {1}, {2}. They are {3}. ||| Encuentras un hogar: pozo {0}, {1}, {2}. Resultado: {3}. ||| 你找到一户人家：{0}井，{1}，{2}。他们{3}。
+they boil ||| hierven el agua ||| 煮沸
+no boiling ||| sin hervir ||| 不煮沸
+market food ||| comida del mercado ||| 市场的食物
+home food ||| comida de casa ||| 家里的食物
+A: visit them ||| A: visitar ||| A：拜访他们
+TIP: like John Snow in 1854, compare households that differ in ONE thing. Same well, boiled or not? Same food, different well? ||| CONSEJO: como John Snow en 1854, compara hogares que difieren en UNA sola cosa. ¿Mismo pozo, hervida o no? ¿Misma comida, otro pozo? ||| 提示：像 1854 年的约翰·斯诺那样，比较只有一处不同的家庭。同一口井，煮不煮沸？同样的食物，不同的井？
+
+# --- colonies (microbiology)
+COLONY GROWTH ||| CRECIMIENTO DE COLONIA ||| 菌落生长
+swimming in the drop ||| nadando en la gota ||| 在水滴中游动
+HOURS ||| HORAS ||| 小时
+DISH ||| PLACA ||| 培养皿
+It adds {0} new cells every {1} h, warm or cold ||| Suma {0} células nuevas cada {1} h, con calor o con frío ||| 每 {1} 小时新增 {0} 个细胞，不论冷暖
+It adds 1 new cell every {0} h, warm or cold ||| Suma 1 célula nueva cada {0} h, con calor o con frío ||| 每 {0} 小时新增 1 个细胞，不论冷暖
+Starting from 1 cell, it doubles every {0} h when warm, without limit, warm or cold ||| Desde 1 célula, se duplica cada {0} h con calor, sin límite, con calor o con frío ||| 从 1 个细胞开始，每 {0} 小时翻一倍，没有上限，不论冷暖
+Starting from 1 cell, it doubles every {0} h when warm, without limit; in the cold it does not grow at all ||| Desde 1 célula, se duplica cada {0} h con calor, sin límite; con frío no crece nada ||| 从 1 个细胞开始，温暖时每 {0} 小时翻一倍，没有上限；寒冷时完全不生长
+Starting from 1 cell, it doubles every {0} h when warm, without limit; in the cold it doubles half as fast ||| Desde 1 célula, se duplica cada {0} h con calor, sin límite; con frío se duplica a la mitad de velocidad ||| 从 1 个细胞开始，温暖时每 {0} 小时翻一倍，没有上限；寒冷时翻倍速度减半
+Starting from 1 cell, it doubles every {0} h when warm, until {1} cells fill the dish (the food runs out), warm or cold ||| Desde 1 célula, se duplica cada {0} h, hasta que {1} células llenan la placa (se acaba la comida), con calor o con frío ||| 从 1 个细胞开始，每 {0} 小时翻一倍，直到 {1} 个细胞填满培养皿（食物耗尽），不论冷暖
+Starting from 1 cell, it doubles every {0} h when warm, until {1} cells fill the dish (the food runs out); in the cold it does not grow at all ||| Desde 1 célula, se duplica cada {0} h con calor, hasta que {1} células llenan la placa (se acaba la comida); con frío no crece nada ||| 从 1 个细胞开始，温暖时每 {0} 小时翻一倍，直到 {1} 个细胞填满培养皿（食物耗尽）；寒冷时完全不生长
+Starting from 1 cell, it doubles every {0} h when warm, until {1} cells fill the dish (the food runs out); in the cold it doubles half as fast ||| Desde 1 célula, se duplica cada {0} h con calor, hasta que {1} células llenan la placa (se acaba la comida); con frío se duplica a la mitad de velocidad ||| 从 1 个细胞开始，温暖时每 {0} 小时翻一倍，直到 {1} 个细胞填满培养皿（食物耗尽）；寒冷时翻倍速度减半
+, until {0} cells fill the dish (the food runs out) ||| , hasta que {0} células llenan la placa (se acaba la comida) ||| ，直到 {0} 个细胞填满培养皿（食物耗尽）
+, without limit ||| , sin límite ||| ，没有上限
+, warm or cold ||| , con calor o con frío ||| ，不论冷暖
+; in the cold it does not grow at all ||| ; con frío no crece nada ||| ；寒冷时完全不生长
+; in the cold it doubles half as fast ||| ; con frío se duplica a la mitad de velocidad ||| ；寒冷时翻倍速度减半
+{0} h, warm ||| {0} h, cálida ||| {0} 小时，温暖
+{0} h, cold ||| {0} h, fría ||| {0} 小时，寒冷
+{0} cells ||| {0} células ||| {0} 个细胞
+1 cells ||| 1 célula ||| 1 个细胞
+One cell left {0} h in a warm dish became {1} cells. ||| Una célula dejada {0} h en una placa cálida se convirtió en {1} células. ||| 一个细胞在温暖的培养皿里放了 {0} 小时，变成了 {1} 个细胞。
+One cell left {0} h in a cold dish became {1} cells. ||| Una célula dejada {0} h en una placa fría se convirtió en {1} células. ||| 一个细胞在寒冷的培养皿里放了 {0} 小时，变成了 {1} 个细胞。
+One cell left {0} h in a warm dish became 1 cell. ||| Una célula dejada {0} h en una placa cálida siguió siendo 1 célula. ||| 一个细胞在温暖的培养皿里放了 {0} 小时，还是 1 个细胞。
+One cell left {0} h in a cold dish became 1 cell. ||| Una célula dejada {0} h en una placa fría siguió siendo 1 célula. ||| 一个细胞在寒冷的培养皿里放了 {0} 小时，还是 1 个细胞。
+You seed one cell, keep the dish warm for {0} h and count: {1} cells! ||| Siembras una célula, mantienes la placa cálida {0} h y cuentas: ¡{1} células! ||| 你接种一个细胞，让培养皿保温 {0} 小时后计数：{1} 个细胞！
+You seed one cell, keep the dish cold for {0} h and count: {1} cells! ||| Siembras una célula, mantienes la placa fría {0} h y cuentas: ¡{1} células! ||| 你接种一个细胞，让培养皿保持寒冷 {0} 小时后计数：{1} 个细胞！
+You seed one cell, keep the dish warm for {0} h and count: 1 cell! ||| Siembras una célula, mantienes la placa cálida {0} h y cuentas: ¡1 célula! ||| 你接种一个细胞，让培养皿保温 {0} 小时后计数：1 个细胞！
+You seed one cell, keep the dish cold for {0} h and count: 1 cell! ||| Siembras una célula, mantienes la placa fría {0} h y cuentas: ¡1 célula! ||| 你接种一个细胞，让培养皿保持寒冷 {0} 小时后计数：1 个细胞！
+A: grow it ||| A: cultivar ||| A：培养
+TIP: compare the count after 1, 2, 3, 4 hours. Does it grow by the same NUMBER each time, or by the same FACTOR? And what happens when the dish is full? ||| CONSEJO: compara el conteo tras 1, 2, 3 y 4 horas. ¿Crece cada vez en el mismo NÚMERO, o por el mismo FACTOR? ¿Y qué pasa cuando la placa se llena? ||| 提示：比较 1、2、3、4 小时后的数量。每次增加相同的数量，还是乘以相同的倍数？培养皿满了又会怎样？
+
+# --- plant growth (botany)
+leaning towards the light ||| inclinándose hacia la luz ||| 向着光倾斜
+SUNLIGHT ||| LUZ ||| 光照
+It grows only as far as its SCARCER resource allows: {0} cm per level of light, {1} cm per level of water, whichever gives less ||| Solo crece hasta donde lo permite su recurso MÁS ESCASO: {0} cm por nivel de luz, {1} cm por nivel de agua, lo que dé menos ||| 它只能长到最稀缺资源允许的程度：每级光照 {0} 厘米，每级水分 {1} 厘米，取较小者
+Light and water add up: plenty of one makes up for little of the other ({0} cm per light, {1} cm per water, averaged) ||| La luz y el agua se suman: mucho de una compensa poco de la otra ({0} cm por luz, {1} cm por agua, en promedio) ||| 光和水可以相加：一样多可以弥补另一样少（每级光 {0} 厘米，每级水 {1} 厘米，取平均）
+Only light matters: {0} cm per level of light, whatever the water ||| Solo importa la luz: {0} cm por nivel de luz, sea cual sea el agua ||| 只有光重要：每级光照 {0} 厘米，不论水分多少
+Only water matters: {0} cm per level of water, whatever the light ||| Solo importa el agua: {0} cm por nivel de agua, sea cual sea la luz ||| 只有水重要：每级水分 {0} 厘米，不论光照多少
+light {0}, water {1} ||| luz {0}, agua {1} ||| 光 {0}，水 {1}
+{0} cm ||| {0} cm ||| {0} 厘米
+This one grew with light {0} and water {1}: {2} cm tall. ||| Esta creció con luz {0} y agua {1}: {2} cm de alto. ||| 这株在光照 {0}、水分 {1} 下长到了 {2} 厘米高。
+You grow a cutting under light {0} and water {1} in the greenhouse: it reaches {2} cm! ||| Cultivas un esqueje con luz {0} y agua {1} en el invernadero: ¡llega a {2} cm! ||| 你在温室里用光照 {0}、水分 {1} 培育一根插条：它长到了 {2} 厘米！
+A: grow a cutting ||| A: cultivar un esqueje ||| A：培育插条
+TIP: keep the water low and add more and more light. Does the plant keep growing, or does it stop? A barrel only holds water up to its SHORTEST stave. ||| CONSEJO: mantén poca agua y añade cada vez más luz. ¿La planta sigue creciendo, o se detiene? Un barril solo guarda agua hasta su duela MÁS CORTA. ||| 提示：保持少量的水，不断增加光照。植物会一直长，还是会停下？木桶只能装到最短那块木板的高度。
+
+# --- milk (anthropology: human DNA, studied with consent)
+MILK ||| LECHE ||| 牛奶
+A cup of milk for each ||| Una taza de leche para cada persona ||| 每人一杯牛奶
+HERDING ||| PASTOREO ||| 放牧
+AGE ||| EDAD ||| 年龄
+ADULT ||| ADULTEZ ||| 成人
+CHILD ||| INFANCIA ||| 儿童
+AS A CHILD ||| EN LA INFANCIA ||| 小时候
+{0}000 yrs ||| {0}000 años ||| {0}000 年
+never ||| nunca ||| 从未
+drank milk ||| tomó leche ||| 喝过牛奶
+no milk ||| sin leche ||| 没喝牛奶
+milk ||| leche ||| 牛奶
+adult ||| adultez ||| 成人
+child ||| infancia ||| 儿童
+fine ||| bien ||| 没事
+ache ||| dolor ||| 肚子疼
+digests milk ||| digiere la leche ||| 能消化牛奶
+stomach ache ||| dolor de estómago ||| 肚子疼
+Everyone digests milk, at any age ||| Todo el mundo digiere la leche, a cualquier edad ||| 所有人在任何年龄都能消化牛奶
+Only children digest milk; no adult can ||| Solo en la infancia se digiere la leche; en la adultez, nunca ||| 只有儿童能消化牛奶；成人都不能
+Adults digest milk only if they drank it as children (a habit) ||| En la adultez se digiere la leche solo si se tomó en la infancia (un hábito) ||| 成人只有小时候喝过牛奶才能消化（习惯）
+Children digest milk; adults do only if their ancestors herded dairy animals for {0}000 years or more ||| En la infancia se digiere la leche; en la adultez, solo si sus antepasados criaron animales lecheros durante {0}000 años o más ||| 儿童能消化牛奶；成人只有在祖先放牧奶畜 {0}000 年或更久时才能消化
+{0} · herd {1}k yr · {2} ||| {0} · pastoreo {1} mil años · {2} ||| {0} · 放牧 {1} 千年 · {2}
+{0} · herd never · {1} ||| {0} · pastoreo nunca · {1} ||| {0} · 从未放牧 · {1}
+An adult whose ancestors herded cattle and goats for {0}000 years drank milk as a child. After a cup of milk: {1}. ||| Una persona adulta cuyos antepasados criaron vacas y cabras durante {0}000 años tomó leche en su infancia. Tras una taza de leche: {1}. ||| 一位成人，祖先放牧牛羊 {0}000 年，小时候喝过牛奶。喝了一杯牛奶后：{1}。
+An adult whose ancestors herded cattle and goats for {0}000 years never drank milk as a child. After a cup of milk: {1}. ||| Una persona adulta cuyos antepasados criaron vacas y cabras durante {0}000 años no tomó leche en su infancia. Tras una taza de leche: {1}. ||| 一位成人，祖先放牧牛羊 {0}000 年，小时候没喝过牛奶。喝了一杯牛奶后：{1}。
+An adult whose ancestors never herded dairy animals drank milk as a child. After a cup of milk: {0}. ||| Una persona adulta cuyos antepasados nunca criaron animales lecheros tomó leche en su infancia. Tras una taza de leche: {0}. ||| 一位成人，祖先从未放牧奶畜，小时候喝过牛奶。喝了一杯牛奶后：{0}。
+An adult whose ancestors never herded dairy animals never drank milk as a child. After a cup of milk: {0}. ||| Una persona adulta cuyos antepasados nunca criaron animales lecheros no tomó leche en su infancia. Tras una taza de leche: {0}. ||| 一位成人，祖先从未放牧奶畜，小时候没喝过牛奶。喝了一杯牛奶后：{0}。
+A child whose ancestors herded cattle and goats for {0}000 years drank milk as a child. After a cup of milk: {1}. ||| Una niña o un niño cuyos antepasados criaron vacas y cabras durante {0}000 años toma leche. Tras una taza de leche: {1}. ||| 一个孩子，祖先放牧牛羊 {0}000 年，一直喝牛奶。喝了一杯牛奶后：{1}。
+A child whose ancestors herded cattle and goats for {0}000 years never drank milk as a child. After a cup of milk: {1}. ||| Una niña o un niño cuyos antepasados criaron vacas y cabras durante {0}000 años nunca había tomado leche. Tras una taza de leche: {1}. ||| 一个孩子，祖先放牧牛羊 {0}000 年，从没喝过牛奶。喝了一杯牛奶后：{1}。
+A child whose ancestors never herded dairy animals drank milk as a child. After a cup of milk: {0}. ||| Una niña o un niño cuyos antepasados nunca criaron animales lecheros toma leche. Tras una taza de leche: {0}. ||| 一个孩子，祖先从未放牧奶畜，一直喝牛奶。喝了一杯牛奶后：{0}。
+A child whose ancestors never herded dairy animals never drank milk as a child. After a cup of milk: {0}. ||| Una niña o un niño cuyos antepasados nunca criaron animales lecheros nunca había tomado leche. Tras una taza de leche: {0}. ||| 一个孩子，祖先从未放牧奶畜，从没喝过牛奶。喝了一杯牛奶后：{0}。
+a stomach ache ||| dolor de estómago ||| 肚子疼
+You ask a volunteer (with their permission) and offer a cup of milk: no problem at all. ||| Le preguntas a una persona voluntaria (con su permiso) y le ofreces una taza de leche: ningún problema. ||| 你征得一位志愿者的同意，请对方喝一杯牛奶：完全没问题。
+You ask a volunteer (with their permission) and offer a cup of milk: a stomach ache, poor thing. ||| Le preguntas a una persona voluntaria (con su permiso) y le ofreces una taza de leche: dolor de estómago, pobre. ||| 你征得一位志愿者的同意，请对方喝一杯牛奶：肚子疼，真可怜。
+A: ask a volunteer ||| A: preguntar a alguien voluntario ||| A：请一位志愿者
+TIP: compare two adults who BOTH drank milk as children, one from a herding people and one not. Habit or ancestry? ||| CONSEJO: compara dos personas adultas que tomaron leche en su infancia, una de un pueblo pastor y otra no. ¿Hábito o ascendencia? ||| 提示：比较两位小时候都喝过牛奶的成人，一位来自放牧民族，一位不是。是习惯还是祖源？
+
+# --- next cell (computer science: a cellular automaton)
+NEXT CELL ||| SIGUIENTE CELDA ||| 下一个细胞
+redrawing itself, row by row ||| redibujándose, fila por fila ||| 一行一行地重绘自己
+CENTRE ||| CENTRO ||| 中间
+ON # ||| ENCENDIDA # ||| 亮 #
+OFF . ||| APAGADA . ||| 灭 .
+Rule {0}: {1} ||| Regla {0}: {1} ||| 规则 {0}：{1}
+{0} below ||| {0} abajo ||| 下方 {0}
+Three cells in a row: {0}. In the next row, the middle one is ON. ||| Tres celdas en fila: {0}. En la fila siguiente, la del medio está ENCENDIDA. ||| 一行三个细胞：{0}。下一行中间那个是亮的。
+Three cells in a row: {0}. In the next row, the middle one is OFF. ||| Tres celdas en fila: {0}. En la fila siguiente, la del medio está APAGADA. ||| 一行三个细胞：{0}。下一行中间那个是灭的。
+You set three cells to {0} and step the program once: the cell below turns ON! ||| Pones tres celdas en {0} y avanzas el programa un paso: ¡la celda de abajo se ENCIENDE! ||| 你把三个细胞设为 {0}，让程序走一步：下方的细胞亮了！
+You set three cells to {0} and step the program once: the cell below turns OFF! ||| Pones tres celdas en {0} y avanzas el programa un paso: ¡la celda de abajo se APAGA! ||| 你把三个细胞设为 {0}，让程序走一步：下方的细胞灭了！
+A: step the program ||| A: avanzar el programa ||| A：程序走一步
+TIP: there are only 8 patterns of three cells. Test the ones where your ideas disagree, and the rule is yours. ||| CONSEJO: solo hay 8 patrones de tres celdas. Prueba aquellos en los que tus ideas discrepan, y la regla será tuya. ||| 提示：三个细胞只有 8 种组合。测试你的想法有分歧的那些，规则就到手了。

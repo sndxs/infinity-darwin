@@ -98,7 +98,7 @@ export function stepCommunities(st, world) {
         const sp = speciesById(st.seed, S.folk.sp);
         st.folk ||= [];
         if (!st.folk.some((f) => f.sp === S.folk.sp && f.key === S.folk.key)) st.folk.push({ ...S.folk, family: sp.family, name: sp.name });
-        (st.communityNews ||= []).push(`A letter from ${S.name} of ${nm}: "About the ${sp.name}: ${S.folk.text.charAt(0).toLowerCase()}${S.folk.text.slice(1)}."`);
+        (st.communityNews ||= []).push(`A letter from ${S.name} of ${nm}: "About the ${sp.name}: ${S.folk.text}."` /* the rule keeps its capital so it can be translated */);
         out.push(`${nm}: knowledge (${sp.name})`);
       } else out.push(`${nm}: a letter`);
     }

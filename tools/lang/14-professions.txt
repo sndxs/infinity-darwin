@@ -1,0 +1,310 @@
+# Stage 3c: professions (gen/professions.js): titles, places, keepers,
+# entrance quizzes, abilities, the six levels of each path, ethics questions
+# and town gossip. Spanish titles name the field ("ENTOMOLOGÍA"), which
+# needs no gender.
+# English ||| Spanish ||| Chinese
+
+# --- titles and joining
+YOU ARE NOW A {0}! ||| ¡AHORA TE DEDICAS A: {0}! ||| 你现在是{0}了！
+YOU ARE NOW AN {0}! ||| ¡AHORA TE DEDICAS A: {0}! ||| 你现在是{0}了！
+"Welcome back, {0}." ||| "Qué gusto verte de nuevo, colega de {0}." ||| “欢迎回来，{0}。”
+ENTOMOLOGIST ||| ENTOMOLOGÍA ||| 昆虫学家
+ENTOMOLOGY ||| ENTOMOLOGÍA ||| 昆虫学
+entomologist ||| la entomología ||| 昆虫学家
+GEOLOGIST ||| GEOLOGÍA ||| 地质学家
+GEOLOGY ||| GEOLOGÍA ||| 地质学
+geologist ||| la geología ||| 地质学家
+MARINE BIOLOGIST ||| BIOLOGÍA MARINA ||| 海洋生物学家
+MARINE BIOLOGY ||| BIOLOGÍA MARINA ||| 海洋生物学
+marine biologist ||| la biología marina ||| 海洋生物学家
+VETERINARIAN ||| VETERINARIA ||| 兽医
+VETERINARY MEDICINE ||| MEDICINA VETERINARIA ||| 兽医学
+veterinarian ||| la veterinaria ||| 兽医
+PHYSICIAN ||| MEDICINA ||| 医生
+MEDICINE ||| MEDICINA ||| 医学
+physician ||| la medicina ||| 医生
+MEDICAL STUDENT ||| ESTUDIANTE DE MEDICINA ||| 医学生
+medical student ||| la medicina ||| 医学生
+MICROBIOLOGIST ||| MICROBIOLOGÍA ||| 微生物学家
+MICROBIOLOGY ||| MICROBIOLOGÍA ||| 微生物学
+microbiologist ||| la microbiología ||| 微生物学家
+BOTANIST ||| BOTÁNICA ||| 植物学家
+BOTANY ||| BOTÁNICA ||| 植物学
+botanist ||| la botánica ||| 植物学家
+COMPUTER SCIENTIST ||| INFORMÁTICA ||| 计算机科学家
+COMPUTER SCIENCE ||| INFORMÁTICA ||| 计算机科学
+computer scientist ||| la informática ||| 计算机科学家
+ANTHROPOLOGIST ||| ANTROPOLOGÍA ||| 人类学家
+ANTHROPOLOGY ||| ANTROPOLOGÍA ||| 人类学
+anthropologist ||| la antropología ||| 人类学家
+studies of people ||| estudios sobre personas ||| 关于人的研究
+insect hall ||| sala de insectos ||| 昆虫厅
+INSECT HALL ||| SALA DE INSECTOS ||| 昆虫厅
+rock hall ||| sala de rocas ||| 岩石厅
+ROCK HALL ||| SALA DE ROCAS ||| 岩石厅
+field station ||| estación de campo ||| 野外考察站
+glasshouse garden ||| jardín de invernadero ||| 温室花园
+repair shop ||| taller de reparaciones ||| 修理铺
+DISPLAY ||| VITRINA ||| 展柜
+RAILMAP ||| CARTA ||| 海图
+BED ||| CAMA ||| 床
+WARD ||| SALA ||| 病房
+BOARD ||| PIZARRA ||| 公告板
+CLINIC ||| CLÍNICA ||| 诊所
+TABLE ||| MESA ||| 桌子
+MICROSCOPE ||| MICROSCOPIO ||| 显微镜
+BREW TEA ||| PREPARAR TÉ ||| 泡茶
+WORKBENCH ||| MESA DE TRABAJO ||| 工作台
+SCRIPTS ||| SCRIPTS ||| 脚本
+STORIES ||| HISTORIAS ||| 故事
+SURVEY ||| ENCUESTA ||| 调查
+
+# --- entomology
+Its museum keeps a famous hall of insects. ||| Su museo tiene una famosa sala de insectos. ||| 这里的博物馆有一座著名的昆虫厅。
+The insect hall. Two hundred years of collecting, drawer after drawer. ||| La sala de insectos. Doscientos años de colecciones, cajón tras cajón. ||| 昆虫厅。两百年的收藏，一抽屉接一抽屉。
+Mind the cases. Some of these beetles are older than me. ||| Cuidado con las vitrinas. Algunos de estos escarabajos son más viejos que yo. ||| 小心展柜。有些甲虫比我年纪还大。
+A tin of bait, on the house. The beetles in it are not for sale, though. ||| Una lata de cebo, invita la casa. Eso sí, los escarabajos que contiene no están a la venta. ||| 送你一罐诱饵。不过里面的甲虫可不卖。
+Drawers of pinned beetles, each with a tiny label: place, date, collector. The last drawer is labelled "ALIVE. DO NOT PIN." Inside, a beetle with seven spots is cleaning its antennae, one leg at a time. The keeper is watching you watch it. ||| Cajones de escarabajos clavados con alfileres, cada uno con una etiqueta diminuta: lugar, fecha, recolector. El último cajón dice "VIVO. NO CLAVAR." Dentro, un escarabajo de siete puntos se limpia las antenas, una pata a la vez. Quien cuida la sala te mira mientras lo miras. ||| 一抽屉一抽屉钉好的甲虫，每只都有小标签：地点、日期、采集者。最后一个抽屉上写着“活的。别钉。”里面一只七星瓢虫正一条腿一条腿地清理触角。管理员正看着你看它。
+You can climb into the trees (walk over them) and meet INSECTS in the canopy. Face a tree and press A to search it. ||| Puedes trepar a los árboles (camina sobre ellos) y encontrar INSECTOS en el dosel. Mira hacia un árbol y pulsa A para buscar. ||| 你可以爬上树（从树上走过），在树冠中遇见昆虫。面对一棵树按 A 搜索。
+INITIATE: notices insects at all; knows they have six legs, three body parts and live almost everywhere. ||| INICIACIÓN: se fija en los insectos; sabe que tienen seis patas, tres partes del cuerpo y viven casi en todas partes. ||| 入门：会注意到昆虫；知道它们有六条腿、三段身体，几乎无处不在。
+COLLECTOR: records where and when each insect was found; tells insects from spiders and other arthropods. ||| COLECTA: anota dónde y cuándo se encontró cada insecto; distingue los insectos de las arañas y otros artrópodos. ||| 采集者：记录每只昆虫在何时何地被发现；能区分昆虫与蜘蛛等其他节肢动物。
+OBSERVER: links activity to the weather; knows insects are ectotherms (as warm as the air). ||| OBSERVACIÓN: relaciona la actividad con el clima; sabe que los insectos son ectotermos (tan cálidos como el aire). ||| 观察者：把活动和天气联系起来；知道昆虫是变温动物（体温和空气一样）。
+MODELLER: describes a rate that rises in a straight line above a threshold (chirps vs temperature). ||| MODELIZACIÓN: describe un ritmo que sube en línea recta por encima de un umbral (cantos frente a temperatura). ||| 建模者：描述超过阈值后直线上升的速率（鸣叫与温度）。
+ECOLOGIST: predicts how warming would change when and where insects are active. ||| ECOLOGÍA: predice cómo el calentamiento cambiaría cuándo y dónde están activos los insectos. ||| 生态学家：预测变暖会如何改变昆虫活动的时间和地点。
+MASTER ENTOMOLOGIST: designs field studies of insect populations and explains why their decline matters to everyone. ||| MAESTRÍA EN ENTOMOLOGÍA: diseña estudios de campo de poblaciones de insectos y explica por qué su declive nos importa a todos. ||| 昆虫学大师：设计昆虫种群的野外研究，并解释它们的减少为何关系到每个人。
+
+# --- geology
+Its museum has a hall of rocks from every corner of the land. ||| Su museo tiene una sala con rocas de todos los rincones de la tierra. ||| 这里的博物馆有一座收藏了各地岩石的展厅。
+The rock hall. I cut stone for forty years before I learned to read it. ||| La sala de rocas. Corté piedra durante cuarenta años antes de aprender a leerla. ||| 岩石厅。我凿了四十年石头，才学会读懂它。
+Here, an old hand lens. I used it for looking at grains of sand. Long story. ||| Toma, una lupa vieja. La usaba para mirar granos de arena. Es una larga historia. ||| 给，一个旧放大镜。我以前用它看沙粒。说来话长。
+On the shelf, a stone split in two. Inside: a spiral sea shell, turned to stone. A label: "From the TOP of the quarry, 300 m above the sea". ||| En el estante, una piedra partida en dos. Dentro: una concha marina en espiral, convertida en piedra. Una etiqueta: "De la CIMA de la cantera, a 300 m sobre el mar". ||| 架子上有一块劈成两半的石头。里面是一枚变成石头的螺旋海贝。标签写着：“来自采石场顶部，海拔 300 米”。
+Every rock on the map can be studied: face a rock and press A. Sedimentary rock may hold FOSSILS. ||| Cada roca del mapa se puede estudiar: mira hacia una roca y pulsa A. Las rocas sedimentarias pueden guardar FÓSILES. ||| 地图上的每块岩石都可以研究：面对岩石按 A。沉积岩里可能有化石。
+The keeper taps the stone. ||| Quien cuida la sala golpea la piedra con el dedo. ||| 管理员敲了敲石头。
+"A sea shell, inside a rock, on top of a hill. How did it get there?" ||| "Una concha marina, dentro de una roca, en lo alto de una colina. ¿Cómo llegó ahí?" ||| “一枚海贝，在岩石里，在山顶上。它是怎么到那儿的？”
+OLD SEA MUD, LIFTED ||| BARRO DE UN MAR ANTIGUO, ELEVADO ||| 古海底泥被抬升
+A BIRD DROPPED IT ||| LA SOLTÓ UN PÁJARO ||| 鸟丢下来的
+ROCKS GROW SHELLS ||| A LAS ROCAS LES CRECEN CONCHAS ||| 岩石会长出贝壳
+"Yes! Mud settled on an old sea floor, layer on layer, became rock, and was pushed up into hills. Every rock tells a story." ||| "¡Sí! El barro se asentó en un antiguo fondo marino, capa sobre capa, se volvió roca y fue empujado hasta formar colinas. Cada roca cuenta una historia." ||| “对！泥沙一层层沉积在古海底，变成岩石，又被推升成山丘。每块岩石都在讲故事。”
+"Hm. Then why are there thousands of them, all in the same layer? Look again: what does a layer of shells tell you?" ||| "Mmm. ¿Entonces por qué hay miles, todas en la misma capa? Mira otra vez: ¿qué te dice una capa de conchas?" ||| “嗯。那为什么同一层里有成千上万个？再看看：一层贝壳告诉了你什么？”
+INITIATE: knows rocks can be sorted into kinds and that fossils are traces of past life. ||| INICIACIÓN: sabe que las rocas se clasifican en tipos y que los fósiles son huellas de vida pasada. ||| 入门：知道岩石可以分类，化石是过去生命的痕迹。
+READER OF LAYERS: uses superposition: in undisturbed layers, deeper is older. ||| LECTURA DE CAPAS: usa la superposición: en capas sin alterar, más profundo es más antiguo. ||| 地层解读者：运用叠覆原理：未受扰动的地层中，越深越老。
+DATER: turns depth into age with a steady rate of deposition. ||| DATACIÓN: convierte profundidad en edad con un ritmo de sedimentación constante. ||| 测年者：用稳定的沉积速率把深度换算成年代。
+GAP HUNTER: spots unconformities, where layers (and time) are missing. ||| CAZA DE HUECOS: detecta discordancias, donde faltan capas (y tiempo). ||| 缺口猎人：发现不整合面，那里缺失了地层（和时间）。
+DEEP-TIME THINKER: reasons over thousands and millions of years and orders events in a landscape. ||| TIEMPO PROFUNDO: razona en miles y millones de años y ordena los sucesos de un paisaje. ||| 深时思考者：以千年、百万年为尺度推理，排列地貌中事件的顺序。
+MASTER GEOLOGIST: reconstructs the history of a region from its rocks and fossils and explains it to others. ||| MAESTRÍA EN GEOLOGÍA: reconstruye la historia de una región a partir de sus rocas y fósiles y se la explica a los demás. ||| 地质学大师：根据岩石和化石重建一个地区的历史，并讲给别人听。
+
+# --- marine biology
+Fishermen still meet at the boathouse on the shore. ||| Las familias pescadoras todavía se reúnen en la caseta de botes de la orilla. ||| 渔民们仍在岸边的船屋聚会。
+Ropes, nets, oars. The tide is turning. ||| Cuerdas, redes, remos. La marea está cambiando. ||| 绳索、渔网、船桨。潮水正在转向。
+Bait for the shallows. The deep fish do not take bait. They have their own lights. ||| Cebo para las aguas bajas. Los peces de las profundidades no muerden el cebo. Tienen sus propias luces. ||| 浅水用的诱饵。深海鱼不吃诱饵。它们自己会发光。
+A sea chart on the wall. Far from every coast someone has drawn a black circle and written: "THE BLUE BELOW. THEY GLOW." ||| Una carta náutica en la pared. Lejos de todas las costas alguien dibujó un círculo negro y escribió: "EL AZUL DE ABAJO. BRILLAN." ||| 墙上有一张海图。在远离所有海岸的地方，有人画了一个黑圈，写着：“下面的深蓝。它们会发光。”
+Snorkel far out at sea (25+ tiles from any shore) to meet DEEP SEA LIFE. ||| Bucea mar adentro (a más de 25 casillas de cualquier orilla) para encontrar VIDA DE LAS PROFUNDIDADES. ||| 在远海浮潜（离任何海岸 25 格以上）就能遇到深海生物。
+INITIATE: knows most of the planet is ocean and most of it is dark. ||| INICIACIÓN: sabe que la mayor parte del planeta es océano y que casi todo está a oscuras. ||| 入门：知道地球大部分是海洋，而海洋大部分是黑暗的。
+DIVER: notices that light fades with depth and that colours vanish (red first). ||| BUCEO: nota que la luz se apaga con la profundidad y que los colores desaparecen (el rojo primero). ||| 潜水者：注意到光随深度减弱，颜色逐渐消失（红色最先）。
+LIGHT READER: uses the halving of light with depth; links glowing to darkness, not to depth itself. ||| LECTURA DE LA LUZ: usa cómo la luz se reduce a la mitad con la profundidad; relaciona el brillo con la oscuridad, no con la profundidad en sí. ||| 光线解读者：运用光随深度减半的规律；把发光和黑暗而不是深度本身联系起来。
+TWO-FACTOR THINKER: combines depth and time of day into one cause (the light that reaches). ||| DOS FACTORES: combina profundidad y hora del día en una sola causa (la luz que llega). ||| 双因素思考者：把深度和时刻合成一个原因（能到达的光）。
+OCEANOGRAPHER: explains how pressure, cold and darkness shape deep-sea life. ||| OCEANOGRAFÍA: explica cómo la presión, el frío y la oscuridad moldean la vida de las profundidades. ||| 海洋学家：解释压力、寒冷和黑暗如何塑造深海生物。
+MASTER MARINE BIOLOGIST: plans careful deep-sea studies that do not harm fragile animals. ||| MAESTRÍA EN BIOLOGÍA MARINA: planifica estudios cuidadosos de las profundidades que no dañan a animales frágiles. ||| 海洋生物学大师：规划不伤害脆弱动物的谨慎深海研究。
+
+# --- veterinary medicine
+Strays are welcome at the shelter. ||| En el refugio se recibe a los animales callejeros. ||| 收容所欢迎流浪动物。
+We feed strays and find them homes. Want to help? ||| Alimentamos a los animales callejeros y les buscamos hogar. ¿Quieres ayudar? ||| 我们喂养流浪动物，给它们找家。想帮忙吗？
+Take a swab. If you find a sick creature out there, a sample helps. ||| Toma un hisopo. Si encuentras una criatura enferma por ahí, una muestra ayuda. ||| 拿个拭子吧。如果你在外面发现生病的生物，样本会有帮助。
+In a basket, a young creature coughs, sneezes and sleeps all day. Its water bowl is untouched. ||| En una canasta, una criatura joven tose, estornuda y duerme todo el día. No ha tocado su cuenco de agua. ||| 篮子里，一只幼小的生物整天咳嗽、打喷嚏、睡觉。它的水碗一口没动。
+At the shelter, the WARD: sick creatures arrive and you study the PARASITES that live in them. ||| En el refugio, la SALA: llegan criaturas enfermas y estudias los PARÁSITOS que viven en ellas. ||| 收容所的病房：生病的生物会被送来，你可以研究它们体内的寄生虫。
+"Coughing, sneezing, and it just sleeps. What do you think it has?" ||| "Tose, estornuda, y solo duerme. ¿Qué crees que tiene?" ||| “咳嗽、打喷嚏，一直睡觉。你觉得它得了什么？”
+FLU ||| GRIPE ||| 流感
+AN INJURY ||| UNA HERIDA ||| 受伤
+PARASITES ||| PARÁSITOS ||| 寄生虫
+"That is what I think too: the signs fit flu, and nothing else fits all three. Now, can you help creatures out there?" ||| "Eso creo yo también: los signos encajan con la gripe, y nada más encaja con los tres. Ahora, ¿puedes ayudar a las criaturas de ahí afuera?" ||| “我也这么想：这些症状符合流感，没有别的能同时解释这三个。现在，你能去帮助外面的生物吗？”
+"Does that explain ALL the signs? An injury does not make you sneeze. Look at every symptom." ||| "¿Eso explica TODOS los signos? Una herida no te hace estornudar. Mira cada síntoma." ||| “这能解释所有症状吗？受伤可不会让你打喷嚏。看看每一个症状。”
+INITIATE: notices signs of illness and knows animals feel pain and stress. ||| INICIACIÓN: nota los signos de enfermedad y sabe que los animales sienten dolor y estrés. ||| 入门：注意到疾病迹象，知道动物会感到疼痛和压力。
+CARER: matches symptoms to possible illnesses and rules out the ones that do not fit. ||| CUIDADOS: relaciona síntomas con posibles enfermedades y descarta las que no encajan. ||| 照护者：把症状与可能的疾病对应起来，排除不符合的。
+DIAGNOSTICIAN: chooses the test that best tells two diagnoses apart. ||| DIAGNÓSTICO: elige la prueba que mejor distingue dos diagnósticos. ||| 诊断者：选择最能区分两种诊断的检查。
+DOSER: gives medicines by body mass (mg per kg) inside a safe window. ||| DOSIFICACIÓN: da medicinas según la masa corporal (mg por kg) dentro de un margen seguro. ||| 剂量师：按体重（每公斤毫克）在安全范围内给药。
+HERD HEALTH: reasons about contagion and prevention in whole populations (one health). ||| SALUD DEL REBAÑO: razona sobre contagio y prevención en poblaciones enteras (una sola salud). ||| 群体健康：从整个种群角度思考传染与预防（同一健康）。
+MASTER VETERINARIAN: weighs welfare, evidence and owners' wishes in hard cases. ||| MAESTRÍA EN VETERINARIA: sopesa bienestar, evidencia y deseos de las familias en los casos difíciles. ||| 兽医大师：在疑难病例中权衡动物福利、证据和主人的意愿。
+
+# --- medicine
+People come from far away to its hospital. ||| La gente viene de lejos a su hospital. ||| 人们从远方来这里的医院。
+The ward is quiet today. If you are ill, the nurse at the desk will see you. ||| La sala está tranquila hoy. Si te sientes mal, te atenderán en el mostrador de enfermería. ||| 今天病房很安静。如果你不舒服，服务台的护士会给你看看。
+The ward board. Next to three patients' names someone has written "fever" in neat red ink. Below: "East well? Ask." ||| La pizarra de la sala. Junto al nombre de tres pacientes alguien escribió "fiebre" con tinta roja y letra prolija. Debajo: "¿Pozo del este? Preguntar." ||| 病房公告板。三位病人的名字旁，有人用工整的红墨水写着“发烧”。下面写着：“东井？问一下。”
+At the hospital, the CLINIC: when people fall ill, you track down the HUMAN PATHOGEN like a detective. ||| En el hospital, la CLÍNICA: cuando la gente enferma, rastreas el PATÓGENO HUMANO como en una investigación detectivesca. ||| 医院的诊所：有人生病时，你要像侦探一样追查人类病原体。
+"Three patients came in with fever. All three drank from the EAST well. Five healthy visitors drank from the WEST well. Everyone ate the hospital soup." ||| "Llegaron tres pacientes con fiebre. Los tres bebieron del pozo del ESTE. Cinco visitas sanas bebieron del pozo del OESTE. Todo el mundo comió la sopa del hospital." ||| “三位病人发烧住院。三个人都喝了东井的水。五位健康的访客喝的是西井的水。大家都吃了医院的汤。”
+"What would you look at first?" ||| "¿Qué mirarías primero?" ||| “你会先查什么？”
+THE EAST WELL ||| EL POZO DEL ESTE ||| 东井
+THE SOUP ||| LA SOPA ||| 汤
+BAD LUCK ||| MALA SUERTE ||| 运气不好
+"Right: the soup was the same for the sick and the healthy, so it cannot explain the difference. The well can. That is how John Snow stopped cholera in London." ||| "Exacto: la sopa fue la misma para quienes enfermaron y quienes no, así que no explica la diferencia. El pozo sí. Así detuvo John Snow el cólera en Londres." ||| “对：病人和健康的人喝的汤一样，所以它解释不了差别。井可以。约翰·斯诺就是这样在伦敦阻止了霍乱。”
+"But the healthy visitors ate the soup too. What do ONLY the sick share?" ||| "Pero las visitas sanas también comieron la sopa. ¿Qué comparten SOLO quienes enfermaron?" ||| “可健康的访客也吃了汤。只有病人共有的是什么？”
+MEDICAL STUDENT: knows illness has causes and that some spread from person to person. ||| ESTUDIANTE DE MEDICINA: sabe que las enfermedades tienen causas y que algunas pasan de persona a persona. ||| 医学生：知道疾病有原因，有些会人传人。
+HISTORY TAKER: asks the right questions and listens; keeps what patients say private. ||| HISTORIA CLÍNICA: hace las preguntas correctas y escucha; mantiene en privado lo que dicen los pacientes. ||| 问诊者：问对问题并倾听；为病人说的话保密。
+DETECTIVE: compares sick and healthy people to find what only the sick share. ||| DETECTIVE: compara personas enfermas y sanas para encontrar lo que solo comparten las enfermas. ||| 侦探：比较病人和健康的人，找出只有病人共有的东西。
+EPIDEMIOLOGIST: tests the cause with an intervention (boil the water, close the well). ||| EPIDEMIOLOGÍA: pone a prueba la causa con una intervención (hervir el agua, cerrar el pozo). ||| 流行病学家：用干预措施检验原因（把水烧开、封井）。
+PUBLIC HEALTH: weighs individual rights against protecting the community. ||| SALUD PÚBLICA: sopesa los derechos individuales frente a la protección de la comunidad. ||| 公共卫生：权衡个人权利与保护社区。
+MASTER PHYSICIAN: combines evidence, care and ethics to help patients and towns. ||| MAESTRÍA EN MEDICINA: combina evidencia, cuidado y ética para ayudar a pacientes y pueblos. ||| 医学大师：结合证据、关怀和伦理来帮助病人和城镇。
+
+# --- microbiology
+Its field station has the best microscopes in the region. ||| Su estación de campo tiene los mejores microscopios de la región. ||| 这里的考察站有本地区最好的显微镜。
+Careful with the slides. Everything on this bench is alive, or was. ||| Cuidado con los portaobjetos. Todo en esta mesa está vivo, o lo estuvo. ||| 小心载玻片。这张台子上的东西都是活的，或者曾经是。
+Take a clean swab. A dirty sample tells you about the swab, not the pond. ||| Toma un hisopo limpio. Una muestra sucia te habla del hisopo, no del estanque. ||| 拿个干净的拭子。脏样本告诉你的是拭子的情况，而不是池塘的。
+A glass dish on the bench. Yesterday it held one tiny dot. Today: a ring of spots, hundreds of them. A note: "Started with ONE cell. Doubling every 20 minutes?" ||| Una placa de vidrio en la mesa. Ayer tenía un puntito. Hoy: un anillo de manchas, cientos. Una nota: "Empezó con UNA célula. ¿Se duplica cada 20 minutos?" ||| 台上有一个玻璃培养皿。昨天里面只有一个小点。今天：一圈斑点，几百个。纸条写着：“从一个细胞开始。每 20 分钟翻一倍？”
+Face water, mud or sea with a DNA SWAB and press A to take a SAMPLE. At the field station, look at it under the guild MICROSCOPE. ||| Mira hacia agua, barro o mar con un HISOPO DE ADN y pulsa A para tomar una MUESTRA. En la estación de campo, mírala en el MICROSCOPIO del gremio. ||| 带着 DNA 拭子面对水、泥或海，按 A 取样。在考察站用公会的显微镜观察。
+INITIATE: knows there is life too small to see, in water, soil, food and us. ||| INICIACIÓN: sabe que hay vida demasiado pequeña para verse, en el agua, el suelo, la comida y en nosotros. ||| 入门：知道有小到看不见的生命，存在于水、土壤、食物和我们身体里。
+SAMPLER: takes clean samples and labels where they came from. ||| MUESTREO: toma muestras limpias y anota de dónde vienen. ||| 采样者：采集干净的样本并标明来源。
+CULTURE KEEPER: grows microbes safely and keeps them from escaping. ||| CULTIVOS: cultiva microbios con seguridad y evita que escapen. ||| 培养管理者：安全地培养微生物，防止它们逃逸。
+GROWTH MODELLER: tells doubling (same factor) from adding (same number) and finds the doubling time. ||| MODELOS DE CRECIMIENTO: distingue duplicar (mismo factor) de sumar (mismo número) y halla el tiempo de duplicación. ||| 生长建模者：区分翻倍（相同倍数）和累加（相同数量），并求出倍增时间。
+ECOLOGIST OF THE SMALL: explains limits (food runs out) and how temperature changes growth. ||| ECOLOGÍA DE LO DIMINUTO: explica los límites (la comida se acaba) y cómo la temperatura cambia el crecimiento. ||| 微观生态学家：解释极限（食物会耗尽）以及温度如何改变生长。
+MASTER MICROBIOLOGIST: uses microbes for good (bread, medicine) and works safely with dangerous ones. ||| MAESTRÍA EN MICROBIOLOGÍA: usa los microbios para el bien (pan, medicinas) y trabaja con seguridad con los peligrosos. ||| 微生物学大师：善用微生物（面包、药物），并安全地处理危险的微生物。
+
+# --- botany
+Its glasshouse garden brews the best tea in the region. ||| Su jardín de invernadero prepara el mejor té de la región. ||| 这里的温室花园泡出本地区最好的茶。
+Mint, chamomile, nettle: all grown under this glass. A cup for the road? ||| Menta, manzanilla, ortiga: todo cultivado bajo este vidrio. ¿Una taza para el camino? ||| 薄荷、洋甘菊、荨麻：都种在这片玻璃下。来一杯路上喝？
+Take a swab for your journey. Plants have DNA too, you know. ||| Llévate un hisopo para el viaje. Las plantas también tienen ADN, ¿sabes? ||| 带个拭子上路吧。植物也有 DNA 哦。
+A thick book of pressed plants. Each one has a date, a place and a Latin name in tiny writing. The last page is blank and labelled: "Yours?" ||| Un libro grueso de plantas prensadas. Cada una tiene fecha, lugar y un nombre en latín en letra diminuta. La última página está en blanco y dice: "¿La tuya?" ||| 一本厚厚的压花标本册。每株都用小字写着日期、地点和拉丁名。最后一页是空白的，标着：“你的？”
+Rare plants hide among ordinary ones: face flowers, ferns, cacti or scrub and press A to search for RARE FLORA. In the garden you can BREW TEA from the plants you grow. ||| Las plantas raras se esconden entre las comunes: mira hacia flores, helechos, cactus o matorral y pulsa A para buscar FLORA RARA. En el jardín puedes PREPARAR TÉ con las plantas que cultives. ||| 稀有植物藏在普通植物中：面对花、蕨、仙人掌或灌丛按 A 寻找稀有植物。在花园里，你可以用自己种的植物泡茶。
+"Two seedlings. One by the window, never watered. One watered every day, in the dark cupboard. Both are tiny." ||| "Dos plantines. Uno junto a la ventana, nunca regado. Otro regado cada día, en el armario oscuro. Los dos son diminutos." ||| “两株幼苗。一株放在窗边，从不浇水。一株每天浇水，放在黑暗的柜子里。两株都很小。”
+"Which needs what?" ||| "¿Cuál necesita qué?" ||| “哪株需要什么？”
+EACH LACKS ONE THING ||| A CADA UNO LE FALTA ALGO ||| 各缺一样东西
+THE WINDOW ONE IS FINE ||| EL DE LA VENTANA ESTÁ BIEN ||| 窗边那株没问题
+PLANTS NEED NOTHING ||| LAS PLANTAS NO NECESITAN NADA ||| 植物什么都不需要
+"Yes. One has light but no water, the other water but no light. A plant can only grow as far as its scarcest need allows." ||| "Sí. Uno tiene luz pero no agua; el otro, agua pero no luz. Una planta solo crece hasta donde lo permite lo que más le escasea." ||| “对。一株有光没水，另一株有水没光。植物只能长到它最缺的那样东西所允许的程度。”
+"Look again: what does each one have, and what is it missing?" ||| "Mira otra vez: ¿qué tiene cada uno, y qué le falta?" ||| “再看看：每株有什么，又缺什么？”
+INITIATE: knows plants make their own food from light, water and air. ||| INICIACIÓN: sabe que las plantas fabrican su alimento con luz, agua y aire. ||| 入门：知道植物用光、水和空气自己制造食物。
+COLLECTOR: presses and labels specimens with place and date; tells families apart by flowers and leaves. ||| COLECTA: prensa y etiqueta ejemplares con lugar y fecha; distingue familias por sus flores y hojas. ||| 采集者：压制标本并标注地点和日期；能根据花和叶区分科。
+EXPERIMENTER: grows plants under controlled light and water, changing one thing at a time. ||| EXPERIMENTACIÓN: cultiva plantas con luz y agua controladas, cambiando una cosa a la vez. ||| 实验者：在受控的光照和水分下种植植物，一次只改变一样。
+LIMIT FINDER: uses the law of the minimum: growth is set by the scarcest resource. ||| FACTOR LIMITANTE: usa la ley del mínimo: el crecimiento lo fija el recurso más escaso. ||| 限制因子发现者：运用最小因子定律：生长由最稀缺的资源决定。
+CONSERVATIONIST: knows why rare plants are rare and how to protect them where they grow. ||| CONSERVACIÓN: sabe por qué las plantas raras son raras y cómo protegerlas donde crecen. ||| 保护者：知道稀有植物为何稀有，以及如何在原生地保护它们。
+MASTER BOTANIST: links plants to the people and animals that depend on them, and respects local plant knowledge. ||| MAESTRÍA EN BOTÁNICA: relaciona las plantas con las personas y animales que dependen de ellas, y respeta el saber local sobre plantas. ||| 植物学大师：把植物与依赖它们的人和动物联系起来，并尊重当地的植物知识。
+
+# --- computer science
+Its repair shop can fix anything with a wire in it. ||| Su taller de reparaciones arregla cualquier cosa que tenga un cable. ||| 这里的修理铺能修好任何带电线的东西。
+Radio? Clock? Music box? Leave it on the counter. ||| ¿Radio? ¿Reloj? ¿Caja de música? Déjalo en el mostrador. ||| 收音机？钟？八音盒？放在柜台上吧。
+An old computer on the workbench, half taken apart. The screen is dark. ||| Una computadora vieja en la mesa de trabajo, medio desarmada. La pantalla está oscura. ||| 工作台上有一台拆了一半的旧电脑。屏幕是黑的。
+Then a cursor blinks. Letters appear, one by one, as if someone were typing: ||| Entonces parpadea un cursor. Aparecen letras, una por una, como si alguien escribiera: ||| 然后光标闪了一下。字母一个接一个出现，好像有人在打字：
+"{0}. You have spent all this time finding the rules of this world." ||| "{0}. Has pasado todo este tiempo descubriendo las reglas de este mundo." ||| “{0}。你一直在寻找这个世界的规则。”
+"Did you ever wonder who WROTE them?" ||| "¿Alguna vez te preguntaste quién las ESCRIBIÓ?" ||| “你有没有想过，是谁写下了它们？”
+The screen goes dark again. ||| La pantalla vuelve a oscurecerse. ||| 屏幕又黑了。
+You can SEE THE CODE: press C out in the world to see it as the numbers it is made of (A reads a tile). The TERMINAL at your base opens the real source code of the game. DIGITAL LIFE lives in the code: walk with code vision on to meet it. At level 3 you can WRITE SCRIPTS that run your experiments (BAG > SCRIPT in an encounter). ||| Puedes VER EL CÓDIGO: pulsa C en el mundo para verlo como los números de los que está hecho (A lee una casilla). El TERMINAL de tu base abre el código fuente real del juego. La VIDA DIGITAL vive en el código: camina con la visión de código activada para encontrarla. En el nivel 3 puedes ESCRIBIR SCRIPTS que hacen tus experimentos (BOLSA > SCRIPT en un encuentro). ||| 你可以看见代码：在世界中按 C，就能看到它由哪些数字构成（A 读取一格）。基地的终端会打开游戏真正的源代码。数字生命住在代码里：开着代码视觉走动就能遇见它。到 3 级时，你可以编写脚本来运行实验（遭遇中的 背包 > 脚本）。
+The repair keeper does not look up from a broken radio. ||| Quien atiende el taller no levanta la vista de una radio rota. ||| 修理铺的店主埋头修着一台坏收音机，头也不抬。
+"A little robot faces north and runs this program: REPEAT 3 TIMES: step forward, turn right." ||| "Un robotito mira al norte y ejecuta este programa: REPETIR 3 VECES: avanzar un paso, girar a la derecha." ||| “一个小机器人面朝北，运行这个程序：重复 3 次：向前一步，右转。”
+"Where does it stop?" ||| "¿Dónde se detiene?" ||| “它停在哪里？”
+BACK AT THE START ||| DE NUEVO EN EL INICIO ||| 回到起点
+ONE STEP RIGHT OF IT ||| UN PASO A LA DERECHA DEL INICIO ||| 起点右边一步
+THREE STEPS AHEAD ||| TRES PASOS ADELANTE ||| 前方三步
+"North, east, south: three sides of a square. It ends one step to the right of where it began, facing west." Now they look up. "You read programs. Good." ||| "Norte, este, sur: tres lados de un cuadrado. Termina un paso a la derecha de donde empezó, mirando al oeste." Ahora sí levanta la vista. "Sabes leer programas. Bien." ||| “北、东、南：正方形的三条边。它停在起点右边一步，面朝西。”这下店主抬起头来。“你会读程序。很好。”
+"Run it in your head, one line at a time. Draw it if you have to." ||| "Ejecútalo en tu cabeza, línea por línea. Dibújalo si hace falta." ||| “在脑子里一行一行地运行它。需要的话就画出来。”
+INITIATE: knows the world runs on rules a computer follows, step by step. ||| INICIACIÓN: sabe que el mundo funciona con reglas que una computadora sigue, paso a paso. ||| 入门：知道这个世界靠计算机一步步执行的规则运转。
+READER: reads code: follows variables, conditions and loops, line by line. ||| LECTURA: lee código: sigue variables, condiciones y bucles, línea por línea. ||| 读者：阅读代码：逐行追踪变量、条件和循环。
+DEBUGGER: finds where a program and the world disagree; studies digital life (simple rules, complex behaviour). ||| DEPURACIÓN: encuentra dónde no coinciden un programa y el mundo; estudia la vida digital (reglas simples, conducta compleja). ||| 调试者：找出程序和世界不一致的地方；研究数字生命（简单规则，复杂行为）。
+PROGRAMMER: writes scripts that run experiments: loops over cases, keeps the ideas that survive. ||| PROGRAMACIÓN: escribe scripts que hacen experimentos: recorre casos en bucle y se queda con las ideas que sobreviven. ||| 程序员：编写运行实验的脚本：循环遍历案例，保留经得起检验的想法。
+ALGORITHM DESIGNER: writes programs that choose the most informative test, and knows how fast they are. ||| DISEÑO DE ALGORITMOS: escribe programas que eligen la prueba más informativa, y sabe qué tan rápidos son. ||| 算法设计者：编写能选出最有信息量测试的程序，并知道它们有多快。
+MASTER COMPUTER SCIENTIST: knows a program is only as good as its assumptions, has their code reviewed, and uses their power responsibly. ||| MAESTRÍA EN INFORMÁTICA: sabe que un programa vale lo que valen sus supuestos, pide que revisen su código y usa su poder con responsabilidad. ||| 计算机科学大师：知道程序的好坏取决于它的假设，请别人审查自己的代码，并负责任地使用自己的能力。
+
+# --- anthropology
+Old friends meet at its teahouse. ||| Las viejas amistades se reúnen en su casa de té. ||| 老朋友们在这里的茶馆相聚。
+Sit, sit. Tea first, talk later. ||| Siéntate, siéntate. Primero el té, después la charla. ||| 坐，坐。先喝茶，再聊天。
+A shelf of worn notebooks, one for each town. Inside, pages and pages of people's stories in a careful hand. Each one ends: "Read back to the teller. Approved." ||| Un estante de cuadernos gastados, uno por pueblo. Dentro, páginas y páginas de historias de la gente con letra cuidadosa. Cada una termina: "Leída a quien la contó. Aprobada." ||| 一排磨旧的笔记本，每个镇一本。里面一页又一页，用工整的字迹记着人们的故事。每个故事结尾都写着：“已读给讲述者听。获得同意。”
+People open up to you: townsfolk and people in their homes tell you their STORY (once each). Ask before you write it down. Their knowledge of the creatures can become one of your ideas in the field. Some know where the OLD ONES are buried: find the spot, ask the town, EXCAVATE like an archaeologist, and read the ANCIENT DNA at the teahouse. ||| La gente se abre contigo: vecinos y vecinas, en la calle y en sus casas, te cuentan su HISTORIA (una vez cada persona). Pregunta antes de escribirla. Lo que saben de las criaturas puede convertirse en una de tus ideas en el campo. Algunas personas saben dónde están enterrados LOS ANTIGUOS: encuentra el lugar, pregunta al pueblo, EXCAVA como en arqueología, y lee el ADN ANTIGUO en la casa de té. ||| 人们会向你敞开心扉：镇上的人和家中的人会告诉你他们的故事（每人一次）。写下来之前先征得同意。他们对生物的了解可以成为你在野外的一个想法。有些人知道古人埋在哪里：找到地点，征求镇上的同意，像考古学家一样发掘，然后在茶馆读取古代 DNA。
+"I read every story back to the person who told it before I keep it." ||| "Antes de guardar una historia, se la leo a la persona que me la contó." ||| “每个故事在保存之前，我都会读给讲述的人听。”
+"Why do you think I do that?" ||| "¿Por qué crees que lo hago?" ||| “你觉得我为什么这么做？”
+SO THEY AGREE ||| PARA QUE ESTÉ DE ACUERDO ||| 为了征得同意
+TO PRACTISE READING ||| PARA PRACTICAR LECTURA ||| 为了练习朗读
+IT IS JUST POLITE ||| SOLO POR CORTESÍA ||| 只是出于礼貌
+"Yes. It is THEIR story. They decide what is true and what may be kept. That is consent." ||| "Sí. Es SU historia. Esa persona decide qué es cierto y qué se puede guardar. Eso es el consentimiento." ||| “对。那是他们的故事。由他们决定什么是真的、什么可以保留。这就是知情同意。”
+"Hm. Think about whose story it is." ||| "Mmm. Piensa de quién es la historia." ||| “嗯。想想那是谁的故事。”
+INITIATE: listens without interrupting; knows every person has a story worth hearing. ||| INICIACIÓN: escucha sin interrumpir; sabe que cada persona tiene una historia que vale la pena oír. ||| 入门：倾听而不打断；知道每个人都有值得一听的故事。
+RECORDER: asks permission before writing anything down, and reads it back. ||| REGISTRO: pide permiso antes de anotar nada, y lo vuelve a leer en voz alta. ||| 记录者：写下任何东西之前先征得许可，并读回给对方听。
+INSIDER'S VIEW: describes a custom the way the people who live it understand it, not only from outside. ||| MIRADA DESDE DENTRO: describe una costumbre como la entiende la gente que la vive, no solo desde fuera. ||| 局内人视角：像亲身实践的人那样理解和描述一种习俗，而不只是从外部看。
+COMPARER: sees patterns and differences between towns without ranking one above another. ||| COMPARACIÓN: ve patrones y diferencias entre pueblos sin poner a uno por encima de otro. ||| 比较者：看到城镇之间的规律和差异，但不给它们排高低。
+COLLABORATOR: tests local knowledge fairly and credits the people who shared it. ||| COLABORACIÓN: pone a prueba el saber local con justicia y reconoce a quienes lo compartieron. ||| 合作者：公正地检验当地知识，并注明分享知识的人。
+MASTER ANTHROPOLOGIST: returns the work to the community and protects what they asked to keep private. ||| MAESTRÍA EN ANTROPOLOGÍA: devuelve el trabajo a la comunidad y protege lo que pidieron mantener en privado. ||| 人类学大师：把成果回馈给社区，并保护他们要求保密的内容。
+
+# --- ethics questions of each path
+"Last thing. When you study insects, do you collect every one you find?" ||| "Una última cosa. Cuando estudias insectos, ¿recoges todos los que encuentras?" ||| “最后一件事。你研究昆虫时，会把找到的每一只都采集起来吗？”
+ONLY WHAT I NEED ||| SOLO LO QUE NECESITO ||| 只采需要的
+PIN THEM ALL ||| CLAVARLOS TODOS ||| 全部钉起来
+NEVER TOUCH ONE ||| NUNCA TOCAR NINGUNO ||| 一只都不碰
+"Good: a few specimens, each labelled with where and when, are worth more than a box of anonymous ones. And the rest stay alive." ||| "Bien: unos pocos ejemplares, cada uno etiquetado con dónde y cuándo, valen más que una caja de ejemplares anónimos. Y los demás siguen vivos." ||| “很好：几个标注了时间地点的标本，比一盒无名标本更有价值。其余的也能活下去。”
+"Collecting everything can wipe out a local population, and most pins end up in drawers nobody opens." ||| "Recogerlo todo puede acabar con una población local, y la mayoría de los alfileres terminan en cajones que nadie abre." ||| “什么都采集可能会让当地的种群灭绝，而且大多数标本最后都躺在没人打开的抽屉里。”
+"Kind, but sometimes a specimen is the only way to know what species it is. Take few, label them well, leave the rest." ||| "Amable, pero a veces un ejemplar es la única forma de saber qué especie es. Toma pocos, etiquétalos bien y deja el resto." ||| “心意很好，但有时只有标本才能确定是什么物种。少采一些，标注清楚，其余的留下。”
+"A rare fossil sticks out of a farmer's field. What do you do?" ||| "Un fósil raro asoma en el campo de una familia agricultora. ¿Qué haces?" ||| “一块稀有的化石从农民的田里露了出来。你怎么做？”
+ASK THE FARMER ||| PREGUNTAR A QUIEN CULTIVA ||| 问问农民
+DIG IT AT NIGHT ||| EXCAVARLO DE NOCHE ||| 晚上偷偷挖
+LEAVE IT ||| DEJARLO ||| 不管它
+"Yes: ask, record exactly where it lay, and share what you find. A fossil without its place is half lost." ||| "Sí: pregunta, anota exactamente dónde estaba y comparte lo que encuentres. Un fósil sin su lugar está medio perdido." ||| “对：先询问，准确记录它的位置，再分享你的发现。脱离了原位的化石等于丢了一半。”
+"A fossil taken in secret loses its layer, its age and its story. And it is not yours." ||| "Un fósil sacado en secreto pierde su capa, su edad y su historia. Y no es tuyo." ||| “偷偷挖走的化石会失去它的地层、年代和故事。而且它不是你的。”
+"Rain will wash it away. Talk to the farmer; most people love to help." ||| "La lluvia se lo llevará. Habla con quien cultiva ese campo; a casi todo el mundo le encanta ayudar." ||| “雨会把它冲走的。跟农民谈谈吧；大多数人都乐意帮忙。”
+"Will you bring one of the glowing creatures up for the town aquarium?" ||| "¿Subirás una de las criaturas que brillan para el acuario del pueblo?" ||| “你会捞一只会发光的生物上来，放进镇上的水族馆吗？”
+NO, FILM IT ||| NO, LA FILMO ||| 不，拍下来
+YES, ONE IS FINE ||| SÍ, UNA NO IMPORTA ||| 好，一只没关系
+YES, SEVERAL ||| SÍ, VARIAS ||| 好，捞几只
+"Right. They live under huge pressure, in the cold and the dark: brought up, they die. A camera takes nothing from them." ||| "Exacto. Viven bajo una presión enorme, en el frío y la oscuridad: si las subes, mueren. Una cámara no les quita nada." ||| “没错。它们生活在巨大的压力、寒冷和黑暗中：捞上来就会死。相机不会从它们身上拿走任何东西。”
+"It would die on the way up. Is a dead fish in a tank worth that?" ||| "Moriría en la subida. ¿Vale la pena por un pez muerto en una pecera?" ||| “它在上来的路上就会死。为了水箱里的一条死鱼值得吗？”
+"They would all die, and we know so few of them." ||| "Morirían todas, y conocemos tan pocas." ||| “它们都会死，而我们对它们知道得这么少。”
+"A farmer wants to try a new medicine on his whole herd at once. What do you advise?" ||| "Un ganadero quiere probar una medicina nueva en todo su rebaño a la vez. ¿Qué le aconsejas?" ||| “一位农民想一次给整群牲口用一种新药。你有什么建议？”
+A FEW FIRST, WATCH ||| POCOS PRIMERO, Y OBSERVAR ||| 先试几只，观察
+ALL AT ONCE ||| TODOS A LA VEZ ||| 全部一起
+NO MEDICINE EVER ||| NUNCA MEDICINAS ||| 永远不用药
+"Yes: a small group first, the right dose for each body, and careful watching. Then the rest." ||| "Sí: primero un grupo pequeño, la dosis justa para cada cuerpo y observación cuidadosa. Luego el resto." ||| “对：先用一小群，每只按体重给对剂量，仔细观察。然后再用其余的。”
+"And if the dose is wrong? You could lose the whole herd in a day." ||| "¿Y si la dosis está mal? Podrías perder todo el rebaño en un día." ||| “要是剂量错了呢？你可能一天就失去整群牲口。”
+"Then the sick ones suffer. Careful testing is how medicines become safe." ||| "Entonces sufren los enfermos. Las pruebas cuidadosas son lo que vuelve seguras las medicinas." ||| “那生病的就要受苦了。谨慎的试验才能让药物变得安全。”
+"The mayor asks you for the names of the sick patients. What do you say?" ||| "La alcaldía te pide los nombres de los pacientes enfermos. ¿Qué respondes?" ||| “镇长向你要生病患者的名字。你怎么说？”
+ONLY WHAT HELPS ||| SOLO LO QUE AYUDA ||| 只给有用的信息
+GIVE ALL THE NAMES ||| DAR TODOS LOS NOMBRES ||| 给出所有名字
+REFUSE TO HELP ||| NEGARME A AYUDAR ||| 拒绝帮忙
+"Yes: the town needs to know which well to close, not who was ill. Patients trust us with their secrets." ||| "Sí: el pueblo necesita saber qué pozo cerrar, no quién enfermó. Los pacientes nos confían sus secretos." ||| “对：镇上需要知道该封哪口井，而不是谁生了病。病人把他们的秘密托付给了我们。”
+"Then nobody will tell a doctor the truth again, and the next outbreak will hide." ||| "Entonces nadie volverá a decirle la verdad al personal médico, y el próximo brote se esconderá." ||| “那样就再也没人会对医生说实话，下一次疫情就会被隐瞒。”
+"The town does need help: tell them what protects people, without the names." ||| "El pueblo sí necesita ayuda: diles qué protege a la gente, sin los nombres." ||| “镇上确实需要帮助：告诉他们怎样保护大家，但不要给名字。”
+"You find the last three plants of a rare orchid. A collector offers good money for one." ||| "Encuentras las últimas tres plantas de una orquídea rara. Alguien que colecciona te ofrece buen dinero por una." ||| “你发现了一种稀有兰花的最后三株。一个收藏家出高价想买一株。”
+LEAVE THEM, TELL ||| DEJARLAS Y AVISAR ||| 留着并上报
+SELL ONE ||| VENDER UNA ||| 卖一株
+DIG ALL TO SAVE ||| DESENTERRARLAS PARA SALVARLAS ||| 全挖走来保护
+"Right: record where they grow, tell the reserve, and leave them in the soil that suits them." ||| "Exacto: anota dónde crecen, avisa a la reserva y déjalas en el suelo que les conviene." ||| “没错：记录它们生长的地方，告诉保护区，让它们留在适合的土壤里。”
+"Then there would be two. And the collector will be back." ||| "Entonces quedarían dos. Y quien colecciona volverá." ||| “那就只剩两株了。而且收藏家还会再来。”
+"Moved from their soil and their fungi, they would most likely die." ||| "Lejos de su suelo y de sus hongos, lo más probable es que mueran." ||| “离开了它们的土壤和真菌，它们很可能会死。”
+"Now you can read the code. You find a bug: one line that would give you endless credits. What do you do?" ||| "Ahora sabes leer el código. Encuentras un error: una línea que te daría créditos infinitos. ¿Qué haces?" ||| “现在你能读代码了。你发现一个漏洞：一行能让你获得无限经费的代码。你怎么做？”
+REPORT THE BUG ||| INFORMAR EL ERROR ||| 报告漏洞
+USE IT QUIETLY ||| USARLO EN SECRETO ||| 偷偷利用
+POST IT ONLINE ||| PUBLICARLO EN INTERNET ||| 发到网上
+"Right. You tell the people who can fix it, privately, and give them time. That is called responsible disclosure." ||| "Exacto. Se lo dices en privado a quienes pueden arreglarlo, y les das tiempo. Eso se llama divulgación responsable." ||| “没错。私下告诉能修复它的人，并给他们时间。这叫负责任的披露。”
+"Then the game is lying to you about how good you are. And so are you." ||| "Entonces el juego te miente sobre lo bien que lo haces. Y tú también." ||| “那游戏就在骗你说你有多厉害。你也在骗自己。”
+"Now everyone can break it before anyone can fix it. Tell the makers first, privately." ||| "Ahora cualquiera puede romperlo antes de que alguien lo arregle. Avisa primero en privado a quienes lo hicieron." ||| “现在在有人修复之前，谁都能破坏它。先私下告诉制作者。”
+"A storyteller shows you a sacred grove where a rare creature lives. Will you publish where it is?" ||| "Una persona que cuenta historias te muestra una arboleda sagrada donde vive una criatura rara. ¿Publicarás dónde está?" ||| “一位讲故事的人带你看了一片圣林，那里住着一种稀有生物。你会公开它的位置吗？”
+ASK THEM FIRST ||| PREGUNTAR PRIMERO ||| 先问他们
+YES, SCIENCE IS OPEN ||| SÍ, LA CIENCIA ES ABIERTA ||| 会，科学是开放的
+NEVER MENTION IT ||| NUNCA MENCIONARLO ||| 永远不提
+"Yes. It is their place and their knowledge. Ask what they want shared, and respect the answer." ||| "Sí. Es su lugar y su saber. Pregunta qué quieren compartir, y respeta la respuesta." ||| “对。那是他们的地方，他们的知识。问问他们想分享什么，并尊重他们的回答。”
+"Open science does not mean taking what people trusted you with. Collectors would strip that grove." ||| "La ciencia abierta no significa llevarse lo que la gente te confió. Los coleccionistas arrasarían esa arboleda." ||| “开放科学不等于拿走别人托付给你的东西。收藏家会把那片林子洗劫一空。”
+"Kind, but perhaps they WANT it protected and known. Ask them." ||| "Amable, pero quizás QUIEREN que se proteja y se conozca. Pregúntales." ||| “心意很好，但也许他们希望它既受保护又为人所知。问问他们。”
+"Someone brings a swab from a very sick patient. Where do you grow it?" ||| "Alguien trae un hisopo de un paciente muy enfermo. ¿Dónde lo cultivas?" ||| “有人带来一个重病患者的拭子。你在哪里培养它？”
+IN THE SAFE CABINET ||| EN LA CABINA SEGURA ||| 在安全柜里
+NEXT TO MY LUNCH ||| JUNTO A MI ALMUERZO ||| 在我的午饭旁边
+TAKE IT HOME ||| LLEVARLO A CASA ||| 带回家
+"Yes: closed cabinet, gloves, and everything boiled afterwards. Microbes do not stay where you put them." ||| "Sí: cabina cerrada, guantes, y todo hervido después. Los microbios no se quedan donde los pones." ||| “对：密闭的安全柜，戴手套，用完全部煮沸消毒。微生物可不会待在你放的地方。”
+"Next to your LUNCH? I hope you are joking." ||| "¿Junto a tu ALMUERZO? Espero que sea una broma." ||| “在你的午饭旁边？希望你是在开玩笑。”
+"Never. What grows in a jar can grow in your family too." ||| "Jamás. Lo que crece en un frasco también puede crecer en tu familia." ||| “绝对不行。在瓶子里长的东西，也可能在你家人身上长。”
+
+# --- town gossip that points to each path
+The old woman in the museum's insect hall? ||| ¿La anciana de la sala de insectos del museo? ||| 博物馆昆虫厅里那位老太太？
+They say she knows the name of every beetle on the continent. Not that she tells anyone. ||| Dicen que sabe el nombre de cada escarabajo del continente. Aunque no se lo dice a nadie. ||| 听说她知道这片大陆上每种甲虫的名字。只是她从不告诉别人。
+My uncle swears the keeper of the rock hall can read rocks like a book. ||| Mi tío jura que el encargado de la sala de rocas lee las piedras como un libro. ||| 我叔叔发誓说岩石厅的管理员读石头就像读书一样。
+He showed him a shell inside a stone once. ||| Una vez le mostró una concha dentro de una piedra. ||| 他还给他看过石头里的一枚贝壳。
+The boatman keeps a chart with a black circle far out at sea. ||| El barquero guarda una carta con un círculo negro lejos, mar adentro. ||| 船夫有一张海图，在远海画着一个黑圈。
+He says things down there make their own light. ||| Dice que allá abajo hay cosas que hacen su propia luz. ||| 他说下面的东西会自己发光。
+The shelter keeper looks at a sick animal for one minute and knows what it has. ||| Quien cuida el refugio mira un minuto a un animal enfermo y ya sabe qué tiene. ||| 收容所的管理员看病畜一分钟就知道它得了什么病。
+Spooky. ||| Da escalofríos. ||| 真吓人。
+The head doctor at the hospital never forgets a patient. ||| La dirección médica del hospital nunca olvida a un paciente. ||| 医院的主任医生从不忘记任何一个病人。
+Ask about the ward board, if you dare. ||| Pregunta por la pizarra de la sala, si te atreves. ||| 有胆量的话，问问病房公告板的事。
+The woman with the microscopes at the field station says everything is alive. ||| La mujer de los microscopios de la estación de campo dice que todo está vivo. ||| 考察站那位管显微镜的女士说万物都是活的。
+Well, not everything. But a lot more than you think. ||| Bueno, no todo. Pero mucho más de lo que crees. ||| 好吧，不是万物。但比你想的多得多。
+The gardener presses a flower in her book for every visitor. ||| La jardinera prensa una flor en su libro por cada visita. ||| 园丁会为每位来访者在她的书里压一朵花。
+Mine is on page 212, she says. ||| Dice que la mía está en la página 212. ||| 她说我的那朵在第 212 页。
+My grandfather lost his lucky tin of bait somewhere by the road. Never found it again. ||| Mi abuelo perdió su lata de cebo de la suerte en algún lugar junto al camino. Nunca la volvió a encontrar. ||| 我爷爷把他的幸运诱饵罐丢在路边某处了。再也没找到。
+The world is full of things nobody can see. Unless you know how to look. ||| El mundo está lleno de cosas que nadie ve. A menos que sepas mirar. ||| 世界上满是没人看得见的东西。除非你知道怎么看。
+The old man at the teahouse remembers everyone's story. ||| El anciano de la casa de té recuerda la historia de todo el mundo. ||| 茶馆里那位老人记得每个人的故事。
+Funny, he never tells his own. ||| Curioso, nunca cuenta la suya. ||| 有意思的是，他从不讲自己的。
+The repair shop fixed my clock. Now it runs a little... too right. ||| En el taller me arreglaron el reloj. Ahora funciona un poco... demasiado bien. ||| 修理铺修好了我的钟。现在它走得有点……太准了。
+I swear the shopkeeper talks to their computer. ||| Juro que quien atiende el taller habla con su computadora. ||| 我发誓修理铺的店主在跟电脑说话。
+Last week I saw a butterfly fly past me twice. Same butterfly, same way. ||| La semana pasada vi una mariposa pasar volando dos veces. La misma mariposa, por el mismo lugar. ||| 上周我看到一只蝴蝶从我身边飞过两次。同一只蝴蝶，同样的路线。
+My grandmother says it means nothing. I am not so sure. ||| Mi abuela dice que no significa nada. Yo no estoy tan segura. ||| 我奶奶说这没什么意思。我可不那么确定。

@@ -87,7 +87,7 @@ export function lifeStory(world, town, key) {
       for (let i = 0; i < 20; i++) { const c = B.makeRule(new RNG(r.int(1, 1e9)), sp, sp.tier); if (B.sig(c) !== B.sig(truth)) { rule = c; right = false; break; } }
     }
     folk = { sp: sp.id, key: k, rule, right, who: name, town: town.name, tid: townId(town), text: B.ruleText(sp, rule) };
-    pages.push(`"The ${sp.name}? ${r.pick(['My grandmother taught me', 'Every child here knows', 'The old fishers say', 'I learned it the hard way'])}: ${B.ruleText(sp, rule).charAt(0).toLowerCase()}${B.ruleText(sp, rule).slice(1)}."`);
+    pages.push(`"The ${sp.name}? ${r.pick(['My grandmother taught me', 'Every child here knows', 'The old fishers say', 'I learned it the hard way'])}: ${B.ruleText(sp, rule)}."` /* capital kept so the rule can be translated */);
   }
   pages.push(`"${r.pick(VIEW)}"`);
   return { name, work, pages, folk };

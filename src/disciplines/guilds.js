@@ -362,7 +362,7 @@ export const GROW = {
   randomInput: (r) => ({ L: r.int(1, 4), W: r.int(1, 4) }),
   initInput: () => ({ L: 2, W: 2 }),
   rows: () => [
-    { label: 'LIGHT', get: (i) => '*'.repeat(i.L), step: (i, d = 1) => { i.L = ((i.L - 1 + d + 40) % 4) + 1; } },
+    { label: 'SUNLIGHT', get: (i) => '*'.repeat(i.L), step: (i, d = 1) => { i.L = ((i.L - 1 + d + 40) % 4) + 1; } },
     { label: 'WATER', get: (i) => 'o'.repeat(i.W), step: (i, d = 1) => { i.W = ((i.W - 1 + d + 40) % 4) + 1; } },
   ],
   ruleText(sp, rule) {

@@ -130,6 +130,7 @@ solo del modelo ECD.
 | 111 | Pedido del usuario: «seguir buscando desbordes» | **Detector más completo.** El detector ahora dibuja los cuadros por su cuenta y revisa también el borde inferior. `tools/screens.js` recorre unas 80 pantallas en EN/ES/ZH. Se corrigieron tres desbordes | `tools/overflow.js`, `tools/screens.js`, `assessment.js`, `market.js`, `encounter.js` |
 | 112 | Pedido del usuario: «páginas con catálogos… y cualquier página extra necesaria para que el juego tenga éxito», y publicarlo | **Páginas para el lanzamiento.** Nuevas: Guía, Objetos, Biblioteca, Docentes y Privacidad (EN/ES/中文). Una barra común en todas las páginas. README corregido. Versión pública «v4 · DECEMBER 2026» | `guide.html`, `items.html`, `library.html`, `teachers.html`, `privacy.html`, `src/site.js`, `src/pages.css`, `src/itemspage.js`, `src/librarypage.js`, `README.md`, `index.html`, `config.js` |
 | 113 | Pedido del usuario: «Start translating» (etapa 2: encuentros y diálogos del pueblo, ES/中文) | **El juego entero en tres idiomas.** El motor de traducción ahora separa los mensajes por oraciones, no deja que patrones sueltos se traguen párrafos enteros, y no traduce dos veces lo ya paginado. Diccionarios nuevos: marco del encuentro, plantas, biología, química, física, matemáticas, los rompecabezas nuevos, pueblo y mundo, la gente y las habilidades (≈2.000 entradas). Los nombres locales de las criaturas se arman en cada idioma | `src/i18n.js`, `src/ui.js`, `src/scenes/dialog.js`, `src/species.js`, `src/disciplines/{factors,repeat,equilibrium}.js`, `src/scenes/overworld.js`, `tools/lang/2…11-*.txt`, `tools/lang/extract.py` |
+| 114 | Pedido del usuario: «Start stage 3» (etapa 3: cultura, cartas, historias de vida, gremios y profesiones, ES/中文) | **Los pueblos y los gremios hablan los tres idiomas.** Diccionarios nuevos para las tradiciones y la descripción de cada cultura, las cartas de las comunidades, las historias de vida, las nueve profesiones (tienda, examen de entrada, niveles, dilemas éticos, rumores), los rompecabezas de cada gremio y las escenas de los gremios (excavaciones, ADN antiguo, el estudio de ADN con una comunidad). ≈2.900 entradas en total | `src/gen/{community,stories}.js`, `src/scenes/guild.js`, `src/disciplines/guilds.js`, `tools/lang/12…16-*.txt` |
 
 ---
 
@@ -2899,6 +2900,34 @@ Descartado: más «jugosidad» en los momentos de descubrimiento (Kao 2020; Hick
   - en español, todo lo que quedó sin traducir eran oraciones ya en español que volvían a pasar por el traductor, algo inofensivo;
   - el detector de desbordes encontró tres letreros en chino 1 a 2 px más altos que su recuadro, ya corregidos.
 - **Pendiente para la etapa 3:** los textos de cultura y tradiciones (`gen/culture.js`), las cartas de las colaboraciones, los gremios y las profesiones.
+
+## Ciclo 114: traducción de cultura, historias, gremios y profesiones (2026-12-18)
+
+- **Diccionarios nuevos** (`tools/lang/`):
+  - `12-culture`: la oración que describe cada cultura (casas, techos, ropa y tocado, en sus cuatro formas), las doce tradiciones y su inspiración, y las cartas de las comunidades;
+  - `13-stories`: las páginas de las historias de vida (nombre, edad, oficio, origen, recuerdo, tradición, mirada, saber popular), generadas por un script a partir de las listas de `stories.js`;
+  - `14-professions`: títulos, lugares, quien atiende cada lugar, exámenes de entrada, habilidades, los seis niveles de cada camino, los dilemas éticos y los rumores del pueblo;
+  - `15-guild-puzzles`: los nueve rompecabezas de gremio (cantos, capas de roca, brillo en las profundidades, dosis, brote, colonias, crecimiento de plantas, leche, celdas), con cada combinación de sus reglas escrita entera;
+  - `16-guild-scenes`: unirse a un gremio, las tareas del campo, objetos enterrados, monedas antiguas, restos humanos, ADN antiguo y el estudio de ADN, decisión por decisión.
+  - Las líneas que solo van al registro de investigación quedan en inglés a propósito: son datos, no texto del juego.
+- **Español neutro en cuanto al género:**
+  - las profesiones se nombran por su campo («ENTOMOLOGÍA», «MAESTRÍA EN GEOLOGÍA») y los niveles por su actividad («INICIACIÓN», «DATACIÓN», «DEPURACIÓN»);
+  - «colega de la entomología», «quien cuida la sala», «las personas mayores», «el voluntariado», «su descendencia»;
+  - en los rompecabezas, «ENFERMÓ / no enfermó» y «SANÓ / sin curarse» en lugar de adjetivos con género.
+- **Cambios en el código para que se pueda traducir:**
+  - las cartas y las páginas de saber popular ya no pasan la regla a minúsculas, así coincide con el diccionario;
+  - las escenas del gremio muestran el nombre local de cada criatura en el idioma elegido (`localName`), también en el cuaderno;
+  - los elementos de las listas del cuaderno (pistas, excavaciones, estudios de ADN, marcadores genéticos) se traducen uno por uno;
+  - la descripción de una roca y su comentario van en páginas separadas;
+  - en inglés decía «You kneel by the a cactus»: ahora «the cacti», como las demás plantas.
+- **Error encontrado y corregido:** las entradas de unidades pegadas a un número (`{0}h`, `{0}m`, `{0}kg`, `{0}mg`, `{0}C`) también atrapaban palabras comunes que terminaban en esas letras (el nombre «Shipith» salía como «Shipit 小时»). Se quitaron: «3h» o «200m» se leen bien en los tres idiomas.
+- **Verificación:**
+  - pruebas directas del traductor con los mensajes compuestos (pistas, listas, reglas de colonias, brote, dosis, leche, rocas, monedas) en español y chino;
+  - historias de vida generadas en dos pueblos, en español y chino: sin restos en inglés;
+  - piloto automático en español (semilla 3031, 8 encuentros) y en chino (semilla 612, 16 encuentros): 0 errores de JavaScript;
+  - en chino no quedó texto en inglés; en español lo que quedó es de la tecnología, el mercado y el laboratorio biotecnológico, que corresponde a la etapa siguiente;
+  - una página larga del gremio en chino entra completa en el cuadro de diálogo.
+- **Pendiente (etapa 4):** tecnología, mercados, laboratorio biotecnológico, granjas y catálogo.
 
 ## Pendientes: inconsistencias elegidas por el usuario (2026-12-17)
 

@@ -1,0 +1,75 @@
+# Stage 3a: culture (gen/culture.js) and community partnerships (gen/community.js).
+# English ||| Spanish ||| Chinese
+
+# --- how a people builds and dresses (four shapes of one sentence)
+The {0} build {1} houses of {2}, raised on stilts, and many wear {3} and {4}. ||| Los {0} construyen casas de {2} {1}, sobre pilotes, y muchas personas visten {3} y {4}. ||| {0}人建造{1}的{2}房屋，架在高脚桩上，许多人穿{3}，戴{4}。
+The {0} build {1} houses of {2}, raised on stilts, and many wear {3}. ||| Los {0} construyen casas de {2} {1}, sobre pilotes, y muchas personas visten {3}. ||| {0}人建造{1}的{2}房屋，架在高脚桩上，许多人穿{3}。
+The {0} build {1} houses of {2}, and many wear {3} and {4}. ||| Los {0} construyen casas de {2} {1}, y muchas personas visten {3} y {4}. ||| {0}人建造{1}的{2}房屋，许多人穿{3}，戴{4}。
+The {0} build {1} houses of {2}, and many wear {3}. ||| Los {0} construyen casas de {2} {1}, y muchas personas visten {3}. ||| {0}人建造{1}的{2}房屋，许多人穿{3}。
+pitched ||| con techo a dos aguas ||| 双坡屋顶
+hipped ||| con techo a cuatro aguas ||| 四坡屋顶
+upturned-eave ||| con aleros curvados ||| 飞檐
+turf-roofed ||| con techo de césped ||| 草皮屋顶
+thatched ||| con techo de paja ||| 茅草屋顶
+flat-roofed ||| de techo plano ||| 平顶
+domed ||| con cúpula ||| 圆顶
+vaulted ||| abovedadas ||| 拱顶
+stepped ||| escalonadas ||| 阶梯式
+plaster ||| yeso ||| 灰泥
+timber frames ||| entramado de madera ||| 木框架
+stone ||| piedra ||| 石头
+sun-dried earth ||| adobe ||| 晒干的泥土
+brick ||| ladrillo ||| 砖
+bamboo ||| bambú ||| 竹子
+painted plaster ||| yeso pintado ||| 彩绘灰泥
+felt over a wooden lattice ||| fieltro sobre un enrejado de madera ||| 木格架上覆毛毡
+pale reef stone ||| piedra clara de arrecife ||| 浅色礁石
+work shirts ||| camisas de trabajo ||| 工作衫
+knitted sweaters ||| suéteres tejidos ||| 针织毛衣
+belted tunics ||| túnicas con cinturón ||| 束腰长衫
+long coats ||| abrigos largos ||| 长外套
+robes with sashes ||| batas con fajín ||| 系腰带的长袍
+long white robes ||| túnicas blancas largas ||| 白色长袍
+long shirts ||| camisas largas ||| 长衬衫
+embroidered blouses ||| blusas bordadas ||| 绣花上衣
+ponchos ||| ponchos ||| 斗篷
+woven cloth in bold patterns ||| telas tejidas con dibujos llamativos ||| 图案醒目的织布
+wrapped skirts ||| faldas cruzadas ||| 裹裙
+wide hats ||| sombreros anchos ||| 宽檐帽
+cone-shaped straw hats ||| sombreros cónicos de paja ||| 锥形草帽
+knitted caps ||| gorros tejidos ||| 针织帽
+head wraps ||| turbantes ||| 头巾
+headbands ||| cintas para el pelo ||| 发带
+small caps ||| gorritas ||| 小帽
+
+# --- the traditions (name, and what inspired it)
+blue slate and cream plaster ||| pizarra azul y yeso crema ||| 蓝石板与奶油色灰泥
+the home look of the first town ||| el aspecto propio del primer pueblo ||| 第一个镇的本土风格
+half-timbered houses with tiled roofs ||| casas de entramado con tejados de teja ||| 木筋墙配瓦屋顶的房屋
+the half-timbered towns of central Europe ||| los pueblos de entramado de Europa central ||| 中欧的木筋墙小镇
+whitewashed houses with painted domes ||| casas encaladas con cúpulas pintadas ||| 白墙彩绘圆顶房屋
+the whitewashed island villages of the Aegean ||| las aldeas encaladas de las islas del Egeo ||| 爱琴海岛屿上的白墙村庄
+earthen walls with timber beams ||| muros de tierra con vigas de madera ||| 夯土墙配木梁
+the earthen architecture of the Sahel and the American Southwest ||| la arquitectura de tierra del Sahel y del suroeste de América del Norte ||| 萨赫勒地区和美国西南部的土坯建筑
+upturned eaves and lattice windows ||| aleros curvados y ventanas de celosía ||| 飞檐与格子窗
+the temple and courtyard houses of East Asia ||| los templos y casas con patio de Asia oriental ||| 东亚的庙宇和院落式住宅
+thatched houses on stilts ||| casas de paja sobre pilotes ||| 高脚茅草屋
+the stilt houses of Southeast Asia and the Pacific ||| las casas sobre pilotes del sudeste asiático y el Pacífico ||| 东南亚和太平洋地区的高脚屋
+stone houses under living turf ||| casas de piedra bajo césped vivo ||| 长着活草皮的石屋
+the turf-roofed farmhouses of the far north ||| las granjas con techo de césped del extremo norte ||| 极北地区的草皮屋顶农舍
+boldly painted geometric walls ||| muros pintados con geometrías audaces ||| 大胆彩绘的几何图案墙壁
+the painted homesteads of southern Africa ||| las casas pintadas del sur de África ||| 南部非洲的彩绘家园
+round felt houses ||| casas redondas de fieltro ||| 圆形毡房
+the felt tents of the Central Asian steppe ||| las tiendas de fieltro de la estepa de Asia central ||| 中亚草原的毡帐
+brick arcades and flat roofs ||| arcadas de ladrillo y techos planos ||| 砖砌拱廊与平屋顶
+the brick and arcade towns of South Asia and Mesoamerica ||| los pueblos de ladrillo y arcadas del sur de Asia y Mesoamérica ||| 南亚和中美洲的砖砌拱廊城镇
+glass and copper vaults full of plants ||| bóvedas de vidrio y cobre llenas de plantas ||| 满是植物的玻璃铜拱顶
+invented: garden towns that grow their own food indoors ||| inventado: pueblos jardín que cultivan su comida bajo techo ||| 虚构：在室内种植食物的花园城镇
+stepped coral-stone houses ||| casas escalonadas de piedra de coral ||| 阶梯式珊瑚石房屋
+invented: harbour towns built of pale reef stone ||| inventado: pueblos portuarios de piedra clara de arrecife ||| 虚构：用浅色礁石建成的港口城镇
+
+# --- community partnerships
+the {0} went home ||| el {0} volvió a casa ||| {0}回家了
+The {0} went home: {1} no longer trusts you. ||| El {0} volvió a casa: {1} ya no confía en ti. ||| {0}回家了：{1}不再信任你。
+Make it right, and it may walk with you again. ||| Arréglalo, y quizás vuelva a caminar contigo. ||| 弥补过错，它也许会再次与你同行。
+A letter from {0} of {1}: "About the {2}: {3}." ||| Una carta de {0}, de {1}: "Sobre {2}: {3}." ||| 来自{1}的{0}的信：“关于{2}：{3}。”

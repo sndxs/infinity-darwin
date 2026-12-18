@@ -6,7 +6,8 @@ import { T } from '../tiles.js';
 import { ChoiceScene } from './dialog.js';
 import { EncounterScene } from './encounter.js';
 import { PROFS, OATHS, guildState, isMember, guildRank, RANK_AT } from '../gen/professions.js';
-import { branchSpecies, branchOf, speciesById, BRANCHES } from '../species.js';
+import { branchSpecies, branchOf, speciesById, BRANCHES, localName } from '../species.js';
+import { T as tr } from '../i18n.js'; // list items are translated one by one (T here is the tile table)
 import { takeHidden, digSitesNear, leadText, ancientFind, townsNear } from '../gen/secrets.js';
 import { evidence, logEvent, once } from '../ecd/model.js';
 import { saveGame } from '../save.js';
@@ -256,8 +257,8 @@ function patient(game, town, id) {
   g.lastPatient = st.steps || 0;
   const sp = branchSpecies(st.seed, PROFS[id].branch, town.x, town.y, game.world?.origin || { x: 0, y: 0 }, rnd());
   const intro = id === 'vet'
-    ? `A coughing creature arrives at the ward. Inside it lives a parasite: ${sp.name}. How much medicine does it take?`
-    : `People in ${town.name} are falling ill. The cause is a germ: ${sp.name}. Who gets sick, and why?`;
+    ? `A coughing creature arrives at the ward. Inside it lives a parasite: ${localName(sp)}. How much medicine does it take?`
+    : `People in ${town.name} are falling ill. The cause is a germ: ${localName(sp)}. Who gets sick, and why?`;
   game.say(intro, () => game.push(new EncounterScene(game, sp, { x: town.x, y: town.y }, () => saveGame(st), { habitat: branchOf(sp).habitat })));
 }
 
@@ -275,7 +276,7 @@ function brewTea(game, then) {
       if (!p) return;
       const sp = speciesById(st.seed, p[0]), tea = RECIPES.find((r) => r.kind === 'tea' && r.disc === sp.disc);
       ui.box(4, 104, 168, 36);
-      ui.wrap(`${sp.name} (${sp.disc}): ${p[1].filter((k) => k === 'part').length} leaves. Brews ${tea.name}: ${tea.desc}`, 156, 5).slice(0, 4).forEach((l, k) => ui.text(l, 10, 109 + k * 7, { size: 5 }));
+      ui.wrap(`${localName(sp)} (${sp.disc}): ${p[1].filter((k) => k === 'part').length} leaves. Brews ${tea.name}: ${tea.desc}`, 156, 5).slice(0, 4).forEach((l, k) => ui.text(l, 10, 109 + k * 7, { size: 5 }));
     },
     onCancel: then,
     onSelect: (i) => {
@@ -289,7 +290,7 @@ function brewTea(game, then) {
       if (once(st, 'firstTea')) evidence(st, 'use_tools', true, 'brewing tea');
       saveGame(st);
       audio.sfx('item');
-      game.say([`You dry the leaves of the ${sp.name}, crush them and steep them in hot water. +1 ${tea.name}!`, tea.desc, 'Drink it from BAG > ITEMS.'], () => brewTea(game, then));
+      game.say([`You dry the leaves of the ${localName(sp)}, crush them and steep them in hot water. +1 ${tea.name}!`, tea.desc, 'Drink it from BAG > ITEMS.'], () => brewTea(game, then));
     },
   }));
 }
@@ -300,7 +301,7 @@ function microscope(game, town) {
   const s = (g.samples || []).shift();
   if (!s) { game.say(['No samples to look at.', 'Face water, mud or the sea with a DNA SWAB in your bag and press A to take one.']); return; }
   const sp = branchSpecies(st.seed, 'microbe', s.x, s.y, game.world?.origin || { x: 0, y: 0 }, rnd());
-  game.say(`You put a drop of the ${s.hab} sample under the lens. Something swims: ${sp.name}!`, () => game.push(new EncounterScene(game, sp, { x: s.x, y: s.y }, () => saveGame(st), { habitat: 'micro' })));
+  game.say(`You put a drop of the ${s.hab} sample under the lens. Something swims: ${localName(sp)}!`, () => game.push(new EncounterScene(game, sp, { x: s.x, y: s.y }, () => saveGame(st), { habitat: 'micro' })));
 }
 
 // The anthropologist's NOTEBOOK: the stories you were allowed to keep.
@@ -309,11 +310,11 @@ function notebook(game, then) {
   const n = (g.heard || []).length, folk = st.folk || [];
   game.say([
     `YOUR NOTEBOOK: ${n} life stor${n === 1 ? 'y' : 'ies'}, from ${new Set((g.heard || []).map((k) => k.split(':')[0])).size} town${new Set((g.heard || []).map((k) => k.split(':')[0])).size === 1 ? '' : 's'}.`,
-    ...(folk.length ? folk.slice(-4).map((f) => `${f.who} of ${f.town} says about the ${f.name}: "${f.text}." ${f.tested ? (f.tested === 'right' ? 'You tested it: TRUE.' : 'You tested it: it did not hold here.') : 'Not tested yet.'}`)
+    ...(folk.length ? folk.slice(-4).map((f) => `${f.who} of ${f.town} says about the ${f.sp != null ? localName(speciesById(st.seed, f.sp)) : f.name}: "${f.text}." ${f.tested ? (f.tested === 'right' ? 'You tested it: TRUE.' : 'You tested it: it did not hold here.') : 'Not tested yet.'}`)
       : ['No local knowledge about creatures yet. Many people know things about the creatures near their town.']),
-    ...(g.leads?.length ? [`LEADS to ancient remains: ${g.leads.slice(-3).map((l) => l.text).join('; ')}.`] : []),
-    ...(g.bones?.length ? [`EXCAVATIONS: ${g.bones.slice(-3).map((b) => `${b.find}, ${b.age} thousand years old${b.done ? '' : ' (DNA not analysed yet)'}`).join('; ')}.`] : []),
-    ...(Object.keys(g.studies || {}).length ? [`DNA STUDIES (coded, no names; each town decides about its data): ${Object.entries(g.studies).map(([t, v]) => `${t.split('@')[0]}, ${v.n} volunteers`).join('; ')}.`] : []),
+    ...(g.leads?.length ? [`LEADS to ancient remains: ${g.leads.slice(-3).map((l) => tr(l.text)).join('; ')}.`] : []),
+    ...(g.bones?.length ? [`EXCAVATIONS: ${g.bones.slice(-3).map((b) => tr(`${b.find}: ${b.age} thousand years old${b.done ? '' : ' (DNA not analysed yet)'}`)).join('; ')}.`] : []),
+    ...(Object.keys(g.studies || {}).length ? [`DNA STUDIES (coded, no names; each town decides about its data): ${Object.entries(g.studies).map(([t, v]) => tr(`${t.split('@')[0]} (${v.n} people)`)).join('; ')}.`] : []),
     ...(st.communityNews || []).slice(-3),
     '"Knowledge that people share is a gift. Test it fairly, and say whose it is."',
   ], then);
@@ -400,7 +401,7 @@ export function storyTalk(scene, npc, town) {
       const sp = speciesById(st.seed, S.folk.sp);
       if (!st.folk.some((f) => f.sp === S.folk.sp && f.key === S.folk.key)) {
         st.folk.push({ ...S.folk, family: sp.family, name: sp.name });
-        lines.push(`You also noted what ${S.name} knows about the ${sp.name}. When you study one in the field, their idea will be among your hypotheses: [told by ${S.name}].`);
+        lines.push(`You also noted what ${S.name} knows about the ${localName(sp)}. When you study one in the field, their idea will be among your hypotheses: [told by ${S.name}].`);
       }
     }
     if (!g.joined) lines.push(g.heard.length >= 3 ? 'Three stories. The teahouse keeper will want to know.' : `(${g.heard.length} of 3 stories)`);
@@ -458,17 +459,17 @@ export function guildInteract(scene, x, y, t) {
     }
     g.studied ||= {};
     const k = `${x},${y}`;
-    if (g.studied[k]) { game.say(`${desc} You already studied this one.`); return true; }
+    if (g.studied[k]) { game.say([desc, 'You already studied this one.']); return true; }
     g.studied[k] = 1;
     evidence(st, 'explore', true, `rock (${kind})`);
-    if (kind === 'sedimentary' && Math.random() < 0.6) { meet(scene, 'fossil', x, y, `${desc} You split it with your hammer... a FOSSIL!`); return true; }
+    if (kind === 'sedimentary' && Math.random() < 0.6) { meet(scene, 'fossil', x, y, [desc, 'You split it with your hammer... a FOSSIL!']); return true; }
     game.say([desc, kind === 'igneous' ? 'No fossil here: lava melts everything.' : 'You split it carefully. No fossil this time.']);
     return true;
   }
   if (PLANT_TILES.has(t) && !scene.player?.swimming) {
     const g = st.guild?.bot;
     if (!g || g.step < 2) return false;
-    const kind = { [T.FLOWER]: 'flowers', [T.FERN]: 'ferns', [T.CACTUS]: 'a cactus', [T.SCRUB]: 'dry scrub' }[t];
+    const kind = { [T.FLOWER]: 'flowers', [T.FERN]: 'ferns', [T.CACTUS]: 'cacti', [T.SCRUB]: 'dry scrub' }[t];
     const k = `${x},${y}`;
     if (!g.joined) {
       g.plants ||= [];
@@ -623,7 +624,7 @@ function ancientDna(game, then) {
   game.say([
     ...read,
     `Now it is compared with the DNA study of ${home} (${study.n} volunteers, coded, no names). It is also compared with two reference panels: people far away who agreed their DNA could be used for comparisons like this.`,
-    `Genetic markers shared: ${names.map((n, k) => `${n} ${pct[k]}%`).join(', ')}.`,
+    `Genetic markers shared: ${names.map((n, k) => tr(`${n} ${pct[k]}%`)).join(', ')}.`,
   ], () => ask(game, 'ANCIENT DNA', 'Who are most likely their descendants?', names.map((n) => n.replace(' volunteers', '').slice(0, 14).toUpperCase()), (i) => {
     evidence(st, 'hyp_consistent', i === right, 'ancient DNA');
     const told = i === right ? [`Right. The volunteers of ${home} share the most markers: the closest family.`] : [`Look again: the volunteers of ${home} share ${share[0]}% of the markers, the most. The more you share, the closer the family.`];
