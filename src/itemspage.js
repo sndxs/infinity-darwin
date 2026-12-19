@@ -1,11 +1,13 @@
 // items.html: everything you can carry in Infinity Darwin, from the game's own
 // data: the field kit and shop prices, every mixture (medicines, teas,
 // field items...), remnants, and the materials of the lab bench.
+import { T } from './i18n.js';
 import { RECIPES, TAGS } from './gen/techdata.js';
 import { MATS, REACTIONS } from './gen/materials.js';
 import { PRICES, MED_PRICES, REMNANT_PRICE, CURRENCY } from './scenes/market.js';
 
-const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// data text goes through the dictionary too (cycle 118): the page in the player's language
+const esc = (s) => String(T(s ?? '')).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const out = document.getElementById('out');
 const cur = CURRENCY || 'cr';
 
@@ -33,14 +35,14 @@ ${KIT.map(([n, p, d]) => `<tr><td><b>${esc(n)}</b></td><td>${p == null ? '—' :
 <p class="lead">REMNANTS (a creature's part or essence, sometimes left after an encounter) sell for ${REMNANT_PRICE} ${esc(cur)} each, or go into tech and mixtures.</p>`;
 
 html += `<h2 id="mixtures">Mixtures and special items</h2>
-<p class="lead">Each species leaves an <b>essence</b> with two of these properties: ${TAGS.map((t) => `<span class="tag">${esc(t)}</span>`).join(' ')}.
+<p class="lead">Each species leaves an <b>essence</b> with two of these properties: ${TAGS.map((t) => `<span class="tag">${t}</span>`).join(' ')}.
 At a BIOTECH LAB, essences whose properties cover a recipe make the item. Which species carry which property: see the <a href="techs.html#mix">Tech Catalogue</a>.</p>`;
 for (const [kind, [title, lead]] of Object.entries(KIND)) {
   const list = RECIPES.filter((r) => r.kind === kind);
   if (!list.length) continue;
   html += `<h3>${esc(title)} <small>${list.length}</small></h3><p class="lead">${esc(lead)}</p><div class="grid">${list.map((r) => `<article class="card">
     <h4>${esc(r.name)}</h4>
-    <div class="meta">${r.tags ? `recipe: ${r.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join(' ')}` : r.disc ? `from a ${esc(r.disc)} plant` : ''}${MED_PRICES[r.id] ? ` · pharmacy ${MED_PRICES[r.id]} ${esc(cur)}` : ''}</div>
+    <div class="meta">${r.tags ? `${esc('recipe:')} ${r.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join(' ')}` : r.disc ? `from a ${esc(r.disc)} plant` : ''}${MED_PRICES[r.id] ? ` · ${esc('pharmacy')} ${MED_PRICES[r.id]} ${esc(cur)}` : ''}</div>
     <p>${esc(r.desc)}</p></article>`).join('')}</div>`;
 }
 

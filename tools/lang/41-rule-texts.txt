@@ -1,0 +1,54 @@
+# Rule texts shown in the journal and the atlas that had no entry (found by the cycle 118 page check)
+Likes {0} AND {1} or more ||| Le gusta: {0} Y {1} o más ||| 喜欢：{0}并且 {1} 个或更多
+Likes {0} AND {1} or fewer ||| Le gusta: {0} Y {1} o menos ||| 喜欢：{0}并且 {1} 个或更少
+Likes {0} OR {1} or more ||| Le gusta: {0} O {1} o más ||| 喜欢：{0}或者 {1} 个或更多
+Likes {0} OR {1} or fewer ||| Le gusta: {0} O {1} o menos ||| 喜欢：{0}或者 {1} 个或更少
+no {0} ||| sin {0} ||| 没有{0}
+prime amount ||| cantidad prima ||| 质数个
+Leaves = half the light, rounded up{0} ||| Hojas = la mitad de la luz, redondeada hacia arriba{0} ||| 叶 = 光照的一半，向上取整{0}
+Leaves = half the light, rounded up ||| Hojas = la mitad de la luz, redondeada hacia arriba ||| 叶 = 光照的一半，向上取整
+Leaves = remainder of light / {0} + {1} ||| Hojas = resto de luz / {0} + {1} ||| 叶 = 光照 ÷ {0} 的余数 + {1}
+Leaves = remainder of light / {0} ||| Hojas = resto de luz / {0} ||| 叶 = 光照 ÷ {0} 的余数
+Leaves = light + {0}, but never more than {1} ||| Hojas = luz + {0}, pero nunca más de {1} ||| 叶 = 光照 + {0}，但不超过 {1}
+Leaves = light, but never more than {0} ||| Hojas = luz, pero nunca más de {0} ||| 叶 = 光照，但不超过 {0}
+Leaves = {0} - light ||| Hojas = {0} - luz ||| 叶 = {0} - 光照
+Leaves = light x light ||| Hojas = luz x luz ||| 叶 = 光照 x 光照
+Leaves = 1 + 2 + ... + light ||| Hojas = 1 + 2 + ... + luz ||| 叶 = 1 + 2 + ... + 光照
+Leaves = light + {0} ||| Hojas = luz + {0} ||| 叶 = 光照 + {0}
+Leaves = light - {0} ||| Hojas = luz - {0} ||| 叶 = 光照 - {0}
+Leaves = {0} x light + {1} ||| Hojas = {0} x luz + {1} ||| 叶 = {0} x 光照 + {1}
+Leaves = {0} x light - {1} ||| Hojas = {0} x luz - {1} ||| 叶 = {0} x 光照 - {1}
+Leaves = {0} x light ||| Hojas = {0} x luz ||| 叶 = {0} x 光照
+Leaves = light ||| Hojas = luz ||| 叶 = 光照
+Eats perfect squares ||| Come cuadrados perfectos ||| 吃完全平方数
+Eats composite numbers (not prime, not 1) ||| Come números compuestos (ni primos, ni 1) ||| 吃合数（不是质数，也不是 1）
+Eats nectar and insects ||| Come néctar e insectos ||| 吃花蜜和昆虫
+Eats triangular numbers (1, 3, 6, 10...) ||| Come números triangulares (1, 3, 6, 10...) ||| 吃三角形数（1、3、6、10……）
+Likes prime amount OR triangles ||| Le gusta: cantidad prima O triángulos ||| 喜欢：质数个或者三角
+Likes prime amount AND {0} ||| Le gusta: cantidad prima Y {0} ||| 喜欢：质数个并且{0}
+# essences (atlas cards; also the biotech lab)
+brine ||| salmuera ||| 盐水
+musk ||| almizcle ||| 麝香
+venom ||| veneno ||| 毒液
+foam ||| espuma ||| 泡沫
+indigo ||| índigo ||| 靛蓝
+latex ||| látex ||| 乳胶
+plants only ||| solo plantas ||| 仅限植物
+Likes exactly {0} OR {1} ||| Le gusta: exactamente {0} O {1} ||| 喜欢：正好 {0} 个或者{1}
+Likes exactly {0} AND {1} ||| Le gusta: exactamente {0} Y {1} ||| 喜欢：正好 {0} 个并且{1}
+# farm news (the overworld banner lists each one; cycle 118)
++{0} {1} ||| +{0} {1} ||| +{0} {1}
+{0} farm rests for the {1} ||| granja de {0}: descansa durante {1} ||| {0}农场：{1}休养
+{0} garden rests for the {1} ||| jardín de {0}: descansa durante {1} ||| {0}花园：{1}休养
+{0} reserve is empty (migrants away) for the {1} ||| reserva de {0}: vacía durante {1} (migraron) ||| {0}保护区：{1}空着（迁徙离开）
+{0} farm: a parcel waits for you (any FIELD STATION) ||| granja de {0}: te espera un paquete (en cualquier ESTACIÓN DE CAMPO) ||| {0}农场：有包裹在等你（任何野外站）
+{0} garden: a parcel waits for you (any FIELD STATION) ||| jardín de {0}: te espera un paquete (en cualquier ESTACIÓN DE CAMPO) ||| {0}花园：有包裹在等你（任何野外站）
+{0} reserve: a parcel waits for you (any FIELD STATION) ||| reserva de {0}: te espera un paquete (en cualquier ESTACIÓN DE CAMPO) ||| {0}保护区：有包裹在等你（任何野外站）
+{0} farm is SICK, no harvest (animal shelter: FARM VISIT) ||| granja de {0}: ENFERMA, sin cosecha (refugio de animales: VISITA A GRANJA) ||| {0}农场生病了，没有收成（动物收容所：农场出诊）
+{0} garden is SICK, no harvest (animal shelter: FARM VISIT) ||| jardín de {0}: ENFERMO, sin cosecha (refugio de animales: VISITA A GRANJA) ||| {0}花园生病了，没有收成（动物收容所：农场出诊）
+your {0} farm fell SICK (animal shelter: FARM VISIT) ||| tu granja de {0} se ENFERMÓ (refugio de animales: VISITA A GRANJA) ||| 你的{0}农场生病了（动物收容所：农场出诊）
+your {0} garden fell SICK (animal shelter: FARM VISIT) ||| tu jardín de {0} se ENFERMÓ (refugio de animales: VISITA A GRANJA) ||| 你的{0}花园生病了（动物收容所：农场出诊）
+PARCEL from your {0} farm: {1}. ||| PAQUETE de tu granja de {0}: {1}. ||| 来自你的{0}农场的包裹：{1}。
+PARCEL from your {0} garden: {1}. ||| PAQUETE de tu jardín de {0}: {1}. ||| 来自你的{0}花园的包裹：{1}。
+PARCEL from your {0} reserve: {1}. ||| PAQUETE de tu reserva de {0}: {1}. ||| 来自你的{0}保护区的包裹：{1}。
+SCIENCE JOURNAL ||| REVISTA CIENTÍFICA ||| 科学期刊

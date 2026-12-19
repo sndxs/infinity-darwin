@@ -1,0 +1,123 @@
+# Stage 6: guide.html and teachers.html. English ||| Spanish ||| Chinese
+A Game Boy-style adventure about <b>how science works</b>. You are a field researcher in a world that never ends, full of species nobody has ever described. Find the hidden rules behind how they live, test your ideas where they could fail, and publish what holds up. ||| Una aventura al estilo Game Boy sobre <b>cómo funciona la ciencia</b>. Eres una persona investigadora de campo en un mundo que nunca termina, lleno de especies que nadie ha descrito jamás. Descubre las reglas ocultas de cómo viven, pon a prueba tus ideas donde podrían fallar y publica lo que se sostiene. ||| 一款 Game Boy 风格的冒险游戏，讲的是<b>科学如何运作</b>。你是一名野外研究员，身处一个没有尽头的世界，到处是从未有人描述过的物种。找出它们生活背后的隐藏规律，在想法可能出错的地方检验它，发表站得住的结论。
+For ages 12 and up · English, Español, 中文 · keyboard, gamepad or one hand · installable, works offline · no account, no ads. ||| Desde 12 años · English, Español, 中文 · teclado, control o una sola mano · instalable, funciona sin conexión · sin cuenta, sin anuncios. ||| 适合 12 岁及以上 · English、Español、中文 · 键盘、手柄或单手操作 · 可安装，可离线运行 · 无需账号，没有广告。
+<a>Getting started</a><a>Controls</a><a>The research loop</a><a>Places</a><a>Languages &amp; accessibility</a><a>Catalogues</a><a>FAQ</a><a>Credits</a> ||| <a>Primeros pasos</a><a>Controles</a><a>El ciclo de investigación</a><a>Lugares</a><a>Idiomas y accesibilidad</a><a>Catálogos</a><a>Preguntas frecuentes</a><a>Créditos</a> ||| <a>入门</a><a>操作</a><a>研究循环</a><a>地点</a><a>语言与无障碍</a><a>目录</a><a>常见问题</a><a>制作人员</a>
+Getting started ||| Primeros pasos ||| 入门
+Press <b>PLAY</b>. On the title screen, choose your <b>LANGUAGE</b> (and READ ALOUD if you like), then <b>NEW WORLD</b>. ||| Pulsa <b>JUGAR</b>. En la pantalla de título, elige tu <b>IDIOMA</b> (y LEER EN VOZ ALTA si quieres), luego <b>MUNDO NUEVO</b>. ||| 点<b>开始玩</b>。在标题画面选择<b>语言</b>（愿意的话也打开朗读），然后选<b>新世界</b>。
+Tell the game your age band, then create your researcher: a name (a nickname is fine), pronouns and a look. ||| Dile al juego tu rango de edad y luego crea a tu persona investigadora: un nombre (un apodo sirve), pronombres y un aspecto. ||| 告诉游戏你的年龄段，然后创建你的研究员：名字（昵称也可以）、代词和外观。
+Talk to people in the first town, then walk into the <b>tall grass</b> just outside. Charles Darwin is waiting there. ||| Habla con la gente del primer pueblo y luego entra en la <b>hierba alta</b> justo afuera. Charles Darwin te espera ahí. ||| 和第一个城镇的人们聊聊，然后走进镇外的<b>高草丛</b>。查尔斯·达尔文正在那里等你。
+When a creature appears, <b>OBSERVE</b> it, <b>TEST</b> it, and propose a <b>HYPOTHESIS</b>. ||| Cuando aparezca una criatura, <b>OBSÉRVALA</b>, <b>PRUÉBALA</b> y propón una <b>HIPÓTESIS</b>. ||| 遇到生物时，<b>观察</b>它、<b>测试</b>它，并提出<b>假设</b>。
+The game saves on its own; you can also SAVE from the menu. Come back any time: it remembers what you were doing. ||| El juego guarda solo; también puedes GUARDAR desde el menú. Vuelve cuando quieras: recuerda lo que estabas haciendo. ||| 游戏会自动存档；你也可以在菜单里保存。随时回来：它记得你在做什么。
+Playing with a class? Choose <b>CLASSROOM</b> and type the code your teacher gives you: everyone gets the same world. See the <a>page for teachers</a>. ||| ¿Juegas con una clase? Elige <b>CLASE</b> y escribe el código que te dé tu docente: todo el grupo recibe el mismo mundo. Mira la <a>página para docentes</a>. ||| 和全班一起玩？选择<b>班级</b>，输入老师给你的代码：大家会进入同一个世界。请看<a>教师专页</a>。
+Controls ||| Controles ||| 操作
+Action ||| Acción ||| 动作
+Keyboard ||| Teclado ||| 键盘
+One hand (left / right) ||| Una mano (izquierda / derecha) ||| 单手（左 / 右）
+Gamepad ||| Control ||| 手柄
+Move ||| Moverse ||| 移动
+<kbd>←↑↓→</kbd> or <kbd>WASD</kbd> ||| <kbd>←↑↓→</kbd> o <kbd>WASD</kbd> ||| <kbd>←↑↓→</kbd> 或 <kbd>WASD</kbd>
+<kbd>WASD</kbd> / arrows ||| <kbd>WASD</kbd> / flechas ||| <kbd>WASD</kbd> / 方向键
+d-pad or left stick ||| cruceta o palanca izquierda ||| 十字键或左摇杆
+A: talk, choose, next ||| A: hablar, elegir, siguiente ||| A：对话、选择、下一步
+<kbd>Z</kbd>, <kbd>Space</kbd> or <kbd>J</kbd> ||| <kbd>Z</kbd>, <kbd>Espacio</kbd> o <kbd>J</kbd> ||| <kbd>Z</kbd>、<kbd>空格</kbd> 或 <kbd>J</kbd>
+<kbd>Space</kbd> / <kbd>J</kbd> ||| <kbd>Espacio</kbd> / <kbd>J</kbd> ||| <kbd>空格</kbd> / <kbd>J</kbd>
+bottom button ||| botón inferior ||| 下方按钮
+B: back, cancel ||| B: volver, cancelar ||| B：返回、取消
+<kbd>X</kbd>, <kbd>Esc</kbd>, <kbd>Q</kbd> or <kbd>K</kbd> ||| <kbd>X</kbd>, <kbd>Esc</kbd>, <kbd>Q</kbd> o <kbd>K</kbd> ||| <kbd>X</kbd>、<kbd>Esc</kbd>、<kbd>Q</kbd> 或 <kbd>K</kbd>
+right button ||| botón derecho ||| 右侧按钮
+Menu ||| Menú ||| 菜单
+<kbd>Enter</kbd> or <kbd>E</kbd> ||| <kbd>Enter</kbd> o <kbd>E</kbd> ||| <kbd>Enter</kbd> 或 <kbd>E</kbd>
+Run ||| Correr ||| 奔跑
+hold <kbd>Shift</kbd> ||| mantén <kbd>Shift</kbd> ||| 按住 <kbd>Shift</kbd>
+shoulder buttons ||| botones superiores ||| 肩键
+Map · sound ||| Mapa · sonido ||| 地图 · 声音
+SELECT = map ||| SELECT = mapa ||| SELECT = 地图
+On some screens, START gives a <b>hint</b> (hypotheses) or places <b>pins</b> (map), and LEFT/RIGHT shows your notes as a table. ||| En algunas pantallas, START da una <b>pista</b> (hipótesis) o pone <b>marcadores</b> (mapa), e IZQUIERDA/DERECHA muestra tus notas como tabla. ||| 在某些画面上，START 会给出<b>提示</b>（假设）或放置<b>图钉</b>（地图），左/右键会把你的笔记显示成表格。
+<b>Observe.</b> Every species follows hidden rules: what it eats, whom it courts, how it reacts to a number, where it settles. ||| <b>Observa.</b> Cada especie sigue reglas ocultas: qué come, a quién corteja, cómo reacciona a un número, dónde se instala. ||| <b>观察。</b>每个物种都遵循隐藏的规律：吃什么、向谁求偶、对数字如何反应、在哪里安家。
+<b>Hypothesise.</b> Propose an idea that fits <i>all</i> your notes. The game keeps every idea you crossed out. ||| <b>Formula hipótesis.</b> Propón una idea que encaje con <i>todas</i> tus notas. El juego guarda cada idea que tachaste. ||| <b>提出假设。</b>提出一个符合你<i>所有</i>笔记的想法。游戏会保留你划掉的每个想法。
+<b>Test where it could fail.</b> Design a test that would prove your idea wrong if it is wrong. One failed prediction refutes it. ||| <b>Prueba donde podría fallar.</b> Diseña una prueba que demostraría que tu idea está mal, si lo está. Una predicción fallida la refuta. ||| <b>在可能出错的地方检验。</b>设计一个测试：如果你的想法是错的，它就能证明这一点。一次预测失败就能推翻它。
+<b>Replicate.</b> Confirm it with several different individuals. Later generations have variants that break the rule: DNA tells them apart. ||| <b>Replica.</b> Confírmala con varios individuos distintos. Las generaciones posteriores tienen variantes que rompen la regla: el ADN las distingue. ||| <b>重复验证。</b>用多个不同的个体来确认。后来的世代中有打破规律的变异个体：DNA 能把它们区分开。
+<b>Publish.</b> Take your claim and DNA samples to a FIELD STATION. Peer review decides. Rejections happen to every scientist: they tell you what to test next. ||| <b>Publica.</b> Lleva tu afirmación y tus muestras de ADN a una ESTACIÓN DE CAMPO. Decide la revisión por pares. Los rechazos le pasan a toda persona que hace ciencia: te dicen qué probar después. ||| <b>发表。</b>把你的结论和 DNA 样本带到野外站。由同行评审决定。每个科学家都会被拒稿：拒稿会告诉你下一步该测试什么。
+Teaching in the game is never scored. Titles come only from the evidence of what you did, and the game shows that evidence. ||| La enseñanza dentro del juego nunca se califica. Los títulos salen solo de la evidencia de lo que hiciste, y el juego muestra esa evidencia. ||| 游戏里的教学从不计分。头衔只来自你所做之事的证据，游戏也会展示这些证据。
+Places ||| Lugares ||| 地点
+Field Station ||| Estación de campo ||| 野外站
+Peer review, DNA sequencing, papers, degrees and the tree of life. ||| Revisión por pares, secuenciación de ADN, papers, títulos y el árbol de la vida. ||| 同行评审、DNA 测序、论文、学位和生命之树。
+Market ||| Mercado ||| 市场
+Bait, lenses, DNA swabs, journals and field guides. <a>All items</a>. ||| Cebo, lupas, hisopos de ADN, revistas y guías de campo. <a>Todos los objetos</a>. ||| 诱饵、放大镜、DNA 拭子、期刊和野外指南。<a>全部物品</a>。
+Biotech Lab ||| Laboratorio biotecnológico ||| 生物技术实验室
+Build the tech each species inspires; mix essences into medicines. <a>All techs</a>. ||| Construye la tecnología que inspira cada especie; mezcla esencias para hacer medicamentos. <a>Todas las tecnologías</a>. ||| 制造每个物种启发的技术；把精华调配成药物。<a>全部技术</a>。
+Railway station &amp; ferries ||| Estación de tren y ferris ||| 火车站与渡轮
+Travel far: the farther you go, the more evolved the species. ||| Viaja lejos: cuanto más lejos vas, más evolucionadas están las especies. ||| 走远一点：走得越远，物种演化得越多。
+Museums, hospitals, gardens, teahouses, boathouses… each hides a profession. <a>Riddles</a>. ||| Museos, hospitales, jardines, casas de té, casas de botes… cada uno esconde una profesión. <a>Acertijos</a>. ||| 博物馆、医院、花园、茶馆、船屋……每处都藏着一种职业。<a>谜语</a>。
+The sea ||| El mar ||| 大海
+Swim out and press A to snorkel: a whole world underwater. ||| Nada mar adentro y pulsa A para bucear con snorkel: todo un mundo bajo el agua. ||| 游出去，按 A 浮潜：水下是一整个世界。
+Languages &amp; accessibility ||| Idiomas y accesibilidad ||| 语言与无障碍
+<b>READ ALOUD:</b> the game reads every page, menu and choice with your device's voice, in your language. ||| <b>LEER EN VOZ ALTA:</b> el juego lee cada página, menú y opción con la voz de tu dispositivo, en tu idioma. ||| <b>朗读：</b>游戏会用你设备的语音、以你的语言朗读每一页、每个菜单和选项。
+<b>LARGE TEXT</b>, three text speeds (or instant), <b>CALM VISUALS</b> (fewer effects), weather on/off. ||| <b>TEXTO GRANDE</b>, tres velocidades de texto (o instantáneo), <b>IMAGEN TRANQUILA</b> (menos efectos), clima sí/no. ||| <b>大字</b>、三种文字速度（或即时显示）、<b>平静画面</b>（更少特效）、天气开/关。
+<b>Break reminders</b> every so often (you can turn them off); the game is always saved before. ||| <b>Recordatorios de pausa</b> de vez en cuando (puedes desactivarlos); el juego siempre se guarda antes. ||| 每隔一段时间会有<b>休息提醒</b>（可以关闭）；提醒之前游戏总会先存档。
+Play with one hand on either side of the keyboard, or with a gamepad. ||| Juega con una mano en cualquier lado del teclado, o con un control. ||| 可以单手在键盘任一侧玩，也可以用手柄。
+Catalogues ||| Catálogos ||| 目录
+For the curious, and for teachers preparing a lesson. They are spoilers, so read them when you want to. ||| Para quien tenga curiosidad, y para docentes que preparan una clase. Son spoilers, así que léelos cuando quieras. ||| 给好奇的人，也给备课的老师。里面有剧透，想看的时候再看。
+<a>Species Atlas</a>: every family of a world, generation by generation, with blurred answers. ||| <a>Atlas de especies</a>: cada familia de un mundo, generación por generación, con las respuestas difuminadas. ||| <a>物种图鉴</a>：一个世界的每个家族，一代一代，答案被模糊处理。
+<a>Tech Catalogue</a>: the 48 tech lines, mixtures and medicine. ||| <a>Catálogo de tecnologías</a>: las 48 líneas tecnológicas, las mezclas y la medicina. ||| <a>技术目录</a>：48 条技术线、混合物和医学。
+<a>Items</a>: field kit, prices, medicines, teas, special items and materials. ||| <a>Objetos</a>: equipo de campo, precios, medicamentos, tés, objetos especiales y materiales. ||| <a>物品</a>：野外装备、价格、药、茶、特殊物品和材料。
+<a>Library</a>: every book, the journals, Darwin's challenges and experiments to try at home. ||| <a>Biblioteca</a>: cada libro, las revistas, los desafíos de Darwin y experimentos para hacer en casa. ||| <a>图书馆</a>：每本书、期刊、达尔文的挑战和可以在家做的实验。
+<a>The hidden guilds</a>: nine professions, as riddles with optional spoilers. ||| <a>Los gremios ocultos</a>: nueve profesiones, como acertijos con spoilers opcionales. ||| <a>隐藏行会</a>：九种职业，以谜语呈现，剧透可选。
+<a>Learning paths</a>: the skills the game assesses and the levels of each. ||| <a>Trayectorias de aprendizaje</a>: las habilidades que evalúa el juego y los niveles de cada una. ||| <a>学习路径</a>：游戏评估的能力及每项的等级。
+FAQ ||| Preguntas frecuentes ||| 常见问题
+Is it free? Do I need an account? ||| ¿Es gratis? ¿Necesito una cuenta? ||| 免费吗？需要账号吗？
+Free, no account, no ads, no in-game purchases. The money in the game is earned by doing research. ||| Gratis, sin cuenta, sin anuncios, sin compras dentro del juego. El dinero del juego se gana investigando. ||| 免费，无需账号，没有广告，没有游戏内购买。游戏里的钱靠做研究赚。
+Where is my game saved? ||| ¿Dónde se guarda mi partida? ||| 我的游戏存在哪里？
+In your browser, on your device. Playing in a private window, or clearing site data, loses it. The game warns you if saving fails. ||| En tu navegador, en tu dispositivo. Si juegas en una ventana privada, o borras los datos del sitio, se pierde. El juego te avisa si no puede guardar. ||| 存在你设备上的浏览器里。在无痕窗口里玩，或清除网站数据，存档就会丢失。存档失败时游戏会提醒你。
+Can I play offline, or install it? ||| ¿Puedo jugar sin conexión, o instalarlo? ||| 可以离线玩或安装吗？
+Yes: once loaded, it works offline. Use your browser's "Install app" or "Add to Home Screen". ||| Sí: una vez cargado, funciona sin conexión. Usa "Instalar app" o "Añadir a pantalla de inicio" de tu navegador. ||| 可以：加载一次后就能离线运行。使用浏览器的“安装应用”或“添加到主屏幕”。
+Does it send any data? ||| ¿Envía algún dato? ||| 它会发送数据吗？
+I found a bug, or a science mistake. ||| Encontré un error, o un error científico. ||| 我发现了一个错误，或一个科学上的错误。
+Please tell us: FEEDBACK on the title screen or in the menu, or <a>open an issue</a>. ||| Cuéntanos, por favor: COMENTARIOS en la pantalla de título o en el menú, o <a>abre un issue</a>. ||| 请告诉我们：标题画面或菜单里的“反馈”，或者<a>提交 issue</a>。
+Is the science real? ||| ¿La ciencia es real? ||| 里面的科学是真的吗？
+The species are invented, but the method is real: hypotheses that could fail, fair tests, replication, peer review, inheritance and evolution. The books and Darwin's challenges retell real studies. Each design choice in the game is backed by research on learning; see the <a>white papers</a>. ||| Las especies son inventadas, pero el método es real: hipótesis que podrían fallar, pruebas justas, replicación, revisión por pares, herencia y evolución. Los libros y los desafíos de Darwin vuelven a contar estudios reales. Cada decisión de diseño del juego se apoya en investigación sobre el aprendizaje; mira los <a>documentos técnicos</a>. ||| 物种是虚构的，但方法是真实的：可能出错的假设、公平的测试、重复验证、同行评审、遗传和进化。书和达尔文的挑战重述的是真实的研究。游戏中的每个设计决定都有学习研究作依据；请看<a>白皮书</a>。
+Credits ||| Créditos ||| 制作人员
+Created by <b>Sergio Araneda</b>. You can meet him in the game, in the penthouse of the Darwin Tower in Meridian. Built with plain JavaScript and no game engine; the code is on <a>GitHub</a>. ||| Creado por <b>Sergio Araneda</b>. Puedes conocerlo en el juego, en el último piso de la Torre Darwin en Meridian. Hecho con JavaScript simple y sin motor de juego; el código está en <a>GitHub</a>. ||| 由 <b>Sergio Araneda</b> 制作。你可以在游戏里见到他，就在 Meridian 达尔文塔的顶层。用纯 JavaScript 编写，没有游戏引擎；代码在 <a>GitHub</a> 上。
+Infinity Darwin · <a>Privacy</a> · <a>For teachers</a> ||| Infinity Darwin · <a>Privacidad</a> · <a>Para docentes</a> ||| Infinity Darwin · <a>隐私</a> · <a>教师专页</a>
+Infinity Darwin · <a>Guide</a> · <a>Privacy</a> ||| Infinity Darwin · <a>Guía</a> · <a>Privacidad</a> ||| Infinity Darwin · <a>指南</a> · <a>隐私</a>
+
+# teachers.html
+Infinity Darwin is a free, gameful complement to science classes for ages 12 and up. Students do not read <i>about</i> the scientific method: they use it, on species nobody has described, and see why it works. ||| Infinity Darwin es un complemento lúdico y gratuito para las clases de ciencias, desde los 12 años. El estudiantado no lee <i>sobre</i> el método científico: lo usa, con especies que nadie ha descrito, y ve por qué funciona. ||| Infinity Darwin 是一款免费、游戏化的科学课补充，适合 12 岁及以上。学生不是去<i>读</i>科学方法，而是在无人描述过的物种身上使用它，并看到它为什么有效。
+<a>What it teaches</a><a>Classroom worlds</a><a>A first lesson</a><a>Assessment</a><a>Data &amp; privacy</a><a>Access</a><a>Research basis</a> ||| <a>Qué enseña</a><a>Mundos de clase</a><a>Una primera clase</a><a>Evaluación</a><a>Datos y privacidad</a><a>Acceso</a><a>Base de investigación</a> ||| <a>教什么</a><a>班级世界</a><a>第一节课</a><a>评估</a><a>数据与隐私</a><a>无障碍</a><a>研究依据</a>
+What it teaches ||| Qué enseña ||| 教什么
+The game assesses eight skills, each on a path from Novice upward (see <a>Learning paths</a>): ||| El juego evalúa ocho habilidades, cada una en una trayectoria que parte en Novato (ver <a>Trayectorias de aprendizaje</a>): ||| 游戏评估八项能力，每项都有一条从新手往上的路径（见<a>学习路径</a>）：
+Skill ||| Habilidad ||| 能力
+In the game ||| En el juego ||| 在游戏中
+Proposing ideas that fit all the notes, and that could be wrong. ||| Proponer ideas que encajen con todas las notas, y que podrían estar equivocadas. ||| 提出符合所有笔记、而且可能出错的想法。
+Designing a test that tells two rival ideas apart; changing one thing at a time. ||| Diseñar una prueba que distinga dos ideas rivales; cambiar una cosa a la vez. ||| 设计能区分两个对立想法的测试；一次只改变一样东西。
+Evidence &amp; falsification ||| Evidencia y falsación ||| 证据与证伪
+Testing where an idea could fail; one counterexample refutes it. ||| Probar donde una idea podría fallar; un contraejemplo la refuta. ||| 在想法可能出错的地方检验；一个反例就能推翻它。
+Sampling &amp; replication ||| Muestreo y replicación ||| 抽样与重复验证
+Confirming with several individuals; knowing when a sample is big enough. ||| Confirmar con varios individuos; saber cuándo una muestra es suficientemente grande. ||| 用多个个体确认；知道样本什么时候够大。
+Dropping a refuted idea and finding a better one; how sure to be before a review. ||| Abandonar una idea refutada y encontrar una mejor; cuánta seguridad tener antes de una revisión. ||| 放弃被推翻的想法，找到更好的；在评审前要有多大把握。
+Variants that break a rule, populations and proportions. ||| Variantes que rompen una regla, poblaciones y proporciones. ||| 打破规律的变异个体、种群和比例。
+Evolution &amp; genetics ||| Evolución y genética ||| 进化与遗传学
+DNA, lineages across generations, inheritance and population genetics. ||| ADN, linajes a través de generaciones, herencia y genética de poblaciones. ||| DNA、跨世代的谱系、遗传和群体遗传学。
+Classroom worlds ||| Mundos de clase ||| 班级世界
+No accounts, no emails, no sign-up. A nickname is enough. ||| Sin cuentas, sin correos, sin registro. Basta con un apodo. ||| 无需账号、无需邮箱、无需注册。一个昵称就够了。
+It runs in any modern browser, on school computers or tablets with a keyboard, and works offline once loaded. ||| Funciona en cualquier navegador moderno, en computadoras escolares o tabletas con teclado, y sin conexión una vez cargado. ||| 它能在任何现代浏览器、学校电脑或带键盘的平板上运行，加载后可离线使用。
+Students can play in English, Spanish or Chinese, side by side in the same world. ||| El estudiantado puede jugar en inglés, español o chino, lado a lado en el mismo mundo. ||| 学生可以用英文、西班牙文或中文，在同一个世界里并肩游玩。
+A first lesson (about 45 minutes) ||| Una primera clase (unos 45 minutos) ||| 第一节课（约 45 分钟）
+<b>5 min.</b> Give the class code. Everyone creates a researcher. ||| <b>5 min.</b> Da el código de la clase. Cada estudiante crea a su persona investigadora. ||| <b>5 分钟。</b>给出班级代码。每人创建一名研究员。
+<b>20 min.</b> Play: meet Darwin, find a first species, observe it and propose a hypothesis. ||| <b>20 min.</b> Jugar: conocer a Darwin, encontrar una primera especie, observarla y proponer una hipótesis. ||| <b>20 分钟。</b>游玩：认识达尔文，找到第一个物种，观察它并提出假设。
+<b>10 min.</b> Pair talk: "What is your idea about the species? Which test could prove it wrong?" Compare across pairs: same species, different ideas? ||| <b>10 min.</b> Conversación en parejas: "¿Cuál es tu idea sobre la especie? ¿Qué prueba podría demostrar que está mal?" Comparen entre parejas: ¿misma especie, ideas distintas? ||| <b>10 分钟。</b>两人讨论：“你对这个物种有什么想法？哪个测试能证明它是错的？”各组之间比较：同一个物种，不同的想法？
+<b>10 min.</b> Whole class: what makes a good hypothesis? (One that forbids something.) Which tests were most useful, and why? ||| <b>10 min.</b> Toda la clase: ¿qué hace buena a una hipótesis? (Que prohíba algo.) ¿Qué pruebas fueron más útiles, y por qué? ||| <b>10 分钟。</b>全班讨论：什么样的假设是好假设？（能排除某些情况的。）哪些测试最有用，为什么？
+Assessment ||| Evaluación ||| 评估
+The game has a built-in <b>formative</b> assessment based on Evidence-Centered Design. Each skill estimate shows the evidence behind it. ||| El juego trae una evaluación <b>formativa</b> integrada, basada en el Diseño Centrado en la Evidencia. Cada estimación de habilidad muestra la evidencia que la respalda. ||| 游戏内置基于以证据为中心设计的<b>形成性</b>评估。每项能力的估计都会展示背后的证据。
+Students see their profile at the SKILLS terminal of any town <b>Library</b>, and can read <b>IS IT VALID?</b> there. ||| El estudiantado ve su perfil en la terminal de HABILIDADES de la <b>Biblioteca</b> de cualquier pueblo, y ahí puede leer <b>¿ES VÁLIDO?</b>. ||| 学生可以在任何城镇<b>图书馆</b>的能力终端查看自己的档案，也能在那里阅读<b>它有效吗？</b>。
+<b>EXPORT MY DATA</b> downloads the student's evidence log and skill estimates as a file, which they can hand in. ||| <b>EXPORTAR MIS DATOS</b> descarga el registro de evidencia y las estimaciones de habilidad como un archivo, que se puede entregar. ||| <b>导出我的数据</b>会把学生的证据日志和能力估计下载为文件，可以上交。
+Please use the estimates for feedback and conversation, <b>not as grades</b>. Teaching moments in the game are never scored. ||| Por favor usa las estimaciones para retroalimentación y conversación, <b>no como notas</b>. Los momentos de enseñanza del juego nunca se califican. ||| 请把这些估计用于反馈和讨论，<b>不要当作成绩</b>。游戏中的教学环节从不计分。
+The validity argument is public: <a>white paper on the assessment</a>. ||| El argumento de validez es público: <a>documento técnico sobre la evaluación</a>. ||| 效度论证是公开的：<a>评估白皮书</a>。
+Data &amp; privacy ||| Datos y privacidad ||| 数据与隐私
+Students' games stay in their browsers. The only data sent is an anonymous "new player" note (language, version, age band, classroom yes/no) and feedback they choose to write. Research logs are asked for <b>only from players who say they are 18 or older</b>; students under 18 are never asked. Full details: <a>Privacy and research</a>. ||| Las partidas del estudiantado quedan en sus navegadores. Lo único que se envía es una nota anónima de "jugador nuevo" (idioma, versión, rango de edad, clase sí/no) y los comentarios que decidan escribir. Los registros de investigación se piden <b>solo a quienes dicen tener 18 años o más</b>; a menores de 18 nunca se les pide. Todos los detalles: <a>Privacidad e investigación</a>. ||| 学生的游戏数据留在他们的浏览器里。唯一发送的是一条匿名的“新玩家”记录（语言、版本、年龄段、是否在班级中）和他们自愿写的反馈。研究日志<b>只向自称 18 岁或以上的玩家</b>征求；从不向 18 岁以下的学生征求。详情：<a>隐私与研究</a>。
+Access for every student ||| Acceso para cada estudiante ||| 让每个学生都能参与
+READ ALOUD reads every page and menu in the student's language. ||| LEER EN VOZ ALTA lee cada página y menú en el idioma de cada estudiante. ||| 朗读功能会用学生的语言朗读每一页和每个菜单。
+LARGE TEXT, adjustable text speed, CALM VISUALS, one-handed controls and gamepads. ||| TEXTO GRANDE, velocidad de texto ajustable, IMAGEN TRANQUILA, controles a una mano y controles de juego. ||| 大字、可调文字速度、平静画面、单手操作和手柄。
+Gentle break reminders, and nothing in the game punishes taking time to think. ||| Recordatorios de pausa amables, y nada en el juego castiga tomarse tiempo para pensar. ||| 温和的休息提醒，游戏里也没有任何东西会惩罚花时间思考。
+Research basis ||| Base de investigación ||| 研究依据
+Design decisions cite research in science education, learning sciences, human-computer interaction and game studies. Read the <a>system white paper</a> and the <a>project on GitHub</a>. Classroom experiences and corrections are very welcome: use FEEDBACK in the game or <a>open an issue</a>. ||| Las decisiones de diseño citan investigación en educación científica, ciencias del aprendizaje, interacción humano-computador y estudios de juegos. Lee el <a>documento técnico del sistema</a> y el <a>proyecto en GitHub</a>. Las experiencias de aula y las correcciones son muy bienvenidas: usa COMENTARIOS en el juego o <a>abre un issue</a>. ||| 设计决定引用了科学教育、学习科学、人机交互和游戏研究方面的研究。请阅读<a>系统白皮书</a>和 <a>GitHub 上的项目</a>。非常欢迎课堂经验和更正：在游戏里使用“反馈”，或<a>提交 issue</a>。

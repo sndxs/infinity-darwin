@@ -1,0 +1,372 @@
+# Stage 6: the generated pages (atlas, items, library, paths, techs) and leftovers of the guide pages
+# --- atlas
+Which offerings does it accept? Find the rule that separates yes from no. ||| ¿Qué ofrendas acepta? Encuentra la regla que separa el sí del no. ||| 它接受哪些供品？找出区分“是”和“否”的规则。
+Which suitor does it accept? Traits of the individual decide. ||| ¿Qué pretendiente acepta? Deciden los rasgos del individuo. ||| 它接受哪位求偶者？由个体的特征决定。
+A numeric response: find the function from input to output. ||| Una respuesta numérica: encuentra la función de la entrada a la salida. ||| 一个数值反应：找出从输入到输出的函数。
+A range: find the band of conditions where it says yes. ||| Un rango: encuentra la franja de condiciones en que dice sí. ||| 一个范围：找出它说“是”的条件区间。
+Shell dice: in how many ways can a total come up? ||| Dados de concha: ¿de cuántas maneras puede salir un total? ||| 贝壳骰子：一个总数有多少种出现方式？
+A pond in balance: which way does the reaction shift? ||| Un estanque en equilibrio: ¿hacia dónde se desplaza la reacción? ||| 平衡中的池塘：反应向哪边移动？
+Breeding: what do the chicks of two lines look like? ||| Cría: ¿cómo son los polluelos de dos líneas? ||| 繁育：两个品系的雏鸟长什么样？
+Living circuits: how bright does one bulb glow? ||| Circuitos vivos: ¿qué tan fuerte brilla una bombilla? ||| 活电路：一个灯泡有多亮？
+A mystery REPEAT key: what does it repeat, and how often? ||| Una tecla REPETIR misteriosa: ¿qué repite y cuántas veces? ||| 神秘的“重复”键：它重复什么，重复几次？
+Two sides: what does it compare? Conflict cases tell the rules apart. ||| Dos lados: ¿qué compara? Los casos en conflicto distinguen las reglas. ||| 两边：它在比较什么？冲突的情况能区分规则。
+Several causes at once: which factors matter, and how do their effects add up? ||| Varias causas a la vez: ¿qué factores importan y cómo se suman sus efectos? ||| 多个原因同时作用：哪些因素重要，它们的效果如何叠加？
+Which nutrients make it thrive? ||| ¿Qué nutrientes la hacen prosperar? ||| 哪些养分让它茁壮成长？
+How many new leaves for each hour of light? ||| ¿Cuántas hojas nuevas por cada hora de luz? ||| 每小时光照长出几片新叶？
+At which temperatures does it bloom? ||| ¿A qué temperaturas florece? ||| 它在什么温度下开花？
+(guild) Which rule draws the next row of cells? ||| (gremio) ¿Qué regla dibuja la siguiente fila de células? ||| （行会）哪条规则画出下一行细胞？
+(guild) Which people digest milk as adults? ||| (gremio) ¿Qué personas digieren la leche de adultas? ||| （行会）哪些人成年后能消化牛奶？
+(guild) What limits how tall the plant grows? ||| (gremio) ¿Qué limita cuánto crece la planta? ||| （行会）是什么限制了植物长多高？
+(guild) How does chirping depend on temperature? ||| (gremio) ¿Cómo depende el canto de la temperatura? ||| （行会）鸣叫如何随温度变化？
+(guild) How old is the layer at each depth? ||| (gremio) ¿Qué edad tiene la capa a cada profundidad? ||| （行会）每个深度的地层有多老？
+(guild) When does a deep creature glow? ||| (gremio) ¿Cuándo brilla una criatura de las profundidades? ||| （行会）深海生物什么时候发光？
+(guild) Which dose cures a host of each size? ||| (gremio) ¿Qué dosis cura a un huésped de cada tamaño? ||| （行会）多大剂量能治好不同体型的宿主？
+(guild) Who falls ill, and why? ||| (gremio) ¿Quién enferma, y por qué? ||| （行会）谁会生病，为什么？
+(guild) How does a colony grow? ||| (gremio) ¿Cómo crece una colonia? ||| （行会）菌落如何生长？
+rare plant patches (FLORA) in any biome ||| parches de plantas raras (FLORA) en cualquier bioma ||| 任何生物群系中的稀有植物丛（植物群）
+gen {0} appears {1}+ tiles from the first town · descends from {2} ||| gen {0} aparece a {1}+ casillas del primer pueblo · desciende de {2} ||| 第 {0} 代出现在离第一个城镇 {1}+ 格处 · 源自{2}
+ancestral root ||| raíz ancestral ||| 祖先根
+Needs every behaviour published. ||| Necesita todos sus comportamientos publicados. ||| 需要发表它的所有行为。
+Needs every behaviour published and its DNA sequenced. ||| Necesita todos sus comportamientos publicados y su ADN secuenciado. ||| 需要发表它的所有行为并测序它的 DNA。
+Machine product: {0}. ||| Producto de máquina: {0}. ||| 机器产品：{0}。
+In the catalogue ||| En el catálogo ||| 在目录中
+from {0} relatives ||| de {0} parientes ||| 来自 {0} 个亲缘种
+{0} rules ||| {0} reglas ||| {0} 条规则
+1 rule ||| 1 regla ||| 1 条规则
+needs ||| necesita ||| 需要
+families ||| familias ||| 个家族
+animal species ||| especies animales ||| 种动物
+plant species ||| especies vegetales ||| 种植物
+behaviour puzzles ||| acertijos de comportamiento ||| 个行为谜题
+families per world ||| familias por mundo ||| 每个世界的家族
+splits (one per 140 tiles) ||| divisiones (una cada 140 casillas) ||| 分化（每 140 格一次）
+in your journal ||| en tu diario ||| 在你的日志里
+It is a MIGRANT: it leaves with the seasons and cannot be held in one place. ||| Es MIGRATORIA: se va con las estaciones y no se la puede retener en un lugar. ||| 它是候鸟型的：随季节离开，无法留在一个地方。
+It depends on a web of other species that a farm cannot copy. ||| Depende de una red de otras especies que una granja no puede copiar. ||| 它依赖一张其他物种组成的网，农场无法复制。
+It is too shy: it hides and stops feeding when people are near. ||| Es demasiado tímida: se esconde y deja de comer cuando hay gente cerca. ||| 它太胆小了：有人靠近就躲起来，不再进食。
+It is calm, eats what you can grow, and breeds readily in your care, like Darwin's pigeons. ||| Es tranquila, come lo que puedes cultivar y se reproduce fácilmente a tu cuidado, como las palomas de Darwin. ||| 它很温顺，吃你能种的东西，在你的照料下容易繁殖，就像达尔文的鸽子。
+It tolerates people and raises its young anywhere it feels safe. ||| Tolera a la gente y cría a sus pequeños donde se sienta segura. ||| 它能容忍人类，在任何觉得安全的地方养育幼崽。
+It panics behind fences and stops eating. ||| Entra en pánico tras una cerca y deja de comer. ||| 它在围栏后会惊慌，不再进食。
+canteens ||| cantimploras ||| 水壶
+perfume ||| perfume ||| 香水
+perfumes ||| perfumes ||| 香水
+flippers ||| aletas ||| 脚蹼
+ink ||| tinta ||| 墨水
+raincoats ||| impermeables ||| 雨衣
+rubber ||| caucho ||| 橡胶
+pearls ||| perlas ||| 珍珠
+soaps ||| jabones ||| 肥皂
+petal ||| pétalo ||| 花瓣
+frond ||| fronda ||| 叶片
+areole ||| areola ||| 刺座
+A god's-eye view of one <a>Infinity Darwin</a> world: every family, how it evolves generation by generation, where it lives, the behaviour puzzles it poses (and their answers), what it leaves behind, its DNA, and the technology it can inspire. Worlds are generated from a seed, so each world has its own species. The answers are blurred: hover to peek, or untick "hide answers". ||| Una vista desde arriba de un mundo de <a>Infinity Darwin</a>: cada familia, cómo evoluciona generación tras generación, dónde vive, los acertijos de comportamiento que plantea (y sus respuestas), lo que deja, su ADN y la tecnología que puede inspirar. Los mundos se generan a partir de una semilla, así que cada mundo tiene sus propias especies. Las respuestas están difuminadas: pasa el cursor para verlas, o desmarca "ocultar respuestas". ||| 从上帝视角看一个 <a>Infinity Darwin</a> 世界：每个家族、它如何一代代演化、住在哪里、它提出的行为谜题（及答案）、它留下什么、它的 DNA，以及它能启发的技术。世界由种子生成，所以每个世界都有自己的物种。答案是模糊的：悬停即可偷看，或取消勾选“隐藏答案”。
+Generated live from the game's own code (src/), so the atlas always matches the game. Your journal is read from this browser's save, if any. ||| Generado en vivo a partir del propio código del juego (src/), así que el atlas siempre coincide con el juego. Tu diario se lee de la partida guardada en este navegador, si la hay. ||| 由游戏自身的代码（src/）实时生成，所以图鉴总与游戏一致。如果本浏览器里有存档，会读取你的日志。
+# --- paths
+Designs whole studies with controls and a budget, and defends the design. ||| Diseña estudios completos con controles y un presupuesto, y defiende el diseño. ||| 设计带对照和预算的完整研究，并为设计辩护。
+Open. ||| Abierto. ||| 开放。
+Chooses sample sizes for variable data and estimates how common a variant is. ||| Elige tamaños de muestra para datos variables y estima qué tan común es una variante. ||| 为多变的数据选择样本量，并估计一个变异有多常见。
+Compares ideas by how many cases each one fits. ||| Compara ideas según cuántos casos explica cada una. ||| 按每个想法符合多少案例来比较想法。
+Chooses the best-fitting idea among rivals in variable lineages; collects 6+ notes before judging. ||| Elige la idea que mejor se ajusta entre rivales en linajes variables; reúne 6 o más notas antes de juzgar. ||| 在多变的谱系中从对立想法里选出最合适的一个；判断前收集 6 条以上笔记。
+school ||| escuela ||| 中小学
+undergraduate ||| pregrado ||| 本科
+master's ||| magíster ||| 硕士
+PhD ||| doctorado ||| 博士
+Hover a mark for details. ||| Pasa el cursor sobre una marca para ver detalles. ||| 把鼠标悬停在标记上查看详情。
+<span>● field action (size = weight)</span><span>◆ Darwin's challenge, levels 1-3</span> <span>■ test question</span><span>━▶ open-ended, harder each generation</span> <span>○ achievement (logged, does not move the level)</span><span>Hover a mark for details.</span> ||| <span>● acción de campo (tamaño = peso)</span><span>◆ desafío de Darwin, niveles 1-3</span> <span>■ pregunta de prueba</span><span>━▶ abierto, más difícil cada generación</span> <span>○ logro (se registra, no mueve el nivel)</span><span>Pasa el cursor sobre una marca para ver detalles.</span> ||| <span>● 野外行动（大小 = 权重）</span><span>◆ 达尔文的挑战，1-3 级</span> <span>■ 测试题</span><span>━▶ 开放式，每代更难</span> <span>○ 成就（会记录，不改变等级）</span><span>把鼠标悬停在标记上查看详情。</span>
+Overview ||| Resumen ||| 概览
+Variation ||| Variación ||| 变异
+no saved game in this browser ||| no hay partida guardada en este navegador ||| 本浏览器中没有存档
+showing your saved game ({0}) ||| mostrando tu partida guardada ({0}) ||| 显示你的存档（{0}）
+What it looks like ||| Cómo se ve ||| 表现是什么样的
+How <a>Infinity Darwin</a> follows a player's growth as a scientist. Nine skills (research ethics among them), each with eight levels: four from school to university (Novice to Expert), three research levels (Researcher, Doctor, Luminary) and an open <b>Frontier</b> whose rating has no upper limit. Every action in the game that counts as evidence sits on the path at its <b>difficulty</b>: doing it well is what a player at that level does. See also the <a>Species Atlas</a> and the <a>Tech Catalogue</a>. ||| Cómo <a>Infinity Darwin</a> sigue el crecimiento de quien juega como científica o científico. Nueve habilidades (la ética de la investigación entre ellas), cada una con ocho niveles: cuatro de la escuela a la universidad (Novato a Experto), tres niveles de investigación (Investigador, Doctor, Eminencia) y una <b>Frontera</b> abierta cuya calificación no tiene límite superior. Cada acción del juego que cuenta como evidencia se ubica en la trayectoria según su <b>dificultad</b>: hacerla bien es lo que hace quien está en ese nivel. Mira también el <a>Atlas de especies</a> y el <a>Catálogo de tecnología</a>. ||| <a>Infinity Darwin</a> 如何跟踪玩家作为科学家的成长。九项技能（包括研究伦理），每项八个等级：从中小学到大学的四级（新手到专家）、三个研究等级（研究员、博士、泰斗）和一个开放的<b>前沿</b>，其评分没有上限。游戏中每个算作证据的行动都按其<b>难度</b>放在路径上：做好它，就是该等级玩家的表现。另见<a>物种图鉴</a>和<a>技术目录</a>。
+Each row is a skill, each column a level. Faded cells are levels the game cannot measure yet for that skill: the hardest task that counts for it is too easy to tell a Researcher from an Expert. Skills marked → ∞ have tasks that keep getting harder without limit. Click a skill to see its path. ||| Cada fila es una habilidad, cada columna un nivel. Las celdas desvanecidas son niveles que el juego aún no puede medir para esa habilidad: la tarea más difícil que cuenta para ella es demasiado fácil para distinguir a quien investiga de quien es experta. Las habilidades marcadas → ∞ tienen tareas que se vuelven más difíciles sin límite. Haz clic en una habilidad para ver su trayectoria. ||| 每行是一项技能，每列是一个等级。褪色的格子是游戏暂时还无法测量该技能的等级：计入它的最难任务太简单，区分不出研究员和专家。标有 → ∞ 的技能，其任务会无限变难。点击一项技能查看它的路径。
+How a level is reached: every piece of evidence moves a probability over the eight levels (each task has a difficulty and a discrimination, as in item response theory). The research levels need at least 12 pieces of evidence and success at tasks of nearly that difficulty. A rating on the same scale keeps rising without limit: Expert is about 1.5, Doctor 3.5. ||| Cómo se alcanza un nivel: cada pieza de evidencia mueve una probabilidad sobre los ocho niveles (cada tarea tiene una dificultad y una discriminación, como en la teoría de respuesta al ítem). Los niveles de investigación necesitan al menos 12 piezas de evidencia y éxito en tareas de casi esa dificultad. Una calificación en la misma escala sigue subiendo sin límite: Experto es alrededor de 1,5, Doctor 3,5. ||| 等级如何达成：每条证据都会改变八个等级上的概率（每个任务都有难度和区分度，如项目反应理论）。研究等级需要至少 12 条证据，并在接近该难度的任务上成功。同一量表上的评分会无限上升：专家约 1.5，博士 3.5。
+Variation and evolution: the open end of the path ||| Variación y evolución: el extremo abierto de la trayectoria ||| 变异与演化：路径的开放终端
+From generation 5 on, some individuals carry a genetic VARIANT and break their species' rule. The farther the lineage, the more variants, so the same decision (which idea fits best?) gets harder without limit. DNA tells variants from typical individuals. ||| Desde la generación 5, algunos individuos llevan una VARIANTE genética y rompen la regla de su especie. Cuanto más lejano el linaje, más variantes, así que la misma decisión (¿qué idea se ajusta mejor?) se vuelve más difícil sin límite. El ADN distingue las variantes de los individuos típicos. ||| 从第 5 代起，一些个体携带遗传变异，会打破本物种的规则。谱系越远，变异越多，所以同一个决定（哪个想法最合适？）会无限变难。DNA 能区分变异个体和典型个体。
+Individuals with the variant ||| Individuos con la variante ||| 携带变异的个体
+Difficulty of choosing the best idea ||| Dificultad de elegir la mejor idea ||| 选出最佳想法的难度
+Level it tells apart ||| Nivel que distingue ||| 它能区分的等级
+Evolution reward ||| Recompensa de evolución ||| 演化奖励
+Grows with ||| Crece con ||| 随之增长
+First variant found in a species ||| Primera variante hallada en una especie ||| 在一个物种中首次发现变异
+a DNA sample reveals a variant ||| una muestra de ADN revela una variante ||| DNA 样本揭示出变异
+the generation ||| la generación ||| 代数
+Lineage link ||| Enlace de linaje ||| 谱系连接
+a species and its parent or child generation are both sequenced ||| una especie y su generación madre o hija están ambas secuenciadas ||| 一个物种与其亲代或子代都已测序
+Evolution paper ||| Paper de evolución ||| 演化论文
+3 or more generations in a row sequenced ||| 3 o más generaciones seguidas secuenciadas ||| 连续 3 代或以上已测序
+the length of the lineage, without limit ||| la longitud del linaje, sin límite ||| 谱系的长度，无上限
+Population genetics paper ||| Paper de genética de poblaciones ||| 群体遗传学论文
+6, 12, 24, 48, 96 individuals of a species with variants sequenced ||| 6, 12, 24, 48, 96 individuos secuenciados de una especie con variantes ||| 一个有变异的物种测序了 6、12、24、48、96 个个体
+Peer review bonus ||| Bonificación de revisión por pares ||| 同行评审加成
+a rule established despite the variants ||| una regla establecida pese a las variantes ||| 尽管有变异仍确立了规则
+up to 2.5x the points ||| hasta 2,5x los puntos ||| 最多 2.5 倍分数
+Generated from the game's own assessment model (src/ecd/model.js and src/ecd/paths.js), so this page always matches the game. If you have a saved game in this browser, your own position is drawn on every path. ||| Generado a partir del propio modelo de evaluación del juego (src/ecd/model.js y src/ecd/paths.js), así que esta página siempre coincide con el juego. Si tienes una partida guardada en este navegador, tu propia posición se dibuja en cada trayectoria. ||| 由游戏自身的评估模型（src/ecd/model.js 和 src/ecd/paths.js）生成，所以本页总与游戏一致。如果本浏览器里有你的存档，每条路径上都会画出你的位置。
+ceiling today ||| techo actual ||| 目前上限
+open research ||| investigación abierta ||| 开放研究
+open-ended: no ceiling ||| abierta: sin techo ||| 开放式：无上限
+measurable up to {0} ||| medible hasta {0} ||| 可测量至{0}
+Open-ended tasks ||| Tareas abiertas ||| 开放式任务
+Field &amp; station work ||| Trabajo de campo y estación ||| 野外与站点工作
+# --- items
+Everything you can carry in <a>Infinity Darwin</a>: the field kit and what it costs, every mixture you can make at a biotech lab, and the materials of the lab bench. For the tech lines inspired by each species, see the <a>Tech Catalogue</a>. ||| Todo lo que puedes llevar en <a>Infinity Darwin</a>: el kit de campo y lo que cuesta, cada mezcla que puedes hacer en un laboratorio biotecnológico y los materiales del banco de laboratorio. Para las líneas de tecnología inspiradas en cada especie, mira el <a>Catálogo de tecnología</a>. ||| 你在 <a>Infinity Darwin</a> 里能携带的一切：野外装备及价格、能在生物技术实验室制作的所有混合物，以及实验台的材料。各物种启发的技术线，见<a>技术目录</a>。
+You start with 3 BAIT, 1 LENS and 5 DNA SWABS. Every town MARKET sells more (prices in cr), and buys any of them back at half price. ||| Empiezas con 3 CEBOS, 1 LUPA y 5 HISOPOS DE ADN. El MERCADO de cada pueblo vende más (precios en cr) y te los recompra a mitad de precio. ||| 你开局有 3 个诱饵、1 个放大镜和 5 个 DNA 拭子。每个城镇的市场都卖更多（价格以 cr 计），也会半价回收。
+What it does ||| Qué hace ||| 作用
+About it ||| Sobre esto ||| 关于它
+Toss it during an encounter: the specimen gets +3 patience, so you can run more tests. ||| Lánzalo durante un encuentro: el espécimen gana +3 de paciencia, así puedes hacer más pruebas. ||| 在遭遇中扔出：标本获得 +3 耐心，你就能做更多测试。
+Look closely during an encounter. It finds a detail, a real observation, that breaks one wrong idea. ||| Mira de cerca durante un encuentro. Encuentra un detalle, una observación real, que rompe una idea equivocada. ||| 在遭遇中仔细观察。它会找到一个细节，一个真实的观察，推翻一个错误的想法。
+Choose SAMPLE in an encounter to collect DNA. Field stations sequence it; DNA papers and family trees need it. With a microbiology licence, also swabs mud, reeds and sea water for microbes. ||| Elige MUESTRA en un encuentro para recoger ADN. Las estaciones de campo lo secuencian; los papers de ADN y los árboles familiares lo necesitan. Con licencia de microbiología, también toma muestras de barro, juncos y agua de mar para buscar microbios. ||| 在遭遇中选择“采样”来收集 DNA。野外站会测序；DNA 论文和家族树需要它。有了微生物学执照，还能从泥地、芦苇和海水中采集微生物。
+A new issue of a science journal: papers by other researchers to read and check. ||| Un número nuevo de una revista científica: papers de otras personas investigadoras para leer y comprobar. ||| 一期新的科学期刊：其他研究者的论文，供你阅读和核查。
+Points you to species you have not met yet. ||| Te señala especies que aún no conoces. ||| 为你指出尚未遇见的物种。
+REMNANTS (a creature's part or essence, sometimes left after an encounter) sell for 12 cr each, or go into tech and mixtures. ||| Los RESTOS (una parte o esencia de una criatura, que a veces queda tras un encuentro) se venden a 12 cr cada uno, o sirven para tecnología y mezclas. ||| 残留物（生物的部分或精华，有时在遭遇后留下）每个卖 12 cr，或用于技术和混合物。
+Mixtures and special items ||| Mezclas y objetos especiales ||| 混合物与特殊物品
+Each species leaves an <b>essence</b> with two of these properties: <span>bitter</span> <span>sweet</span> <span>sour</span> <span>salty</span> <span>fragrant</span> <span>glowing</span> <span>sticky</span> <span>fizzy</span>. At a BIOTECH LAB, essences whose properties cover a recipe make the item. Which species carry which property: see the <a>Tech Catalogue</a>. ||| Cada especie deja una <b>esencia</b> con dos de estas propiedades: <span>amargo</span> <span>dulce</span> <span>ácido</span> <span>salado</span> <span>fragante</span> <span>brillante</span> <span>pegajoso</span> <span>burbujeante</span>. En un LABORATORIO BIOTECNOLÓGICO, las esencias cuyas propiedades cubren una receta forman el objeto. Qué especies llevan cada propiedad: mira el <a>Catálogo de tecnología</a>. ||| 每个物种都会留下一份<b>精华</b>，带有以下两种属性：<span>苦</span> <span>甜</span> <span>酸</span> <span>咸</span> <span>香</span> <span>发光</span> <span>黏</span> <span>起泡</span>。在生物技术实验室里，属性覆盖配方的精华就能做出物品。哪些物种带哪种属性：见<a>技术目录</a>。
+For you (cures) or for sick animals and plants (heals). Mixed at a BIOTECH LAB, or bought at a pharmacy. ||| Para ti (curas) o para animales y plantas enfermos (sanan). Se mezclan en un LABORATORIO BIOTECNOLÓGICO o se compran en una farmacia. ||| 给你自己（治疗）或给生病的动植物（疗愈）。在生物技术实验室混合，或在药房购买。
+Brewed by a BOTANIST from the leaves of plants they grow, one per science. ||| Los prepara quien se dedica a la BOTÁNICA con las hojas de las plantas que cultiva, uno por ciencia. ||| 由植物学家用自己种的植物叶子泡制，每门科学一种。
+from a {0} plant ||| de una planta de {0} ||| 来自一株{0}植物
+Used in the middle of an encounter. ||| Se usa en medio de un encuentro. ||| 在遭遇中途使用。
+Used from the BAG while exploring. ||| Se usa desde la BOLSA mientras exploras. ||| 探索时从背包里使用。
+Made to sell, or to keep your farms going. ||| Hechos para vender, o para mantener tus granjas. ||| 用来出售，或维持你的农场运转。
+Ready now, they work in your next encounter. ||| Listos ahora, funcionan en tu próximo encuentro. ||| 现在就绪，在你下一次遭遇中生效。
+Farms, gardens and reserves yield the materials of their science: elements from chemistry species, components from physics, patterns from maths, minerals from rocks. At the lab bench they combine (56 reactions and assemblies, listed in the <a>Tech Catalogue</a>). ||| Las granjas, jardines y reservas dan los materiales de su ciencia: elementos de especies de química, componentes de física, patrones de matemáticas, minerales de las rocas. En el banco de laboratorio se combinan (56 reacciones y ensamblajes, listados en el <a>Catálogo de tecnología</a>). ||| 农场、花园和保护区产出各自科学的材料：化学物种产元素，物理产元件，数学产图案，岩石产矿物。它们在实验台上组合（56 种反应和组装，列在<a>技术目录</a>里）。
+Generated from the game's own data (src/gen/techdata.js, materials.js, scenes/market.js), so it always matches the game. ||| Generado a partir de los propios datos del juego (src/gen/techdata.js, materials.js, scenes/market.js), así que siempre coincide con el juego. ||| 由游戏自身的数据（src/gen/techdata.js、materials.js、scenes/market.js）生成，所以总与游戏一致。
+# --- techs
+Every technology in <a>Infinity Darwin</a>, inspired by the species you study. Each family of species inspires one <b>tech line</b> of three items, built one after another at a BIOTECH LAB from the family's <b>parts</b> and what you learned about it. Every species also leaves an <b>essence</b> with two chemical properties: mixed with essences of other species, they form <b>medicines</b> and <b>special items</b>. See also the <a>Species Atlas</a>. ||| Cada tecnología de <a>Infinity Darwin</a>, inspirada en las especies que estudias. Cada familia de especies inspira una <b>línea de tecnología</b> de tres objetos, construidos uno tras otro en un LABORATORIO BIOTECNOLÓGICO con las <b>partes</b> de la familia y lo que aprendiste de ella. Cada especie también deja una <b>esencia</b> con dos propiedades químicas: mezcladas con esencias de otras especies, forman <b>medicamentos</b> y <b>objetos especiales</b>. Mira también el <a>Atlas de especies</a>. ||| <a>Infinity Darwin</a> 里的每项技术，都受你研究的物种启发。每个物种家族启发一条由三件物品组成的<b>技术线</b>，用家族的<b>部件</b>和你对它的了解，在生物技术实验室里依次建造。每个物种还会留下带两种化学属性的<b>精华</b>：与其他物种的精华混合，形成<b>药物</b>和<b>特殊物品</b>。另见<a>物种图鉴</a>。
+Two lines for every science and habitat. In each world, a family uses the line of its science and habitat; when two families share both, the second gets the second line. Lines marked green appear in the world you entered above. ||| Dos líneas por cada ciencia y hábitat. En cada mundo, una familia usa la línea de su ciencia y hábitat; cuando dos familias comparten ambos, la segunda recibe la segunda línea. Las líneas marcadas en verde aparecen en el mundo que ingresaste arriba. ||| 每门科学和每种栖息地各有两条线。在每个世界里，一个家族使用其科学和栖息地对应的线；两个家族两者都相同时，第二个家族用第二条线。标绿的线出现在你上面输入的世界里。
+Rare plants (FLORA) of every biome. Four lines per science. ||| Plantas raras (FLORA) de cada bioma. Cuatro líneas por ciencia. ||| 各生物群系的稀有植物（植物群）。每门科学四条线。
+venomous: sampling can poison you ||| venenoso: tomar muestras puede envenenarte ||| 有毒：采样可能让你中毒
+stinging: sampling can give you a rash ||| urticante: tomar muestras puede darte un sarpullido ||| 刺人：采样可能让你起疹子
+Items are built in order. Everything comes from the same family: parts of any relative, rules established about any of its species, its DNA. Once the first item is built, the line also works as a <b>machine</b>: one part in, one product out, worth 10 + 8 per level + 5 per split of the species (plus bonuses). Each market pays 1.5x for one family's products. ||| Los objetos se construyen en orden. Todo viene de la misma familia: partes de cualquier pariente, reglas establecidas sobre cualquiera de sus especies, su ADN. Una vez construido el primer objeto, la línea también funciona como <b>máquina</b>: entra una parte, sale un producto, que vale 10 + 8 por nivel + 5 por división de la especie (más bonificaciones). Cada mercado paga 1,5x por los productos de una familia. ||| 物品按顺序建造。一切都来自同一个家族：任何亲缘种的部件、关于其任一物种确立的规则、它的 DNA。第一件物品建成后，这条线也能当<b>机器</b>用：放进一个部件，产出一个产品，价值 10 + 每级 8 + 物种每次分化 5（另加奖励）。每个市场对某一个家族的产品付 1.5 倍。
+Mix 2 or 3 essences from different families. A recipe forms when all its properties are in the flask; up to two recipes form per mix (the biggest first). Nothing that fits? Grey sludge. You learn an essence's properties by establishing a rule about its family, or by mixing it once. ||| Mezcla 2 o 3 esencias de familias distintas. Una receta se forma cuando todas sus propiedades están en el matraz; se forman hasta dos recetas por mezcla (la más grande primero). ¿Nada que encaje? Lodo gris. Aprendes las propiedades de una esencia estableciendo una regla sobre su familia, o mezclándola una vez. ||| 混合 2 或 3 份来自不同家族的精华。当配方的所有属性都在烧瓶里时，配方就形成；每次混合最多形成两个配方（大的优先）。没有合适的？灰色污泥。确立关于某家族的一条规则，或混合一次，就能知道该精华的属性。
+Which essences carry each property ||| Qué esencias llevan cada propiedad ||| 哪些精华带有每种属性
+Materials and the lab bench ||| Materiales y el banco de laboratorio ||| 材料与实验台
+Farms, gardens and reserves also give the real materials of their field: <b>elements</b> from chemistry species, <b>components</b> from physics, <b>patterns</b> from math, <b>biological materials</b> from biology, and from the hidden guilds honey and silk, minerals, luciferin, weakened germs and microbes. Combine them at the BENCH of a BIOTECH LAB. The first time you make a chemistry compound you must balance it: atoms are never created or destroyed. ||| Las granjas, jardines y reservas también dan los materiales reales de su campo: <b>elementos</b> de especies de química, <b>componentes</b> de física, <b>patrones</b> de matemáticas, <b>materiales biológicos</b> de biología y, de los gremios ocultos, miel y seda, minerales, luciferina, gérmenes debilitados y microbios. Combínalos en el BANCO de un LABORATORIO BIOTECNOLÓGICO. La primera vez que haces un compuesto químico debes balancearlo: los átomos nunca se crean ni se destruyen. ||| 农场、花园和保护区也产出各自领域的真实材料：化学物种产<b>元素</b>，物理产<b>元件</b>，数学产<b>图案</b>，生物产<b>生物材料</b>，隐藏行会还产蜂蜜和丝、矿物、荧光素、减毒病菌和微生物。在生物技术实验室的实验台上组合它们。第一次制作化合物时你必须配平：原子既不会被创造也不会被消灭。
+metal, reacts with water ||| metal, reacciona con el agua ||| 金属，与水反应
+Some wild individuals are sick (many more during an <b>outbreak</b>). In an encounter, use BAG &gt; EXAMINE to see symptoms and BAG &gt; TREAT to give a medicine. Diseases share symptoms: examine until only one fits. A cured animal calms down, can be sampled again, and leaves you an essence. Cures raise your medical rank. ||| Algunos individuos silvestres están enfermos (muchos más durante un <b>brote</b>). En un encuentro, usa BOLSA &gt; EXAMINAR para ver los síntomas y BOLSA &gt; TRATAR para dar un medicamento. Las enfermedades comparten síntomas: examina hasta que solo una encaje. Un animal curado se calma, se le pueden volver a tomar muestras y te deja una esencia. Las curas suben tu rango médico. ||| 一些野生个体生病了（<b>疫情</b>期间更多）。在遭遇中，用背包 &gt; 检查查看症状，用背包 &gt; 治疗给药。疾病的症状会重叠：一直检查到只剩一种符合。治好的动物会平静下来，可以再次采样，还会留给你一份精华。治愈会提升你的医疗等级。
+Your own illnesses <small>they wear off after 300 steps, or take the medicine</small> ||| Tus propias enfermedades <small>se pasan tras 300 pasos, o toma el medicamento</small> ||| 你自己的疾病 <small>300 步后会消退，或者吃药</small>
+Caught from ||| Se contrae de ||| 传染来源
+Generated from the game's own data (src/gen/techdata.js), so this catalogue always matches the game. ||| Generado a partir de los propios datos del juego (src/gen/techdata.js), así que este catálogo siempre coincide con el juego. ||| 由游戏自身的数据（src/gen/techdata.js）生成，所以本目录总与游戏一致。
+# --- paths: test questions (one per skill)
+answered test questions on {0} correctly ||| respondió bien preguntas de prueba sobre {0} ||| 正确回答了关于{0}的测试题
+missed test questions on {0} ||| falló preguntas de prueba sobre {0} ||| 答错了关于{0}的测试题
+Take the test again after practising {0} in the field. ||| Vuelve a hacer la prueba después de practicar {0} en el campo. ||| 在野外练习{0}之后再做一次测试。
+hypothesis forming ||| la formulación de hipótesis ||| 假设形成
+experimental design ||| el diseño experimental ||| 实验设计
+evidence & falsification ||| la evidencia y la falsación ||| 证据与证伪
+sampling & replication ||| el muestreo y la replicación ||| 抽样与重复
+belief revision ||| la revisión de creencias ||| 信念修正
+reasoning with variation ||| el razonamiento con variación ||| 用变异推理
+evolution & genetics ||| la evolución y la genética ||| 演化与遗传
+research ethics ||| la ética de la investigación ||| 研究伦理
+game understanding ||| la comprensión del juego ||| 游戏理解
+# --- library
+Everything there is to read in <a>Infinity Darwin</a>: the books in every town library, the science journals that arrive once you publish, Charles Darwin's challenges, and the experiments you can safely try at home. ||| Todo lo que hay para leer en <a>Infinity Darwin</a>: los libros de la biblioteca de cada pueblo, las revistas científicas que llegan cuando publicas, los desafíos de Charles Darwin y los experimentos que puedes probar en casa sin peligro. ||| <a>Infinity Darwin</a> 里所有可读的东西：每个城镇图书馆的书、你发表后寄来的科学期刊、查尔斯·达尔文的挑战，以及你能在家安全尝试的实验。
+36 books on 6 shelves. Every town LIBRARY has them all; a reading card tracks the ones you have read. Open a book below to read it here, exactly as it appears in the game. ||| 36 libros en 6 estantes. La BIBLIOTECA de cada pueblo los tiene todos; una tarjeta de lectura registra los que ya leíste. Abre un libro abajo para leerlo aquí, tal como aparece en el juego. ||| 6 个书架上共 36 本书。每个城镇的图书馆都有全部的书；借书卡会记录你读过哪些。打开下面的书就能在这里阅读，和游戏里一模一样。
+Read it ||| Léelo ||| 阅读
+! Testing only cases that you already know work is called positive testing. It feels good and teaches nothing. ||| ! Probar solo casos que ya sabes que funcionan se llama prueba positiva. Se siente bien y no enseña nada. ||| ！只测试你已知会成立的情况叫正向测试。感觉很好，却什么也学不到。
+! Counting repeats as if they were new cases is called pseudo-replication. It makes weak evidence look strong. ||| ! Contar repeticiones como si fueran casos nuevos se llama pseudorreplicación. Hace que una evidencia débil parezca fuerte. ||| ！把重复当成新案例来计数叫伪重复。它让弱证据看起来很强。
+! His 1866 paper was almost ignored for 34 years. Good science is not always recognised at once. ||| ! Su paper de 1866 fue casi ignorado durante 34 años. La buena ciencia no siempre se reconoce de inmediato. ||| ！他 1866 年的论文几乎被忽视了 34 年。好的科学并不总是立刻被认可。
+! Science is done by people, and credit is not always shared fairly. Today Franklin's role is widely recognised. ||| ! La ciencia la hacen personas, y el crédito no siempre se reparte con justicia. Hoy el papel de Franklin es ampliamente reconocido. ||| ！科学是人做的，功劳并不总是被公平分享。如今富兰克林的贡献已得到广泛认可。
+! Being rejected is not the same as being wrong. Evidence wins in the end, but it can take time. ||| ! Ser rechazada no es lo mismo que estar equivocada. La evidencia gana al final, pero puede tardar. ||| ！被拒绝不等于错了。证据最终会胜出，但可能需要时间。
+Once you publish your first paper, new issues arrive by subscription. Each paper is written by another (fictional) researcher about a species of YOUR world, with real data. Some conclusions hold; some do not. Read them under JOURNALS in the menu and judge for yourself. ||| Cuando publicas tu primer paper, llegan números nuevos por suscripción. Cada paper lo escribe otra persona investigadora (ficticia) sobre una especie de TU mundo, con datos reales. Algunas conclusiones se sostienen; otras no. Léelos en REVISTAS del menú y juzga por tu cuenta. ||| 你发表第一篇论文后，新一期会按订阅寄来。每篇论文都由另一位（虚构的）研究者写成，关于你的世界里的一个物种，带真实数据。有些结论站得住；有些不行。在菜单的期刊里阅读，自己判断。
+After you meet Charles Darwin, he returns every half hour or so of play with a short challenge based on a real study. Each one has three levels, and he never asks the same thing twice in a row. You can always say LATER. ||| Después de conocer a Charles Darwin, vuelve más o menos cada media hora de juego con un desafío corto basado en un estudio real. Cada uno tiene tres niveles, y nunca pregunta lo mismo dos veces seguidas. Siempre puedes decir MÁS TARDE. ||| 遇见查尔斯·达尔文后，他大约每玩半小时回来一次，带来一个基于真实研究的小挑战。每个挑战有三级，他从不连续两次问同样的问题。你随时可以说“以后再说”。
+The worms and the piano ||| Las lombrices y el piano ||| 蚯蚓与钢琴
+Eight years of barnacles ||| Ocho años de percebes ||| 八年的藤壶
+After you publish a rule, the game suggests a safe kitchen-table version of the same experiment, and asks where the idea matters in real life. Always with an adult; nothing hot, sharp or electric from the wall; animals are watched, never kept. ||| Después de publicar una regla, el juego sugiere una versión segura del mismo experimento para la mesa de la cocina, y pregunta dónde importa la idea en la vida real. Siempre con una persona adulta; nada caliente, afilado ni eléctrico del enchufe; a los animales se les observa, nunca se les guarda. ||| 你发表一条规则后，游戏会建议同一实验的安全厨房桌版本，并问这个想法在现实生活中哪里重要。始终有成年人陪同；不碰热的、尖的或插在墙上的电器；动物只观察，绝不饲养。
+Where it matters ||| Dónde importa ||| 在哪里重要
+With an adult: put a spoon of baking soda in two cups. Add a little vinegar to one and more to the other. Which fizzes longer? ||| Con una persona adulta: pon una cucharada de bicarbonato en dos vasos. Agrega un poco de vinagre a uno y más al otro. ¿Cuál burbujea más tiempo? ||| 和成年人一起：在两个杯子里各放一勺小苏打。一个加少量醋，另一个多加一些。哪个冒泡更久？
+Put two small piles of birdseed outside, one big and one small. Later, count the birds at each pile: is it about the seed PER bird? ||| Pon afuera dos montoncitos de alpiste, uno grande y uno pequeño. Después, cuenta las aves en cada montón: ¿se trata de la semilla POR ave? ||| 在外面放两小堆鸟食，一大一小。过一会儿数数每堆旁的鸟：是不是看每只鸟分到多少？
+Mix 2 spoons of squash with 1 of water, and 4 spoons with 2. Taste both: are they the same? ||| Mezcla 2 cucharadas de jugo concentrado con 1 de agua, y 4 cucharadas con 2. Prueba ambos: ¿son iguales? ||| 把 2 勺浓缩果汁兑 1 勺水，再把 4 勺兑 2 勺。两个都尝尝：一样吗？
+Tie keys to a string and let them swing. Change only the length, then only the keys. Which one changes how fast it swings? ||| Ata unas llaves a un hilo y déjalas oscilar. Cambia solo el largo, luego solo las llaves. ¿Cuál cambia la rapidez con que oscila? ||| 把钥匙绑在绳子上让它摆动。只改变长度，再只改变钥匙。哪一个改变了摆动的快慢？
+Drop a sugar cube in cold water and one in warm (not hot) water. Then try stirring. Change one thing at a time: what speeds it up? ||| Echa un terrón de azúcar en agua fría y otro en agua tibia (no caliente). Luego prueba revolver. Cambia una cosa a la vez: ¿qué lo acelera? ||| 把一块方糖放进冷水，另一块放进温水（不是热水）。然后试试搅拌。一次只改变一样：什么让它溶得更快？
+Plant beans in two cups. Give them the same water, but put one in the light and one in a dark cupboard. Change only ONE thing. ||| Planta porotos en dos vasos. Dales la misma agua, pero pon uno a la luz y otro en un armario oscuro. Cambia solo UNA cosa. ||| 在两个杯子里种豆子。浇同样多的水，但一个放在光下，一个放进黑暗的柜子。只改变一样东西。
+farmers deciding where and when to plant ||| quienes cultivan decidiendo dónde y cuándo sembrar ||| 农民决定在哪里、什么时候种植
+Clap a short rhythm, then say "repeat 3" and clap it three times. Write it down as a code. Can a friend clap it from your code? ||| Aplaude un ritmo corto, luego di "repetir 3" y aplaúdelo tres veces. Escríbelo como código. ¿Puede alguien aplaudirlo a partir de tu código? ||| 拍一段短节奏，然后说“重复 3”，再拍三遍。把它写成代码。朋友能照你的代码拍出来吗？
+Listen to a bird singing. Does it sing a short phrase and then repeat it? Count the repeats. ||| Escucha a un ave cantar. ¿Canta una frase corta y luego la repite? Cuenta las repeticiones. ||| 听一只鸟唱歌。它是不是唱一小段再重复？数数重复了几次。
+Look at a string of fairy lights or a torch (never open anything plugged into the wall). If one bulb goes out, do the others stay on? ||| Mira una guirnalda de luces o una linterna (nunca abras nada enchufado a la pared). Si una bombilla se apaga, ¿las otras siguen encendidas? ||| 看看一串彩灯或手电筒（绝不要拆开插在墙上的东西）。如果一个灯泡灭了，其他的还亮吗？
+With an adult: put one bottle of fizzy water in the fridge and leave one out. Open both over the sink. Which one fizzes more? ||| Con una persona adulta: pon una botella de agua con gas en el refrigerador y deja otra afuera. Abre ambas sobre el lavaplatos. ¿Cuál burbujea más? ||| 和成年人一起：把一瓶苏打水放进冰箱，另一瓶放在外面。在水槽上方把两瓶都打开。哪瓶冒泡更多？
+Roll two dice 36 times and tally the totals. Which total comes up most? Count the WAYS to make each total. ||| Lanza dos dados 36 veces y anota los totales. ¿Qué total sale más? Cuenta las MANERAS de obtener cada total. ||| 掷两个骰子 36 次并记下总数。哪个总数出现最多？数数得到每个总数的方式有几种。
+board games, and weather forecasts that say "70% chance of rain" ||| los juegos de mesa, y los pronósticos del tiempo que dicen "70% de probabilidad de lluvia" ||| 桌游，以及说“降雨概率 70%”的天气预报
+Look at photos of a cat or dog family: kittens or puppies of the same parents. Do they all look alike? Which looks are shared? ||| Mira fotos de una familia de gatos o perros: gatitos o cachorros de los mismos padres. ¿Se parecen todos? ¿Qué rasgos comparten? ||| 看看一窝猫或狗的照片：同一对父母的小猫或小狗。它们都长得一样吗？哪些样子是共同的？
+Put a whole lemon in water. Then peel it and try again. Does it float or sink now? What did the peel do? ||| Pon un limón entero en agua. Luego pélalo y prueba de nuevo. ¿Flota o se hunde ahora? ¿Qué hacía la cáscara? ||| 把一个整柠檬放进水里。然后剥皮再试一次。现在它浮还是沉？果皮起了什么作用？
+life jackets, and ships made of steel that still float ||| los chalecos salvavidas, y los barcos de acero que igual flotan ||| 救生衣，以及钢铁造的却依然能浮的船
+Under a log you may find woodlice. In a tray, give them a damp side and a dry side for ten minutes. Where do they go? Then put them back where you found them. ||| Bajo un tronco puedes encontrar chanchitos de tierra. En una bandeja, dales un lado húmedo y uno seco por diez minutos. ¿Adónde van? Luego devuélvelos adonde los encontraste. ||| 在原木下你可能会找到鼠妇。在托盘里给它们一边潮湿一边干燥，等十分钟。它们去哪边？然后把它们放回原处。
+Put out two kinds of seed or crumbs for birds. Watch for a while: which goes first? ||| Pon afuera dos tipos de semillas o migas para las aves. Observa un rato: ¿cuál se acaba primero? ||| 在外面放两种种子或面包屑给鸟吃。观察一会儿：哪一种先被吃完？
+how bird feeders are filled to attract some birds and not others ||| cómo se llenan los comederos para atraer a unas aves y no a otras ||| 喂鸟器如何装食，以吸引某些鸟而不吸引其他鸟
+Generated from the game's own data (src/gen/knowledge.js, literature.js, challenges.js, athome.js), so it always matches the game. ||| Generado a partir de los propios datos del juego (src/gen/knowledge.js, literature.js, challenges.js, athome.js), así que siempre coincide con el juego. ||| 由游戏自身的数据（src/gen/knowledge.js、literature.js、challenges.js、athome.js）生成，所以总与游戏一致。
+# --- guide, teachers, versions, guilds leftovers
+<b>Grow.</b> Papers earn degrees and titles, open tech lines, guilds and grants. Your career screen shows the evidence behind each title. ||| <b>Crece.</b> Los papers te dan grados y títulos, abren líneas de tecnología, gremios y becas. Tu pantalla de carrera muestra la evidencia detrás de cada título. ||| <b>成长。</b>论文为你赢得学位和头衔，开启技术线、行会和资助。你的职业界面会显示每个头衔背后的证据。
+Books, science journals, the teacher, and the SKILLS terminal: your profile, short tests and EXPORT MY DATA. <a>All books</a>. ||| Libros, revistas científicas, la docente y la terminal de HABILIDADES: tu perfil, pruebas cortas y EXPORTAR MIS DATOS. <a>Todos los libros</a>. ||| 书、科学期刊、老师，以及技能终端：你的档案、小测验和导出我的数据。<a>所有书籍</a>。
+<b>Languages:</b> English, Español and 中文, on the title screen or in MENU &gt; OPTIONS. The menus, tutorial and main screens are translated; more of the game's stories and books are being translated, and appear in English until then. ||| <b>Idiomas:</b> English, Español y 中文, en la pantalla de título o en MENÚ &gt; OPCIONES. Casi todo el juego está traducido; lo que falte aparece en inglés hasta que se traduzca. ||| <b>语言：</b>English、Español 和中文，可在标题画面或菜单 &gt; 选项中选择。游戏的大部分内容已翻译；尚未翻译的部分会先以英文显示。
+Very little, and never your name. Adults can choose to share research logs. Details: <a>Privacy and research</a>. ||| Muy poco, y nunca tu nombre. Las personas adultas pueden elegir compartir registros de investigación. Detalles: <a>Privacidad e investigación</a>. ||| 很少，而且从不包括你的名字。成年人可以选择分享研究日志。详情：<a>隐私与研究</a>。
+Citing others, reporting data that does not fit, consent and care with communities and their knowledge. ||| Citar a otras personas, informar datos que no encajan, el consentimiento y el cuidado con las comunidades y sus saberes. ||| 引用他人、报告不符合的数据、知情同意，以及尊重社区和他们的知识。
+Puzzles come in biology, chemistry, physics and mathematics, and the <a>library</a> retells real studies from the history of science. ||| Hay acertijos de biología, química, física y matemáticas, y la <a>biblioteca</a> vuelve a contar estudios reales de la historia de la ciencia. ||| 谜题涵盖生物、化学、物理和数学，<a>图书馆</a>还会讲述科学史上的真实研究。
+On the title screen, students choose <b>CLASSROOM</b> and type the same code (for example <code>7B-BIOLOGY</code>). Everyone gets the <b>same world and the same species</b>, so the class can compare notes, argue about hypotheses and replicate each other. ||| En la pantalla de título, el estudiantado elige <b>SALA DE CLASES</b> y escribe el mismo código (por ejemplo <code>7B-BIOLOGY</code>). Todo el curso recibe el <b>mismo mundo y las mismas especies</b>, así la clase puede comparar notas, discutir hipótesis y replicar el trabajo de otras personas. ||| 在标题画面，学生选择<b>课堂</b>并输入同一个代码（例如 <code>7B-BIOLOGY</code>）。每个人都得到<b>同一个世界和同样的物种</b>，所以全班可以对比笔记、争论假设、互相重复实验。
+Sessions are short and resumable: the game saves on its own and welcomes students back with what they were doing. For later lessons, the journals (papers by other researchers with flawed conclusions) are excellent for discussing evidence and sample size. ||| Las sesiones son cortas y se pueden retomar: el juego guarda solo y recibe al estudiantado recordándole qué estaba haciendo. Para clases posteriores, las revistas (papers de otras personas investigadoras con conclusiones erróneas) son excelentes para discutir la evidencia y el tamaño de muestra. ||| 每次游戏时间短，可以接着玩：游戏会自动存档，学生回来时会提醒他们之前在做什么。后续课程里，期刊（其他研究者写的、结论有缺陷的论文）非常适合讨论证据和样本量。
+Each cycle reads a research paper on game-based learning or science teaching and turns what holds up into the game: better feedback on your process, predicting before testing, spaced review, teaching your pet, research ethics, nine hidden guilds, new puzzles in every science, the Darwin Tower, and the game in English, Español and 中文. ||| Cada ciclo lee un paper de investigación sobre aprendizaje basado en juegos o enseñanza de las ciencias y convierte lo que se sostiene en parte del juego: mejor retroalimentación sobre tu proceso, predecir antes de probar, repaso espaciado, enseñarle a tu mascota, ética de la investigación, nueve gremios ocultos, acertijos nuevos en cada ciencia, la Torre de Darwin y el juego en English, Español y 中文. ||| 每个循环阅读一篇关于游戏化学习或科学教学的研究论文，把站得住的内容做进游戏：对你的过程更好的反馈、先预测再测试、间隔复习、教你的宠物、研究伦理、九个隐藏行会、每门科学的新谜题、达尔文塔，以及 English、Español 和中文版本。
+The world splits into continents with open seas between them. Each continent has a name, a climate and its own fauna; there are no trains across the sea, so you swim, snorkel and dive. Underwater life, coastlines and "LAND HO!". ||| El mundo se divide en continentes con mares abiertos entre ellos. Cada continente tiene un nombre, un clima y su propia fauna; no hay trenes que crucen el mar, así que nadas, buceas con snorkel y te sumerges. Vida submarina, costas y "¡TIERRA A LA VISTA!". ||| 世界分裂成大陆，中间隔着开阔的海洋。每块大陆都有名字、气候和自己的动物；没有跨海的火车，所以你要游泳、浮潜和潜水。水下生物、海岸线，还有“看见陆地了！”。
+The heart of the game, built in its first days: the endless world, species with hidden rules, hypotheses and tests, DNA and peer review, papers and degrees, the biotech lab and tech lines, markets and farms, Charles Darwin in the field, Darwin's challenges, the learning paths and the embedded assessment (Evidence-Centered Design). ||| El corazón del juego, construido en sus primeros días: el mundo sin fin, especies con reglas ocultas, hipótesis y pruebas, ADN y revisión por pares, papers y grados, el laboratorio biotecnológico y las líneas de tecnología, mercados y granjas, Charles Darwin en terreno, los desafíos de Darwin, las trayectorias de aprendizaje y la evaluación integrada (Diseño Centrado en la Evidencia). ||| 游戏的核心，在最初几天建成：无尽的世界、有隐藏规则的物种、假设与测试、DNA 与同行评审、论文与学位、生物技术实验室与技术线、市场与农场、野外的查尔斯·达尔文、达尔文的挑战、学习路径，以及嵌入式评估（以证据为中心的设计）。
+Last of all, the guild asks a question about how a geologist should act: A rare fossil sticks out of a farmer's field. What do you do? ||| Por último, el gremio hace una pregunta sobre cómo debe actuar quien se dedica a la geología: Un fósil raro sobresale del campo de un granjero. ¿Qué haces? ||| 最后，行会会问一个关于地质学家应如何行事的问题：一块稀有化石从农夫的田里露了出来。你怎么做？
+Go back. The vet nurse at any shelter runs the ANIMAL PHARMACY and heals your sick friend and your sick farms. ||| Vuelve. El personal de enfermería veterinaria de cualquier refugio atiende la FARMACIA ANIMAL y cura a tu amigo enfermo y tus granjas enfermas. ||| 回去。任何收容所的兽医护士都经营动物药房，能治好你生病的伙伴和生病的农场。
+Last of all, the guild asks a question about how a physician should act: The mayor asks you for the names of the sick patients. What do you say? ||| Por último, el gremio hace una pregunta sobre cómo debe actuar quien ejerce la medicina: La alcaldía te pide los nombres de los pacientes enfermos. ¿Qué respondes? ||| 最后，行会会问一个关于医生应如何行事的问题：镇长向你要生病患者的名字。你怎么说？
+Last of all, the guild asks a question about how a computer scientist should act: Now you can read the code. You find a bug: one line that would give you endless credits. What do you do? ||| Por último, el gremio hace una pregunta sobre cómo debe actuar quien se dedica a la informática: Ahora puedes leer el código. Encuentras un error: una línea que te daría créditos sin fin. ¿Qué haces? ||| 最后，行会会问一个关于计算机科学家应如何行事的问题：现在你能读代码了。你发现一个漏洞：有一行能让你获得无限积分。你怎么做？
+Go back. Afterwards: each person tells you their story once, humans join your tree of life (SURVEY), towns can become PARTNERS (COMMUNITIES), a partner town's SPIRIT can walk with you as a friend, and some people tell you where the OLD ONES are buried: find the spot (press A on plain ground), ASK THE TOWN, excavate, and read the ANCIENT DNA at the teahouse (no creature view: people are never specimens). To learn who their descendants are, a town that trusts you can agree to a DNA STUDY: one clear purpose, nobody pushed, coded samples, anyone can leave, and the town decides about its data. ||| Vuelve. Después: cada persona te cuenta su historia una vez, los humanos se suman a tu árbol de la vida (CENSO), los pueblos pueden volverse SOCIOS (COMUNIDADES), el ESPÍRITU de un pueblo socio puede caminar contigo como amigo, y algunas personas te dicen dónde están enterrados LOS ANTIGUOS: encuentra el lugar (pulsa A en terreno llano), PREGUNTA AL PUEBLO, excava y lee el ADN ANTIGUO en la casa de té (sin vista de criatura: las personas nunca son especímenes). Para saber quiénes son sus descendientes, un pueblo que confía en ti puede aceptar un ESTUDIO DE ADN: un propósito claro, nadie presionado, muestras codificadas, cualquiera puede retirarse y el pueblo decide sobre sus datos. ||| 回去。之后：每个人会给你讲一次自己的故事，人类会加入你的生命之树（调查），城镇可以成为伙伴（社区），伙伴城镇的精灵可以作为朋友与你同行，还有些人会告诉你先人埋在哪里：找到地点（在平地上按 A），征求城镇同意，发掘，并在茶馆读取古 DNA（没有生物视图：人永远不是标本）。想知道他们的后代是谁，一个信任你的城镇可以同意进行 DNA 研究：目的明确、不强迫任何人、样本编码、任何人都可以退出，数据由城镇决定。
+hide answers ||| ocultar respuestas ||| 隐藏答案
+bitter ||| amargo ||| 苦
+sweet ||| dulce ||| 甜
+sour ||| ácido ||| 酸
+fragrant ||| fragante ||| 香
+sticky ||| pegajoso ||| 黏
+fizzy ||| burbujeante ||| 起泡
+# --- atlas cards and filters
+gen {0} ||| gen {0} ||| 第 {0} 代
+seen {0}x ||| visto {0} veces ||| 见过 {0} 次
+plant ||| planta ||| 植物
+WHERE ||| DÓNDE ||| 在哪里
+BEHAVIOUR PUZZLES ||| ACERTIJOS DE COMPORTAMIENTO ||| 行为谜题
+REMNANTS · DNA ||| RESTOS · ADN ||| 残留物 · DNA
+part: ||| parte: ||| 部件：
+essence: ||| esencia: ||| 精华：
+{0} chromosomes ||| {0} cromosomas ||| {0} 条染色体
+venomous ||| venenoso ||| 有毒
+stinging ||| urticante ||| 刺人
+KEEPING ||| CRIANZA ||| 饲养
+NEVER ||| NUNCA ||| 永不
+RESERVE only ||| solo RESERVA ||| 仅限保护区
+TECH LINE ||| LÍNEA DE TECNOLOGÍA ||| 技术线
+Animal family {0} ||| Familia animal {0} ||| 动物家族 {0}
+Plant family {0} ||| Familia vegetal {0} ||| 植物家族 {0}
+plant patches ||| parches de plantas ||| 植物丛
+{0} generations shown ||| {0} generaciones mostradas ||| 显示 {0} 代
+1 generation shown ||| 1 generación mostrada ||| 显示 1 代
+No species match these filters. ||| Ninguna especie coincide con estos filtros. ||| 没有符合这些筛选条件的物种。
+World seed ||| Semilla del mundo ||| 世界种子
+Generations ||| Generaciones ||| 代数
+Science ||| Ciencia ||| 科学
+Lives in ||| Vive en ||| 栖息于
+Search ||| Buscar ||| 搜索
+name... ||| nombre... ||| 名称...
+only in my journal ||| solo en mi diario ||| 仅限我的日志
+all ||| todas ||| 全部
+anywhere ||| cualquier lugar ||| 任何地方
+# --- material properties and catalogue labels
+gas ||| gas ||| 气体
+burns ||| arde ||| 可燃
+solid ||| sólido ||| 固体
+inert ||| inerte ||| 惰性
+metal ||| metal ||| 金属
+toxic ||| tóxico ||| 有毒
+magnetic ||| magnético ||| 磁性
+conducts ||| conduce ||| 导电
+liquid ||| líquido ||| 液体
+dissolves ||| disuelve ||| 溶解
+preserves ||| conserva ||| 防腐
+base ||| base ||| 碱
+acid ||| ácido ||| 酸
+corrosive ||| corrosivo ||| 腐蚀性
+oxidiser ||| oxidante ||| 氧化剂
+fuel ||| combustible ||| 燃料
+disinfects ||| desinfecta ||| 消毒
+elastic ||| elástico ||| 弹性
+piezoelectric ||| piezoeléctrico ||| 压电
+reflects ||| refleja ||| 反射
+mirror ||| espejo ||| 镜像
+rotation ||| rotación ||| 旋转
+self-similar ||| autosimilar ||| 自相似
+protein ||| proteína ||| 蛋白质
+fibre ||| fibra ||| 纤维
+starch ||| almidón ||| 淀粉
+oily ||| aceitoso ||| 油性
+antiseptic ||| antiséptico ||| 抗菌
+strong ||| resistente ||| 结实
+waxy ||| ceroso ||| 蜡质
+tough ||| duro ||| 坚韧
+mineral ||| mineral ||| 矿物
+a fungus (contagious) ||| un hongo (contagioso) ||| 真菌（传染性）
+a virus (contagious) ||| un virus (contagioso) ||| 病毒（传染性）
+tea ||| té ||| 茶
+encounter ||| encuentro ||| 遭遇
+field ||| campo ||| 野外
+goods ||| mercancía ||| 商品
+nacre ||| nácar ||| 珍珠质
+part: ||| parte: ||| 部件：
+machine makes ||| la máquina hace ||| 机器产出
+rare plants ||| plantas raras ||| 稀有植物
+your world: {0} family ||| tu mundo: familia {0} ||| 你的世界：{0}家族
+next encounter / sale ||| próximo encuentro / venta ||| 下次遭遇 / 出售
+recipe: ||| receta: ||| 配方：
+pharmacy ||| farmacia ||| 药房
+To practise: ||| Para practicar: ||| 练习方法：
+(logged) ||| (registrado) ||| （记录）
+{0} books ||| {0} libros ||| {0} 本书
+Animal tech lines ||| Líneas de tecnología animal ||| 动物技术线
+Plant tech lines ||| Líneas de tecnología vegetal ||| 植物技术线
+Building a line ||| Construir una línea ||| 建造一条线
+Materials &amp; bench ||| Materiales y banco ||| 材料与实验台
+Materials & bench ||| Materiales y banco ||| 材料与实验台
+Reactions and assemblies ||| Reacciones y ensamblajes ||| 反应与组装
+Mark lines in world ||| Marcar líneas del mundo ||| 标出世界中的线
+DNA sequenced ||| ADN secuenciado ||| DNA 已测序
+Established rules ||| Reglas establecidas ||| 已确立的规则
+cause ||| causa ||| 病因
+Darwin's challenges ||| Desafíos de Darwin ||| 达尔文的挑战
+Try it at home ||| Pruébalo en casa ||| 在家试试
+Seeds in salt water ||| Semillas en agua salada ||| 盐水里的种子
+The mysterious patient ||| El paciente misterioso ||| 神秘的病人
+Which factor matters ||| Qué factor importa ||| 哪个因素重要
+Crosses (inheritance) ||| Cruces (herencia) ||| 杂交（遗传）
+! Good evidence can still be ignored. Scientists must be willing to be wrong. ||| ! Una buena evidencia todavía puede ser ignorada. Quienes hacen ciencia deben estar dispuestos a equivocarse. ||| ！好的证据仍可能被忽视。科学家必须愿意承认自己错了。
+! The first few terms can fit several patterns: 1, 2, 4 could be doubling, or adding 1 then 2 then 3. Look further along before deciding. ||| ! Los primeros términos pueden encajar con varios patrones: 1, 2, 4 podría ser duplicar, o sumar 1, luego 2, luego 3. Mira más adelante antes de decidir. ||| ！最初几项可能符合好几种规律：1、2、4 可能是翻倍，也可能是先加 1 再加 2 再加 3。往后多看几项再下结论。
+farmers and gardeners who breed plants and animals ||| quienes cultivan y crían plantas y animales ||| 培育植物和动物的农民和园丁
+Languages and accessibility ||| Idiomas y accesibilidad ||| 语言与无障碍
+Data and privacy ||| Datos y privacidad ||| 数据与隐私
+Reactions &amp; assemblies ||| Reacciones y ensamblajes ||| 反应与组装
+One free trip at any railway station. Earned, not bought. ||| Un viaje gratis en cualquier estación de tren. Se gana, no se compra. ||| 在任何火车站免费乘坐一次。只能赢得，不能购买。
+Eats leaves and fruit ||| Come hojas y frutos ||| 吃叶子和果实
+Achievements (logged) ||| Logros (registrados) ||| 成就（记录）
+sample size and generation ||| tamaño de muestra y generación ||| 样本量与代数
+History of science ||| Historia de la ciencia ||| 科学史
+Scientific method ||| Método científico ||| 科学方法
+# --- table headers and page menus
+Animals cured ||| Animales curados ||| 治愈的动物
+At home ||| En casa ||| 在家
+Books ||| Libros ||| 书籍
+Building ||| Construcción ||| 建造
+Challenge ||| Desafío ||| 挑战
+Diagnosis table ||| Tabla de diagnóstico ||| 诊断表
+Difficulty ||| Dificultad ||| 难度
+Effect ||| Efecto ||| 效果
+Equation ||| Ecuación ||| 方程式
+Essences ||| Esencias ||| 精华
+Evidence ||| Evidencia ||| 证据
+Field ||| Campo ||| 领域
+Field kit ||| Kit de campo ||| 野外装备
+Generation ||| Generación ||| 代
+Illness ||| Enfermedad ||| 疾病
+In ||| Entra ||| 输入
+Item ||| Objeto ||| 物品
+Journals ||| Revistas ||| 期刊
+Kind ||| Tipo ||| 类型
+Level ||| Nivel ||| 等级
+Material ||| Material ||| 材料
+Materials ||| Materiales ||| 材料
+Medical career ||| Carrera médica ||| 医疗生涯
+Mixtures ||| Mezclas ||| 混合物
+Out ||| Sale ||| 输出
+Parts ||| Partes ||| 部件
+Perk ||| Ventaja ||| 加成
+Plant lines ||| Líneas vegetales ||| 植物线
+Price ||| Precio ||| 价格
+Properties ||| Propiedades ||| 属性
+Property ||| Propiedad ||| 属性
+Protection ||| Protección ||| 防护
+Rank ||| Rango ||| 等级
+Science journals ||| Revistas científicas ||| 科学期刊
+Symptom ||| Síntoma ||| 症状
+Tech lines ||| Líneas de tecnología ||| 技术线
+Weight ||| Peso ||| 权重
+When ||| Cuándo ||| 时机
+Why ||| Por qué ||| 原因
+Your own illnesses ||| Tus propias enfermedades ||| 你自己的疾病
+Credits ||| Créditos ||| 积分
+Generations ||| Generaciones ||| 代数

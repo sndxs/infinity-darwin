@@ -1,4 +1,5 @@
 // The Species Atlas: every family of a world, drawn with the game's own code.
+import { T, lang } from './i18n.js';
 import { DISCIPLINES, FAMILIES_PER_DISC, PLANT_BASE, PLANT_FAMILIES_PER_DISC, DISC_INFO, HABITATS, TIER_DISTANCE, getSpecies } from './species.js';
 import { behaviourFor, speciesBehaviours, ruleOf } from './behaviours.js';
 import { geneticsOf, chromosomeCount, ploidyName } from './genetics.js';
@@ -35,7 +36,8 @@ const PLANT_PUZZLE = {
   habitat: 'At which temperatures does it bloom?',
 };
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// data text goes through the dictionary too (cycle 118): the page in the player's language
+const esc = (s) => String(T(s)).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function families() {
   const out = [];
@@ -60,21 +62,24 @@ function card(sp, st) {
   const where = plant ? 'rare plant patches (FLORA) in any biome' : HABITATS[sp.habitat].where;
   const anc = sp.tier > 0 ? getSpecies(sp.seed, sp.family, sp.tier - 1).name : 'ancestral root';
   const levels = line.items.map((it, i) => {
-    const n = RECIPE[i + 1], req = [`${n.parts} ${line.part}s`, n.gens > 1 ? `from ${n.gens} relatives` : '', `${n.rules} rule${n.rules > 1 ? 's' : ''}`, n.dna ? 'DNA' : '', `${n.cost} cr`].filter(Boolean).join(', ');
-    return `<tr><th>${i + 1}${lv > i ? ' ✓' : ''}</th><td><b>${esc(it.name)}</b>: ${esc(fxText(it.fx))}<br><span class="small">needs ${esc(req)}</span></td></tr>`;
+    const n = RECIPE[i + 1];
+    // in another language a part keeps its translated singular name ("4 × escama")
+    const parts = lang() === 'en' ? `${n.parts} ${line.part}s` : `${n.parts} × ${T(line.part)}`;
+    const req = [parts, n.gens > 1 ? T(`from ${n.gens} relatives`) : '', T(`${n.rules} rule${n.rules > 1 ? 's' : ''}`), n.dna ? T('DNA') : '', `${n.cost} cr`].filter(Boolean).join(', ');
+    return `<tr><th>${i + 1}${lv > i ? ' ✓' : ''}</th><td><b>${esc(it.name)}</b>: ${esc(fxText(it.fx))}<br><span class="small">${T('needs')} ${req.replace(/[&<>]/g, '')}</span></td></tr>`;
   }).join('');
   return `<article class="card${e ? ' mine' : ''}" style="--disc:${info.color}">
     <div class="top"><canvas data-id="${sp.id}" width="72" height="72"></canvas><div>
       <div class="name">${esc(sp.name)}</div><div class="sci">${esc(sp.sci)}</div>
-      <div class="tags"><span class="tag disc">${sp.disc}</span><span class="tag">gen ${sp.tier}</span>
-        <span class="tag">${plant ? 'plant' : esc(HABITATS[sp.habitat].name)}</span>${e ? `<span class="tag you">seen ${e.seen}x</span>` : ''}</div>
+      <div class="tags"><span class="tag disc">${esc(sp.disc)}</span><span class="tag">${esc(`gen ${sp.tier}`)}</span>
+        <span class="tag">${esc(plant ? 'plant' : HABITATS[sp.habitat].name)}</span>${e ? `<span class="tag you">${esc(`seen ${e.seen}x`)}</span>` : ''}</div>
     </div></div>
-    <h3>WHERE</h3><div>${esc(where)}<br><span class="small">gen ${sp.tier} appears ${sp.tier * TIER_DISTANCE}+ tiles from the first town · descends from ${esc(anc)}</span></div>
-    <h3>BEHAVIOUR PUZZLES</h3>${behs}
-    <h3>REMNANTS · DNA</h3><div>part: ${esc(line.part)} · essence: ${esc(line.essence.name)} <span class="answer">(${line.essence.tags.join(' + ')})</span><br>
-      <span class="small">${chromosomeCount(g)} chromosomes · ${esc(ploidyName(g))}${line.venomous ? ' · venomous' : ''}${line.toxic ? ' · stinging' : ''}</span></div>
-    <h3>KEEPING · ${farmability(sp).never ? 'NEVER' : farmability(sp).farm ? kindName(sp, 'farm') : 'RESERVE only'}</h3><div class="small">${esc(farmability(sp).reason)} Needs every behaviour published${farmability(sp).farm ? ' and its DNA sequenced' : ''}.</div>
-    <h3>TECH LINE · ${esc(line.name)}</h3><div class="small">Machine product: ${esc(line.product)}. <a href="techs.html#${line.id}">In the catalogue</a></div>
+    <h3>${esc('WHERE')}</h3><div>${esc(where)}<br><span class="small">${esc(`gen ${sp.tier} appears ${sp.tier * TIER_DISTANCE}+ tiles from the first town · descends from ${anc}`)}</span></div>
+    <h3>${esc('BEHAVIOUR PUZZLES')}</h3>${behs}
+    <h3>${esc('REMNANTS · DNA')}</h3><div>${esc('part:')} ${esc(line.part)} · ${esc('essence:')} ${esc(line.essence.name)} <span class="answer">(${line.essence.tags.map(esc).join(' + ')})</span><br>
+      <span class="small">${esc(`${chromosomeCount(g)} chromosomes`)} · ${esc(ploidyName(g))}${line.venomous ? ` · ${esc('venomous')}` : ''}${line.toxic ? ` · ${esc('stinging')}` : ''}</span></div>
+    <h3>${esc('KEEPING')} · ${esc(farmability(sp).never ? 'NEVER' : farmability(sp).farm ? kindName(sp, 'farm') : 'RESERVE only')}</h3><div class="small">${esc(farmability(sp).reason)} ${esc(farmability(sp).farm ? 'Needs every behaviour published and its DNA sequenced.' : 'Needs every behaviour published.')}</div>
+    <h3>${esc('TECH LINE')} · ${esc(line.name)}</h3><div class="small">${esc(`Machine product: ${line.product}.`)} <a href="techs.html#${line.id}">${esc('In the catalogue')}</a></div>
     <table>${levels}</table>
   </article>`;
 }
@@ -107,15 +112,15 @@ function render() {
     shown += list.length;
     list.forEach((sp) => { puzzles += speciesBehaviours(sp).length; count[sp.kind === 'plant' ? 'plants' : 'animals']++; });
     const plant = base.kind === 'plant';
-    html += `<section class="family"><h2>${plant ? 'Plant' : 'Animal'} family ${fam % PLANT_BASE} <small>${base.disc} · ${plant ? 'plant patches' : esc(HABITATS[base.habitat].name)} · ${list.length} generation${list.length > 1 ? 's' : ''} shown</small></h2>
+    html += `<section class="family"><h2>${esc(`${plant ? 'Plant' : 'Animal'} family ${fam % PLANT_BASE}`)} <small>${esc(base.disc)} · ${esc(plant ? 'plant patches' : HABITATS[base.habitat].name)} · ${esc(`${list.length} generation${list.length > 1 ? 's' : ''} shown`)}</small></h2>
       <div class="lineage">${list.map((sp) => card(sp, st)).join('')}</div></section>`;
   }
   const seen = st ? Object.keys(st.journal || {}).length : 0;
   $('stats').innerHTML = [
     [families_, 'families'], [count.animals, 'animal species'], [count.plants, 'plant species'], [puzzles, 'behaviour puzzles'],
     ['24 + 16', 'families per world'], ['∞', 'splits (one per 140 tiles)'], ...(st ? [[seen, 'in your journal']] : []),
-  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-  $('out').innerHTML = html || '<p class="empty">No species match these filters.</p>';
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  $('out').innerHTML = html || `<p class="empty">${esc('No species match these filters.')}</p>`;
   for (const c of document.querySelectorAll('canvas[data-id]')) {
     const [f, t] = c.dataset.id.split('.').map(Number);
     const img = specimenSprite(getSpecies(seed, f, t));

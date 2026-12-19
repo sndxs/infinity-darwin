@@ -166,3 +166,6 @@ It starts to rain. Most creatures take shelter: you will meet fewer of them unti
 ON THE TRAIN - hold B: faster ||| EN EL TREN - mantén B: más rápido ||| 乘火车中 - 按住 B：加速
 ON THE FERRY - hold B: faster ||| EN EL FERRY - mantén B: más rápido ||| 乘渡轮中 - 按住 B：加速
 SAVED ✓ ||| GUARDADO ✓ ||| 已保存 ✓
+Your tech: ||| Tu tecnología: ||| 你的技术：
+Farms: ||| Granjas: ||| 农场：
+Community: ||| Comunidad: ||| 社区：

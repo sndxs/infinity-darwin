@@ -2,6 +2,7 @@
 // LLM agent run by the local server, see /grant-officer.js). The officer
 // interviews you about your proposal and finally scores it with a rubric.
 // Awards are computed here from that rubric, and the scores feed the ECD model.
+import { T as tr } from '../i18n.js';
 import { span } from '../clock.js';
 import { ChoiceScene } from './dialog.js';
 import { audio } from '../audio.js';
@@ -309,7 +310,7 @@ export class GrantChatScene {
     const rows = [];
     rows.push({ t: d.got ? `FUNDED! You receive ${d.got}.` : 'NOT FUNDED this time.', color: d.got ? '#2a7d43' : '#c83a3a', size: 6 });
     rows.push({ t: `Rubric score: ${d.total}/18`, color: INK, size: 5 });
-    for (const [c, v] of Object.entries(d.scores)) rows.push({ t: `${CRIT_NAMES[c].padEnd(18)}${'#'.repeat(v)}${'.'.repeat(3 - v)} ${v}/3`, color: v >= 2 ? '#2a7d43' : '#c83a3a', size: 5 });
+    for (const [c, v] of Object.entries(d.scores)) rows.push({ t: `${tr(CRIT_NAMES[c]).padEnd(18)}${'#'.repeat(v)}${'.'.repeat(3 - v)} ${v}/3`, color: v >= 2 ? '#2a7d43' : '#c83a3a', size: 5 });
     const W = (txt, color) => ui.wrap(txt, 160, 5).forEach((t) => rows.push({ t, color, size: 5 }));
     if (d.strengths.length) { rows.push({ t: 'STRENGTHS', color: '#2a7d43', size: 5 }); d.strengths.forEach((s) => W(`+ ${s}`, INK)); }
     if (d.improvements.length) { rows.push({ t: 'HOW TO IMPROVE', color: '#c83a3a', size: 5 }); d.improvements.forEach((s) => W(`- ${s}`, INK)); }

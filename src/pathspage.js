@@ -1,4 +1,5 @@
 // The Learning Paths page, built from the game's assessment model.
+import { T } from './i18n.js';
 import { CONSTRUCTS, LEVELS, THETA, OBSERVABLES, summary, ensureEcd, CORE } from './ecd/model.js';
 import { taskShift, D_MAX } from './ecd/flow.js';
 import { PATHS, BANDS, VARIABLE } from './ecd/paths.js';
@@ -6,7 +7,8 @@ import { variantFreq } from './noise.js';
 import { loadGame } from './save.js';
 
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// data text goes through the dictionary too (cycle 118): the page in the player's language
+const esc = (s) => String(T(s)).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const COLORS = ['#d04040', '#e0a030', '#3d7fd6', '#2e9a46', '#1f7a7a', '#7a48b8', '#b0308a', '#1d2b26'];
 const NL = LEVELS.length;
 
@@ -171,8 +173,8 @@ function render() {
     nearly that difficulty. A rating on the same scale keeps rising without limit: Expert is about 1.5, Doctor 3.5.</p>`;
   for (const { c, ev, cap, me } of rows) {
     h += `<h2 id="${c.id}"><span>${esc(c.name)}</span> <small>${esc(c.short)}</small>
-      ${cap.open ? '<span class="pill open">open-ended: no ceiling</span>' : `<span class="pill cap">measurable up to ${LEVELS[cap.level]}</span>`}</h2>
-      <p class="lead">${esc(c.desc)} To practise: ${esc(c.how)}</p>
+      ${cap.open ? '<span class="pill open">open-ended: no ceiling</span>' : `<span class="pill cap">${esc(`measurable up to ${LEVELS[cap.level]}`)}</span>`}</h2>
+      <p class="lead">${esc(c.desc)} ${esc('To practise:')} ${esc(c.how)}</p>
       <div class="card">${ladder(c, ev, cap, me)}
         <div class="legend"><span>● field action (size = weight)</span><span style="color:#a06a10">◆ Darwin's challenge, levels 1-3</span>
         <span style="color:#3d7fd6">■ test question</span><span style="color:#2e9a46">━▶ open-ended, harder each generation</span>
@@ -183,7 +185,7 @@ function render() {
           ${PATHS[c.id].map((d, l) => d ? `<tr class="${me && me.n >= 3 && me.level === l ? 'here' : l > cap.level ? 'beyond' : ''}"><td class="lvl" style="color:${COLORS[l]}">${LEVELS[l]}</td><td>${esc(d)}<br><small class="muted" style="color:var(--muted)">${esc(BANDS[l])}</small></td></tr>` : '').join('')}
         </table></div>
         <div class="card"><table><tr><th>Evidence</th><th>Difficulty</th><th>Weight</th></tr>
-          ${ev.map((e) => `<tr title="${esc(tip(e))}"><td>${esc(e.o.good || e.id)}</td><td>${e.levels ? e.levels.map((x) => x.toFixed(1)).join(' / ') : e.v ? `${e.v.from} → ∞` : e.b.toFixed(1)}</td><td>${e.w}${e.kind === 'achievement' ? ' (logged)' : ''}</td></tr>`).join('')}
+          ${ev.map((e) => `<tr title="${esc(tip(e))}"><td>${esc(e.o.good || e.id)}</td><td>${e.levels ? e.levels.map((x) => x.toFixed(1)).join(' / ') : e.v ? `${e.v.from} → ∞` : e.b.toFixed(1)}</td><td>${e.w}${e.kind === 'achievement' ? ` ${esc('(logged)')}` : ''}</td></tr>`).join('')}
         </table></div>
       </div>`;
   }

@@ -81,7 +81,7 @@ export class DialogScene {
     // signaling only works when it is rare: a page that is mostly capitals
     // (a heading, a sign) is drawn plain
     const words = page.join(' ').split(/\s+/).filter(Boolean);
-    const caps = words.filter((w) => /^[^a-z]*[A-Z]{2,}[^a-z]*$/.test(w)).length;
+    const caps = words.filter((w) => /^[^\p{Ll}]*\p{Lu}{2,}[^\p{Ll}]*$/u.test(w)).length;
     const mark = caps <= Math.max(1, words.length * 0.3);
     page.forEach((line, k) => {
       const vis = line.slice(0, Math.max(0, rem));

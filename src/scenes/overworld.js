@@ -95,7 +95,20 @@ export class OverworldScene {
   }
 
   // a banner lasts 2.5 s: READ ALOUD says it too, so nobody misses it (cycle 96)
-  showBanner(text) { this.banner = { text, t: 2.5 }; speak(text); }
+  // A banner that names several things ("Farms: ...") gets them as a list:
+  // one line if it fits the screen, else one item per line (player report,
+  // cycle 118: farm news ran off the right edge). Longer lists stay longer.
+  showBanner(text, items = null) {
+    const head = tr(text), list = (items || []).map((x) => tr(x));
+    const one = list.length ? `${head}${CJK.test(head) ? "" : " "}${list.join(CJK.test(head) ? '，' : ', ')}` : head;
+    const ui = this.game.ui;
+    const lay = (size) => (ui.rawMeasure(one, size) <= 156 ? [one] : list.length ? [head, ...list.flatMap((x) => ui.wrap(`· ${x}`, 152, size))] : ui.wrap(one, 156, size));
+    let size = 8, lines = lay(8);
+    if (lines.length > 5) { size = 6; lines = lay(6); } // a long list: smaller letters, so all of it fits
+    lines = lines.slice(0, 11);
+    this.banner = { lines, size, t: 2.5 + 0.6 * (lines.length - 1) };
+    speak(one);
+  }
   say(pages, cb, speaker) { this.game.say(pages, cb, speaker); }
 
   // after the dusk debrief: pick tomorrow's research target (debrief.js)
@@ -241,13 +254,13 @@ export class OverworldScene {
     { const b = breakDue(this.game); if (b) { saveGame(st); this.say(b); } }
     // technology that works while you walk, and illnesses that wear off
     const gains = stepTech(st);
-    if (gains.length) this.showBanner(`Your tech: ${gains.join(', ')}`);
+    if (gains.length) this.showBanner('Your tech:', gains);
     const petIll = petHealth(st);
     if (petIll) this.say(petIll);
     const crops = stepFarms(st);
-    if (crops.length) this.showBanner(`Farms: ${crops.join(', ')}`);
+    if (crops.length) this.showBanner('Farms:', crops);
     const kin = stepCommunities(st, this.world);
-    if (kin.length) this.showBanner(`Community: ${kin.join(', ')}`);
+    if (kin.length) this.showBanner('Community:', kin);
     for (const k of Object.keys(st.status || {})) if (!hasStatus(st, k)) { delete st.status[k]; this.showBanner(`${STATUSES[k].name} wore off`); }
     this.swimSteps = p.swimming ? (this.swimSteps || 0) + 1 : 0;
     if (this.swimSteps === (localSeason(st).cold ? 20 : 45)) { const ill = catchStatus(st, 'chill', localSeason(st).cold ? 0.95 : 0.7); if (ill) this.say(['The water is cold...', ill]); }
@@ -718,9 +731,10 @@ export class OverworldScene {
       ui.text(t, 7, 131 - i * 9, { size: 5, color: '#f8f4e8' });
     });
     if (this.banner) {
-      const w = ui.measure(this.banner.text) + 16;
-      ui.box(4, 4, w, 20);
-      ui.text(this.banner.text, 12, 10);
+      const L = this.banner.lines, size = this.banner.size || 8, lh = size + 3;
+      const w = Math.min(168, Math.max(...L.map((l) => ui.rawMeasure(l, size))) + 16);
+      ui.box(4, 4, w, 12 + size + (L.length - 1) * lh);
+      L.forEach((l, k) => ui.text(l, 12, 10 + k * lh, { raw: true, size }));
     }
     // the date and the time of day, small, bottom right
     {

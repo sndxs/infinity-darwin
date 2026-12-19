@@ -1,6 +1,7 @@
 // Money, the market (buy supplies, sell spare remnants) and honoraria.
 import { seasonCount } from '../clock.js';
 import { ChoiceScene } from './dialog.js';
+import { T as tr, lang } from '../i18n.js';
 import { audio } from '../audio.js';
 import { evidence } from '../ecd/model.js';
 import { speciesById, regionSpecies, dominantIndex, HABITATS, HAB_LIST } from '../species.js';
@@ -14,6 +15,9 @@ export const CURRENCY = 'cr';
 export const START_MONEY = 60;
 export const PRICES = { bait: 10, swab: 15, lens: 40, journal: 25, guide: 30 };
 const NAMES = { bait: 'BAIT', swab: 'DNA SWAB', lens: 'LENS', journal: 'JOURNAL', guide: 'FIELD GUIDE' };
+// in another language: the journal sold here is a science journal, not your own
+const nameOf = (k) => (lang() === 'en' ? NAMES[k] : tr(k === 'journal' ? 'SCIENCE JOURNAL' : NAMES[k]));
+const padTo = (keys) => Math.max(9, ...keys.map((k) => nameOf(k).length + 1));
 export const REMNANT_PRICE = 12;
 
 export const money = (st) => (st.money ?? (st.money = START_MONEY));
@@ -56,7 +60,8 @@ export function openMarket(game, town) {
     const keys = Object.keys(PRICES);
     game.push(new ChoiceScene(game, {
       x: 52, y: 4, w: 120, size: 7, lineH: 13, cursor,
-      options: [...keys.map((k) => `${NAMES[k].padEnd(9)}${String(PRICES[k]).padStart(3)} ${CURRENCY}`), 'BACK'],
+      // the name is translated before it is padded: a padded line has no entry (player report, cycle 118)
+      options: [...keys.map((k) => `${nameOf(k).padEnd(padTo(keys))}${String(PRICES[k]).padStart(3)} ${CURRENCY}`), 'BACK'],
       drawExtra: (ui, cur) => {
         moneyBox(ui, st, 4, 4);
         ui.box(4, 96, 168, 44);
@@ -126,7 +131,7 @@ export function openMarket(game, town) {
     const keys = ['bait', 'swab', 'lens'];
     game.push(new ChoiceScene(game, {
       x: 52, y: 4, w: 120, size: 7, lineH: 13, cursor,
-      options: [...keys.map((k) => `${NAMES[k].padEnd(9)}${String(PRICES[k] >> 1).padStart(3)} ${CURRENCY}`), 'BACK'],
+      options: [...keys.map((k) => `${nameOf(k).padEnd(padTo(keys))}${String(PRICES[k] >> 1).padStart(3)} ${CURRENCY}`), 'BACK'],
       drawExtra: (ui, cur) => { moneyBox(ui, st, 4, 4); ui.box(4, 96, 168, 30); if (keys[cur]) ui.text(`The market pays half price. You have: ${st.bag[keys[cur]] || 0}`, 12, 106, { size: 6 }); },
       onCancel: menu,
       onSelect: (j) => {
@@ -238,7 +243,7 @@ export function openPharmacy(game, town, back, who = 'people') {
     if (!held.length) return game.say('You have no medicines to sell. MIX essences at a BIOTECH LAB to make some.', done);
     game.push(new ChoiceScene(game, {
       x: 40, y: 4, w: 132, size: 7, lineH: 13, cursor: Math.min(cursor, held.length),
-      options: [...held.map((r) => `${r.name.slice(0, 13).padEnd(13)} x${st.items[r.id]} ${String(MED_PRICES[r.id] >> 1).padStart(3)}`), 'BACK'],
+      options: [...held.map((r) => `${tr(r.name).slice(0, 13).padEnd(13)} x${st.items[r.id]} ${String(MED_PRICES[r.id] >> 1).padStart(3)}`), 'BACK'],
       drawExtra: (ui) => moneyBox(ui, st),
       onCancel: done,
       onSelect: (k) => {

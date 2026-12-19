@@ -109,5 +109,15 @@ export function T(s) {
   return out;
 }
 
+// only a dictionary entry for exactly this text (no patterns, no sentence
+// splitting): for small pieces of a page whose whole block has no entry
+export function Tx(s) {
+  const d = DICTS[lang()];
+  if (!d || typeof s !== 'string') return s;
+  const t = s.trim();
+  const hit = d.exact.get(t);
+  return hit === undefined ? s : s.replace(t, hit);
+}
+
 // Chinese has no spaces: lines may break between any two characters
 export const CJK = /[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef]/;

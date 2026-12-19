@@ -1,12 +1,14 @@
 // library.html: every book on every shelf, the science journals, Darwin's
 // challenges and the TRY IT AT HOME experiments, built from the game's own
 // data so it always matches the game.
+import { T } from './i18n.js';
 import { SHELVES } from './gen/knowledge.js';
 import { JOURNALS } from './gen/literature.js';
 import { CHALLENGES } from './gen/challenges.js';
 import { AT_HOME } from './gen/athome.js';
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// data text goes through the dictionary too (cycle 118): the page in the player's language
+const esc = (s) => String(T(s)).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SHELF = { method: 'Scientific method', history: 'History of science', biology: 'Biology', chemistry: 'Chemistry', physics: 'Physics', math: 'Mathematics' };
 const PUZZLE = {
   balance: 'Balance puzzles', factors: 'Which factor matters', chance: 'Chance', circuit: 'Circuits', cross: 'Crosses (inheritance)',
@@ -22,7 +24,7 @@ let html = `<p class="lead">${total} books on ${Object.keys(SHELVES).length} she
   Open a book below to read it here, exactly as it appears in the game.</p>`;
 html += '<h2 id="books">Books</h2>';
 for (const [id, books] of Object.entries(SHELVES)) {
-  html += `<h3>${esc(SHELF[id] || id)} <small>${books.length} books</small></h3><div class="grid">`;
+  html += `<h3>${esc(SHELF[id] || id)} <small>${esc(`${books.length} books`)}</small></h3><div class="grid">`;
   for (const b of books) {
     html += `<article class="card"><h4>${esc(b.title)}</h4><div class="meta">${esc(b.by)}</div>
       <div class="secs">${b.sections.map((s) => `<span class="tag">${esc(s.name)}</span>`).join(' ')}</div>

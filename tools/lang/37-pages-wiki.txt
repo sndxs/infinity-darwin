@@ -1,0 +1,137 @@
+# Stage 6: the web pages around the game (cycle 118). Keys are page blocks with bare tags
+# (src/pagelang.js puts the link addresses back). English ||| Spanish ||| Chinese
+
+# Top bar (src/site.js)
+Infinity Darwin pages ||| Páginas de Infinity Darwin ||| Infinity Darwin 页面
+▶ PLAY ||| ▶ JUGAR ||| ▶ 开始玩
+Wiki ||| Wiki ||| 百科
+Guide ||| Guía ||| 指南
+Species ||| Especies ||| 物种
+Techs ||| Tecnologías ||| 技术
+Items ||| Objetos ||| 物品
+Library ||| Biblioteca ||| 图书馆
+Guilds ||| Gremios ||| 行会
+Skills ||| Habilidades ||| 能力
+Teachers ||| Docentes ||| 教师
+Privacy ||| Privacidad ||| 隐私
+Versions ||| Versiones ||| 版本
+
+# Page titles
+Infinity Darwin · Wiki ||| Infinity Darwin · Wiki ||| Infinity Darwin · 百科
+Infinity Darwin · Versions ||| Infinity Darwin · Versiones ||| Infinity Darwin · 版本
+Infinity Darwin · Guide ||| Infinity Darwin · Guía ||| Infinity Darwin · 指南
+Infinity Darwin · For teachers ||| Infinity Darwin · Para docentes ||| Infinity Darwin · 教师专页
+Infinity Darwin · Items ||| Infinity Darwin · Objetos ||| Infinity Darwin · 物品
+
+# wiki.html
+Infinity Darwin wiki ||| Wiki de Infinity Darwin ||| Infinity Darwin 百科
+Infinity Darwin is a free, Game Boy-style adventure about <b>how science works</b>. You are a field researcher in a world that never ends, full of species nobody has described. You watch them, guess the hidden rules they live by, test your ideas where they could fail, collect DNA and publish what holds up. No battles: the challenge is thinking like a scientist. ||| Infinity Darwin es una aventura gratuita al estilo Game Boy sobre <b>cómo funciona la ciencia</b>. Eres una persona investigadora de campo en un mundo que nunca termina, lleno de especies que nadie ha descrito. Las observas, adivinas las reglas ocultas con que viven, pones a prueba tus ideas donde podrían fallar, reúnes ADN y publicas lo que se sostiene. Sin combates: el desafío es pensar como en la ciencia. ||| Infinity Darwin 是一款免费的 Game Boy 风格冒险游戏，讲的是<b>科学如何运作</b>。你是一名野外研究员，身处一个没有尽头的世界，到处是无人描述过的物种。你观察它们，猜测它们赖以生存的隐藏规律，在想法可能出错的地方检验它，收集 DNA，发表站得住的结论。没有战斗：挑战在于像科学家一样思考。
+▶ PLAY NOW, free in your browser ||| ▶ JUEGA AHORA, gratis en tu navegador ||| ▶ 立即开始，在浏览器里免费玩
+Ages 12 and up · English, Español, 中文 · keyboard, gamepad or one hand · installable, works offline · no account, no ads. Made by Sergio Araneda. ||| Desde 12 años · English, Español, 中文 · teclado, control o una sola mano · instalable, funciona sin conexión · sin cuenta, sin anuncios. Hecho por Sergio Araneda. ||| 适合 12 岁及以上 · English、Español、中文 · 键盘、手柄或单手操作 · 可安装，可离线运行 · 无需账号，没有广告。由 Sergio Araneda 制作。
+<a>New here</a><a>The world</a><a>Learning</a><a>Classrooms &amp; research</a><a>Design notes</a><a>Versions</a><a>Help</a> ||| <a>Para empezar</a><a>El mundo</a><a>Aprendizaje</a><a>Aulas e investigación</a><a>Notas de diseño</a><a>Versiones</a><a>Ayuda</a> ||| <a>新手入门</a><a>世界</a><a>学习</a><a>课堂与研究</a><a>设计笔记</a><a>版本</a><a>帮助</a>
+New here ||| Para empezar ||| 新手入门
+▶ Play ||| ▶ Jugar ||| ▶ 开始玩
+Choose your language on the title screen, then NEW WORLD. The game saves on its own. ||| Elige tu idioma en la pantalla de título, luego MUNDO NUEVO. El juego guarda solo. ||| 在标题画面选择语言，然后选“新世界”。游戏会自动存档。
+How to start, the controls, the research loop, the places in each town, languages and accessibility, and the FAQ. ||| Cómo empezar, los controles, el ciclo de investigación, los lugares de cada pueblo, idiomas y accesibilidad, y las preguntas frecuentes. ||| 如何开始、操作方式、研究循环、每个城镇的地点、语言与无障碍，以及常见问题。
+The world ||| El mundo ||| 世界
+Catalogues of what you can find. They contain spoilers, some hidden until you click. ||| Catálogos de lo que puedes encontrar. Contienen spoilers, algunos ocultos hasta que haces clic. ||| 你能找到的一切的目录。里面有剧透，有些要点击才会显示。
+Species Atlas ||| Atlas de especies ||| 物种图鉴
+Every species in a world: lineages, habitats, behaviour puzzles, remnants, DNA and the technology each one inspires. ||| Cada especie de un mundo: linajes, hábitats, acertijos de comportamiento, restos, ADN y la tecnología que inspira cada una. ||| 一个世界里的每个物种：谱系、栖息地、行为谜题、遗留物、DNA，以及每个物种启发的技术。
+Tech Catalogue ||| Catálogo de tecnologías ||| 技术目录
+Every tech line and its items, essence mixtures, medicines, diseases and the medical career. ||| Cada línea tecnológica y sus objetos, las mezclas de esencias, medicamentos, enfermedades y la carrera médica. ||| 每条技术线及其物品、精华混合物、药物、疾病和医学生涯。
+The field kit and its prices, every medicine, tea and special item, and the materials. ||| El equipo de campo y sus precios, cada medicamento, té y objeto especial, y los materiales. ||| 野外装备及其价格，每种药、茶和特殊物品，以及材料。
+Every book, the science journals, Darwin's challenges and experiments to try at home. ||| Cada libro, las revistas científicas, los desafíos de Darwin y experimentos para hacer en casa. ||| 每本书、科学期刊、达尔文的挑战，以及可以在家做的实验。
+Hidden guilds ||| Gremios ocultos ||| 隐藏行会
+The nine secret professions, as riddles, with optional spoilers. ||| Las nueve profesiones secretas, como acertijos, con spoilers opcionales. ||| 九种秘密职业，以谜语呈现，剧透可选。
+Learning ||| Aprendizaje ||| 学习
+Learning Paths ||| Trayectorias de aprendizaje ||| 学习路径
+The eight skills the game assesses, their levels from Novice to an open Frontier, and where you are on each one. ||| Las ocho habilidades que evalúa el juego, sus niveles de Novato a una Frontera abierta, y dónde estás en cada una. ||| 游戏评估的八项能力，从新手到开放的前沿的各个等级，以及你在每一项上的位置。
+The research loop ||| El ciclo de investigación ||| 研究循环
+Observe, hypothesise, test where it could fail, replicate, publish, grow. ||| Observar, formular hipótesis, probar donde podría fallar, replicar, publicar, crecer. ||| 观察、提出假设、在可能出错的地方检验、重复验证、发表、成长。
+Classrooms and research ||| Aulas e investigación ||| 课堂与研究
+For teachers ||| Para docentes ||| 教师专页
+Classroom codes (the whole class in the same world), short resumable sessions, and how the assessment works. ||| Códigos de clase (toda la clase en el mismo mundo), sesiones cortas y reanudables, y cómo funciona la evaluación. ||| 班级代码（全班在同一个世界）、简短可续玩的时段，以及评估如何运作。
+Privacy and research ||| Privacidad e investigación ||| 隐私与研究
+What the game keeps, what it sends, and how research logs are shared only with consent. ||| Qué guarda el juego, qué envía, y cómo los registros de investigación se comparten solo con consentimiento. ||| 游戏保存什么、发送什么，以及研究日志如何只在同意后才分享。
+White paper: the assessment ||| Documento técnico: la evaluación ||| 白皮书：评估
+The embedded assessment and its validity argument. ||| La evaluación integrada y su argumento de validez. ||| 内嵌评估及其效度论证。
+White paper: the system ||| Documento técnico: el sistema ||| 白皮书：系统
+The game as a socio-technical artifact for gameful science learning. ||| El juego como artefacto sociotécnico para aprender ciencia de forma lúdica. ||| 把游戏视为用于游戏化科学学习的社会技术人工制品。
+Design notes ||| Notas de diseño ||| 设计笔记
+Working documents written while the game was built, on GitHub. Most are in Spanish <span>(ES)</span>. ||| Documentos de trabajo escritos mientras se construía el juego, en GitHub. La mayoría están en español <span>(ES)</span>. ||| 制作游戏期间写下的工作文档，放在 GitHub 上。大多数是西班牙文<span>（ES）</span>。
+Document ||| Documento ||| 文档
+About ||| De qué trata ||| 内容
+<a>ECD</a> ||| <a>ECD</a> ||| <a>ECD</a>
+Technical design of the assessment (Evidence-Centered Design). ||| Diseño técnico de la evaluación (Diseño Centrado en la Evidencia). ||| 评估的技术设计（以证据为中心的设计）。
+<a>Construct map</a> <span>ES</span> ||| <a>Mapa de constructos</a> <span>ES</span> ||| <a>构念图</a> <span>ES</span>
+The learning progressions behind the eight skills, with standards. ||| Las progresiones de aprendizaje detrás de las ocho habilidades, con estándares. ||| 八项能力背后的学习进阶，附课程标准。
+<a>Titles and flow</a> <span>ES</span> ||| <a>Títulos y flujo</a> <span>ES</span> ||| <a>头衔与心流</a> <span>ES</span>
+Why titles come only from the evidence model, and how the game keeps you in flow. ||| Por qué los títulos salen solo del modelo de evidencia, y cómo el juego te mantiene en flujo. ||| 为什么头衔只来自证据模型，以及游戏如何让你保持心流。
+<a>Darwin's challenges</a> <span>ES</span> ||| <a>Desafíos de Darwin</a> <span>ES</span> ||| <a>达尔文的挑战</a> <span>ES</span>
+Adaptive challenges that close gaps after free play. ||| Desafíos adaptativos que cierran brechas después del juego libre. ||| 在自由游戏之后弥补短板的自适应挑战。
+<a>Beyond Expert</a> <span>ES</span> ||| <a>Más allá de Experto</a> <span>ES</span> ||| <a>超越专家</a> <span>ES</span>
+Progression to PhD level and an open-ended ceiling. ||| Progresión hasta nivel de doctorado y un techo abierto. ||| 进阶到博士水平，以及没有上限的天花板。
+<a>Puzzles by discipline</a> <span>ES</span> ||| <a>Acertijos por disciplina</a> <span>ES</span> ||| <a>各学科的谜题</a> <span>ES</span>
+A puzzle type for each science. ||| Un tipo de acertijo para cada ciencia. ||| 每门科学一种谜题。
+<a>The library</a> <span>ES</span> ||| <a>La biblioteca</a> <span>ES</span> ||| <a>图书馆</a> <span>ES</span>
+Books, journals and the skills terminal in every town. ||| Libros, revistas y la terminal de habilidades en cada pueblo. ||| 每个城镇的书、期刊和能力终端。
+<a>Surprises</a> <span>ES</span> ||| <a>Sorpresas</a> <span>ES</span> ||| <a>惊喜</a> <span>ES</span>
+Something unexpected every ten minutes. ||| Algo inesperado cada diez minutos. ||| 每十分钟一点意外。
+<a>Logic review</a> <span>ES</span> ||| <a>Revisión lógica</a> <span>ES</span> ||| <a>逻辑审查</a> <span>ES</span>
+Four independent reviews of the game's logic, and what was fixed. ||| Cuatro revisiones independientes de la lógica del juego, y lo que se corrigió. ||| 对游戏逻辑的四次独立审查，以及修正了什么。
+<a>Decision log</a> <span>ES</span> ||| <a>Registro de decisiones</a> <span>ES</span> ||| <a>决策日志</a> <span>ES</span>
+How each reported inconsistency was resolved. ||| Cómo se resolvió cada inconsistencia reportada. ||| 每个被报告的不一致是如何解决的。
+<a>Autopilot playtest</a> <span>ES</span> ||| <a>Prueba con piloto automático</a> <span>ES</span> ||| <a>自动驾驶试玩</a> <span>ES</span>
+A full game played by a test autopilot, and what it found. ||| Una partida completa jugada por un piloto automático de prueba, y lo que encontró. ||| 由测试用自动驾驶玩完的一整局游戏，以及它发现的问题。
+<a>v3 Oceana</a> <span>ES</span> ||| <a>v3 Oceana</a> <span>ES</span> ||| <a>v3 Oceana</a> <span>ES</span>
+Seas, continents and underwater life. ||| Mares, continentes y vida submarina. ||| 海洋、大陆和水下生物。
+<a>v4 journal</a> <span>ES</span> ||| <a>Diario de v4</a> <span>ES</span> ||| <a>v4 日志</a> <span>ES</span>
+Each improvement cycle and the paper behind it. ||| Cada ciclo de mejora y el paper detrás de él. ||| 每个改进周期及其背后的论文。
+All versions ||| Todas las versiones ||| 所有版本
+v4 (current), v3 Oceana and the original game: where to play each one, its source code and its notes. ||| v4 (actual), v3 Oceana y el juego original: dónde jugar cada uno, su código fuente y sus notas. ||| v4（当前）、v3 Oceana 和最初的游戏：每个版本在哪里玩、源代码和笔记。
+Source code ||| Código fuente ||| 源代码
+The whole game on GitHub: plain JavaScript, no build step. ||| Todo el juego en GitHub: JavaScript simple, sin paso de compilación. ||| 整个游戏都在 GitHub 上：纯 JavaScript，无需构建。
+Help and feedback ||| Ayuda y comentarios ||| 帮助与反馈
+Questions about playing: the <a>FAQ</a>. ||| Preguntas sobre cómo jugar: las <a>preguntas frecuentes</a>. ||| 关于玩法的问题：<a>常见问题</a>。
+Ideas, bugs, classroom stories or science corrections: <b>FEEDBACK</b> on the title screen, or <a>open an issue</a>. English, Español or 中文. ||| Ideas, errores, historias de aula o correcciones científicas: <b>COMENTARIOS</b> en la pantalla de título, o <a>abre un issue</a>. English, Español o 中文. ||| 想法、错误、课堂故事或科学更正：标题画面上的<b>反馈</b>，或者<a>提交 issue</a>。English、Español 或中文均可。
+Infinity Darwin · <a>Versions</a> · <a>Privacy</a> · <a>For teachers</a> ||| Infinity Darwin · <a>Versiones</a> · <a>Privacidad</a> · <a>Para docentes</a> ||| Infinity Darwin · <a>版本</a> · <a>隐私</a> · <a>教师专页</a>
+
+# versions.html
+Every version of the game, newest first: where to play it, its source code and the notes written while it was built. Each version keeps its own saved games, and a new version copies your save from the one before (the old one is left untouched). Back to the <a>wiki</a>. ||| Cada versión del juego, de la más nueva a la más antigua: dónde jugarla, su código fuente y las notas escritas mientras se construía. Cada versión guarda sus propias partidas, y una versión nueva copia tu partida de la anterior (la vieja queda intacta). Volver a la <a>wiki</a>. ||| 游戏的每个版本，从新到旧：在哪里玩、源代码，以及制作期间写的笔记。每个版本有自己的存档，新版本会从上一个版本复制你的存档（旧存档保持不变）。返回<a>百科</a>。
+<a>v4 · Papers</a><a>v3 · Oceana</a><a>Original</a><a>Other apps</a><a>Run any version yourself</a> ||| <a>v4 · Papers</a><a>v3 · Oceana</a><a>Original</a><a>Otras apps</a><a>Ejecuta cualquier versión</a> ||| <a>v4 · 论文</a><a>v3 · Oceana</a><a>最初版本</a><a>其他应用</a><a>自己运行任意版本</a>
+v4 · Self-improvement via papers <span>current · official</span> ||| v4 · Automejora a partir de papers <span>actual · oficial</span> ||| v4 · 通过论文自我改进 <span>当前 · 官方</span>
+December 17–18, 2026 · branch <code>v4-papers</code> (in <code>main</code> since the public launch) ||| 17–18 de diciembre de 2026 · rama <code>v4-papers</code> (en <code>main</code> desde el lanzamiento público) ||| 2026 年 12 月 17–18 日 · 分支 <code>v4-papers</code>（公开发布后并入 <code>main</code>）
+<a>▶ PLAY v4</a><a>▶ PLAY v4 on Claude</a> ||| <a>▶ JUGAR v4</a><a>▶ JUGAR v4 en Claude</a> ||| <a>▶ 玩 v4</a><a>▶ 在 Claude 上玩 v4</a>
+Source: <a>branch v4-papers</a> (newest) · <a>main</a> (what this site serves) ||| Código: <a>rama v4-papers</a> (lo más nuevo) · <a>main</a> (lo que sirve este sitio) ||| 源代码：<a>v4-papers 分支</a>（最新）· <a>main</a>（本网站提供的版本）
+Build journal, one row per cycle and paper: <a>docs/v4-papers.md</a> (in Spanish) ||| Diario de construcción, una fila por ciclo y paper: <a>docs/v4-papers.md</a> (en español) ||| 开发日志，每个周期和论文一行：<a>docs/v4-papers.md</a>（西班牙文）
+Work-in-progress preview, ahead of the public build: <a>v4 preview on Claude</a> <span>(private: opens only for the author)</span> ||| Vista previa en desarrollo, adelantada a la versión pública: <a>vista previa de v4 en Claude</a> <span>(privada: solo la abre el autor)</span> ||| 领先于公开版本的开发中预览：<a>Claude 上的 v4 预览</a> <span>（私有：只有作者能打开）</span>
+v3 · Oceana ||| v3 · Oceana ||| v3 · Oceana
+December 17, 2026 · branch <code>v3-oceana</code> ||| 17 de diciembre de 2026 · rama <code>v3-oceana</code> ||| 2026 年 12 月 17 日 · 分支 <code>v3-oceana</code>
+Source: <a>branch v3-oceana</a> ||| Código: <a>rama v3-oceana</a> ||| 源代码：<a>v3-oceana 分支</a>
+Design notes: <a>docs/v3-oceana.md</a> (in Spanish) ||| Notas de diseño: <a>docs/v3-oceana.md</a> (en español) ||| 设计笔记：<a>docs/v3-oceana.md</a>（西班牙文）
+Preview: <a>v3 Oceana on Claude</a> <span>(private: opens only for the author)</span> ||| Vista previa: <a>v3 Oceana en Claude</a> <span>(privada: solo la abre el autor)</span> ||| 预览：<a>Claude 上的 v3 Oceana</a> <span>（私有：只有作者能打开）</span>
+The original game ||| El juego original ||| 最初的游戏
+December 13–16, 2026 · the first commits of <code>main</code> ||| 13–16 de diciembre de 2026 · los primeros commits de <code>main</code> ||| 2026 年 12 月 13–16 日 · <code>main</code> 的最初几次提交
+Source: <a>the first commit</a> · <a>full history</a> ||| Código: <a>el primer commit</a> · <a>historial completo</a> ||| 源代码：<a>第一次提交</a> · <a>完整历史</a>
+Design notes: <a>ECD</a>, <a>Darwin's challenges</a>, <a>beyond Expert</a> (Spanish) ||| Notas de diseño: <a>ECD</a>, <a>Desafíos de Darwin</a>, <a>más allá de Experto</a> (en español) ||| 设计笔记：<a>ECD</a>、<a>达尔文的挑战</a>、<a>超越专家</a>（西班牙文）
+Preview: <a>Infinity Darwin (dev) on Claude</a> <span>(private: opens only for the author)</span> ||| Vista previa: <a>Infinity Darwin (dev) en Claude</a> <span>(privada: solo la abre el autor)</span> ||| 预览：<a>Claude 上的 Infinity Darwin（开发版）</a> <span>（私有：只有作者能打开）</span>
+Other apps ||| Otras apps ||| 其他应用
+App ||| App ||| 应用
+What it is ||| Qué es ||| 是什么
+Where ||| Dónde ||| 在哪里
+A god's-eye view of every species in a world: lineages, habitats, puzzles, DNA, technology. ||| Una vista desde arriba de cada especie de un mundo: linajes, hábitats, acertijos, ADN, tecnología. ||| 俯瞰一个世界的每个物种：谱系、栖息地、谜题、DNA、技术。
+<a>atlas.html</a> · early version: <a>on Claude</a> <span>(private)</span> ||| <a>atlas.html</a> · versión temprana: <a>en Claude</a> <span>(privada)</span> ||| <a>atlas.html</a> · 早期版本：<a>在 Claude 上</a> <span>（私有）</span>
+Every tech line, essence mixture, medicine and disease. ||| Cada línea tecnológica, mezcla de esencias, medicamento y enfermedad. ||| 每条技术线、精华混合物、药物和疾病。
+The eight skills, their levels, and your place on each path if you have a save. ||| Las ocho habilidades, sus niveles, y tu lugar en cada trayectoria si tienes una partida guardada. ||| 八项能力、它们的等级，以及如果你有存档，你在每条路径上的位置。
+Links marked <i>private</i> are working previews on Claude that only the author can open. Everyone can play v4 here, and every version can be run from its source code. ||| Los enlaces marcados como <i>privados</i> son vistas previas de trabajo en Claude que solo el autor puede abrir. Cualquiera puede jugar v4 aquí, y cada versión se puede ejecutar desde su código fuente. ||| 标为<i>私有</i>的链接是 Claude 上的工作预览，只有作者能打开。任何人都可以在这里玩 v4，每个版本也都能从源代码运行。
+Run any version yourself ||| Ejecuta cualquier versión ||| 自己运行任意版本
+Download the code of a version: open its branch or commit on GitHub, then <b>Code › Download ZIP</b>. ||| Descarga el código de una versión: abre su rama o commit en GitHub, luego <b>Code › Download ZIP</b>. ||| 下载某个版本的代码：在 GitHub 上打开它的分支或提交，然后点 <b>Code › Download ZIP</b>。
+In the unzipped folder, run <kbd>node server.js</kbd> (or any static file server). ||| En la carpeta descomprimida, ejecuta <kbd>node server.js</kbd> (o cualquier servidor de archivos estáticos). ||| 在解压后的文件夹里运行 <kbd>node server.js</kbd>（或任何静态文件服务器）。
+Open <code>http://localhost:8080</code>. No build step, no account. ||| Abre <code>http://localhost:8080</code>. Sin compilación, sin cuenta. ||| 打开 <code>http://localhost:8080</code>。无需构建，无需账号。
+Infinity Darwin · <a>Wiki</a> · <a>Privacy</a> · <a>For teachers</a> ||| Infinity Darwin · <a>Wiki</a> · <a>Privacidad</a> · <a>Para docentes</a> ||| Infinity Darwin · <a>百科</a> · <a>隐私</a> · <a>教师专页</a>
+
+# privacy.html (its body has its own ES and ZH sections; only the frame is here)
+Infinity Darwin · Privacy and research ||| Infinity Darwin · Privacidad e investigación ||| Infinity Darwin · 隐私与研究
+Privacy and research ||| Privacidad e investigación ||| 隐私与研究
+Last updated: 18 December 2026 · <a>English</a> · <a>Español</a> · <a>中文</a> ||| Última actualización: 18 de diciembre de 2026 · <a>English</a> · <a>Español</a> · <a>中文</a> ||| 最后更新：2026 年 12 月 18 日 · <a>English</a> · <a>Español</a> · <a>中文</a>
+Infinity Darwin is free and made for learning. This page describes exactly what the game's code does (src/research.js, src/scenes/feedback.js). ||| Infinity Darwin es gratuito y está hecho para aprender. Esta página describe exactamente lo que hace el código del juego (src/research.js, src/scenes/feedback.js). ||| Infinity Darwin 免费，为学习而做。本页准确描述了游戏代码做了什么（src/research.js、src/scenes/feedback.js）。

@@ -16,6 +16,7 @@ import { evidence } from '../ecd/model.js';
 import { RNG } from '../rng.js';
 import { audio } from '../audio.js';
 import { INK, MUTED } from '../ui.js';
+import { T } from '../i18n.js';
 
 // where each actor stands, in pixels from the player's sprite (16x16)
 const SPOT = { mentor: [28, -4], rival: [-22, -20], lost: [28, 14], mayor: [30, 12], messenger: [28, -4], npc: [28, -4], species: [-26, 12], crowd: [0, -26] };
@@ -89,7 +90,7 @@ export class StageScene {
     } else if (this.step?.text && this.saidI !== this.i) {
       this.saidI = this.i;
       const w = this.step.who, name = w && w !== 'narrator' ? (w === 'player' ? 'You' : this.nameOf(w) || w) : '';
-      speak(`${name ? `${name}: ` : ''}${this.step.text}`);
+      speak(`${name ? `${name}: ` : ''}${T(this.step.text)}`);
     }
     if (this.choice) {
       const n = this.choice.options.length;
@@ -106,7 +107,7 @@ export class StageScene {
       }
       return;
     }
-    const len = this.step?.text?.length || 0;
+    const len = this.step?.text ? T(this.step.text).length : 0;
     this.chars += dt * 55;
     if (inp.pressed('a')) { if (this.chars < len) this.chars = len; else this.next(); }
   }
@@ -195,8 +196,13 @@ export class StageScene {
       ui.rect(4, 89, w, 9, '#fffdf4'); ui.rect(4, 89, w, 1, INK); ui.rect(4, 89, 1, 9, INK); ui.rect(4 + w - 1, 89, 1, 9, INK);
       ui.text(name, 8, 90, { size: 5, color: INK });
     }
-    const shown = st.text.slice(0, Math.floor(this.chars));
-    ui.wrap(shown, 160, 6).slice(0, 4).forEach((l, k) => ui.text(l, 8, 102 + k * 9, { size: 6, color: st.who === 'narrator' ? MUTED : INK }));
-    if (this.chars >= st.text.length && Math.floor(this.t * 2) % 2) ui.text('▼', 166, 134, { size: 5 });
+    // translated BEFORE it types out: a half-typed English sentence has no
+    // dictionary entry, so it used to type in English and flip at the end
+    // (player report, cycle 118). The whole text is wrapped once, so words
+    // do not jump from line to line while they appear.
+    const full = T(st.text);
+    let rem = Math.floor(this.chars);
+    ui.wrap(full, 160, 6).slice(0, 4).forEach((l, k) => { const vis = l.slice(0, Math.max(0, rem)); rem -= l.length; if (vis) ui.text(vis, 8, 102 + k * 9, { size: 6, color: st.who === 'narrator' ? MUTED : INK, raw: true }); });
+    if (this.chars >= full.length && Math.floor(this.t * 2) % 2) ui.text('▼', 166, 134, { size: 5 });
   }
 }

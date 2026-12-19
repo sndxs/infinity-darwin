@@ -1,4 +1,5 @@
 // The Tech Catalogue page, built from the game's data.
+import { T } from './i18n.js';
 import { ANIMAL_LINES, PLANT_LINES, RECIPES, STATUSES, STATUS_STEPS, DISEASES, MED_RANKS, TAGS, fxText } from './gen/techdata.js';
 import { DISCIPLINES, DISC_INFO, HABITATS, FAMILIES_PER_DISC, PLANT_BASE, PLANT_FAMILIES_PER_DISC, getSpecies } from './species.js';
 import { lineOf, RECIPE } from './gen/gadgets.js';
@@ -6,7 +7,8 @@ import { loadGame } from './save.js';
 import { MATS, REACTIONS } from './gen/materials.js';
 
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// data text goes through the dictionary too (cycle 118): the page in the player's language
+const esc = (s) => String(T(s)).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const save = loadGame();
 if (save) $('seed').value = save.seed;
 
@@ -26,9 +28,9 @@ function lineCard(line, disc, where, world) {
   const items = line.items.map((it) => `<li><b>${esc(it.name)}</b><span class="desc">${esc(it.desc)}</span><br><span class="fx">${esc(fxText(it.fx))}</span></li>`).join('');
   return `<article class="card${fam ? ' here' : ''}" id="${line.id}" style="--disc:${DISC_INFO[disc].color}">
     <h4>${esc(line.name)}</h4>
-    <div class="meta">${disc} · ${esc(where)}</div>
-    <div>${fam ? `<span class="tag world">your world: ${esc(fam)} family</span>` : ''}${line.venomous ? '<span class="tag warn">venomous: sampling can poison you</span>' : ''}${line.toxic ? '<span class="tag warn">stinging: sampling can give you a rash</span>' : ''}</div>
-    <div class="meta">part: <b>${esc(line.part)}</b> · essence: <b>${esc(line.essence.name)}</b> (${line.essence.tags.join(' + ')}) · machine makes <b>${esc(line.product)}</b></div>
+    <div class="meta">${esc(disc)} · ${esc(where)}</div>
+    <div>${fam ? `<span class="tag world">${esc(`your world: ${fam} family`)}</span>` : ''}${line.venomous ? '<span class="tag warn">venomous: sampling can poison you</span>' : ''}${line.toxic ? '<span class="tag warn">stinging: sampling can give you a rash</span>' : ''}</div>
+    <div class="meta">${esc('part:')} <b>${esc(line.part)}</b> · ${esc('essence:')} <b>${esc(line.essence.name)}</b> (${line.essence.tags.map(esc).join(' + ')}) · ${esc('machine makes')} <b>${esc(line.product)}</b></div>
     <ol>${items}</ol>
   </article>`;
 }
@@ -56,13 +58,13 @@ function render() {
   h += `<h2 id="mix">Mixtures</h2><p class="lead">Mix 2 or 3 essences from different families. A recipe forms when all its properties are in the flask; up to two recipes form per mix (the biggest first). Nothing that fits? Grey sludge.
     You learn an essence's properties by establishing a rule about its family, or by mixing it once.</p>
     <table><tr><th>Item</th><th>Properties</th><th>Kind</th><th>Effect</th></tr>
-    ${RECIPES.filter((r) => r.tags).map((r) => `<tr><td><b>${r.name}</b></td><td>${r.tags.join(' + ')}</td><td>${r.kind === 'next' ? 'next encounter / sale' : r.kind}</td><td>${esc(r.desc)}</td></tr>`).join('')}</table>
+    ${RECIPES.filter((r) => r.tags).map((r) => `<tr><td><b>${esc(r.name)}</b></td><td>${r.tags.map(esc).join(' + ')}</td><td>${esc(r.kind === 'next' ? 'next encounter / sale' : r.kind)}</td><td>${esc(r.desc)}</td></tr>`).join('')}</table>
     <h3>Which essences carry each property</h3><table><tr><th>Property</th><th>Essences</th></tr>
-    ${TAGS.map((t) => `<tr><td>${t}</td><td>${allLines().filter((l) => l.essence.tags.includes(t)).map((l) => esc(l.essence.name)).join(', ')}</td></tr>`).join('')}</table>`;
+    ${TAGS.map((t) => `<tr><td>${esc(t)}</td><td>${allLines().filter((l) => l.essence.tags.includes(t)).map((l) => esc(l.essence.name)).join(', ')}</td></tr>`).join('')}</table>`;
   const io = (o) => Object.entries(o).map(([id, n]) => `${n > 1 ? `${n} ` : ''}${MATS[id].f && MATS[id].kind === 'element' ? MATS[id].f : MATS[id].name}`).join(' + ');
   h += `<h2 id="bench">Materials and the lab bench</h2><p class="lead">Farms, gardens and reserves also give the real materials of their field: <b>elements</b> from chemistry species, <b>components</b> from physics, <b>patterns</b> from math, <b>biological materials</b> from biology, and from the hidden guilds honey and silk, minerals, luciferin, weakened germs and microbes. Combine them at the BENCH of a BIOTECH LAB. The first time you make a chemistry compound you must balance it: atoms are never created or destroyed.</p>
     <table><tr><th>Material</th><th>Field</th><th>Properties</th><th>What it is</th></tr>
-    ${Object.values(MATS).map((m) => `<tr><td><b>${m.name}</b>${m.f ? ` (${m.f})` : ''}</td><td>${m.field}</td><td>${m.props.join(', ')}</td><td>${esc(m.desc)}</td></tr>`).join('')}</table>
+    ${Object.values(MATS).map((m) => `<tr><td><b>${m.name}</b>${m.f ? ` (${m.f})` : ''}</td><td>${esc(m.field)}</td><td>${m.props.map(esc).join(', ')}</td><td>${esc(m.desc)}</td></tr>`).join('')}</table>
     <h3>Reactions and assemblies</h3><table><tr><th>Field</th><th>In</th><th>Out</th><th>Equation</th><th>Why</th></tr>
     ${REACTIONS.map((r) => `<tr><td>${r.field}</td><td>${io(r.in)}</td><td>${r.item ? `<b>${RECIPES.find((x) => x.id === r.item)?.name}</b>` : io(r.out)}${r.item && Object.keys(r.out).length ? ` + ${io(r.out)}` : ''}</td><td>${esc(r.eq)}</td><td>${esc(r.text)}</td></tr>`).join('')}</table>`;
   const SYM = [...new Set(Object.values(DISEASES).flatMap((d) => d.symptoms))];
@@ -70,7 +72,7 @@ function render() {
     A cured animal calms down, can be sampled again, and leaves you an essence. Cures raise your medical rank.</p>
     <h3>Diagnosis table</h3><table><tr><th>Symptom</th>${Object.values(DISEASES).map((d) => `<th>${d.name}</th>`).join('')}</tr>
     ${SYM.map((s) => `<tr><td>${s}</td>${Object.values(DISEASES).map((d) => `<td class="c">${d.symptoms.includes(s) ? '<span class="yes">●</span>' : ''}</td>`).join('')}</tr>`).join('')}
-    <tr><th>cause</th>${Object.values(DISEASES).map((d) => `<td class="c">${d.cause}${d.contagious ? ' (contagious)' : ''}</td>`).join('')}</tr>
+    <tr><th>cause</th>${Object.values(DISEASES).map((d) => `<td class="c">${esc(d.cause + (d.contagious ? ' (contagious)' : ''))}</td>`).join('')}</tr>
     <tr><th>medicine</th>${Object.keys(DISEASES).map((k) => `<td class="c">${RECIPES.filter((r) => r.heals === k).map((r) => r.name).join(', ')}</td>`).join('')}</tr></table>
     <h3>Your own illnesses <small>they wear off after ${STATUS_STEPS} steps, or take the medicine</small></h3>
     <table><tr><th>Illness</th><th>Caught from</th><th>Effect</th><th>Medicine</th><th>Protection</th></tr>

@@ -44,7 +44,9 @@ export class UI {
   // Alpizar, Adesope & Wong 2020). Monospace, so every part keeps its place.
   textMarked(str, x, y, opts = {}) {
     const { color = INK, mark = ACCENT, size = 8 } = opts;
-    const parts = String(opts.raw ? str : T(str)).split(/(\b[A-Z][A-Z0-9'-]*[A-Z0-9]\b)/);
+    // any capital letter, accented ones too (HIPÓTESIS, ESTACIÓN, ÑANDÚ):
+    // \b and [A-Z] only know ASCII, and the colour stopped at the accent
+    const parts = String(opts.raw ? str : T(str)).split(/((?<![\p{L}\p{N}])\p{Lu}[\p{Lu}\p{N}'-]*[\p{Lu}\p{N}](?![\p{L}\p{N}]))/u);
     let dx = 0;
     for (let i = 0; i < parts.length; i++) {
       const p = parts[i];
