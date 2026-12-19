@@ -9,6 +9,7 @@ import { ChoiceScene } from './dialog.js';
 import { evidence, once, logEvent } from '../ecd/model.js';
 import { speciesById } from '../species.js';
 import { audio } from '../audio.js';
+import { T as tr } from '../i18n.js';
 
 const LIGHT = '#efe8cf', MUTED = '#a8b0a0';
 export const CELL_KINDS = ['animal', 'plant', 'fungus', 'bacterium'];
@@ -80,8 +81,9 @@ class MicroscopeScene {
   }
   judge(kindOk, proofOk) {
     const g = this.game, st = g.state, kind = this.slide.kind;
-    const what = `${['an animal cell', 'a plant cell', 'a fungal cell', 'a bacterium'][kind]}: ${SOURCE[kind](this.sp)}`;
-    const why = `${PROOF[kind]}.`, whyLow = why[0].toLowerCase() + why.slice(1);
+    // translated piece by piece, so the dictionary needs no sentence for every mix
+    const what = `${tr(['an animal cell', 'a plant cell', 'a fungal cell', 'a bacterium'][kind])}: ${tr(SOURCE[kind](this.sp))}`;
+    const why = tr(`${PROOF[kind]}.`), whyLow = why[0].toLowerCase() + why.slice(1);
     evidence(st, 'cell_id', kindOk && proofOk, KIND_LABEL[kind]);
     logEvent(st, `Microscope: ${kindOk && proofOk ? 'identified' : 'misidentified'} a ${KIND_LABEL[kind].toLowerCase()}`);
     let lines;

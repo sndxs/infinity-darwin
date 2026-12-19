@@ -1,0 +1,86 @@
+# Stage 5h: microscope, farms, guild ancient DNA, stories, creator.
+# English ||| Spanish ||| Chinese
+
+ANIMAL CELL ||| CÉLULA ANIMAL ||| 动物细胞
+PLANT CELL ||| CÉLULA VEGETAL ||| 植物细胞
+FUNGAL CELL ||| CÉLULA DE HONGO ||| 真菌细胞
+BACTERIUM ||| BACTERIA ||| 细菌
+A nucleus, but no cell wall ||| Un núcleo, pero sin pared celular ||| 有细胞核，但没有细胞壁
+A cell wall and chloroplasts ||| Una pared celular y cloroplastos ||| 有细胞壁和叶绿体
+A cell wall and a nucleus, but no chloroplasts ||| Una pared celular y un núcleo, pero sin cloroplastos ||| 有细胞壁和细胞核，但没有叶绿体
+No nucleus: its DNA lies loose in the cell ||| Sin núcleo: su ADN está suelto en la célula ||| 没有细胞核：它的 DNA 散在细胞里
+A nucleus, but no cell wall. ||| Un núcleo, pero sin pared celular. ||| 有细胞核，但没有细胞壁。
+A cell wall and chloroplasts. ||| Una pared celular y cloroplastos. ||| 有细胞壁和叶绿体。
+A cell wall and a nucleus, but no chloroplasts. ||| Una pared celular y un núcleo, pero sin cloroplastos. ||| 有细胞壁和细胞核，但没有叶绿体。
+No nucleus: its DNA lies loose in the cell. ||| Sin núcleo: su ADN está suelto en la célula. ||| 没有细胞核：它的 DNA 散在细胞里。
+It has a cell membrane ||| Tiene membrana celular ||| 它有细胞膜
+It is roughly round ||| Es más o menos redonda ||| 它大致是圆的
+It has DNA ||| Tiene ADN ||| 它有 DNA
+an animal cell ||| una célula animal ||| 动物细胞
+a plant cell ||| una célula vegetal ||| 植物细胞
+a fungal cell ||| una célula de hongo ||| 真菌细胞
+a bacterium ||| una bacteria ||| 细菌
+cells of the {0} itself ||| células del propio {0} ||| {0}自身的细胞
+a bit of plant the {0} had eaten ||| un trozo de planta que el {0} había comido ||| {0}吃下的一点植物
+a fungus growing on the {0} ||| un hongo que crece sobre el {0} ||| 长在{0}身上的真菌
+a bacterium from the {0}'s gut ||| una bacteria del intestino del {0} ||| 来自{0}肠道的细菌
+Right! It is {0}. ||| ¡Correcto! Es {0}. ||| 对！它是{0}。
+It is indeed {0}, but that structure does not prove it. ||| En efecto es {0}, pero esa estructura no lo demuestra. ||| 它确实是{0}，但那个结构不能证明这一点。
+Not quite: it is {0}. ||| No exactamente: es {0}. ||| 不太对：它是{0}。
+What settles it: {0} ||| Lo que lo decide: {0} ||| 决定性的是：{0}
+{0} slide left. Look again at the microscope to see the next one. ||| Queda {0} portaobjetos. Vuelve a mirar el microscopio para ver el siguiente. ||| 还剩 {0} 张玻片。再看一次显微镜就能看下一张。
+{0} slides left. Look again at the microscope to see the next one. ||| Quedan {0} portaobjetos. Vuelve a mirar el microscopio para ver el siguiente. ||| 还剩 {0} 张玻片。再看一次显微镜就能看下一张。
+Which structure shows it? ||| ¿Qué estructura lo muestra? ||| 哪个结构能说明这一点？
+A microscope. You have no cell slides. ||| Un microscopio. No tienes portaobjetos con células. ||| 一台显微镜。你没有细胞玻片。
+When you swab a BIOLOGY species, you also smear a few of its cells on a slide. Bring them here to look at them. ||| Cuando tomas una muestra con hisopo de una especie de BIOLOGÍA, también untas algunas de sus células en un portaobjetos. Tráelas aquí para mirarlas. ||| 当你给生物学物种取拭子时，也会把它的一些细胞涂在玻片上。把它们带到这里来观察。
+Under the microscope you see one cell from a slide. What kind of cell is it? ||| Bajo el microscopio ves una célula de un portaobjetos. ¿Qué tipo de célula es? ||| 在显微镜下，你看到玻片上的一个细胞。这是哪种细胞？
+KEY: a thick double outline is a CELL WALL. A dark round body is a NUCLEUS. Green ovals are CHLOROPLASTS. A pale bubble is a VACUOLE. ||| CLAVE: un contorno doble y grueso es una PARED CELULAR. Un cuerpo redondo y oscuro es un NÚCLEO. Los óvalos verdes son CLOROPLASTOS. Una burbuja pálida es una VACUOLA. ||| 图例：粗的双层轮廓是细胞壁。深色圆形的是细胞核。绿色椭圆是叶绿体。浅色的泡是液泡。
+Animals, plants and fungi have a nucleus (eukaryotes). Bacteria do not (prokaryotes). Which structures tell the rest apart? That is up to you. ||| Los animales, las plantas y los hongos tienen núcleo (eucariotas). Las bacterias no (procariotas). ¿Qué estructuras distinguen al resto? Eso lo decides tú. ||| 动物、植物和真菌都有细胞核（真核生物）。细菌没有（原核生物）。哪些结构能区分其余几种？这要靠你自己判断。
+What kind of ||| ¿Qué tipo de ||| 这是哪种
+cell is it? ||| célula es? ||| 细胞？
+slide: {0} ||| muestra: {0} ||| 玻片：{0}
+
+# Farms (gen/farming.js, scenes/farms.js)
+It needs a huge territory to find enough food. ||| Necesita un territorio enorme para encontrar suficiente comida. ||| 它需要很大的领地才能找到足够的食物。
+It stops breeding when it is kept in an enclosure. ||| Deja de reproducirse cuando se le mantiene en un recinto. ||| 被关在围栏里时它就不再繁殖。
+It lives in big, easy-going groups that settle in a pen without trouble. ||| Vive en grupos grandes y tranquilos que se adaptan a un corral sin problemas. ||| 它生活在温顺的大群体中，很容易在围栏里安顿下来。
+Plants grow from seeds: you can keep them in a GARDEN. A few seeds from different plants are allowed; the wild plants stay where they are. ||| Las plantas crecen de semillas: puedes tenerlas en un JARDÍN. Se permiten unas pocas semillas de distintas plantas; las plantas silvestres se quedan donde están. ||| 植物由种子长成：你可以把它们种在花园里。可以从不同的植株取少量种子；野生植物留在原地。
+It is a program: you can keep it running on a computer, a little SERVER FARM. ||| Es un programa: puedes mantenerlo funcionando en una computadora, una pequeña GRANJA DE SERVIDORES. ||| 它是一个程序：你可以让它在电脑上运行，一个小小的服务器农场。
+It can be grown as a CULTURE, sealed in a safe cabinet at the lab. ||| Se puede cultivar como CULTIVO, sellado en un gabinete seguro del laboratorio. ||| 它可以作为培养物培养，密封在实验室的安全柜里。
+It is venomous: far too dangerous to keep, but it can be protected. ||| Es venenoso: demasiado peligroso para tenerlo, pero se puede proteger. ||| 它有毒：太危险了不能饲养，但可以保护它。
+You do not know this species well enough yet. ||| Todavía no conoces esta especie lo suficiente. ||| 你对这个物种还不够了解。
+You already look after this species. ||| Ya cuidas esta especie. ||| 你已经在照料这个物种了。
+You do not know any species well enough yet. ||| Todavía no conoces ninguna especie lo suficiente. ||| 你还没有足够了解的物种。
+Publish behaviours at a FIELD STATION to get started. ||| Publica comportamientos en una ESTACIÓN DE CAMPO para empezar. ||| 先在野外站发表行为研究吧。
+Not yet: {0} first. ||| Todavía no: primero {0}. ||| 还不行：先{0}。
+publish {0} more behaviour ||| publica {0} comportamiento más ||| 再发表 {0} 项行为研究
+publish {0} more behaviours ||| publica {0} comportamientos más ||| 再发表 {0} 项行为研究
+sequence its DNA ||| secuencia su ADN ||| 测定它的 DNA
+{0} and sequence its DNA ||| {0} y secuencia su ADN ||| {0}，并测定它的 DNA
+
+# Guild: ancient DNA, stories, creator
+Your paper goes out. The people of {0} read about their own ancestors in it before anyone told them. ||| Tu paper sale publicado. La gente de {0} lee sobre sus propios antepasados antes de que alguien se lo dijera. ||| 你的论文发表了。{0}的人们在没人告诉他们之前，就从论文里读到了自己祖先的事。
+The crowd ||| El público ||| 人群
+The crowd cheers. Someone in a cardboard costume plays the {0}. It is surprisingly accurate. ||| El público aplaude. Alguien con un disfraz de cartón interpreta al {0}. Es sorprendentemente fiel. ||| 人群欢呼。有人穿着纸板服装扮演{0}。演得出奇地准确。
+This world is a MODEL: a world I built so you can do real science in it. It runs on a computer, so the computer science guild sometimes glimpses the code underneath. ||| Este mundo es un MODELO: un mundo que construí para que puedas hacer ciencia de verdad en él. Funciona en una computadora, así que el gremio de informática a veces vislumbra el código que hay debajo. ||| 这个世界是一个模型：是我建造的，让你能在里面做真正的科学。它在电脑上运行，所以计算机科学行会有时能瞥见底下的代码。
+Nothing here is magic. If something looks like magic, that is a question worth testing. ||| Aquí nada es magia. Si algo parece magia, es una pregunta que vale la pena poner a prueba. ||| 这里没有魔法。如果有什么看起来像魔法，那就是值得检验的问题。
+Darwin Tower ||| Torre Darwin ||| 达尔文塔
+I built this place to make playing feel like doing science. But a tool for learning has to earn trust, so I keep my arguments here for anyone to read. ||| Construí este lugar para que jugar se sienta como hacer ciencia. Pero una herramienta para aprender tiene que ganarse la confianza, así que dejo aquí mis argumentos para que cualquiera los lea. ||| 我建造这个地方，是为了让玩游戏感觉像在做科学。但学习工具必须赢得信任，所以我把我的论证放在这里，谁都可以读。
+Take this LENS as a thank-you for climbing all those stairs. Then ask me anything. ||| Toma esta LUPA como agradecimiento por subir todas esas escaleras. Después pregúntame lo que quieras. ||| 收下这个放大镜，感谢你爬了这么多楼梯。然后尽管问我吧。
+Hello, researcher! How can the station help you today? ||| ¡Hola! ¿En qué puede ayudarte hoy la estación? ||| 你好，研究员！今天野外站能帮你什么？
+
+# Train compass points and labels; quests
+compass N ||| N ||| 北
+compass NE ||| NE ||| 东北
+compass E ||| E ||| 东
+compass SE ||| SE ||| 东南
+compass S ||| S ||| 南
+compass SW ||| SO ||| 西南
+compass W ||| O ||| 西
+compass NW ||| NO ||| 西北
+EXPRESS ||| EXPRÉS ||| 快车
+ACROSS: ||| AL OTRO LADO: ||| 跨海：
+TASK: ||| TAREA: ||| 任务：
+[taken] ||| [tomada] ||| [已接]
+relatives ||| parientes ||| 亲缘物种
+rules ||| reglas ||| 规则

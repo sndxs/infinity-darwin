@@ -1,0 +1,82 @@
+# Stage 5g: avatar, feedback, life stories, assessment, journal, at-home activities.
+# English ||| Spanish ||| Chinese
+
+Curly / afro ||| Rizado / afro ||| 卷发 / 爆炸头
+Field lab coat ||| Bata de campo ||| 野外实验服
+Field scientist ||| Científica o científico de campo ||| 野外科学家
+Striped poncho ||| Poncho a rayas ||| 条纹斗篷
+Kente-pattern shirt ||| Camisa con estampado kente ||| 肯特布图案衬衫
+West Africa ||| África occidental ||| 西非
+East Asia ||| Asia oriental ||| 东亚
+Embroidered kurta ||| Kurta bordada ||| 刺绣库尔塔
+South Asia ||| Asia meridional ||| 南亚
+Embroidered huipil ||| Huipil bordado ||| 刺绣惠皮尔
+Patterned knit sweater ||| Suéter tejido con dibujos ||| 花纹针织毛衣
+Nordic countries ||| Países nórdicos ||| 北欧国家
+Long robe (thobe) ||| Túnica larga (thobe) ||| 长袍（托布）
+Arabian Peninsula ||| Península arábiga ||| 阿拉伯半岛
+
+Classroom use ||| Uso en el aula ||| 课堂使用
+Science content ||| Contenido científico ||| 科学内容
+Feedback for the creator. Please do not write personal data. Tab changes the topic, Control Enter sends, Escape closes. ||| Comentarios para quien creó el juego. Por favor no escribas datos personales. Tab cambia el tema, Control Enter envía, Escape cierra. ||| 给作者的反馈。请不要写个人信息。Tab 切换主题，Ctrl+Enter 发送，Esc 关闭。
+What did you like? What was confusing? Ideas, bugs, classroom experiences... (English or Spanish) ||| ¿Qué te gustó? ¿Qué fue confuso? Ideas, errores, experiencias en el aula... (en inglés o español) ||| 你喜欢什么？哪里让你困惑？想法、错误、课堂经验……（英文或西班牙文）
+Write a little more first. ||| Escribe un poco más primero. ||| 先多写一点。
+Sent, without the contact details we spotted. Thank you! ||| Enviado, sin los datos de contacto que detectamos. ¡Gracias! ||| 已发送，我们发现的联系方式已去除。谢谢！
+Sent! Thank you, the creator will read it. ||| ¡Enviado! Gracias, quien creó el juego lo leerá. ||| 已发送！谢谢，作者会阅读的。
+Could not send from here. Saved on this device; send it from sndxs.github.io/infinity-darwin ||| No se pudo enviar desde aquí. Quedó guardado en este dispositivo; envíalo desde sndxs.github.io/infinity-darwin ||| 无法从这里发送。已保存在本设备上；请从 sndxs.github.io/infinity-darwin 发送
+GitHub opened in a new tab: press "Submit" there. ||| GitHub se abrió en una pestaña nueva: pulsa "Submit" ahí. ||| GitHub 已在新标签页打开：在那里点“Submit”。
+Help improve the game! Your message goes privately ||| ¡Ayuda a mejorar el juego! Tu mensaje llega en privado ||| 帮助改进游戏！你的留言会私下发送
+to the creator. Please do not write personal data. ||| a quien creó el juego. Por favor no escribas datos personales. ||| 给作者。请不要写个人信息。
+
+I remember the winter the river froze so hard we walked across it to the other town. ||| Recuerdo el invierno en que el río se congeló tanto que cruzamos caminando al otro pueblo. ||| 我记得那年冬天，河冻得结结实实，我们走着过河去了另一个镇子。
+I remember the night the whole sky glowed green. The old people said it meant a good harvest. ||| Recuerdo la noche en que todo el cielo brilló verde. Las personas mayores dijeron que anunciaba una buena cosecha. ||| 我记得那天夜里，整片天空都泛着绿光。老人们说这预示着好收成。
+I remember the flood. We carried the hens up to the roof one by one. ||| Recuerdo la inundación. Subimos las gallinas al techo una por una. ||| 我记得那场洪水。我们把母鸡一只一只抱上了屋顶。
+I remember the year the bees did not come back. The orchards were silent. ||| Recuerdo el año en que las abejas no volvieron. Los huertos quedaron en silencio. ||| 我记得那年蜜蜂没有回来。果园里一片寂静。
+When a child is born we plant a tree. Mine is the crooked one behind the well. ||| Cuando nace un niño o una niña plantamos un árbol. El mío es el torcido detrás del pozo. ||| 孩子出生时我们会种一棵树。我的那棵是井后面那棵歪的。
+At midwinter every house lights a lamp in the window, so travellers can find their way. ||| En pleno invierno cada casa enciende una lámpara en la ventana, para que quienes viajan encuentren el camino. ||| 隆冬时节，每户人家都在窗前点一盏灯，好让旅人找到路。
+We never hunt during the nesting moon. My grandfather said it is how there are still birds. ||| Nunca cazamos durante la luna de anidación. Mi abuelo decía que por eso todavía hay aves. ||| 筑巢的月份我们从不打猎。我爷爷说，正因为这样才还有鸟。
+When someone dies we tell their stories for three nights, so nobody forgets them. ||| Cuando alguien muere contamos sus historias durante tres noches, para que nadie las olvide. ||| 有人去世时，我们会讲三个晚上他们的故事，这样就没人会忘记。
+Our weavers put one wrong stitch in every blanket, on purpose. Only the gods are perfect. ||| Quienes tejen aquí ponen una puntada equivocada en cada manta, a propósito. Solo los dioses son perfectos. ||| 我们的织工会在每条毯子上故意织错一针。只有神才是完美的。
+Things change so fast now. I do not know if it is better or worse. Just faster. ||| Ahora las cosas cambian tan rápido. No sé si es mejor o peor. Solo más rápido. ||| 现在事情变得太快了。我不知道是更好还是更糟。只是更快。
+Young people leave for the cities. I hope some come back. ||| La gente joven se va a las ciudades. Ojalá algunos vuelvan. ||| 年轻人都去了城里。希望有些人会回来。
+Science is good, but it should listen too. We have been watching this land for a long time. ||| La ciencia es buena, pero también debería escuchar. Llevamos mucho tiempo observando esta tierra. ||| 科学是好的，但它也应该倾听。我们观察这片土地已经很久了。
+If you write about us, write it true. And send us a copy. ||| Si escribes sobre nosotros, escribe la verdad. Y mándanos una copia. ||| 如果你写我们，就如实地写。还要寄一份给我们。
+I trust what I see with my own eyes. And what my grandmother saw with hers. ||| Confío en lo que veo con mis propios ojos. Y en lo que mi abuela vio con los suyos. ||| 我相信自己亲眼看到的。也相信我奶奶亲眼看到的。
+
+Your evidence log was saved as a file (JSON). ||| Tu registro de evidencia se guardó como archivo (JSON). ||| 你的证据日志已保存为文件（JSON）。
+Teachers can use it to see how your inquiry skills grow. It never leaves your device unless you share it. ||| El personal docente puede usarlo para ver cómo crecen tus habilidades de indagación. Nunca sale de tu dispositivo a menos que lo compartas. ||| 老师可以用它查看你探究能力的成长。除非你分享，它永远不会离开你的设备。
+Recent evidence counts more, so you can always improve. The test here gives extra evidence quickly. ||| La evidencia reciente cuenta más, así que siempre puedes mejorar. La prueba de aquí da evidencia extra rápidamente. ||| 最近的证据权重更大，所以你总能进步。这里的测验能快速提供额外证据。
+It shows your skills profile, built from your field activity, or gives you a short test. For lessons, see the teacher by the chalkboard; for books, the shelves. ||| Muestra tu perfil de habilidades, construido a partir de tu actividad de campo, o te da una prueba corta. Para lecciones, ve a la docente junto a la pizarra; para libros, a los estantes. ||| 它显示根据你的野外活动建立的能力档案，或者给你做一个小测验。上课请找黑板旁的老师；看书请去书架。
+< > page  A: details  B: back ||| < > página  A: detalles  B: volver ||| < > 翻页  A：详情  B：返回
+< > page  up/down: scroll  B: back ||| < > página  arriba/abajo: desplazar  B: volver ||| < > 翻页  上/下：滚动  B：返回
+Not enough consistent evidence yet. ||| Todavía no hay suficiente evidencia consistente. ||| 还没有足够一致的证据。
+No clear weak spots in the evidence so far. Keep going! ||| Hasta ahora no hay puntos débiles claros en la evidencia. ¡Sigue así! ||| 到目前为止，证据中没有明显的薄弱环节。继续加油！
+None yet. ||| Ninguno todavía. ||| 还没有。
+
+one behaviour not observed yet ||| un comportamiento aún sin observar ||| 一种行为尚未观察
+FOCUS set! From now on only your FOCUS species appear in encounters, so you save time on species you are done with. ||| ¡ENFOQUE activado! Desde ahora solo tus especies en ENFOQUE aparecen en los encuentros, así ahorras tiempo con las especies que ya terminaste. ||| 已设定专注！从现在起遭遇中只会出现你专注的物种，省下花在已完成物种上的时间。
+No entries yet. Walk through tall grass ||| Todavía no hay entradas. Camina por la hierba alta ||| 还没有记录。走进高草丛
+to find your first specimen! ||| ¡para encontrar tu primer ejemplar! ||| 去找到你的第一个标本吧！
+DNA done ||| ADN listo ||| DNA 已完成
+Habitat: not recorded yet ||| Hábitat: aún sin registrar ||| 栖息地：尚未记录
+Not observed yet. ||| Aún sin observar. ||| 尚未观察。
+No hypothesis yet. ||| Todavía no hay hipótesis. ||| 还没有假设。
+No DNA analysed yet. Use SAMPLE during an encounter (needs a DNA SWAB), then visit a FIELD STATION to sequence it. ||| Todavía no hay ADN analizado. Usa MUESTREAR durante un encuentro (necesita un HISOPO DE ADN) y luego visita una ESTACIÓN DE CAMPO para secuenciarlo. ||| 还没有分析过 DNA。在遭遇中使用取样（需要一根 DNA 拭子），然后去野外站测序。
+Sequence its older relative to compare genomes. ||| Secuencia a su pariente más antiguo para comparar genomas. ||| 对它更古老的亲缘物种测序，以比较基因组。
+
+Balance a ruler on a pencil. Put 2 coins on one side; where must 1 coin go on the other side to balance them? ||| Equilibra una regla sobre un lápiz. Pon 2 monedas de un lado; ¿dónde debe ir 1 moneda del otro lado para equilibrarlas? ||| 把一把尺子架在铅笔上保持平衡。一边放 2 枚硬币；另一边的 1 枚硬币要放在哪里才能平衡？
+a door handle, a wheelbarrow or scissors ||| la manija de una puerta, una carretilla o unas tijeras ||| 门把手、手推车或剪刀
+an antacid tablet calming an acid stomach ||| una pastilla antiácida que calma un estómago ácido ||| 缓解胃酸的抗酸片
+fishing boats spreading out to where the catch per boat is best ||| barcos pesqueros que se reparten hacia donde la pesca por barco es mejor ||| 渔船分散到每条船收获最好的地方
+doubling a recipe for more people ||| duplicar una receta para más personas ||| 为更多人把食谱的分量加倍
+a playground swing, or an old pendulum clock ||| un columpio de plaza, o un viejo reloj de péndulo ||| 游乐场的秋千，或者老式摆钟
+cooking, or a tablet dissolving in a glass ||| cocinar, o una pastilla disolviéndose en un vaso ||| 做饭，或者药片在杯子里溶解
+songs with a chorus, or a loop in a computer program ||| canciones con estribillo, o un bucle en un programa de computadora ||| 有副歌的歌曲，或计算机程序里的循环
+Make a chain with paper clips in two colours: a short pattern, then repeat it. Write the rule so someone else can build the same chain. ||| Haz una cadena con clips de dos colores: un patrón corto, y luego repítelo. Escribe la regla para que otra persona pueda armar la misma cadena. ||| 用两种颜色的回形针做一条链：先排一个短图案，再重复它。写下规则，让别人也能做出同样的链。
+plastics, which are short units repeated many times ||| los plásticos, que son unidades cortas repetidas muchas veces ||| 塑料，它由短的单元重复多次组成
+how birds recognise their own kind by song ||| cómo las aves reconocen a las de su especie por el canto ||| 鸟如何通过歌声辨认同类
+Write 1, then "repeat twice": 11. Try 12 repeated 3 times. Can you make the shortest code for 121212? ||| Escribe 1, luego "repetir dos veces": 11. Prueba 12 repetido 3 veces. ¿Puedes hacer el código más corto para 121212? ||| 写 1，然后“重复两次”：11。试试 12 重复 3 次。你能为 121212 写出最短的代码吗？
+how computers squeeze files to make them smaller ||| cómo las computadoras comprimen archivos para hacerlos más pequeños ||| 计算机如何压缩文件让它变小
+the wiring in a house, where each lamp is on its own branch ||| el cableado de una casa, donde cada lámpara está en su propia rama ||| 房子里的电线，每盏灯都在自己的支路上
+why a warm fizzy drink goes flat sooner ||| por qué una bebida con gas tibia pierde el gas antes ||| 为什么温的汽水更快没气
+why gardeners find them under damp pots ||| por qué en el jardín se encuentran bajo las macetas húmedas ||| 为什么园丁总在潮湿的花盆下发现它们

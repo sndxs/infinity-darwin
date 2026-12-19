@@ -12,7 +12,10 @@ import { coastDistance } from '../gen/geo.js';
 import { railLeg, stationSpur } from '../gen/rails.js';
 import { InteriorScene } from './interior.js';
 import { playerPal } from '../avatar.js';
+import { T as tr } from '../i18n.js';
 
+// a compass point in the player's language ("compass NE" keys: a bare "N" or "S" would be too easy to mistake)
+const dirName = (x) => { const t = tr(`compass ${x}`); return t === `compass ${x}` ? x : t; };
 const COMPASS = (dx, dy) => {
   const a = Math.atan2(dy, dx) * 180 / Math.PI;
   return ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'][Math.round(((a + 360) % 360) / 45) % 8];
@@ -59,7 +62,7 @@ export function openTrain(game, interior) {
     : ['Welcome aboard! Where would you like to go?'];
   game.say(hello, () => game.push(new ChoiceScene(game, {
     x: 4, y: 26, w: 168, size: 6, lineH: 11,
-    options: [...list.map((f) => `${f.express ? 'EXPRESS ' : ''}${f.town.name} ${f.dir}`.slice(0, 24)), 'CANCEL'],
+    options: [...list.map((f) => `${f.express ? `${tr('EXPRESS')} ` : ''}${f.town.name} ${dirName(f.dir)}`.slice(0, 24)), 'CANCEL'],
     drawExtra: (ui, cur) => {
       moneyBox(ui, st);
       ui.text(`PASSES: ${st.bag.pass || 0}`, 110, 9, { size: 6 });
@@ -67,7 +70,7 @@ export function openTrain(game, interior) {
       const f = list[cur];
       ui.box(0, 104, 176, 40);
       if (f) {
-        ui.text(`${Math.round(f.d * REGION)} tiles ${f.dir} - ${f.express ? 'express line' : 'local line'}`, 8, 110, { size: 6 });
+        ui.text(`${Math.round(f.d * REGION)} tiles ${dirName(f.dir)} - ${f.express ? 'express line' : 'local line'}`, 8, 110, { size: 6 });
         ui.text(`Fare ${f.fare} ${CURRENCY} or 1 PASS. Species there: SPLIT ${genOf(f.town)}`, 8, 121, { size: 6, color: '#736e62' });
       }
     },
@@ -223,14 +226,14 @@ export function openFerry(game, interior) {
   if (!list.length) { game.say('"No ferry sails from this harbour: the open sea here is too wide for our boats."'); return; }
   game.say(['"Welcome aboard! The ferry sails along the coast, and across the sea to other lands."', '"Where would you like to go?"'], () => game.push(new ChoiceScene(game, {
     x: 4, y: 26, w: 168, size: 6, lineH: 11,
-    options: [...list.map((f) => `${f.abroad ? 'ACROSS: ' : ''}${f.town.name} ${f.dir}`.slice(0, 24)), 'CANCEL'],
+    options: [...list.map((f) => `${f.abroad ? `${tr('ACROSS:')} ` : ''}${f.town.name} ${dirName(f.dir)}`.slice(0, 24)), 'CANCEL'],
     drawExtra: (ui, cur) => {
       moneyBox(ui, st);
       list.forEach((f, i) => ui.text(`${f.fare}`, 150, 32 + i * 11, { size: 6, color: '#97640f' }));
       const f = list[cur];
       ui.box(0, 104, 176, 40);
       if (f) {
-        ui.text(`${Math.round(f.d * REGION)} tiles ${f.dir}${f.abroad ? ', another continent' : ', along the coast'}`, 8, 110, { size: 6 });
+        ui.text(`${Math.round(f.d * REGION)} tiles ${dirName(f.dir)}${f.abroad ? ', another continent' : ', along the coast'}`, 8, 110, { size: 6 });
         ui.text(`Fare ${f.fare} ${CURRENCY}.${f.abroad ? ' New families of creatures there.' : ''}`, 8, 121, { size: 6, color: '#736e62' });
       }
     },

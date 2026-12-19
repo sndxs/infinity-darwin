@@ -63,7 +63,8 @@ function lookup(d, s, depth) {
   if (trimmed !== s) { const t = lookup(d, trimmed, depth); return t === trimmed ? s : s.replace(trimmed, t); }
   // a message of several sentences only matches keys of several sentences
   // (a loose key like "{0} and {1}" must not swallow a whole paragraph)
-  const multi = depth === 0 && s.split(SENT).length > 1;
+  // (also inside a part: "But this morning I saw something new. {0}" holds two sentences of its own)
+  const multi = depth <= 1 && s.split(SENT).length > 1;
   for (const p of d.pats) {
     // ...except a label around one whole part ("STILL OPEN: {0}"), whose part may hold sentences
     if (multi && !p.multi && !p.wrap) continue;

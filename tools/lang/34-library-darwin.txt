@@ -1,0 +1,187 @@
+# Stage 5f: library scene, Darwin's challenges and visits (scenes/library.js, scenes/challenge.js, darwin.js).
+# English ||| Spanish ||| Chinese
+
+You already copied this data into your notes. ||| Ya copiaste estos datos a tus notas. ||| 你已经把这些数据抄进笔记了。
+Their data are real, but check their conclusion yourself: you still need your own confirmations. ||| Sus datos son reales, pero revisa tú su conclusión: igual necesitas tus propias confirmaciones. ||| 他们的数据是真实的，但结论要你自己检验：你仍然需要自己的确认。
+No journals yet. ||| Todavía no hay revistas. ||| 还没有期刊。
+Your own data contradict this conclusion. ||| Tus propios datos contradicen esta conclusión. ||| 你自己的数据与这个结论矛盾。
+Your published work replicates this conclusion. ||| Tu trabajo publicado replica esta conclusión. ||| 你发表的研究重复验证了这个结论。
+Note: a small sample. Is the conclusion really supported? ||| Ojo: una muestra pequeña. ¿La conclusión está realmente respaldada? ||| 注意：样本很小。这个结论真的站得住吗？
+Test it yourself before you rely on it. ||| Pruébalo tú antes de confiar en ello. ||| 先自己检验，再依赖它。
+B: back   (data copied) ||| B: volver   (datos copiados) ||| B：返回   （数据已抄录）
+A: copy data to my notes   B: back ||| A: copiar datos a mis notas   B: volver ||| A：把数据抄进笔记   B：返回
+Teacher Amara ||| Docente Amara ||| 阿玛拉老师
+Choose a small goal for your next trip. You pick it; I will not grade it. ||| Elige una meta pequeña para tu próximo viaje. Tú la eliges; yo no la califico. ||| 为下一次出行选一个小目标。由你来选；我不会给它打分。
+See you soon! ||| ¡Hasta pronto! ||| 回头见！
+The bookshelves have more to read on every topic. The fire is lit, the armchairs are soft. Take your time. ||| Los estantes tienen más para leer sobre cada tema. El fuego está encendido, los sillones son mullidos. Tómate tu tiempo. ||| 书架上每个主题都有更多可读的书。炉火正旺，扶手椅很软。慢慢来。
+Hello again! Here is what I think would help you most right now. ||| ¡Hola otra vez! Esto es lo que creo que más te ayudaría ahora. ||| 又见面了！我觉得这些现在对你最有帮助。
+Maybe later. ||| Quizás más tarde. ||| 也许以后吧。
+I will keep count for you: you will see your progress during your encounters. ||| Yo llevo la cuenta por ti: verás tu progreso durante tus encuentros. ||| 我会替你记着：你在遭遇中能看到自己的进度。
+Scientists set small goals they can reach soon. You have met a few process goals already, so you can now aim for a result too. ||| En ciencia se ponen metas pequeñas que se pueden alcanzar pronto. Ya cumpliste algunas metas de proceso, así que ahora también puedes apuntar a un resultado. ||| 科学家会设定很快就能达成的小目标。你已经完成了几个过程目标，现在也可以瞄准一个结果了。
+Scientists set small goals they can reach soon, about HOW they work. Pick one for your next trip. ||| En ciencia se ponen metas pequeñas que se pueden alcanzar pronto, sobre CÓMO se trabaja. Elige una para tu próximo viaje. ||| 科学家会设定很快就能达成的小目标，关于他们如何工作。为下一次出行选一个吧。
+Want to change it? ||| ¿Quieres cambiarla? ||| 想换一个吗？
+Now, with all that: what is your answer? Change it or keep it. ||| Ahora, con todo eso: ¿cuál es tu respuesta? Cámbiala o mantenla. ||| 现在，知道了这些：你的答案是什么？可以改，也可以不改。
+You remembered! I will ask again in a while, a little later each time. ||| ¡Lo recordaste! Te lo volveré a preguntar más adelante, cada vez un poco más tarde. ||| 你记住了！过一阵我会再问，每次间隔长一点。
+Exactly right! ||| ¡Exacto! ||| 完全正确！
+No lessons yet. Pick one from my list! ||| Todavía no hay lecciones. ¡Elige una de mi lista! ||| 还没有上过课。从我的列表里选一节吧！
+No books read yet. The shelves are waiting. ||| Todavía no has leído libros. Los estantes te esperan. ||| 还没有读过书。书架在等着你。
+The warmth soaks into your bones: your chill is gone! ||| El calor te llega a los huesos: ¡se te pasaron los escalofríos! ||| 暖意渗进骨头里：你的着凉好了！
+You rest a while, listening to the fire. ||| Descansas un rato, escuchando el fuego. ||| 你休息了一会儿，听着炉火的声音。
+The chalkboard. In the corner, a reminder: ||| La pizarra. En la esquina, un recordatorio: ||| 黑板。角落里有一条提醒：
+The chalkboard. Today's lesson, in Teacher Amara's neat handwriting: ||| La pizarra. La lección de hoy, con la letra prolija de la docente Amara: ||| 黑板。阿玛拉老师工整地写着今天的课：
+Talk to the teacher to take it. ||| Habla con la docente para tomarla. ||| 和老师说话就能上这节课。
+The chalkboard is covered in arrows: OBSERVE -> HYPOTHESIS -> RISKY TEST -> REVISE -> PEER REVIEW. ||| La pizarra está llena de flechas: OBSERVAR -> HIPÓTESIS -> PRUEBA ARRIESGADA -> REVISAR -> REVISIÓN POR PARES. ||| 黑板上画满了箭头：观察 -> 假设 -> 冒险的测试 -> 修正 -> 同行评审。
+A golden star. Well read! ||| Una estrella dorada. ¡Gran lectura! ||| 一颗金星。读得真多！
+Teacher Amara by the chalkboard explains whatever you are ready to learn next. ||| La docente Amara, junto a la pizarra, explica lo que estés listo para aprender a continuación. ||| 黑板旁的阿玛拉老师会讲解你下一步准备学的内容。
+And the armchairs by the fire are for everyone. ||| Y los sillones junto al fuego son para todo el mundo. ||| 炉火旁的扶手椅谁都可以坐。
+Everything here is free: books, lessons, the fire. I will keep your reading card. ||| Aquí todo es gratis: libros, lecciones, el fuego. Yo guardo tu tarjeta de lectura. ||| 这里一切都免费：书、课程、炉火。我来保管你的借阅卡。
+Welcome back! Have a look around. ||| ¡Qué bueno verte de nuevo! Mira a tu alrededor. ||| 欢迎回来！四处看看吧。
+You have read every book in the library ({0})! The librarian stamps your card with a golden star. ||| ¡Leíste todos los libros de la biblioteca ({0})! Quien atiende la biblioteca sella tu tarjeta con una estrella dorada. ||| 你读完了图书馆的所有书（{0} 本）！图书管理员在你的卡上盖了一颗金星。
+You have read {0} of the {1} library books. The librarian stamps your reading card. ||| Leíste {0} de los {1} libros de la biblioteca. Quien atiende la biblioteca sella tu tarjeta de lectura. ||| 你读了图书馆 {1} 本书中的 {0} 本。图书管理员在你的借阅卡上盖了章。
+Your reading card: {0} of {1} books. ||| Tu tarjeta de lectura: {0} de {1} libros. ||| 你的借阅卡：{1} 本书中的 {0} 本。
+Stamps at 5, 10, 20 and all of them! ||| ¡Sellos a los 5, 10, 20 y al leerlos todos! ||| 读到 5、10、20 本和全部读完时都有印章！
+Welcome to the {0} library! Shh... just kidding, talk all you like. ||| ¡Te damos la bienvenida a la biblioteca de {0}! Shh... es broma, habla todo lo que quieras. ||| 欢迎来到{0}图书馆！嘘……开玩笑的，想说多少都行。
+You copy {0} observations from {1} into your {2} notes. ||| Copias {0} observaciones de {1} a tus notas de {2}. ||| 你把 {1} 的 {0} 条观察抄进了你的{2}笔记。
+
+# Darwin's challenges (scenes/challenge.js)
+{0}, crossed out ||| {0}, tachada ||| {0}，已划掉
+Did I ever tell you about my earthworms? I played the piano to them, even the bassoon, to see whether they could hear. ||| ¿Te conté alguna vez de mis lombrices? Les toqué el piano, y hasta el fagot, para ver si podían oír. ||| 我跟你讲过我的蚯蚓吗？我给它们弹钢琴，甚至吹巴松管，想看看它们能不能听见。
+They could not! I was disappointed... but a negative result is still a result. It tells you which idea was wrong. ||| ¡No podían! Me decepcioné... pero un resultado negativo sigue siendo un resultado. Te dice qué idea estaba equivocada. ||| 它们听不见！我很失望……但阴性结果也是结果。它告诉你哪个想法是错的。
+Exactly. My idea predicted {0}, and that is not what happened. One case like that is enough: the idea is refuted. ||| Exacto. Mi idea predecía {0}, y no es lo que pasó. Un caso así basta: la idea queda refutada. ||| 没错。我的想法预测的是{0}，而实际不是这样。一个这样的案例就够了：想法被推翻了。
+So which idea fits ALL four notes? ||| Entonces, ¿qué idea encaja con LAS CUATRO notas? ||| 那么，哪个想法符合全部四条笔记？
+I have crossed out every idea that a note contradicts. A revised idea must explain the old notes AND the case that broke the old one. ||| Taché cada idea que contradice alguna nota. Una idea revisada debe explicar las notas viejas Y el caso que rompió la anterior. ||| 我把和笔记矛盾的想法都划掉了。修正后的想法必须既能解释旧笔记，也能解释推翻旧想法的那个案例。
+Which test would tell the two ideas apart? ||| ¿Qué prueba distinguiría las dos ideas? ||| 哪个测试能区分这两个想法？
+Yes! The two ideas disagree on that one. ||| ¡Sí! Las dos ideas discrepan en esa. ||| 对！两个想法在这个测试上意见不同。
+I once spent eight years studying barnacles. Eight years! My friends joked I would never finish. ||| Una vez pasé ocho años estudiando percebes. ¡Ocho años! Mis amistades bromeaban con que nunca iba a terminar. ||| 我曾经花了八年研究藤壶。八年！朋友们开玩笑说我永远也做不完。
+NOTES (one individual each) ||| NOTAS (un individuo cada una) ||| 笔记（每条一个个体）
+Tell me when we have seen ENOUGH individuals to know which idea is right. Not before... but do not waste days either! ||| Avísame cuando hayamos visto SUFICIENTES individuos para saber qué idea es correcta. No antes... ¡pero tampoco pierdas días! ||| 等我们看到足够多的个体、能判断哪个想法对时告诉我。别太早……但也别浪费时间！
+Which idea do you claim? ||| ¿Qué idea afirmas? ||| 你主张哪个想法？
+Let us look at a few more... ||| Miremos algunos más... ||| 我们再多看几个……
+Salt water does not harm seeds: many sprouted. ||| El agua salada no daña las semillas: muchas brotaron. ||| 盐水不会伤害种子：很多都发芽了。
+Too soon: we need unsalted seeds to compare. ||| Demasiado pronto: necesitamos semillas sin sal para comparar. ||| 太早了：我们需要没泡盐水的种子来对比。
+What can we conclude from this? ||| ¿Qué podemos concluir de esto? ||| 从这里我们能得出什么结论？
+Just what I thought! Some seeds never sprout, salt or no salt. We need a control group. ||| ¡Justo lo que pensaba! Algunas semillas nunca brotan, con sal o sin sal. Necesitamos un grupo de control. ||| 正如我所想！有些种子不管有没有盐都不会发芽。我们需要对照组。
+Ah, but we do not know how many would sprout WITHOUT salt. Some seeds never sprout anyway. We need a control group to compare. ||| Ah, pero no sabemos cuántas brotarían SIN sal. Algunas semillas nunca brotan de todos modos. Necesitamos un grupo de control para comparar. ||| 啊，可我们不知道没有盐时会有多少发芽。有些种子本来就不会发芽。我们需要对照组来比较。
+Which test should we run to settle it? ||| ¿Qué prueba deberíamos hacer para zanjarlo? ||| 我们该做哪个测试来解决这个问题？
+Which test tells idea A from idea B? ||| ¿Qué prueba distingue la idea A de la idea B? ||| 哪个测试能区分想法 A 和想法 B？
+Yes! On that test the two ideas predict different results. ||| ¡Sí! En esa prueba las dos ideas predicen resultados distintos. ||| 对！在这个测试上两个想法预测的结果不同。
+Diagnosis is hard: many illnesses share symptoms. Look at this poor creature with me. ||| Diagnosticar es difícil: muchas enfermedades comparten síntomas. Mira conmigo a esta pobre criatura. ||| 诊断很难：许多疾病有相同的症状。和我一起看看这只可怜的生物。
+What does it have? ||| ¿Qué tiene? ||| 它得了什么病？
+It has {0}, caused by {1}. ||| Tiene {0}; la causa: {1}. ||| 它得了{0}，病因是{1}。
+Its other symptom is {0}. ||| Su otro síntoma es {0}. ||| 它的另一个症状是{0}。
+Its other symptoms are {0}. ||| Sus otros síntomas son {0}. ||| 它的其他症状是{0}。
+With the right medicine it will recover. ||| Con el medicamento adecuado se va a recuperar. ||| 用对了药，它就会康复。
+a virus ||| un virus ||| 病毒
+a fungus ||| un hongo ||| 真菌
+worms ||| gusanos ||| 蠕虫
+a wound ||| una herida ||| 伤口
+
+# Charles Darwin's visits (darwin.js)
+Charles Darwin ||| Charles Darwin ||| 查尔斯·达尔文
+Tip: a hypothesis confirmed on several different individuals can go to peer review at a FIELD STATION (teal roofs). ||| Consejo: una hipótesis confirmada con varios individuos distintos puede ir a revisión por pares en una ESTACIÓN DE CAMPO (techos verde azulado). ||| 提示：在多个不同个体上得到确认的假设，可以拿到野外站（青色屋顶）去做同行评审。
+Tip: creatures leave PARTS behind. Bring them to a BIOTECH LAB (red roofs) together with what you know about the family to build its technology. ||| Consejo: las criaturas dejan PARTES. Llévalas a un LAB. BIOTEC. (techos rojos) junto con lo que sabes de la familia para construir su tecnología. ||| 提示：生物会留下部件。把它们连同你对这个家族的了解带到生物技术实验室（红色屋顶），就能制造它的技术。
+Tip: some animals are sick. EXAMINE them until only one disease fits the symptoms, then TREAT them. Mix medicines from ESSENCES, or buy them at a HOSPITAL (for people) or an ANIMAL SHELTER (for animals). ||| Consejo: algunos animales están enfermos. EXAMÍNALOS hasta que solo una enfermedad encaje con los síntomas, y luego TRÁTALOS. Mezcla medicamentos con ESENCIAS, o cómpralos en un HOSPITAL (para personas) o un REFUGIO DE ANIMALES (para animales). ||| 提示：有些动物生病了。检查它们，直到只有一种疾病符合症状，然后治疗。用精华调配药物，或者去医院（给人用）或动物收容所（给动物用）购买。
+Tip: once you know what a species eats, a BIOTECH LAB can mix a scent lure that draws it closer, in its own habitat. ||| Consejo: cuando sabes qué come una especie, un LAB. BIOTEC. puede mezclar un señuelo de olor que la atrae, en su propio hábitat. ||| 提示：知道一个物种吃什么之后，生物技术实验室就能调配一种气味诱饵，在它自己的栖息地把它吸引过来。
+3 DNA SWABS from my own kit ||| 3 HISOPOS DE ADN de mi propio botiquín ||| 我自己工具包里的 3 根 DNA 拭子
+a RAIL PASS I will not need ||| un PASE DE TREN que no voy a necesitar ||| 一张我用不着的火车通票
+Charles came over on the next ferry! ||| ¡Charles llegó en el siguiente ferri! ||| 查尔斯坐下一班渡轮过来了！
+You hear a familiar whistle nearby... ||| Oyes un silbido conocido cerca... ||| 你听到附近传来熟悉的口哨声……
+Ah, hello there! Careful, you nearly stepped on a beetle. ||| ¡Ah, hola! Cuidado, casi pisas un escarabajo. ||| 啊，你好！小心，你差点踩到一只甲虫。
+Is this not extraordinary? This land seems to go on forever. The people here know its creatures by their own names, but science has not described them yet: no notes, no tests, no papers. We are going to be friends, I can tell. A naturalist needs friends. ||| ¿No es extraordinario? Esta tierra parece no tener fin. La gente de aquí conoce a sus criaturas por sus propios nombres, pero la ciencia todavía no las ha descrito: ni notas, ni pruebas, ni papers. Vamos a ser amigos, lo presiento. Quien hace historia natural necesita amistades. ||| 这难道不奇妙吗？这片土地好像无边无际。这里的人用自己的名字称呼这些生物，但科学还没有描述过它们：没有笔记、没有测试、没有论文。我看得出来，我们会成为朋友。博物学家需要朋友。
+One observation proves nothing. Look at several individuals: if one disagrees with your idea, your idea is wrong, however much you like it. ||| Una observación no demuestra nada. Mira varios individuos: si uno no coincide con tu idea, tu idea está mal, por mucho que te guste. ||| 一次观察证明不了什么。多看几个个体：只要有一个和你的想法不符，你的想法就是错的，不管你多喜欢它。
+Creatures live in their own habitats: tall grass, forest ferns, swamp reeds, jungle, desert scrub, snowy brush, open water, even the kelp under the sea. Try swimming! ||| Las criaturas viven en sus propios hábitats: hierba alta, helechos del bosque, juncos del pantano, selva, matorral del desierto, arbustos nevados, aguas abiertas, incluso el bosque de algas bajo el mar. ¡Prueba a nadar! ||| 生物生活在各自的栖息地：高草丛、森林蕨丛、沼泽芦苇、丛林、沙漠灌木、积雪灌丛、开阔水域，甚至海底的海藻林。试试游泳吧！
+Oh! Look over there, what a magnificent beetle! ||| ¡Oh! Mira allá, ¡qué escarabajo tan magnífico! ||| 哦！快看那边，多漂亮的甲虫！
+Something tells you that you will meet him again, somewhere out in the field. Until then, the world is yours to explore. ||| Algo te dice que lo volverás a ver, en algún lugar del campo. Hasta entonces, el mundo es tuyo para explorarlo. ||| 你有种预感，还会在野外的某处再见到他。在那之前，世界任你探索。
+Splendid work! You looked closely before you answered: that is how naturalists work. ||| ¡Espléndido trabajo! Miraste con atención antes de responder: así se trabaja en historia natural. ||| 干得漂亮！你仔细观察后才回答：博物学家就是这样工作的。
+Never mind: that one was tricky. We will try something like it again before long. ||| No importa: esa era difícil. Pronto probaremos algo parecido otra vez. ||| 没关系：那道题很难。过不久我们会再试一道类似的。
+Hmm, my notes are in a terrible muddle. Give me a minute to sort them out! ||| Mmm, mis notas son un desorden terrible. ¡Dame un minuto para ordenarlas! ||| 嗯，我的笔记乱得一团糟。给我一分钟整理一下！
+Of course, finish what you are doing. I will be around: look for me in a little while. ||| Claro, termina lo que estás haciendo. Andaré por aquí: búscame en un rato. ||| 当然，先忙完你的事。我就在附近：过一会儿来找我。
+Another time, then! I will write it down for our next meeting. ||| ¡Otra vez será, entonces! Lo anoto para nuestro próximo encuentro. ||| 那就下次吧！我记下来，等我们下次见面。
+I have another puzzle from my notebooks. Will you help me? It will not take long. ||| Tengo otro acertijo de mis cuadernos. ¿Me ayudas? No tomará mucho. ||| 我的笔记本里还有一道谜题。你愿意帮我吗？不会花太久。
+{0}, you say? A pleasure. My name is Charles. Charles Darwin, he/him. I am a naturalist: I study living things. ||| ¿{0}, dices? Un placer. Me llamo Charles. Charles Darwin, él. Soy naturalista: estudio a los seres vivos. ||| {0}，是吗？很高兴认识你。我叫查尔斯。查尔斯·达尔文，代词用“他”。我是博物学家：我研究生物。
+Let me tell you how I work. When I was young I sailed around the world for five years. My most important tool was not a microscope: it was my notebook. ||| Te cuento cómo trabajo. De joven navegué alrededor del mundo durante cinco años. Mi herramienta más importante no era un microscopio: era mi cuaderno. ||| 让我告诉你我是怎么工作的。年轻时我环球航行了五年。我最重要的工具不是显微镜，而是我的笔记本。
+Watch a creature patiently. Write down what it does. Then make a guess, a HYPOTHESIS, about the rule behind it, and test it where it could fail. ||| Observa a una criatura con paciencia. Anota lo que hace. Luego haz una suposición, una HIPÓTESIS, sobre la regla que hay detrás, y pruébala donde podría fallar. ||| 耐心观察一只生物。记下它做了什么。然后对背后的规律做一个猜测，也就是假设，并在它可能出错的地方检验它。
+Bring your best-tested ideas and DNA samples to a FIELD STATION. Other scientists will review them before anything is published. ||| Lleva tus ideas mejor probadas y tus muestras de ADN a una ESTACIÓN DE CAMPO. Otras personas de ciencia las revisarán antes de publicar nada. ||| 把你检验得最充分的想法和 DNA 样本带到野外站。其他科学家会在发表前审阅它们。
+And keep whatever creatures leave behind. Their parts and essences inspire clever technology at the BIOTECH LABS... and medicines for sick animals. ||| Y guarda lo que las criaturas dejen atrás. Sus partes y esencias inspiran tecnología ingeniosa en los LAB. BIOTEC.... y medicamentos para animales enfermos. ||| 还有，留好生物留下的东西。它们的部件和精华能在生物技术实验室启发巧妙的技术……还能做成给生病动物的药。
+He hurries off after it, notebook in hand, and calls over his shoulder: "Keep my old hand lens! I have another." (+1 LENS) ||| Sale corriendo tras él, cuaderno en mano, y te grita por encima del hombro: "¡Quédate con mi vieja lupa! Tengo otra." (+1 LUPA) ||| 他拿着笔记本追了过去，回头喊道：“我的旧放大镜给你！我还有一个。”（+1 放大镜）
+Tip: OBSERVE first, then pick a HYPOTHESIS that fits every observation. Then TEST cases where your idea and its rivals disagree. ||| Consejo: primero OBSERVA, luego elige una HIPÓTESIS que encaje con cada observación. Después PRUEBA casos donde tu idea y sus rivales discrepan. ||| 提示：先观察，再选一个符合每条观察的假设。然后测试你的想法和对立想法有分歧的案例。
+Tip: SAMPLE a creature with a DNA swab and have it sequenced at a FIELD STATION. Relatives share more DNA. ||| Consejo: toma una MUESTRA de una criatura con un hisopo de ADN y hazla secuenciar en una ESTACIÓN DE CAMPO. Los parientes comparten más ADN. ||| 提示：用 DNA 拭子给生物取样，再拿到野外站测序。亲缘物种共享更多 DNA。
+Tip: sequence a species AND its older or newer relative (cousins, never grandparents: both are alive today). Each LINEAGE LINK earns a prize from this continent's SCIENCE FUND, and three relatives in a row make an EVOLUTION PAPER. ||| Consejo: secuencia una especie Y su pariente más antiguo o más nuevo (primos, nunca abuelos: ambos viven hoy). Cada ENLACE DE LINAJE gana un premio del FONDO DE CIENCIA de este continente, y tres parientes seguidos forman un PAPER DE EVOLUCIÓN. ||| 提示：给一个物种和它更古老或更新的亲缘物种测序（是表亲，不是祖辈：两者今天都还活着）。每个谱系连接都能从本大陆的科学基金获得奖金，连续三个亲缘物种就能写成一篇进化论文。
+Tip: in some species a few individuals carry a VARIANT and break their species' rule. SAMPLE them: DNA tells variants from typical ones. ||| Consejo: en algunas especies unos pocos individuos portan una VARIANTE y rompen la regla de su especie. Tómales MUESTRA: el ADN distingue las variantes de los típicos. ||| 提示：有些物种中少数个体带有变异，会打破本物种的规律。给它们取样：DNA 能区分变异个体和典型个体。
+Tip: publish EVERY behaviour of a species and you know enough to keep it. Tame ones can be FARMED; wild ones protected in a RESERVE. Both send you what the animals shed, by post. ||| Consejo: publica TODOS los comportamientos de una especie y sabrás lo suficiente para cuidarla. Las mansas se pueden CRIAR en granja; las salvajes, proteger en una RESERVA. Ambas te envían por correo lo que los animales sueltan. ||| 提示：发表一个物种的所有行为，你就足够了解它、可以照料它了。温顺的可以饲养；野生的可以在保护区里保护。两者都会把动物脱落的东西邮寄给你。
+Tip: each species lives in its own habitat: tall grass, forest ferns, swamp reeds, jungle, desert scrub, snowy brush, open water or the kelp under the sea. Swim to find the water ones, and snorkel for the kelp. ||| Consejo: cada especie vive en su propio hábitat: hierba alta, helechos del bosque, juncos del pantano, selva, matorral del desierto, arbustos nevados, aguas abiertas o el bosque de algas bajo el mar. Nada para encontrar las acuáticas, y bucea con snorkel para el bosque de algas. ||| 提示：每个物种都生活在自己的栖息地：高草丛、森林蕨丛、沼泽芦苇、丛林、沙漠灌木、积雪灌丛、开阔水域或海底的海藻林。游泳去找水生的，戴上浮潜装备去海藻林。
+a pouch of my best BAIT ||| una bolsita de mi mejor CEBO ||| 一小袋我最好的诱饵
+{0}! What a surprise to find you here. ||| ¡{0}! Qué sorpresa encontrarte aquí. ||| {0}！真没想到会在这里遇到你。
+My dear {0}! I was just watching the wildlife around here. ||| ¡Querida persona, {0}! Justo estaba observando la fauna de por aquí. ||| 亲爱的{0}！我正在观察这附近的野生动物呢。
+Here, take {0}. I must be going... there is so much to see! ||| Toma, {0}. Tengo que irme... ¡hay tanto que ver! ||| 给，拿着{0}。我得走了……要看的东西太多了！
+Charles waves his hat and wanders off into the field. You will meet him again. ||| Charles agita su sombrero y se aleja por el campo. Lo volverás a ver. ||| 查尔斯挥了挥帽子，漫步走进了田野。你还会再见到他的。
+I have been puzzling over something in my notebooks, and I could use a fresh pair of eyes. Will you help me? It will not take long. ||| He estado dándole vueltas a algo de mis cuadernos, y me vendría bien otra mirada. ¿Me ayudas? No tomará mucho. ||| 我一直在琢磨笔记本里的一个问题，需要一双新的眼睛。你愿意帮我吗？不会花太久。
+
+# Creator
+Its wild creatures are invented, but they follow real rules that you can discover, and real biology: DNA, cells, relatives that split apart over time. The farm animals and bees in town are the old, well-known kinds, as on Earth. ||| Sus criaturas salvajes son inventadas, pero siguen reglas reales que puedes descubrir, y biología real: ADN, células, parientes que se separan con el tiempo. Los animales de granja y las abejas del pueblo son los de siempre, como en la Tierra. ||| 这里的野生生物是虚构的，但它们遵循你可以发现的真实规律，以及真实的生物学：DNA、细胞、随时间分化的亲缘物种。镇上的家畜和蜜蜂就是地球上那些古老而熟悉的种类。
+Its people have lived here for thousands of years. They have their own names for the creatures and their own knowledge, long before any field station. ||| Su gente vive aquí desde hace miles de años. Tiene sus propios nombres para las criaturas y su propio conocimiento, desde mucho antes de cualquier estación de campo. ||| 这里的人们已经在此生活了几千年。远在任何野外站出现之前，他们就有自己对生物的称呼和自己的知识。
+The history in its libraries happened on EARTH, the real world: Eratosthenes, Semmelweis, John Snow, Rosalind Franklin. People here study it, as you do. ||| La historia de sus bibliotecas ocurrió en la TIERRA, el mundo real: Eratóstenes, Semmelweis, John Snow, Rosalind Franklin. Aquí la gente la estudia, como tú. ||| 图书馆里的历史发生在地球，也就是真实的世界：埃拉托色尼、塞麦尔维斯、约翰·斯诺、罗莎琳德·富兰克林。这里的人们也像你一样学习它。
+And Charles? He is a portrait of the real Charles Darwin (1809-1882), written from his own letters and books, so that he could walk beside you. This tower carries his name in his honour. ||| ¿Y Charles? Es un retrato del Charles Darwin real (1809-1882), escrito a partir de sus propias cartas y libros, para que pudiera caminar a tu lado. Esta torre lleva su nombre en su honor. ||| 那查尔斯呢？他是真实的查尔斯·达尔文（1809-1882）的写照，根据他本人的书信和著作写成，好让他能走在你身边。这座塔以他的名字命名，以示纪念。
+In a classroom it becomes part of a bigger socio-technical system: you, your classmates, your teacher, the school's rules. It only works if all of those fit together. ||| En un aula pasa a formar parte de un sistema sociotécnico más grande: tú, tus compañeras y compañeros, tu docente, las reglas de la escuela. Solo funciona si todo eso encaja. ||| 在课堂上，它会成为一个更大的社会技术系统的一部分：你、你的同学、你的老师、学校的规则。只有这些都配合起来，它才能发挥作用。
+Good luck out there, {0}. The world is endless, and so are the questions. ||| Buena suerte allá afuera, {0}. El mundo no tiene fin, y las preguntas tampoco. ||| 祝你好运，{0}。世界无穷无尽，问题也是。
+From up here you can see the whole capital. Out there, the species keep changing the farther you travel: lineages split as they spread. ||| Desde aquí arriba se ve toda la capital. Allá afuera, las especies cambian cuanto más lejos viajas: los linajes se separan a medida que se extienden. ||| 从这里可以看到整个首都。在外面，你走得越远，物种变化越大：谱系在扩散中分化。
+Back again, {0}? What would you like to know? ||| ¿De vuelta, {0}? ¿Qué te gustaría saber? ||| 又回来了，{0}？你想知道什么？
+
+# Darwin's notebook puzzles (scenes/challenge.js), second pass
+DARWIN'S NOTEBOOK ||| CUADERNO DE DARWIN ||| 达尔文的笔记本
+NOTES ||| NOTAS ||| 笔记
+DARWIN'S IDEA ||| LA IDEA DE DARWIN ||| 达尔文的想法
+NEW IDEAS ||| IDEAS NUEVAS ||| 新想法
+TESTS WE COULD RUN ||| PRUEBAS QUE PODRÍAMOS HACER ||| 我们可以做的测试
+TWO RIVAL IDEAS ||| DOS IDEAS RIVALES ||| 两个对立的想法
+WHAT CAN WE CONCLUDE? ||| ¿QUÉ PODEMOS CONCLUIR? ||| 我们能得出什么结论？
+RESULT: {0} OF 10 SPROUTED AFTER SALT WATER ||| RESULTADO: {0} DE 10 BROTARON TRAS EL AGUA SALADA ||| 结果：泡过盐水后 10 颗中有 {0} 颗发芽
+SEEDS IN SALT WATER ||| SEMILLAS EN AGUA SALADA ||| 盐水里的种子
+DISEASES AND THEIR SYMPTOMS ||| ENFERMEDADES Y SUS SÍNTOMAS ||| 疾病及其症状
+SYMPTOMS SEEN ||| SÍNTOMAS VISTOS ||| 已见症状
+PATIENT: A SICK {0} ||| PACIENTE: UN {0} ENFERMO ||| 病号：一只生病的{0}
+CLAIM ||| AFIRMAR ||| 下结论
+ONE MORE ||| UNO MÁS ||| 再看一个
+DIAGNOSE ||| DIAGNOSTICAR ||| 诊断
+Here is a puzzle of that kind. These are my notes on a {0}: what it ate and what it refused. ||| Aquí tienes un acertijo de ese tipo. Estas son mis notas sobre un {0}: qué comió y qué rechazó. ||| 这是一道这类的谜题。这些是我对{0}的笔记：它吃了什么、拒绝了什么。
+I am quite sure of my idea: "{0}". It fits all three notes! ||| Estoy bastante seguro de mi idea: "{0}". ¡Encaja con las tres notas! ||| 我很确定我的想法：“{0}”。它符合全部三条笔记！
+But this morning I saw something new. {0} ||| Pero esta mañana vi algo nuevo. {0} ||| 但今天早上我看到了新情况。{0}
+Does note #4 fit my idea "{0}"? ||| ¿La nota n.º 4 encaja con mi idea "{0}"? ||| 第 4 条笔记符合我的想法“{0}”吗？
+Look again. My idea predicts {0} for note #4, but the answer was {1}. One case like that is enough to refute an idea, however much I liked it. ||| Mira otra vez. Mi idea predice {0} para la nota n.º 4, pero la respuesta fue {1}. Un caso así basta para refutar una idea, por mucho que me gustara. ||| 再看看。我的想法对第 4 条笔记预测的是{0}，但答案是{1}。一个这样的案例就足以推翻一个想法，不管我多喜欢它。
+Not quite: idea {0} predicts {1} for note #{2}, but the answer was {3}. ||| No exactamente: la idea {0} predice {1} para la nota n.º {2}, pero la respuesta fue {3}. ||| 不太对：想法 {0} 对第 {2} 条笔记预测的是{1}，但答案是{3}。
+Good! ||| ¡Bien! ||| 很好！
+But look: ideas {0} and {1} BOTH fit every note. We need a test to tell them apart. ||| Pero mira: las ideas {0} y {1} encajan AMBAS con cada nota. Necesitamos una prueba para distinguirlas. ||| 但是看：想法 {0} 和 {1} 都符合每一条笔记。我们需要一个测试来区分它们。
+On that test both ideas predict the same thing, so it cannot separate them. Test {0} can. ||| En esa prueba las dos ideas predicen lo mismo, así que no puede separarlas. La prueba {0} sí puede. ||| 在这个测试上两个想法预测相同，所以无法区分它们。测试 {0} 可以。
+We try {0}: {1}. That leaves "{2}". ||| Probamos {0}: {1}. Eso deja "{2}". ||| 我们试了{0}：{1}。剩下的是“{2}”。
+Yes! "{0}" explains every note, including the one that broke my idea. ||| ¡Sí! "{0}" explica cada nota, incluida la que rompió mi idea. ||| 对！“{0}”解释了每一条笔记，包括推翻我想法的那一条。
+But one barnacle tells you very little. Each individual is a little different, and only many of them show the pattern. ||| Pero un solo percebe dice muy poco. Cada individuo es un poco distinto, y solo muchos de ellos muestran el patrón. ||| 但一只藤壶能告诉你的很少。每个个体都有点不同，只有许多个体才能显示出规律。
+Let us watch {0} together, one individual a day. Here are three ideas about what it eats. ||| Observemos juntos al {0}, un individuo por día. Aquí hay tres ideas sobre lo que come. ||| 我们一起观察{0}吧，每天一个个体。这里有三个关于它吃什么的想法。
+Let us watch {0} together, one individual a day. Here are four ideas about what it eats. ||| Observemos juntos al {0}, un individuo por día. Aquí hay cuatro ideas sobre lo que come. ||| 我们一起观察{0}吧，每天一个个体。这里有四个关于它吃什么的想法。
+Day {0}: {1} individual so far. Do we know enough? ||| Día {0}: {1} individuo hasta ahora. ¿Sabemos lo suficiente? ||| 第 {0} 天：目前 {1} 个个体。我们知道得够多了吗？
+Day {0}: {1} individuals so far. Do we know enough? ||| Día {0}: {1} individuos hasta ahora. ¿Sabemos lo suficiente? ||| 第 {0} 天：目前 {1} 个个体。我们知道得够多了吗？
+Hmm. After {0} individual, ideas {1} still fit every note. Choosing between them now would be a guess. ||| Mmm. Tras {0} individuo, las ideas {1} todavía encajan con cada nota. Elegir entre ellas ahora sería adivinar. ||| 嗯。看了 {0} 个个体后，想法 {1} 仍然都符合每条笔记。现在在它们之间选择就是瞎猜。
+Hmm. After {0} individuals, ideas {1} still fit every note. Choosing between them now would be a guess. ||| Mmm. Tras {0} individuos, las ideas {1} todavía encajan con cada nota. Elegir entre ellas ahora sería adivinar. ||| 嗯。看了 {0} 个个体后，想法 {1} 仍然都符合每条笔记。现在在它们之间选择就是瞎猜。
+Careful: idea {0} is contradicted by one of the notes. Only idea {1} fits them all. ||| Cuidado: una de las notas contradice la idea {0}. Solo la idea {1} encaja con todas. ||| 小心：有一条笔记和想法 {0} 矛盾。只有想法 {1} 符合全部笔记。
+Right idea! Though after {0} individuals only that idea was left standing: the last {1} days told us nothing new. ||| ¡Idea correcta! Aunque tras {0} individuos solo quedaba en pie esa idea: los últimos {1} días no nos dijeron nada nuevo. ||| 想法正确！不过看了 {0} 个个体后就只剩这个想法了：最后 {1} 天没有告诉我们任何新东西。
+Splendid! {0} individuals, and only one idea fits them all. Just enough, and not a day wasted. ||| ¡Espléndido! {0} individuos, y solo una idea encaja con todos. Lo justo, y sin perder un día. ||| 太棒了！{0} 个个体，只有一个想法符合全部。刚刚好，一天也没浪费。
+By individual {0} only "{1}" was left. That is when we could be sure. ||| Para el individuo {0} solo quedaba "{1}". Ahí es cuando podíamos estar seguros. ||| 到第 {0} 个个体时就只剩下“{1}”了。那时我们就可以确定了。
+{0} and {1} ||| {0} y {1} ||| {0}和{1}
+{0}, {1} and {2} ||| {0}, {1} y {2} ||| {0}、{1}和{2}
+Can seeds cross an ocean? If they float to an island and still grow, that would explain the plants on faraway islands. ||| ¿Pueden las semillas cruzar un océano? Si flotan hasta una isla y aún crecen, eso explicaría las plantas de islas lejanas. ||| 种子能漂洋过海吗？如果它们漂到岛上还能生长，就能解释遥远岛屿上的植物了。
+So I soaked 10 seeds in salt water for {0} days, then planted them. {1} of the 10 sprouted. ||| Así que remojé 10 semillas en agua salada durante {0} días, y luego las planté. Brotaron {1} de las 10. ||| 于是我把 10 颗种子在盐水里泡了 {0} 天，然后种下。10 颗中有 {1} 颗发芽了。
+Salt water killed {0} of the seeds. ||| El agua salada mató {0} de las semillas. ||| 盐水杀死了 {0} 颗种子。
+So I planted 10 seeds that had stayed dry. {0} of 10 sprouted. Salt cost us {1} seed, but most survived: they CAN cross the sea! ||| Así que planté 10 semillas que se habían mantenido secas. Brotaron {0} de 10. La sal nos costó {1} semilla, pero la mayoría sobrevivió: ¡SÍ pueden cruzar el mar! ||| 于是我种下了 10 颗一直保持干燥的种子。10 颗中有 {0} 颗发芽。盐水让我们损失了 {1} 颗种子，但大多数活了下来：它们能漂洋过海！
+So I planted 10 seeds that had stayed dry. {0} of 10 sprouted. Salt cost us {1} seeds, but most survived: they CAN cross the sea! ||| Así que planté 10 semillas que se habían mantenido secas. Brotaron {0} de 10. La sal nos costó {1} semillas, pero la mayoría sobrevivió: ¡SÍ pueden cruzar el mar! ||| 于是我种下了 10 颗一直保持干燥的种子。10 颗中有 {0} 颗发芽。盐水让我们损失了 {1} 颗种子，但大多数活了下来：它们能漂洋过海！
+One more. My friend and I disagree about this {0}. Both our ideas fit the notes. ||| Uno más. Mi amigo y yo no estamos de acuerdo sobre este {0}. Nuestras dos ideas encajan con las notas. ||| 再来一个。我和朋友对这只{0}意见不一。我们的两个想法都符合笔记。
+On test {0} both ideas predict the same result, so whatever happens, we learn nothing. Test {1} is where they disagree. ||| En la prueba {0} las dos ideas predicen el mismo resultado, así que pase lo que pase, no aprendemos nada. La prueba {1} es donde discrepan. ||| 在测试 {0} 上两个想法预测的结果相同，所以无论结果如何，我们都学不到东西。测试 {1} 才是它们的分歧所在。
+We offer {0}: {1}. Idea {2} wins. ||| Ofrecemos {0}: {1}. Gana la idea {2}. ||| 我们提供了{0}：{1}。想法 {2} 胜出。
+For most of my life I was unwell: tired, dizzy, with a bad stomach. Doctor after doctor tried, and none agreed on why. ||| Durante gran parte de mi vida estuve enfermo: cansado, mareado, con mal de estómago. Un médico tras otro lo intentó, y ninguno se puso de acuerdo en por qué. ||| 我大半辈子身体都不好：疲倦、头晕、胃不舒服。一个又一个医生试过，没有一个能说清原因。
+The first thing you notice: it is {0}. ||| Lo primero que notas: tiene {0}. ||| 你首先注意到的症状：{0}。
+{0} symptom so far. Examine more, or diagnose? ||| {0} síntoma hasta ahora. ¿Examinar más, o diagnosticar? ||| 目前有 {0} 个症状。继续检查，还是诊断？
+{0} symptoms so far. Examine more, or diagnose? ||| {0} síntomas hasta ahora. ¿Examinar más, o diagnosticar? ||| 目前有 {0} 个症状。继续检查，还是诊断？
+You examine it closely: it is also {0}. ||| La examinas de cerca: también tiene {0}. ||| 你仔细检查：它还有{0}的症状。
+Yes: only {0} has all these symptoms. ||| Sí: solo {0} tiene todos estos síntomas. ||| 对：只有{0}具有所有这些症状。
+You are right, but it was a guess: these symptoms fit {0}. One more symptom would have told them apart. ||| Tienes razón, pero fue una suposición: estos síntomas encajan con {0}. Un síntoma más las habría distinguido. ||| 你说对了，但那是猜的：这些症状符合{0}。再多一个症状就能区分它们了。
+Hmm, too soon: these symptoms fit {0}. One more symptom would have told them apart. ||| Mmm, demasiado pronto: estos síntomas encajan con {0}. Un síntoma más las habría distinguido. ||| 嗯，太早了：这些症状符合{0}。再多一个症状就能区分它们了。
+Look at the table: only {0} has every symptom we saw. ||| Mira la tabla: solo {0} tiene todos los síntomas que vimos. ||| 看表格：只有{0}具有我们看到的每个症状。
+scratching ||| picazón ||| 挠痒

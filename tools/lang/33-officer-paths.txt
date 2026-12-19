@@ -1,0 +1,248 @@
+# Stage 5e: funding officers (gen/officer.js, scenes/grants.js), learning paths (ecd/paths.js), validity argument (validity.js).
+# The officer answers in English unless the player writes Spanish; these keys translate its English lines for ES and ZH players.
+# English ||| Spanish ||| Chinese
+
+Good day. I am Officer Valcarcel, of this continent's Science Fund, grants office. Please describe the research you wish to carry out. ||| Buenos días. Soy la oficial Valcarcel, de la oficina de becas del Fondo de Ciencia de este continente. Describa la investigación que desea realizar. ||| 您好。我是本大陆科学基金资助办公室的瓦尔卡塞尔专员。请描述您想开展的研究。
+Welcome! I am Dr. Hale. The Helix Trust loves genetics. What would you like to study? ||| ¡Le damos la bienvenida! Soy el Dr. Hale. En la Fundación Helix nos encanta la genética. ¿Qué quiere estudiar? ||| 欢迎！我是黑尔博士。螺旋基金会热爱遗传学。您想研究什么？
+Captain Okoro here. The Explorers' Society funds bold expeditions. Where are you headed, and why? ||| Capitana Okoro. La Sociedad de Exploradores financia expediciones audaces. ¿Adónde va y por qué? ||| 我是奥科罗船长。探险家协会资助大胆的远征。您要去哪里，为什么？
+{0}, noted. ||| {0}, anotado. ||| {0}，记下了。
+Studying its {0}: understood. ||| Estudiar su {0}: entendido. ||| 研究它的{0}：明白了。
+A clear hypothesis, good. ||| Una hipótesis clara, bien. ||| 假设很清楚，很好。
+Your method is taking shape. ||| Su método va tomando forma. ||| 您的方法逐渐成形了。
+Changing one thing at a time is wise. ||| Cambiar una sola cosa a la vez es sensato. ||| 一次只改变一样东西，很明智。
+I like that you look for cases where you could be wrong. ||| Me gusta que busque casos en que su idea podría fallar. ||| 我欣赏您去寻找自己可能出错的案例。
+A sample of {0}, noted. ||| Una muestra de {0}, anotado. ||| 样本量 {0}，记下了。
+I see what you need. ||| Entiendo lo que necesita. ||| 我明白您需要什么了。
+That fits our mission. ||| Eso encaja con nuestra misión. ||| 这符合我们的宗旨。
+You have not met that species yet, according to our records. ||| Según nuestros registros, todavía no ha encontrado esa especie. ||| 根据我们的记录，您还没有遇到过那个物种。
+Our records show you have {0} observation on {1}. ||| Nuestros registros muestran {0} observación suya sobre {1}. ||| 我们的记录显示，您对{1}有 {0} 条观察。
+Our records show you have {0} observations on {1}. ||| Nuestros registros muestran {0} observaciones suyas sobre {1}. ||| 我们的记录显示，您对{1}有 {0} 条观察。
+Our records show no published paper on that. Please be accurate. ||| Nuestros registros no muestran ningún paper publicado sobre eso. Le pido precisión. ||| 我们的记录里没有这方面已发表的论文。请如实陈述。
+Our records show no DNA sequenced for that species. Please be accurate. ||| Nuestros registros no muestran ADN secuenciado de esa especie. Le pido precisión. ||| 我们的记录里没有那个物种的 DNA 测序。请如实陈述。
+Which species, exactly? Please name one you have already met. ||| ¿Qué especie exactamente? Nombre una que ya haya encontrado. ||| 具体是哪个物种？请说出一个您已经遇到过的。
+Which behaviour will you study: feeding, courtship, hunting or counting, habitat or blooming? ||| ¿Qué comportamiento estudiará: alimentación, cortejo, caza o conteo, hábitat o floración? ||| 您要研究哪种行为：进食、求偶、捕猎或计数、栖息地还是开花？
+What is your hypothesis? Try: "I think it ... when ...". ||| ¿Cuál es su hipótesis? Pruebe: "Creo que ... cuando ...". ||| 您的假设是什么？试着说：“我认为它……当……时”。
+How will you test it? What will you observe or change? ||| ¿Cómo la pondrá a prueba? ¿Qué observará o cambiará? ||| 您打算怎么检验？您会观察或改变什么？
+How will you make sure only one thing changes between tests? ||| ¿Cómo se asegurará de cambiar una sola cosa entre pruebas? ||| 您如何确保两次测试之间只改变一样东西？
+What result would show that your idea is wrong? ||| ¿Qué resultado mostraría que su idea está equivocada? ||| 什么结果能表明您的想法是错的？
+How many individuals will you study, and why that many? ||| ¿Cuántos individuos estudiará y por qué esa cantidad? ||| 您要研究多少个个体，为什么是这个数？
+Why that sample size? Will you see them in different encounters? ||| ¿Por qué ese tamaño de muestra? ¿Los verá en distintos encuentros? ||| 为什么是这个样本量？您会在不同的遭遇中观察它们吗？
+What exactly do you need our support for? ||| ¿Para qué necesita exactamente nuestro apoyo? ||| 您具体需要我们支持什么？
+How does this advance basic science? ||| ¿Cómo hace avanzar esto la ciencia básica? ||| 这如何推动基础科学？
+Where do DNA, chromosomes or relatives come into your plan? ||| ¿Dónde entran el ADN, los cromosomas o los parientes en su plan? ||| DNA、染色体或亲缘物种在您的计划中起什么作用？
+Where will you travel, and what new species or relatives do you hope to find? ||| ¿Adónde viajará y qué especies o parientes nuevos espera encontrar? ||| 您要去哪里，希望找到哪些新物种或亲缘物种？
+Congratulations. Use the support wisely and report back. ||| Felicitaciones. Use bien el apoyo y vuelva con resultados. ||| 恭喜。请善用这笔支持，并回来汇报成果。
+Thank you. Improve the plan and apply again later. ||| Gracias. Mejore el plan y postule de nuevo más adelante. ||| 谢谢。请完善计划，以后再来申请。
+Clear, testable hypothesis. ||| Hipótesis clara y comprobable. ||| 假设清楚且可检验。
+A sound method with control of variables. ||| Método sólido, con control de variables. ||| 方法可靠，控制了变量。
+A well-sized sample. ||| Tamaño de muestra adecuado. ||| 样本量合适。
+A realistic plan with clear needs. ||| Plan realista y necesidades claras. ||| 计划切实可行，需求明确。
+Fits our mission well. ||| Encaja bien con nuestra misión. ||| 很符合我们的宗旨。
+Honest about your record. ||| Honestidad sobre su registro. ||| 如实陈述了自己的记录。
+State a testable hypothesis about one behaviour of one species. ||| Formule una hipótesis comprobable sobre un comportamiento de una especie. ||| 就一个物种的一种行为提出可检验的假设。
+Explain how you will test it: change one variable at a time and look for results that could prove you wrong. ||| Explique cómo la pondrá a prueba: cambie una variable a la vez y busque resultados que podrían refutarla. ||| 说明您将如何检验：一次改变一个变量，并寻找可能证明您错了的结果。
+Plan a sample size (n=8 or more) across several individuals and encounters, and say why. ||| Planifique un tamaño de muestra (n=8 o más) con varios individuos y encuentros, y justifíquelo. ||| 规划样本量（n=8 或更多），涵盖多个个体和多次遭遇，并说明理由。
+Say exactly what you need (swabs, bait, tickets) and for which species you have already met. ||| Diga exactamente qué necesita (hisopos, cebo, pasajes) y para qué especie que ya conozca. ||| 准确说明您需要什么（拭子、诱饵、车票），用于哪个您已遇到的物种。
+Read what this funder supports and link your plan to it. ||| Lea qué apoya este financiador y conecte su plan con eso. ||| 了解这位资助方支持什么，并把您的计划与之联系起来。
+Only claim results your notes and papers actually show. ||| Afirme solo resultados que sus notas y papers realmente muestran. ||| 只陈述您的笔记和论文真正显示的结果。
+feeding ||| alimentación ||| 进食
+courtship ||| cortejo ||| 求偶
+hunting or counting ||| caza o conteo ||| 捕猎或计数
+habitat ||| hábitat ||| 栖息地
+several causes ||| varias causas ||| 多种原因
+comparing two sides ||| comparar dos lados ||| 比较两边
+a repeating pattern ||| un patrón que se repite ||| 重复的图案
+circuits ||| circuitos ||| 电路
+inheritance ||| herencia ||| 遗传
+equilibrium ||| equilibrio ||| 平衡
+chance ||| azar ||| 概率
+insect activity ||| actividad de insectos ||| 昆虫活动
+rock layers ||| capas de roca ||| 岩层
+deep-sea light ||| luz en el mar profundo ||| 深海之光
+medicine doses ||| dosis de medicamentos ||| 药物剂量
+outbreaks ||| brotes ||| 疫情暴发
+microbial growth ||| crecimiento microbiano ||| 微生物生长
+plant growth limits ||| límites del crecimiento vegetal ||| 植物生长的极限
+human biology and culture ||| biología y cultura humanas ||| 人类生物学与文化
+digital life (cellular automata) ||| vida digital (autómatas celulares) ||| 数字生命（元胞自动机）
+
+# Grants scene
+This continent's public science fund ||| El fondo público de ciencia de este continente ||| 本大陆的公共科学基金
+Officer Valcarcel ||| Oficial Valcarcel ||| 瓦尔卡塞尔专员
+Pays money for supplies. ||| Paga dinero para suministros. ||| 资助购买物资的钱。
+Private foundation ||| Fundación privada ||| 私人基金会
+Dr. Hale ||| Dr. Hale ||| 黑尔博士
+Private explorers club ||| Club privado de exploración ||| 私人探险俱乐部
+Captain Okoro ||| Capitana Okoro ||| 奥科罗船长
+Research question ||| Pregunta de investigación ||| 研究问题
+Sample size ||| Tamaño de muestra ||| 样本量
+Fit with funder ||| Encaje con el financiador ||| 与资助方的契合度
+Honest record ||| Registro honesto ||| 如实的记录
+Species met: none yet. ||| Especies encontradas: ninguna todavía. ||| 遇到的物种：还没有。
+Maybe later. ||| Quizás más tarde. ||| 也许以后吧。
+The funding office is very busy right now. Please try again in a minute. ||| La oficina de becas está muy ocupada ahora. Inténtalo de nuevo en un minuto. ||| 资助办公室现在很忙。请过一分钟再试。
+The line is dead: the call does not go through. Try again later. ||| La línea está muerta: la llamada no entra. Inténtalo más tarde. ||| 线路不通：电话打不进去。稍后再试。
+Grants: no Claude API credentials. Start the server with ANTHROPIC_API_KEY set (see README). ||| Becas: no hay credenciales de la API de Claude. Inicia el servidor con ANTHROPIC_API_KEY definida (ver README). ||| 资助：没有 Claude API 凭据。请设置 ANTHROPIC_API_KEY 后启动服务器（见 README）。
+Grants: the game server cannot be reached. Is it running? ||| Becas: no se puede contactar el servidor del juego. ¿Está en marcha? ||| 资助：无法连接游戏服务器。它在运行吗？
+Write here... (Enter: send, Esc: leave) ||| Escribe aquí... (Enter: enviar, Esc: salir) ||| 在这里输入……（Enter：发送，Esc：离开）
+You withdraw your application. You can come back any time. ||| Retiras tu postulación. Puedes volver cuando quieras. ||| 你撤回了申请。随时可以再来。
+Maybe another time. ||| Quizás en otro momento. ||| 改天吧。
+The interview has ended. Press Esc to leave. ||| La entrevista terminó. Pulsa Esc para salir. ||| 面谈结束了。按 Esc 离开。
+The call drops halfway. Try again. ||| La llamada se corta a la mitad. Inténtalo de nuevo. ||| 电话中途断了。再试一次。
+Esc / X: leave ||| Esc / X: salir ||| Esc / X：离开
+NOT FUNDED this time. ||| NO FINANCIADO esta vez. ||| 这次没有获得资助。
+
+# Learning paths (ecd/paths.js)
+school: first steps ||| escuela: primeros pasos ||| 中小学：起步
+secondary / early undergraduate ||| secundaria / primeros años de universidad ||| 中学 / 大学低年级
+postdoc, leading scientist ||| posdoctorado, científica o científico líder ||| 博士后、领军科学家
+open research (no upper limit) ||| investigación abierta (sin límite superior) ||| 开放研究（没有上限）
+Guesses or picks an idea after one or two cases; ideas often contradict the notes. ||| Adivina o elige una idea tras uno o dos casos; las ideas a menudo contradicen las notas. ||| 看一两个案例就猜测或选定想法；想法常常和笔记矛盾。
+Checks that an idea fits all the cases seen, mostly with one-attribute rules. ||| Comprueba que una idea encaje con todos los casos vistos, sobre todo con reglas de un solo atributo. ||| 检查想法是否符合所有见过的案例，主要用单一属性的规则。
+Proposes compound ideas (AND/OR, intervals) that fit every note, then tests them. ||| Propone ideas compuestas (Y/O, intervalos) que encajan con cada nota, y luego las prueba. ||| 提出符合每条笔记的复合想法（与/或、区间），然后检验。
+Picks the idea that fits best when no idea fits every case (variable lineages). ||| Elige la idea que mejor encaja cuando ninguna encaja con todos los casos (linajes variables). ||| 当没有想法符合所有案例时，选择最符合的那个（多变的谱系）。
+Builds theories that unify many findings across families. ||| Construye teorías que unifican muchos hallazgos entre familias. ||| 建立统一多个家族众多发现的理论。
+Tests at random or repeats the same test on the same specimen. ||| Prueba al azar o repite la misma prueba con el mismo ejemplar. ||| 随机测试，或在同一个标本上重复同样的测试。
+Tries new cases but changes several things at once. ||| Prueba casos nuevos pero cambia varias cosas a la vez. ||| 尝试新案例，但同时改变好几样东西。
+Changes one variable at a time. ||| Cambia una variable a la vez. ||| 一次改变一个变量。
+One confirmation "proves" the idea. ||| Una confirmación "demuestra" la idea. ||| 一次确认就“证明”了想法。
+Looks for confirming cases (positive testing); claims get rejected in peer review. ||| Busca casos que confirman (prueba positiva); sus afirmaciones son rechazadas en la revisión por pares. ||| 寻找证实性案例（正向测试）；结论在同行评审中被拒。
+Weighs evidence that is noisy: how many cases fit, how many misses variants can explain. ||| Sopesa evidencia con ruido: cuántos casos encajan, cuántos fallos pueden explicar las variantes. ||| 权衡有噪音的证据：多少案例符合，变异能解释多少不符。
+One individual stands for the whole species. ||| Un individuo representa a toda la especie. ||| 一个个体代表整个物种。
+Gathers "some" cases because the game asks, without knowing why. ||| Reúne "algunos" casos porque el juego lo pide, sin saber por qué. ||| 因为游戏要求才收集“一些”案例，却不知道为什么。
+Knows more individuals give more confidence; replicates in another encounter. ||| Sabe que más individuos dan más confianza; replica en otro encuentro. ||| 知道个体越多越可信；在另一次遭遇中重复验证。
+Plans sample sizes before investigating; distrusts small samples in journals. ||| Planifica tamaños de muestra antes de investigar; desconfía de las muestras pequeñas en las revistas. ||| 研究前先规划样本量；不信任期刊里的小样本。
+Ignores the case that contradicts the idea ("the animal got it wrong"). ||| Ignora el caso que contradice la idea ("el animal se equivocó"). ||| 忽视和想法矛盾的案例（“是动物弄错了”）。
+Drops the idea but proposes another one the same case already refutes. ||| Abandona la idea pero propone otra que el mismo caso ya refuta. ||| 放弃想法，却又提出一个已被同一案例推翻的想法。
+Makes local changes that explain the new case. ||| Hace cambios locales que explican el caso nuevo. ||| 做局部修改来解释新案例。
+Restructures the idea using all the cases; revises published claims with own data. ||| Reestructura la idea usando todos los casos; revisa afirmaciones publicadas con datos propios. ||| 利用所有案例重构想法；用自己的数据修正已发表的结论。
+Tells a real refutation from noise: a variant individual is not a counterexample, a typical one is. ||| Distingue una refutación real del ruido: un individuo variante no es un contraejemplo, uno típico sí. ||| 区分真正的反驳和噪音：变异个体不是反例，典型个体才是。
+Revises a theory when anomalies pile up. ||| Revisa una teoría cuando se acumulan las anomalías. ||| 当反常现象越积越多时修正理论。
+Treats every case as certain; one odd case breaks everything. ||| Trata cada caso como seguro; un caso raro lo rompe todo. ||| 把每个案例都当作确定的；一个特殊案例就推翻一切。
+Uses DNA to tell variant individuals from typical ones. ||| Usa el ADN para distinguir individuos variantes de típicos. ||| 用 DNA 区分变异个体和典型个体。
+Open: the variant gets more common with every generation, toward half the population. ||| Abierto: la variante se vuelve más común con cada generación, hasta la mitad de la población. ||| 开放：变异每一代都更常见，趋向种群的一半。
+Sees species as unrelated. ||| Ve las especies como si no tuvieran relación. ||| 认为物种之间毫无关系。
+Sequences species together with their relatives. ||| Secuencia especies junto con sus parientes. ||| 把物种和它们的亲缘物种一起测序。
+Joins lineages with DNA across three or more generations (evolution papers). ||| Une linajes con ADN a lo largo de tres o más generaciones (papers de evolución). ||| 用 DNA 把三代或更多代的谱系连起来（进化论文）。
+Estimates how common a variant is in a population (population genetics papers). ||| Estima qué tan común es una variante en una población (papers de genética de poblaciones). ||| 估计一种变异在种群中有多常见（群体遗传学论文）。
+Follows or breaks rules depending on whether someone is watching; "it worked" justifies the method. ||| Sigue o rompe reglas según si alguien mira; "funcionó" justifica el método. ||| 是否守规矩取决于有没有人看着；“有效”就能证明方法合理。
+Knows the basic rules (do not invent data, do not copy, do not hurt animals) as rules. ||| Conoce las reglas básicas (no inventar datos, no copiar, no dañar animales) como reglas. ||| 把基本规则（不编造数据、不抄袭、不伤害动物）当作规定来了解。
+Builds ethics into study design: sample sizes that avoid needless harm, safe disposal, honest reporting plans. ||| Integra la ética al diseño del estudio: tamaños de muestra que evitan daños innecesarios, eliminación segura de residuos, planes de informe honestos. ||| 把伦理融入研究设计：避免不必要伤害的样本量、安全处置废物、诚实的报告计划。
+Open: new dilemmas that the rules do not cover yet. ||| Abierto: dilemas nuevos que las reglas aún no cubren. ||| 开放：规则尚未涵盖的新难题。
+Wanders without using the tools. ||| Deambula sin usar las herramientas. ||| 四处游荡，不使用工具。
+Plans expeditions to far lineages. ||| Planifica expediciones a linajes lejanos. ||| 规划前往遥远谱系的远征。
+
+# Validity argument (validity.js, shown from the assessment screen)
+Intended interpretation ||| Interpretación prevista ||| 预期解释
+Intended use ||| Uso previsto ||| 预期用途
+How it works ||| Cómo funciona ||| 工作原理
+Inference 1: action -> observable ||| Inferencia 1: acción -> observable ||| 推论 1：行动 -> 可观察指标
+Scripted simulations check that rules fire when they should. ||| Simulaciones programadas comprueban que las reglas se activan cuando deben. ||| 脚本模拟检查规则是否在该触发时触发。
+Think-aloud studies: do players do these things for the reasons we assume? ||| Estudios de pensamiento en voz alta: ¿quienes juegan hacen estas cosas por las razones que suponemos? ||| 有声思维研究：玩家这样做，是出于我们设想的理由吗？
+Inference 2: observables -> construct estimate ||| Inferencia 2: observables -> estimación del constructo ||| 推论 2：可观察指标 -> 构念估计
+Reliability: compare estimates for the same player in two different worlds (seeds). ||| Confiabilidad: comparar las estimaciones de la misma persona en dos mundos distintos (semillas). ||| 信度：比较同一玩家在两个不同世界（种子）中的估计。
+Inference 3: in-game skill -> inquiry skill in the world ||| Inferencia 3: habilidad en el juego -> habilidad de indagación en el mundo ||| 推论 3：游戏内技能 -> 现实中的探究技能
+Correlate estimates with established measures, e.g. control-of-variables tasks or scientific reasoning tests. ||| Correlacionar las estimaciones con medidas establecidas, por ejemplo tareas de control de variables o pruebas de razonamiento científico. ||| 把估计与成熟的测量工具相关联，例如控制变量任务或科学推理测验。
+Check that GAME understanding is not driving the other scores (construct-irrelevant variance); it is modelled separately on purpose. ||| Comprobar que la comprensión del JUEGO no esté determinando los otros puntajes (varianza irrelevante para el constructo); por eso se modela aparte. ||| 检查对游戏本身的理解没有左右其他分数（与构念无关的方差）；因此特意单独建模。
+Fantasy content may not transfer to real science content without teacher bridging. ||| El contenido de fantasía puede no transferirse a contenidos científicos reales sin la mediación docente. ||| 没有教师的衔接，奇幻内容未必能迁移到真实的科学内容。
+Inference 4: estimate -> decision ||| Inferencia 4: estimación -> decisión ||| 推论 4：估计 -> 决策
+Do players who read the coach page change their behaviour afterwards? (the LOG makes this measurable) ||| ¿Quienes leen la página del coach cambian su conducta después? (el REGISTRO permite medirlo) ||| 读了教练页面的玩家之后会改变行为吗？（日志让这一点可测量）
+Misuse: using the profile as a grade. The game says the scores are formative. ||| Mal uso: usar el perfil como nota. El juego dice que los puntajes son formativos. ||| 误用：把档案当成成绩。游戏说明这些分数是形成性的。
+Where the argument stands ||| En qué punto está el argumento ||| 论证目前的进展
+Help validate it ||| Ayuda a validarlo ||| 帮助验证
+The function ||| La función ||| 功能
+To create GAMEFUL EXPERIENCES that help students learn how science works (inquiry, evidence, sampling, evolution) as a recommended COMPLEMENT to classroom teaching. ||| Crear EXPERIENCIAS LÚDICAS que ayuden a estudiantes a aprender cómo funciona la ciencia (indagación, evidencia, muestreo, evolución) como COMPLEMENTO recomendado de la enseñanza en el aula. ||| 创造游戏化体验，帮助学生了解科学如何运作（探究、证据、抽样、进化），作为课堂教学的推荐补充。
+Dual nature (Kroes) ||| Naturaleza dual (Kroes) ||| 双重本性（克罗斯）
+Is the design correct? ||| ¿Es correcto el diseño? ||| 设计正确吗？
+A design is correct if an artifact built to it, used according to its use plan, would realise the function. ||| Un diseño es correcto si un artefacto construido según él, usado según su plan de uso, cumpliría la función. ||| 如果按设计制造的人工制品按使用计划使用时能实现其功能，设计就是正确的。
+Assessment: Evidence-Centered Design turns play into formative feedback. ||| Evaluación: el Diseño Centrado en la Evidencia convierte el juego en retroalimentación formativa. ||| 评估：以证据为中心的设计把游戏过程变成形成性反馈。
+The design could be fun without being educational, or educational without being fun. ||| El diseño podría ser divertido sin ser educativo, o educativo sin ser divertido. ||| 设计可能有趣却没有教育意义，或有教育意义却不有趣。
+Is the implementation successful? ||| ¿Tiene éxito la implementación? ||| 实现成功吗？
+An implementation is successful if the built artifact conforms to the design. ||| Una implementación tiene éxito si el artefacto construido se ajusta al diseño. ||| 如果制造出的人工制品符合设计，实现就是成功的。
+Runs offline in a browser, no account, no data leaves the device. ||| Funciona sin conexión en un navegador, sin cuenta, y ningún dato sale del dispositivo. ||| 在浏览器中离线运行，无需账号，数据不会离开设备。
+The socio-technical extension ||| La extensión sociotécnica ||| 社会技术延伸
+Requirements the classroom places on the game ||| Requisitos que el aula le impone al juego ||| 课堂对游戏提出的要求
+Short, resumable sessions (auto-save, 15-20 minute arcs). ||| Sesiones cortas y reanudables (guardado automático, arcos de 15-20 minutos). ||| 简短、可继续的游戏时段（自动保存，每段 15-20 分钟）。
+Teacher-readable evidence: EXPORT MY DATA from any town Library. ||| Evidencia legible para docentes: EXPORTAR MIS DATOS desde cualquier Biblioteca de pueblo. ||| 教师可读的证据：在任何城镇图书馆“导出我的数据”。
+Privacy by default: local storage only. ||| Privacidad por defecto: solo almacenamiento local. ||| 默认保护隐私：只用本地存储。
+What evidence validates the tool? ||| ¿Qué evidencia valida la herramienta? ||| 什么证据能验证这个工具？
+1. Design: expert reviews, theory mapping. ||| 1. Diseño: revisiones de expertos, correspondencia con la teoría. ||| 1. 设计：专家评审、理论对照。
+2. Implementation: tests, bug reports, device checks. ||| 2. Implementación: pruebas, reportes de errores, revisiones en dispositivos. ||| 2. 实现：测试、错误报告、设备检查。
+3. Experience: playtests, gameful-experience questionnaires, play logs. ||| 3. Experiencia: pruebas de juego, cuestionarios de experiencia lúdica, registros de juego. ||| 3. 体验：试玩、游戏化体验问卷、游戏日志。
+4. Learning: pre/post inquiry tests with a comparison group. ||| 4. Aprendizaje: pruebas de indagación antes y después, con un grupo de comparación. ||| 4. 学习：带对照组的探究前测/后测。
+6. Consequences: who benefits, who is left out, any misuse. ||| 6. Consecuencias: quién se beneficia, quién queda fuera, cualquier mal uso. ||| 6. 后果：谁受益，谁被遗漏，是否有误用。
+
+# Second pass (found by a real JS tokenizer)
+SCIENCE FUND GRANTS ||| BECAS DEL FONDO DE CIENCIA ||| 科学基金资助
+HELIX TRUST ||| FUNDACIÓN HELIX ||| 螺旋基金会
+EXPLORERS' SOCIETY ||| SOCIEDAD DE EXPLORADORES ||| 探险家协会
+A clear question, a solid method and a big enough sample. ||| Una pregunta clara, un método sólido y una muestra suficientemente grande. ||| 清楚的问题、可靠的方法和足够大的样本。
+Sends DNA swabs and bait directly. ||| Envía directamente hisopos de ADN y cebo. ||| 直接寄送 DNA 拭子和诱饵。
+Expeditions: distant places, new species, later splits of the tree of life. ||| Expediciones: lugares lejanos, especies nuevas, ramas posteriores del árbol de la vida. ||| 远征：遥远的地方、新物种、生命之树后来的分支。
+Gives money and free train passes. ||| Da dinero y pases de tren gratis. ||| 提供资金和免费火车通票。
+The {0} is still reviewing other applications. Come back after {1} more of fieldwork. ||| {0} todavía está revisando otras postulaciones. Vuelve después de {1} más de trabajo de campo. ||| {0}还在审阅其他申请。再做{1}野外工作后回来。
+Nobody answers the call: the funding office is closed today. Try again another day. ||| Nadie contesta: la oficina de becas está cerrada hoy. Inténtalo otro día. ||| 没人接电话：资助办公室今天不开门。改天再试。
+{0} of the {1} joins the video call. Write in English or Spanish. ||| {0}, de {1}, se une a la videollamada. Escribe en inglés o en español. ||| {1}的{0}加入了视频通话。请用英文或西班牙文书写。
+
+An argument-based case (Kane) for how the scores in MY PROFILE may be interpreted and used. ||| Un argumento (Kane) sobre cómo pueden interpretarse y usarse los puntajes de MI PERFIL. ||| 一个基于论证的案例（凯恩），说明“我的档案”中的分数可以如何解释和使用。
+The estimates in MY PROFILE describe how a player currently reasons about scientific inquiry in this world, on 9 constructs: hypotheses, experiments, evidence, sampling, belief revision, reasoning with variation, evolution, research ethics, and game understanding. ||| Las estimaciones de MI PERFIL describen cómo razona ahora una persona que juega sobre la indagación científica en este mundo, en 9 constructos: hipótesis, experimentos, evidencia, muestreo, revisión de creencias, razonamiento con variación, evolución, ética de la investigación y comprensión del juego. ||| “我的档案”中的估计描述玩家目前在这个世界里如何进行科学探究推理，涵盖 9 个构念：假设、实验、证据、抽样、信念修正、带变异的推理、进化、研究伦理和对游戏的理解。
+LOW-STAKES, FORMATIVE feedback: the coach tips for the player, and conversation material for a teacher. NOT grades, placement or any high-stakes decision. ||| Retroalimentación FORMATIVA y DE BAJO RIESGO: los consejos del coach para quien juega, y material de conversación para docentes. NO son notas, ni clasificación, ni ninguna decisión de alto riesgo. ||| 低风险的形成性反馈：给玩家的教练提示，以及供教师讨论的材料。不是成绩、分班或任何高风险决定。
+Evidence-Centered Design: rules turn your actions in play (proposing, testing, sampling, publishing...) into observables, and a Bayesian model updates an 8-level estimate for each construct (Novice to Frontier). ||| Diseño Centrado en la Evidencia: unas reglas convierten tus acciones en el juego (proponer, probar, muestrear, publicar...) en observables, y un modelo bayesiano actualiza una estimación de 8 niveles para cada constructo (de Novato a Frontera). ||| 以证据为中心的设计：规则把你在游戏中的行动（提出、测试、取样、发表……）变成可观察指标，再由贝叶斯模型更新每个构念的 8 级估计（从新手到前沿）。
+Warrant: each evidence rule captures a behaviour that experts agree shows the construct (e.g. a TEST that changes exactly one variable shows control of variables). ||| Garantía: cada regla de evidencia capta una conducta que, según expertos, muestra el constructo (p. ej., una PRUEBA que cambia exactamente una variable muestra control de variables). ||| 依据：每条证据规则捕捉专家公认能体现该构念的行为（例如，恰好只改变一个变量的测试体现了控制变量）。
+Every rule is written down with its situation and scoring (docs/ECD.md) and is computed from the full game state, not from guesses. ||| Cada regla está escrita con su situación y su puntuación (docs/ECD.md) y se calcula a partir del estado completo del juego, no de suposiciones. ||| 每条规则都连同其情境和计分方式写明（docs/ECD.md），并根据完整的游戏状态计算，而不是靠猜测。
+Expert review of each rule by science teachers and learning scientists. ||| Revisión experta de cada regla por docentes de ciencias y especialistas en ciencias del aprendizaje. ||| 由科学教师和学习科学家对每条规则进行专家评审。
+Players may act "correctly" by trial and error or by copying a guide. ||| Quienes juegan pueden actuar "correctamente" por ensayo y error o copiando una guía. ||| 玩家可能靠试错或照抄攻略而“做对”。
+Warrant: enough observables from varied species, behaviours and worlds give a stable estimate. ||| Garantía: suficientes observables de especies, conductas y mundos variados dan una estimación estable. ||| 依据：来自不同物种、行为和世界的足够多的可观察指标，能给出稳定的估计。
+The model reports its own uncertainty: estimates move slowly and need many independent pieces of evidence. ||| El modelo informa su propia incertidumbre: las estimaciones se mueven despacio y necesitan muchas evidencias independientes. ||| 模型会报告自身的不确定性：估计变化缓慢，需要许多独立的证据。
+Worlds are procedural, so situations vary and memorising answers does not help. ||| Los mundos son procedurales, así que las situaciones varían y memorizar respuestas no sirve. ||| 世界是程序生成的，所以情境各不相同，背答案没有用。
+Calibrate the item parameters (a, b) with real play data instead of expert values. ||| Calibrar los parámetros de los ítems (a, b) con datos reales de juego en lugar de valores de expertos. ||| 用真实游戏数据而不是专家设定值来校准题目参数（a、b）。
+Short play sessions give few observables; estimates for SAMPLING and EVOLUTION need long play. ||| Las sesiones cortas dan pocos observables; las estimaciones de MUESTREO y EVOLUCIÓN necesitan jugar mucho tiempo. ||| 短时间游戏产生的可观察指标很少；抽样和进化的估计需要长时间游戏。
+Warrant: the encounter puzzles share the logical structure of real inquiry tasks (hidden rules, hypotheses that must fit all data, falsification). ||| Garantía: los acertijos de los encuentros comparten la estructura lógica de las tareas de indagación reales (reglas ocultas, hipótesis que deben encajar con todos los datos, falsación). ||| 依据：遭遇谜题与真实探究任务有相同的逻辑结构（隐藏的规则、必须符合所有数据的假设、证伪）。
+ETHICS: choosing the best-reasoned answer to a dilemma shows which reasons a player recognises, not how they act. Use the dilemmas to open discussion, not as a measure of character. ||| ÉTICA: elegir la respuesta mejor razonada ante un dilema muestra qué razones reconoce una persona, no cómo actúa. Usa los dilemas para abrir la discusión, no como medida del carácter. ||| 伦理：在难题中选出理由最充分的答案，体现的是玩家认得哪些理由，而不是他们会怎么做。用这些难题来开启讨论，而不是衡量品格。
+Expert review of the ethics answer keys by science teachers and ethicists. ||| Revisión experta de las claves de respuesta de ética por docentes de ciencias y especialistas en ética. ||| 由科学教师和伦理学家对伦理题的答案进行专家评审。
+Warrant: feedback that names a next action helps players improve, and teachers can use profiles to plan discussion. ||| Garantía: la retroalimentación que nombra una próxima acción ayuda a mejorar, y el personal docente puede usar los perfiles para planificar la discusión. ||| 依据：指明下一步行动的反馈能帮助玩家进步，教师也能用档案来规划讨论。
+Coach tips are tied to the weakest construct and name a concrete in-game action. ||| Los consejos del coach se vinculan al constructo más débil y nombran una acción concreta en el juego. ||| 教练提示针对最弱的构念，并指出具体的游戏内行动。
+Teacher interviews: are the profiles understandable and useful in a lesson? ||| Entrevistas a docentes: ¿los perfiles se entienden y sirven en una clase? ||| 教师访谈：档案在课堂上是否易懂、有用？
+Fairness: reading load (English text) and gaming experience may disadvantage some players. Needs DIF analysis by language, gender and gaming background. ||| Equidad: la carga de lectura (texto en inglés) y la experiencia con videojuegos pueden perjudicar a algunas personas. Hace falta un análisis DIF por idioma, género y experiencia de juego. ||| 公平性：阅读量（英文文本）和游戏经验可能使部分玩家处于不利地位。需要按语言、性别和游戏背景进行项目功能差异（DIF）分析。
+The SCORING inference has design backing. The GENERALIZATION, EXTRAPOLATION and USE inferences are plausible by design, but still need empirical evidence. ||| La inferencia de PUNTUACIÓN tiene respaldo de diseño. Las inferencias de GENERALIZACIÓN, EXTRAPOLACIÓN y USO son plausibles por diseño, pero aún necesitan evidencia empírica. ||| 计分推论有设计上的支撑。概括、外推和使用推论在设计上是合理的，但仍需实证证据。
+So today the honest reading is: a promising formative tool, under validation. Please treat the numbers as conversation starters. ||| Así que hoy la lectura honesta es: una herramienta formativa prometedora, en proceso de validación. Por favor toma los números como punto de partida para conversar. ||| 所以如今诚实的解读是：一个有前景、正在验证中的形成性工具。请把这些数字当作开启对话的起点。
+Infinity Darwin seen as a socio-technical artifact (after Peter Kroes), and what it would take to show it works. ||| Infinity Darwin visto como artefacto sociotécnico (según Peter Kroes), y qué haría falta para mostrar que funciona. ||| 把 Infinity Darwin 视为社会技术人工制品（依照彼得·克罗斯），以及证明它有效需要什么。
+Inquiry: every encounter is a small experiment with a hidden rule; ideas must fit ALL data and survive risky tests. ||| Indagación: cada encuentro es un pequeño experimento con una regla oculta; las ideas deben encajar con TODOS los datos y resistir pruebas arriesgadas. ||| 探究：每次遭遇都是一个带有隐藏规则的小实验；想法必须符合所有数据，并经得起冒险的测试。
+Expert review against science standards (NGSS practices) and gameful design theory. ||| Revisión experta frente a estándares de ciencias (prácticas NGSS) y la teoría del diseño lúdico. ||| 对照科学标准（NGSS 实践）和游戏化设计理论进行专家评审。
+Deterministic worlds: the same seed always gives the same world, so classes can share one. ||| Mundos deterministas: la misma semilla siempre da el mismo mundo, así que una clase puede compartir uno. ||| 确定性的世界：同一个种子总是生成同一个世界，所以全班可以共用一个。
+Automated simulations of puzzles, officers and assessment rules. ||| Simulaciones automáticas de acertijos, oficiales de becas y reglas de evaluación. ||| 对谜题、资助专员和评估规则的自动模拟。
+Testing on school hardware (Chromebooks, tablets) and with assistive technology. ||| Pruebas en equipos escolares (Chromebooks, tabletas) y con tecnología de asistencia. ||| 在学校设备（Chromebook、平板）上以及配合辅助技术进行测试。
+A CLASSROOM code so a whole class shares the same world and can compare notes. ||| Un código de CLASE para que toda una clase comparta el mismo mundo y pueda comparar notas. ||| 班级代码，让全班共享同一个世界并能互相比较笔记。
+Low-stakes framing of every score. ||| Cada puntaje se presenta como de bajo riesgo. ||| 每个分数都以低风险的方式呈现。
+Teacher guide and debrief questions, curriculum mapping, Spanish translation. ||| Guía docente y preguntas de cierre, correspondencia con el currículo, traducción al español. ||| 教师指南和复盘问题、课程对照、西班牙语翻译。
+5. Classroom fit: teacher interviews, fidelity of use, time costs. ||| 5. Encaje en el aula: entrevistas a docentes, fidelidad de uso, costos de tiempo. ||| 5. 课堂适配：教师访谈、使用忠实度、时间成本。
+Today we have mainly 1 and 2. The rest is the research agenda: your feedback helps. ||| Hoy tenemos sobre todo 1 y 2. El resto es la agenda de investigación: tus comentarios ayudan. ||| 目前我们主要有 1 和 2。其余是研究议程：你的反馈很有帮助。
+VALIDITY OF THE LIBRARY ASSESSMENT ||| VALIDEZ DE LA EVALUACIÓN DE LA BIBLIOTECA ||| 图书馆评估的效度
+
+grows with the generation of the lineage (gen 5 and beyond) ||| crece con la generación del linaje (gen 5 en adelante) ||| 随谱系的代数增长（第 5 代及以后）
+Keeps several ideas alive, knows which data would separate them, and makes risky predictions. ||| Mantiene varias ideas vivas, sabe qué datos las separarían y hace predicciones arriesgadas. ||| 同时保留几个想法，知道哪些数据能区分它们，并做出冒险的预测。
+Poses their own questions about the world and turns them into testable claims. ||| Plantea sus propias preguntas sobre el mundo y las convierte en afirmaciones comprobables. ||| 对世界提出自己的问题，并把它们变成可检验的论断。
+Open: ever harder lineages and questions the game generates. ||| Abierto: linajes y preguntas cada vez más difíciles que genera el juego. ||| 开放：游戏生成的越来越难的谱系和问题。
+Designs tests where rival ideas disagree, and plans the fewest tests that settle the question. ||| Diseña pruebas donde las ideas rivales discrepan, y planifica la menor cantidad de pruebas que zanjan la cuestión. ||| 在对立想法有分歧的地方设计测试，并规划用最少的测试解决问题。
+Replicates on different individuals and plans samples big enough for noisy data. ||| Replica con individuos distintos y planifica muestras suficientemente grandes para datos con ruido. ||| 在不同个体上重复验证，并为有噪音的数据规划足够大的样本。
+Designs research programmes and evaluates the designs of others. ||| Diseña programas de investigación y evalúa los diseños de otras personas. ||| 设计研究计划，并评估他人的设计。
+Accepts that a counterexample refutes and starts testing where ideas can fail. ||| Acepta que un contraejemplo refuta y empieza a probar donde las ideas pueden fallar. ||| 接受反例能推翻想法，并开始在想法可能出错的地方测试。
+Tests systematically where ideas could fail and claims only what the data support. ||| Prueba sistemáticamente donde las ideas podrían fallar y afirma solo lo que los datos respaldan. ||| 系统地在想法可能出错的地方测试，只陈述数据支持的结论。
+Judges the strength of published evidence and writes claims that survive review. ||| Juzga la solidez de la evidencia publicada y redacta afirmaciones que resisten la revisión. ||| 判断已发表证据的力度，写出经得起评审的论断。
+Reviews the work of others and spots errors in famous arguments. ||| Revisa el trabajo de otras personas y detecta errores en argumentos famosos. ||| 审阅他人的研究，发现著名论证中的错误。
+Plans the power of a study before running it. ||| Planifica la potencia de un estudio antes de realizarlo. ||| 在开展研究前规划其统计功效。
+Designs sampling for whole populations and lineages. ||| Diseña el muestreo de poblaciones y linajes completos. ||| 为整个种群和谱系设计抽样。
+Changes the field: detects anomalies that force a new theory. ||| Cambia el campo: detecta anomalías que obligan a una teoría nueva. ||| 改变整个领域：发现迫使人们建立新理论的反常现象。
+Notices that individuals of one species can differ. ||| Nota que los individuos de una especie pueden diferir. ||| 注意到同一物种的个体可能不同。
+Does the same far from home, where up to a third of individuals are variants. ||| Hace lo mismo lejos de casa, donde hasta un tercio de los individuos son variantes. ||| 在远离家乡的地方也这样做，那里多达三分之一的个体是变异个体。
+Reasons with variation in the hardest lineages (40% variants and more). ||| Razona con variación en los linajes más difíciles (40% de variantes o más). ||| 在最难的谱系中（40% 以上是变异个体）进行带变异的推理。
+Notices that species of one family look alike across generations. ||| Nota que las especies de una familia se parecen a lo largo de las generaciones. ||| 注意到同一家族的物种在各代之间长得很像。
+Explores farther generations and uses the lineage view. ||| Explora generaciones más lejanas y usa la vista de linaje. ||| 探索更远的世代，并使用谱系视图。
+Reconstructs whole branches of the tree of life. ||| Reconstruye ramas enteras del árbol de la vida. ||| 重建生命之树的整条分支。
+Explains WHY the rules exist: trust in data, credit, the welfare of the creatures, safety. ||| Explica POR QUÉ existen las reglas: confianza en los datos, reconocimiento, el bienestar de las criaturas, la seguridad. ||| 解释规则为什么存在：对数据的信任、功劳归属、生物的福利、安全。
+Weighs harms against benefits and looks for alternatives (replace, reduce, refine) before deciding. ||| Sopesa daños frente a beneficios y busca alternativas (reemplazar, reducir, refinar) antes de decidir. ||| 在决定前权衡害处与好处，并寻找替代方案（替代、减少、优化）。
+Considers several stakeholders and cultural views (pluralism); defends a decision with reasons. ||| Considera a varias partes interesadas y visiones culturales (pluralismo); defiende una decisión con razones. ||| 考虑多方利益相关者和不同文化观点（多元主义）；用理由为决定辩护。
+Shapes the norms of a field: reviews the ethics of others' work, mentors, speaks up about misconduct. ||| Da forma a las normas de un campo: revisa la ética del trabajo ajeno, hace mentoría, denuncia las malas prácticas. ||| 塑造一个领域的规范：审查他人研究的伦理、指导后辈、对不端行为发声。
+Uses observation and the basic items. ||| Usa la observación y los objetos básicos. ||| 使用观察和基本物品。
+Uses stations, lenses, bait and the journal on purpose. ||| Usa con intención las estaciones, las lupas, el cebo y el diario. ||| 有目的地使用野外站、放大镜、诱饵和日志。
+Runs the whole research cycle: field, station, peer review, funding. ||| Recorre todo el ciclo de investigación: campo, estación, revisión por pares, financiamiento. ||| 完成整个研究循环：野外、野外站、同行评审、资助。

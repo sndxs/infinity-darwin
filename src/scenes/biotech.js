@@ -107,7 +107,7 @@ export function openBiotech(game) {
         const R = RECIPE[lv + 1], k = familyKnowledge(st, fam);
         const row = (label, have, need) => { if (need) y = wrapTo(ui, `${label} ${Math.min(have, need)}/${need}`, y, 4.5, have >= need ? GOOD : BAD); };
         y += 2;
-        row(`${line.part}s`, k.parts, R.parts);
+        row(tr(line.part) === line.part ? `${line.part}s` : tr(line.part), k.parts, R.parts); // translated: the singular (no plural keys)
         if (R.gens > 1) row('relatives', k.gens, R.gens);
         row('rules', k.rules, R.rules);
         row('DNA', k.dna, R.dna);

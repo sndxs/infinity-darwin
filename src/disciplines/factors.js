@@ -155,7 +155,7 @@ function make(disc) {
     },
     obsText(sp, o) {
       const on = K.factors.filter((F, k) => o.i.f[k]).map((F) => F.tag);
-      return [on.length ? on.join('+') : 'none', K.out(o.o), true];
+      return [on.length ? on.map((g) => T(g)).join('+') : T('none'), K.out(o.o), true]; // each tag on its own: hot+stir is no key
     },
     outText: (sp, o) => K.out(o.o),
     narrate(sp, o) {

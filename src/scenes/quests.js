@@ -19,7 +19,7 @@ export function openBoard(game, town) {
   if (!list.length) { game.say('The notice board is empty. Come back later: new adventures are posted as time passes.'); return; }
   const pick = (cursor = 0) => game.push(new ChoiceScene(game, {
     x: 4, y: 4, w: 168, size: 6, lineH: 11, cursor,
-    options: [...list.map((q) => `${Q.active.some((a) => a.id === q.id) ? '[taken] ' : ''}${q.title}`.slice(0, 30)), 'LEAVE'],
+    options: [...list.map((q) => `${Q.active.some((a) => a.id === q.id) ? `${tr('[taken]')} ` : ''}${tr(q.title)}`.slice(0, 30)), 'LEAVE'],
     drawExtra: (ui, cur) => {
       const q = list[cur];
       ui.box(0, 62, 176, 82);
@@ -27,7 +27,7 @@ export function openBoard(game, town) {
       let y = 67;
       ui.wrap(q.text, 160, 5).slice(0, 6).forEach((l) => { ui.text(l, 8, y, { size: 5 }); y += 7; });
       y += 2;
-      ui.wrap(`TASK: ${q.task(q.goal)}`, 160, 5).slice(0, 2).forEach((l) => { ui.text(l, 8, y, { size: 5, color: '#3a6ec8' }); y += 7; });
+      ui.wrap(`${tr('TASK:')} ${tr(q.task(q.goal))}`, 160, 5).slice(0, 2).forEach((l) => { ui.text(l, 8, y, { size: 5, color: '#3a6ec8' }); y += 7; });
       ui.text(tr(`REWARD: ${rewardText(q.reward)}`).slice(0, 44), 8, Math.min(y + 1, 136), { size: 5, color: '#2a7d43' });
     },
     onSelect: (i) => {

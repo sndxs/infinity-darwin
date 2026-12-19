@@ -147,7 +147,7 @@ const L = {
       hypothesis: 'Una hipótesis clara, bien.',
       method: 'Su método va tomando forma.',
       control: 'Cambiar una sola cosa a la vez es sensato.',
-      falsify: 'Me gusta que busque casos en que podría estar equivocado.',
+      falsify: 'Me gusta que busque casos en que su idea podría fallar.',
       sample: (n) => `Una muestra de ${n}, anotado.`,
       needs: 'Entiendo lo que necesita.',
       fit: 'Eso encaja con nuestra misión.',

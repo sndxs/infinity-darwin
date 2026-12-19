@@ -3,6 +3,7 @@
 // ideas, and the player answers questions at the bottom of the page.
 // The puzzles come from gen/challenges.js; results feed the evidence model.
 import { RNG } from '../rng.js';
+import { T as tr } from '../i18n.js';
 import { INK, MUTED, PAPER } from '../ui.js';
 import { audio } from '../audio.js';
 import { speak } from '../prefs.js';
@@ -107,7 +108,7 @@ async function rev({ game, st, nb, sp, lvl, r, say, ask }) {
   const P = makeRev(r, sp, lvl);
   if (!P) return null;
   const all = [...P.notes, P.newNote];
-  nb.title = `${sp.name.toUpperCase()}: ${FEED.label(sp)}`;
+  nb.title = `${sp.name.toUpperCase()}: ${tr(FEED.label(sp))}`;
   await say([
     'Did I ever tell you about my earthworms? I played the piano to them, even the bassoon, to see whether they could hear.',
     'They could not! I was disappointed... but a negative result is still a result. It tells you which idea was wrong.',
@@ -159,7 +160,7 @@ async function rev({ game, st, nb, sp, lvl, r, say, ask }) {
 async function samp({ st, nb, sp, lvl, r, say, ask }) {
   const P = makeSamp(r, sp, lvl);
   if (!P) return null;
-  nb.title = `${sp.name.toUpperCase()}: ${FEED.label(sp)}`;
+  nb.title = `${sp.name.toUpperCase()}: ${tr(FEED.label(sp))}`;
   await say([
     'I once spent eight years studying barnacles. Eight years! My friends joked I would never finish.',
     'But one barnacle tells you very little. Each individual is a little different, and only many of them show the pattern.',
@@ -228,7 +229,7 @@ async function exp({ st, nb, sp, lvl, r, say, ask }) {
     `So I planted 10 seeds that had stayed dry. ${P.fresh} of 10 sprouted. Salt cost us ${P.fresh - P.salt} seed${P.fresh - P.salt === 1 ? '' : 's'}, but most survived: they CAN cross the sea!`,
   ]);
   // part 2: a test that separates two rival ideas
-  nb.title = `${sp.name.toUpperCase()}: ${FEED.label(sp)}`;
+  nb.title = `${sp.name.toUpperCase()}: ${tr(FEED.label(sp))}`;
   nb.sections = [
     { label: 'NOTES', cols: 2, rows: P.notes.map((o, k) => noteRow(sp, o, k)) },
     { label: 'TWO RIVAL IDEAS', rows: P.ideas.map((d, k) => ({ tag: LETTERS[k], text: rule(sp, d), color: BLUE })) },
@@ -260,7 +261,7 @@ async function diag({ st, nb, sp, lvl, r, say, ask }) {
     'Diagnosis is hard: many illnesses share symptoms. Look at this poor creature with me.',
   ]);
   const seen = [P.order[0]];
-  const table = { label: 'DISEASES AND THEIR SYMPTOMS', rows: P.diseases.map((k) => ({ text: `${DISEASES[k].name}: ${DISEASES[k].symptoms.join(', ')}` })) };
+  const table = { label: 'DISEASES AND THEIR SYMPTOMS', rows: P.diseases.map((k) => ({ text: `${tr(DISEASES[k].name)}: ${DISEASES[k].symptoms.map((s) => tr(s)).join(', ')}` })) }; // translated in pieces: a list is no key
   const symptoms = { label: 'SYMPTOMS SEEN', cols: 2, rows: [] };
   nb.sections = [symptoms, table];
   await say([`The first thing you notice: it is ${seen[0]}.`]);
