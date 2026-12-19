@@ -14,6 +14,7 @@ import { SHELVES, allBooks, bookById } from '../gen/knowledge.js';
 import { zpdLessons, learnState, LESSONS, reviewDue, recordReview } from '../gen/lessons.js';
 import { SHELF_TOPICS } from '../gen/interiors.js';
 import { ReaderScene } from './reader.js';
+import { T as tr } from '../i18n.js';
 import { ChoiceScene } from './dialog.js';
 import { cureStatus, hasStatus } from '../gen/medicine.js';
 import { RNG } from '../rng.js';
@@ -107,7 +108,7 @@ export class LibraryScene {
       } else {
         const sp = speciesById(st.seed, it.sp);
         const v = this.L.verdict[it.id];
-        ui.text(it.title.slice(0, 34), 12, y, { size: 5, color: this.L.read[it.id] ? INK : BLUE });
+        ui.text(tr(it.title).slice(0, 34), 12, y, { size: 5, color: this.L.read[it.id] ? INK : BLUE });
         ui.text(`${it.authors.join(', ')}  n=${it.n}`.slice(0, 40), 12, y + 7, { size: 4, color: MUTED });
         if (v) ui.text(v === 'refuted' ? 'REFUTED' : 'REPLICATED', 170, y, { size: 4, align: 'right', color: v === 'refuted' ? RED : GREEN });
         void sp;
@@ -164,7 +165,7 @@ export function openShelf(game, top) {
   const list = SHELVES[top] || [];
   const pick = (cursor = 0) => game.push(new ChoiceScene(game, {
     x: 4, y: 4, w: 168, size: 5.5, lineH: 11, cursor,
-    options: [...list.map((b) => `${S.books[b.id] ? '  ' : '* '}${b.title}`), 'CLOSE'],
+    options: [...list.map((b) => `${S.books[b.id] ? '  ' : '* '}${tr(b.title)}`), 'CLOSE'],
     drawExtra: (ui, i) => {
       const h = (list.length + 1) * 11 + 10;
       ui.box(4, h + 6, 168, 30);
@@ -188,7 +189,7 @@ export function readBook(game, b, onClose) {
   S.books[b.id] = 1;
   if (first) logEvent(st, `Read "${b.title}" in the library`);
   audio.sfx('blip');
-  game.push(new ReaderScene(game, { title: b.title.toUpperCase(), sections: b.sections }, () => {
+  game.push(new ReaderScene(game, { title: tr(b.title).toUpperCase(), sections: b.sections }, () => {
     const total = allBooks().length, n = Object.keys(S.books).length;
     if (first && (n === 5 || n === 10 || n === 20 || n === total)) {
       audio.sfx('fanfare');
@@ -287,7 +288,7 @@ function teach(game, l, back, review = false) {
       if (pre) {
         guess = order[i];
         logEvent(st, `Lesson "${l.title}": guessed ${guess === l.check.a ? 'right' : 'wrong'} before the lesson`);
-        return game.say([`You guessed: "${l.check.options[guess]}". Hold on to that guess while I explain.`, `${l.title.toUpperCase()}`, ...l.pages,
+        return game.say([`You guessed: "${l.check.options[guess]}". Hold on to that guess while I explain.`, `${tr(l.title).toUpperCase()}`, ...l.pages,
           'Now, with all that: what is your answer? Change it or keep it.'], () => ask());
       }
       const ok = order[i] === l.check.a;

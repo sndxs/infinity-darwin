@@ -52,3 +52,31 @@ A SHIPWRECK! Beside it, sealed crates from a lost supply boat: 2 {0}. The harbou
 AIR ||| AIRE ||| 空气
 under the sea of {0} ||| bajo el mar de {0} ||| {0}的海底
 A: look closer  B: surface ||| A: mirar de cerca  B: subir ||| A：靠近看  B：上浮
+
+# Control hints still missing after cycle 115
+<- -> sections   up/down scroll   B close ||| <- -> secciones   arriba/abajo desplazar   B cerrar ||| <- -> 章节   上/下 滚动   B 关闭
+A: answer  B: quit ||| A: responder  B: salir ||| A：回答  B：退出
+A: next ||| A: siguiente ||| A：下一个
+A: open   B: back ||| A: abrir   B: volver ||| A：打开   B：返回
+UP/DOWN scroll · A page · LEFT/RIGHT sideways · B close ||| ARRIBA/ABAJO desplazar · A página · IZQ./DER. de lado · B cerrar ||| 上/下 滚动 · A 翻页 · 左/右 横移 · B 关闭
+up/down: scroll   A: close ||| arriba/abajo: desplazar   A: cerrar ||| 上/下：滚动   A：关闭
+up/down: scroll   B: back ||| arriba/abajo: desplazar   B: volver ||| 上/下：滚动   B：返回
+
+# Balance puzzle setup labels (disciplines/balance.js)
+LEFT WEIGHTS ||| PESAS IZQ. ||| 左边砝码
+RIGHT WEIGHTS ||| PESAS DER. ||| 右边砝码
+LEFT DISTANCE ||| DISTANCIA IZQ. ||| 左边距离
+RIGHT DISTANCE ||| DISTANCIA DER. ||| 右边距离
+LEFT STRENGTH ||| CONCENTR. IZQ. ||| 左边浓度
+RIGHT STRENGTH ||| CONCENTR. DER. ||| 右边浓度
+LEFT CUPS ||| TAZAS IZQ. ||| 左边杯数
+RIGHT CUPS ||| TAZAS DER. ||| 右边杯数
+LEFT FOOD ||| COMIDA IZQ. ||| 左边食物
+RIGHT FOOD ||| COMIDA DER. ||| 右边食物
+LEFT FISH ||| PECES IZQ. ||| 左边鱼数
+RIGHT FISH ||| PECES DER. ||| 右边鱼数
+LEFT JUICE ||| JUGO IZQ. ||| 左边果汁
+RIGHT JUICE ||| JUGO DER. ||| 右边果汁
+LEFT WATER ||| AGUA IZQ. ||| 左边水
+RIGHT WATER ||| AGUA DER. ||| 右边水
+INFINITY DARWIN ||| INFINITY DARWIN ||| INFINITY DARWIN

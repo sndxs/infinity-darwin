@@ -1228,7 +1228,9 @@ export class EncounterScene {
     ui.text(status, 6, 76, { size: 5, color });
     // long rules (far generations combine two conditions) shrink to fit the box
     // (first without the explanations in brackets, then smaller)
-    const bare = detail.replace(/ \([^)]*\)/g, '');
+    // translate first: the shortened sentence is not a dictionary key (zh uses full-width brackets)
+    detail = tr(detail);
+    const bare = detail.replace(/ ?[(（][^)）]*[)）]/g, '');
     let size = 5, lines = ui.wrap(detail, 102, size);
     for (const [t, s2] of [[detail, 4.5], [bare, 5], [bare, 4.5]]) if (lines.length > 2) { size = s2; lines = ui.wrap(t, 102, size); }
     lines.slice(0, 2).forEach((l, k) => ui.text(l, 6, 83 + k * 6, { size }));

@@ -13,6 +13,8 @@
 
 export const TAGS = ['bitter', 'sweet', 'sour', 'salty', 'fragrant', 'glowing', 'sticky', 'fizzy'];
 
+import { T as tr } from '../i18n.js';
+
 const L = (name, desc, fx) => ({ name, desc, fx });
 
 export const ANIMAL_LINES = {
@@ -382,5 +384,5 @@ export function fxText(fx) {
     else if (k === 'beacon') out.push('menu: RETURN to last field station');
     else if (k === 'sense') out.push('tells you who lives where you meet a creature');
   }
-  return out.join('; ');
+  return out.map((s) => tr(s)).join('; '); // each phrase translated alone: the list never matches a key
 }

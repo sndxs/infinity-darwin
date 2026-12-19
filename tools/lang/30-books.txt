@@ -1,0 +1,481 @@
+# Stage 5b: the library books (gen/knowledge.js). Keys have no '#', '+', '!', '?' marker: the reader strips it first.
+# English ||| Spanish ||| Chinese
+
+Guess, Then Try to Break It ||| Adivina y luego intenta romperlo ||| 先猜，再试着推翻它
+A field guide to hypotheses ||| Una guía de campo sobre las hipótesis ||| 假设的野外指南
+GUESS ||| ADIVINAR ||| 猜测
+A hypothesis is a bet ||| Una hipótesis es una apuesta ||| 假设是一场赌注
+A scientific hypothesis is a guess that could turn out to be WRONG. "This creature eats even numbers" is a good hypothesis: one odd number it eats would prove it false. ||| Una hipótesis científica es una suposición que podría resultar FALSA. "Esta criatura come números pares" es una buena hipótesis: un solo número impar que coma demostraría que es falsa. ||| 科学假设是一个可能被证明是错的猜测。“这种生物吃偶数”是个好假设：只要它吃了一个奇数，就能证明假设是错的。
+"This creature eats what it likes" is not: no observation could ever contradict it. ||| "Esta criatura come lo que le gusta" no lo es: ninguna observación podría contradecirla nunca. ||| “这种生物吃它喜欢的东西”就不是：没有任何观察能反驳它。
+A good hypothesis forbids things. The more it forbids, the more it tells you. ||| Una buena hipótesis prohíbe cosas. Cuanto más prohíbe, más te dice. ||| 好的假设会排除一些事情。它排除得越多，告诉你的就越多。
+BREAK IT ||| ROMPERLA ||| 推翻它
+Falsification ||| Falsación ||| 证伪
+The philosopher Karl Popper (1902-1994) noticed that no number of confirmations can prove a general rule. A thousand white swans do not prove all swans are white; one black swan proves they are not. ||| El filósofo Karl Popper (1902-1994) notó que ninguna cantidad de confirmaciones puede demostrar una regla general. Mil cisnes blancos no demuestran que todos los cisnes sean blancos; un cisne negro demuestra que no lo son. ||| 哲学家卡尔·波普尔（1902-1994）注意到，再多的证实也无法证明一条普遍规则。一千只白天鹅不能证明所有天鹅都是白的；一只黑天鹅就能证明并非如此。
+So scientists look for the test that could break their idea: a RISKY prediction. ||| Por eso en ciencia se busca la prueba que podría romper la idea: una predicción ARRIESGADA. ||| 所以科学家会寻找可能推翻自己想法的测试：一个冒险的预测。
+Testing only cases that you already know work is called positive testing. It feels good and teaches nothing. ||| Probar solo casos que ya sabes que funcionan se llama prueba positiva. Se siente bien y no enseña nada. ||| 只测试你已经知道会成功的案例，叫作正向测试。感觉很好，却什么也学不到。
+RIVALS ||| RIVALES ||| 对立想法
+Tests that tell ideas apart ||| Pruebas que distinguen ideas ||| 能区分想法的测试
+Most data fit more than one idea. The most useful test is a case where your idea and its rivals predict DIFFERENT things. ||| La mayoría de los datos encajan con más de una idea. La prueba más útil es un caso donde tu idea y sus rivales predicen cosas DISTINTAS. ||| 大多数数据都符合不止一个想法。最有用的测试，是你的想法和对立想法预测不同结果的案例。
+If both ideas say "it will eat it", watching it eat tells you nothing about which idea is right. ||| Si las dos ideas dicen "se lo va a comer", verlo comer no te dice nada sobre cuál es correcta. ||| 如果两个想法都说“它会吃”，看它吃下去并不能告诉你哪个想法对。
+Before each test, ask: what would each of my ideas predict here? ||| Antes de cada prueba, pregúntate: ¿qué predeciría aquí cada una de mis ideas? ||| 每次测试前，问问：我的每个想法在这里会预测什么？
+IN THE FIELD ||| EN EL CAMPO ||| 野外实践
+Look at the HYPOTHESIS list: the other ideas there are your rivals. ||| Mira la lista de HIPÓTESIS: las otras ideas que hay ahí son tus rivales. ||| 看看假设列表：那里的其他想法就是你的对手。
+Choose TEST cases where your idea says one thing and a rival says another. ||| Elige casos de PRUEBA donde tu idea diga una cosa y una rival diga otra. ||| 选择测试案例时，挑你的想法和对立想法说法不同的。
+A refutation is good news: it removes a wrong idea and points to a better one. ||| Una refutación es una buena noticia: elimina una idea equivocada y apunta a una mejor. ||| 被推翻是好消息：它去掉了一个错误的想法，并指向更好的想法。
+Change One Thing at a Time ||| Cambia una cosa a la vez ||| 一次只改变一样东西
+Notes on controlled experiments ||| Notas sobre experimentos controlados ||| 关于对照实验的笔记
+VARIABLES ||| VARIABLES ||| 变量
+What is a variable? ||| ¿Qué es una variable? ||| 什么是变量？
+A variable is anything that can change: the colour of the food, its size, the temperature, the number on a seed. ||| Una variable es cualquier cosa que puede cambiar: el color de la comida, su tamaño, la temperatura, el número de una semilla. ||| 变量是任何可以改变的东西：食物的颜色、大小、温度、种子上的数字。
+In an experiment you change one variable on purpose (the independent variable) and watch what happens (the dependent variable). ||| En un experimento cambias una variable a propósito (la variable independiente) y observas qué pasa (la variable dependiente). ||| 在实验中，你有意改变一个变量（自变量），然后观察会发生什么（因变量）。
+CONTROL ||| CONTROL ||| 控制
+Keep everything else the same ||| Mantén todo lo demás igual ||| 其他一切保持不变
+If you change the colour AND the size at once and the creature reacts, which one caused it? You cannot tell. The two changes are confounded. ||| Si cambias el color Y el tamaño a la vez y la criatura reacciona, ¿cuál lo causó? No puedes saberlo. Los dos cambios están confundidos. ||| 如果你同时改变颜色和大小，生物有了反应，是哪个引起的？你没法知道。这两个改变混杂在一起了。
+Change one thing, keep the rest fixed. Then any difference must come from the one thing you changed. ||| Cambia una cosa y deja fijo el resto. Así, cualquier diferencia tiene que venir de lo único que cambiaste. ||| 改变一样东西，其余保持不变。这样任何差异都只能来自你改变的那一样。
+Changing several things at once saves time but wastes evidence. ||| Cambiar varias cosas a la vez ahorra tiempo pero desperdicia evidencia. ||| 同时改变好几样东西能省时间，却浪费了证据。
+COVERAGE ||| COBERTURA ||| 覆盖范围
+Explore the whole range ||| Explora todo el rango ||| 探索整个范围
+A rule may only show itself at the edges: very small sizes, very high pH, a seed number above 20. ||| Una regla puede mostrarse solo en los bordes: tamaños muy pequeños, pH muy alto, una semilla con número mayor que 20. ||| 规则可能只在边界处显现：非常小的尺寸、非常高的 pH、编号超过 20 的种子。
+Try low, middle and high values before deciding what the rule is. ||| Prueba valores bajos, medios y altos antes de decidir cuál es la regla. ||| 在确定规则之前，先试试低、中、高的值。
+In TEST, change one row at a time from your last case. ||| En PRUEBA, cambia una fila a la vez respecto de tu último caso. ||| 在测试中，和上一个案例相比一次只改一行。
+Try cases you have never tried: new information beats repeated information. ||| Prueba casos que nunca probaste: la información nueva vale más que la repetida. ||| 试试你从没试过的案例：新信息胜过重复的信息。
+Repeating the exact same case on the same individual adds no new evidence. ||| Repetir exactamente el mismo caso con el mismo individuo no suma evidencia nueva. ||| 在同一个个体上重复完全相同的案例，不会增加新证据。
+How Many Is Enough? ||| ¿Cuántos son suficientes? ||| 多少才够？
+Sampling for field researchers ||| Muestreo para quienes investigan en el campo ||| 野外研究者的抽样指南
+ONE IS NOT ALL ||| UNO NO ES TODOS ||| 一个不代表全部
+Individuals differ ||| Los individuos son distintos ||| 个体各不相同
+One creature is one creature. To say something about a SPECIES you need several individuals, and from different places and days. ||| Una criatura es una criatura. Para decir algo sobre una ESPECIE necesitas varios individuos, y de distintos lugares y días. ||| 一只生物就只是一只生物。要谈论一个物种，你需要多个个体，而且要来自不同的地点和日子。
+This is why peer review asks for confirmations from more than one individual. ||| Por eso la revisión por pares pide confirmaciones de más de un individuo. ||| 这就是为什么同行评审要求来自多个个体的确认。
+SAMPLE SIZE ||| TAMAÑO DE MUESTRA ||| 样本量
+Bigger samples, stronger claims ||| Muestras más grandes, afirmaciones más sólidas ||| 样本越大，结论越有力
+With 2 individuals, a strange result could be luck. With 8, it is much less likely. With 32, a pattern is hard to argue with. ||| Con 2 individuos, un resultado extraño podría ser suerte. Con 8, es mucho menos probable. Con 32, es difícil discutir un patrón. ||| 只有 2 个个体时，奇怪的结果可能是运气。有 8 个时，可能性就小多了。有 32 个时，规律就很难被反驳了。
+Scientists write the sample size as n. "n = 8" means eight individuals were studied. ||| En ciencia el tamaño de muestra se escribe n. "n = 8" significa que se estudiaron ocho individuos. ||| 科学家把样本量写作 n。“n = 8”表示研究了八个个体。
+That is why follow-up papers with n = 4, 8, 16... are worth publishing: they make the finding stronger. ||| Por eso vale la pena publicar artículos de seguimiento con n = 4, 8, 16...: hacen más sólido el hallazgo. ||| 所以 n = 4、8、16……的后续论文值得发表：它们让发现更有力。
+REPEATS ||| REPETICIONES ||| 重复
+Repeats are not new individuals ||| Las repeticiones no son individuos nuevos ||| 重复不等于新个体
+Testing the same animal ten times in the same way tells you about that animal, not about the species. ||| Probar al mismo animal diez veces de la misma manera te habla de ese animal, no de la especie. ||| 用同样的方法测试同一只动物十次，告诉你的是那只动物，而不是那个物种。
+Counting repeats as if they were new cases is called pseudo-replication. It makes weak evidence look strong. ||| Contar repeticiones como si fueran casos nuevos se llama pseudorreplicación. Hace que una evidencia débil parezca fuerte. ||| 把重复当成新案例来计数，叫作伪重复。它让薄弱的证据看起来很有力。
+Groups of 2 or 3 creatures let you test several individuals in one encounter. ||| Los grupos de 2 o 3 criaturas te permiten probar varios individuos en un mismo encuentro. ||| 两三只一群的生物让你在一次遭遇中测试多个个体。
+Come back another day and test new individuals: evidence across encounters counts. ||| Vuelve otro día y prueba individuos nuevos: la evidencia de varios encuentros cuenta. ||| 改天再来，测试新的个体：跨越多次遭遇的证据才算数。
+A DNA swab from each individual also builds your sample. ||| Un hisopo de ADN de cada individuo también hace crecer tu muestra. ||| 每个个体的 DNA 拭子也能扩大你的样本。
+When Most Is Not All ||| Cuando la mayoría no es todos ||| 当大多数不等于全部
+Reasoning with variable data ||| Razonar con datos variables ||| 用多变的数据推理
+NOISE ||| RUIDO ||| 噪音
+Real data are messy ||| Los datos reales son desordenados ||| 真实数据很杂乱
+In some lineages a few individuals carry a genetic VARIANT and break the species rule. In real biology too: not every bird migrates, not every plant flowers on time. ||| En algunos linajes unos pocos individuos tienen una VARIANTE genética y rompen la regla de la especie. En la biología real también: no todas las aves migran, no todas las plantas florecen a tiempo. ||| 在某些谱系中，少数个体带有遗传变异，会打破物种的规则。真实的生物学也是这样：不是每只鸟都迁徙，不是每株植物都按时开花。
+When data vary, a single odd case does not refute a rule. ||| Cuando los datos varían, un solo caso raro no refuta una regla. ||| 当数据有波动时，一个特殊案例并不能推翻规则。
+PROPORTIONS ||| PROPORCIONES ||| 比例
+Think in proportions ||| Piensa en proporciones ||| 用比例思考
+If a rule fits 18 of 20 cases, it may still be the best rule, especially if about 10% of individuals are known to be variants. ||| Si una regla encaja con 18 de 20 casos, aún puede ser la mejor regla, sobre todo si se sabe que alrededor del 10% de los individuos son variantes. ||| 如果一条规则符合 20 个案例中的 18 个，它仍可能是最好的规则，尤其是已知大约 10% 的个体是变异个体时。
+Compare ideas by how well they fit MOST of the cases, not by whether they fit every single one. ||| Compara las ideas por qué tan bien encajan con la MAYORÍA de los casos, no por si encajan con cada uno. ||| 比较想法时，看它们对大多数案例符合得多好，而不是看是否每一个都符合。
+But do not ignore too many misses: if a rule fails 8 of 20 times, the variants cannot explain that. ||| Pero no ignores demasiados fallos: si una regla falla 8 de 20 veces, las variantes no pueden explicarlo. ||| 但别忽视太多的不符：如果一条规则 20 次里错 8 次，变异是解释不了的。
+EXPLAIN IT ||| EXPLICARLO ||| 解释它
+Find the cause of the odd cases ||| Encuentra la causa de los casos raros ||| 找出特殊案例的原因
+The best way to deal with an odd case is to explain it. A DNA test can show whether an individual carries the variant. Then its data can be set apart honestly. ||| La mejor manera de tratar un caso raro es explicarlo. Una prueba de ADN puede mostrar si un individuo tiene la variante. Entonces sus datos pueden separarse con honestidad. ||| 处理特殊案例的最好方法是解释它。DNA 检测能显示一个个体是否带有变异。这样就可以诚实地把它的数据分开。
+Setting data apart is only honest when you have a reason decided BEFORE looking at whether it fits. ||| Separar datos solo es honesto cuando tienes un motivo decidido ANTES de mirar si encajan. ||| 只有在查看是否符合之前就定好了理由，把数据分开才是诚实的。
+In far lineages, SAMPLE the odd individuals: DNA tells variants from typical ones. ||| En los linajes lejanos, toma MUESTRA de los individuos raros: el ADN distingue las variantes de los típicos. ||| 在遥远的谱系中，给特殊个体取样：DNA 能区分变异个体和典型个体。
+Gather bigger samples there: more cases make proportions clearer. ||| Reúne muestras más grandes ahí: más casos aclaran las proporciones. ||| 在那里收集更大的样本：案例越多，比例越清楚。
+Peer Review and Replication ||| Revisión por pares y replicación ||| 同行评审与重复验证
+How science checks itself ||| Cómo se revisa a sí misma la ciencia ||| 科学如何自我检查
+Other eyes on your work ||| Otros ojos sobre tu trabajo ||| 让别人审视你的工作
+Before a paper is published, other scientists (peers) read it and look for weaknesses: not enough data, a test that could not fail, a conclusion that goes too far. ||| Antes de publicar un artículo, otras personas de ciencia (pares) lo leen y buscan debilidades: datos insuficientes, una prueba que no podía fallar, una conclusión que va demasiado lejos. ||| 论文发表前，其他科学家（同行）会阅读它并寻找弱点：数据不足、一个不可能失败的测试、一个走得太远的结论。
+Peer review is not perfect, but it catches many mistakes. ||| La revisión por pares no es perfecta, pero detecta muchos errores. ||| 同行评审并不完美，但能发现许多错误。
+REPLICATE ||| REPLICAR ||| 重复验证
+Do it again, somewhere else ||| Hazlo otra vez, en otro lugar ||| 在别处再做一次
+A result becomes trustworthy when OTHER researchers repeat the study and get the same answer. This is replication. ||| Un resultado se vuelve confiable cuando OTRAS personas repiten el estudio y obtienen la misma respuesta. Eso es la replicación. ||| 当其他研究者重复研究并得到相同答案时，结果才变得可信。这就是重复验证。
+When a result does not replicate, science changes its mind. That is a strength, not a weakness. ||| Cuando un resultado no se replica, la ciencia cambia de opinión. Eso es una fortaleza, no una debilidad. ||| 当结果无法重复时，科学就会改变看法。这是优点，不是缺点。
+READ CRITICALLY ||| LEER CON OJO CRÍTICO ||| 批判地阅读
+Published is not the same as true ||| Publicado no es lo mismo que verdadero ||| 发表了不等于是真的
+Even published papers can be wrong. Ask: how big was the sample? Did they test cases that could break their idea? Could another rule explain the same data? ||| Incluso los artículos publicados pueden estar mal. Pregúntate: ¿qué tan grande fue la muestra? ¿Probaron casos que podrían romper su idea? ¿Otra regla podría explicar los mismos datos? ||| 即使是发表的论文也可能是错的。问问：样本有多大？他们测试过可能推翻其想法的案例吗？另一条规则能解释同样的数据吗？
+The journals rack in this library has papers by other researchers. Some of them are wrong. Can you tell which? ||| El revistero de esta biblioteca tiene artículos de otras personas que investigan. Algunos están mal. ¿Puedes saber cuáles? ||| 这个图书馆的期刊架上有其他研究者的论文。其中有些是错的。你能分辨出是哪些吗？
+Teaching science as a language ||| Enseñar la ciencia como un idioma ||| 把科学当作一门语言来教
+Words Scientists Use ||| Palabras que usa la ciencia ||| 科学家使用的词语
+The idea first, then its name ||| Primero la idea, luego su nombre ||| 先有想法，再有名字
+IDEAS ||| IDEAS ||| 想法
+Guessing well ||| Suponer bien ||| 好好猜测
+A guess about why something happens, one that could turn out to be wrong: a HYPOTHESIS. ||| Una suposición sobre por qué pasa algo, que podría resultar falsa: una HIPÓTESIS. ||| 对某事为什么发生的猜测，而且可能被证明是错的：这叫假设。
+What your guess says will happen in a test you have not done yet: a PREDICTION. ||| Lo que tu suposición dice que pasará en una prueba que aún no hiciste: una PREDICCIÓN. ||| 你的猜测所说的、在还没做的测试中会发生的事：这叫预测。
+Another guess that also fits what you have seen so far: a RIVAL hypothesis. ||| Otra suposición que también encaja con lo que viste hasta ahora: una hipótesis RIVAL. ||| 另一个也符合你目前所见的猜测：这叫对立假设。
+A rule that says what happens in every case, not just the ones you saw: a LAW or general rule. ||| Una regla que dice qué pasa en todos los casos, no solo en los que viste: una LEY o regla general. ||| 说明每种情况下都会发生什么的规则，而不只是你看到的那些：这叫定律或普遍规则。
+TESTS ||| PRUEBAS ||| 测试
+Fair tests ||| Pruebas justas ||| 公平测试
+Something you can change, or that changes on its own: a VARIABLE. ||| Algo que puedes cambiar, o que cambia por sí solo: una VARIABLE. ||| 你可以改变的、或自己会变化的东西：这叫变量。
+Keeping everything the same except the one thing you are testing: CONTROLLING variables. ||| Mantener todo igual excepto lo único que estás probando: CONTROLAR variables. ||| 除了你要测试的那一样，其他一切保持不变：这叫控制变量。
+A test your guess could easily fail, if it were wrong: a RISKY test. ||| Una prueba que tu suposición podría fallar fácilmente, si fuera falsa: una prueba ARRIESGADA. ||| 如果你的猜测是错的，就很容易通不过的测试：这叫冒险的测试。
+One case that does not fit a rule, and so shows the rule is wrong: a COUNTEREXAMPLE. ||| Un caso que no encaja con una regla y, por eso, muestra que la regla es falsa: un CONTRAEJEMPLO. ||| 一个不符合规则、因此证明规则是错的案例：这叫反例。
+DATA ||| DATOS ||| 数据
+What you write down ||| Lo que anotas ||| 你记下的东西
+Something you saw happen, written down as it was: an OBSERVATION. ||| Algo que viste pasar, anotado tal como fue: una OBSERVACIÓN. ||| 你看到发生的事，如实记录下来：这叫观察。
+The individuals you actually looked at, out of all there are: a SAMPLE. How many: n. ||| Los individuos que realmente miraste, de todos los que hay: una MUESTRA. Cuántos: n. ||| 在所有个体中，你实际观察过的那些：这叫样本。数量：n。
+An individual that follows a slightly different rule from most of its kind: a VARIANT. ||| Un individuo que sigue una regla un poco distinta de la mayoría de su especie: una VARIANTE. ||| 遵循与大多数同类略有不同规则的个体：这叫变异个体。
+Two things that tend to change together, whether or not one causes the other: a CORRELATION. ||| Dos cosas que tienden a cambiar juntas, cause o no una a la otra: una CORRELACIÓN. ||| 两件倾向于一起变化的事，不管是否一个导致另一个：这叫相关。
+CHECKS ||| REVISIONES ||| 检查
+Other experts reading your work and looking for mistakes before it is published: PEER REVIEW. ||| Otras personas expertas que leen tu trabajo y buscan errores antes de que se publique: REVISIÓN POR PARES. ||| 其他专家在发表前阅读你的工作并寻找错误：这叫同行评审。
+Someone repeating a study to see whether they get the same result: REPLICATION. ||| Alguien que repite un estudio para ver si obtiene el mismo resultado: REPLICACIÓN. ||| 有人重复一项研究，看是否得到相同的结果：这叫重复验证。
+How well your feeling of being sure matches how often you are right: CALIBRATION. ||| Qué tan bien coincide tu sensación de seguridad con la frecuencia con que aciertas: CALIBRACIÓN. ||| 你觉得有多确定，和你实际有多常答对，两者吻合得多好：这叫校准。
+Saying who did the work and whose ideas you used: giving CREDIT, or CITING. ||| Decir quién hizo el trabajo y de quién son las ideas que usaste: dar CRÉDITO, o CITAR. ||| 说明工作是谁做的、你用了谁的想法：这叫署名或引用。
+When you meet a new word in a dialog, try to say the IDEA in your own words first. ||| Cuando encuentres una palabra nueva en un diálogo, intenta primero decir la IDEA con tus propias palabras. ||| 在对话中遇到新词时，先试着用自己的话说出它的意思。
+Which of these words could you explain to a friend without the book? ||| ¿Cuáles de estas palabras podrías explicarle a alguien amigo sin el libro? ||| 这些词里，哪些你不看书也能给朋友解释清楚？
+Doing Science Right ||| Hacer bien la ciencia ||| 正确地做科学
+Research ethics for young scientists ||| Ética de la investigación para jóvenes de ciencia ||| 给年轻科学家的研究伦理
+HONESTY ||| HONESTIDAD ||| 诚实
+Science runs on trust ||| La ciencia funciona con confianza ||| 科学靠信任运转
+Nobody can repeat every experiment. So researchers trust each other's data. Inventing data (fabrication), changing it (falsification) or copying (plagiarism) breaks that trust. ||| Nadie puede repetir todos los experimentos. Por eso quienes investigan confían en los datos de los demás. Inventar datos (fabricación), cambiarlos (falsificación) o copiar (plagio) rompe esa confianza. ||| 没有人能重复所有实验。所以研究者彼此信任对方的数据。编造数据（捏造）、篡改数据（篡改）或抄袭（剽窃）都会破坏这种信任。
+Report the results that do NOT fit too. A refutation is a finding. ||| Informa también los resultados que NO encajan. Una refutación es un hallazgo. ||| 不符合的结果也要报告。被推翻本身就是一项发现。
+Trying twenty ways to analyse your data and reporting only the one that "works" is a quiet way of fooling readers. ||| Probar veinte maneras de analizar tus datos e informar solo la que "funciona" es una forma silenciosa de engañar a quien lee. ||| 用二十种方法分析数据，却只报告“有效”的那一种，是一种悄无声息地欺骗读者的方式。
+Give credit: name who collected the data and whose ideas you used. ||| Da crédito: nombra a quien reunió los datos y de quién son las ideas que usaste. ||| 要署名：写明数据是谁收集的、你用了谁的想法。
+CREATURES ||| CRIATURAS ||| 生物
+In 1959 William Russell and Rex Burch proposed three rules for research with animals, the 3Rs, still used today: ||| En 1959 William Russell y Rex Burch propusieron tres reglas para la investigación con animales, las 3R, que se usan hasta hoy: ||| 1959 年，威廉·拉塞尔和雷克斯·伯奇提出了动物研究的三条规则，即 3R 原则，至今仍在使用：
+REPLACE: use existing data, models or other methods when you can. ||| REEMPLAZAR: usar datos existentes, modelos u otros métodos cuando se pueda. ||| 替代：尽可能使用现有数据、模型或其他方法。
+REDUCE: use the fewest animals that can answer the question (no more, but no fewer, or the study is wasted). ||| REDUCIR: usar la menor cantidad de animales que pueda responder la pregunta (no más, pero tampoco menos, o el estudio se desperdicia). ||| 减少：使用能回答问题的最少数量的动物（不能多，也不能少，否则研究就白做了）。
+REFINE: change the method so it causes less pain and stress: a swab instead of a capture, a short visit instead of a cage. ||| REFINAR: cambiar el método para que cause menos dolor y estrés: un hisopo en vez de una captura, una visita breve en vez de una jaula. ||| 优化：改进方法，减少痛苦和压力：用拭子代替捕捉，用短暂探访代替关笼。
+SAFETY ||| SEGURIDAD ||| 安全
+What could go wrong? ||| ¿Qué podría salir mal? ||| 可能出什么问题？
+Every experiment has a safety step: who could be hurt, and where will the waste go? Acids are neutralised, not poured into streams. ||| Todo experimento tiene un paso de seguridad: ¿quién podría salir herido y adónde irán los desechos? Los ácidos se neutralizan, no se vierten en los arroyos. ||| 每个实验都有安全步骤：谁可能受伤？废物去哪里？酸要中和，不能倒进溪流。
+Moving a species to a new place is an experiment that cannot be undone: newcomers can spread disease or push out the locals. ||| Llevar una especie a un lugar nuevo es un experimento que no se puede deshacer: las recién llegadas pueden propagar enfermedades o desplazar a las locales. ||| 把一个物种迁到新地方，是无法撤销的实验：外来者可能传播疾病，或排挤本地物种。
+PEOPLE ||| PERSONAS ||| 人
+Who gains, who could be harmed? ||| ¿Quién gana, quién podría salir perjudicado? ||| 谁受益，谁可能受害？
+A discovery can be used well or badly (dual use). Scientists share responsibility for the uses they can foresee: they publish openly, warn about risks and help communities make rules. ||| Un descubrimiento puede usarse bien o mal (doble uso). En ciencia se comparte la responsabilidad por los usos que se pueden prever: se publica en abierto, se advierte de los riesgos y se ayuda a las comunidades a poner reglas. ||| 一项发现可以被善用，也可以被滥用（两用性）。科学家对能预见的用途负有一份责任：公开发表、提醒风险，并帮助社区制定规则。
+People see the same question differently, because of their culture, beliefs or needs. Listen, ask for consent, and explain your reasons. ||| Las personas ven la misma pregunta de distinta manera, por su cultura, sus creencias o sus necesidades. Escucha, pide consentimiento y explica tus razones. ||| 人们会因为文化、信仰或需要，对同一个问题有不同看法。要倾听，征得同意，并说明你的理由。
+There is often no single "right" answer. A good answer weighs the harms, the benefits, the alternatives and the people affected, and says why. ||| A menudo no hay una única respuesta "correcta". Una buena respuesta sopesa los daños, los beneficios, las alternativas y a las personas afectadas, y explica por qué. ||| 常常没有唯一“正确”的答案。好的答案会权衡伤害、益处、替代方案和受影响的人，并说明理由。
+The Voyage of the Beagle ||| El viaje del Beagle ||| 小猎犬号航海记
+Charles Darwin, 1809-1882 ||| Charles Darwin, 1809-1882 ||| 查尔斯·达尔文，1809-1882
+VOYAGE ||| VIAJE ||| 航行
+Five years around the world ||| Cinco años alrededor del mundo ||| 环游世界五年
+In 1831 a young Charles Darwin joined HMS Beagle as a naturalist. For five years he collected fossils, plants and animals, and filled notebook after notebook. ||| En 1831 un joven Charles Darwin se unió al HMS Beagle como naturalista. Durante cinco años reunió fósiles, plantas y animales, y llenó un cuaderno tras otro. ||| 1831 年，年轻的查尔斯·达尔文以博物学家的身份登上了小猎犬号。五年间，他收集化石、植物和动物，写满了一本又一本笔记。
+In the Galapagos Islands he noticed that mockingbirds were different on different islands, and that locals could tell which island a giant tortoise came from by its shell. ||| En las islas Galápagos notó que los cucuves eran distintos en cada isla, y que la gente del lugar podía saber de qué isla venía una tortuga gigante por su caparazón. ||| 在加拉帕戈斯群岛，他注意到不同岛上的嘲鸫各不相同，当地人还能从巨龟的甲壳看出它来自哪个岛。
+THE IDEA ||| LA IDEA ||| 想法
+Descent with modification ||| Descendencia con modificación ||| 后代渐变
+Back home, Darwin spent twenty years gathering evidence: pigeon breeding, barnacles, earthworms, letters from naturalists everywhere. ||| De vuelta en casa, Darwin pasó veinte años reuniendo evidencia: la cría de palomas, los percebes, las lombrices, cartas de naturalistas de todas partes. ||| 回到家后，达尔文花了二十年收集证据：鸽子育种、藤壶、蚯蚓，还有世界各地博物学家的来信。
+His idea: individuals vary, some variations help them survive and have offspring, and those variations are passed on. Over many generations species change and split. ||| Su idea: los individuos varían, algunas variaciones les ayudan a sobrevivir y tener descendencia, y esas variaciones se heredan. A lo largo de muchas generaciones las especies cambian y se dividen. ||| 他的想法是：个体之间存在差异，有些差异帮助它们生存和繁衍，这些差异会遗传下去。经过许多代，物种就会改变并分化。
+Alfred Russel Wallace reached the same idea independently. Both were presented together in 1858; On the Origin of Species came out in 1859. ||| Alfred Russel Wallace llegó a la misma idea por su cuenta. Las dos se presentaron juntas en 1858; El origen de las especies salió en 1859. ||| 阿尔弗雷德·拉塞尔·华莱士独立得出了同样的想法。两人的成果在 1858 年一同发表；《物种起源》于 1859 年出版。
+LESSON ||| LECCIÓN ||| 启示
+Darwin did not publish quickly. He looked for every observation that could break his idea, and wrote a whole chapter of "Difficulties on Theory". ||| Darwin no publicó rápido. Buscó cada observación que pudiera romper su idea, y escribió un capítulo entero de "Dificultades de la teoría". ||| 达尔文没有急于发表。他寻找每一个可能推翻自己想法的观察，还写了整整一章“学说的难点”。
+Careful notes, many individuals, many places: the habits of a good naturalist. ||| Notas cuidadosas, muchos individuos, muchos lugares: los hábitos de un buen naturalista. ||| 仔细的笔记、许多个体、许多地点：这是优秀博物学家的习惯。
+The Monk and the Peas ||| El monje y los guisantes ||| 修道士与豌豆
+Gregor Mendel, 1822-1884 ||| Gregor Mendel, 1822-1884 ||| 格雷戈尔·孟德尔，1822-1884
+PEAS ||| GUISANTES ||| 豌豆
+Eight years of counting ||| Ocho años contando ||| 八年的计数
+In a monastery garden in Brno, Gregor Mendel crossed pea plants with different traits: round or wrinkled seeds, yellow or green, tall or short. ||| En el huerto de un monasterio en Brno, Gregor Mendel cruzó plantas de guisante con rasgos distintos: semillas lisas o rugosas, amarillas o verdes, plantas altas o bajas. ||| 在布尔诺一座修道院的花园里，格雷戈尔·孟德尔让不同性状的豌豆杂交：圆粒或皱粒、黄色或绿色、高茎或矮茎。
+Between 1856 and 1863 he grew and counted thousands of plants. ||| Entre 1856 y 1863 cultivó y contó miles de plantas. ||| 1856 年到 1863 年间，他种植并统计了数千株植物。
+RATIOS ||| PROPORCIONES ||| 比率
+3 to 1 ||| 3 a 1 ||| 3 比 1
+When he crossed two hybrid plants, about 3 of every 4 offspring showed the dominant trait and 1 showed the hidden (recessive) one. Mendel saw this ratio again and again. ||| Cuando cruzaba dos plantas híbridas, alrededor de 3 de cada 4 descendientes mostraban el rasgo dominante y 1 mostraba el oculto (recesivo). Mendel vio esta proporción una y otra vez. ||| 当他让两株杂种植物杂交时，大约每 4 个后代中有 3 个显示显性性状，1 个显示隐藏的（隐性）性状。孟德尔一次又一次看到这个比率。
+He concluded that traits are carried by paired "factors" (today: genes), one from each parent. ||| Concluyó que los rasgos los llevan "factores" en pares (hoy: genes), uno de cada progenitor. ||| 他得出结论：性状由成对的“因子”（今天叫基因）携带，双亲各给一个。
+Mendel found the pattern because his samples were BIG. With ten plants, 3:1 would have looked like noise. ||| Mendel encontró el patrón porque sus muestras eran GRANDES. Con diez plantas, 3:1 habría parecido ruido. ||| 孟德尔能发现规律，是因为他的样本很大。只有十株植物的话，3:1 看起来就像噪音。
+His 1866 paper was almost ignored for 34 years. Good science is not always recognised at once. ||| Su artículo de 1866 fue casi ignorado durante 34 años. La buena ciencia no siempre se reconoce de inmediato. ||| 他 1866 年的论文几乎被忽视了 34 年。好的科学并不总是马上被认可。
+Photo 51 ||| Foto 51 ||| 51 号照片
+Rosalind Franklin and the shape of DNA ||| Rosalind Franklin y la forma del ADN ||| 罗莎琳德·富兰克林与 DNA 的形状
+X-RAYS ||| RAYOS X ||| X 射线
+Light through a crystal ||| Luz a través de un cristal ||| 穿过晶体的光
+Rosalind Franklin (1920-1958) was an expert in X-ray crystallography: shining X-rays through a crystal and reading the pattern they make to work out the shape of its molecules. ||| Rosalind Franklin (1920-1958) era experta en cristalografía de rayos X: hacer pasar rayos X por un cristal y leer el patrón que forman para deducir la forma de sus moléculas. ||| 罗莎琳德·富兰克林（1920-1958）是 X 射线晶体学专家：让 X 射线穿过晶体，解读它们形成的图案，从而推断分子的形状。
+In 1952 her team took a very sharp image of DNA, later called Photo 51. Its X-shaped pattern pointed to a helix. ||| En 1952 su equipo tomó una imagen muy nítida del ADN, más tarde llamada Foto 51. Su patrón en forma de X apuntaba a una hélice. ||| 1952 年，她的团队拍下了一张非常清晰的 DNA 图像，后来被称为 51 号照片。其 X 形图案指向螺旋结构。
+THE HELIX ||| LA HÉLICE ||| 螺旋
+James Watson and Francis Crick used her data, shown to them without her knowledge, to build their double-helix model of DNA in 1953. ||| James Watson y Francis Crick usaron sus datos, que les mostraron sin que ella lo supiera, para construir su modelo de doble hélice del ADN en 1953. ||| 詹姆斯·沃森和弗朗西斯·克里克在她不知情的情况下看到了她的数据，并据此在 1953 年建立了 DNA 双螺旋模型。
+The two strands pair up base by base, which explained how DNA can copy itself. ||| Las dos hebras se emparejan base a base, lo que explicó cómo el ADN puede copiarse a sí mismo. ||| 两条链按碱基逐一配对，这解释了 DNA 如何复制自身。
+Careful measurement can reveal a shape no one can see. ||| Una medición cuidadosa puede revelar una forma que nadie puede ver. ||| 仔细的测量能揭示一个没人能看见的形状。
+Science is done by people, and credit is not always shared fairly. Today Franklin's role is widely recognised. ||| La ciencia la hacen personas, y el crédito no siempre se reparte con justicia. Hoy el papel de Franklin está ampliamente reconocido. ||| 科学是由人做的，而署名并不总是公平分配。如今富兰克林的贡献已得到广泛承认。
+Nothing Is Lost ||| Nada se pierde ||| 什么也没有失去
+Antoine Lavoisier, 1743-1794 ||| Antoine Lavoisier, 1743-1794 ||| 安托万·拉瓦锡，1743-1794
+WEIGHING ||| PESAR ||| 称重
+The balance as a tool ||| La balanza como herramienta ||| 以天平为工具
+Antoine Lavoisier weighed everything before and after a reaction, even the gases, sealing his experiments in closed vessels. ||| Antoine Lavoisier pesaba todo antes y después de una reacción, incluso los gases, sellando sus experimentos en recipientes cerrados. ||| 安托万·拉瓦锡在反应前后称量一切，连气体也不例外，他把实验密封在封闭的容器里。
+He found that the total mass never changes: matter is rearranged, not created or destroyed. This is the conservation of mass. ||| Descubrió que la masa total nunca cambia: la materia se reordena, no se crea ni se destruye. Es la conservación de la masa. ||| 他发现总质量从不改变：物质只是重新排列，既不会被创造，也不会被消灭。这就是质量守恒。
+OXYGEN ||| OXÍGENO ||| 氧气
+Burning explained ||| La combustión explicada ||| 燃烧的解释
+Many chemists thought burning released a substance called phlogiston. Lavoisier showed that burning metals gain weight: they combine with a gas from the air, which he named oxygen. ||| Muchos químicos creían que al arder se liberaba una sustancia llamada flogisto. Lavoisier mostró que los metales que arden ganan peso: se combinan con un gas del aire, al que llamó oxígeno. ||| 许多化学家认为燃烧会释放一种叫“燃素”的物质。拉瓦锡证明金属燃烧后会变重：它们和空气中的一种气体结合了，他把这种气体命名为氧。
+Working with Marie-Anne Paulze Lavoisier, who drew the apparatus and translated papers, he helped turn chemistry into a science of measurement. ||| Junto a Marie-Anne Paulze Lavoisier, que dibujaba los aparatos y traducía artículos, ayudó a convertir la química en una ciencia de la medición. ||| 他与玛丽-安妮·波尔兹·拉瓦锡合作，她绘制实验装置、翻译论文，他们一起帮助化学成为一门测量的科学。
+A precise measurement can overturn a popular idea. ||| Una medición precisa puede derribar una idea popular. ||| 一次精确的测量就能推翻一个流行的观念。
+In a reaction, amounts matter: so many units of one substance react with so many of another. ||| En una reacción, las cantidades importan: tantas unidades de una sustancia reaccionan con tantas de otra. ||| 在反应中，数量很重要：一种物质的若干单位，和另一种物质的若干单位发生反应。
+Eureka! ||| ¡Eureka! ||| 尤里卡！
+Archimedes of Syracuse, about 287-212 BC ||| Arquímedes de Siracusa, hacia 287-212 a. C. ||| 叙拉古的阿基米德，约公元前 287-212 年
+THE LEGEND ||| LA LEYENDA ||| 传说
+The crown and the bath ||| La corona y el baño ||| 王冠与浴缸
+A famous story (probably a legend) says King Hiero asked Archimedes whether his crown was pure gold. Stepping into a bath, Archimedes saw the water rise and shouted "Eureka!": I have found it! ||| Una historia famosa (probablemente una leyenda) cuenta que el rey Hierón le preguntó a Arquímedes si su corona era de oro puro. Al meterse en un baño, Arquímedes vio subir el agua y gritó "¡Eureka!": ¡lo encontré! ||| 一个著名的故事（大概是传说）讲到，希伦国王问阿基米德他的王冠是不是纯金的。阿基米德踏进浴缸时看到水位上升，大喊“尤里卡！”：我找到了！
+Gold is denser than silver. A crown mixed with silver would push away more water than the same weight of pure gold. ||| El oro es más denso que la plata. Una corona mezclada con plata desplazaría más agua que el mismo peso de oro puro. ||| 金比银的密度大。掺了银的王冠，会比同样重的纯金排开更多的水。
+THE PRINCIPLE ||| EL PRINCIPIO ||| 原理
+Buoyancy ||| Flotabilidad ||| 浮力
+What Archimedes really wrote down: an object in a fluid is pushed up by a force equal to the weight of fluid it pushes aside. ||| Lo que Arquímedes escribió de verdad: un objeto en un fluido recibe un empuje hacia arriba igual al peso del fluido que desplaza. ||| 阿基米德真正写下的是：浸在流体中的物体，会受到一个向上的力，大小等于它排开的流体的重量。
+So an object floats in a fluid denser than itself, and sinks in a fluid lighter than itself. ||| Así, un objeto flota en un fluido más denso que él y se hunde en uno más liviano. ||| 所以物体在比自己密度大的流体中会浮起，在比自己轻的流体中会下沉。
+One clear principle explains ships, balloons, icebergs and floating creatures. ||| Un solo principio claro explica los barcos, los globos, los icebergs y las criaturas que flotan. ||| 一个清晰的原理就能解释船、气球、冰山和漂浮的生物。
+Measuring the Earth with a Stick ||| Medir la Tierra con un palo ||| 用一根木棍测量地球
+Eratosthenes, about 276-194 BC ||| Eratóstenes, hacia 276-194 a. C. ||| 埃拉托色尼，约公元前 276-194 年
+SHADOWS ||| SOMBRAS ||| 影子
+Two cities, one noon ||| Dos ciudades, un mediodía ||| 两座城市，同一个正午
+Eratosthenes heard that at noon on midsummer day, in the city of Syene, the sun shone straight down a well. In Alexandria, further north, a stick still cast a shadow. ||| Eratóstenes supo que al mediodía del solsticio de verano, en la ciudad de Siena, el sol iluminaba directo el fondo de un pozo. En Alejandría, más al norte, un palo todavía proyectaba sombra. ||| 埃拉托色尼听说，在夏至那天正午，赛伊尼城的阳光能直射井底。而在更北边的亚历山大城，一根木棍仍然投下影子。
+The shadow's angle was about one fiftieth of a full circle. ||| El ángulo de la sombra era alrededor de un cincuentavo de un círculo completo. ||| 影子的角度大约是一整圈的五十分之一。
+THE EARTH ||| LA TIERRA ||| 地球
+A round planet ||| Un planeta redondo ||| 圆形的星球
+If the Earth is round and the sun's rays are parallel, the distance between the cities must be one fiftieth of the Earth's circumference. ||| Si la Tierra es redonda y los rayos del sol son paralelos, la distancia entre las ciudades debe ser un cincuentavo de la circunferencia de la Tierra. ||| 如果地球是圆的，太阳光线是平行的，那么两城之间的距离就该是地球周长的五十分之一。
+His answer was remarkably close to the true size, more than 2,200 years ago. ||| Su respuesta fue notablemente cercana al tamaño real, hace más de 2.200 años. ||| 他的答案与真实大小非常接近，而那是两千两百多年前。
+A good assumption, a simple measurement and some mathematics can reach very far. ||| Una buena suposición, una medición sencilla y algo de matemáticas pueden llegar muy lejos. ||| 一个好的假设、一次简单的测量，加上一些数学，就能走得很远。
+Wash Your Hands ||| Lávate las manos ||| 洗手
+Ignaz Semmelweis, 1818-1865 ||| Ignaz Semmelweis, 1818-1865 ||| 伊格纳兹·塞麦尔维斯，1818-1865
+TWO WARDS ||| DOS SALAS ||| 两个病房
+A natural experiment ||| Un experimento natural ||| 一个自然实验
+In a Vienna hospital in the 1840s, many more mothers died of fever in the ward run by doctors than in the ward run by midwives. ||| En un hospital de Viena, en la década de 1840, morían de fiebre muchas más madres en la sala atendida por médicos que en la atendida por parteras. ||| 19 世纪 40 年代维也纳的一家医院里，由医生负责的病房里死于产褥热的母亲，比由助产士负责的病房多得多。
+Semmelweis compared the two wards, ruling out cause after cause. The doctors came straight from examining bodies; the midwives did not. ||| Semmelweis comparó las dos salas y fue descartando una causa tras otra. Los médicos llegaban directo de examinar cadáveres; las parteras no. ||| 塞麦尔维斯比较了两个病房，逐一排除各种原因。医生们刚检查完尸体就直接过来；助产士则不是。
+THE TEST ||| LA PRUEBA ||| 测试
+Chlorinated lime ||| Cal clorada ||| 漂白粉
+In 1847 he made doctors wash their hands in a chlorine solution. Deaths fell dramatically. ||| En 1847 hizo que los médicos se lavaran las manos con una solución de cloro. Las muertes bajaron drásticamente. ||| 1847 年，他让医生们用氯溶液洗手。死亡人数急剧下降。
+Many doctors rejected his idea: there was no germ theory yet, and the idea that they were the cause was unwelcome. ||| Muchos médicos rechazaron su idea: aún no existía la teoría de los gérmenes, y la idea de que ellos eran la causa no gustaba. ||| 许多医生拒绝接受他的想法：当时还没有细菌理论，而“自己就是病因”这种想法也不受欢迎。
+Compare groups that differ in ONE thing to find a cause. ||| Compara grupos que difieran en UNA sola cosa para encontrar una causa. ||| 比较只有一处不同的组，来找出原因。
+Good evidence can still be ignored. Scientists must be willing to be wrong. ||| Una buena evidencia igual puede ser ignorada. En ciencia hay que estar dispuesto a equivocarse. ||| 好的证据也可能被忽视。科学家必须愿意承认自己可能错了。
+Genes That Jump ||| Genes que saltan ||| 会跳的基因
+Barbara McClintock, 1902-1992 ||| Barbara McClintock, 1902-1992 ||| 芭芭拉·麦克林托克，1902-1992
+SPOTTED CORN ||| MAÍZ MOTEADO ||| 斑点玉米
+Patience with maize ||| Paciencia con el maíz ||| 对玉米的耐心
+Barbara McClintock studied maize (corn), whose kernels can be speckled with colour. For years she grew plants, crossed them, and looked at their chromosomes under the microscope. ||| Barbara McClintock estudió el maíz, cuyos granos pueden tener motas de color. Durante años cultivó plantas, las cruzó y miró sus cromosomas al microscopio. ||| 芭芭拉·麦克林托克研究玉米，玉米粒上可能带有彩色斑点。她多年来种植玉米、让它们杂交，并在显微镜下观察它们的染色体。
+In the 1940s she found that some pieces of DNA can MOVE to a new place in the chromosomes, switching nearby genes on or off. That explained the speckles. ||| En la década de 1940 descubrió que algunos trozos de ADN pueden MOVERSE a otro lugar de los cromosomas, encendiendo o apagando genes cercanos. Eso explicaba las motas. ||| 20 世纪 40 年代，她发现有些 DNA 片段能移动到染色体上的新位置，打开或关闭附近的基因。这解释了那些斑点。
+IGNORED ||| IGNORADA ||| 被忽视
+Too strange to believe ||| Demasiado extraño para creerlo ||| 奇怪得难以置信
+When she presented her "jumping genes" in 1951, many listeners did not understand or accept the idea. ||| Cuando presentó sus "genes saltarines" en 1951, mucha gente del público no entendió ni aceptó la idea. ||| 1951 年她介绍自己的“跳跃基因”时，许多听众没有理解，也不接受这个想法。
+Decades later, other scientists found jumping genes in bacteria, animals and people. In 1983 she received the Nobel Prize, alone. ||| Décadas después, otras personas de ciencia encontraron genes saltarines en bacterias, animales y personas. En 1983 recibió el Premio Nobel, sin compartirlo. ||| 几十年后，其他科学家在细菌、动物和人身上都发现了跳跃基因。1983 年，她独自获得了诺贝尔奖。
+Careful, patient observation of VARIATION can reveal a whole new mechanism. ||| Observar la VARIACIÓN con cuidado y paciencia puede revelar un mecanismo completamente nuevo. ||| 仔细、耐心地观察差异，能揭示一个全新的机制。
+Being rejected is not the same as being wrong. Evidence wins in the end, but it can take time. ||| Que te rechacen no es lo mismo que estar equivocado. La evidencia gana al final, pero puede tardar. ||| 被拒绝不等于错了。证据最终会胜出，但可能需要时间。
+Natural Selection in Four Steps ||| La selección natural en cuatro pasos ||| 四步看懂自然选择
+Evolution made simple ||| La evolución, sencilla ||| 简明进化论
+FOUR STEPS ||| CUATRO PASOS ||| 四个步骤
+Variation, inheritance, struggle, selection ||| Variación, herencia, lucha, selección ||| 变异、遗传、竞争、选择
+1. Individuals of a species VARY: size, colour, behaviour. ||| 1. Los individuos de una especie VARÍAN: tamaño, color, conducta. ||| 1. 同一物种的个体存在差异：大小、颜色、行为。
+2. Much of that variation is INHERITED from parents. ||| 2. Gran parte de esa variación se HEREDA de los progenitores. ||| 2. 这些差异很多是从双亲那里遗传来的。
+3. More young are born than can survive. ||| 3. Nacen más crías de las que pueden sobrevivir. ||| 3. 出生的幼崽比能存活下来的多。
+4. Those whose traits suit the environment survive and reproduce more. Their traits become more common. ||| 4. Quienes tienen rasgos adecuados al ambiente sobreviven y se reproducen más. Sus rasgos se vuelven más comunes. ||| 4. 性状适应环境的个体存活和繁殖得更多。它们的性状就变得更普遍。
+LINEAGES ||| LINAJES ||| 谱系
+Why species change with distance ||| Por qué las especies cambian con la distancia ||| 为什么物种随距离而变化
+When a population spreads into new land, the groups at the edge stop meeting the ones at home. Over many generations each group changes in its own way, and the lineage SPLITS. ||| Cuando una población se extiende a tierras nuevas, los grupos del borde dejan de encontrarse con los de casa. A lo largo de muchas generaciones cada grupo cambia a su manera, y el linaje SE DIVIDE. ||| 当一个种群扩散到新的土地，边缘的群体就不再和家乡的群体相遇。经过许多代，每个群体以自己的方式变化，谱系就分开了。
+Spread farther, and it splits again. So the farther you travel from where a family began, the more splits lie between the species there and their relatives at home. Darwin saw the same with the finches spread across the islands. ||| Si se extiende más lejos, se divide otra vez. Así, cuanto más te alejas de donde empezó una familia, más divisiones hay entre las especies de ahí y sus parientes de casa. Darwin vio lo mismo con los pinzones repartidos por las islas. ||| 扩散得更远，就再分一次。所以离一个家族的起源地越远，那里的物种和家乡亲缘之间的分化就越多。达尔文在散布于各岛的雀鸟身上也看到了同样的情形。
+Related species share more DNA the more recently they split. ||| Las especies emparentadas comparten más ADN cuanto más reciente es su separación. ||| 亲缘物种分开的时间越近，共有的 DNA 就越多。
+That is why sequencing a species and its relatives reveals its history. ||| Por eso secuenciar una especie y sus parientes revela su historia. ||| 所以对一个物种及其亲缘物种测序，就能揭示它的历史。
+Sequence a species AND its older or newer relative: lineage links tell how they evolved apart. ||| Secuencia una especie Y a su pariente más antiguo o más reciente: los vínculos de linaje cuentan cómo evolucionaron por separado. ||| 既对一个物种测序，也对它更古老或更新的亲缘物种测序：谱系联系会告诉你它们如何分别进化。
+Peacocks and Honest Signals ||| Pavos reales y señales honestas ||| 孔雀与诚实信号
+Sexual selection ||| Selección sexual ||| 性选择
+CHOOSY MATES ||| PAREJAS EXIGENTES ||| 挑剔的配偶
+Why so showy? ||| ¿Por qué tan vistosos? ||| 为什么这么炫？
+A peacock's tail is heavy and easy for predators to spot. Darwin's answer: peahens CHOOSE mates with impressive tails, so those genes spread anyway. This is sexual selection. ||| La cola del pavo real es pesada y fácil de ver para los depredadores. La respuesta de Darwin: las pavas ELIGEN parejas con colas impresionantes, así que esos genes se extienden de todos modos. Esto es la selección sexual. ||| 孔雀的尾巴很重，也很容易被捕食者发现。达尔文的答案是：雌孔雀会选择尾巴漂亮的配偶，所以这些基因照样扩散开来。这就是性选择。
+HONEST ||| HONESTAS ||| 诚实
+Signals that cannot be faked ||| Señales que no se pueden fingir ||| 无法伪造的信号
+Biologist Amotz Zahavi argued that costly ornaments are HONEST signals: only a healthy animal can afford them. ||| El biólogo Amotz Zahavi sostuvo que los adornos costosos son señales HONESTAS: solo un animal sano puede permitírselos. ||| 生物学家阿莫茨·扎哈维认为，代价高昂的装饰是诚实的信号：只有健康的动物才负担得起。
+Symmetry is another honest signal: an animal that grew up healthy tends to be more symmetrical. ||| La simetría es otra señal honesta: un animal que creció sano tiende a ser más simétrico. ||| 对称是另一种诚实信号：健康长大的动物往往更对称。
+NOT TOO MUCH ||| NI TANTO NI TAN POCO ||| 不多不少
+Stabilising preferences ||| Preferencias estabilizadoras ||| 稳定型偏好
+Some animals prefer an average size: very small mates may be weak, very large ones may be costly. Selection that favours the middle is called stabilising selection. ||| Algunos animales prefieren un tamaño promedio: las parejas muy pequeñas pueden ser débiles, las muy grandes pueden ser costosas. La selección que favorece el término medio se llama selección estabilizadora. ||| 有些动物偏爱中等大小：太小的配偶可能很弱，太大的可能代价很高。偏爱中间值的选择叫作稳定选择。
+Others prefer one extreme (directional selection). Which kind a species shows is something you can test. ||| Otros prefieren un extremo (selección direccional). Qué tipo muestra una especie es algo que puedes probar. ||| 另一些偏爱某个极端（定向选择）。一个物种属于哪种，是你可以测试的。
+Offer decoys that differ in only one trait to see which trait matters. ||| Ofrece señuelos que difieran en un solo rasgo para ver qué rasgo importa. ||| 用只有一个特征不同的诱饵模型，看看哪个特征起作用。
+If two suitors tie on the main trait, what decides? Test ties on purpose. ||| Si dos pretendientes empatan en el rasgo principal, ¿qué decide? Prueba empates a propósito. ||| 如果两个求偶者在主要特征上打平，由什么决定？有意地测试平局。
+Is the Meal Worth the Run? ||| ¿Vale la comida la carrera? ||| 这顿饭值得跑这一趟吗？
+Optimal foraging ||| Forrajeo óptimo ||| 最优觅食
+ENERGY ||| ENERGÍA ||| 能量
+Every chase has a cost ||| Toda persecución tiene un costo ||| 每次追逐都有代价
+A predator spends energy chasing prey. A big prey far away might be worth it; a tiny prey far away is not. ||| Un depredador gasta energía persiguiendo una presa. Una presa grande y lejana puede valer la pena; una diminuta y lejana, no. ||| 捕食者追猎物要耗费能量。远处的大猎物可能值得；远处的小猎物就不值得。
+Optimal foraging theory predicts that animals choose food that gives the most energy for the effort. ||| La teoría del forrajeo óptimo predice que los animales eligen la comida que da más energía por el esfuerzo. ||| 最优觅食理论预测，动物会选择付出同样努力能获得最多能量的食物。
+RULES OF THUMB ||| REGLAS PRÁCTICAS ||| 经验法则
+Simple decisions ||| Decisiones simples ||| 简单的决定
+Real animals do not do arithmetic, but evolution shapes simple rules: "chase only if close", "chase only if big", or a balance of size and distance. ||| Los animales reales no hacen cuentas, pero la evolución moldea reglas simples: "persigue solo si está cerca", "persigue solo si es grande", o un equilibrio entre tamaño y distancia. ||| 真实的动物不会算术，但进化塑造了简单的规则：“近才追”“大才追”，或者在大小和距离之间权衡。
+Rules that compare two variables (size against distance) need tests that vary both, one at a time. ||| Las reglas que comparan dos variables (tamaño frente a distancia) necesitan pruebas que varíen ambas, una a la vez. ||| 比较两个变量（大小对距离）的规则，需要分别改变两者的测试，一次改一个。
+Hold the distance fixed and change the size. Then hold the size fixed and change the distance. ||| Deja fija la distancia y cambia el tamaño. Luego deja fijo el tamaño y cambia la distancia. ||| 固定距离，改变大小。再固定大小，改变距离。
+Too Hot, Too Cold, Just Right ||| Muy caliente, muy frío, justo a punto ||| 太热、太冷、刚刚好
+RANGES ||| RANGOS ||| 范围
+Every species has limits ||| Toda especie tiene límites ||| 每个物种都有极限
+Each species survives and breeds only within a range of conditions: temperature, humidity, acidity. Outside it, the animal moves away. ||| Cada especie sobrevive y se reproduce solo dentro de un rango de condiciones: temperatura, humedad, acidez. Fuera de él, el animal se aleja. ||| 每个物种只在一定的条件范围内生存和繁殖：温度、湿度、酸度。超出范围，动物就会离开。
+In the early 1900s the ecologist Victor Shelford described these limits as a law of tolerance. ||| A principios del siglo XX el ecólogo Victor Shelford describió estos límites como una ley de tolerancia. ||| 20 世纪初，生态学家维克多·谢尔福德把这些极限描述为耐受性定律。
+FINDING THEM ||| ENCONTRARLOS ||| 找到它们
+Search for the edges ||| Busca los bordes ||| 寻找边界
+To find a range you need to know where it starts and where it ends. Testing only the middle tells you the animal likes it there, not how far its range goes. ||| Para encontrar un rango necesitas saber dónde empieza y dónde termina. Probar solo el medio te dice que al animal le gusta ahí, no hasta dónde llega su rango. ||| 要找到一个范围，你需要知道它从哪里开始、到哪里结束。只测中间，只能告诉你动物喜欢那里，却不知道它的范围有多大。
+Some species avoid a middle range instead: test both ends and the middle. ||| Algunas especies, en cambio, evitan un rango del medio: prueba los dos extremos y el medio. ||| 有些物种反而会避开中间的范围：两端和中间都要测试。
+Genes, Chromosomes and Variants ||| Genes, cromosomas y variantes ||| 基因、染色体与变异
+The code inside every cell ||| El código dentro de cada célula ||| 每个细胞里的密码
+DNA ||| ADN ||| DNA
+Instructions in a molecule ||| Instrucciones en una molécula ||| 写在分子里的指令
+DNA is a long molecule made of four kinds of units (bases). Their order is a code: the genes. ||| El ADN es una molécula larga hecha de cuatro tipos de unidades (bases). Su orden es un código: los genes. ||| DNA 是一种由四种单元（碱基）组成的长分子。它们的排列顺序就是密码：基因。
+Genes are packed into chromosomes. Many animals are diploid: they carry two copies of each chromosome, one from each parent. ||| Los genes están empaquetados en cromosomas. Muchos animales son diploides: tienen dos copias de cada cromosoma, una de cada progenitor. ||| 基因被打包在染色体里。许多动物是二倍体：每条染色体都有两份，双亲各给一份。
+VARIANTS ||| VARIANTES ||| 变异
+Small differences ||| Pequeñas diferencias ||| 微小的差异
+A mutation is a change in the DNA code. Most are harmless; some change how an animal looks or behaves. ||| Una mutación es un cambio en el código del ADN. La mayoría son inofensivas; algunas cambian cómo se ve o se comporta un animal. ||| 突变是 DNA 密码的改变。大多数无害；有些会改变动物的外表或行为。
+A variant carried by some individuals of a population explains why they behave differently from the rest. ||| Una variante que tienen algunos individuos de una población explica por qué se comportan distinto del resto. ||| 种群中某些个体携带的变异，解释了它们为什么和其他个体行为不同。
+Counting how many individuals carry a variant is population genetics. ||| Contar cuántos individuos tienen una variante es genética de poblaciones. ||| 统计有多少个体携带某种变异，就是群体遗传学。
+Acids, Bases and the pH Scale ||| Ácidos, bases y la escala de pH ||| 酸、碱与 pH 值
+A taste of chemistry ||| Una probadita de química ||| 化学初尝
+ACIDS ||| ÁCIDOS ||| 酸
+Sour and corrosive ||| Agrios y corrosivos ||| 酸味且有腐蚀性
+Acids release hydrogen ions (H+) in water. Lemon juice, vinegar and stomach acid are acids. A strong acid such as sulfuric acid (H2SO4) is dangerous. ||| Los ácidos liberan iones de hidrógeno (H+) en el agua. El jugo de limón, el vinagre y el ácido del estómago son ácidos. Un ácido fuerte como el ácido sulfúrico (H2SO4) es peligroso. ||| 酸在水中释放氢离子（H+）。柠檬汁、醋和胃酸都是酸。像硫酸（H2SO4）这样的强酸很危险。
+BASES ||| BASES ||| 碱
+Bitter and slippery ||| Amargas y resbalosas ||| 苦味且滑腻
+Bases take up hydrogen ions or release hydroxide ions (OH-). Baking soda (NaHCO3) is a mild base; caustic soda (NaOH) is a strong one. ||| Las bases captan iones de hidrógeno o liberan iones hidróxido (OH-). El bicarbonato (NaHCO3) es una base suave; la soda cáustica (NaOH) es una fuerte. ||| 碱会吸收氢离子或释放氢氧根离子（OH-）。小苏打（NaHCO3）是弱碱；烧碱（NaOH）是强碱。
+An acid and a base neutralise each other, making water and a salt. ||| Un ácido y una base se neutralizan entre sí y forman agua y una sal. ||| 酸和碱相互中和，生成水和盐。
+pH ||| pH ||| pH
+From 0 to 14 ||| De 0 a 14 ||| 从 0 到 14
+The pH scale measures acidity: pH 7 is neutral (pure water). Below 7 is acidic, above 7 is basic (alkaline). ||| La escala de pH mide la acidez: pH 7 es neutro (agua pura). Por debajo de 7 es ácido, por encima de 7 es básico (alcalino). ||| pH 值衡量酸度：pH 7 为中性（纯水）。低于 7 为酸性，高于 7 为碱性。
+Each step is a factor of ten: pH 3 is ten times more acidic than pH 4. ||| Cada paso es un factor de diez: pH 3 es diez veces más ácido que pH 4. ||| 每差一级就是十倍：pH 3 的酸性是 pH 4 的十倍。
+Many living things only tolerate a narrow band of pH. ||| Muchos seres vivos solo toleran una franja estrecha de pH. ||| 许多生物只能耐受很窄的 pH 范围。
+When a creature chooses pools by pH, test acidic, neutral and basic water before deciding. ||| Cuando una criatura elige charcas por su pH, prueba agua ácida, neutra y básica antes de decidir. ||| 当生物按 pH 选择水池时，先测试酸性、中性和碱性的水再下结论。
+Reading a Chemical Formula ||| Leer una fórmula química ||| 读懂化学式
+What the letters and numbers mean ||| Qué significan las letras y los números ||| 字母和数字代表什么
+ATOMS ||| ÁTOMOS ||| 原子
+Symbols for elements ||| Símbolos de los elementos ||| 元素符号
+Each letter stands for an element: H hydrogen, C carbon, N nitrogen, O oxygen, Na sodium, Ca calcium, S sulfur, Cl chlorine. ||| Cada letra representa un elemento: H hidrógeno, C carbono, N nitrógeno, O oxígeno, Na sodio, Ca calcio, S azufre, Cl cloro. ||| 每个字母代表一种元素：H 氢，C 碳，N 氮，O 氧，Na 钠，Ca 钙，S 硫，Cl 氯。
+A small number after a symbol tells how many atoms: H2O has 2 hydrogen and 1 oxygen. ||| Un número pequeño después de un símbolo dice cuántos átomos hay: H2O tiene 2 de hidrógeno y 1 de oxígeno. ||| 符号后面的小数字表示原子个数：H2O 有 2 个氢和 1 个氧。
+Counting atoms ||| Contar átomos ||| 数原子
+Glucose, C6H12O6, has 6 + 12 + 6 = 24 atoms: a big molecule. NaCl (table salt) has 2. ||| La glucosa, C6H12O6, tiene 6 + 12 + 6 = 24 átomos: una molécula grande. El NaCl (sal de mesa) tiene 2. ||| 葡萄糖 C6H12O6 有 6 + 12 + 6 = 24 个原子：是个大分子。NaCl（食盐）只有 2 个。
+Some properties depend on which elements are present (is there nitrogen?), others on size (how many atoms?). ||| Algunas propiedades dependen de qué elementos hay (¿hay nitrógeno?), otras del tamaño (¿cuántos átomos?). ||| 有些性质取决于含有哪些元素（有没有氮？），另一些取决于大小（有多少个原子？）。
+Compare compounds that differ in one way: same size but different elements, or same elements but different size. ||| Compara compuestos que difieran en una sola cosa: mismo tamaño pero distintos elementos, o mismos elementos pero distinto tamaño. ||| 比较只有一处不同的化合物：大小相同但元素不同，或元素相同但大小不同。
+Functional Groups and Smells ||| Grupos funcionales y olores ||| 官能团与气味
+Organic chemistry for noses ||| Química orgánica para narices ||| 给鼻子的有机化学
+CHAINS ||| CADENAS ||| 碳链
+Carbon backbones ||| Esqueletos de carbono ||| 碳骨架
+Organic molecules are built on chains of carbon atoms. C1 has one carbon, C5 has five. ||| Las moléculas orgánicas se construyen sobre cadenas de átomos de carbono. C1 tiene un carbono, C5 tiene cinco. ||| 有机分子建立在碳原子链上。C1 有一个碳，C5 有五个。
+Attached groups of atoms, called FUNCTIONAL GROUPS, give the molecule its character. ||| Los grupos de átomos unidos a ella, llamados GRUPOS FUNCIONALES, le dan su carácter a la molécula. ||| 连在上面的原子团叫作官能团，决定了分子的特性。
+GROUPS ||| GRUPOS ||| 官能团
+The usual suspects ||| Los sospechosos de siempre ||| 常见的几位
+-OH: alcohols (like ethanol). ||| -OH: alcoholes (como el etanol). ||| -OH：醇（比如乙醇）。
+-COOH: carboxylic acids (vinegar, the sharp smell of sweat). ||| -COOH: ácidos carboxílicos (el vinagre, el olor fuerte del sudor). ||| -COOH：羧酸（醋、汗水的刺鼻气味）。
+-CHO: aldehydes (almond, cinnamon). ||| -CHO: aldehídos (almendra, canela). ||| -CHO：醛（杏仁、肉桂）。
+-CO-: ketones (nail-polish remover). ||| -CO-: cetonas (quitaesmalte). ||| -CO-：酮（洗甲水）。
+-COO-: esters (the fruity smells of banana and pineapple). ||| -COO-: ésteres (los olores frutales del plátano y la piña). ||| -COO-：酯（香蕉和菠萝的果香）。
+VOLATILITY ||| VOLATILIDAD ||| 挥发性
+Short chains fly, long chains linger ||| Las cadenas cortas vuelan, las largas perduran ||| 短链飘散，长链留存
+Small molecules with short chains evaporate easily: their smell spreads fast but fades fast. Longer chains evaporate slowly: the scent lasts longer. ||| Las moléculas pequeñas de cadena corta se evaporan con facilidad: su olor se extiende rápido pero se desvanece rápido. Las cadenas más largas se evaporan despacio: el aroma dura más. ||| 短链的小分子容易挥发：气味扩散得快，消散得也快。较长的链挥发得慢：香味持续更久。
+A scent has a chain, a group and a strength. Change one of them at a time. ||| Un aroma tiene una cadena, un grupo y una intensidad. Cambia una de esas cosas a la vez. ||| 气味有碳链、官能团和强度。一次只改变其中一个。
+Recipes for Reactions ||| Recetas para reacciones ||| 反应的配方
+Stoichiometry without fear ||| Estequiometría sin miedo ||| 不用怕的化学计量学
+Fixed proportions ||| Proporciones fijas ||| 固定比例
+Reactions follow recipes: 2 molecules of hydrogen react with 1 of oxygen to make 2 of water. The numbers are called coefficients. ||| Las reacciones siguen recetas: 2 moléculas de hidrógeno reaccionan con 1 de oxígeno para formar 2 de agua. Los números se llaman coeficientes. ||| 反应遵循配方：2 个氢分子和 1 个氧分子反应生成 2 个水分子。这些数字叫作系数。
+Double the ingredients and you double the product, as long as nothing runs out. ||| Duplica los ingredientes y duplicas el producto, siempre que nada se acabe. ||| 原料加倍，产物也加倍，只要没有东西用完。
+LIMITING ||| LIMITANTE ||| 限量
+What runs out first ||| Lo que se acaba primero ||| 先用完的东西
+If one ingredient runs out, the reaction stops, however much of the other you add. The ingredient that runs out is the LIMITING REAGENT. ||| Si se acaba un ingrediente, la reacción se detiene, por más que agregues del otro. El ingrediente que se acaba es el REACTIVO LIMITANTE. ||| 如果一种原料用完了，反应就会停止，不管你再加多少另一种。用完的那种原料叫作限量反应物。
+EXCESS ||| EXCESO ||| 过量
+Neutralised first ||| Neutralizado primero ||| 先被中和
+Sometimes the first part of what you add is used up by something else, for example neutralised by a base already present. Only after that does the reaction you can see begin. ||| A veces la primera parte de lo que agregas la consume otra cosa, por ejemplo una base que ya estaba ahí la neutraliza. Solo después empieza la reacción que puedes ver. ||| 有时你加入的前一部分会被别的东西消耗掉，比如被已经存在的碱中和。之后你能看到的反应才开始。
+Graph product against amount added: a straight line, a line that levels off, or a line that starts late all mean different things. ||| Grafica el producto frente a la cantidad agregada: una línea recta, una línea que se aplana o una línea que empieza tarde significan cosas distintas. ||| 把产物和加入量画成图：直线、趋于平稳的线、起步较晚的线，各有不同的含义。
+Is the Mirror Fair? ||| ¿Es justo el espejo? ||| 镜子公平吗？
+Chien-Shiung Wu, 1912-1997 ||| Chien-Shiung Wu, 1912-1997 ||| 吴健雄，1912-1997
+A LAW ||| UNA LEY ||| 一条定律
+Left and right ||| Izquierda y derecha ||| 左与右
+For a long time physicists took it for granted that the laws of nature do not care about left and right: a process and its mirror image should happen in the same way. ||| Durante mucho tiempo en la física se dio por hecho que a las leyes de la naturaleza no les importa la izquierda ni la derecha: un proceso y su imagen en el espejo deberían ocurrir igual. ||| 很长时间里，物理学家都理所当然地认为自然规律不分左右：一个过程和它的镜像应该以同样的方式发生。
+In 1956 the theorists Tsung-Dao Lee and Chen-Ning Yang pointed out that nobody had actually TESTED this for one of nature's forces, the weak force. ||| En 1956 los teóricos Tsung-Dao Lee y Chen-Ning Yang señalaron que nadie lo había PROBADO de verdad para una de las fuerzas de la naturaleza, la fuerza débil. ||| 1956 年，理论物理学家李政道和杨振宁指出，对于自然界的一种力——弱力，从来没有人真正检验过这一点。
+Cold cobalt ||| Cobalto frío ||| 冷却的钴
+Chien-Shiung Wu, already famous for very careful experiments, designed the test: atoms of radioactive cobalt, cooled to near absolute zero and lined up by a magnet. ||| Chien-Shiung Wu, ya famosa por sus experimentos muy cuidadosos, diseñó la prueba: átomos de cobalto radiactivo, enfriados casi hasta el cero absoluto y alineados con un imán. ||| 以实验严谨著称的吴健雄设计了这个测试：把放射性钴原子冷却到接近绝对零度，再用磁铁让它们排列整齐。
+Early in 1957 her team reported that the particles flew out more in one direction than in its mirror image. The "law" was broken. ||| A comienzos de 1957 su equipo informó que las partículas salían más en una dirección que en su imagen en el espejo. La "ley" se había roto. ||| 1957 年初，她的团队报告说，粒子朝一个方向飞出的比朝镜像方向的多。这条“定律”被打破了。
+Lee and Yang won the Nobel Prize that year. Wu did not, although her experiment had settled the question; she later received many other honours. ||| Lee y Yang ganaron el Premio Nobel ese año. Wu no, aunque su experimento había zanjado la cuestión; más tarde recibió muchos otros honores. ||| 那一年李政道和杨振宁获得了诺贝尔奖。吴健雄却没有，尽管正是她的实验解决了这个问题；后来她获得了许多其他荣誉。
+Even an idea that EVERYONE believes is a hypothesis until someone tests it. ||| Incluso una idea que TODO EL MUNDO cree es una hipótesis hasta que alguien la prueba. ||| 即使是人人都相信的想法，在有人检验之前也只是一个假设。
+A careful experiment can overturn a law. ||| Un experimento cuidadoso puede derribar una ley. ||| 一个严谨的实验能推翻一条定律。
+The Dark Room ||| La cámara oscura ||| 暗室
+Ibn al-Haytham, about 965-1040 ||| Ibn al-Haytham, hacia 965-1040 ||| 伊本·海什木，约 965-1040
+TWO IDEAS ||| DOS IDEAS ||| 两种想法
+How do we see? ||| ¿Cómo vemos? ||| 我们是怎么看见的？
+Some ancient thinkers believed that the eye sends out rays that touch the things we see. Others believed something enters the eye. ||| Algunos pensadores antiguos creían que el ojo lanza rayos que tocan lo que vemos. Otros creían que algo entra en el ojo. ||| 有些古代思想家认为，眼睛发出光线去触碰我们看到的东西。另一些人认为是有东西进入了眼睛。
+Ibn al-Haytham, working in Cairo about a thousand years ago, decided to settle it with experiments rather than with arguments. ||| Ibn al-Haytham, que trabajaba en El Cairo hace unos mil años, decidió zanjarlo con experimentos y no con discusiones. ||| 大约一千年前在开罗工作的伊本·海什木，决定用实验而不是争论来解决这个问题。
+Light in a dark room ||| Luz en una habitación oscura ||| 暗室里的光
+He studied light passing through a small hole into a dark room, and showed that light travels in straight lines and that we see when light from an object enters the eye. ||| Estudió la luz que pasa por un agujero pequeño hacia una habitación oscura, y mostró que la luz viaja en línea recta y que vemos cuando la luz de un objeto entra en el ojo. ||| 他研究了光穿过小孔进入暗室的现象，证明了光沿直线传播，而我们之所以能看见，是因为物体发出的光进入了眼睛。
+His Book of Optics was translated into Latin and read by European scientists for centuries. ||| Su Libro de óptica se tradujo al latín y lo leyeron científicos europeos durante siglos. ||| 他的《光学之书》被译成拉丁文，欧洲科学家读了好几个世纪。
+He advised readers to question what they read, even from authors they admired, and to check it for themselves. ||| Aconsejaba cuestionar lo que se lee, incluso de autores admirados, y comprobarlo por cuenta propia. ||| 他建议读者质疑所读的内容，即使出自自己敬佩的作者，也要亲自验证。
+When two ideas disagree, design a test that only one of them can pass. ||| Cuando dos ideas no coinciden, diseña una prueba que solo una de ellas pueda pasar. ||| 当两个想法相互矛盾时，设计一个只有其中一个能通过的测试。
+Why Things Float ||| Por qué flotan las cosas ||| 东西为什么会浮
+Density and buoyancy ||| Densidad y flotabilidad ||| 密度与浮力
+Mass in a volume ||| Masa en un volumen ||| 一定体积里的质量
+Density is how much mass fits in a volume, measured in grams per millilitre (g/mL). Water is about 1.00 g/mL; sea water about 1.03; olive oil about 0.92. ||| La densidad es cuánta masa cabe en un volumen, medida en gramos por mililitro (g/mL). El agua tiene alrededor de 1,00 g/mL; el agua de mar, alrededor de 1,03; el aceite de oliva, alrededor de 0,92. ||| 密度是一定体积里有多少质量，单位是克每毫升（g/mL）。水约为 1.00 g/mL；海水约 1.03；橄榄油约 0.92。
+The rule ||| La regla ||| 规则
+An object floats in a liquid denser than itself and sinks in a liquid lighter than itself. If the densities are equal it hovers, neither rising nor sinking. ||| Un objeto flota en un líquido más denso que él y se hunde en uno más liviano. Si las densidades son iguales, queda suspendido, sin subir ni bajar. ||| 物体在比自己密度大的液体里浮起，在比自己轻的液体里下沉。如果密度相等，它就悬浮着，既不上升也不下沉。
+Fish adjust a gas-filled swim bladder to hover at the depth they like. ||| Los peces ajustan una vejiga natatoria llena de gas para quedarse a la profundidad que les gusta. ||| 鱼会调节充满气体的鳔，悬停在自己喜欢的深度。
+To find a threshold, narrow it down: try a low and a high value, then the middle, then the middle of the half that changed. ||| Para encontrar un umbral, acótalo: prueba un valor bajo y uno alto, luego el medio, luego el medio de la mitad que cambió. ||| 要找到阈值，就逐步缩小范围：先试一个低值和一个高值，再试中间，再试发生变化的那一半的中间。
+Bounces and Energy ||| Rebotes y energía ||| 弹跳与能量
+Where does the energy go? ||| ¿Adónde va la energía? ||| 能量去哪儿了？
+BOUNCE ||| REBOTE ||| 弹跳
+Never quite as high ||| Nunca tan alto ||| 永远达不到原来的高度
+A dropped ball never bounces back to the height it fell from. Some energy turns into heat and sound when it hits the ground. ||| Una pelota que cae nunca rebota hasta la altura desde la que cayó. Algo de energía se convierte en calor y sonido al chocar con el suelo. ||| 落下的球永远弹不回原来的高度。撞到地面时，一部分能量变成了热和声音。
+TWO KINDS ||| DOS TIPOS ||| 两种
+A share, or a fixed loss ||| Una fracción, o una pérdida fija ||| 按比例，还是固定损失
+Some balls keep a fixed SHARE of their energy: they bounce back to, say, 3/4 of the drop height, whatever the height. ||| Algunas pelotas conservan una FRACCIÓN fija de su energía: rebotan hasta, por ejemplo, 3/4 de la altura de caída, sea cual sea la altura. ||| 有些球保留固定比例的能量：不管从多高落下，都弹回比如 3/4 的高度。
+Others lose a fixed AMOUNT each time. The two look alike for small drops but differ for big ones. ||| Otras pierden una CANTIDAD fija cada vez. Las dos se parecen en caídas pequeñas pero difieren en las grandes. ||| 另一些每次损失固定的量。两者在小高度时看起来差不多，在大高度时就不同了。
+Physicists call the share the coefficient of restitution. ||| En física esa fracción se llama coeficiente de restitución. ||| 物理学家把这个比例叫作恢复系数。
+Compare a small drop and a big drop: a share and a fixed loss predict very different bounces for big drops. ||| Compara una caída pequeña y una grande: una fracción y una pérdida fija predicen rebotes muy distintos en las caídas grandes. ||| 比较小高度和大高度：对于大高度，按比例和固定损失预测的弹跳高度差别很大。
+Light, Colour and Energy ||| Luz, color y energía ||| 光、颜色与能量
+From red to violet ||| Del rojo al violeta ||| 从红到紫
+Frequency ||| Frecuencia ||| 频率
+Light is a wave. Its colour depends on its frequency: red is the lowest frequency we can see, violet the highest. ||| La luz es una onda. Su color depende de su frecuencia: el rojo es la frecuencia más baja que podemos ver, el violeta la más alta. ||| 光是一种波。它的颜色取决于频率：红色是我们能看到的最低频率，紫色是最高的。
+Higher frequency means each particle of light (photon) carries more energy. ||| Una frecuencia más alta significa que cada partícula de luz (fotón) lleva más energía. ||| 频率越高，每个光粒子（光子）携带的能量就越多。
+THRESHOLD ||| UMBRAL ||| 阈值
+Brightness is not enough ||| El brillo no basta ||| 光有亮度还不够
+Shine red light on certain metals and nothing happens, however bright the light. Shine blue light, even dim, and electrons fly off. ||| Si iluminas ciertos metales con luz roja no pasa nada, por brillante que sea. Si usas luz azul, aunque sea tenue, salen electrones disparados. ||| 用红光照射某些金属，不管光有多亮，都什么也不会发生。用蓝光照射，即使很暗，电子也会飞出来。
+Albert Einstein explained this photoelectric effect in 1905: what matters is the energy of each photon (its colour), not how many photons there are (brightness). ||| Albert Einstein explicó este efecto fotoeléctrico en 1905: lo que importa es la energía de cada fotón (su color), no cuántos fotones hay (el brillo). ||| 1905 年，阿尔伯特·爱因斯坦解释了这种光电效应：重要的是每个光子的能量（颜色），而不是光子的数量（亮度）。
+Change colour and brightness separately: does one matter, the other, or both? ||| Cambia el color y el brillo por separado: ¿importa uno, el otro, o los dos? ||| 分别改变颜色和亮度：是其中一个重要，另一个重要，还是两个都重要？
+Calls, Waves and Resonance ||| Llamados, ondas y resonancia ||| 叫声、波与共振
+The physics of sound ||| La física del sonido ||| 声音的物理学
+WAVES ||| ONDAS ||| 波
+Frequency and amplitude ||| Frecuencia y amplitud ||| 频率与振幅
+A sound wave has a frequency (how high the pitch is) and an amplitude (how loud it is). They are independent: a low note can be loud or soft. ||| Una onda sonora tiene una frecuencia (qué tan agudo es el tono) y una amplitud (qué tan fuerte es). Son independientes: una nota grave puede ser fuerte o suave. ||| 声波有频率（音调多高）和振幅（声音多响）。两者互相独立：低音可以很响，也可以很轻。
+RESONANCE ||| RESONANCIA ||| 共振
+Matching frequencies ||| Frecuencias que coinciden ||| 频率匹配
+Every object has a natural frequency. A wave at that same frequency makes it vibrate strongly: resonance. A singer can shatter a glass this way. ||| Todo objeto tiene una frecuencia natural. Una onda de esa misma frecuencia lo hace vibrar con fuerza: resonancia. Así alguien que canta puede romper una copa. ||| 每个物体都有固有频率。同频率的波会让它剧烈振动：这就是共振。歌手就能这样震碎玻璃杯。
+An animal tuned to its own frequency may respond most to calls close to it. ||| Un animal afinado a su propia frecuencia puede responder más a los llamados cercanos a ella. ||| 调谐到自身频率的动物，可能对接近这个频率的叫声反应最强。
+Hold the loudness fixed and change the pitch, then the other way around. ||| Deja fijo el volumen y cambia el tono, y luego al revés. ||| 保持响度不变，改变音高，然后反过来。
+The Rose Diagram ||| El diagrama de rosa ||| 玫瑰图
+Florence Nightingale, 1820-1910 ||| Florence Nightingale, 1820-1910 ||| 弗洛伦斯·南丁格尔，1820-1910
+COUNTING ||| CONTAR ||| 计数
+Data in a war hospital ||| Datos en un hospital de guerra ||| 战地医院里的数据
+Florence Nightingale is remembered as a nurse, but she was also a pioneering statistician. ||| A Florence Nightingale se la recuerda como enfermera, pero también fue pionera de la estadística. ||| 人们记得弗洛伦斯·南丁格尔是一名护士，但她也是一位开创性的统计学家。
+In the military hospitals of the Crimean War (1854-1856) she and others kept careful records of how soldiers died. ||| En los hospitales militares de la guerra de Crimea (1854-1856), ella y otras personas llevaron registros cuidadosos de cómo morían los soldados. ||| 在克里米亚战争（1854-1856）的军医院里，她和其他人仔细记录了士兵的死因。
+THE PICTURE ||| LA IMAGEN ||| 图表
+Showing the numbers ||| Mostrar los números ||| 展示数字
+The records showed that far more soldiers died from diseases such as cholera and typhus than from wounds. After a sanitary commission cleaned drains and improved ventilation in 1855, the death rate fell sharply. ||| Los registros mostraron que morían muchos más soldados por enfermedades como el cólera y el tifus que por heridas. Después de que una comisión sanitaria limpió los desagües y mejoró la ventilación en 1855, la tasa de mortalidad bajó bruscamente. ||| 记录显示，死于霍乱、斑疹伤寒等疾病的士兵远多于死于伤口的。1855 年一个卫生委员会清理了排水沟、改善了通风之后，死亡率急剧下降。
+To persuade the government, she drew the data as a "rose" (polar area) diagram, in which each slice of the circle is a month. In 1858 she became the first woman elected to the Royal Statistical Society. ||| Para convencer al gobierno, dibujó los datos como un diagrama de "rosa" (de área polar), en el que cada porción del círculo es un mes. En 1858 fue la primera mujer elegida en la Real Sociedad de Estadística. ||| 为了说服政府，她把数据画成“玫瑰图”（极区图），圆的每一片代表一个月。1858 年，她成为第一位入选皇家统计学会的女性。
+A clear picture of honest data can change what people decide. ||| Una imagen clara de datos honestos puede cambiar lo que la gente decide. ||| 用清晰的图表呈现诚实的数据，能改变人们的决定。
+Which of your notes would make a good chart? ||| ¿Cuáles de tus notas darían un buen gráfico? ||| 你的哪些笔记能做成好图表？
+Check the Machine ||| Revisa la máquina ||| 检查机器
+Katherine Johnson, 1918-2020 ||| Katherine Johnson, 1918-2020 ||| 凯瑟琳·约翰逊，1918-2020
+COMPUTERS ||| COMPUTADORAS ||| 计算员
+People who computed ||| Personas que calculaban ||| 做计算的人
+Before electronic computers were trusted, "computers" were people who did calculations by hand. Katherine Johnson was one of them at NASA's Langley centre, where Black women worked in a separate, segregated group at first. ||| Antes de que se confiara en las computadoras electrónicas, las "computadoras" eran personas que hacían cálculos a mano. Katherine Johnson fue una de ellas en el centro Langley de la NASA, donde al principio las mujeres negras trabajaban en un grupo aparte, segregado. ||| 在电子计算机被信任之前，“计算员”是用手做计算的人。凯瑟琳·约翰逊就是 NASA 兰利中心的一名计算员，起初那里的黑人女性被安排在一个隔离的单独小组里工作。
+She calculated the paths of spacecraft: where they would go and how to bring them safely home. ||| Calculaba las trayectorias de las naves espaciales: adónde irían y cómo traerlas de vuelta a salvo. ||| 她计算航天器的轨道：它们会飞向哪里，以及如何让它们安全返回。
+ONE MORE CHECK ||| UNA REVISIÓN MÁS ||| 再检查一次
+Before John Glenn became the first American to orbit the Earth in 1962, the orbit was calculated by a new electronic computer. Glenn asked for Katherine Johnson to check the numbers by hand. ||| Antes de que John Glenn fuera el primer estadounidense en orbitar la Tierra en 1962, la órbita la calculó una computadora electrónica nueva. Glenn pidió que Katherine Johnson revisara los números a mano. ||| 1962 年约翰·格伦成为第一个绕地球飞行的美国人之前，轨道是由一台新的电子计算机算出的。格伦要求让凯瑟琳·约翰逊亲手核对这些数字。
+She did, and they agreed. In 2015 she received the Presidential Medal of Freedom. ||| Lo hizo, y coincidían. En 2015 recibió la Medalla Presidencial de la Libertad. ||| 她核对了，结果一致。2015 年她获得了总统自由勋章。
+An independent check of a result, by another method, is how we come to trust it: that is REPLICATION. ||| Una revisión independiente de un resultado, con otro método, es como llegamos a confiar en él: eso es la REPLICACIÓN. ||| 用另一种方法独立检查一个结果，我们才会信任它：这就是重复验证。
+Multiples, Factors and Remainders ||| Múltiplos, divisores y restos ||| 倍数、因数与余数
+Number sense for naturalists ||| Sentido numérico para naturalistas ||| 博物学家的数感
+MULTIPLES ||| MÚLTIPLOS ||| 倍数
+Counting in steps ||| Contar de a saltos ||| 跳着数
+The multiples of 3 are 3, 6, 9, 12... A number is a multiple of 3 if it splits evenly into groups of 3. ||| Los múltiplos de 3 son 3, 6, 9, 12... Un número es múltiplo de 3 si se divide exactamente en grupos de 3. ||| 3 的倍数是 3、6、9、12……一个数如果能平均分成每组 3 个，就是 3 的倍数。
+Divisors (factors) go the other way: the divisors of 12 are 1, 2, 3, 4, 6 and 12. ||| Los divisores van al revés: los divisores de 12 son 1, 2, 3, 4, 6 y 12. ||| 因数则反过来：12 的因数是 1、2、3、4、6 和 12。
+REMAINDERS ||| RESTOS ||| 余数
+What is left over ||| Lo que sobra ||| 剩下的部分
+14 split into groups of 4 makes 3 groups with 2 left over: the remainder is 2. ||| 14 dividido en grupos de 4 da 3 grupos y sobran 2: el resto es 2. ||| 14 分成每组 4 个，得到 3 组，剩 2 个：余数是 2。
+Numbers with the same remainder form a family: 2, 6, 10, 14... all leave 2 when divided by 4. ||| Los números con el mismo resto forman una familia: 2, 6, 10, 14... todos dejan 2 al dividirlos por 4. ||| 余数相同的数组成一个家族：2、6、10、14……除以 4 都余 2。
+If a creature likes 6 and 12, it might like multiples of 2, of 3, or of 6. Find a number that separates those ideas (like 9 or 8). ||| Si a una criatura le gustan el 6 y el 12, podrían gustarle los múltiplos de 2, de 3 o de 6. Busca un número que separe esas ideas (como el 9 o el 8). ||| 如果一只生物喜欢 6 和 12，它可能喜欢 2 的倍数、3 的倍数或 6 的倍数。找一个能区分这些想法的数（比如 9 或 8）。
+Primes, Squares and Triangles ||| Primos, cuadrados y triángulos ||| 质数、平方数与三角形数
+Numbers with personality ||| Números con personalidad ||| 有个性的数
+PRIMES ||| PRIMOS ||| 质数
+Only two divisors ||| Solo dos divisores ||| 只有两个因数
+A prime has exactly two divisors, 1 and itself: 2, 3, 5, 7, 11, 13... Euclid proved about 2,300 years ago that there are infinitely many. ||| Un primo tiene exactamente dos divisores, el 1 y él mismo: 2, 3, 5, 7, 11, 13... Euclides demostró hace unos 2.300 años que hay infinitos. ||| 质数恰好有两个因数：1 和它本身：2、3、5、7、11、13……大约 2300 年前，欧几里得就证明了质数有无穷多个。
+SQUARES ||| CUADRADOS ||| 平方数
+Square numbers come from arranging dots in a square: 1, 4, 9, 16, 25... ||| Los números cuadrados salen de ordenar puntos en un cuadrado: 1, 4, 9, 16, 25... ||| 平方数来自把点排成正方形：1、4、9、16、25……
+TRIANGLES ||| TRIÁNGULOS ||| 三角形数
+Triangular numbers come from stacking dots in a triangle: 1, 3, 6, 10, 15, 21... ||| Los números triangulares salen de apilar puntos en un triángulo: 1, 3, 6, 10, 15, 21... ||| 三角形数来自把点堆成三角形：1、3、6、10、15、21……
+A story says the young Carl Friedrich Gauss added 1 to 100 in seconds by pairing numbers: 50 pairs of 101 make 5050. ||| Una historia cuenta que el joven Carl Friedrich Gauss sumó del 1 al 100 en segundos emparejando números: 50 pares de 101 dan 5050. ||| 有个故事说，少年卡尔·弗里德里希·高斯把数字两两配对，几秒钟就算出了 1 加到 100：50 对 101，得 5050。
+Patterns in Sequences ||| Patrones en las sucesiones ||| 数列中的规律
+Arithmetic, geometric and Fibonacci ||| Aritméticas, geométricas y de Fibonacci ||| 等差、等比与斐波那契
+ARITHMETIC ||| ARITMÉTICA ||| 等差
+Add the same each time ||| Suma lo mismo cada vez ||| 每次加同样的数
+2, 5, 8, 11... adds 3 each step. This is an arithmetic sequence. On a graph it is a straight line. ||| 2, 5, 8, 11... suma 3 en cada paso. Es una sucesión aritmética. En un gráfico es una línea recta. ||| 2、5、8、11……每步加 3。这是等差数列。画在图上是一条直线。
+GEOMETRIC ||| GEOMÉTRICA ||| 等比
+Multiply the same each time ||| Multiplica por lo mismo cada vez ||| 每次乘同样的数
+3, 6, 12, 24... doubles each step: a geometric sequence. It grows slowly at first, then explosively. ||| 3, 6, 12, 24... se duplica en cada paso: una sucesión geométrica. Crece despacio al principio y luego de forma explosiva. ||| 3、6、12、24……每步翻倍：这是等比数列。开始增长很慢，后来就爆发式增长。
+FIBONACCI ||| FIBONACCI ||| 斐波那契
+Add the last two ||| Suma los dos últimos ||| 把前两个相加
+1, 1, 2, 3, 5, 8, 13... each number is the sum of the two before. Leonardo of Pisa (Fibonacci) described it in 1202 with a puzzle about rabbits. ||| 1, 1, 2, 3, 5, 8, 13... cada número es la suma de los dos anteriores. Leonardo de Pisa (Fibonacci) la describió en 1202 con un acertijo sobre conejos. ||| 1、1、2、3、5、8、13……每个数都是前两个数之和。比萨的列奥纳多（斐波那契）在 1202 年用一道关于兔子的谜题描述了它。
+It appears in sunflower seeds and pine cones. ||| Aparece en las semillas del girasol y en las piñas. ||| 它出现在向日葵籽和松果里。
+The first few terms can fit several patterns: 1, 2, 4 could be doubling, or adding 1 then 2 then 3. Look further along before deciding. ||| Los primeros términos pueden encajar con varios patrones: 1, 2, 4 podría ser duplicar, o sumar 1, luego 2, luego 3. Mira más adelante antes de decidir. ||| 前几项可能符合好几种规律：1、2、4 可能是翻倍，也可能是依次加 1、2、3。往后多看几项再决定。
+Finding the Rule ||| Encontrar la regla ||| 找出规则
+From examples to a general law ||| De los ejemplos a una ley general ||| 从例子到普遍规律
+MANY RULES ||| MUCHAS REGLAS ||| 许多规则
+Few points, many patterns ||| Pocos puntos, muchos patrones ||| 点少，规律多
+Through any two points you can draw a straight line, and also many curves. A few examples are always compatible with more than one rule. ||| Por dos puntos cualesquiera puedes trazar una línea recta, y también muchas curvas. Unos pocos ejemplos siempre son compatibles con más de una regla. ||| 过任意两点可以画一条直线，也可以画许多曲线。少数几个例子总是能和不止一条规则相容。
+CHOOSING ||| ELEGIR ||| 选择
+Simple first, then test ||| Primero lo simple, luego prueba ||| 先简单，再测试
+Scientists often start with the simplest rule that fits (this is called Occam's razor), then hunt for the example that would prove it wrong. ||| En ciencia a menudo se empieza con la regla más simple que encaja (esto se llama la navaja de Ockham) y luego se busca el ejemplo que la demostraría falsa. ||| 科学家常常从符合的最简单规则开始（这叫奥卡姆剃刀），然后去寻找能证明它是错的例子。
+A rule is never proven by examples, only made more trustworthy by surviving tests. ||| Una regla nunca se demuestra con ejemplos; solo se vuelve más confiable al sobrevivir a las pruebas. ||| 规则永远无法被例子证明，只能通过经受住测试而变得更可信。
+TIES ||| EMPATES ||| 平局
+Rules with two parts ||| Reglas de dos partes ||| 两部分的规则
+Some rules have a main condition and a tie-breaker: "choose the bigger total; if the totals are equal, choose the bigger product". ||| Algunas reglas tienen una condición principal y un desempate: "elige la suma mayor; si las sumas son iguales, elige el producto mayor". ||| 有些规则有一个主条件和一个打破平局的条件：“选和更大的；如果和相等，就选积更大的”。
+To see a tie-breaker you must test cases where the main condition gives a TIE. ||| Para ver un desempate tienes que probar casos donde la condición principal dé EMPATE. ||| 要看到打破平局的条件，你必须测试主条件打平的案例。

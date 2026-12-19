@@ -1,0 +1,241 @@
+# Stage 5d: lab materials and reactions (gen/materials.js). Pure formulas need no key.
+# English ||| Spanish ||| Chinese
+
+Geology ||| Geología ||| 地质学
+Entomology ||| Entomología ||| 昆虫学
+Marine biology ||| Biología marina ||| 海洋生物学
+Medicine ||| Medicina ||| 医学
+Microbiology ||| Microbiología ||| 微生物学
+HYDROGEN ||| HIDRÓGENO ||| 氢
+The lightest element. Two H atoms are in every water molecule. ||| El elemento más liviano. Hay dos átomos de H en cada molécula de agua. ||| 最轻的元素。每个水分子里有两个氢原子。
+feeds fire ||| aviva el fuego ||| 助燃
+Makes up a fifth of the air. Fire and breathing need it. ||| Forma una quinta parte del aire. El fuego y la respiración lo necesitan. ||| 占空气的五分之一。燃烧和呼吸都需要它。
+CARBON ||| CARBONO ||| 碳
+The backbone of every living thing. Soot and diamond are both pure carbon. ||| La columna vertebral de todo ser vivo. El hollín y el diamante son carbono puro. ||| 一切生物的骨架。烟灰和钻石都是纯碳。
+NITROGEN ||| NITRÓGENO ||| 氮
+Most of the air. Plants need it, but cannot take it from the air themselves. ||| La mayor parte del aire. Las plantas lo necesitan, pero no pueden tomarlo del aire por sí solas. ||| 空气的主要成分。植物需要它，却不能自己从空气中获取。
+SODIUM ||| SODIO ||| 钠
+reacts with water ||| reacciona con el agua ||| 遇水反应
+A soft metal that fizzes in water. Half of table salt. ||| Un metal blando que burbujea en el agua. La mitad de la sal de mesa. ||| 一种在水中嘶嘶冒泡的软金属。食盐的一半。
+CHLORINE ||| CLORO ||| 氯
+A choking green gas. Joined to sodium it becomes harmless salt. ||| Un gas verde asfixiante. Unido al sodio se vuelve sal inofensiva. ||| 一种令人窒息的绿色气体。和钠结合就成了无害的盐。
+CALCIUM ||| CALCIO ||| 钙
+Bones, shells and chalk are full of calcium. ||| Los huesos, las conchas y la tiza están llenos de calcio. ||| 骨头、贝壳和粉笔里都富含钙。
+SULFUR ||| AZUFRE ||| 硫
+Yellow, smelly when it burns. Found near volcanoes. ||| Amarillo, huele mal al arder. Se encuentra cerca de los volcanes. ||| 黄色，燃烧时有臭味。在火山附近能找到。
+IRON ||| HIERRO ||| 铁
+Strong and magnetic. It rusts in wet air. ||| Fuerte y magnético. Se oxida en el aire húmedo. ||| 坚固且有磁性。在潮湿空气中会生锈。
+COPPER ||| COBRE ||| 铜
+Carries electricity better than almost anything. Wires are copper. ||| Conduce la electricidad mejor que casi cualquier cosa. Los cables son de cobre. ||| 导电能力几乎胜过一切。电线就是铜做的。
+POTASSIUM ||| POTASIO ||| 钾
+A metal even wilder than sodium. Plants need it to grow. ||| Un metal aún más reactivo que el sodio. Las plantas lo necesitan para crecer. ||| 比钠还活泼的金属。植物生长需要它。
+MAGNESIUM ||| MAGNESIO ||| 镁
+burns bright ||| arde brillante ||| 燃烧明亮
+Burns with a blinding white light. ||| Arde con una luz blanca enceguecedora. ||| 燃烧时发出耀眼的白光。
+Two hydrogens and one oxygen. Dissolves more things than any other liquid. ||| Dos hidrógenos y un oxígeno. Disuelve más cosas que cualquier otro líquido. ||| 两个氢和一个氧。能溶解的东西比任何其他液体都多。
+TABLE SALT ||| SAL DE MESA ||| 食盐
+Draws water out of microbes: salted food keeps. ||| Saca el agua de los microbios: la comida salada se conserva. ||| 把微生物里的水吸出来：腌过的食物能保存。
+CARBON DIOXIDE ||| DIÓXIDO DE CARBONO ||| 二氧化碳
+puts out fire ||| apaga el fuego ||| 灭火
+What you breathe out. Heavier than air: it smothers flames. ||| Lo que exhalas. Más pesado que el aire: sofoca las llamas. ||| 你呼出的气体。比空气重：能闷灭火焰。
+METHANE ||| METANO ||| 甲烷
+Swamp gas. Burns cleanly: a fuel. ||| Gas de pantano. Arde limpio: un combustible. ||| 沼气。燃烧干净：是一种燃料。
+AMMONIA ||| AMONÍACO ||| 氨
+Pungent. Plants turn it into protein: the base of fertilisers. ||| Penetrante. Las plantas lo convierten en proteína: la base de los fertilizantes. ||| 气味刺鼻。植物把它变成蛋白质：是肥料的基础。
+HYDROCHLORIC ACID ||| ÁCIDO CLORHÍDRICO ||| 盐酸
+A strong acid. Your stomach makes it to digest food. ||| Un ácido fuerte. Tu estómago lo produce para digerir la comida. ||| 一种强酸。你的胃会分泌它来消化食物。
+LYE ||| LEJÍA ||| 碱液
+A strong base. Turns fats into soap. ||| Una base fuerte. Convierte las grasas en jabón. ||| 一种强碱。能把脂肪变成肥皂。
+Shells and limestone. Neutralises acid soils. ||| Conchas y piedra caliza. Neutraliza los suelos ácidos. ||| 贝壳和石灰石。能中和酸性土壤。
+RUST ||| ÓXIDO ||| 铁锈
+Iron that met oxygen. A red pigment since the Stone Age. ||| Hierro que se encontró con el oxígeno. Un pigmento rojo desde la Edad de Piedra. ||| 遇到氧气的铁。从石器时代起就是红色颜料。
+COPPER SULFATE ||| SULFATO DE COBRE ||| 硫酸铜
+blue crystal ||| cristal azul ||| 蓝色晶体
+kills fungi ||| mata hongos ||| 杀真菌
+Bright blue. Farmers spray it on vines against fungus. ||| Azul brillante. En el campo se rocía sobre las vides contra los hongos. ||| 亮蓝色。农民把它喷在葡萄藤上防治真菌。
+SALTPETER ||| SALITRE ||| 硝石
+Feeds plants nitrogen and potassium at once. ||| Alimenta a las plantas con nitrógeno y potasio a la vez. ||| 同时给植物提供氮和钾。
+MAGNESIA ||| MAGNESIA ||| 氧化镁
+white powder ||| polvo blanco ||| 白色粉末
+What is left when magnesium burns. Settles an upset stomach. ||| Lo que queda cuando arde el magnesio. Calma el malestar de estómago. ||| 镁燃烧后剩下的东西。能缓解肠胃不适。
+BAKING SODA ||| BICARBONATO ||| 小苏打
+weak base ||| base débil ||| 弱碱
+Releases CO2 with acid: it makes cakes rise. ||| Libera CO2 con ácido: hace subir los pasteles. ||| 遇酸释放 CO2：能让蛋糕膨起。
+GLUCOSE ||| GLUCOSA ||| 葡萄糖
+The sugar every cell burns for energy. Plants make it from CO2 and water. ||| El azúcar que toda célula quema para obtener energía. Las plantas la fabrican con CO2 y agua. ||| 每个细胞燃烧来获取能量的糖。植物用 CO2 和水制造它。
+ETHANOL ||| ETANOL ||| 乙醇
+Made by yeast from sugar. Kills germs on skin. ||| Lo produce la levadura a partir del azúcar. Mata los gérmenes de la piel. ||| 由酵母用糖制成。能杀死皮肤上的细菌。
+CALCIUM CHLORIDE ||| CLORURO DE CALCIO ||| 氯化钙
+melts ice ||| derrite el hielo ||| 融冰
+Pulls water from the air; spread on icy roads. ||| Atrae el agua del aire; se esparce en los caminos con hielo. ||| 从空气中吸收水分；撒在结冰的路上。
+MAGNET ||| IMÁN ||| 磁铁
+Lodestone from the creature's shell. Points north if it can swing. ||| Magnetita del caparazón de la criatura. Apunta al norte si puede girar. ||| 来自生物外壳的磁石。能自由转动时会指向北方。
+bends light ||| desvía la luz ||| 折射光线
+A clear, curved disc. Two of them make distant things close. ||| Un disco transparente y curvo. Dos de ellos acercan las cosas lejanas. ||| 一个透明的弧形圆片。两片就能让远处的东西变近。
+Stretches in proportion to the force (Hooke's law). ||| Se estira en proporción a la fuerza (ley de Hooke). ||| 伸长量与力成正比（胡克定律）。
+QUARTZ CRYSTAL ||| CRISTAL DE CUARZO ||| 石英晶体
+Squeeze it and it makes a tiny voltage; give it a voltage and it ticks. ||| Apriétalo y genera un voltaje diminuto; dale voltaje y hace tic. ||| 挤压它会产生微小的电压；给它加电压，它就会滴答振动。
+MIRROR SCALE ||| ESCAMA ESPEJO ||| 镜面鳞片
+A scale so smooth it reflects almost all light. ||| Una escama tan lisa que refleja casi toda la luz. ||| 一片光滑得几乎能反射所有光线的鳞片。
+PRISM ||| PRISMA ||| 棱镜
+splits light ||| separa la luz ||| 分光
+Splits white light into a rainbow. ||| Separa la luz blanca en un arcoíris. ||| 把白光分成彩虹。
+PRIME SPOTS ||| MANCHAS PRIMAS ||| 质数斑点
+Spots in prime numbers: only divisible by 1 and themselves. ||| Manchas en números primos: solo divisibles por 1 y por sí mismos. ||| 斑点数是质数：只能被 1 和自身整除。
+FIBONACCI SPIRAL ||| ESPIRAL DE FIBONACCI ||| 斐波那契螺旋
+Each number is the sum of the two before it. ||| Cada número es la suma de los dos anteriores. ||| 每个数都是前两个数之和。
+GOLDEN RATIO ||| PROPORCIÓN ÁUREA ||| 黄金比例
+The ratio Fibonacci numbers creep towards. ||| La proporción a la que se acercan los números de Fibonacci. ||| 斐波那契数逐渐趋近的比例。
+SYMMETRY ||| SIMETRÍA ||| 对称
+A pattern that looks the same after a flip or a turn. ||| Un patrón que se ve igual después de voltearlo o girarlo. ||| 翻转或旋转后看起来一样的图案。
+FRACTAL ||| FRACTAL ||| 分形
+The same shape at every scale, like a fern or a coastline. ||| La misma forma a todas las escalas, como un helecho o una costa. ||| 在每种尺度上都是同样的形状，像蕨叶或海岸线。
+TESSELLATION ||| TESELADO ||| 镶嵌
+no gaps ||| sin huecos ||| 没有空隙
+Shapes that cover a plane with no gaps: hexagons, triangles, squares. ||| Formas que cubren un plano sin dejar huecos: hexágonos, triángulos, cuadrados. ||| 能无缝铺满平面的形状：六边形、三角形、正方形。
+DOUBLING ||| DUPLICACIÓN ||| 翻倍
+Each step twice the last. Grows faster than you expect. ||| Cada paso el doble del anterior. Crece más rápido de lo que esperas. ||| 每一步都是上一步的两倍。增长得比你想的还快。
+Fed to the young. Bacteria can turn it into yogurt. ||| Alimenta a las crías. Las bacterias pueden convertirla en yogur. ||| 用来喂养幼崽。细菌能把它变成酸奶。
+WOOL ||| LANA ||| 羊毛
+Keratin fibres that trap air. ||| Fibras de queratina que atrapan aire. ||| 能锁住空气的角蛋白纤维。
+SEEDS ||| SEMILLAS ||| 种子
+Ground into flour; full of starch. ||| Se muelen en harina; llenas de almidón. ||| 磨成面粉；富含淀粉。
+FAT ||| GRASA ||| 脂肪
+Stored energy. With lye it becomes soap. ||| Energía almacenada. Con lejía se vuelve jabón. ||| 储存的能量。加碱液就变成肥皂。
+POLLEN ||| POLEN ||| 花粉
+Male cells of plants. Bees collect it. ||| Células masculinas de las plantas. Las abejas lo recogen. ||| 植物的雄性细胞。蜜蜂会采集它。
+HONEY ||| MIEL ||| 蜂蜜
+Nectar that bees thicken. So sugary that microbes cannot live in it. ||| Néctar que las abejas espesan. Tan azucarada que los microbios no pueden vivir en ella. ||| 蜜蜂浓缩的花蜜。糖分高到微生物无法在里面生存。
+SILK ||| SEDA ||| 丝
+Protein thread, stronger than steel of the same weight. ||| Hilo de proteína, más resistente que el acero del mismo peso. ||| 蛋白质丝线，比同等重量的钢还结实。
+BEESWAX ||| CERA DE ABEJA ||| 蜂蜡
+Bees build combs from it. Makes the best candles. ||| Las abejas construyen panales con ella. Da las mejores velas. ||| 蜜蜂用它筑巢脾。能做最好的蜡烛。
+CHITIN ||| QUITINA ||| 几丁质
+The armour of insects and crabs. ||| La armadura de insectos y cangrejos. ||| 昆虫和螃蟹的盔甲。
+LUCIFERIN ||| LUCIFERINA ||| 荧光素
+glows with O2 ||| brilla con O2 ||| 遇 O2 发光
+With oxygen and an enzyme it gives cold light. ||| Con oxígeno y una enzima da luz fría. ||| 和氧气、一种酶一起发出冷光。
+WEAKENED GERM ||| GERMEN DEBILITADO ||| 减毒病菌
+triggers immunity ||| activa la inmunidad ||| 激发免疫
+A germ made harmless. The body learns to recognise it. ||| Un germen vuelto inofensivo. El cuerpo aprende a reconocerlo. ||| 被弄得无害的病菌。身体学会识别它。
+YEAST ||| LEVADURA ||| 酵母
+ferments sugar ||| fermenta el azúcar ||| 发酵糖
+A fungus: eats sugar, makes CO2 and ethanol. ||| Un hongo: come azúcar y produce CO2 y etanol. ||| 一种真菌：吃糖，产生 CO2 和乙醇。
+LACTIC BACTERIA ||| BACTERIAS LÁCTICAS ||| 乳酸菌
+sours milk ||| agria la leche ||| 使牛奶变酸
+Turn the sugar of milk into acid: yogurt and cheese. ||| Convierten el azúcar de la leche en ácido: yogur y queso. ||| 把奶中的糖变成酸：做成酸奶和奶酪。
+PENICILLIUM MOULD ||| MOHO PENICILLIUM ||| 青霉菌
+kills bacteria ||| mata bacterias ||| 杀死细菌
+The mould in which Fleming saw bacteria die (1928). ||| El moho en el que Fleming vio morir bacterias (1928). ||| 弗莱明看到细菌死去的那种霉菌（1928）。
+NITROGEN FIXERS ||| FIJADORES DE NITRÓGENO ||| 固氮菌
+fix nitrogen ||| fijan nitrógeno ||| 固氮
+Bacteria that pull nitrogen out of the air for plants. ||| Bacterias que sacan nitrógeno del aire para las plantas. ||| 为植物从空气中获取氮的细菌。
+HEMATITE ||| HEMATITA ||| 赤铁矿
+iron ore ||| mineral de hierro ||| 铁矿石
+Iron ore. Heat it with carbon and iron comes out. ||| Mineral de hierro. Calentado con carbono, sale hierro. ||| 铁矿石。和碳一起加热就能炼出铁。
+CALCITE ||| CALCITA ||| 方解石
+fizzes in acid ||| burbujea en ácido ||| 遇酸冒泡
+The mineral of limestone and shells. Fizzes in acid. ||| El mineral de la piedra caliza y las conchas. Burbujea en ácido. ||| 石灰石和贝壳的矿物。遇酸会冒泡。
+PYRITE ||| PIRITA ||| 黄铁矿
+fool's gold ||| oro de los tontos ||| 愚人金
+Golden cubes of iron and sulfur. ||| Cubos dorados de hierro y azufre. ||| 铁和硫组成的金色立方体。
+MALACHITE ||| MALAQUITA ||| 孔雀石
+Green copper ore. ||| Mineral de cobre verde. ||| 绿色的铜矿石。
+HALITE ||| HALITA ||| 岩盐
+Rock salt, left by dried-up seas. ||| Sal gema, dejada por mares secos. ||| 干涸的海洋留下的岩盐。
+AMBER ||| ÁMBAR ||| 琥珀
+fossil resin ||| resina fósil ||| 化石树脂
+Tree resin turned to stone. Sometimes an insect is trapped inside. ||| Resina de árbol convertida en piedra. A veces hay un insecto atrapado dentro. ||| 变成石头的树脂。有时里面困着一只昆虫。
+Hydrogen burns in oxygen: a pop, and drops of water. ||| El hidrógeno arde en oxígeno: un estallido y gotas de agua. ||| 氢在氧中燃烧：砰的一声，出现水珠。
+A wild metal and a toxic gas make... harmless table salt. ||| Un metal salvaje y un gas tóxico forman... inofensiva sal de mesa. ||| 一种活泼的金属加一种有毒的气体，竟变成……无害的食盐。
+Carbon burns completely. ||| El carbono arde por completo. ||| 碳完全燃烧。
+The simplest fuel. ||| El combustible más simple. ||| 最简单的燃料。
+The Haber process (1909) does this at high pressure, and feeds half the world. ||| El proceso de Haber (1909) lo hace a alta presión, y alimenta a medio mundo. ||| 哈伯法（1909）在高压下实现这一反应，养活了半个世界。
+Dissolved in water: a strong acid. ||| Disuelto en agua: un ácido fuerte. ||| 溶于水：一种强酸。
+A strong base. ||| Una base fuerte. ||| 一种强碱。
+What shells are made of. ||| De lo que están hechas las conchas. ||| 贝壳的成分。
+Slow burning: iron meets oxygen. ||| Combustión lenta: el hierro se encuentra con el oxígeno. ||| 缓慢的燃烧：铁遇到氧。
+Brilliant blue crystals. ||| Cristales de un azul brillante. ||| 亮蓝色的晶体。
+A fertiliser, and once the secret of gunpowder. ||| Un fertilizante, y en otro tiempo el secreto de la pólvora. ||| 一种肥料，也曾是火药的秘密。
+A blinding white flash. ||| Un destello blanco enceguecedor. ||| 耀眼的白色闪光。
+Baking soda. ||| Bicarbonato. ||| 小苏打。
+Photosynthesis, done by hand: every atom of carbon, hydrogen and oxygen is still there. ||| Fotosíntesis hecha a mano: cada átomo de carbono, hidrógeno y oxígeno sigue ahí. ||| 手工完成的光合作用：每个碳、氢、氧原子都还在。
+Acid + base = salt + water. The two corrosive liquids cancel out: NEUTRALISATION. ||| Ácido + base = sal + agua. Los dos líquidos corrosivos se anulan: NEUTRALIZACIÓN. ||| 酸 + 碱 = 盐 + 水。两种腐蚀性液体相互抵消：这叫中和。
+It foams: the CO2 escapes as bubbles. ||| Hace espuma: el CO2 escapa en burbujas. ||| 起泡了：CO2 变成气泡逸出。
+Acid eats chalk: why acid rain damages statues. ||| El ácido se come la tiza: por eso la lluvia ácida daña las estatuas. ||| 酸会腐蚀粉笔：这就是酸雨损坏雕像的原因。
+2 Fe2O3 + 3 C -> 4 Fe + 3 CO2 (heat) ||| 2 Fe2O3 + 3 C -> 4 Fe + 3 CO2 (calor) ||| 2 Fe2O3 + 3 C -> 4 Fe + 3 CO2（加热）
+Smelting: carbon steals the oxygen from iron ore. The Iron Age began here. ||| Fundición: el carbono le roba el oxígeno al mineral de hierro. Aquí comenzó la Edad del Hierro. ||| 冶炼：碳夺走铁矿石中的氧。铁器时代就从这里开始。
+CALCITE (CaCO3) -> CHALK (CaCO3) ||| CALCITA (CaCO3) -> TIZA (CaCO3) ||| 方解石 (CaCO3) -> 粉笔 (CaCO3)
+Same formula, different look: the mineral calcite IS chalk, crushed. Only its form changes. ||| Misma fórmula, distinto aspecto: el mineral calcita ES tiza, triturada. Solo cambia su forma. ||| 同样的化学式，不同的样子：方解石矿物就是被压碎的粉笔。只是形态变了。
+Green stone in, red copper out: how copper was first found. ||| Entra piedra verde, sale cobre rojo: así se descubrió el cobre. ||| 放进绿色的石头，出来红色的铜：人们最早就是这样发现铜的。
+NaCl -> Na + Cl (electricity) ||| NaCl -> Na + Cl (electricidad) ||| NaCl -> Na + Cl（通电）
+Electrolysis splits molten salt into its elements. ||| La electrólisis separa la sal fundida en sus elementos. ||| 电解把熔融的盐分解成它的元素。
+FeS2 -> Fe + 2 S (heat) ||| FeS2 -> Fe + 2 S (calor) ||| FeS2 -> Fe + 2 S（加热）
+Roasted fool's gold gives iron and sulfur. ||| El oro de los tontos tostado da hierro y azufre. ||| 焙烧愚人金能得到铁和硫。
+LENS + LENS -> TELESCOPE ||| LUPA + LUPA -> TELESCOPIO ||| 放大镜 + 放大镜 -> 望远镜
+Galileo pointed one at Jupiter in 1610 and saw four moons. ||| Galileo apuntó uno hacia Júpiter en 1610 y vio cuatro lunas. ||| 1610 年，伽利略用它对准木星，看到了四颗卫星。
+MAGNET + IRON NEEDLE -> COMPASS ||| IMÁN + AGUJA DE HIERRO -> BRÚJULA ||| 磁铁 + 铁针 -> 指南针
+A magnetised needle swings to face north. ||| Una aguja imantada gira hasta apuntar al norte. ||| 磁化的针会转向北方。
+Cu | acid | Fe -> BATTERY ||| Cu | ácido | Fe -> PILA ||| Cu | 酸 | Fe -> 电池
+Two different metals in acid: Volta's pile (1800). Electrons flow from iron to copper. ||| Dos metales distintos en ácido: la pila de Volta (1800). Los electrones fluyen del hierro al cobre. ||| 酸中的两种不同金属：伏打电堆（1800）。电子从铁流向铜。
+MAGNET + COPPER COIL + SPRING -> DYNAMO ||| IMÁN + BOBINA DE COBRE + RESORTE -> DINAMO ||| 磁铁 + 铜线圈 + 弹簧 -> 发电机
+Spin a coil near a magnet and a current flows (Faraday, 1831). ||| Haz girar una bobina cerca de un imán y fluye una corriente (Faraday, 1831). ||| 在磁铁附近转动线圈，就会产生电流（法拉第，1831）。
+PRISM + LENS -> SPECTROSCOPE ||| PRISMA + LUPA -> ESPECTROSCOPIO ||| 棱镜 + 放大镜 -> 分光镜
+Every substance shines its own colours: a fingerprint of light. ||| Cada sustancia brilla con sus propios colores: una huella digital de luz. ||| 每种物质都发出自己独特的颜色：光的指纹。
+SPRING + MIRROR -> SPRING BALANCE ||| RESORTE + ESPEJO -> DINAMÓMETRO ||| 弹簧 + 镜子 -> 弹簧秤
+Weighs things by how far a spring stretches; a mirror on the spring throws a light beam on a scale, so tiny stretches show. ||| Pesa las cosas según cuánto se estira un resorte; un espejo en el resorte proyecta un haz de luz sobre una escala, así se notan los estiramientos diminutos. ||| 根据弹簧伸长多少来称重；弹簧上的镜子把一束光投到刻度上，微小的伸长也能看出来。
+QUARTZ + COPPER -> QUARTZ CLOCK ||| CUARZO + COBRE -> RELOJ DE CUARZO ||| 石英 + 铜 -> 石英钟
+Quartz ticks 32,768 times a second when a voltage drives it. ||| El cuarzo vibra 32.768 veces por segundo cuando lo impulsa un voltaje. ||| 加上电压时，石英每秒振动 32768 次。
+PRIMES x PRIMES -> CODEBOOK ||| PRIMOS x PRIMOS -> LIBRO DE CLAVES ||| 质数 x 质数 -> 密码本
+Multiplying two big primes is easy; undoing it is very hard. Internet security works this way. ||| Multiplicar dos primos grandes es fácil; deshacerlo es muy difícil. Así funciona la seguridad en internet. ||| 把两个大质数相乘很容易；反过来分解却非常难。互联网安全就是这样运作的。
+DOUBLING + RATIO -> SLIDE RULE ||| DUPLICACIÓN + PROPORCIÓN -> REGLA DE CÁLCULO ||| 翻倍 + 比例 -> 计算尺
+Logarithms turn multiplying into adding: the slide rule took people to the Moon. ||| Los logaritmos convierten la multiplicación en suma: la regla de cálculo llevó gente a la Luna. ||| 对数把乘法变成加法：计算尺把人类送上了月球。
+SYMMETRY + GRID -> GRAPH PAPER ||| SIMETRÍA + CUADRÍCULA -> PAPEL CUADRICULADO ||| 对称 + 网格 -> 方格纸
+A grid makes patterns in data visible. ||| Una cuadrícula hace visibles los patrones de los datos. ||| 网格让数据中的规律显现出来。
+FRACTAL + GRID -> SURVEY MAP ||| FRACTAL + CUADRÍCULA -> MAPA TOPOGRÁFICO ||| 分形 + 网格 -> 测绘地图
+Coastlines are fractals: the closer you look, the longer they get. ||| Las costas son fractales: cuanto más de cerca miras, más largas se vuelven. ||| 海岸线是分形：看得越仔细，它就越长。
+FIBONACCI + GOLDEN RATIO -> SEED PLANNER ||| FIBONACCI + PROPORCIÓN ÁUREA -> PLANIFICADOR DE SIEMBRA ||| 斐波那契 + 黄金比例 -> 播种规划器
+Sunflowers pack seeds at the golden angle: no gaps, no waste. ||| Los girasoles acomodan sus semillas en el ángulo áureo: sin huecos, sin desperdicio. ||| 向日葵以黄金角排列种子：没有空隙，没有浪费。
+FAT + NaOH -> SOAP ||| GRASA + NaOH -> JABÓN ||| 脂肪 + NaOH -> 肥皂
+Saponification: soap grabs grease with one end and water with the other. ||| Saponificación: el jabón agarra la grasa con un extremo y el agua con el otro. ||| 皂化：肥皂的一端抓住油脂，另一端抓住水。
+MILK + LACTIC BACTERIA -> YOGURT ||| LECHE + BACTERIAS LÁCTICAS -> YOGUR ||| 牛奶 + 乳酸菌 -> 酸奶
+The bacteria eat the milk sugar and make acid: the milk thickens and keeps. ||| Las bacterias comen el azúcar de la leche y producen ácido: la leche se espesa y se conserva. ||| 细菌吃掉奶中的糖并产生酸：牛奶变稠，还能保存。
+FLOUR + YEAST + WATER -> BREAD + CO2 ||| HARINA + LEVADURA + AGUA -> PAN + CO2 ||| 面粉 + 酵母 + 水 -> 面包 + CO2
+The yeast breathes out CO2 and the dough rises. ||| La levadura exhala CO2 y la masa sube. ||| 酵母呼出 CO2，面团就发起来了。
+Fermentation: count the atoms, they all add up. ||| Fermentación: cuenta los átomos, todos cuadran. ||| 发酵：数一数原子，全都对得上。
+PENICILLIUM + SUGAR BROTH -> PENICILLIN ||| PENICILLIUM + CALDO AZUCARADO -> PENICILINA ||| 青霉菌 + 糖肉汤 -> 青霉素
+Fleming's mould, grown in broth. It kills bacteria, NOT viruses. ||| El moho de Fleming, cultivado en caldo. Mata bacterias, NO virus. ||| 在肉汤里培养的弗莱明霉菌。它能杀死细菌，但不能杀死病毒。
+NITROGEN FIXERS + SEEDS -> INOCULATED SEEDS ||| FIJADORES DE NITRÓGENO + SEMILLAS -> SEMILLAS INOCULADAS ||| 固氮菌 + 种子 -> 接种种子
+Bacteria on the roots feed the plant nitrogen from the air. ||| Las bacterias de las raíces alimentan a la planta con nitrógeno del aire. ||| 根上的细菌把空气中的氮供给植物。
+NH3 + KNO3 -> FERTILISER ||| NH3 + KNO3 -> FERTILIZANTE ||| NH3 + KNO3 -> 肥料
+Nitrogen and potassium for your gardens. ||| Nitrógeno y potasio para tus huertos. ||| 给你菜园的氮和钾。
+WEAKENED GERM + WATER -> VACCINE ||| GERMEN DEBILITADO + AGUA -> VACUNA ||| 减毒病菌 + 水 -> 疫苗
+Jenner (1796): a harmless version teaches the body to fight the real thing. ||| Jenner (1796): una versión inofensiva enseña al cuerpo a combatir la de verdad. ||| 詹纳（1796）：无害的版本教会身体对抗真正的病菌。
+BEESWAX + SILK WICK -> CANDLE ||| CERA DE ABEJA + MECHA DE SEDA -> VELA ||| 蜂蜡 + 丝绸灯芯 -> 蜡烛
+Wax melts, climbs the wick and burns. ||| La cera se derrite, sube por la mecha y arde. ||| 蜡熔化，沿着灯芯上升并燃烧。
+SILK + ETHANOL -> STERILE SUTURE ||| SEDA + ETANOL -> SUTURA ESTÉRIL ||| 丝 + 乙醇 -> 无菌缝线
+Silk thread, disinfected, to close wounds. ||| Hilo de seda desinfectado para cerrar heridas. ||| 消过毒的丝线，用来缝合伤口。
+HONEY + POLLEN -> BEE BREAD ||| MIEL + POLEN -> PAN DE ABEJA ||| 蜂蜜 + 花粉 -> 蜂粮
+What bees feed their larvae. Creatures love it. ||| Lo que las abejas dan a sus larvas. A las criaturas les encanta. ||| 蜜蜂喂给幼虫的食物。生物们都爱吃。
+LUCIFERIN + O -> COLD LIGHT ||| LUCIFERINA + O -> LUZ FRÍA ||| 荧光素 + O -> 冷光
+Light without heat, as deep-sea animals make it. ||| Luz sin calor, como la producen los animales de las profundidades. ||| 不发热的光，就像深海动物发出的那样。
+2 Mg + 2 O -> 2 MgO + LIGHT ||| 2 Mg + 2 O -> 2 MgO + LUZ ||| 2 Mg + 2 O -> 2 MgO + 光
+Old cameras used burning magnesium as a flash. ||| Las cámaras antiguas usaban magnesio ardiendo como flash. ||| 老式相机用燃烧的镁作闪光灯。
+NaCl + H2O -> BRINE ||| NaCl + H2O -> SALMUERA ||| NaCl + H2O -> 盐水
+Salt draws the water out of microbes: food kept in brine does not spoil. ||| La sal saca el agua de los microbios: la comida en salmuera no se echa a perder. ||| 盐把微生物里的水吸出来：泡在盐水里的食物不会变质。
+CH4 + 4 O -> CO2 + 2 H2O + HEAT ||| CH4 + 4 O -> CO2 + 2 H2O + CALOR ||| CH4 + 4 O -> CO2 + 2 H2O + 热
+Burning swamp gas: count the atoms, nothing is lost. ||| Quemar gas de pantano: cuenta los átomos, nada se pierde. ||| 燃烧沼气：数一数原子，一个也没少。
+Fe2O3 + OIL -> RED PAINT ||| Fe2O3 + ACEITE -> PINTURA ROJA ||| Fe2O3 + 油 -> 红色颜料
+Rust ground in oil: the red of cave paintings, 40,000 years ago. ||| Óxido molido en aceite: el rojo de las pinturas rupestres, hace 40.000 años. ||| 研磨在油里的铁锈：四万年前洞穴壁画的红色。
+CuSO4 + WATER -> FUNGICIDE SPRAY ||| CuSO4 + AGUA -> FUNGICIDA EN SPRAY ||| CuSO4 + 水 -> 杀菌喷剂
+Copper sulfate in water stops fungi: farmers have sprayed vines with it since 1880. ||| El sulfato de cobre en agua frena los hongos: en el campo se rocían las vides con él desde 1880. ||| 溶在水里的硫酸铜能抑制真菌：农民从 1880 年起就用它喷洒葡萄藤。
+WOOL + WATER (rubbed) -> FELT ||| LANA + AGUA (frotada) -> FIELTRO ||| 羊毛 + 水（揉搓）-> 毛毡
+Wet wool, rubbed: the tiny scales on each fibre lock together. ||| Lana mojada y frotada: las escamitas de cada fibra se traban entre sí. ||| 揉搓湿羊毛：每根纤维上的细小鳞片会互相咬合。
+CHITIN + NaOH -> CHITOSAN ||| QUITINA + NaOH -> QUITOSANO ||| 几丁质 + NaOH -> 壳聚糖
+Lye turns insect armour into chitosan, which stops bleeding: it is used in wound dressings. ||| La lejía convierte la armadura de los insectos en quitosano, que detiene el sangrado: se usa en apósitos para heridas. ||| 碱液把昆虫的盔甲变成壳聚糖，它能止血：被用在伤口敷料中。
+CaCl2 + H2O -> HEAT PACK ||| CaCl2 + H2O -> COMPRESA CALIENTE ||| CaCl2 + H2O -> 暖宝宝
+Calcium chloride gives off heat as it dissolves: squeeze the pack and it warms your hands. ||| El cloruro de calcio desprende calor al disolverse: aprieta la compresa y te calienta las manos. ||| 氯化钙溶解时会放热：捏一下暖包，就能暖手。
+MgO + H2O -> MILK OF MAGNESIA ||| MgO + H2O -> LECHE DE MAGNESIA ||| MgO + H2O -> 镁乳
+Magnesium hydroxide neutralises stomach acid: a base against an acid. ||| El hidróxido de magnesio neutraliza el ácido del estómago: una base contra un ácido. ||| 氢氧化镁能中和胃酸：用碱对抗酸。
+AMBER + WOOL (rubbed) -> CHARGED ROD ||| ÁMBAR + LANA (frotada) -> VARA CARGADA ||| 琥珀 + 羊毛（摩擦）-> 带电棒
+Rubbed amber pulls bits of straw. The Greek for amber, elektron, gave its name to electricity. ||| El ámbar frotado atrae trocitos de paja. La palabra griega para ámbar, elektron, le dio su nombre a la electricidad. ||| 摩擦过的琥珀能吸起碎稻草。希腊语中的琥珀 elektron，就是“电”这个词的由来。

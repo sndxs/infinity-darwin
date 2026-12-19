@@ -1,0 +1,613 @@
+# Stage 5c: bio-inspired technology, parts, essences and products (gen/techdata.js).
+# English ||| Spanish ||| Chinese
+
+THE TESTS ||| LAS PRUEBAS ||| 测试
+Root Sense ||| Sentido de raíz ||| 根感
+shed claw sheath ||| vaina de garra mudada ||| 脱落的爪鞘
+earth musk ||| almizcle de tierra ||| 泥土麝香
+soil probes ||| sondas de suelo ||| 土壤探针
+Claw Trowel ||| Pala de garra ||| 爪形铲
+Digs open supply crates without breaking what is inside. ||| Abre las cajas de suministros sin romper lo que hay dentro. ||| 挖开补给箱，却不弄坏里面的东西。
+Scent Map ||| Mapa de olores ||| 气味地图
+Smells buried supplies the way it smells buried roots. ||| Huele los suministros enterrados como huele las raíces enterradas. ||| 像嗅出埋在地下的根一样，嗅出埋起来的补给。
+Burrow Compass ||| Brújula de madriguera ||| 洞穴罗盘
+Feels the ground: you glide through tall grass and its creatures come closer. ||| Siente el suelo: te deslizas entre la hierba alta y sus criaturas se acercan. ||| 感知地面：你能在高草中穿行自如，草地生物也会靠近。
+Grain Sorter ||| Clasificador de granos ||| 谷粒分拣器
+dropped seed cache ||| reserva de semillas caída ||| 掉落的种子储藏
+grain oil ||| aceite de grano ||| 谷物油
+seed mix ||| mezcla de semillas ||| 混合种子
+Pouch Feeder ||| Comedero de bolsa ||| 颊囊喂食器
+Sorts seeds as you walk and packs them into bait. ||| Clasifica semillas mientras caminas y las empaca como cebo. ||| 边走边分拣种子，把它们装成诱饵。
+Treat Dispenser ||| Dispensador de golosinas ||| 零食分发器
+Releases the exact grains grassland creatures love. ||| Suelta justo los granos que les encantan a las criaturas del pastizal. ||| 撒出草原生物最爱的那些谷粒。
+Harvest Mill ||| Molino de cosecha ||| 丰收磨坊
+Your mill design, built and run by the BIOTECH LAB: you earn a royalty on the seed mix it sells. ||| Tu diseño de molino, construido y operado por el LAB. BIOTECNOLÓGICO: ganas regalías por la mezcla de semillas que vende. ||| 你设计的磨坊，由生物技术实验室建造和运营：它卖出的混合种子，你都能拿到分成。
+Ambush Optics ||| Óptica de emboscada ||| 伏击光学
+shed eyelid scale ||| escama de párpado mudada ||| 脱落的眼睑鳞片
+eye-shine oil ||| aceite de brillo ocular ||| 眼反光油
+night lenses ||| lentes nocturnos ||| 夜视镜片
+Stalker's Monocle ||| Monóculo de acecho ||| 潜伏者单片镜
+Catches one more detail the moment you meet a creature. ||| Capta un detalle más en cuanto te encuentras con una criatura. ||| 遇到生物的那一刻，多捕捉到一个细节。
+Leaf Blind ||| Escondite de hojas ||| 树叶掩体
+You watch unseen: your first OBSERVE costs no patience. ||| Observas sin ser visto: tu primer OBSERVAR no gasta paciencia. ||| 你在暗中观察：第一次观察不消耗耐心。
+Predator Eye ||| Ojo de depredador ||| 捕食者之眼
+Spots the rare ones, and catches one case that breaks a wrong idea. ||| Detecta a los raros y capta un caso que rompe una idea equivocada. ||| 发现稀有的个体，并抓住一个能推翻错误想法的案例。
+Spore Culture ||| Cultivo de esporas ||| 孢子培养
+spore sac ||| saco de esporas ||| 孢子囊
+mycelium ||| micelio ||| 菌丝体
+mushroom cultures ||| cultivos de hongos ||| 蘑菇培养物
+Culture Dish ||| Placa de cultivo ||| 培养皿
+Grows cells from what creatures shed while you watch them. ||| Cultiva células de lo que sueltan las criaturas mientras las observas. ||| 在你观察生物时，用它们脱落的东西培养细胞。
+Antiseptic Mould ||| Moho antiséptico ||| 抗菌霉菌
+A mould whose juice kills germs on your hands: no fevers from sick animals. ||| Un moho cuyo jugo mata los gérmenes de tus manos: no te dan fiebres los animales enfermos. ||| 一种霉菌，汁液能杀死你手上的细菌：不会再被生病的动物传染发烧。
+Living Lab ||| Laboratorio vivo ||| 活体实验室
+A self-growing swab culture: new swabs sprout as you walk. ||| Un cultivo de hisopos que crece solo: brotan hisopos nuevos mientras caminas. ||| 一种会自己生长的拭子培养物：你走路时就会长出新拭子。
+Water Cell ||| Célula de agua ||| 储水细胞
+shed winter coat ||| pelaje de invierno mudado ||| 脱落的冬毛
+body salt water ||| agua salada corporal ||| 体内盐水
+Fat Canteen ||| Cantimplora de grasa ||| 脂肪水壶
+Never thirsty: you cross desert scrub at a run. ||| Nunca tienes sed: cruzas el matorral del desierto corriendo. ||| 永远不渴：你能一路跑过沙漠灌木丛。
+Dew Collector ||| Colector de rocío ||| 露水收集器
+Condenses dew into sweet bait every morning. ||| Condensa el rocío en cebo dulce cada mañana. ||| 每天早上把露水凝结成甜味诱饵。
+Oasis Still ||| Destilador de oasis ||| 绿洲蒸馏器
+The lab builds stills from your design and sells clean water to travellers: you earn a royalty. ||| El laboratorio construye destiladores con tu diseño y vende agua limpia a viajeros: ganas regalías. ||| 实验室按你的设计造蒸馏器，把干净的水卖给旅人：你能拿到分成。
+Venom Lab ||| Laboratorio de veneno ||| 毒液实验室
+shed fang ||| colmillo mudado ||| 脱落的毒牙
+antivenom kits ||| kits de antídoto ||| 抗毒血清包
+Fang Syringe ||| Jeringa de colmillo ||| 毒牙注射器
+A hollow fang: draws DNA without using a swab, often. ||| Un colmillo hueco: a menudo extrae ADN sin gastar un hisopo. ||| 一颗中空的毒牙：常常不用拭子就能取到 DNA。
+Antivenom Kit ||| Kit de antídoto ||| 抗毒血清包
+Antivenom you always carry, used at once after a bite: poison no longer harms you. ||| Antídoto que siempre llevas, usado en cuanto te muerden: el veneno ya no te hace daño. ||| 随身携带的抗毒血清，被咬后立刻使用：毒液再也伤不了你。
+Snakebite Clinic ||| Clínica de mordeduras ||| 蛇咬诊所
+Field medicine kit: treatments often save the medicine. ||| Botiquín de campo: los tratamientos a menudo ahorran el medicamento. ||| 野外医疗包：治疗时常常能省下药品。
+Gill Filter ||| Filtro branquial ||| 鳃过滤器
+shed filter bristle ||| cerda filtradora mudada ||| 脱落的滤毛
+plankton paste ||| pasta de plancton ||| 浮游生物糊
+filter masks ||| máscaras filtrantes ||| 过滤面罩
+Gill Mask ||| Máscara branquial ||| 鳃式面罩
+Breathe while you swim: swim at walking speed. ||| Respira mientras nadas: nadas a velocidad de caminata. ||| 游泳时也能呼吸：以步行的速度游泳。
+Plankton Net ||| Red de plancton ||| 浮游生物网
+Feeds the water around you: water species come closer. ||| Alimenta el agua a tu alrededor: las especies acuáticas se acercan. ||| 给你周围的水投食：水生物种会靠近。
+Rebreather ||| Recirculador ||| 循环呼吸器
+Breathing gear shaped like gills: sprint while swimming. ||| Equipo de respiración con forma de branquias: nadas a toda velocidad. ||| 鳃形的呼吸装备：游泳时也能冲刺。
+Shell Nursery ||| Criadero de conchas ||| 贝壳育苗场
+egg shell ||| cáscara de huevo ||| 蛋壳
+egg jelly ||| gelatina de huevo ||| 卵胶
+Egg Incubator ||| Incubadora ||| 孵化器
+Young ones hatch nearby: you meet bigger groups. ||| Las crías nacen cerca: encuentras grupos más grandes. ||| 幼崽在附近孵化：你会遇到更大的群体。
+Nursery Pool ||| Estanque de crianza ||| 育苗池
+A warm pool that makes water creatures relaxed. ||| Un estanque tibio que relaja a las criaturas acuáticas. ||| 一个温暖的水池，让水生生物放松。
+Pearl Farm ||| Granja de perlas ||| 珍珠养殖场
+Coats every product in nacre: products are worth more. ||| Cubre cada producto de nácar: los productos valen más. ||| 给每件产品镀上珍珠层：产品更值钱。
+Flock Counter ||| Contador de bandadas ||| 鸟群计数器
+pattern feather ||| pluma con dibujo ||| 花纹羽毛
+flock pheromone ||| feromona de bandada ||| 鸟群信息素
+tally sticks ||| palitos de conteo ||| 计数棒
+Tally Feather ||| Pluma de conteo ||| 计数羽毛
+Counts carefully: records one case that breaks a wrong idea. ||| Cuenta con cuidado: registra un caso que rompe una idea equivocada. ||| 仔细计数：记下一个能推翻错误想法的案例。
+Flock Radar ||| Radar de bandadas ||| 鸟群雷达
+Finds the odd one out in every flock: rare species more often. ||| Encuentra al distinto de cada bandada: especies raras más a menudo. ||| 在每个鸟群里找出与众不同的那只：更常遇到稀有物种。
+Census Drone ||| Dron de censo ||| 普查无人机
+Counts the area for you: tells you who lives here and adds a first observation. ||| Cuenta la zona por ti: te dice quién vive aquí y agrega una primera observación. ||| 替你统计这片区域：告诉你这里住着谁，并加上第一条观察。
+Spiral Gauge ||| Medidor espiral ||| 螺旋量规
+spiral horn ||| cuerno espiral ||| 螺旋角
+ratio gauges ||| medidores de proporción ||| 比例量规
+Golden Gauge ||| Medidor áureo ||| 黄金量规
+Helps you set up the first experiment: your first TEST costs no patience. ||| Te ayuda a preparar el primer experimento: tu primera PRUEBA no gasta paciencia. ||| 帮你准备第一个实验：第一次测试不消耗耐心。
+Spiral Lens ||| Lente espiral ||| 螺旋透镜
+Grows a new lens along a golden spiral every so often. ||| Cada tanto hace crecer una lupa nueva siguiendo una espiral áurea. ||| 每隔一段时间，就沿着黄金螺旋长出一个新放大镜。
+Fibonacci Engine ||| Motor de Fibonacci ||| 斐波那契引擎
+Finds two cases that break wrong ideas, from what the creature does. ||| Encuentra dos casos que rompen ideas equivocadas, a partir de lo que hace la criatura. ||| 从生物的行为中找出两个能推翻错误想法的案例。
+Pattern Bark ||| Corteza con dibujo ||| 花纹树皮
+patterned scale ||| escama con dibujo ||| 花纹鳞片
+bark resin ||| resina de corteza ||| 树皮树脂
+camo cloth ||| tela de camuflaje ||| 迷彩布
+Camo Patch ||| Parche de camuflaje ||| 迷彩补丁
+Breaks up your outline: every creature stays a bit longer. ||| Disimula tu silueta: cada criatura se queda un poco más. ||| 打破你的轮廓：每只生物都会多停留一会儿。
+Hex Cloak ||| Capa hexagonal ||| 六边形斗篷
+A cloak of hexagons for the forest floor. ||| Una capa de hexágonos para el suelo del bosque. ||| 一件适合森林地面的六边形斗篷。
+Mimic Suit ||| Traje de mímica ||| 拟态服
+Looks like one of them: groups gather around you. ||| Parece uno de ellos: los grupos se reúnen a tu alrededor. ||| 看起来像它们的一员：群体会聚集在你周围。
+Colony Mind ||| Mente de colonia ||| 群体智慧
+colony marker ||| marcador de colonia ||| 群落标记
+trail pheromone ||| feromona de rastro ||| 路径信息素
+route maps ||| mapas de rutas ||| 路线图
+Trail Marker ||| Marcador de rastro ||| 路径标记
+Ants always find flowers: points to the nearest rare plant. ||| Las hormigas siempre encuentran flores: señala la planta rara más cercana. ||| 蚂蚁总能找到花：指向最近的稀有植物。
+Ant Router ||| Enrutador de hormigas ||| 蚁群路由器
+Shortest paths through the undergrowth: run through ferns. ||| Caminos más cortos entre la maleza: corres entre los helechos. ||| 穿过灌木丛的最短路径：在蕨丛中奔跑。
+Colony Brain ||| Cerebro de colonia ||| 群体大脑
+Many small helpers keep things calm while you work: your first two TESTS cost no patience. ||| Muchos pequeños ayudantes mantienen la calma mientras trabajas: tus dos primeras PRUEBAS no gastan paciencia. ||| 许多小帮手在你工作时保持安静：前两次测试不消耗耐心。
+Dune Grid ||| Cuadrícula de dunas ||| 沙丘网格
+grid scale ||| escama cuadriculada ||| 网格鳞片
+dune salt ||| sal de duna ||| 沙丘盐
+sand clocks ||| relojes de arena ||| 沙漏
+Sand Clock ||| Reloj de arena ||| 沙漏
+Times your lures: they last twice as long. ||| Mide el tiempo de tus señuelos: duran el doble. ||| 给你的诱饵计时：效果持续两倍长。
+Grid Map ||| Mapa cuadriculado ||| 网格地图
+Divides the land into squares and finds the crates in them. ||| Divide el terreno en cuadros y encuentra las cajas que hay en ellos. ||| 把土地划成方格，找出其中的箱子。
+Mirage Solver ||| Descifrador de espejismos ||| 海市蜃楼破解器
+Sees past illusions: two extra observations at the start. ||| Ve más allá de las ilusiones: dos observaciones extra al comienzo. ||| 看穿幻象：开始时多两条观察。
+Star Navigator ||| Navegante estelar ||| 星辰导航仪
+shed spotted skin ||| piel moteada mudada ||| 脱落的斑点皮
+night ink ||| tinta nocturna ||| 夜之墨
+star charts ||| cartas estelares ||| 星图
+Track Chart ||| Tabla de huellas ||| 足迹图
+Reads tracks and droppings: tells you who lives in each place you meet. ||| Lee huellas y excrementos: te dice quién vive en cada lugar que encuentras. ||| 解读足迹和粪便：告诉你遇到的每个地方住着谁。
+Owl Ear ||| Oído de búho ||| 猫头鹰之耳
+Hears the quiet ones rustle: rare species show themselves more often. ||| Oye el susurro de los silenciosos: las especies raras se dejan ver más a menudo. ||| 听见安静者的窸窣声：稀有物种更常现身。
+Astrolabe ||| Astrolabio ||| 星盘
+Finds the quickest way back to the last field station (menu: RETURN). The trip still takes time. ||| Encuentra el camino más rápido de vuelta a la última estación de campo (menú: VOLVER). El viaje igual toma tiempo. ||| 找到回到上一个野外站的最快路线（菜单：返回）。旅程仍需花时间。
+Shoal Mind ||| Mente de cardumen ||| 鱼群智慧
+shed sensor scale ||| escama sensorial mudada ||| 脱落的感觉鳞片
+shoal oil ||| aceite de cardumen ||| 鱼群油
+sonar buoys ||| boyas de sonar ||| 声呐浮标
+Lateral Line ||| Línea lateral ||| 侧线
+Feel the water move: swim at walking speed. ||| Siente moverse el agua: nadas a velocidad de caminata. ||| 感知水的流动：以步行的速度游泳。
+Shoal Counter ||| Contador de cardumen ||| 鱼群计数器
+Counts a whole shoal at a glance: one extra observation. ||| Cuenta un cardumen entero de un vistazo: una observación extra. ||| 一眼数清整个鱼群：多一条观察。
+School Sonar ||| Sonar de cardumen ||| 鱼群声呐
+Calls the school: more water encounters and more rare ones. ||| Llama al cardumen: más encuentros acuáticos y más raros. ||| 呼唤鱼群：更多水中遭遇，稀有的也更多。
+Tide Table ||| Tabla de mareas ||| 潮汐表
+tide shell ||| concha de marea ||| 潮汐贝壳
+tide salt ||| sal de marea ||| 潮汐盐
+tide tables ||| tablas de mareas ||| 潮汐表
+Beach Comb ||| Peine de playa ||| 海滩梳
+Combing the tideline turns up a lens now and then. ||| Peinando la línea de marea aparece una lupa de vez en cuando. ||| 沿着潮线搜寻，时不时能找到一个放大镜。
+Rhythm Chart ||| Tabla de ritmos ||| 节律图
+Lures timed to the creatures' daily rhythm last twice as long. ||| Los señuelos sincronizados con el ritmo diario de las criaturas duran el doble. ||| 按生物每日节律投放的诱饵，持续两倍长。
+Tidal Predictor ||| Predictor de mareas ||| 潮汐预测器
+Predicts market tides: products sell for 25% more. ||| Predice las mareas del mercado: los productos se venden un 25% más caros. ||| 预测市场的涨落：产品售价提高 25%。
+Spring Leg ||| Pata de resorte ||| 弹簧腿
+moulted leg casing ||| funda de pata mudada ||| 蜕下的腿壳
+elastic gel ||| gel elástico ||| 弹性凝胶
+spring boots ||| botas de resorte ||| 弹簧靴
+Spring Insoles ||| Plantillas de resorte ||| 弹簧鞋垫
+Bouncy steps: you run through tall grass. ||| Pasos elásticos: corres entre la hierba alta. ||| 步伐轻快：你能在高草中奔跑。
+Bounce Pads ||| Almohadillas de rebote ||| 弹跳垫
+Hop up for a look: your first OBSERVE costs no patience. ||| Salta para mirar: tu primer OBSERVAR no gasta paciencia. ||| 跳起来看一眼：第一次观察不消耗耐心。
+Kangaroo Frame ||| Armazón canguro ||| 袋鼠支架
+Giant leaps across grass and desert alike. ||| Saltos gigantes tanto por la hierba como por el desierto. ||| 无论草地还是沙漠，都能大步跳跃。
+Static Fur ||| Pelaje estático ||| 静电毛皮
+shed static fur ||| pelaje estático mudado ||| 脱落的静电毛
+ion dust ||| polvo de iones ||| 离子粉尘
+static brushes ||| cepillos estáticos ||| 静电刷
+Static Comb ||| Peine estático ||| 静电梳
+Static picks up loose cells: samples often cost no swab. ||| La estática recoge células sueltas: las muestras a menudo no gastan hisopo. ||| 静电吸起脱落的细胞：取样常常不消耗拭子。
+Charge Collector ||| Colector de carga ||| 电荷收集器
+Your battery design, made and sold by the lab: a royalty as you walk. ||| Tu diseño de batería, fabricado y vendido por el laboratorio: regalías mientras caminas. ||| 你设计的电池，由实验室制造和出售：边走边拿分成。
+Lightning Rod ||| Pararrayos ||| 避雷针
+Powers your machines: products are worth 25% more. ||| Alimenta tus máquinas: los productos valen un 25% más. ||| 为你的机器供能：产品价值提高 25%。
+Echo Sense ||| Sentido de eco ||| 回声感
+shed ear tuft ||| mechón de oreja mudado ||| 脱落的耳簇毛
+echo wax ||| cera de eco ||| 回声蜡
+sonar clickers ||| chasqueadores de sonar ||| 声呐响片
+Clicker ||| Chasqueador ||| 响片
+Echoes reveal who lives here, every time you meet a creature. ||| Los ecos revelan quién vive aquí, cada vez que te encuentras con una criatura. ||| 每次遇到生物时，回声都会揭示这里住着谁。
+Echo Map ||| Mapa de ecos ||| 回声地图
+Echoes bounce off big flowers: points to the nearest rare plant. ||| Los ecos rebotan en las flores grandes: señala la planta rara más cercana. ||| 回声从大花上反弹回来：指向最近的稀有植物。
+Sonar Headset ||| Auriculares de sonar ||| 声呐耳机
+Hears the hidden ones: rare species and one extra observation. ||| Oye a los escondidos: especies raras y una observación extra. ||| 听见藏起来的生物：遇到稀有物种，多一条观察。
+Glow Organ ||| Órgano luminoso ||| 发光器官
+glowing moult ||| muda luminosa ||| 发光的蜕皮
+glow lamps ||| lámparas luminosas ||| 荧光灯
+Glow Lamp ||| Lámpara luminosa ||| 荧光灯
+A soft light that calms forest creatures. ||| Una luz suave que calma a las criaturas del bosque. ||| 一盏能让森林生物平静下来的柔光灯。
+Firefly Signal ||| Señal de luciérnaga ||| 萤火虫信号
+Blinks the forest code: forest species come to you. ||| Parpadea el código del bosque: las especies del bosque vienen a ti. ||| 闪出森林的暗号：森林物种会向你靠近。
+Cold Light Lantern ||| Farol de luz fría ||| 冷光灯笼
+Lights up crates and rare plants from afar. ||| Ilumina las cajas y las plantas raras desde lejos. ||| 从远处照亮箱子和稀有植物。
+Heat Shield ||| Escudo térmico ||| 隔热罩
+mirror scale ||| escama espejo ||| 镜面鳞片
+mirror wax ||| cera espejo ||| 镜面蜡
+solar mirrors ||| espejos solares ||| 太阳能镜
+Mirror Mask ||| Máscara espejo ||| 镜面面罩
+A shiny face shield: germs from sick animals cannot reach you, so no fever. ||| Un protector facial brillante: los gérmenes de los animales enfermos no te alcanzan, así que no hay fiebre. ||| 闪亮的面罩：病动物的细菌碰不到你，所以不会发烧。
+Solar Mirror ||| Espejo solar ||| 太阳能镜
+The lab builds solar mirrors from your design: a small royalty. ||| El laboratorio construye espejos solares con tu diseño: pequeñas regalías. ||| 实验室按你的设计造太阳能镜：一小笔分成。
+Solar Furnace ||| Horno solar ||| 太阳能熔炉
+Bakes products hard and bright: worth 40% more. ||| Hornea los productos duros y brillantes: valen un 40% más. ||| 把产品烤得坚硬光亮：价值提高 40%。
+Sand Swimmer ||| Nadador de arena ||| 沙中游泳者
+smooth scale ||| escama lisa ||| 光滑鳞片
+sand oil ||| aceite de arena ||| 沙油
+sand skis ||| esquís de arena ||| 沙地滑板
+Sand Skis ||| Esquís de arena ||| 沙地滑板
+Slide over the dunes: run through desert scrub. ||| Deslízate sobre las dunas: corres entre el matorral del desierto. ||| 在沙丘上滑行：在沙漠灌木丛中奔跑。
+Vibration Sensor ||| Sensor de vibraciones ||| 振动传感器
+Feels footsteps under the sand: rare species more often. ||| Siente pasos bajo la arena: especies raras más a menudo. ||| 感知沙下的脚步：更常遇到稀有物种。
+Dune Glider ||| Planeador de dunas ||| 沙丘滑翔器
+Glide fast over the sand on the way back to the last field station (menu: RETURN). ||| Planea rápido sobre la arena de vuelta a la última estación de campo (menú: REGRESAR). ||| 返回上一个野外站时在沙上快速滑行（菜单：返回）。
+Hydro Fin ||| Aleta hidráulica ||| 水翼鳍
+loose fin spine ||| espina de aleta suelta ||| 脱落的鳍刺
+fin oil ||| aceite de aleta ||| 鳍油
+Fin Blades ||| Palas de aleta ||| 鳍刃
+Swim at walking speed. ||| Nadas a velocidad de caminata. ||| 以步行的速度游泳。
+Turbo Flippers ||| Aletas turbo ||| 涡轮脚蹼
+More water encounters as you cover more water. ||| Más encuentros acuáticos al recorrer más agua. ||| 游得越远，水中遭遇越多。
+Jet Fins ||| Aletas a chorro ||| 喷射鳍
+Sprint while swimming. ||| Nadas a toda velocidad. ||| 游泳时也能冲刺。
+Pressure Diver ||| Buzo de presión ||| 压力潜水器
+floating egg case ||| ovisaco flotante ||| 漂浮的卵鞘
+egg-case gas ||| gas de ovisaco ||| 卵鞘气体
+dive tanks ||| tanques de buceo ||| 潜水气瓶
+Air Bladder ||| Vejiga de aire ||| 气囊
+Keeps you warm and afloat: no more chills. ||| Te mantiene abrigado y a flote: se acabaron los escalofríos. ||| 让你保暖又漂浮：再也不会着凉。
+Dive Tank ||| Tanque de buceo ||| 潜水气瓶
+Dive deeper: water species more often. ||| Buceas más hondo: especies acuáticas más a menudo. ||| 潜得更深：更常遇到水生物种。
+Bathysphere ||| Batisfera ||| 深海潜水球
+Visits the deep: rare species much more often. ||| Visita las profundidades: especies raras mucho más a menudo. ||| 探访深海：遇到稀有物种的机会大大增加。
+Pheromone Musk ||| Almizcle de feromonas ||| 信息素麝香
+scent-marked twig ||| ramita marcada con olor ||| 留有气味标记的树枝
+Calm Spray ||| Spray calmante ||| 镇静喷雾
+A whiff of calm: every creature stays a bit longer. ||| Un soplo de calma: cada criatura se queda un poco más. ||| 一缕镇静的气味：每只生物都多停留一会儿。
+Musk Diffuser ||| Difusor de almizcle ||| 麝香扩散器
+A stronger calming scent that spreads over open grassland. ||| Un aroma calmante más fuerte que se extiende por el pastizal abierto. ||| 更强的镇静气味，在开阔的草原上弥漫开来。
+Love Potion ||| Poción de amor ||| 爱情药水
+Courtship in the air: groups are bigger. ||| El cortejo está en el aire: los grupos son más grandes. ||| 空气中弥漫着求偶气息：群体更大了。
+Acid Gland ||| Glándula ácida ||| 酸腺
+acid-etched shell ||| concha grabada con ácido ||| 酸蚀贝壳
+etching kits ||| kits de grabado ||| 蚀刻工具包
+Litmus Strips ||| Tiras de tornasol ||| 石蕊试纸
+Quick chemical checks: your first TEST is free. ||| Pruebas químicas rápidas: tu primera PRUEBA es gratis. ||| 快速化学检测：第一次测试免费。
+Acid Etcher ||| Grabador ácido ||| 酸蚀刻器
+Etches the truth: rules out one wrong idea. ||| Graba la verdad: descarta una idea equivocada. ||| 蚀刻出真相：排除一个错误想法。
+Catalyst Core ||| Núcleo catalizador ||| 催化核心
+Speeds up your machines: products are worth 50% more. ||| Acelera tus máquinas: los productos valen un 50% más. ||| 加快你的机器：产品价值提高 50%。
+Resin Weaver ||| Tejedor de resina ||| 树脂编织者
+resin bead ||| perla de resina ||| 树脂珠
+amber resin ||| resina de ámbar ||| 琥珀树脂
+Amber Trap ||| Trampa de ámbar ||| 琥珀陷阱
+Sticky amber holds what creatures drop: more remnants. ||| El ámbar pegajoso retiene lo que sueltan las criaturas: más restos. ||| 黏稠的琥珀留住生物掉落的东西：遗留物更多。
+Resin Seal ||| Sello de resina ||| 树脂封层
+Seals your skin against stinging plants. ||| Protege tu piel contra las plantas urticantes. ||| 封住你的皮肤，防止被刺人的植物蜇伤。
+Amber Vault ||| Bóveda de ámbar ||| 琥珀宝库
+Preserves products in amber: worth 30% more, sell for 10% more. ||| Conserva los productos en ámbar: valen un 30% más y se venden un 10% más caros. ||| 把产品封存在琥珀里：价值提高 30%，售价提高 10%。
+Toxin Skin ||| Piel tóxica ||| 毒素皮肤
+shed toxic skin ||| piel tóxica mudada ||| 脱落的有毒皮肤
+frog toxin ||| toxina de rana ||| 蛙毒
+blow darts ||| dardos de cerbatana ||| 吹箭
+Toxin Gloves ||| Guantes antitoxina ||| 防毒手套
+Thick gloves, tested against its toxin: poison cannot touch you. ||| Guantes gruesos, probados contra su toxina: el veneno no puede tocarte. ||| 厚手套，经过它的毒素检验：毒碰不到你。
+Sleep Dart ||| Dardo somnífero ||| 催眠飞镖
+A sleepy creature is easy to watch: two free OBSERVEs. ||| Una criatura somnolienta es fácil de observar: dos OBSERVAR gratis. ||| 昏昏欲睡的生物很好观察：两次免费观察。
+Toxin Library ||| Biblioteca de toxinas ||| 毒素图书馆
+Knows every poison: EXAMINE shows two symptoms, medicine often saved. ||| Conoce todos los venenos: EXAMINAR muestra dos síntomas y a menudo ahorra el medicamento. ||| 了解所有毒物：检查时显示两个症状，常常能省下药品。
+Salt Crust ||| Costra de sal ||| 盐壳
+salt crystal ||| cristal de sal ||| 盐晶
+salt blocks ||| bloques de sal ||| 盐块
+Salt Lick ||| Lamedero de sal ||| 舔盐块
+Grows salt bait in the sun. ||| Hace crecer cebo de sal al sol. ||| 在阳光下长出盐味诱饵。
+Brine Pickler ||| Encurtidor de salmuera ||| 盐水腌制器
+Pickles products: worth 25% more. ||| Encurte los productos: valen un 25% más. ||| 腌制产品：价值提高 25%。
+Crystal Garden ||| Jardín de cristales ||| 水晶花园
+The lab grows salt crystals your way and sells them to collectors: you earn a royalty. ||| El laboratorio cultiva cristales de sal a tu manera y los vende a coleccionistas: ganas regalías. ||| 实验室按你的方法培养盐晶，卖给收藏者：你能拿到分成。
+Fire Beetle ||| Escarabajo de fuego ||| 火甲虫
+shed shell plate ||| placa de caparazón mudada ||| 脱落的甲壳片
+hot spray ||| rocío caliente ||| 热喷雾
+hand warmers ||| calientamanos ||| 暖手宝
+Hand Warmer ||| Calientamanos ||| 暖手宝
+A chemical heater: never chilled after swimming. ||| Un calefactor químico: nunca te enfrías después de nadar. ||| 化学加热器：游泳后再也不会着凉。
+Spray Repellent ||| Repelente en spray ||| 驱避喷雾
+Half of all illnesses bounce off you. ||| La mitad de las enfermedades rebotan en ti. ||| 一半的疾病都会被挡开。
+Bombardier Engine ||| Motor bombardero ||| 投弹手引擎
+A spray-powered sprint through grass and desert. ||| Una carrera a chorro por la hierba y el desierto. ||| 靠喷射动力在草地和沙漠中冲刺。
+Ink Sac ||| Saco de tinta ||| 墨囊
+ink-stained sand ||| arena manchada de tinta ||| 沾了墨的沙子
+Ink Pen ||| Pluma de tinta ||| 墨水笔
+Writes down cells: observing often gives a free DNA sample. ||| Anota células: observar a menudo da una muestra de ADN gratis. ||| 记录细胞：观察时常常能免费得到 DNA 样本。
+Smoke Ink ||| Tinta de humo ||| 烟墨
+A dark cloud where water creatures feel safe. ||| Una nube oscura donde las criaturas acuáticas se sienten seguras. ||| 一团让水生生物感到安全的暗云。
+Cloud Generator ||| Generador de nubes ||| 云雾发生器
+Spreads lure scent far: lures last three times longer. ||| Esparce lejos el olor del señuelo: los señuelos duran el triple. ||| 把诱饵的气味散播到远处：诱饵持续三倍长。
+Bubble Gland ||| Glándula de burbujas ||| 泡泡腺
+foam nest ||| nido de espuma ||| 泡沫巢
+Bubble Wash ||| Lavado de burbujas ||| 泡泡清洗
+Washes off stinging plant oils: no more rashes. ||| Quita los aceites de las plantas urticantes: se acabaron los sarpullidos. ||| 洗掉刺人植物的油脂：再也不会起疹子。
+Foam Raft ||| Balsa de espuma ||| 泡沫筏
+Ride on foam: more water encounters as you swim further. ||| Navega sobre espuma: más encuentros acuáticos al nadar más lejos. ||| 乘着泡沫漂流：游得越远，水中遭遇越多。
+Soap Factory ||| Fábrica de jabón ||| 肥皂工厂
+Clean products sell for 30% more. ||| Los productos limpios se venden un 30% más caros. ||| 干净的产品售价提高 30%。
+Nectar Bloom ||| Flor de néctar ||| 花蜜花
+Nectar Bait ||| Cebo de néctar ||| 花蜜诱饵
+Brews bait from nectar as you walk. ||| Prepara cebo con néctar mientras caminas. ||| 边走边用花蜜酿制诱饵。
+Bee Lure ||| Señuelo para abejas ||| 引蜂器
+Bees and grass creatures follow the scent. ||| Las abejas y las criaturas de la hierba siguen el aroma. ||| 蜜蜂和草地生物会循着香味而来。
+Honey Press ||| Prensa de miel ||| 蜂蜜压榨机
+Your hive design, run by beekeepers who share the honey money with you. ||| Tu diseño de colmena, a cargo de apicultores que comparten contigo lo que ganan con la miel. ||| 你设计的蜂箱，由养蜂人经营，他们会把卖蜂蜜的钱分给你。
+Healing Leaf ||| Hoja curativa ||| 疗伤叶
+leaf sap ||| savia de hoja ||| 叶汁
+herbal tea ||| té de hierbas ||| 草药茶
+Herbal Pouch ||| Bolsita de hierbas ||| 草药包
+Keeps a third of illnesses away. ||| Aleja un tercio de las enfermedades. ||| 挡开三分之一的疾病。
+Poultice ||| Cataplasma ||| 敷药
+Soothes stinging plants: no more rashes. ||| Calma las picaduras de plantas: se acabaron los sarpullidos. ||| 缓解植物刺伤：再也不会起疹子。
+Herbal Pharmacy ||| Farmacia de hierbas ||| 草药房
+EXAMINE shows two symptoms and treatments often save medicine. ||| EXAMINAR muestra dos síntomas y los tratamientos a menudo ahorran medicamento. ||| 检查时显示两个症状，治疗时常常能省下药品。
+Fast Root ||| Raíz rápida ||| 速生根
+root tip ||| punta de raíz ||| 根尖
+root sap ||| savia de raíz ||| 根汁
+growth tonic ||| tónico de crecimiento ||| 生长剂
+Root Graft ||| Injerto de raíz ||| 根系嫁接
+Roots catch what falls: a few more remnants. ||| Las raíces atrapan lo que cae: algunos restos más. ||| 根会接住掉落的东西：多一些遗留物。
+Growth Hormone ||| Hormona de crecimiento ||| 生长激素
+Populations grow: bigger groups. ||| Las poblaciones crecen: grupos más grandes. ||| 种群增长：群体更大。
+Hydroponic Bed ||| Cama hidropónica ||| 水培床
+Grows swab cotton as you travel. ||| Cultiva algodón para hisopos mientras viajas. ||| 旅行途中种出拭子用的棉花。
+Seed Bank ||| Banco de semillas ||| 种子库
+seed oil ||| aceite de semilla ||| 种子油
+seed packets ||| sobres de semillas ||| 种子包
+Seed Vault ||| Bóveda de semillas ||| 种子保险库
+Seeds call to their own kind: points to the nearest rare plant. ||| Las semillas llaman a los de su especie: señala la planta rara más cercana. ||| 种子会呼唤同类：指向最近的稀有植物。
+Gene Library ||| Biblioteca de genes ||| 基因图书馆
+A library of genes: observing often gives a free DNA sample. ||| Una biblioteca de genes: observar a menudo da una muestra de ADN gratis. ||| 一座基因图书馆：观察时常常能免费得到 DNA 样本。
+Ark Archive ||| Archivo del arca ||| 方舟档案馆
+Everything known, at hand: one wrong idea ruled out and one extra observation. ||| Todo lo conocido, a mano: una idea equivocada descartada y una observación extra. ||| 所有已知的知识都在手边：排除一个错误想法，多一条观察。
+Fractal Fern ||| Helecho fractal ||| 分形蕨
+fern spores ||| esporas de helecho ||| 蕨类孢子
+fractal prints ||| estampados fractales ||| 分形印花
+Fractal Print ||| Estampado fractal ||| 分形印花
+Self-similar patterns rule out one wrong idea. ||| Los patrones autosemejantes descartan una idea equivocada. ||| 自相似的图案排除一个错误想法。
+Frond Counter ||| Contador de frondas ||| 叶片计数器
+One extra observation at the start. ||| Una observación extra al comienzo. ||| 开始时多一条观察。
+Mandelbrot Loom ||| Telar de Mandelbrot ||| 曼德博织机
+Weaves experiments for you: first two TESTS are free. ||| Teje experimentos por ti: las dos primeras PRUEBAS son gratis. ||| 替你编织实验：前两次测试免费。
+Sun Spiral ||| Espiral solar ||| 太阳螺旋
+seed head ||| cabezuela de semillas ||| 种子头
+spiral oil ||| aceite espiral ||| 螺旋油
+spiral tiles ||| baldosas espirales ||| 螺旋瓷砖
+Phyllotaxis Dial ||| Dial de filotaxis ||| 叶序刻度盘
+Reads the land like a seed head: tells you who lives here. ||| Lee el terreno como una cabezuela de semillas: te dice quién vive aquí. ||| 像读种子头一样解读土地：告诉你这里住着谁。
+Spiral Array ||| Matriz espiral ||| 螺旋阵列
+Packs solar cells like seeds; the lab sells them and pays you a small royalty. ||| Acomoda celdas solares como semillas; el laboratorio las vende y te paga pequeñas regalías. ||| 像种子一样排列太阳能电池；实验室出售它们，并付给你一小笔分成。
+Golden Angle Engine ||| Motor de ángulo áureo ||| 黄金角引擎
+Perfect packing: products are worth 30% more. ||| Acomodo perfecto: los productos valen un 30% más. ||| 完美排列：产品价值提高 30%。
+Clock Flower ||| Flor reloj ||| 时钟花
+clock petal ||| pétalo reloj ||| 时钟花瓣
+timing nectar ||| néctar de horario ||| 定时花蜜
+flower clocks ||| relojes de flores ||| 花钟
+Flower Clock ||| Reloj de flores ||| 花钟
+Times lures to the hour: they last twice as long. ||| Sincroniza los señuelos con la hora: duran el doble. ||| 按时辰投放诱饵：持续两倍长。
+Bloom Timer ||| Temporizador de floración ||| 花期计时器
+Arrives when rare species are out: more rare encounters. ||| Llega cuando las especies raras están fuera: más encuentros raros. ||| 在稀有物种出没时赶到：更多稀有遭遇。
+Circadian Watch ||| Reloj circadiano ||| 昼夜节律表
+Knows when creatures rest: two free OBSERVEs. ||| Sabe cuándo descansan las criaturas: dos OBSERVAR gratis. ||| 知道生物何时休息：两次免费观察。
+Tessellate Cactus ||| Cactus teselado ||| 镶嵌仙人掌
+cactus water ||| agua de cactus ||| 仙人掌汁
+hex tiles ||| baldosas hexagonales ||| 六边形瓷砖
+Hex Tile Sandals ||| Sandalias hexagonales ||| 六边形凉鞋
+Tiles of cactus skin: run through desert scrub. ||| Baldosas de piel de cactus: corres entre el matorral del desierto. ||| 仙人掌皮制成的鞋片：在沙漠灌木丛中奔跑。
+Water Lattice ||| Retícula de agua ||| 水格网
+A fine wet mesh mask that traps germs: never a fever. ||| Una máscara de malla fina y húmeda que atrapa gérmenes: nunca hay fiebre. ||| 一种湿润的细网面罩，能拦住细菌：永不发烧。
+Tiling Shelter ||| Refugio plegable ||| 折叠庇护所
+A folding shelter: rest anywhere, then head straight back to the last field station (menu: RETURN). ||| Un refugio plegable: descansa donde sea y luego vuelve directo a la última estación de campo (menú: REGRESAR). ||| 折叠式庇护所：随处休息，然后直接返回上一个野外站（菜单：返回）。
+Solar Leaf ||| Hoja solar ||| 太阳叶
+chloroplast film ||| película de cloroplastos ||| 叶绿体薄膜
+green sap ||| savia verde ||| 绿汁
+leaf cells ||| celdas de hoja ||| 叶片电池
+Leaf Cell ||| Celda de hoja ||| 叶片电池
+A living solar cell; the lab sells them and pays you a small royalty. ||| Una celda solar viva; el laboratorio las vende y te paga pequeñas regalías. ||| 一种活的太阳能电池；实验室出售它们，并付给你一小笔分成。
+Solar Panel ||| Panel solar ||| 太阳能板
+Powers machines: products are worth 20% more. ||| Alimenta las máquinas: los productos valen un 20% más. ||| 为机器供能：产品价值提高 20%。
+Photosynthesis Reactor ||| Reactor de fotosíntesis ||| 光合反应器
+Turns light into swabs and bait. ||| Convierte la luz en hisopos y cebo. ||| 把光变成拭子和诱饵。
+Catapult Pod ||| Vaina catapulta ||| 弹射荚
+seed spring ||| resorte de semilla ||| 种子弹簧
+pod oil ||| aceite de vaina ||| 荚油
+pod launchers ||| lanzadores de vainas ||| 荚弹射器
+Pod Launcher ||| Lanzador de vainas ||| 荚弹射器
+Lobs a seed that lands by the nearest crate. ||| Lanza una semilla que cae junto a la caja más cercana. ||| 抛出一颗种子，落在最近的箱子旁边。
+Spring Seed Boots ||| Botas de semilla resorte ||| 弹簧种子靴
+Spring-loaded steps through tall grass. ||| Pasos con resorte entre la hierba alta. ||| 在高草中弹跳前进。
+Ballistic Mapper ||| Cartógrafo balístico ||| 弹道测绘仪
+Maps where seeds fly: rare plants and rare species. ||| Mapea adónde vuelan las semillas: plantas raras y especies raras. ||| 绘制种子飞落的位置：稀有植物和稀有物种。
+Lotus Coat ||| Abrigo de loto ||| 荷叶外衣
+lotus leaf ||| hoja de loto ||| 荷叶
+lotus wax ||| cera de loto ||| 荷叶蜡
+Water Repellent ||| Repelente de agua ||| 防水剂
+Water rolls off: no more chills. ||| El agua resbala: se acabaron los escalofríos. ||| 水珠滚落：再也不会着凉。
+Lotus Raft ||| Balsa de loto ||| 荷叶筏
+Float like a leaf: swim at walking speed. ||| Flota como una hoja: nadas a velocidad de caminata. ||| 像叶子一样漂浮：以步行的速度游泳。
+Self-Clean Coat ||| Abrigo autolimpiante ||| 自洁外衣
+Dirt and germs roll off: most illnesses miss you. ||| La suciedad y los gérmenes resbalan: la mayoría de las enfermedades no te alcanzan. ||| 污垢和细菌都会滚落：大多数疾病都与你擦肩而过。
+Snap Trap ||| Trampa de cierre ||| 速合陷阱
+trigger hair ||| pelo disparador ||| 触发毛
+digestive juice ||| jugo digestivo ||| 消化液
+motion sensors ||| sensores de movimiento ||| 运动传感器
+Trigger Hair ||| Pelo disparador ||| 触发毛
+Counts touches: one extra observation at the start. ||| Cuenta los toques: una observación extra al comienzo. ||| 计数触碰：开始时多一条观察。
+Snaps shut on falling things: more remnants. ||| Se cierra sobre lo que cae: más restos. ||| 一有东西落下就合上：遗留物更多。
+Motion Sensor Grid ||| Red de sensores de movimiento ||| 运动传感网
+Detects movement in the forest: forest species come to you. ||| Detecta movimiento en el bosque: las especies del bosque vienen a ti. ||| 探测森林里的动静：森林物种会向你靠近。
+Scent Orchid ||| Orquídea aromática ||| 香兰
+orchid lip ||| labelo de orquídea ||| 兰花唇瓣
+orchid perfume ||| perfume de orquídea ||| 兰花香水
+Perfume Vial ||| Frasco de perfume ||| 香水瓶
+Every creature stays a bit longer. ||| Cada criatura se queda un poco más. ||| 每只生物都多停留一会儿。
+Pollinator Call ||| Llamado polinizador ||| 传粉者召唤
+Lures last twice as long. ||| Los señuelos duran el doble. ||| 诱饵持续两倍长。
+Orchid Distillery ||| Destilería de orquídeas ||| 兰花蒸馏坊
+Perfumed products sell for 25% more. ||| Los productos perfumados se venden un 25% más caros. ||| 带香味的产品售价提高 25%。
+Nettle ||| Ortiga ||| 荨麻
+sting hair ||| pelo urticante ||| 刺毛
+nettle acid ||| ácido de ortiga ||| 荨麻酸
+nettle fibre ||| fibra de ortiga ||| 荨麻纤维
+Sting Glove ||| Guante urticante ||| 刺毛手套
+Its own hairs, turned into a sampler: samples often cost no swab. ||| Sus propios pelos, convertidos en muestreador: las muestras a menudo no gastan hisopo. ||| 用它自己的刺毛做成取样器：取样常常不消耗拭子。
+Antihistamine ||| Antihistamínico ||| 抗组胺药
+Calms your skin's reaction to stings: no more rashes. ||| Calma la reacción de tu piel a las picaduras: se acabaron los sarpullidos. ||| 缓解皮肤对刺伤的反应：再也不会起疹子。
+Nettle Fibre Mill ||| Molino de fibra de ortiga ||| 荨麻纤维厂
+Strong fibres: products are worth 35% more. ||| Fibras resistentes: los productos valen un 35% más. ||| 结实的纤维：产品价值提高 35%。
+Indigo Dye ||| Tinte índigo ||| 靛蓝染料
+indigo leaf ||| hoja de índigo ||| 靛蓝叶
+blue dye ||| tinte azul ||| 蓝色染料
+Dye Marker ||| Marcador de tinte ||| 染料标记
+Marks the land: tells you who lives here. ||| Marca el terreno: te dice quién vive aquí. ||| 标记土地：告诉你这里住着谁。
+Indigo Print ||| Estampado índigo ||| 靛蓝印花
+Printed labels: products sell for 15% more. ||| Etiquetas impresas: los productos se venden un 15% más caros. ||| 印制标签：产品售价提高 15%。
+Dye Works ||| Taller de tintes ||| 染坊
+A dye workshop runs on your recipe and pays you a royalty while you travel. ||| Un taller de tintes funciona con tu receta y te paga regalías mientras viajas. ||| 一家染坊用你的配方经营，在你旅行时付给你分成。
+Rubber Tree ||| Árbol del caucho ||| 橡胶树
+latex vein ||| vena de látex ||| 乳胶脉
+Latex Gloves ||| Guantes de látex ||| 乳胶手套
+Nothing poisonous gets through. ||| Nada venenoso pasa. ||| 任何毒物都穿不透。
+Rubber Boots ||| Botas de goma ||| 橡胶靴
+Grippy soles: run through forest ferns. ||| Suelas que se agarran: corres entre los helechos del bosque. ||| 防滑鞋底：在森林蕨丛中奔跑。
+Vulcan Press ||| Prensa vulcanizadora ||| 硫化压机
+Vulcanised goods: worth 30% more, and you resist a third of illnesses. ||| Productos vulcanizados: valen un 30% más, y resistes un tercio de las enfermedades. ||| 硫化制品：价值提高 30%，你还能抵御三分之一的疾病。
+ANTIDOTE ||| ANTÍDOTO ||| 解毒剂
+Cures poisoning. ||| Cura el envenenamiento. ||| 治疗中毒。
+FEVER TEA ||| TÉ PARA LA FIEBRE ||| 退烧茶
+Cures fever. ||| Cura la fiebre. ||| 治疗发烧。
+SOOTHING BALM ||| BÁLSAMO CALMANTE ||| 舒缓药膏
+Cures rashes. ||| Cura los sarpullidos. ||| 治疗皮疹。
+WARMING BROTH ||| CALDO CALIENTE ||| 暖身汤
+Cures chills. ||| Cura los escalofríos. ||| 治疗着凉。
+FUNGICIDE ||| FUNGICIDA ||| 杀菌剂
+Heals an animal or plant with blight. ||| Cura a un animal o planta con tizón. ||| 治疗患枯萎病的动物或植物。
+DEWORMER ||| ANTIPARASITARIO ||| 驱虫药
+Heals an animal with parasites. ||| Cura a un animal con parásitos. ||| 治疗有寄生虫的动物。
+SPLINT GEL ||| GEL DE FÉRULA ||| 夹板凝胶
+Heals an injured animal. ||| Cura a un animal herido. ||| 治疗受伤的动物。
+FLU TONIC ||| TÓNICO PARA LA GRIPE ||| 流感补剂
+Heals an animal with flu. ||| Cura a un animal con gripe. ||| 治疗患流感的动物。
+PANACEA ||| PANACEA ||| 万灵药
+Cures any illness, yours or an animal's. ||| Cura cualquier enfermedad, tuya o de un animal. ||| 治疗任何疾病，无论是你的还是动物的。
+CALMING TEA ||| TÉ CALMANTE ||| 安神茶
+Brewed from the leaves of a plant you studied (its puzzles were BIOLOGY). Calm and patient: +2 patience in your next encounter. ||| Preparado con las hojas de una planta que estudiaste (sus rompecabezas eran de BIOLOGÍA). Calma y paciencia: +2 de paciencia en tu próximo encuentro. ||| 用你研究过的一种植物的叶子泡成（它的谜题属于生物学）。平静而耐心：下次遭遇耐心 +2。
+FOCUS TEA ||| TÉ DE CONCENTRACIÓN ||| 专注茶
+Brewed from the leaves of a plant you studied (its puzzles were MATHS). A clear head: 3 free TESTs in your next encounter. ||| Preparado con las hojas de una planta que estudiaste (sus rompecabezas eran de MATEMÁTICAS). La mente despejada: 3 PRUEBAS gratis en tu próximo encuentro. ||| 用你研究过的一种植物的叶子泡成（它的谜题属于数学）。头脑清醒：下次遭遇有 3 次免费测试。
+WARMING TEA ||| TÉ CALIENTE ||| 暖身茶
+Brewed from the leaves of a plant you studied (its puzzles were PHYSICS). Warms you through: cures a chill. ||| Preparado con las hojas de una planta que estudiaste (sus rompecabezas eran de FÍSICA). Te calienta por dentro: cura un escalofrío. ||| 用你研究过的一种植物的叶子泡成（它的谜题属于物理学）。从里暖到外：治疗着凉。
+BITTER TEA ||| TÉ AMARGO ||| 苦茶
+Brewed from the leaves of a plant you studied (its puzzles were CHEMISTRY). Bitter and bracing: 2 extra observations in your next encounter. It does NOT treat poison: for that, see a HOSPITAL doctor. ||| Preparado con las hojas de una planta que estudiaste (sus rompecabezas eran de QUÍMICA). Amargo y vigorizante: 2 observaciones extra en tu próximo encuentro. NO trata el veneno: para eso, ve al personal médico del HOSPITAL. ||| 用你研究过的一种植物的叶子泡成（它的谜题属于化学）。苦涩提神：下次遭遇多两条观察。它不能解毒：中毒请去找医院的医生。
+SUPER BAIT ||| SUPERCEBO ||| 超级诱饵
+In an encounter: patience +6. ||| En un encuentro: paciencia +6. ||| 在遭遇中：耐心 +6。
+SMOKE CLOUD ||| NUBE DE HUMO ||| 烟雾云
+No wild encounters for about 8 hours: travel in peace. ||| Sin encuentros salvajes durante unas 8 horas: viaja en paz. ||| 约 8 小时内不会遇到野生生物：安心赶路。
+GLOW FLARE ||| BENGALA LUMINOSA ||| 荧光信号弹
+For about half a day, points to crates and rare plants. ||| Durante medio día, más o menos, señala cajas y plantas raras. ||| 在大约半天内，指向箱子和稀有植物。
+FOCUS DROPS ||| GOTAS DE CONCENTRACIÓN ||| 专注滴剂
+Your next encounter starts with 2 extra observations. ||| Tu próximo encuentro empieza con 2 observaciones extra. ||| 下次遭遇开始时多两条观察。
+PRESERVATIVE ||| CONSERVANTE ||| 防腐剂
+Your next product sale pays 50% more. ||| Tu próxima venta de productos paga un 50% más. ||| 下一次卖产品多赚 50%。
+NET GLUE ||| PEGAMENTO DE RED ||| 网胶
+Your next encounter is a group of three. ||| Tu próximo encuentro es un grupo de tres. ||| 下次遭遇是一群三只。
+STAMINA GUM ||| CHICLE DE RESISTENCIA ||| 耐力口香糖
+In your next encounter, the first 3 TESTS are free. ||| En tu próximo encuentro, las 3 primeras PRUEBAS son gratis. ||| 下次遭遇中，前 3 次测试免费。
+TELESCOPE ||| TELESCOPIO ||| 望远镜
+Two lenses: see far. For about half a day, crates and rare plants are marked. ||| Dos lentes: ves lejos. Durante medio día, más o menos, las cajas y las plantas raras quedan marcadas. ||| 两个透镜：看得远。在大约半天内，箱子和稀有植物都会被标出。
+COMPASS ||| BRÚJULA ||| 指南针
+Find your way: guides you back to the last field station. ||| Encuentra tu camino: te guía de vuelta a la última estación de campo. ||| 找到方向：带你回到上一个野外站。
+BATTERY ||| PILA ||| 电池
+Copper, iron and acid: a voltaic cell. Traders pay 25 cr. ||| Cobre, hierro y ácido: una pila voltaica. Los comerciantes pagan 25 cr. ||| 铜、铁和酸：一个伏打电池。商人出价 25 cr。
+DYNAMO ||| DINAMO ||| 发电机
+Turns motion into electricity. A mill will pay 60 cr. ||| Convierte el movimiento en electricidad. Un molino pagará 60 cr. ||| 把运动变成电。磨坊愿出 60 cr。
+SPECTROSCOPE ||| ESPECTROSCOPIO ||| 分光镜
+Reads the colours of a substance: reveals the properties of every essence you carry. ||| Lee los colores de una sustancia: revela las propiedades de cada esencia que llevas. ||| 读取物质的颜色：揭示你携带的每种精华的性质。
+SPRING BALANCE ||| DINAMÓMETRO ||| 弹簧秤
+Precise measurements: your next encounter starts with 2 extra observations. ||| Mediciones precisas: tu próximo encuentro empieza con 2 observaciones extra. ||| 精确测量：下次遭遇开始时多两条观察。
+QUARTZ CLOCK ||| RELOJ DE CUARZO ||| 石英钟
+Exact timing: your next encounter starts with 2 extra observations. ||| Tiempo exacto: tu próximo encuentro empieza con 2 observaciones extra. ||| 精确计时：下次遭遇开始时多两条观察。
+CODEBOOK ||| LIBRO DE CLAVES ||| 密码本
+A prime-number cipher. The railway company buys it for 50 cr. ||| Un cifrado con números primos. La compañía de ferrocarril lo compra por 50 cr. ||| 一种质数密码。铁路公司出价 50 cr 收购。
+SLIDE RULE ||| REGLA DE CÁLCULO ||| 计算尺
+Fast calculation: in your next encounter the first 3 TESTS are free. ||| Cálculo rápido: en tu próximo encuentro las 3 primeras PRUEBAS son gratis. ||| 快速计算：下次遭遇中前 3 次测试免费。
+GRAPH PAPER ||| PAPEL CUADRICULADO ||| 方格纸
+Patterns jump out of a grid: your next encounter starts with 2 extra observations. ||| Los patrones saltan a la vista en una cuadrícula: tu próximo encuentro empieza con 2 observaciones extra. ||| 规律在方格中一目了然：下次遭遇开始时多两条观察。
+SURVEY MAP ||| MAPA TOPOGRÁFICO ||| 测绘地图
+A map at every scale: for about half a day, crates and rare plants are marked. ||| Un mapa a todas las escalas: durante medio día, más o menos, las cajas y las plantas raras quedan marcadas. ||| 各种比例的地图：在大约半天内，箱子和稀有植物都会被标出。
+SEED PLANNER ||| PLANIFICADOR DE SIEMBRA ||| 播种规划器
+Golden-angle planting: every farm and garden gives its next harvest now. ||| Siembra en ángulo áureo: cada granja y huerto da ahora su próxima cosecha. ||| 黄金角种植：每个农场和菜园立即产出下一次收成。
+SOAP ||| JABÓN ||| 肥皂
+Washes the irritant off your skin: cures a rash. ||| Quita el irritante de tu piel: cura un sarpullido. ||| 洗掉皮肤上的刺激物：治疗皮疹。
+YOGURT ||| YOGUR ||| 酸奶
+Good food for a long day: in your next encounter the first 3 TESTS are free. ||| Buena comida para un día largo: en tu próximo encuentro las 3 primeras PRUEBAS son gratis. ||| 适合漫长一天的好食物：下次遭遇中前 3 次测试免费。
+BREAD ||| PAN ||| 面包
+Fresh bread: in your next encounter the first 3 TESTS are free. ||| Pan fresco: en tu próximo encuentro las 3 primeras PRUEBAS son gratis. ||| 新鲜面包：下次遭遇中前 3 次测试免费。
+PENICILLIN ||| PENICILINA ||| 青霉素
+Kills bacteria: keeps an animal's wound from getting infected (heals INJURY). Useless against viruses like flu. ||| Mata bacterias: evita que la herida de un animal se infecte (cura HERIDAS). No sirve contra virus como la gripe. ||| 杀死细菌：防止动物伤口感染（治疗外伤）。对流感这样的病毒无效。
+INOCULATED SEEDS ||| SEMILLAS INOCULADAS ||| 接种种子
+Nitrogen-fixing bacteria for your gardens: every farm gives its next harvest now. ||| Bacterias fijadoras de nitrógeno para tus huertos: cada granja da ahora su próxima cosecha. ||| 给你菜园的固氮细菌：每个农场立即产出下一次收成。
+FERTILISER ||| FERTILIZANTE ||| 肥料
+Nitrogen and potassium: every farm gives its next harvest now. ||| Nitrógeno y potasio: cada granja da ahora su próxima cosecha. ||| 氮和钾：每个农场立即产出下一次收成。
+VACCINE ||| VACUNA ||| 疫苗
+Your body learns the germ: no FEVER for about three days. It prevents; it does not cure. ||| Tu cuerpo aprende a reconocer el germen: sin FIEBRE durante unos tres días. Previene; no cura. ||| 你的身体学会认识病菌：大约三天内不会发烧。它能预防，不能治疗。
+BEESWAX CANDLE ||| VELA DE CERA DE ABEJA ||| 蜂蜡蜡烛
+Burns clean and long. The inn buys it for 15 cr. ||| Arde limpia y por mucho tiempo. La posada la compra por 15 cr. ||| 燃烧干净持久。客栈出价 15 cr 收购。
+STERILE SUTURE ||| SUTURA ESTÉRIL ||| 无菌缝线
+Silk thread to close a wound: heals an injured animal. ||| Hilo de seda para cerrar una herida: cura a un animal herido. ||| 用来缝合伤口的丝线：治疗受伤的动物。
+BEE BREAD ||| PAN DE ABEJA ||| 蜂粮
+Creatures smell it from afar: your next encounter is a group of three. ||| Las criaturas lo huelen desde lejos: tu próximo encuentro es un grupo de tres. ||| 生物从远处就能闻到：下次遭遇是一群三只。
+FELT ||| FIELTRO ||| 毛毡
+Warm, tough cloth. A hatter pays 20 cr. ||| Tela abrigada y resistente. Quien hace sombreros paga 20 cr. ||| 保暖结实的布料。帽匠出价 20 cr。
+CHITOSAN DRESSING ||| APÓSITO DE QUITOSANO ||| 壳聚糖敷料
+Stops bleeding: heals an injured animal. ||| Detiene el sangrado: cura a un animal herido. ||| 止血：治疗受伤的动物。
+CHARGED AMBER ROD ||| VARA DE ÁMBAR CARGADA ||| 带电琥珀棒
+Static electricity on demand. A science teacher pays 35 cr. ||| Electricidad estática cuando la necesites. Un docente de ciencias paga 35 cr. ||| 随时可用的静电。科学老师出价 35 cr。
+HEAT PACK ||| COMPRESA CALIENTE ||| 暖宝宝
+Warms you up: cures a chill. ||| Te calienta: cura un escalofrío. ||| 让你暖和起来：治疗着凉。
+MILK OF MAGNESIA ||| LECHE DE MAGNESIA ||| 镁乳
+A remedy for heartburn. A pharmacy pays 15 cr. ||| Un remedio para la acidez. Una farmacia paga 15 cr. ||| 治疗胃灼热的药。药房出价 15 cr。
+RED OCHRE PAINT ||| PINTURA DE OCRE ROJO ||| 红赭石颜料
+The oldest paint there is. A painter pays 20 cr. ||| La pintura más antigua que existe. Quien pinta paga 20 cr. ||| 世上最古老的颜料。画家出价 20 cr。
+COLD LIGHT ||| LUZ FRÍA ||| 冷光
+Light without heat: for about half a day, crates and rare plants are marked. ||| Luz sin calor: durante medio día, más o menos, las cajas y las plantas raras quedan marcadas. ||| 不发热的光：在大约半天内，箱子和稀有植物都会被标出。
+patience -2 in every encounter ||| paciencia -2 en cada encuentro ||| 每次遭遇耐心 -2
+sampling a venomous animal ||| tomar muestras de un animal venenoso ||| 给有毒动物取样
+you walk slowly and cannot run ||| caminas despacio y no puedes correr ||| 你走得很慢，不能跑
+touching a sick animal with flu or blight ||| tocar un animal enfermo de gripe o tizón ||| 触碰患流感或枯萎病的动物
+you cannot take DNA samples ||| no puedes tomar muestras de ADN ||| 你无法采集 DNA 样本
+sampling a stinging plant ||| tomar muestras de una planta urticante ||| 给刺人的植物取样
+you swim slowly and have patience -1 ||| nadas despacio y tienes paciencia -1 ||| 你游得慢，耐心 -1
+swimming for a long time ||| nadar mucho tiempo ||| 长时间游泳
+No medical training ||| Sin formación médica ||| 没有医学训练
+First Aider ||| Primeros auxilios ||| 急救员
+EXAMINE costs no patience ||| EXAMINAR no gasta paciencia ||| 检查不消耗耐心
+Field Medic ||| Sanidad de campo ||| 野外医护
+EXAMINE shows two symptoms ||| EXAMINAR muestra dos síntomas ||| 检查时显示两个症状
+Wildlife Vet ||| Veterinaria de fauna ||| 野生动物兽医
+treatments save the medicine 40% of the time ||| los tratamientos ahorran el medicamento el 40% de las veces ||| 治疗有 40% 的机会省下药品
+Doctor of Medicine ||| Doctorado en medicina ||| 医学博士
+your own illnesses last half as long ||| tus propias enfermedades duran la mitad ||| 你自己的病持续时间减半
+forest ferns ||| helechos del bosque ||| 森林蕨丛
+swim at walking speed ||| nadas a velocidad de caminata ||| 以步行的速度游泳
+swim fast and meet more water species ||| nadas rápido y encuentras más especies acuáticas ||| 游得快，遇到更多水生物种
+sprint while swimming ||| nadas a toda velocidad ||| 游泳时也能冲刺
+points to supply crates ||| señala cajas de suministros ||| 指向补给箱
+points to rare plants ||| señala plantas raras ||| 指向稀有植物
+menu: RETURN to last field station ||| menú: REGRESAR a la última estación de campo ||| 菜单：返回上一个野外站
+tells you who lives where you meet a creature ||| te dice quién vive donde encuentras una criatura ||| 告诉你遇到生物的地方住着谁
+
+# fxText phrases (one key per phrase; the list is joined after translation)
+patience +{0} ||| paciencia +{0} ||| 耐心 +{0}
+patience +{0} in {1} ||| paciencia +{0} en {1} ||| 在{1}中耐心 +{0}
+rules out {0} wrong hypothesis ||| descarta {0} hipótesis equivocada ||| 排除 {0} 个错误假设
+rules out {0} wrong hypotheses ||| descarta {0} hipótesis equivocadas ||| 排除 {0} 个错误假设
++{0} starting observation ||| +{0} observación inicial ||| 开始时 +{0} 条观察
++{0} starting observations ||| +{0} observaciones iniciales ||| 开始时 +{0} 条观察
+{0} of samples need no swab ||| el {0} de las muestras no necesita hisopo ||| {0} 的取样不需要拭子
+{0} chance of a free DNA sample when observing ||| {0} de probabilidad de una muestra de ADN gratis al observar ||| 观察时有 {0} 的机会免费得到 DNA 样本
++{0} remnant chance ||| +{0} de probabilidad de restos ||| 遗留物几率 +{0}
+run through {0} ||| corres por {0} ||| 在{0}中奔跑
+run through {0} and {1} ||| corres por {0} y {1} ||| 在{0}和{1}中奔跑
+x{0} encounters in {1} ||| x{0} encuentros en {1} ||| 在{1}中遭遇 x{0}
+{0} chance to meet a rarer species ||| {0} de probabilidad de encontrar una especie más rara ||| 有 {0} 的机会遇到更稀有的物种
+{0} chance of a bigger group ||| {0} de probabilidad de un grupo más grande ||| 有 {0} 的机会遇到更大的群体
+first {0} TEST free ||| primera {0} PRUEBA gratis ||| 前 {0} 次测试免费
+first {0} TESTS free ||| primeras {0} PRUEBAS gratis ||| 前 {0} 次测试免费
+first {0} OBSERVE free ||| primer {0} OBSERVAR gratis ||| 前 {0} 次观察免费
+first {0} OBSERVES free ||| primeros {0} OBSERVAR gratis ||| 前 {0} 次观察免费
+{0} chance of an extra item in crates ||| {0} de probabilidad de un objeto extra en las cajas ||| 箱子里有 {0} 的机会多一件物品
++{0} cr royalty every {1} hours of walking ||| +{0} cr de regalías cada {1} horas de caminata ||| 每步行 {1} 小时获得 +{0} cr 分成
++1 {0} every {1} hours of walking ||| +1 {0} cada {1} horas de caminata ||| 每步行 {1} 小时 +1 {0}
+products sell for +{0} ||| los productos se venden un +{0} ||| 产品售价 +{0}
+machine products worth +{0} ||| los productos de máquina valen +{0} ||| 机器产品价值 +{0}
+immune to {0} ||| inmune a {0} ||| 对{0}免疫
+{0} chance to avoid illness ||| {0} de probabilidad de evitar enfermedades ||| 有 {0} 的机会避开疾病
+EXAMINE shows {0} symptoms ||| EXAMINAR muestra {0} síntomas ||| 检查时显示 {0} 个症状
+{0} chance a treatment saves the medicine ||| {0} de probabilidad de que un tratamiento ahorre el medicamento ||| 治疗有 {0} 的机会省下药品
+lures last x{0} ||| los señuelos duran x{0} ||| 诱饵持续 x{0}
+swab ||| hisopo ||| 拭子
+poisoned ||| intoxicación ||| 中毒
+chilled ||| escalofríos ||| 着凉
+made ||| hecho ||| 已制作

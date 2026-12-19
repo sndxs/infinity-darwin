@@ -13,6 +13,7 @@ import { RECIPES } from '../gen/techdata.js';
 import { HABITATS, DISC_INFO, getSpecies, speciesById } from '../species.js';
 import { specimenSprite } from '../sprites.js';
 import { saveGame } from '../save.js';
+import { T as tr } from '../i18n.js';
 import { MATS, knownReactions, has, react, matLabel } from '../gen/materials.js';
 
 const MUTED = '#736e62', GOOD = '#357d35', BAD = '#b04030', BLUE = '#2a6e9a', INK = '#1d2b26';
@@ -97,7 +98,7 @@ export function openBiotech(game) {
       },
       detail: (ui, fam) => {
         const lv = techLevel(st, fam), line = lineOf(st.seed, fam);
-        let y = wrapTo(ui, `${line.name.toUpperCase()} ${'*'.repeat(lv)}`, 9, 5);
+        let y = wrapTo(ui, `${tr(line.name).toUpperCase()} ${'*'.repeat(lv)}`, 9, 5);
         if (lv >= MAX_LEVEL) { y = wrapTo(ui, 'All three items built!', y + 2, 4.5, GOOD); line.items.forEach((it) => { y = wrapTo(ui, `- ${it.name}`, y, 4.5); }); return; }
         const it = line.items[lv];
         y = wrapTo(ui, `NEXT: ${it.name}`, y + 2, 5, BLUE);
@@ -181,7 +182,7 @@ export function openBiotech(game) {
       title: 'ESSENCES (A: pick, START: mix)', items: piles, multi: true,
       row: (p) => ({ sp: p.sp, name: `${essenceOf(p.sp).name}`, sub: `${p.sp.name} x${p.n}`, subColor: MUTED }),
       detail: (ui, p) => {
-        let y = wrapTo(ui, essenceOf(p.sp).name.toUpperCase(), 9, 5);
+        let y = wrapTo(ui, tr(essenceOf(p.sp).name).toUpperCase(), 9, 5);
         y = wrapTo(ui, essenceKnown(st, p.sp.family) ? `Properties: ${essenceOf(p.sp).tags.join(', ')}` : 'Properties: ?? (establish a rule about its family, or mix it once)', y + 1, 4.5, BLUE);
         const chosen = [...scene.selected].map((i) => piles[i].sp);
         y = wrapTo(ui, `IN THE FLASK (${chosen.length}/3):`, y + 4, 4.5, MUTED);
@@ -254,7 +255,7 @@ export function openBiotech(game) {
         const first = Object.keys(r.out)[0];
         const name = r.item ? RECIPES.find((x) => x.id === r.item)?.name || r.id : Object.keys(r.out).map((id) => MATS[id].f || MATS[id].name).join('+');
         const sub = r.item ? r.field : MATS[first].name.toLowerCase();
-        return { name: name.slice(0, 14), sub: `${sub}${st.reacted?.[r.id] ? ' · made' : ''}`.slice(0, 26), subColor: has(st, r.in) ? GOOD : MUTED };
+        return { name: tr(name).slice(0, 14), sub: `${tr(sub)}${st.reacted?.[r.id] ? ` · ${tr('made')}` : ''}`.slice(0, 26), subColor: has(st, r.in) ? GOOD : MUTED };
       },
       detail: (ui, r) => {
         let y = wrapTo(ui, st.reacted?.[r.id] || !r.ask ? r.eq : `${io(r.out) === '-' ? '?' : io(r.out)}: balance it!`, 9, 4.5, BLUE);

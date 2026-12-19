@@ -1,0 +1,442 @@
+# Stage 5a: the library teacher's lessons (gen/lessons.js).
+# English ||| Spanish ||| Chinese
+
+The three big no's ||| Los tres grandes no ||| 三大禁忌
+Three things break science: inventing data, changing data, and copying the work of others. ||| Tres cosas rompen la ciencia: inventar datos, cambiar datos y copiar el trabajo de otras personas. ||| 有三件事会毁掉科学：编造数据、篡改数据、抄袭别人的成果。
+They are not just rules. If one researcher lies, everybody who builds on that work builds on nothing. ||| No son solo reglas. Si alguien que investiga miente, todo el que construye sobre ese trabajo construye sobre nada. ||| 它们不只是规定。只要有一个研究者撒谎，所有在那项工作上继续搭建的人都是在空中盖楼。
+Your rule fits every note but one. What do you report? ||| Tu regla encaja con todas las notas menos una. ¿Qué informas? ||| 你的规则符合除一条以外的所有笔记。你报告什么？
+All the notes, including the odd one ||| Todas las notas, incluida la rara ||| 所有笔记，包括那条特殊的
+Only the notes that fit ||| Solo las notas que encajan ||| 只报告符合的笔记
+The notes, with the odd one changed ||| Las notas, con la rara cambiada ||| 报告笔记，但把特殊的那条改掉
+Hiding or changing a note is falsification. The odd case may be the most important one. ||| Ocultar o cambiar una nota es falsificación. El caso raro puede ser el más importante. ||| 隐瞒或篡改笔记就是造假。那个特殊的案例可能才是最重要的。
+Why the rules exist ||| Por qué existen las reglas ||| 规则为什么存在
+Rules about honesty protect TRUST. Rules about credit protect the people who did the work. Rules about animals protect creatures that cannot speak for themselves. ||| Las reglas de honestidad protegen la CONFIANZA. Las reglas de crédito protegen a quienes hicieron el trabajo. Las reglas sobre animales protegen a criaturas que no pueden hablar por sí mismas. ||| 关于诚实的规则保护信任。关于署名的规则保护做了工作的人。关于动物的规则保护那些无法为自己发声的生物。
+Knowing WHY helps when a case is new and no rule fits exactly. ||| Saber POR QUÉ ayuda cuando un caso es nuevo y ninguna regla encaja del todo. ||| 当遇到新情况、没有哪条规则完全适用时，知道“为什么”就能帮上忙。
+Why should you name the student who gave you her counts? ||| ¿Por qué deberías nombrar a la estudiante que te dio sus conteos? ||| 为什么你应该写上给你计数的那位学生的名字？
+She did the work, and readers know whom to ask ||| Ella hizo el trabajo, y así se sabe a quién preguntar ||| 是她做的工作，而且读者也知道该去问谁
+Because a rule says so ||| Porque lo dice una regla ||| 因为规则这么说
+It does not matter ||| No importa ||| 无所谓
+Credit is fair to her and useful to science. ||| El crédito es justo con ella y útil para la ciencia. ||| 署名对她公平，对科学也有用。
+Replace, reduce, refine ||| Reemplazar, reducir, refinar ||| 替代、减少、优化
+Before any study that could hurt a creature, ask three questions. ||| Antes de cualquier estudio que pueda dañar a una criatura, hazte tres preguntas. ||| 在做任何可能伤害生物的研究之前，先问三个问题。
+Can I REPLACE it, with old data or another method? Can I REDUCE how many creatures I need? Can I REFINE the method so it hurts less? ||| ¿Puedo REEMPLAZARLO, con datos previos u otro método? ¿Puedo REDUCIR cuántas criaturas necesito? ¿Puedo REFINAR el método para que dañe menos? ||| 我能用旧数据或别的方法替代吗？我能减少需要的生物数量吗？我能优化方法，让伤害更小吗？
+Then weigh what remains: is the knowledge worth the harm that is left? ||| Luego sopesa lo que queda: ¿el conocimiento vale el daño que sigue habiendo? ||| 然后权衡剩下的：这份知识值得剩下的那些伤害吗？
+Which plan follows the 3Rs best? ||| ¿Qué plan sigue mejor las 3R? ||| 哪个计划最符合 3R 原则？
+Use old notes, swab a few in the wild, cage the fewest, briefly ||| Usar notas previas, tomar muestras de unos pocos en libertad, enjaular los mínimos, por poco tiempo ||| 用旧笔记，在野外给几只取样，只关最少的几只，时间要短
+Cage 40 for a month: more data is better ||| Enjaular 40 por un mes: más datos es mejor ||| 关 40 只一个月：数据越多越好
+Never study animals ||| No estudiar nunca animales ||| 永远不研究动物
+It replaces, reduces and refines, and still answers the question. ||| Reemplaza, reduce y refina, y aun así responde la pregunta. ||| 它做到了替代、减少和优化，而且仍然回答了问题。
+Many people, many views ||| Muchas personas, muchas miradas ||| 许多人，许多看法
+Some questions have no single right answer. A village may see a creature as sacred; a town may want a discovery for power, another for war. ||| Algunas preguntas no tienen una única respuesta correcta. Una aldea puede ver a una criatura como sagrada; un pueblo puede querer un descubrimiento para tener energía, otro para la guerra. ||| 有些问题没有唯一正确的答案。一个村子可能把某种生物视为神圣；一个镇子可能想用某项发现来发电，另一个却想用于战争。
+A good decision weighs harms and benefits, looks for alternatives, listens to the people affected, and explains its reasons. ||| Una buena decisión sopesa daños y beneficios, busca alternativas, escucha a las personas afectadas y explica sus razones. ||| 好的决定会权衡利弊，寻找替代方案，倾听受影响的人，并说明理由。
+A buyer wants your notes kept secret, for money. The best answer: ||| Alguien quiere comprar tus notas y que queden en secreto. La mejor respuesta: ||| 一个买家出钱要你把笔记保密。最好的回答是：
+Publish openly and warn about the risks ||| Publicar en abierto y advertir de los riesgos ||| 公开发表，并提醒风险
+Sell: what he does is his business ||| Vender: lo que él haga es asunto suyo ||| 卖掉：他做什么是他的事
+Burn the notes ||| Quemar las notas ||| 烧掉笔记
+Openness lets others check the work and make rules for its risky uses. ||| La apertura permite que otras personas revisen el trabajo y pongan reglas para sus usos riesgosos. ||| 公开能让别人检查这项工作，并为其危险用途制定规则。
+An idea that fits ALL your notes ||| Una idea que encaje con TODAS tus notas ||| 符合你所有笔记的想法
+Let us start with something every scientist forgets sometimes. ||| Empecemos por algo que a toda persona de ciencia se le olvida a veces. ||| 我们先从每个科学家有时都会忘记的一件事说起。
+Before you pick a hypothesis, read ALL your notes, not only the last one. A good idea has to agree with every case you have seen. ||| Antes de elegir una hipótesis, lee TODAS tus notas, no solo la última. Una buena idea tiene que coincidir con cada caso que viste. ||| 在选定假设之前，读一遍你所有的笔记，而不只是最后一条。好的想法必须和你见过的每一个案例都一致。
+If an idea fits nine notes and contradicts one, it is wrong, at least near home where creatures follow their rule exactly. ||| Si una idea encaja con nueve notas y contradice una, está mal, al menos cerca de casa, donde las criaturas siguen su regla al pie de la letra. ||| 如果一个想法符合九条笔记却和一条矛盾，那它就是错的，至少在家附近是这样，因为那里的生物严格遵守规则。
+So: read, cross out the ideas that contradict a note, and keep the ones that are left. ||| Entonces: lee, tacha las ideas que contradicen alguna nota y quédate con las que quedan. ||| 所以：读一遍，划掉和某条笔记矛盾的想法，留下剩下的。
+Your idea fits 5 of your 6 notes (near home, no variants). What now? ||| Tu idea encaja con 5 de tus 6 notas (cerca de casa, sin variantes). ¿Y ahora? ||| 你的想法符合 6 条笔记中的 5 条（在家附近，没有变异）。现在怎么办？
+Drop it: one note contradicts it ||| Descartarla: una nota la contradice ||| 放弃它：有一条笔记和它矛盾
+Keep it: 5 of 6 is good ||| Quedarte con ella: 5 de 6 está bien ||| 保留它：6 条中有 5 条不错了
+Ignore the odd note ||| Ignorar la nota rara ||| 忽略那条特殊的笔记
+Near home every individual follows the rule, so one contradicting note is enough to rule an idea out. ||| Cerca de casa todos los individuos siguen la regla, así que una nota que contradice basta para descartar una idea. ||| 在家附近，每个个体都遵守规则，所以一条矛盾的笔记就足以排除一个想法。
+When to commit to an idea ||| Cuándo comprometerte con una idea ||| 什么时候确定一个想法
+Some researchers pick a hypothesis after a single observation. Others never pick one at all. ||| Hay quien elige una hipótesis tras una sola observación. Y hay quien nunca elige ninguna. ||| 有些研究者只观察一次就选定假设。另一些人则永远不选。
+Both are mistakes. One case fits too many ideas; but without an idea, you cannot design a test. ||| Las dos cosas son errores. Un caso encaja con demasiadas ideas; pero sin una idea, no puedes diseñar una prueba. ||| 两者都是错误。一个案例能符合太多想法；可没有想法，你就没法设计测试。
+A good moment is after a few varied observations, when the list of ideas that fit is short. ||| Un buen momento es tras unas cuantas observaciones variadas, cuando la lista de ideas que encajan es corta. ||| 好的时机是做了几次不同的观察之后，那时符合的想法已经不多了。
+Then commit: make it your working hypothesis and start testing it. You can always change it. ||| Entonces comprométete: hazla tu hipótesis de trabajo y empieza a probarla. Siempre puedes cambiarla. ||| 然后确定下来：把它作为你的工作假设，开始测试。你随时可以改。
+When is the best moment to choose a working hypothesis? ||| ¿Cuál es el mejor momento para elegir una hipótesis de trabajo? ||| 什么时候是选定工作假设的最佳时机？
+After a few varied notes ||| Tras unas cuantas notas variadas ||| 有了几条不同的笔记之后
+After the very first note ||| Tras la primera nota ||| 第一条笔记之后
+Only when you are certain ||| Solo cuando estés seguro ||| 只有在确定无疑时
+One note fits too many ideas, and certainty only comes from testing: commit after a few varied notes. ||| Una nota encaja con demasiadas ideas, y la certeza solo llega probando: comprométete tras unas cuantas notas variadas. ||| 一条笔记能符合太多想法，而确定性只能来自测试：有了几条不同的笔记后就确定下来。
+Simple first, then add a condition ||| Primero lo simple, luego agrega una condición ||| 先简单，再加条件
+Harder puzzles have rules with two parts: a main condition, and a second one that decides ties or adds an exception. ||| Los rompecabezas más difíciles tienen reglas de dos partes: una condición principal y una segunda que decide los empates o agrega una excepción. ||| 更难的谜题有两部分的规则：一个主条件，和一个用来打破平局或增加例外的第二条件。
+Start with the simplest rule that fits your notes. When a case breaks it, ask: is there a second condition that would explain this case? ||| Empieza con la regla más simple que encaje con tus notas. Cuando un caso la rompa, pregúntate: ¿hay una segunda condición que explique este caso? ||| 先从符合笔记的最简单规则开始。当某个案例打破它时，问问：有没有第二个条件能解释这个案例？
+Look at the cases where the main condition gave a TIE. That is where a tie-breaker hides. ||| Mira los casos en que la condición principal dio EMPATE. Ahí se esconde el desempate. ||| 看看主条件出现平局的那些案例。打破平局的条件就藏在那里。
+Your simple rule fails only on cases where both options tie on the main trait. What is likely? ||| Tu regla simple falla solo en casos donde ambas opciones empatan en el rasgo principal. ¿Qué es probable? ||| 你的简单规则只在两个选项的主要特征打平时失败。最可能是什么情况？
+A tie-breaker decides those cases ||| Un desempate decide esos casos ||| 有一个打破平局的条件决定那些案例
+The data are wrong ||| Los datos están mal ||| 数据错了
+Rules never have two parts ||| Las reglas nunca tienen dos partes ||| 规则从来没有两部分
+Failures that cluster on ties point to a second condition that breaks the tie. ||| Los fallos que se juntan en los empates apuntan a una segunda condición que desempata. ||| 集中出现在平局上的失败，指向一个打破平局的第二条件。
+New cases teach more ||| Los casos nuevos enseñan más ||| 新案例教给你更多
+Here is a question: if you already saw a creature eat seed 6, what do you learn by offering seed 6 again? ||| Una pregunta: si ya viste a una criatura comer la semilla 6, ¿qué aprendes ofreciéndole otra vez la semilla 6? ||| 问你一个问题：如果你已经看到一只生物吃了 6 号种子，再给它 6 号种子能学到什么？
+Almost nothing. A new case, one you have not tried, can surprise you. That is where information is. ||| Casi nada. Un caso nuevo, uno que no probaste, puede sorprenderte. Ahí está la información. ||| 几乎什么也学不到。一个你没试过的新案例才可能让你意外。信息就在那里。
+Repeating the same case on the same individual does not even count as new evidence. ||| Repetir el mismo caso con el mismo individuo ni siquiera cuenta como evidencia nueva. ||| 在同一个个体上重复同一个案例，甚至都不算新证据。
+Which test is most informative? ||| ¿Qué prueba da más información? ||| 哪个测试信息量最大？
+A case you have never tried ||| Un caso que nunca probaste ||| 一个你从没试过的案例
+The case that worked last time ||| El caso que funcionó la última vez ||| 上次有效的案例
+Any case, it makes no difference ||| Cualquiera, da lo mismo ||| 哪个都行，没区别
+Information comes from cases whose outcome you cannot already predict for sure. ||| La información viene de casos cuyo resultado no puedes predecir con seguridad de antemano. ||| 信息来自那些你无法事先确定结果的案例。
+One change at a time ||| Un cambio a la vez ||| 一次只改一处
+When a test has several settings, change only ONE from your last case. ||| Cuando una prueba tiene varios ajustes, cambia solo UNO respecto de tu último caso. ||| 当一个测试有好几个设置时，和上一次相比只改变一个。
+If you change the colour and the size together and the creature reacts differently, you cannot tell which change mattered. ||| Si cambias el color y el tamaño a la vez y la criatura reacciona distinto, no puedes saber qué cambio importó. ||| 如果你同时改变颜色和大小，而生物的反应不同了，你就没法知道是哪个改变起了作用。
+Scientists call this controlling variables. It is slower, but every result means something. ||| En ciencia esto se llama controlar variables. Es más lento, pero cada resultado significa algo. ||| 科学家把这叫作控制变量。它慢一些，但每个结果都有意义。
+Last test: red, size 3. Which next test isolates the effect of size? ||| Última prueba: rojo, tamaño 3. ¿Qué prueba siguiente aísla el efecto del tamaño? ||| 上次测试：红色，大小 3。下一个哪个测试能单独看出大小的影响？
+Red, size 5 ||| Rojo, tamaño 5 ||| 红色，大小 5
+Blue, size 5 ||| Azul, tamaño 5 ||| 蓝色，大小 5
+Blue, size 3 ||| Azul, tamaño 3 ||| 蓝色，大小 3
+Only the size changed, so any difference comes from the size. ||| Solo cambió el tamaño, así que cualquier diferencia viene del tamaño. ||| 只有大小变了，所以任何差异都来自大小。
+Explore the edges ||| Explora los bordes ||| 探索边界
+Many rules only show their true shape at the edges: a threshold, a limit, a range with two ends. ||| Muchas reglas solo muestran su verdadera forma en los bordes: un umbral, un límite, un rango con dos extremos. ||| 许多规则只在边界处才显出真面目：一个阈值、一个极限、一个有两端的范围。
+Testing only middle values can make two very different rules look the same. ||| Probar solo valores del medio puede hacer que dos reglas muy distintas parezcan iguales. ||| 只测中间值，可能让两条截然不同的规则看起来一样。
+Try low, middle and high values. Then narrow in on where the behaviour changes, like a detective closing in. ||| Prueba valores bajos, medios y altos. Luego acércate a donde cambia la conducta, como quien investiga un caso y va cerrando el cerco. ||| 试试低、中、高的值。然后像侦探一样，逐步逼近行为发生变化的地方。
+You suspect a threshold somewhere between 1 and 16. Smart next test? ||| Sospechas que hay un umbral en algún punto entre 1 y 16. ¿Prueba siguiente inteligente? ||| 你怀疑在 1 到 16 之间有个阈值。下一个聪明的测试是？
+The middle, around 8 ||| El medio, alrededor de 8 ||| 中间，大约 8
+Value 1 again ||| El valor 1 otra vez ||| 再试一次 1
+Value 2, then 3, then 4... ||| El valor 2, luego 3, luego 4... ||| 先 2，再 3，再 4……
+Halving the interval finds a threshold in few tests. ||| Partir el intervalo a la mitad encuentra un umbral en pocas pruebas. ||| 把区间一分为二，用很少的测试就能找到阈值。
+Tests that split your rivals ||| Pruebas que separan a tus rivales ||| 区分对立想法的测试
+At the research level, every test should earn its place. ||| En el nivel de investigación, cada prueba debe ganarse su lugar. ||| 到了研究的层次，每个测试都应该物有所值。
+Before testing, list the ideas still alive and what each predicts for the case you are about to try. ||| Antes de probar, haz una lista de las ideas que siguen vivas y de lo que predice cada una para el caso que vas a probar. ||| 测试前，列出仍然成立的想法，以及每个想法对你要试的案例的预测。
+If they all predict the same thing, skip it. Choose the case where they disagree most: whatever happens, some ideas die. ||| Si todas predicen lo mismo, sáltalo. Elige el caso en que más discrepan: pase lo que pase, algunas ideas mueren. ||| 如果它们预测都一样，就跳过。选它们分歧最大的案例：不管结果如何，总有想法被淘汰。
+Three ideas left. Case A: all three predict YES. Case B: they predict YES, NO, NO. Which test? ||| Quedan tres ideas. Caso A: las tres predicen SÍ. Caso B: predicen SÍ, NO, NO. ¿Qué prueba? ||| 剩下三个想法。案例 A：三个都预测“是”。案例 B：它们预测“是、否、否”。做哪个测试？
+Case B ||| Caso B ||| 案例 B
+Case A ||| Caso A ||| 案例 A
+Either one ||| Cualquiera ||| 哪个都行
+Case B eliminates ideas whatever the result; case A cannot. ||| El caso B elimina ideas sea cual sea el resultado; el caso A no puede. ||| 无论结果如何，案例 B 都能淘汰想法；案例 A 不能。
+Try to break your own idea ||| Intenta romper tu propia idea ||| 试着打破你自己的想法
+Confirmations feel good. But a test your idea was sure to pass proves very little. ||| Las confirmaciones se sienten bien. Pero una prueba que tu idea iba a pasar seguro demuestra muy poco. ||| 被证实的感觉很好。但一个你的想法注定能通过的测试，证明不了什么。
+A RISKY test is one where your idea could fail: a case where it predicts something different from the other ideas. ||| Una prueba ARRIESGADA es una en la que tu idea podría fallar: un caso donde predice algo distinto de las otras ideas. ||| 冒险的测试是指你的想法可能失败的测试：在这个案例上，它的预测和其他想法不同。
+Peer reviewers know this. They will look for the case you avoided. ||| El comité de revisión lo sabe. Va a buscar el caso que evitaste. ||| 审稿人深知这一点。他们会去找你回避的那个案例。
+What makes a test "risky"? ||| ¿Qué hace que una prueba sea "arriesgada"? ||| 什么让一个测试成为“冒险的”？
+Your idea could fail it ||| Tu idea podría fallarla ||| 你的想法可能通不过
+It is hard to set up ||| Es difícil de preparar ||| 它很难准备
+It uses rare items ||| Usa objetos raros ||| 它用到稀有物品
+Risky means the idea sticks its neck out: the result could refute it. ||| Arriesgada significa que la idea se juega el pellejo: el resultado podría refutarla. ||| 冒险意味着想法敢于冒险：结果可能推翻它。
+When is evidence enough? ||| ¿Cuándo es suficiente la evidencia? ||| 证据什么时候才够？
+Bringing a claim to review too early wastes your work; waiting forever wastes your time. ||| Llevar una afirmación a revisión demasiado pronto desperdicia tu trabajo; esperar para siempre desperdicia tu tiempo. ||| 太早把结论送去评审会浪费你的工作；一直等下去会浪费你的时间。
+Ask three questions: Did I confirm it several times? On different individuals? Did at least one test risk refuting it? ||| Hazte tres preguntas: ¿La confirmé varias veces? ¿Con individuos distintos? ¿Al menos una prueba podría haberla refutado? ||| 问三个问题：我确认过好几次吗？是在不同的个体上吗？至少有一个测试有推翻它的风险吗？
+If all three are yes, the claim is ready. ||| Si las tres respuestas son sí, la afirmación está lista. ||| 如果三个答案都是“是”，结论就准备好了。
+Six confirmations, all on one individual, none risky. Ready for review? ||| Seis confirmaciones, todas con un individuo, ninguna arriesgada. ¿Lista para revisión? ||| 六次确认，全在一个个体上，没有一个是冒险的测试。可以送评审了吗？
+Only if the reviewer is kind ||| Solo si el comité es amable ||| 只有审稿人心软才行
+One individual and no risky test: the evidence is thin, however many confirmations. ||| Un individuo y ninguna prueba arriesgada: la evidencia es escasa, por más confirmaciones que haya. ||| 一个个体、没有冒险的测试：确认再多，证据也很单薄。
+Reading papers critically ||| Leer artículos con ojo crítico ||| 批判地阅读论文
+The journals on the rack contain papers by other researchers. Some are wrong. ||| Las revistas del revistero tienen artículos de otras personas que investigan. Algunos están mal. ||| 期刊架上的期刊里有其他研究者的论文。有些是错的。
+When you read one, ask: how big was the sample? Did they test cases that could break their rule? Does my own data agree? ||| Cuando leas uno, pregúntate: ¿qué tan grande fue la muestra? ¿Probaron casos que podrían romper su regla? ¿Mis propios datos coinciden? ||| 读一篇时，问问：样本有多大？他们测试过可能打破规则的案例吗？我自己的数据一致吗？
+You can copy their data into your notes, but their CONCLUSION is a hypothesis for you to test. ||| Puedes copiar sus datos a tus notas, pero su CONCLUSIÓN es una hipótesis que te toca probar. ||| 你可以把他们的数据抄进你的笔记，但他们的结论对你来说是一个有待检验的假设。
+A paper claims a rule with n=2 and no risky tests. You should... ||| Un artículo afirma una regla con n=2 y sin pruebas arriesgadas. Deberías... ||| 一篇论文用 n=2、没有冒险测试就宣称了一条规则。你应该……
+Test it yourself before trusting it ||| Probarla tú antes de confiar en ella ||| 先自己检验再相信
+Trust it: it is published ||| Confiar: está publicada ||| 相信它：已经发表了
+Ignore all papers ||| Ignorar todos los artículos ||| 忽略所有论文
+Published is not the same as true; small samples and safe tests deserve a check. ||| Publicado no es lo mismo que verdadero; las muestras pequeñas y las pruebas seguras merecen una revisión. ||| 发表了不等于是真的；小样本和保险的测试都值得核查。
+Many individuals, not many repeats ||| Muchos individuos, no muchas repeticiones ||| 多个个体，而不是多次重复
+One creature is not the whole species. Your claims need confirmations from several individuals. ||| Una criatura no es toda la especie. Tus afirmaciones necesitan confirmaciones de varios individuos. ||| 一只生物不代表整个物种。你的结论需要来自多个个体的确认。
+Groups of two or three are a gift: you can test each one. ||| Los grupos de dos o tres son un regalo: puedes probar cada uno. ||| 两三只一群是好机会：你可以逐个测试。
+And a DNA swab from each individual adds to your sample too. ||| Y un hisopo de ADN de cada individuo también suma a tu muestra. ||| 而且每个个体的 DNA 拭子也会增加你的样本。
+Which sample says more about a species? ||| ¿Qué muestra dice más sobre una especie? ||| 哪种样本更能说明一个物种？
+4 individuals, 1 test each ||| 4 individuos, 1 prueba cada uno ||| 4 个个体，每个测 1 次
+1 individual, 4 tests ||| 1 individuo, 4 pruebas ||| 1 个个体，测 4 次
+They are equal ||| Son iguales ||| 一样
+Different individuals show the species; repeats on one show one animal. ||| Los individuos distintos muestran la especie; las repeticiones con uno muestran un solo animal. ||| 不同的个体反映物种；在一个个体上重复只反映那一只动物。
+Come back another day ||| Vuelve otro día ||| 改天再来
+Evidence from one afternoon may hide something: the same group, the same place, the same conditions. ||| La evidencia de una sola tarde puede esconder algo: el mismo grupo, el mismo lugar, las mismas condiciones. ||| 一个下午的证据可能藏着问题：同一群动物、同一个地方、同样的条件。
+Confirming an idea across several encounters, in different places, makes it far stronger. ||| Confirmar una idea en varios encuentros, en lugares distintos, la hace mucho más sólida. ||| 在不同地点、多次遭遇中确认一个想法，会让它有力得多。
+Why confirm across several encounters? ||| ¿Por qué confirmar en varios encuentros? ||| 为什么要在多次遭遇中确认？
+Different conditions and individuals ||| Condiciones e individuos distintos ||| 不同的条件和个体
+It is faster ||| Es más rápido ||| 更快
+Reviewers like long journals ||| Al comité le gustan los diarios largos ||| 审稿人喜欢长日志
+New encounters bring new individuals and conditions that could break the idea. ||| Los encuentros nuevos traen individuos y condiciones nuevos que podrían romper la idea. ||| 新的遭遇带来新的个体和条件，可能会打破这个想法。
+A first paper with n=2 is a start. A follow-up with n=8 is far more convincing. ||| Un primer artículo con n=2 es un comienzo. Uno de seguimiento con n=8 convence mucho más. ||| 第一篇 n=2 的论文是个开始。n=8 的后续论文要有说服力得多。
+Bigger samples make it unlikely that a pattern is luck, and they let you see variation within a species. ||| Las muestras más grandes hacen improbable que un patrón sea suerte, y te dejan ver la variación dentro de una especie. ||| 更大的样本让规律不太可能只是运气，也让你看到物种内部的差异。
+What does n stand for in a paper? ||| ¿Qué significa n en un artículo? ||| 论文里的 n 代表什么？
+The number of individuals studied ||| La cantidad de individuos estudiados ||| 研究的个体数量
+The number of tests ||| La cantidad de pruebas ||| 测试次数
+The number of authors ||| La cantidad de autores ||| 作者人数
+n is the sample size: how many individuals. ||| n es el tamaño de muestra: cuántos individuos. ||| n 是样本量：有多少个个体。
+A refutation is a clue ||| Una refutación es una pista ||| 被推翻是一条线索
+When your idea is refuted, do not just pick another idea at random. ||| Cuando tu idea queda refutada, no elijas otra al azar. ||| 当你的想法被推翻时，不要随便换一个想法。
+Look at the case that broke it. What was special about it? That case is the most informative note you have. ||| Mira el caso que la rompió. ¿Qué tenía de especial? Ese caso es la nota más informativa que tienes. ||| 看看打破它的那个案例。它有什么特别之处？那个案例是你最有价值的一条笔记。
+The next idea must fit ALL your notes, including the one that just surprised you. ||| La siguiente idea debe encajar con TODAS tus notas, incluida la que acaba de sorprenderte. ||| 下一个想法必须符合你所有的笔记，包括刚刚让你意外的那一条。
+Your idea was refuted. The best next step? ||| Tu idea fue refutada. ¿El mejor paso siguiente? ||| 你的想法被推翻了。最好的下一步是？
+Find an idea that also fits the surprising case ||| Buscar una idea que también encaje con el caso sorprendente ||| 找一个也符合那个意外案例的想法
+Pick any other idea ||| Elegir cualquier otra idea ||| 随便换一个想法
+Retest until it works ||| Volver a probar hasta que funcione ||| 一直重测直到成功
+The failed case tells you where the new idea has to differ from the old one. ||| El caso fallido te dice en qué debe diferir la idea nueva de la anterior. ||| 失败的案例告诉你新想法必须在哪里和旧想法不同。
+Revise quickly, not rashly ||| Revisa rápido, no a lo loco ||| 及时修正，但不要草率
+After a refutation, propose a revised idea soon, while the evidence is fresh. ||| Tras una refutación, propón pronto una idea revisada, mientras la evidencia está fresca. ||| 想法被推翻后，趁证据还新鲜，尽快提出修正后的想法。
+But do not panic: near far lineages, a single odd case may be a variant, not a refutation. ||| Pero no te asustes: cerca de linajes lejanos, un solo caso raro puede ser una variante, no una refutación. ||| 但别慌：在遥远的谱系附近，一个特殊的案例可能是变异，而不是反驳。
+Revise when the evidence says so; keep calm when the data are simply noisy. ||| Revisa cuando la evidencia lo pida; mantén la calma cuando los datos solo tienen ruido. ||| 证据要求修正时就修正；数据只是有噪音时就保持冷静。
+Near home (no variants), one case breaks your idea. You... ||| Cerca de casa (sin variantes), un caso rompe tu idea. Tú... ||| 在家附近（没有变异），一个案例打破了你的想法。你……
+Revise it now ||| La revisas ahora ||| 现在就修正
+Wait for more failures ||| Esperas más fallos ||| 等更多失败
+Keep it anyway ||| La mantienes igual ||| 照样保留
+Without variants, one contradiction is decisive: revise. ||| Sin variantes, una contradicción es decisiva: revisa. ||| 没有变异时，一个矛盾就是决定性的：修正。
+Variants: think in proportions ||| Variantes: piensa en proporciones ||| 变异：用比例思考
+In far lineages some individuals carry a genetic variant and break the rule. One odd case is not a refutation anymore. ||| En los linajes lejanos algunos individuos tienen una variante genética y rompen la regla. Un caso raro ya no es una refutación. ||| 在遥远的谱系里，有些个体带有遗传变异，会打破规则。一个特殊案例不再等于反驳。
+Compare ideas by how many cases they fit. A rule that fits 18 of 20 can be right if about 10% are variants. ||| Compara las ideas según con cuántos casos encajan. Una regla que encaja con 18 de 20 puede ser correcta si alrededor del 10% son variantes. ||| 按符合多少案例来比较想法。如果大约 10% 是变异个体，符合 20 个中 18 个的规则可能就是对的。
+But too many misses mean the idea is wrong. The game tells you how many misses the variants can explain. ||| Pero demasiados fallos significan que la idea está mal. El juego te dice cuántos fallos pueden explicar las variantes. ||| 但不符合的太多就说明想法错了。游戏会告诉你变异能解释多少个不符。
+About 10% are variants. An idea fits 17 of 20 cases; a rival fits 11 of 20. Which is better? ||| Alrededor del 10% son variantes. Una idea encaja con 17 de 20 casos; una rival, con 11 de 20. ¿Cuál es mejor? ||| 大约 10% 是变异个体。一个想法符合 20 个案例中的 17 个；对立的想法符合 11 个。哪个更好？
+The first ||| La primera ||| 第一个
+The rival ||| La rival ||| 对立的那个
+Neither: both have misses ||| Ninguna: las dos tienen fallos ||| 都不好：两个都有不符
+Judge by fit: 3 misses are compatible with 10% variants; 9 are not. ||| Juzga por el ajuste: 3 fallos son compatibles con un 10% de variantes; 9 no. ||| 按符合程度判断：3 个不符和 10% 的变异相容；9 个就不行了。
+Use DNA to explain odd cases ||| Usa el ADN para explicar los casos raros ||| 用 DNA 解释特殊案例
+The strongest move with a noisy sample: explain the odd individuals. ||| Lo más sólido con una muestra ruidosa: explicar los individuos raros. ||| 面对有噪音的样本，最有力的做法是：解释那些特殊的个体。
+SAMPLE them. If DNA shows a variant, its notes can be set apart honestly, because you decided why BEFORE checking the fit. ||| Tómales MUESTRA. Si el ADN muestra una variante, sus notas pueden separarse con honestidad, porque decidiste el motivo ANTES de mirar el ajuste. ||| 给它们取样。如果 DNA 显示是变异个体，就可以诚实地把它的笔记分开，因为你是在检查符合程度之前就确定了理由。
+If a TYPICAL individual breaks your idea, the idea is refuted for good. ||| Si un individuo TÍPICO rompe tu idea, la idea queda refutada de verdad. ||| 如果一个典型个体打破了你的想法，这个想法就彻底被推翻了。
+An odd individual is typical by DNA. What does its contradiction mean? ||| Un individuo raro resulta típico según su ADN. ¿Qué significa su contradicción? ||| 一个特殊个体经 DNA 确认是典型个体。它的矛盾意味着什么？
+Your idea is refuted ||| Tu idea queda refutada ||| 你的想法被推翻了
+Nothing: it is noise ||| Nada: es ruido ||| 没什么：是噪音
+The DNA test failed ||| La prueba de ADN falló ||| DNA 检测出错了
+Typical individuals follow the true rule, so the contradiction is real. ||| Los individuos típicos siguen la regla verdadera, así que la contradicción es real. ||| 典型个体遵循真正的规则，所以这个矛盾是真实的。
+What do animals eat? ||| ¿Qué comen los animales? ||| 动物吃什么？
+Animals choose food by many cues: the kind of food, its colour, its size. ||| Los animales eligen la comida por muchas señales: el tipo de comida, su color, su tamaño. ||| 动物根据许多线索选择食物：食物的种类、颜色、大小。
+A rule might depend on one cue, or combine two. So vary one cue at a time. ||| Una regla puede depender de una señal, o combinar dos. Así que varía una señal a la vez. ||| 规则可能取决于一个线索，也可能结合两个。所以一次只改变一个线索。
+Remember: colour, size and kind are separate variables. ||| Recuerda: color, tamaño y tipo son variables distintas. ||| 记住：颜色、大小和种类是不同的变量。
+To test whether colour matters, you should... ||| Para probar si el color importa, deberías... ||| 要检验颜色是否重要，你应该……
+Change only the colour ||| Cambiar solo el color ||| 只改变颜色
+Change colour and size ||| Cambiar color y tamaño ||| 同时改变颜色和大小
+Offer the same food again ||| Ofrecer la misma comida otra vez ||| 再给同样的食物
+Change only the variable you are testing. ||| Cambia solo la variable que estás probando. ||| 只改变你要检验的那个变量。
+Is the chase worth it? ||| ¿Vale la pena la persecución? ||| 值得追吗？
+Hunters balance the size of the prey against the distance to run. ||| Los cazadores comparan el tamaño de la presa con la distancia que deben correr. ||| 捕猎者会权衡猎物的大小和要跑的距离。
+Some only care about distance, some only about size, some about both together. ||| A algunos solo les importa la distancia, a otros solo el tamaño, a otros las dos cosas juntas. ||| 有的只在乎距离，有的只在乎大小，有的两者都在乎。
+Hold one fixed while you change the other. ||| Mantén una fija mientras cambias la otra. ||| 固定一个，改变另一个。
+To see if distance matters, you... ||| Para ver si la distancia importa, tú... ||| 要看距离是否重要，你……
+Keep size fixed, change distance ||| Mantienes fijo el tamaño y cambias la distancia ||| 固定大小，改变距离
+Change both at once ||| Cambias las dos a la vez ||| 同时改变两者
+Only use big prey ||| Usas solo presas grandes ||| 只用大猎物
+Holding size fixed isolates the effect of distance. ||| Mantener fijo el tamaño aísla el efecto de la distancia. ||| 固定大小就能单独看出距离的影响。
+Choosing a mate ||| Elegir pareja ||| 选择配偶
+Animals compare suitors by traits: size, brightness, symmetry. Bright colours and symmetry can be honest signals of health. ||| Los animales comparan pretendientes por sus rasgos: tamaño, brillo, simetría. Los colores vivos y la simetría pueden ser señales honestas de salud. ||| 动物会根据特征比较求偶者：大小、亮度、对称性。鲜艳的颜色和对称可以是健康的诚实信号。
+Some prefer the biggest; some prefer a middle size, which biologists call stabilising selection. ||| Algunos prefieren el más grande; otros prefieren un tamaño intermedio, lo que en biología se llama selección estabilizadora. ||| 有的偏爱最大的；有的偏爱中等大小，生物学家称之为稳定选择。
+Use the decoy to change one trait at a time against the rival. ||| Usa el señuelo para cambiar un rasgo a la vez frente al rival. ||| 用诱饵模型，一次只改变一个特征去和对手比较。
+What is stabilising selection? ||| ¿Qué es la selección estabilizadora? ||| 什么是稳定选择？
+Favouring the middle ||| Favorecer el término medio ||| 偏爱中间值
+Favouring the biggest ||| Favorecer al más grande ||| 偏爱最大的
+Favouring the brightest ||| Favorecer al más brillante ||| 偏爱最亮的
+Stabilising selection favours intermediate values. ||| La selección estabilizadora favorece los valores intermedios. ||| 稳定选择偏爱中间值。
+Tolerance ranges ||| Rangos de tolerancia ||| 耐受范围
+Every species nests only within a range of temperatures. ||| Cada especie anida solo dentro de un rango de temperaturas. ||| 每个物种只在一定的温度范围内筑巢。
+To find a range you must find BOTH edges, low and high. ||| Para encontrar un rango debes encontrar AMBOS bordes, el bajo y el alto. ||| 要找到一个范围，你必须找到两个边界：低的和高的。
+Some species do the opposite and avoid a middle band. Test both ends and the middle. ||| Algunas especies hacen lo contrario y evitan una franja del medio. Prueba los dos extremos y el medio. ||| 有些物种正好相反，会避开中间的一段。两端和中间都要测试。
+To find a tolerance range you need... ||| Para encontrar un rango de tolerancia necesitas... ||| 要找到耐受范围，你需要……
+Both its lower and upper edge ||| Su borde inferior y su borde superior ||| 它的下限和上限
+Only the middle ||| Solo el medio ||| 只要中间
+Only the hottest value ||| Solo el valor más caliente ||| 只要最热的值
+A range is defined by two edges. ||| Un rango se define por dos bordes. ||| 范围由两个边界确定。
+Acids, bases and big molecules ||| Ácidos, bases y moléculas grandes ||| 酸、碱和大分子
+Chemical creatures may choose compounds by family (acid, base, salt), by an element they contain (nitrogen?), or by size (number of atoms). ||| Las criaturas químicas pueden elegir compuestos por familia (ácido, base, sal), por un elemento que contienen (¿nitrógeno?) o por tamaño (cantidad de átomos). ||| 化学生物可能按类别（酸、碱、盐）、按所含元素（有氮吗？）或按大小（原子数）来选择化合物。
+Read each formula carefully: count the atoms, spot the elements. ||| Lee cada fórmula con cuidado: cuenta los átomos, identifica los elementos. ||| 仔细读每个化学式：数原子，找出元素。
+Pick compounds that differ in only one of those properties. ||| Elige compuestos que difieran en solo una de esas propiedades. ||| 选择只在其中一个性质上不同的化合物。
+How many atoms are in H2SO4? ||| ¿Cuántos átomos hay en H2SO4? ||| H2SO4 里有多少个原子？
+2 hydrogen + 1 sulfur + 4 oxygen = 7. ||| 2 de hidrógeno + 1 de azufre + 4 de oxígeno = 7. ||| 2 个氢 + 1 个硫 + 4 个氧 = 7。
+Brewing: recipes and limits ||| Preparados: recetas y límites ||| 酿造：配方与极限
+When a creature brews, the bubbles depend on the drops you add, following a recipe. ||| Cuando una criatura prepara algo, las burbujas dependen de las gotas que agregas, según una receta. ||| 生物酿造时，气泡多少取决于你加了几滴，遵循一个配方。
+Some recipes are straight lines; some stop when an ingredient runs out (a limiting reagent); some only start after the first drops are neutralised. ||| Algunas recetas son líneas rectas; otras se detienen cuando se acaba un ingrediente (un reactivo limitante); otras solo empiezan cuando se neutralizan las primeras gotas. ||| 有的配方是直线；有的在某种原料用完时停止（限量反应物）；有的要等前几滴被中和后才开始。
+Try few drops, a medium amount and many drops, and watch the shape. ||| Prueba pocas gotas, una cantidad media y muchas gotas, y mira la forma. ||| 试试少量、中等和大量的滴数，观察曲线的形状。
+More drops stop making more bubbles after a point. This suggests... ||| A partir de cierto punto, más gotas ya no dan más burbujas. Esto sugiere... ||| 过了某个点，加更多滴也不再产生更多气泡。这说明……
+A limiting reagent ||| Un reactivo limitante ||| 有限量反应物
+A straight-line recipe ||| Una receta en línea recta ||| 直线配方
+Nothing at all ||| Nada en absoluto ||| 什么都说明不了
+A levelling-off means something ran out. ||| Que se aplane significa que algo se acabó. ||| 趋于平稳意味着有东西用完了。
+The pH scale ||| La escala de pH ||| pH 值
+pH 7 is neutral; lower is acidic, higher is basic. ||| pH 7 es neutro; más bajo es ácido, más alto es básico. ||| pH 7 是中性；更低是酸性，更高是碱性。
+Creatures that soak in pools tolerate a band of pH, or avoid one. ||| Las criaturas que se bañan en charcas toleran una franja de pH, o evitan una. ||| 在水池里浸泡的生物能耐受一段 pH，或者会避开一段。
+Test acidic, neutral and basic pools before narrowing down. ||| Prueba charcas ácidas, neutras y básicas antes de acotar. ||| 先测试酸性、中性和碱性的水池，再缩小范围。
+Which is the most acidic? ||| ¿Cuál es el más ácido? ||| 哪个酸性最强？
+Lower pH means more acidic. ||| Un pH más bajo significa más ácido. ||| pH 越低，酸性越强。
+Scents: chains and groups ||| Aromas: cadenas y grupos ||| 气味：碳链与官能团
+A scent molecule has a carbon chain (C1 to C5), a functional group (-OH, -COOH, -CHO...) and a strength. ||| Una molécula de aroma tiene una cadena de carbono (C1 a C5), un grupo funcional (-OH, -COOH, -CHO...) y una intensidad. ||| 气味分子有一条碳链（C1 到 C5）、一个官能团（-OH、-COOH、-CHO……）和一个强度。
+Short chains evaporate fast; long chains linger. ||| Las cadenas cortas se evaporan rápido; las largas perduran. ||| 短链挥发得快；长链留得久。
+Change the chain, the group or the strength, one at a time. ||| Cambia la cadena, el grupo o la intensidad, una cosa a la vez. ||| 一次只改变碳链、官能团或强度中的一个。
+Which smell lasts longer? ||| ¿Qué olor dura más? ||| 哪种气味持续更久？
+A C5 chain ||| Una cadena C5 ||| C5 链
+A C1 chain ||| Una cadena C1 ||| C1 链
+They last the same ||| Duran lo mismo ||| 一样久
+Longer chains evaporate more slowly. ||| Las cadenas más largas se evaporan más despacio. ||| 链越长，挥发越慢。
+Colour versus brightness ||| Color frente a brillo ||| 颜色与亮度
+Light has a colour (its frequency) and a brightness. ||| La luz tiene un color (su frecuencia) y un brillo. ||| 光有颜色（它的频率）和亮度。
+Higher frequency, towards violet, carries more energy per photon. Brightness is how many photons. ||| Una frecuencia más alta, hacia el violeta, lleva más energía por fotón. El brillo es cuántos fotones hay. ||| 频率越高、越接近紫色，每个光子携带的能量越多。亮度是光子的数量。
+Vary them separately to see which one the creature cares about. ||| Varíalos por separado para ver cuál le importa a la criatura. ||| 分别改变它们，看生物在乎的是哪一个。
+Which light has more energy per photon? ||| ¿Qué luz tiene más energía por fotón? ||| 哪种光每个光子能量更高？
+Higher frequency, more energy per photon. ||| Más frecuencia, más energía por fotón. ||| 频率越高，每个光子的能量越大。
+Bounces: a share or a fixed loss? ||| Rebotes: ¿una fracción o una pérdida fija? ||| 弹跳：按比例还是固定损失？
+A bouncer may keep a fraction of its drop height, or lose a fixed amount each time. ||| Algo que rebota puede conservar una fracción de la altura de caída, o perder una cantidad fija cada vez. ||| 弹跳的东西可能保留下落高度的一部分，也可能每次损失固定的高度。
+For small drops the two can look alike. For big drops they differ a lot. ||| En caídas pequeñas las dos pueden parecerse. En caídas grandes difieren mucho. ||| 下落高度小时，两者看起来可能差不多。高度大时就差得多了。
+So try a small drop AND a big drop. ||| Así que prueba una caída pequeña Y una grande. ||| 所以既要试小高度，也要试大高度。
+Bounces 2 from a drop of 4. Which test best tells a share from a fixed loss? ||| Rebota 2 desde una caída de 4. ¿Qué prueba distingue mejor una fracción de una pérdida fija? ||| 从 4 落下弹回 2。哪个测试最能区分按比例和固定损失？
+A drop of 16 ||| Una caída de 16 ||| 从 16 落下
+A drop of 4 again ||| Una caída de 4 otra vez ||| 再从 4 落下
+A drop of 3 ||| Una caída de 3 ||| 从 3 落下
+A big drop separates "half" (8) from "lose 2" (14). ||| Una caída grande separa "la mitad" (8) de "pierde 2" (14). ||| 大高度能区分“一半”（8）和“少 2”（14）。
+Floating and density ||| Flotación y densidad ||| 浮沉与密度
+Objects float in liquids denser than themselves and sink in lighter ones. ||| Los objetos flotan en líquidos más densos que ellos y se hunden en los más livianos. ||| 物体在比自己密度大的液体里浮起，在比自己轻的液体里下沉。
+Water is about 1.00 g/mL. A creature's body density decides where it floats. ||| El agua tiene alrededor de 1,00 g/mL. La densidad del cuerpo de una criatura decide dónde flota. ||| 水约为 1.00 g/mL。生物身体的密度决定它在哪里浮起。
+Find the threshold by halving the interval. ||| Encuentra el umbral partiendo el intervalo a la mitad. ||| 用二分区间的方法找到阈值。
+A body of 1.10 g/mL in a liquid of 1.05 g/mL will... ||| Un cuerpo de 1,10 g/mL en un líquido de 1,05 g/mL va a... ||| 一个 1.10 g/mL 的物体放进 1.05 g/mL 的液体里会……
+The liquid is lighter than the body, so it sinks. ||| El líquido es más liviano que el cuerpo, así que se hunde. ||| 液体比物体轻，所以它会下沉。
+Pitch, loudness, resonance ||| Tono, volumen, resonancia ||| 音高、响度、共振
+A call has a frequency (pitch) and an amplitude (loudness). ||| Un llamado tiene una frecuencia (tono) y una amplitud (volumen). ||| 叫声有频率（音高）和振幅（响度）。
+Some creatures respond to calls near their own natural frequency: resonance. ||| Algunas criaturas responden a llamados cercanos a su propia frecuencia natural: resonancia. ||| 有些生物会对接近自身固有频率的叫声做出反应：这就是共振。
+Hold loudness fixed while you change pitch, and the other way round. ||| Mantén fijo el volumen mientras cambias el tono, y al revés. ||| 改变音高时保持响度不变，反过来也一样。
+Which property is loudness? ||| ¿Qué propiedad es el volumen? ||| 哪个性质是响度？
+Amplitude is the size of the wave: loudness. ||| La amplitud es el tamaño de la onda: el volumen. ||| 振幅是波的大小：也就是响度。
+Number families ||| Familias de números ||| 数的家族
+Number creatures pick numbers by family: multiples, primes, squares, triangular numbers... ||| Las criaturas numéricas eligen números por familia: múltiplos, primos, cuadrados, números triangulares... ||| 数字生物按家族选数：倍数、质数、平方数、三角形数……
+Many numbers belong to several families. 6 is even, a multiple of 3 and triangular! ||| Muchos números pertenecen a varias familias. ¡El 6 es par, múltiplo de 3 y triangular! ||| 许多数同时属于好几个家族。6 是偶数、3 的倍数，还是三角形数！
+Choose numbers that belong to one family but not the other. ||| Elige números que pertenezcan a una familia pero no a la otra. ||| 选择属于一个家族、但不属于另一个家族的数。
+Which number is triangular but not even? ||| ¿Qué número es triangular pero no par? ||| 哪个数是三角形数但不是偶数？
+1, 3, 6, 10, 15: 15 is triangular and odd. ||| 1, 3, 6, 10, 15: el 15 es triangular e impar. ||| 1、3、6、10、15：15 是三角形数，而且是奇数。
+Patterns that grow ||| Patrones que crecen ||| 增长的规律
+A tower can grow by adding the same each day (arithmetic), doubling (geometric), or adding the last two days (Fibonacci). ||| Una torre puede crecer sumando lo mismo cada día (aritmética), duplicándose (geométrica) o sumando los dos últimos días (Fibonacci). ||| 一座塔可以每天加同样的数（等差）、翻倍（等比），或者把前两天相加（斐波那契）来增长。
+The first two or three days can fit several patterns. ||| Los dos o tres primeros días pueden encajar con varios patrones. ||| 前两三天可能符合好几种规律。
+Look at day 5 or day 6 before deciding. ||| Mira el día 5 o el día 6 antes de decidir. ||| 先看第 5 天或第 6 天再决定。
+Day 1: 1, day 2: 2, day 3: 4... what could day 4 be? ||| Día 1: 1, día 2: 2, día 3: 4... ¿qué podría ser el día 4? ||| 第 1 天：1，第 2 天：2，第 3 天：4……第 4 天可能是多少？
+8 or 7, check it! ||| ¡8 o 7, compruébalo! ||| 8 或 7，去验证！
+Only 8 ||| Solo 8 ||| 只能是 8
+Only 6 ||| Solo 6 ||| 只能是 6
+Doubling gives 8; adding 1, 2, 3 gives 7. Observe more days. ||| Duplicar da 8; sumar 1, 2, 3 da 7. Observa más días. ||| 翻倍得 8；依次加 1、2、3 得 7。多观察几天。
+Groups and remainders ||| Grupos y restos ||| 分组与余数
+Flocking birds may join flocks that split evenly into groups, or that leave a remainder. ||| Las aves que andan en bandada pueden unirse a bandadas que se dividen en grupos exactos, o que dejan un resto. ||| 群居的鸟可能会加入能平均分组的鸟群，也可能加入有余数的鸟群。
+Try sizes that separate the ideas: multiples of 2 that are not multiples of 4, and so on. ||| Prueba tamaños que separen las ideas: múltiplos de 2 que no son múltiplos de 4, etcétera. ||| 试试能区分想法的数量：是 2 的倍数但不是 4 的倍数，等等。
+14 birds in groups of 4 leaves... ||| 14 aves en grupos de 4 dejan... ||| 14 只鸟每 4 只一组，剩下……
+3 groups of 4 = 12, so 2 are left over. ||| 3 grupos de 4 = 12, así que sobran 2. ||| 3 组 4 只 = 12，所以剩 2 只。
+Comparing dances ||| Comparar danzas ||| 比较舞蹈
+A dance is three numbers. Creatures may compare their total, their product, their symmetry or their pattern. ||| Una danza son tres números. Las criaturas pueden comparar su suma, su producto, su simetría o su patrón. ||| 一支舞由三个数组成。生物可能比较它们的和、积、对称性或规律。
+Two dances can have the same total but different products: 2-2-2 and 1-2-3 both total 6, but their products are 8 and 6. ||| Dos danzas pueden tener la misma suma pero distinto producto: 2-2-2 y 1-2-3 suman 6, pero sus productos son 8 y 6. ||| 两支舞的和可以相同而积不同：2-2-2 和 1-2-3 的和都是 6，但积分别是 8 和 6。
+Design rival dances that tie on one feature and differ on another. ||| Diseña danzas rivales que empaten en un rasgo y difieran en otro. ||| 设计在一个特征上打平、在另一个特征上不同的对手舞蹈。
+2-2-2 versus 1-2-3: what is equal? ||| 2-2-2 frente a 1-2-3: ¿qué es igual? ||| 2-2-2 对 1-2-3：什么相等？
+The total ||| La suma ||| 和
+The product ||| El producto ||| 积
+Both total 6; the products are 8 and 6. ||| Las dos suman 6; los productos son 8 y 6. ||| 两者的和都是 6；积分别是 8 和 6。
+What sets a swing? ||| ¿De qué depende un columpio? ||| 什么决定了摆动？
+A swing can depend on the rope, the load and the push. Change ONE at a time to see each effect. ||| Un columpio puede depender de la cuerda, la carga y el empujón. Cambia UNA cosa a la vez para ver cada efecto. ||| 摆动可能取决于绳子、负重和推力。一次只改变一个，看各自的效果。
+Many people think a heavier load swings slower. Test it: for a pendulum, the length is what counts. ||| Mucha gente cree que una carga más pesada oscila más lento. Pruébalo: en un péndulo, lo que cuenta es el largo. ||| 很多人以为负重越重摆得越慢。测试一下：对于单摆，起作用的是长度。
+Once you know each effect, ADD them up to predict a new set-up. ||| Cuando conozcas cada efecto, SÚMALOS para predecir un montaje nuevo. ||| 知道了每个效果后，把它们加起来，就能预测新的组合。
+Long rope adds 2 ticks, a big push adds 1. Short rope, small push: 3 ticks. Long rope, big push? ||| La cuerda larga suma 2 tics, un empujón grande suma 1. Cuerda corta, empujón pequeño: 3 tics. ¿Cuerda larga, empujón grande? ||| 长绳加 2 拍，大推力加 1 拍。短绳、小推力：3 拍。长绳、大推力呢？
+6 ticks ||| 6 tics ||| 6 拍
+5 ticks ||| 5 tics ||| 5 拍
+3 ticks ||| 3 tics ||| 3 拍
+3 + 2 + 1 = 6. Each effect adds on. ||| 3 + 2 + 1 = 6. Cada efecto se suma. ||| 3 + 2 + 1 = 6。每个效果都叠加上去。
+What speeds a reaction? ||| ¿Qué acelera una reacción? ||| 什么能加快反应？
+Heat, a powder instead of a lump, and stirring can all make a reaction faster: more particles meet. ||| El calor, un polvo en vez de un terrón y revolver pueden acelerar una reacción: se encuentran más partículas. ||| 加热、用粉末代替块状、搅拌，都能让反应更快：更多粒子相遇。
+The colour of the flask cannot change how often particles meet. Check such ideas with a test. ||| El color del matraz no puede cambiar cuántas veces se encuentran las partículas. Comprueba esas ideas con una prueba. ||| 烧瓶的颜色无法改变粒子相遇的频率。用测试来检验这类想法。
+Find each effect with a fair test, then add the effects to predict. ||| Encuentra cada efecto con una prueba justa y luego suma los efectos para predecir. ||| 用公平测试找出每个效果，再把效果相加来预测。
+Why does powder react faster than a lump? ||| ¿Por qué el polvo reacciona más rápido que un terrón? ||| 为什么粉末比块状反应得快？
+More surface for particles to meet ||| Más superficie para que se encuentren las partículas ||| 粒子相遇的表面更多
+Powder is hotter ||| El polvo está más caliente ||| 粉末更热
+Powder weighs less ||| El polvo pesa menos ||| 粉末更轻
+Same amount, more surface: more collisions each second. ||| La misma cantidad, más superficie: más choques por segundo. ||| 同样的量，更大的表面：每秒碰撞更多。
+What makes a chick grow? ||| ¿Qué hace crecer a una cría? ||| 什么让雏鸟长大？
+A chick may grow faster when the nest is warm, the food is plentiful or the days are long. ||| Una cría puede crecer más rápido cuando el nido está templado, la comida abunda o los días son largos. ||| 巢穴温暖、食物充足或白天较长时，雏鸟可能长得更快。
+Not every factor matters for every species. Some that "should" matter do not. ||| No todos los factores importan para todas las especies. Algunos que "deberían" importar no importan. ||| 并不是每个因素对每个物种都重要。有些“应该”重要的因素其实不重要。
+Change one factor at a time, then combine what you learned. ||| Cambia un factor a la vez y luego combina lo que aprendiste. ||| 一次改变一个因素，再把学到的结合起来。
+Warm nest: +2 g. Extra food: +1 g. Cool nest, usual food: 1 g. Warm nest, extra food? ||| Nido templado: +2 g. Comida extra: +1 g. Nido fresco, comida habitual: 1 g. ¿Nido templado, comida extra? ||| 温暖的巢：+2 克。额外食物：+1 克。凉的巢、普通食物：1 克。温暖的巢、额外食物呢？
+Points that add up ||| Puntos que se suman ||| 累加的分数
+In a card game each card may be worth some points, and two cards together may give a BONUS. ||| En un juego de cartas cada carta puede valer algunos puntos, y dos cartas juntas pueden dar una BONIFICACIÓN. ||| 在纸牌游戏里，每张牌值一定分数，两张牌一起可能有额外加分。
+Find each card's value alone first. Then play two together: if the total is more than the sum, there is a bonus. ||| Primero encuentra el valor de cada carta sola. Luego juega dos juntas: si el total es mayor que la suma, hay bonificación. ||| 先找出每张牌单独的分值。然后两张一起出：如果总分比相加的和多，就有额外加分。
+Red alone: +2. Blue alone: +3. No cards: 1 point. Red with blue scores 9. What is the bonus? ||| Roja sola: +2. Azul sola: +3. Sin cartas: 1 punto. Roja con azul da 9. ¿Cuál es la bonificación? ||| 只有红牌：+2。只有蓝牌：+3。没有牌：1 分。红牌加蓝牌得 9 分。额外加分是多少？
+1 + 2 + 3 = 6, and 9 - 6 = 3 extra. ||| 1 + 2 + 3 = 6, y 9 - 6 = 3 extra. ||| 1 + 2 + 3 = 6，9 - 6 = 多出 3 分。
+Seesaws: weight AND distance ||| Balancines: peso Y distancia ||| 跷跷板：重量和距离
+A seesaw turns by weight TIMES distance from the pivot. 2 weights at 3 steps balance 3 weights at 2 steps. ||| Un balancín gira según el peso POR la distancia al eje. 2 pesas a 3 pasos equilibran 3 pesas a 2 pasos. ||| 跷跷板的转动取决于重量乘以到支点的距离。3 格处的 2 个砝码能平衡 2 格处的 3 个砝码。
+Many people look only at the weights. A CONFLICT case shows the difference: more weights near the pivot against fewer far out. ||| Mucha gente mira solo las pesas. Un caso de CONFLICTO muestra la diferencia: más pesas cerca del eje frente a menos pesas lejos. ||| 很多人只看砝码数量。冲突案例能显出差别：靠近支点的多个砝码对远处的少数砝码。
+3 weights at 1 step against 1 weight at 4 steps. Which side goes down? ||| 3 pesas a 1 paso frente a 1 pesa a 4 pasos. ¿Qué lado baja? ||| 1 格处 3 个砝码，对 4 格处 1 个砝码。哪边会下沉？
+The 1 weight at 4 steps ||| La pesa a 4 pasos ||| 4 格处的 1 个砝码
+The 3 weights ||| Las 3 pesas ||| 那 3 个砝码
+It balances ||| Queda en equilibrio ||| 保持平衡
+3 x 1 = 3, 1 x 4 = 4: the far side wins. ||| 3 x 1 = 3, 1 x 4 = 4: gana el lado lejano. ||| 3 x 1 = 3，1 x 4 = 4：远的一边赢。
+How much acid is there? ||| ¿Cuánto ácido hay? ||| 有多少酸？
+The amount of acid is its strength TIMES its volume. A weak acid can do as much as a strong one if there is more of it. ||| La cantidad de ácido es su concentración POR su volumen. Un ácido débil puede hacer lo mismo que uno fuerte si hay más. ||| 酸的总量是浓度乘以体积。弱酸只要量多，也能和强酸起同样的作用。
+Test a strong small beaker against a weak big one. ||| Prueba un vaso pequeño fuerte contra uno grande débil. ||| 用一小杯强酸对比一大杯弱酸。
+1 cup of strength-4 acid against 3 cups of strength-2. Which uses up more chalk? ||| 1 taza de ácido de concentración 4 frente a 3 tazas de concentración 2. ¿Cuál gasta más tiza? ||| 1 杯浓度 4 的酸，对 3 杯浓度 2 的酸。哪个消耗的粉笔更多？
+The 3 cups of strength-2 ||| Las 3 tazas de concentración 2 ||| 3 杯浓度 2 的
+The strength-4 cup ||| La taza de concentración 4 ||| 浓度 4 的那杯
+The same ||| Lo mismo ||| 一样多
+Food per fish ||| Comida por pez ||| 每条鱼的食物
+A fish does best where each fish gets the most food: food DIVIDED by the fish already there (Milinski 1979). ||| A un pez le va mejor donde cada pez recibe más comida: la comida DIVIDIDA por los peces que ya están ahí (Milinski 1979). ||| 鱼在每条鱼能分到最多食物的地方过得最好：食物除以已经在那里的鱼的数量（Milinski 1979）。
+A rich pond full of fish can be worse than a poor, empty one. ||| Una laguna rica llena de peces puede ser peor que una pobre y vacía. ||| 一个满是鱼的富饶池塘，可能还不如一个贫瘠却空着的池塘。
+6 food and 3 fish, or 2 food and 1 fish? ||| ¿6 de comida y 3 peces, o 2 de comida y 1 pez? ||| 6 份食物 3 条鱼，还是 2 份食物 1 条鱼？
+Both give 2 food per fish ||| Las dos dan 2 de comida por pez ||| 两者都是每条鱼 2 份
+The 6-food pond ||| La laguna con 6 de comida ||| 有 6 份食物的池塘
+The 2-food pond ||| La laguna con 2 de comida ||| 有 2 份食物的池塘
+6 / 3 = 2 and 2 / 1 = 2. ||| 6 / 3 = 2 y 2 / 1 = 2. ||| 6 / 3 = 2，2 / 1 = 2。
+Shares, not differences ||| Proporciones, no diferencias ||| 看比例，不看差值
+Which jug tastes stronger? Compare the SHARE of juice: juice / (juice + water). ||| ¿Qué jarra sabe más fuerte? Compara la PROPORCIÓN de jugo: jugo / (jugo + agua). ||| 哪壶味道更浓？比较果汁所占的比例：果汁 /（果汁 + 水）。
+A common mistake is juice MINUS water. 2 juice + 1 water and 4 juice + 2 water have different differences but the same share. ||| Un error común es jugo MENOS agua. 2 de jugo + 1 de agua y 4 de jugo + 2 de agua tienen distinta diferencia pero la misma proporción. ||| 常见的错误是用果汁减去水。2 份果汁 + 1 份水和 4 份果汁 + 2 份水，差值不同，比例却相同。
+1 juice + 1 water, or 3 juice + 2 water: which is stronger? ||| 1 de jugo + 1 de agua, o 3 de jugo + 2 de agua: ¿cuál es más fuerte? ||| 1 份果汁 + 1 份水，还是 3 份果汁 + 2 份水：哪个更浓？
+3 juice + 2 water ||| 3 de jugo + 2 de agua ||| 3 份果汁 + 2 份水
+1 juice + 1 water ||| 1 de jugo + 1 de agua ||| 1 份果汁 + 1 份水
+1/2 = 0.5 and 3/5 = 0.6. ||| 1/2 = 0,5 y 3/5 = 0,6. ||| 1/2 = 0.5，3/5 = 0.6。
+Are all totals equally likely? ||| ¿Todas las sumas son igual de probables? ||| 所有点数和的可能性都一样吗？
+With two dice, 11 can come up as 5+6 or 6+5: two ways. 12 only as 6+6: one way. So 11 is twice as likely. ||| Con dos dados, el 11 puede salir como 5+6 o 6+5: dos maneras. El 12 solo como 6+6: una manera. Así que el 11 es el doble de probable. ||| 掷两个骰子，11 可以是 5+6 或 6+5：两种方式。12 只能是 6+6：一种方式。所以 11 的可能性是 12 的两倍。
+A very common idea is that random results are all equally likely. Count the ways before you believe it. ||| Una idea muy común es que todos los resultados al azar son igual de probables. Cuenta las maneras antes de creerlo. ||| 一个很常见的想法是：随机结果的可能性都一样。先数一数有几种方式再相信。
+Two 6-sided dice. In how many ways can you get 7? ||| Dos dados de 6 caras. ¿De cuántas maneras puedes sacar 7? ||| 两个六面骰子。有几种方式能掷出 7？
+A balance that pushes back ||| Un equilibrio que se resiste ||| 会反推的平衡
+In A <=> B both reactions run all the time. At balance they run at the same speed. ||| En A <=> B las dos reacciones ocurren todo el tiempo. En equilibrio ocurren a la misma velocidad. ||| 在 A <=> B 中，两个反应一直都在进行。平衡时它们的速度相同。
+Change something and the balance pushes back: add A and more B is made; add B and some turns back into A. ||| Cambia algo y el equilibrio se resiste: agrega A y se forma más B; agrega B y parte vuelve a ser A. ||| 改变某个条件，平衡就会反推：加入 A，就会生成更多 B；加入 B，一部分会变回 A。
+Heat favours the direction that ABSORBS heat. Which way that is depends on the reaction: test it. ||| El calor favorece el sentido que ABSORBE calor. Cuál es depende de la reacción: pruébalo. ||| 加热有利于吸热的方向。哪个方向吸热取决于具体反应：去测试。
+You add more B to A <=> B. The reaction shifts... ||| Agregas más B a A <=> B. La reacción se desplaza... ||| 你往 A <=> B 里加入更多 B。反应会移向……
+Back, toward A ||| Hacia atrás, hacia A ||| 逆向，移向 A
+Forward, toward B ||| Hacia adelante, hacia B ||| 正向，移向 B
+Not at all ||| Nada ||| 完全不移动
+It uses up some of the extra B. ||| Consume parte del B extra. ||| 它会消耗掉一部分多出来的 B。
+Copies, not blends ||| Copias, no mezclas ||| 是拷贝，不是混合
+Each parent passes ONE of its two copies of a colour gene to each chick. The copies do not blend. ||| Cada progenitor pasa UNA de sus dos copias de un gen de color a cada cría. Las copias no se mezclan. ||| 每个亲代把颜色基因两份拷贝中的一份传给每只雏鸟。拷贝之间不会混合。
+A bird can carry a hidden copy. Two MIXED birds can have a chick of the hidden colour: about 1 in 4. ||| Un ave puede llevar una copia oculta. Dos aves MIXTAS pueden tener una cría del color oculto: alrededor de 1 de cada 4. ||| 一只鸟可能带着一份隐藏的拷贝。两只混合型的鸟可能生出隐藏颜色的雏鸟：大约四分之一。
+Some colours win over others (dominant). Some mix in one bird (medium), but still come back apart in its chicks. ||| Algunos colores se imponen a otros (dominantes). Otros se mezclan en un ave (intermedio), pero vuelven a separarse en sus crías. ||| 有些颜色会压过别的颜色（显性）。有些会在一只鸟身上混合（中间色），但在它的雏鸟里又会分开。
+Dark wins. Two MIXED (dark-looking) birds have 4 chicks. On average: ||| El oscuro se impone. Dos aves MIXTAS (de aspecto oscuro) tienen 4 crías. En promedio: ||| 深色是显性。两只混合型（看起来是深色）的鸟生了 4 只雏鸟。平均来说：
+3 dark, 1 pale ||| 3 oscuras, 1 clara ||| 3 只深色，1 只浅色
+4 medium ||| 4 intermedias ||| 4 只中间色
+4 dark ||| 4 oscuras ||| 4 只深色
+AA, Aa, aA, aa: three have a dark copy, one is pale. ||| AA, Aa, aA, aa: tres tienen una copia oscura, una es clara. ||| AA、Aa、aA、aa：三只有深色拷贝，一只是浅色。
+Bulbs in a row, rows side by side ||| Bombillas en fila, filas lado a lado ||| 串联的灯泡，并联的支路
+A cell is not a tap of fixed current. It keeps a fixed PUSH (voltage) and the bulbs decide how much current flows. ||| Una pila no es una llave de corriente fija. Mantiene un EMPUJE fijo (voltaje) y las bombillas deciden cuánta corriente pasa. ||| 电池不是固定电流的水龙头。它保持固定的推力（电压），由灯泡决定流过多少电流。
+Two bulbs in a row share the push: each glows much less. Two rows side by side each get the full push: they glow as bright as one. ||| Dos bombillas en fila comparten el empuje: cada una brilla mucho menos. Dos filas lado a lado reciben cada una el empuje completo: brillan tanto como una sola. ||| 串联的两个灯泡分享推力：每个都暗得多。并联的两条支路各自得到完整的推力：和只有一个灯泡时一样亮。
+Many people think rows side by side must share the current and dim. Test it! ||| Mucha gente cree que las filas lado a lado deben compartir la corriente y brillar menos. ¡Pruébalo! ||| 很多人以为并联的支路必须分享电流而变暗。去测试一下！
+One bulb glows 9. You add a second bulb in a NEW ROW beside it (ideal cell). The first bulb glows... ||| Una bombilla brilla 9. Agregas una segunda bombilla en una FILA NUEVA a su lado (pila ideal). La primera brilla... ||| 一个灯泡亮度 9。你在旁边一条新支路上再加一个灯泡（理想电池）。第一个灯泡的亮度是……
+9, the same ||| 9, lo mismo ||| 9，不变
+About 2 ||| Alrededor de 2 ||| 大约 2
+Half, 4 or 5 ||| La mitad, 4 o 5 ||| 一半，4 或 5
+Each row gets the full voltage of the cell. ||| Cada fila recibe el voltaje completo de la pila. ||| 每条支路都得到电池的全部电压。
+What does REPEAT do? ||| ¿Qué hace REPETIR? ||| REPEAT 是做什么的？
+Many creatures end a pattern with their own REPEAT n. Your first idea may be "the whole thing n times". It may be wrong! ||| Muchas criaturas terminan un patrón con su propio REPETIR n. Tu primera idea puede ser "todo n veces". ¡Puede estar mal! ||| 很多生物会用自己的 REPEAT n 结束一个图案。你的第一个想法可能是“整段重复 n 次”。那可能是错的！
+Two ways to find out: think of other ideas (the last n steps? step number n?), and run patterns that tell them apart. ||| Dos maneras de averiguarlo: piensa en otras ideas (¿los últimos n pasos? ¿el paso número n?) y ejecuta patrones que las distingan. ||| 有两种方法弄清楚：想想其他可能（最后 n 步？第 n 步？），再运行能区分它们的图案。
+Try n SMALLER than the length, and n BIGGER than it. ||| Prueba un n MENOR que el largo, y un n MAYOR. ||| 试试比长度小的 n，以及比长度大的 n。
+Three steps A B C, then REPEAT 2 gives A B C B C. What did REPEAT do? ||| Tres pasos A B C, y luego REPETIR 2 da A B C B C. ¿Qué hizo REPETIR? ||| 三步 A B C，然后 REPEAT 2 得到 A B C B C。REPEAT 做了什么？
+Played the last 2 steps again ||| Repitió los 2 últimos pasos ||| 把最后 2 步再做了一遍
+Played everything twice ||| Hizo todo dos veces ||| 把全部做了两遍
+Played step 2 again ||| Repitió el paso 2 ||| 把第 2 步再做了一遍
+B C are the last two steps. "Everything twice" would give A B C A B C. ||| B C son los dos últimos pasos. "Todo dos veces" daría A B C A B C. ||| B C 是最后两步。“全部两遍”会得到 A B C A B C。
+Rules with tie-breakers ||| Reglas con desempate ||| 有平局判定的规则
+Your current puzzles are getting richer: some rules have a tie-breaker. ||| Tus rompecabezas actuales se están enriqueciendo: algunas reglas tienen un desempate. ||| 你现在的谜题越来越丰富了：有些规则带有打破平局的条件。
+To see a tie-breaker, build cases where the main condition gives a tie. Only then does the second condition decide. ||| Para ver un desempate, arma casos en que la condición principal dé empate. Solo entonces decide la segunda condición. ||| 要看到打破平局的条件，就要构造主条件打平的案例。只有那时第二个条件才起决定作用。
+Where does a tie-breaker show itself? ||| ¿Dónde se muestra un desempate? ||| 打破平局的条件在哪里显现？
+In cases that tie on the main condition ||| En los casos que empatan en la condición principal ||| 在主条件打平的案例里
+In any case ||| En cualquier caso ||| 在任何案例里
+Only in big samples ||| Solo en muestras grandes ||| 只在大样本里
+Otherwise the main condition decides and the tie-breaker never acts. ||| Si no, decide la condición principal y el desempate nunca actúa. ||| 否则主条件就决定了结果，打破平局的条件永远不起作用。
+A review: you already work at this level. ||| Un repaso: ya trabajas en este nivel. ||| 复习：你已经在这个层次上工作了。
+Your puzzles have reached this kind of rule. ||| Tus rompecabezas ya llegaron a este tipo de regla. ||| 你的谜题已经到了这类规则。
+
+# Library teacher templates around lesson and book titles (scenes/library.js)
+Yes ||| Sí ||| 是
+Red ||| Rojo ||| 红色
+Nothing ||| Nada ||| 什么都没有
+Violet ||| Violeta ||| 紫色
+Sink ||| Se hunde ||| 下沉
+Float ||| Flota ||| 浮起
+Hover ||| Queda suspendido ||| 悬浮
+Amplitude ||| Amplitud ||| 振幅
+Wavelength ||| Longitud de onda ||| 波长
+You guessed: "{0}". Hold on to that guess while I explain. ||| Tu suposición: "{0}". Guárdala mientras te explico. ||| 你猜的是：“{0}”。我讲解的时候，先记住这个猜测。
+Before I explain "{0}", take a guess at this question. Do not worry about getting it wrong: a guess gets your brain ready to learn. ||| Antes de explicarte "{0}", intenta adivinar esta pregunta. No te preocupes si te equivocas: adivinar prepara tu cerebro para aprender. ||| 在我讲解“{0}”之前，先猜猜这道题。别担心猜错：猜一猜能让你的大脑做好学习的准备。
+Let's see if you remember "{0}". Try to recall it before you look at the options. ||| Veamos si recuerdas "{0}". Intenta recordarlo antes de mirar las opciones. ||| 看看你还记不记得“{0}”。先试着回想，再看选项。
+Not quite. The answer is: {0}. ||| No exactamente. La respuesta es: {0}. ||| 不太对。答案是：{0}。
+If you want more, read "{0}" on the {1} shelf. ||| Si quieres saber más, lee "{0}" en el estante de {1}. ||| 想了解更多，就去{1}书架读《{0}》。
+REVIEW: {0} ||| REPASO: {0} ||| 复习：{0}
+Your goal: {0} ({1}/{2}). ||| Tu meta: {0} ({1}/{2}). ||| 你的目标：{0}（{1}/{2}）。
+Good choice: "{0}". {1} ||| Buena elección: "{0}". {1} ||| 好选择：“{0}”。{1}
+Your goal now: {0} ({1}/{2}). {3} ||| Tu meta ahora: {0} ({1}/{2}). {3} ||| 你现在的目标：{0}（{1}/{2}）。{3}
+Someone left a book on the armrest: "{0}". Read it? ||| Alguien dejó un libro en el apoyabrazos: "{0}". ¿Lo lees? ||| 有人在扶手上留了一本书：《{0}》。要读吗？
+"REVIEW TODAY: {0}" ||| "REPASO DE HOY: {0}" ||| “今日复习：{0}”
+"{0}" ||| "{0}" ||| “{0}”
+* {0} ||| * {0} ||| * {0}
+scientific method ||| método científico ||| 科学方法
+history of science ||| historia de la ciencia ||| 科学史
+journals & papers ||| revistas y artículos ||| 期刊与论文
