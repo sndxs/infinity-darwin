@@ -190,6 +190,10 @@ group('levels follow the evidence', () => {
   for (let i = 0; i < 25; i++) { show(good, 'riskyTest', true); show(bad, 'riskyTest', i % 3 === 0); }
   ok(level(good, 'evidence') >= 2 && level(bad, 'evidence') < level(good, 'evidence') && level(newGame(1, {}), 'evidence') === 0, `${level(good, 'evidence')} ${level(bad, 'evidence')}`);
 });
+group('the opening keeps the digital creatures a surprise', () => {
+  const { code } = files.find(({ f }) => f === 'scenes/title.js');
+  ok(!/computerScience/.test(code) && /drawDarwin/.test(code), 'title');
+});
 group('the screen refuses plain text', () => {
   let refused = 0;
   for (const x of ['hello', { key: 'ui.yes' }, null]) try { write(x, 'es'); } catch { refused++; }

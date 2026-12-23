@@ -1,6 +1,5 @@
 export default {
   'ui.yes': ['YES', 'SÍ', '是'], 'ui.no': ['NO', 'NO', '否'], 'ui.back': ['BACK', 'VOLVER', '返回'],
-  'title.game': ['INFINITY DARWIN', 'INFINITY DARWIN', 'INFINITY DARWIN'],
   'title.subtitle': ['a game about how science works', 'un juego sobre cómo funciona la ciencia', '一个关于科学如何运作的游戏'],
   'title.continue': ['CONTINUE', 'CONTINUAR', '继续'], 'title.new': ['NEW GAME', 'PARTIDA NUEVA', '新游戏'],
   'title.language': ['LANGUAGE: {language}', 'IDIOMA: {language}', '语言:{language}'],
