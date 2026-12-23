@@ -4,6 +4,7 @@ import { creature } from '../view/creature.js';
 import { drawDarwin } from '../view/darwin.js';
 import { drawLogo } from '../view/logo.js';
 import { drawEvening, drawFireflies } from '../view/evening.js';
+import { portrait } from '../view/portraits.js';
 import { species } from '../life/species.js';
 import { msg, name, LANGUAGES } from '../text/message.js';
 import { loadGame } from '../kernel/store.js';
@@ -68,13 +69,13 @@ class Wardrobe {
     if (input.pressed('right')) this.at = (this.at + 1) % LOOKS.length;
     if (input.pressed('a')) this.leave(LOOKS[this.at]);
   }
-  tap(x) { const i = Math.floor((x - 44) / 40); if (i === this.at) this.leave(LOOKS[i]); else if (LOOKS[i]) this.at = i; }
+  tap(x) { const i = Math.floor((x - 35) / 42); if (i === this.at) this.leave(LOOKS[i]); else if (LOOKS[i]) this.at = i; }
   draw(brush) {
     brush.box(30, 86, 180, 66);
     brush.text(msg('title.look'), WIDTH / 2, 93, { align: 'center', fit: 168 });
     LOOKS.forEach((look, i) => {
-      if (i === this.at) brush.rect(44 + i * 40, 107, 32, 36, '#e0c878');
-      brush.out.drawImage(person(look), (48 + i * 40) * brush.scale, 112 * brush.scale, 24 * brush.scale, 24 * brush.scale);
+      if (i === this.at) brush.rect(35 + i * 42, 103, 42, 43, '#ffd878');
+      brush.out.imageSmoothingEnabled = false; brush.out.drawImage(portrait(look), (36 + i * 42) * brush.scale, 105 * brush.scale, 36 * brush.scale, 36 * brush.scale); brush.out.drawImage(person(look), (68 + i * 42) * brush.scale - 8 * brush.scale, 121 * brush.scale, 16 * brush.scale, 24 * brush.scale);
     });
   }
 }

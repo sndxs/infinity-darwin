@@ -6,14 +6,16 @@ import { TILES } from '../world/tiles.js';
 import { bearing, SPAN } from '../world/geography.js';
 import { goalPlace } from '../life/story.js';
 import { REGION } from '../world/sites.js';
+import { unit } from '../kernel/random.js';
 import { msg, name } from '../text/message.js';
 
 const BLOCK = 16; // screen pixels per painted square
 const LAND = {
-  ocean: '#2f6fb4', shallows: '#5a9edc', lake: '#5a9edc', frozenLake: '#cfe6f2', beach: '#ecd9a0', taiga: '#7fa898', tundra: '#eef4f6', volcano: '#6a6068', highland: '#a09488',
-  swamp: '#7f8f4c', jungle: '#2f8a4a', desert: '#dcc488', forest: '#4c8c4a', meadow: '#9ccf74',
+  ocean: '#2d5da8', shallows: '#4c97d4', lake: '#4c97d4', frozenLake: '#bfe0f0', beach: '#f4deaa', taiga: '#7fa8a8', tundra: '#eff6fb', volcano: '#5a5360', highland: '#a8968c',
+  swamp: '#808a58', jungle: '#2c8050', desert: '#e4c080', forest: '#3f8a4c', meadow: '#7cc263',
 };
-const ICONS = { town: '#e04838', farm: '#e0a030', park: '#1f7a3a' };
+const SEA = new Set(['#2d5da8', '#4c97d4']);
+const ICONS = { town: ['..k..', '.krk.', 'krrrk', 'kwdwk', 'kkkkk'], farm: ['.kkk.', 'kyyyk', 'kygyk', 'kgygk', 'kkkkk'], park: ['.kkk.', 'kgggk', 'kgggk', '.kbk.', '..k..'] }, TINTS = { k: INK, r: '#e85a48', w: '#fff4d8', d: '#8c5038', y: '#f4c450', g: '#48a858', b: '#9c6844' };
 
 class Atlas {
   constructor(game, { centre, reach, zooms, zoom, title }) {
@@ -42,7 +44,14 @@ class Atlas {
     if (this.budget-- <= 0) return null; // paint a few each frame, so moving stays smooth
     const canvas = Object.assign(document.createElement('canvas'), { width: BLOCK, height: BLOCK }), c = canvas.getContext('2d');
     const grain = this.step >= 2 ? 2 : 1;
-    for (let y = 0; y < BLOCK; y += grain) for (let x = 0; x < BLOCK; x += grain) { c.fillStyle = this.colour(Math.round((bx * BLOCK + x) * this.step), Math.round((by * BLOCK + y) * this.step)); c.fillRect(x, y, grain, grain); }
+    for (let y = 0; y < BLOCK; y += grain) for (let x = 0; x < BLOCK; x += grain) { 
+      const wx = Math.round((bx * BLOCK + x) * this.step), wy = Math.round((by * BLOCK + y) * this.step), here = this.colour(wx, wy), d = Math.max(1, grain * this.step), sea = SEA.has(here);
+      c.fillStyle = here; c.fillRect(x, y, grain, grain);
+      // relief: a bright shore, shaded water beside it, and a little texture
+      const coast = sea !== SEA.has(this.colour(wx, Math.round(wy - d))), n = unit(wx, wy, 9);
+      const over = coast ? (sea ? 'rgba(16,32,84,0.4)' : 'rgba(255,248,214,0.55)') : n > 0.86 ? 'rgba(255,255,255,0.13)' : n < 0.14 ? 'rgba(16,24,60,0.12)' : null;
+      if (over) { c.fillStyle = over; c.fillRect(x, y, grain, grain); }
+    }
     this.blocks.set(key, canvas);
     if (this.blocks.size > 900) this.blocks.delete(this.blocks.keys().next().value);
     return canvas;
@@ -71,7 +80,7 @@ class Atlas {
     for (let j = region(this.y - high); j <= region(this.y + high); j++) for (let i = region(this.x - wide); i <= region(this.x + wide); i++) {
       const site = world.site(i, j), p = at(site);
       if (!ICONS[site.kind] || !inside(p)) continue;
-      brush.rect(p.x - 2, p.y - 2, 5, 5, INK); brush.rect(p.x - 1, p.y - 1, 3, 3, ICONS[site.kind]);
+      brush.icon(ICONS[site.kind], p.x - 2, p.y - 2, TINTS);
       if (site.kind === 'town' && this.step <= 2) this.#label(brush, name(site.name), p.x, p.y + 4, 5.5);
     }
   }
@@ -86,11 +95,11 @@ class Atlas {
   }
   #frame(brush) {
     const geo = this.game.world.geography, { continent, shore } = geo.locate(this.x, this.y), way = bearing(this.game.state, { x: Math.round(this.x), y: Math.round(this.y) });
-    brush.rect(0, 0, WIDTH, 11, 'rgba(29,43,38,0.88)'); brush.text(this.title, 4, 2, { size: 7, colour: PAPER });
-    brush.text(shore < 0 ? msg('atlas.sea') : name(continent.name), WIDTH - 4, 2, { size: 7, colour: '#e8d080', align: 'right' });
+    brush.plate(0, 0, WIDTH, 11); brush.text(this.title, 4, 2, { size: 7, colour: PAPER });
+    brush.text(shore < 0 ? msg('atlas.sea') : name(continent.name), WIDTH - 4, 2, { size: 7, colour: '#ffe08a', align: 'right' });
     brush.rect(WIDTH / 2 - 4, HEIGHT / 2, 9, 1, '#ffffff'); brush.rect(WIDTH / 2, HEIGHT / 2 - 4, 1, 9, '#ffffff');
-    brush.rect(0, HEIGHT - 19, WIDTH, 19, 'rgba(29,43,38,0.88)');
-    brush.text(this.atEdge ? msg('atlas.edge') : way.steps < 4 ? msg('atlas.here') : msg('atlas.way', { steps: way.steps, way: msg(`way.${way.way}`) }), 4, HEIGHT - 17, { size: 6.5, colour: '#e8d080', fit: 232 });
+    brush.plate(0, HEIGHT - 19, WIDTH, 19);
+    brush.text(this.atEdge ? msg('atlas.edge') : way.steps < 4 ? msg('atlas.here') : msg('atlas.way', { steps: way.steps, way: msg(`way.${way.way}`) }), 4, HEIGHT - 17, { size: 6.5, colour: '#ffe08a', fit: 232 });
     brush.text(this.game.hint('atlas.keys'), 4, HEIGHT - 8, { size: 6, colour: PAPER, fit: 232 });
   }
 }

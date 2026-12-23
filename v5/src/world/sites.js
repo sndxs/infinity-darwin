@@ -13,6 +13,8 @@ const PEOPLE = ['Ama', 'Bodhi', 'Celia', 'Dov', 'Esi', 'Farid', 'Greta', 'Hemi',
 const HAIR = ['#3a2a1a', '#8a5a2a', '#d8b048', '#b04030', '#303038', '#d0d0d0'], SKIN = ['#f8d0a8', '#e0a878', '#a86a48', '#7a4a30'], SHIRT = ['#d05050', '#5070d0', '#50a050', '#e0a030', '#9050b0', '#40a0a0'];
 const look = (dice) => ({ hair: dice.pick(HAIR), skin: dice.pick(SKIN), shirt: dice.pick(SHIRT) });
 
+const WEARS = { farmer: 'straw', ranger: 'ranger' };
+
 // Around the first town every kind of place is close at hand.
 const START = { '0,0': 'town', '1,0': 'farm', '0,1': 'farm', '-1,0': 'park', '0,-1': 'town', '1,1': 'town' };
 
@@ -29,7 +31,7 @@ export function planSite(geography, rx, ry) {
   if (shore < 18) return site;
   const roll = dice.next();
   site.kind = START[site.key] ?? (roll < 0.42 ? 'town' : roll < 0.74 ? 'farm' : roll < 0.9 ? 'park' : 'crossroads');
-  const spot = (role, dx, dy, extra = {}) => site.people.push({ role, x: x + dx, y: y + dy, name: dice.pick(PEOPLE), look: look(dice), ...extra });
+  const spot = (role, dx, dy, extra = {}) => site.people.push({ role, x: x + dx, y: y + dy, name: dice.pick(PEOPLE), look: { ...look(dice), wears: WEARS[role] }, ...extra });
   if (site.kind === 'town') planTown(site, dice, spot, geography.seed);
   if (site.kind === 'farm') planFarm(site, dice, spot);
   if (site.kind === 'park') planPark(site, dice, spot);

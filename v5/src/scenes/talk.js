@@ -1,10 +1,11 @@
 // Speaking and choosing: the two overlays every conversation is made of.
 import { WIDTH, HEIGHT, MUTED, INK } from '../view/brush.js';
+import { portrait, FACE } from '../view/portraits.js';
 
 const LINE = 11, ROWS = 3;
 
 export class Say {
-  constructor(message, speaker = null) { Object.assign(this, { message, speaker, page: 0, shown: 0, lines: null }); }
+  constructor(message, speaker = null, look = null) { Object.assign(this, { message, speaker, look, page: 0, shown: 0, lines: null }); }
   update(dt, input) {
     if (this.whole) { if (input.pressed('a') || input.pressed('b')) this.leave(); return; }
     if (!this.lines) return;
@@ -20,14 +21,21 @@ export class Say {
   get length() { return this.visible.reduce((n, l) => n + l.string.length, 0); }
   draw(brush) {
     this.whole = brush.panel;
-    if (this.whole) return;
-    if (this.language !== brush.language) { this.language = brush.language; this.lines = brush.lines(this.message, WIDTH - 22); this.page = 0; }
+    if (this.whole) { if (this.look) this.#face(brush, 4, HEIGHT - FACE - 8); return; }
+    const side = this.look ? FACE + 6 : 0;
+    if (this.language !== brush.language) { this.language = brush.language; this.lines = brush.lines(this.message, WIDTH - 22 - side); this.page = 0; }
     const y = HEIGHT - 46;
     brush.box(0, y, WIDTH, 46);
-    if (this.speaker) { const w = brush.width(this.speaker, 7) + 12; brush.box(4, y - 11, w, 14); brush.text(this.speaker, 10, y - 8, { size: 7 }); }
+    if (this.look) this.#face(brush, 3, HEIGHT - FACE - 7);
+    if (this.speaker) { const w = brush.width(this.speaker, 7) + 12; brush.box(4 + side, y - 11, w, 14); brush.text(this.speaker, 10 + side, y - 8, { size: 7 }); }
     let left = this.shown;
-    this.visible.forEach((l, i) => { brush.line(l, 10, y + 7 + i * LINE, { shown: left }); left -= l.string.length; });
+    this.visible.forEach((l, i) => { brush.line(l, 10 + side, y + 7 + i * LINE, { shown: left }); left -= l.string.length; });
     if (this.shown >= this.length) brush.cursor(WIDTH - 12, HEIGHT - 12);
+  }
+  // Whoever is speaking, in a frame, over a colour of their own.
+  #face(brush, x, y) {
+    brush.box(x, y, FACE + 5, FACE + 5); brush.rect(x + 2.5, y + 2.5, FACE, FACE, '#8cc0cc'); brush.rect(x + 2.5, y + 2.5 + FACE * 0.6, FACE, FACE * 0.4, '#74a8b8');
+    brush.out.imageSmoothingEnabled = false; brush.out.drawImage(portrait(this.look), (x + 2.5) * brush.scale, (y + 2.5) * brush.scale, FACE * brush.scale, FACE * brush.scale);
   }
 }
 
@@ -68,7 +76,7 @@ export class Choose {
       const top = at + tops[i] - this.scroll;
       if (top < at - 1 || top + lines.length * L.step > y + height) return;
       this.rows.push({ i, y: top, h: lines.length * L.step + 1 });
-      if (i === this.at) brush.cursor(this.x + 7, top);
+      if (i === this.at) { brush.rect(this.x + 5, top - 1, this.width - 10, lines.length * L.step, '#ffe4a0'); brush.cursor(this.x + 7, top); }
       lines.forEach((l, k) => brush.line(l, this.x + 14, top + k * L.step, { colour: this.options[i].faded ? MUTED : INK, mark: false }));
     });
   }

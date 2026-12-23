@@ -16,6 +16,10 @@ import { newGame, sleep, clock, HOTEL_PRICE } from '../src/life/game-state.js';
 import { page, observe, propose, review, missing } from '../src/life/notebook.js';
 import { settle, growFarms, tenant, keepable, HARVEST_EVERY } from '../src/life/farming.js';
 import { CHAPTERS, IDEAS, newStory, chapter, isReady, isOver, hasChapter, turnPage, goalPlace } from '../src/life/story.js';
+import { GROUND } from '../src/view/palette.js';
+import { STANDS, BRUSHY } from '../src/view/props.js';
+import { UNDER } from '../src/view/terrain.js';
+import { TILES } from '../src/world/tiles.js';
 import { SKILLS, LEVELS, show, level } from '../src/life/skills.js';
 
 const SRC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
@@ -189,6 +193,13 @@ group('levels follow the evidence', () => {
   const good = newGame(1, {}), bad = newGame(1, {});
   for (let i = 0; i < 25; i++) { show(good, 'riskyTest', true); show(bad, 'riskyTest', i % 3 === 0); }
   ok(level(good, 'evidence') >= 2 && level(bad, 'evidence') < level(good, 'evidence') && level(newGame(1, {}), 'evidence') === 0, `${level(good, 'evidence')} ${level(bad, 'evidence')}`);
+});
+group('every kind of ground can be painted', () => {
+  for (const { id, habitat, wet } of TILES) {
+    ok(GROUND[UNDER[id] ?? id], `ground under ${id}`);
+    if (habitat && !wet) ok(BRUSHY.has(id), `${id}: creatures live here, so it must look tall`);
+    if (UNDER[id] && !['building', 'door', 'fence'].includes(id)) ok(STANDS.has(id) || BRUSHY.has(id), `${id} stands on the ground`);
+  }
 });
 group('the opening keeps the digital creatures a surprise', () => {
   const { code } = files.find(({ f }) => f === 'scenes/title.js');

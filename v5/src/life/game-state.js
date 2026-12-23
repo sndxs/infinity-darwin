@@ -8,6 +8,8 @@ export const newGame = (seed, look) => ({
 });
 
 export const clock = (state) => { const t = (state.steps % DAY) / DAY; return { day: 1 + Math.floor(state.steps / DAY), hour: Math.floor(6 + t * 24) % 24, night: t > 0.62 && t < 0.98 }; };
+// The hour with its fraction, for the light.
+export const hourOf = (state) => (6 + ((state.steps % DAY) / DAY) * 24) % 24;
 export const minutes = (state) => Math.floor((((state.steps % DAY) / DAY) * 1440) % 60);
 
 // Sleep until the next dawn.

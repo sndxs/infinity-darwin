@@ -20,7 +20,13 @@ export class Game {
   setLanguage(code) { this.brush.language = this.settings.language = code; document.documentElement.lang = code; saveSettings(this.settings); }
 
   play(scene) { return this.stage.play(scene); }
-  async say(messages, speaker = null) { for (const m of [messages].flat()) await this.play(new Say(m, speaker)); }
+  async say(messages, speaker = null) { for (const m of [messages].flat()) await this.play(new Say(m, speaker, speaker && this.#lookOf(speaker))); }
+  // The face that goes with a name: someone of this place, or of the first town.
+  #lookOf(speaker) {
+    if (!this.world) return null;
+    const who = this.brush.words(speaker), here = this.world.siteAt(this.state.x, this.state.y);
+    return [...(here?.people ?? []), ...this.world.site(0, 0).people].find((p) => p.name === who)?.look ?? null;
+  }
   choose(options, how) { return this.play(new Choose(options, how)); }
   async agree(question) { return (await this.choose([{ value: true, label: msg('ui.yes') }, { value: false, label: msg('ui.no') }], { title: question })) === true; }
   // What to press depends on what is in your hands.

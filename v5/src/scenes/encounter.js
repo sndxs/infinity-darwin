@@ -1,20 +1,20 @@
 // AN ENCOUNTER: a few minutes with one individual, and one question.
-import { WIDTH, HEIGHT, MUTED, GOOD, BAD } from '../view/brush.js';
-import { creature } from '../view/creature.js';
+import { WIDTH, HEIGHT, MUTED, GOOD, BAD, GOLD, PAPER, INK } from '../view/brush.js';
+import { creatureLarge } from '../view/creature.js';
+import { drawBackdrop } from '../view/backdrop.js';
+import { shadow } from '../view/props.js';
 import { phenomenon } from '../inquiry/phenomena.js';
 import { changedKnobs } from '../inquiry/law.js';
 import { titleOf, sceneOf, lawText, outcomeText, noteText, knobText, valueText } from '../inquiry/say.js';
 import { page, observe, propose, missing } from '../life/notebook.js';
-import { patience } from '../life/game-state.js';
+import { patience, clock } from '../life/game-state.js';
 import { show } from '../life/skills.js';
 import { SUBJECT_COLOURS } from '../inquiry/subjects.js';
 import { msg, name } from '../text/message.js';
 
-const SKY = { grass: '#eef3dc', forest: '#dcecd8', desert: '#f8eed4', water: '#dcf0fa', snow: '#eef4f8', swamp: '#eaeadc', jungle: '#dcf0d4', code: '#d8ecea', strata: '#ece0d0', deep: '#c4d8ec', canopy: '#e6f0d0', host: '#f4e4dc', ward: '#f6eeee', dish: '#e4f0ea', glasshouse: '#eef4e4', village: '#f2e8f0' };
-
 class Meeting {
   constructor(game, sp) {
-    Object.assign(this, { game, sp, opaque: true, t: 0, left: patience(game.state), full: patience(game.state), individual: game.dice.int(1, 1e9), lastGiven: null, hop: 0 });
+    Object.assign(this, { game, sp, opaque: true, t: 0, left: patience(game.state), full: patience(game.state), individual: game.dice.int(1, 1e9), lastGiven: null, hop: 0, night: clock(game.state).night });
     this.study(sp.phenomena.find((id) => game.state.journal[sp.id]?.studies[id]?.status !== 'published') ?? sp.phenomena[0]);
   }
   study(id) { this.ph = phenomenon(id); this.page = page(this.game.state, this.sp, this.ph); this.lastGiven = null; }
@@ -23,14 +23,21 @@ class Meeting {
   notes() { const { ph, page: p } = this; return [msg('meet.notes', { study: titleOf(ph), n: p.notes.length }), ...(p.idea ? [lawText(ph, p.idea)] : []), ...p.notes.slice(-4).reverse().map((n) => noteText(ph, n))]; }
   draw(brush) {
     this.t += 0.016;
-    const { sp, ph, page: p } = this, sky = SKY[sp.habitat] ?? '#eef3dc', shift = brush.panel ? 74 : 0;
-    brush.rect(0, 0, WIDTH, HEIGHT, sky); brush.rect(0, 76, WIDTH, 84, 'rgba(60,90,60,0.22)');
-    brush.picture((g) => { g.fillStyle = 'rgba(30,50,40,0.25)'; g.beginPath(); g.ellipse(194 - shift, 82, 26, 5, 0, 0, 7); g.fill(); g.drawImage(creature(sp), 160 - shift, 16 + Math.round(Math.abs(Math.sin(this.t * 2)) * -2), 68, 68); });
-    brush.text(name(sp.name), 194 - shift, 3, { size: shift ? 9 : 7, align: 'center', fit: 88 });
-    brush.rect(152 - shift, 88, 84, 8, SUBJECT_COLOURS[sp.subject]); brush.text(msg(`subject.${sp.subject}`), 194 - shift, 89, { size: 6, align: 'center', colour: '#ffffff', fit: 80 });
-    brush.bar(4, shift ? 110 : 91, 60, this.left / this.full, '#e0a030'); brush.text(msg('meet.patience'), 68, shift ? 108 : 89, { size: shift ? 8 : 6, fit: 120 });
+    const { sp, ph, page: p } = this, shift = brush.panel ? 74 : 0, x = 160 - shift, blink = this.t % 3.4 > 3.28;
+    this.hop = Math.max(0, this.hop - 0.045);
+    brush.picture((g) => {
+      drawBackdrop(g, sp.habitat, this.night, this.t, shift);
+      const jump = Math.round(Math.sin(this.hop * Math.PI) * 9), breath = !brush.calm && Math.sin(this.t * 2.4) > 0 ? 1 : 0, body = creatureLarge(sp, blink), y = 22 - jump;
+      shadow(g, x + 34, 86, 25 - jump, 5);
+      // it breathes: the upper half rises by one pixel
+      g.drawImage(body, 0, 34, 68, 34, x, y + 34, 68, 34); g.drawImage(body, 0, 0, 68, 34 + breath, x, y - breath, 68, 34 + breath);
+    });
+    const title = name(sp.name), size = shift ? 9 : 7, w = Math.min(90, brush.width(title, size) + 10);
+    brush.plate(x + 34 - w / 2, 2, w, size + 5); brush.text(title, x + 34, 4, { size, align: 'center', fit: 86, colour: GOLD });
+    brush.rect(x - 9, 87, 86, 10, INK); brush.rect(x - 8, 88, 84, 8, SUBJECT_COLOURS[sp.subject]); brush.text(msg(`subject.${sp.subject}`), x + 34, 89, { size: 6, align: 'center', colour: '#ffffff', fit: 80 });
+    const by = shift ? 108 : 88; brush.plate(2, by - 1, shift ? 190 : 146, shift ? 12 : 10); brush.bar(5, by + 2, 60, this.left / this.full, '#f0a838'); brush.text(msg('meet.patience'), 69, by + (shift ? 1 : 1), { size: shift ? 8 : 6, fit: shift ? 118 : 76, colour: PAPER });
     if (shift) return; // the notes are in the panel
-    brush.box(2, 2, 148, 85);
+    brush.box(2, 2, 148, 84);
     brush.text(msg('meet.notes', { study: titleOf(ph), n: p.notes.length }), 8, 7, { size: 7, fit: 136 });
     let y = 17;
     const idea = p.idea ? brush.lines(lawText(ph, p.idea), 136, 6) : [], floor = 83 - idea.length * 7 - (idea.length ? 3 : 0);
@@ -39,13 +46,14 @@ class Meeting {
       if (y + lines.length * 7 > floor) break;
       for (const l of lines) { brush.line(l, 8, y, { colour: n === p.notes.at(-1) ? undefined : MUTED, mark: false }); y += 7; }
     }
-    idea.forEach((l, i) => brush.line(l, 8, floor + 3 + i * 7, { colour: p.status === 'open' ? '#1f5fa8' : GOOD, mark: false }));
+    idea.forEach((l, i) => brush.line(l, 8, floor + 3 + i * 7, { colour: p.status === 'open' ? '#2458a8' : GOOD, mark: false }));
   }
 }
 
 export async function encounter(game, sp) {
   const entry = (game.state.journal[sp.id] ??= { met: 0, studies: {} });
   const m = new Meeting(game, sp), first = entry.met++ === 0;
+  game.brush.veil = 1;
   const over = game.play(m);
   await game.say(msg(first ? 'meet.first' : 'meet.again', { sp: name(sp.name) }));
   if (first) await game.say(msg('meet.subject', { subject: msg(`subject.${sp.subject}`) }));
@@ -65,6 +73,7 @@ export async function encounter(game, sp) {
   }
   if (m.left <= 0) await game.say(msg('meet.gone', { sp: name(sp.name) }));
   if (m.page.idea && m.page.status === 'open') await game.say(msg(`missing.${missing(m.page)[0]}`));
+  game.brush.veil = 0.7;
   m.leave(); await over;
   game.save();
 }
@@ -73,7 +82,7 @@ const unseen = ({ ph, page: p }) => { const fresh = ph.cases.filter((c) => !p.no
 
 async function lookAt(game, m, given, byChance) {
   const { sp, ph, page: p } = m, { state } = game;
-  m.left--;
+  m.left--; m.hop = 1;
   const standing = p.idea ? p.rivals : p.notes.length ? ph.rivals(sp.laws[ph.id], p.notes, game.dice) : null;
   if (!byChance) {
     if (m.lastGiven && Object.keys(given).length > 1) show(state, 'oneKnob', changedKnobs(m.lastGiven, given).length === 1);

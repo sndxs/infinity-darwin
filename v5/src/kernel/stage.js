@@ -34,10 +34,11 @@ export class Stage {
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
     this.input.beginFrame();
-    this.top?.update(dt, this.input);
+    this.top?.update?.(dt, this.input);
     const from = Math.max(0, this.scenes.findLastIndex((s) => s.opaque));
     this.brush.begin();
     for (const scene of this.scenes.slice(from)) scene.draw(this.brush);
+    this.brush.end?.(dt);
     this.afterFrame?.();
   }
   run() {

@@ -1,6 +1,7 @@
 // INSIDE a building: a small room, its furniture, and whoever works there.
-import { WIDTH, HEIGHT } from '../view/brush.js';
-import { furniture } from '../view/rooms.js';
+import { WIDTH, HEIGHT, GOLD } from '../view/brush.js';
+import { furniture, shell, SHELL } from '../view/rooms.js';
+import { shadow } from '../view/props.js';
 import { person } from '../view/people.js';
 import { DIRECTIONS } from '../kernel/input.js';
 import { Dice } from '../kernel/random.js';
@@ -31,7 +32,7 @@ const THINGS = { shelf, mapComputer, testComputer };
 
 class Room {
   constructor(game, site, house) {
-    Object.assign(this, { game, site, house, opaque: true, plan: PLANS[house.kind], moving: null, busy: false, facing: 'up' });
+    Object.assign(this, { game, site, house, opaque: true, plan: PLANS[house.kind], moving: null, busy: false, facing: 'up', stride: 0 });
     this.w = this.plan[0].length; this.h = this.plan.length;
     this.x = this.plan[this.h - 1].indexOf('^'); this.y = this.h - 1;
     const row = this.plan.findIndex((r) => r.includes('@')), dice = new Dice(game.state.seed, house.x, house.y);
@@ -50,7 +51,7 @@ class Room {
     const x = this.x + DIRECTIONS[way][0], y = this.y + DIRECTIONS[way][1];
     if (y >= this.h && this.at(this.x, this.y) === '^') { this.leave(); return; }
     if (!'.^'.includes(this.at(x, y))) return;
-    this.moving = { fromX: this.x, fromY: this.y, t: 0 }; this.x = x; this.y = y;
+    this.stride++; this.moving = { fromX: this.x, fromY: this.y, t: 0 }; this.x = x; this.y = y;
   }
   async use(x, y, dx, dy) {
     // a counter is no obstacle to a conversation
@@ -64,19 +65,23 @@ class Room {
     } finally { this.busy = false; }
   }
   draw(brush) {
-    const left = Math.round((WIDTH - this.w * T) / 2), top = Math.round((HEIGHT - this.h * T) / 2), m = this.moving, k = m ? m.t : 1;
+    const left = Math.round((WIDTH - this.w * T) / 2), top = Math.round((HEIGHT - this.h * T) / 2) + 10, m = this.moving, k = m ? m.t : 1;
+    const px = m ? m.fromX + (this.x - m.fromX) * k : this.x, py = m ? m.fromY + (this.y - m.fromY) * k : this.y, same = (x, y, ch) => this.at(x, y) === ch;
     brush.picture((g) => {
-      for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) {
-        const id = KIND[this.at(x, y)] ?? 'floor';
-        g.drawImage(furniture('floor'), left + x * T, top + y * T);
-        if (id !== 'floor') g.drawImage(furniture(id), left + x * T, top + y * T);
+      g.drawImage(shell(this.house.kind, this.w, this.h), left - SHELL.left, top - SHELL.top);
+      const walk = (look, facing, step, x, y) => { shadow(g, left + x * T + 8, top + y * T + 14, 6, 2.5); g.drawImage(person(look, facing, step), Math.round(left + x * T), Math.round(top + y * T) - 9); };
+      for (let y = 0; y < this.h; y++) {
+        for (let x = 0; x < this.w; x++) {
+          const ch = this.at(x, y), id = KIND[ch];
+          if (id && id !== 'wall') g.drawImage(furniture(id, x + y, (same(x - 1, y, ch) ? 'l' : '') + (same(x + 1, y, ch) ? 'r' : '')), left + x * T, top + y * T - 16);
+        }
+        if (this.host.y === y) walk(this.host.look, this.host.facing, 0, this.host.x, y);
+        if (Math.round(py) === y) walk({ ...this.game.state.look, wears: 'bag' }, this.facing, m ? [0, 1, 0, 3][Math.floor(k * 2) + (this.stride % 2) * 2] : 0, px, py);
       }
-      g.drawImage(person(this.host.look, this.host.facing), left + this.host.x * T, top + this.host.y * T - 3);
-      const px = m ? m.fromX + (this.x - m.fromX) * k : this.x, py = m ? m.fromY + (this.y - m.fromY) * k : this.y;
-      g.drawImage(person(this.game.state.look, this.facing, m ? Math.floor(k * 2) % 2 : 0), Math.round(left + px * T), Math.round(top + py * T) - 3);
     });
-    brush.text(this.house.kind === 'guild' ? msg(`guild.${this.site.guild}`) : msg(`place.${this.house.kind}`), WIDTH / 2, 8, { size: 9, align: 'center', colour: '#f8f4e8' });
-    brush.text(name(this.site.name), WIDTH / 2, 20, { size: 6, align: 'center', colour: '#c8c0a8' });
+    const title = this.house.kind === 'guild' ? msg(`guild.${this.site.guild}`) : msg(`place.${this.house.kind}`), w = Math.min(WIDTH - 8, brush.width(title, 9) + 16);
+    brush.box((WIDTH - w) / 2, 1, w, 15); brush.text(title, WIDTH / 2, 4, { size: 9, align: 'center', fit: w - 8 });
+    brush.text(name(this.site.name), WIDTH / 2, 18, { size: 6, align: 'center', colour: GOLD });
   }
 }
-export const enter = (game, site, house) => game.play(new Room(game, site, house));
+export async function enter(game, site, house) { game.brush.veil = 1; await game.play(new Room(game, site, house)); game.brush.veil = 0.8; }
