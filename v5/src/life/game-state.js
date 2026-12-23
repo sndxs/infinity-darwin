@@ -1,0 +1,22 @@
+// A game in progress: plain data, saved as it is.
+export const DAY = 600; // steps
+export const HOTEL_PRICE = 12;
+
+export const newGame = (seed, look) => ({
+  version: 5, arrived: false, seed, look, x: 28, y: 28, facing: 'down', steps: 120, rest: 100, money: 60,
+  journal: {}, skills: {}, produce: {}, farms: [], guilds: [],
+});
+
+export const clock = (state) => { const t = (state.steps % DAY) / DAY; return { day: 1 + Math.floor(state.steps / DAY), hour: Math.floor(6 + t * 24) % 24, night: t > 0.62 && t < 0.98 }; };
+export const minutes = (state) => Math.floor((((state.steps % DAY) / DAY) * 1440) % 60);
+
+// Sleep until the next dawn.
+export function sleep(state) {
+  const farmsAhead = DAY - (state.steps % DAY);
+  state.steps += farmsAhead;
+  state.rest = 100;
+  // a farm keeps its rhythm: a night away does not skip a harvest
+  for (const f of state.farms) f.since += farmsAhead;
+}
+// A rested researcher gets more out of every encounter.
+export const patience = (state) => (state.rest > 60 ? 10 : state.rest > 25 ? 8 : 6);

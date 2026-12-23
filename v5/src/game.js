@@ -1,0 +1,27 @@
+// THE GAME: what every scene and service is given. It holds the parts
+// together and speaks for them; it has no rules of its own.
+import { Say, Choose } from './scenes/talk.js';
+import { saveGame, saveSettings } from './kernel/store.js';
+import { msg } from './text/message.js';
+import { World } from './world/world.js';
+import { Dice } from './kernel/random.js';
+
+export class Game {
+  constructor(stage, brush, settings) {
+    Object.assign(this, { stage, brush, settings, state: null, world: null });
+    this.dice = new Dice(Date.now() & 0xffffffff, 1);
+    this.banner = null;
+  }
+  begin(state) { this.state = state; this.world = new World(state.seed); this.banner = null; this.#arrive(); }
+  // A new game starts in the plaza of the first town.
+  #arrive() { const { state } = this, town = this.world.site(0, 0); if (!state.arrived) Object.assign(state, { arrived: true, x: town.x, y: town.y }); }
+  save() { if (this.state) saveGame(this.state); }
+  setLanguage(code) { this.brush.language = this.settings.language = code; document.documentElement.lang = code; saveSettings(this.settings); }
+
+  play(scene) { return this.stage.play(scene); }
+  async say(messages, speaker = null) { for (const m of [messages].flat()) await this.play(new Say(m, speaker)); }
+  choose(options, how) { return this.play(new Choose(options, how)); }
+  async agree(question) { return (await this.choose([{ value: true, label: msg('ui.yes') }, { value: false, label: msg('ui.no') }], { title: question })) === true; }
+  // News at the top of the map; several things are listed downwards.
+  announce(title, items = []) { this.banner = { title, items, left: 2.6 + items.length * 0.8 }; }
+}

@@ -1,0 +1,100 @@
+// SITES. Each region of the land holds one place people made: a TOWN, a FARM
+// or a PARK with its ranger. A site is a plan: buildings, people, plots, and
+// the tiles it lays over the terrain.
+import { Dice, hash } from '../kernel/random.js';
+import { GUILD_IDS } from '../inquiry/subjects.js';
+
+export const REGION = 56;
+export const TOWN_SERVICES = ['station', 'library', 'market', 'hotel', 'clinic'];
+
+const TOWN_A = ['Amber', 'Birch', 'Cinder', 'Dew', 'Elm', 'Fern', 'Glen', 'Hazel', 'Iris', 'Juniper', 'Kestrel', 'Larch', 'Moss', 'North', 'Oak', 'Pine', 'Quill', 'River', 'Stone', 'Thistle', 'Umber', 'Willow'];
+const TOWN_B = ['ford', 'field', 'haven', 'ridge', 'mere', 'wick', 'brook', 'gate', 'moor', 'dale', 'bay', 'hollow'];
+const PEOPLE = ['Ama', 'Bodhi', 'Celia', 'Dov', 'Esi', 'Farid', 'Greta', 'Hemi', 'Ilse', 'Jonas', 'Kiri', 'Luca', 'Mele', 'Noor', 'Oren', 'Paz', 'Rui', 'Suri', 'Tala', 'Yuki'];
+const HAIR = ['#3a2a1a', '#8a5a2a', '#d8b048', '#b04030', '#303038', '#d0d0d0'], SKIN = ['#f8d0a8', '#e0a878', '#a86a48', '#7a4a30'], SHIRT = ['#d05050', '#5070d0', '#50a050', '#e0a030', '#9050b0', '#40a0a0'];
+const look = (dice) => ({ hair: dice.pick(HAIR), skin: dice.pick(SKIN), shirt: dice.pick(SHIRT) });
+
+// Around the first town every kind of place is close at hand.
+const START = { '0,0': 'town', '1,0': 'farm', '0,1': 'farm', '-1,0': 'park', '0,-1': 'town', '1,1': 'town' };
+
+export function planSite(geography, rx, ry) {
+  const dice = new Dice(geography.seed, rx, ry, 313);
+  const x = rx * REGION + 28 + dice.int(-8, 8), y = ry * REGION + 28 + dice.int(-8, 8);
+  const { continent, shore } = geography.locate(x, y);
+  const site = { key: `${rx},${ry}`, rx, ry, x, y, continent, kind: 'wild', people: [], buildings: [], plots: [] };
+  if (shore < 18) return site;
+  const roll = dice.next();
+  site.kind = START[site.key] ?? (roll < 0.42 ? 'town' : roll < 0.74 ? 'farm' : roll < 0.9 ? 'park' : 'crossroads');
+  const spot = (role, dx, dy, extra = {}) => site.people.push({ role, x: x + dx, y: y + dy, name: dice.pick(PEOPLE), look: look(dice), ...extra });
+  if (site.kind === 'town') planTown(site, dice, spot, geography.seed);
+  if (site.kind === 'farm') planFarm(site, dice, spot);
+  if (site.kind === 'park') planPark(site, dice, spot);
+  return site;
+}
+
+// Two rows of buildings along a main street; every town has every service.
+function planTown(site, dice, spot, seed) {
+  const { x, y } = site;
+  site.name = dice.pick(TOWN_A) + dice.pick(TOWN_B);
+  site.bounds = { x0: x - 11, y0: y - 6, x1: x + 11, y1: y + 7 };
+  site.guild = site.key === '0,0' ? 'computing' : hash(seed, site.rx, site.ry, 41) % 10 < 7 ? GUILD_IDS[hash(seed, site.rx, site.ry, 42) % GUILD_IDS.length] : null;
+  const kinds = dice.shuffle([...TOWN_SERVICES, site.guild ? 'guild' : 'house', 'house', 'house']);
+  const slots = [-4, 2].flatMap((dy) => [-10, -5, 2, 7].map((dx) => [dx, dy]));
+  site.buildings = kinds.map((kind, i) => {
+    const [dx, dy] = slots[i];
+    return { kind, x: x + dx, y: y + dy, w: 4, h: 3, door: { x: x + dx + 1, y: y + dy + 2 }, tone: dice.int(0, 3) };
+  });
+  spot('townsperson', -4, 0, { line: dice.int(0, 5) });
+  spot('townsperson', 5, 0, { line: dice.int(0, 5) });
+}
+
+// A house, a fenced PEN for animals and a GARDEN for plants. An empty plot is
+// waiting for a researcher who knows a species well enough to keep it.
+function planFarm(site, dice, spot) {
+  const { x, y } = site;
+  site.bounds = { x0: x - 9, y0: y - 7, x1: x + 9, y1: y + 7 };
+  const free = site.key === '1,0' || (site.key !== '0,1' && dice.chance(0.4));
+  site.vacant = free;
+  site.buildings = [{ kind: 'farmhouse', x: x - 8, y: y - 5, w: 4, h: 3, door: null, tone: dice.int(0, 3) }];
+  site.plots = [
+    { id: 'pen', kind: 'animal', x: x + 2, y: y - 6, w: 7, h: 5, occupied: !free },
+    { id: 'garden', kind: 'plant', x: x + 2, y: y + 2, w: 7, h: 5, occupied: !free && dice.chance(0.5) },
+  ];
+  spot('farmer', -3, -1);
+  site.name = site.people[0].name;
+}
+
+// Open land nobody may build on. The ranger's cabin stands by the road.
+function planPark(site, dice, spot) {
+  const { x, y } = site;
+  site.bounds = { x0: x - 9, y0: y - 7, x1: x + 9, y1: y + 7 };
+  site.buildings = [{ kind: 'cabin', x: x - 7, y: y - 4, w: 4, h: 3, door: null, tone: 1 }];
+  site.plots = [{ id: 'reserve', kind: 'any', x: x + 2, y: y - 6, w: 7, h: 5, occupied: false }];
+  spot('ranger', -2, -1);
+  site.name = site.people[0].name;
+}
+
+// The tiles of a site, as [x, y, tile id].
+export function* layTiles(site) {
+  if (!site.bounds) return;
+  const { x, y, bounds: b } = site;
+  if (site.kind === 'town') {
+    for (let ty = b.y0; ty <= b.y1; ty++) for (let tx = b.x0; tx <= b.x1; tx++) {
+      const street = ty === y || ty === y - 1 || ty === y + 5 || ty === y + 6 || tx === x || tx === x - 1;
+      yield [tx, ty, street ? 'plaza' : 'grass'];
+    }
+    for (const [dx, dy] of [[-6, -5], [6, -5], [-6, 3], [6, 3]]) yield [x + dx, y + dy, 'flower'];
+  } else {
+    for (let ty = b.y0; ty <= b.y1; ty++) for (let tx = b.x0; tx <= b.x1; tx++) yield [tx, ty, tx === x || ty === y ? 'road' : 'grass'];
+  }
+  for (const p of site.plots) {
+    for (let ty = p.y; ty < p.y + p.h; ty++) for (let tx = p.x; tx < p.x + p.w; tx++) {
+      const edge = ty === p.y || ty === p.y + p.h - 1 || tx === p.x || tx === p.x + p.w - 1;
+      yield [tx, ty, edge ? (p.id === 'reserve' ? 'tall' : 'fence') : p.id === 'garden' ? 'soil' : 'pasture'];
+    }
+    yield [p.x - 1, p.y + p.h - 1, 'sign'];
+  }
+  for (const h of site.buildings) {
+    for (let ty = h.y; ty < h.y + h.h; ty++) for (let tx = h.x; tx < h.x + h.w; tx++) yield [tx, ty, 'building'];
+    if (h.door) yield [h.door.x, h.door.y, 'door'];
+  }
+}

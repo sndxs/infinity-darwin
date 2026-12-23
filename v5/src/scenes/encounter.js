@@ -1,0 +1,133 @@
+// AN ENCOUNTER: a few minutes with one individual, and one question.
+import { WIDTH, HEIGHT, MUTED, GOOD, BAD } from '../view/brush.js';
+import { creature } from '../view/creature.js';
+import { phenomenon } from '../inquiry/phenomena.js';
+import { changedKnobs } from '../inquiry/law.js';
+import { titleOf, sceneOf, lawText, outcomeText, noteText, knobText, valueText } from '../inquiry/say.js';
+import { page, observe, propose, missing } from '../life/notebook.js';
+import { patience } from '../life/game-state.js';
+import { show } from '../life/skills.js';
+import { SUBJECT_COLOURS } from '../inquiry/subjects.js';
+import { msg, name } from '../text/message.js';
+
+const SKY = { grass: '#eef3dc', forest: '#dcecd8', desert: '#f8eed4', water: '#dcf0fa', snow: '#eef4f8', swamp: '#eaeadc', jungle: '#dcf0d4', code: '#d8ecea', strata: '#ece0d0', deep: '#c4d8ec', canopy: '#e6f0d0', host: '#f4e4dc', ward: '#f6eeee', dish: '#e4f0ea', glasshouse: '#eef4e4', village: '#f2e8f0' };
+
+class Meeting {
+  constructor(game, sp) {
+    Object.assign(this, { game, sp, opaque: true, t: 0, left: patience(game.state), full: patience(game.state), individual: game.dice.int(1, 1e9), lastGiven: null, hop: 0 });
+    this.study(sp.phenomena.find((id) => game.state.journal[sp.id]?.studies[id]?.status !== 'published') ?? sp.phenomena[0]);
+  }
+  study(id) { this.ph = phenomenon(id); this.page = page(this.game.state, this.sp, this.ph); this.lastGiven = null; }
+  update() {}
+  draw(brush) {
+    this.t += 0.016;
+    const { sp, ph, page: p } = this, sky = SKY[sp.habitat] ?? '#eef3dc';
+    brush.rect(0, 0, WIDTH, HEIGHT, sky); brush.rect(0, 76, WIDTH, 84, 'rgba(60,90,60,0.22)');
+    brush.picture((g) => { g.fillStyle = 'rgba(30,50,40,0.25)'; g.beginPath(); g.ellipse(194, 82, 26, 5, 0, 0, 7); g.fill(); g.drawImage(creature(sp), 160, 16 + Math.round(Math.abs(Math.sin(this.t * 2)) * -2), 68, 68); });
+    brush.text(name(sp.name), 194, 3, { size: 7, align: 'center', fit: 88 });
+    brush.rect(152, 88, 84, 8, SUBJECT_COLOURS[sp.subject]); brush.text(msg(`subject.${sp.subject}`), 194, 89, { size: 6, align: 'center', colour: '#ffffff', fit: 80 });
+    brush.bar(4, 91, 60, this.left / this.full, '#e0a030'); brush.text(msg('meet.patience'), 68, 89, { size: 6, fit: 80 });
+    brush.box(2, 2, 148, 85);
+    brush.text(msg('meet.notes', { study: titleOf(ph), n: p.notes.length }), 8, 7, { size: 7, fit: 136 });
+    let y = 17;
+    const idea = p.idea ? brush.lines(lawText(ph, p.idea), 136, 6) : [], floor = 83 - idea.length * 7 - (idea.length ? 3 : 0);
+    for (const n of [...p.notes].reverse()) {
+      const lines = brush.lines(noteText(ph, n), 136, 5.5);
+      if (y + lines.length * 7 > floor) break;
+      for (const l of lines) { brush.line(l, 8, y, { colour: n === p.notes.at(-1) ? undefined : MUTED, mark: false }); y += 7; }
+    }
+    idea.forEach((l, i) => brush.line(l, 8, floor + 3 + i * 7, { colour: p.status === 'open' ? '#1f5fa8' : GOOD, mark: false }));
+  }
+}
+
+export async function encounter(game, sp) {
+  const entry = (game.state.journal[sp.id] ??= { met: 0, studies: {} });
+  const m = new Meeting(game, sp), first = entry.met++ === 0;
+  const over = game.play(m);
+  await game.say(msg(first ? 'meet.first' : 'meet.again', { sp: name(sp.name) }));
+  if (first) await game.say(msg('meet.subject', { subject: msg(`subject.${sp.subject}`) }));
+  let at = 0;
+  while (m.left > 0) {
+    const options = [
+      { value: 'observe', label: msg('meet.observe') }, { value: 'experiment', label: msg('meet.experiment') }, { value: 'idea', label: msg('meet.idea') },
+      ...(sp.phenomena.length > 1 ? [{ value: 'switch', label: msg('meet.switch', { study: titleOf(m.ph) }) }] : []), { value: 'leave', label: msg('meet.leave') },
+    ];
+    const act = await game.choose(options, { y: 98, height: 62, start: at, size: 7.5 });
+    at = Math.max(0, options.findIndex((o) => o.value === act));
+    if (act === 'leave' || act === null) break;
+    if (act === 'observe') await lookAt(game, m, game.dice.pick(unseen(m)), true);
+    if (act === 'experiment') { const given = await game.play(new Bench(m)); if (given) await lookAt(game, m, given, false); }
+    if (act === 'idea') await think(game, m);
+    if (act === 'switch') { const id = await game.choose(sp.phenomena.map((p) => ({ value: p, label: msg('meet.study', { study: titleOf(phenomenon(p)), status: msg(`status.${entry.studies[p]?.status ?? 'open'}`) }) })), { y: 98, height: 62 }); if (id) m.study(id); }
+  }
+  if (m.left <= 0) await game.say(msg('meet.gone', { sp: name(sp.name) }));
+  if (m.page.idea && m.page.status === 'open') await game.say(msg(`missing.${missing(m.page)[0]}`));
+  m.leave(); await over;
+  game.save();
+}
+
+const unseen = ({ ph, page: p }) => { const fresh = ph.cases.filter((c) => !p.notes.some((n) => Object.keys(c).every((k) => n.given[k] === c[k]))); return fresh.length ? fresh : ph.cases; };
+
+async function lookAt(game, m, given, byChance) {
+  const { sp, ph, page: p } = m, { state } = game;
+  m.left--;
+  const standing = p.idea ? p.rivals : p.notes.length ? ph.rivals(sp.laws[ph.id], p.notes, game.dice) : null;
+  if (!byChance) {
+    if (m.lastGiven && Object.keys(given).length > 1) show(state, 'oneKnob', changedKnobs(m.lastGiven, given).length === 1);
+    if (standing?.length > 1) show(state, p.idea ? 'riskyTest' : 'decidingTest', ph.deciding(standing).some((c) => Object.keys(c).every((k) => c[k] === given[k])));
+  }
+  m.lastGiven = given;
+  const before = new Set(p.confirmed), was = p.status;
+  const { seen, verdict } = observe(sp, ph, p, given, m.individual);
+  await game.say([sceneOf(ph), msg('meet.seen', { given: noteText(ph, { given, seen }) })]);
+  if (verdict === 'refuted') { m.refuted = true; await game.say(msg('verdict.refuted')); } else if (verdict !== 'noted') {
+    if (before.size && !before.has(m.individual)) show(state, 'replicated', true);
+    await game.say(msg(was !== 'ready' && p.status === 'ready' ? 'verdict.ready' : `verdict.${verdict}`));
+  }
+}
+
+async function think(game, m) {
+  const { sp, ph, page: p } = m;
+  if (p.status === 'published') return game.say(msg('idea.published', { law: lawText(ph, p.idea) }));
+  if (p.notes.length === 0) return game.say(msg('idea.noNotes'));
+  const rivals = ph.rivals(sp.laws[ph.id], p.notes, game.dice);
+  if (p.idea && ph.explains(p.idea, p.notes) && !rivals.some((r) => ph.agree(r, p.idea))) rivals.push(p.idea);
+  const offer = ph.offer(rivals, p.notes, game.dice);
+  const i = await game.choose(offer.map((r, k) => ({ value: k, label: lawText(ph, r) })), { title: msg('idea.which'), body: p.notes.slice(-5).map((n) => noteText(ph, n)), y: 0, height: HEIGHT, size: 7.5 });
+  if (i === null) return undefined;
+  const idea = offer[i], against = p.notes.find((n) => ph.predict(idea, n.given) !== n.seen);
+  show(game.state, 'ideaFits', !against);
+  if (against) return game.say([msg('idea.against', { note: noteText(ph, against) }), msg('idea.againstWhy', { seen: outcomeText(ph, ph.predict(idea, against.given)) })]);
+  if (p.idea && ph.agree(p.idea, idea)) return undefined;
+  show(game.state, 'ideaTimed', p.notes.length >= 3);
+  if (m.refuted) { show(game.state, 'revised', true); m.refuted = false; }
+  propose(p, idea, rivals);
+  return game.say(msg(rivals.length > 1 ? 'idea.taken' : 'idea.alone'));
+}
+
+// The experiment bench: set each knob, then run it.
+class Bench {
+  constructor(m) { this.m = m; this.knobs = Object.entries(m.ph.knobs); this.given = { ...(m.lastGiven ?? m.ph.cases[0]) }; this.at = 0; }
+  update(_, input) {
+    const [knob, values] = this.knobs[this.at], n = values.length, turn = (d) => { this.given[knob] = values[(values.indexOf(this.given[knob]) + d + n) % n]; };
+    if (input.pressed('up')) this.at = (this.at + this.knobs.length - 1) % this.knobs.length;
+    if (input.pressed('down')) this.at = (this.at + 1) % this.knobs.length;
+    if (input.pressed('left')) turn(-1);
+    if (input.pressed('right')) turn(1);
+    if (input.pressed('a')) this.leave({ ...this.given });
+    if (input.pressed('b')) this.leave(null);
+  }
+  draw(brush) {
+    const { ph, page: p } = this.m;
+    brush.box(0, 98, WIDTH, 62);
+    this.knobs.forEach(([knob], i) => {
+      const y = 104 + i * 12;
+      if (i === this.at) { brush.cursor(7, y); brush.text(name('◀'), 122, y + 1, { size: 6 }); brush.text(name('▶'), 224, y + 1, { size: 6 }); }
+      brush.text(knobText(ph, knob), 14, y, { fit: 104 }); brush.text(valueText2(this.given[knob]), 176, y, { align: 'center', fit: 84 });
+    });
+    const known = p.notes.find((n) => Object.keys(n.given).every((k) => n.given[k] === this.given[k]));
+    brush.text(known ? msg('bench.known', { seen: outcomeText(ph, known.seen) }) : p.idea ? msg('bench.predict', { seen: outcomeText(ph, ph.predict(p.idea, this.given)) }) : msg('bench.new'), 8, 141, { size: 6.5, colour: known ? BAD : GOOD, fit: 224 });
+    brush.text(msg('bench.keys'), 8, 150, { size: 6, colour: MUTED, fit: 224 });
+  }
+}
+const valueText2 = (v) => (typeof v === 'number' ? name(v) : valueText(v));

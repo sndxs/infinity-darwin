@@ -1,0 +1,36 @@
+// Every kind of ground: whether it blocks, who may live there, its colour on maps.
+const list = [
+  ['deep', { colour: '#2f6fb4', habitat: 'water', wet: true }],
+  ['water', { colour: '#5a9edc', habitat: 'water', wet: true }],
+  ['ice', { colour: '#cfe6f2' }],
+  ['sand', { colour: '#ecd9a0' }],
+  ['grass', { colour: '#9ccf74' }],
+  ['tall', { colour: '#6db052', habitat: 'grass' }],
+  ['flower', { colour: '#b4d884' }],
+  ['tree', { colour: '#3c7d42', solid: true }],
+  ['fern', { colour: '#5a9a50', habitat: 'forest' }],
+  ['pine', { colour: '#5f8f80', solid: true }],
+  ['snow', { colour: '#eef4f6' }],
+  ['snowbrush', { colour: '#c2d8d8', habitat: 'snow' }],
+  ['scrub', { colour: '#c8b468', habitat: 'desert' }],
+  ['cactus', { colour: '#7ba050', solid: true }],
+  ['rock', { colour: '#a09488', solid: true }],
+  ['dirt', { colour: '#c4ab80' }],
+  ['mud', { colour: '#8f7a58' }],
+  ['reeds', { colour: '#7f8f4c', habitat: 'swamp' }],
+  ['palm', { colour: '#2f8a4a', solid: true }],
+  ['jungle', { colour: '#3f9c48', habitat: 'jungle' }],
+  ['ash', { colour: '#6a6068' }],
+  ['road', { colour: '#e2cf9c' }],
+  ['bridge', { colour: '#a8794a' }],
+  ['plaza', { colour: '#dccfb4' }],
+  ['building', { colour: '#c04838', solid: true }],
+  ['door', { colour: '#7a3a22' }],
+  ['fence', { colour: '#8a5f38', solid: true }],
+  ['pasture', { colour: '#aedb86', solid: true }],
+  ['soil', { colour: '#9a6e46', solid: true }],
+  ['sign', { colour: '#8a5f38', solid: true }],
+];
+export const TILES = list.map(([id, props], index) => ({ id, index, solid: false, wet: false, habitat: null, ...props }));
+export const TILE = Object.fromEntries(TILES.map((t) => [t.id, t.index]));
+export const HABITATS = ['grass', 'forest', 'desert', 'water', 'snow', 'swamp', 'jungle'];
