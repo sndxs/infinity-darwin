@@ -9,7 +9,7 @@ export const WIDTH = 240, HEIGHT = 160;
 export const INK = '#1d2b26', PAPER = '#f8f4e8', MUTED = '#6d685c', ACCENT = '#1f5fa8', GOOD = '#2a7d43', BAD = '#b83232';
 const FONT = '"Consolas", "Lucida Console", "Courier New", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace';
 const HAN = /[\u2e80-\u9fff\u3000-\u303f\uff00-\uffef]/;
-const KEYWORD = /((?<![\p{L}\p{N}])\p{Lu}[\p{Lu}\p{N}'-]*[\p{Lu}\p{N}](?![\p{L}\p{N}]))/u;
+export const KEYWORD = /((?<![\p{L}\p{N}])\p{Lu}[\p{Lu}\p{N}'-]*[\p{Lu}\p{N}](?![\p{L}\p{N}]))/u;
 
 export class Brush {
   constructor(canvas) {
@@ -21,13 +21,20 @@ export class Brush {
     this.g.imageSmoothingEnabled = false;
     this.language = 'en';
     this.scale = 1;
+    this.room = null;    // the space given to the screen; null is the whole window
+    this.touch = false;  // played with fingers
+    this.panel = false;  // words to read are shown below the screen, not on it
     this.dirty = false;
     this.resize();
-    addEventListener('resize', () => this.resize());
   }
   resize() {
-    this.scale = Math.max(1, Math.floor(Math.min(innerWidth / WIDTH, innerHeight / HEIGHT)));
-    this.canvas.width = WIDTH * this.scale; this.canvas.height = HEIGHT * this.scale;
+    // Counted in the display's own pixels, so words are sharp on every screen.
+    // A phone has pixels so small that whole steps are not needed.
+    const dots = devicePixelRatio || 1, { width, height } = this.room ?? { width: innerWidth, height: innerHeight };
+    const most = Math.min(width / WIDTH, height / HEIGHT) * dots;
+    this.scale = Math.max(1, this.room ? most : Math.floor(most));
+    this.canvas.width = Math.round(WIDTH * this.scale); this.canvas.height = Math.round(HEIGHT * this.scale);
+    this.canvas.style.width = `${this.canvas.width / dots}px`; this.canvas.style.height = `${this.canvas.height / dots}px`;
   }
   begin() { this.out.fillStyle = INK; this.out.fillRect(0, 0, this.canvas.width, this.canvas.height); }
 

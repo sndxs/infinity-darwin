@@ -44,7 +44,7 @@ export default {
   'missing.risk': ['Your idea has not faced a risky test yet: try a case where a rival predicts something else.', 'Tu idea aún no enfrenta una prueba arriesgada: busca un caso donde una rival prediga otra cosa.', '你的想法还没有经过冒险的检验:找一个对手预测不同的情况。'],
   'missing.individuals': ['It worked on one individual. Find another of the same species: one case is not a law.', 'Funcionó con un ejemplar. Encuentra otro de la misma especie: un caso no es una ley.', '它在一个个体上成立。再找一个同种的:一个例子不是规律。'],
 
-  'journal.title': ['JOURNAL · {n} species', 'DIARIO · {n} especies', '日志 · {n}个物种'],
+  'journal.title': ['JOURNAL · {n} species', 'DIARIO · {n#1 especie|# especies}', '日志 · {n}个物种'],
   'journal.row': ['{sp} · {subject} · {done}/{all}', '{sp} · {subject} · {done}/{all}', '{sp} · {subject} · {done}/{all}'],
   'journal.empty': ['Your journal is blank. Walk through tall grass, ferns or reeds to meet someone.', 'Tu diario está en blanco. Camina entre pasto alto, helechos o juncos para encontrarte con alguien.', '你的日志还是空白的。走进高草、蕨丛或芦苇,去遇见它们吧。'],
   'journal.lives': ['Lives in: {where}', 'Vive en: {where}', '栖息地:{where}'],

@@ -46,7 +46,12 @@ function paint(tile, variant, wave) {
 export const SERVICE_COLOURS = { station: '#3d7fd6', library: '#8a5cc8', market: '#e07a30', hotel: '#c8408a', clinic: '#2fa08a', guild: '#3a3a4a', house: '#c04838', farmhouse: '#b05a30', cabin: '#5a7a3a' };
 // A building is drawn whole, so its roof has no seams. An emblem says what it is.
 const EMBLEM = {
-  station: ['010', '111', '010'], library: ['101', '111', '101'], market: ['111', '010', '111'], hotel: ['101', '111', '101'], clinic: ['010', '111', '010'], guild: ['101', '010', '101'],
+  station: ['00111100', '00011000', '00011000', '00100100', '01111110', '11111111'],
+  library: ['11100111', '11111111', '10011001', '11111111', '10011001', '01100110'],
+  market: ['00111100', '01000010', '11111111', '10101011', '01010110', '00111100'],
+  hotel: ['10000000', '10000000', '11100000', '11111111', '11111111', '10000001'],
+  clinic: ['00011000', '00011000', '01111110', '01111110', '00011000', '00011000'],
+  guild: ['00011000', '11111111', '01111110', '00111100', '01111110', '01100110'],
 };
 const houses = new Map();
 export function buildingImage(kind, tone) {
@@ -60,7 +65,8 @@ export function buildingImage(kind, tone) {
   r(1, 1, 62, 3, 'rgba(255,255,255,0.25)');
   r(17, 31, 14, 17, '#1d2b26'); r(18, 32, 12, 16, '#7a4a2a'); r(27, 40, 2, 2, '#e8c050');
   for (const x of [5, 38, 50]) { r(x, 30, 9, 9, '#1d2b26'); r(x + 1, 31, 7, 7, kind === 'hotel' ? '#ffe08a' : '#a8d8ec'); r(x + 4, 31, 1, 7, '#1d2b26'); }
-  EMBLEM[kind]?.forEach((row, y) => [...row].forEach((on, x) => { r(43 + x * 4, 7 + y * 4, 4, 4, on === '1' ? '#ffffff' : 'rgba(0,0,0,0.25)'); }));
+  if (EMBLEM[kind]) r(40, 6, 20, 16, 'rgba(0,0,0,0.3)');
+  EMBLEM[kind]?.forEach((row, y) => [...row].forEach((on, x) => { if (on === '1') r(42 + x * 2, 8 + y * 2, 2, 2, '#ffffff'); }));
   houses.set(key, canvas);
   return canvas;
 }

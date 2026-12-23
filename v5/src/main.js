@@ -15,6 +15,7 @@ import { loadSettings } from './kernel/store.js';
 import { Game } from './game.js';
 import { title } from './scenes/title.js';
 import { Field } from './scenes/field.js';
+import { Handheld } from './scenes/handheld.js';
 import { LANGUAGES } from './text/message.js';
 
 const brush = new Brush(document.getElementById('screen')), settings = loadSettings();
@@ -22,7 +23,9 @@ const guess = LANGUAGES.find((l) => (navigator.language ?? '').startsWith(l)) ??
 brush.language = settings.language ?? guess;
 document.documentElement.lang = brush.language;
 
-const stage = new Stage(brush, new Input(window)), game = new Game(stage, brush, settings);
+const input = new Input(window), stage = new Stage(brush, input), game = new Game(stage, brush, settings);
+const handheld = game.handheld = new Handheld(game, input);
+stage.afterFrame = () => handheld.update();
 globalThis.game = game; // for tests and the console
 stage.run();
 
@@ -30,3 +33,4 @@ game.begin(await title(game));
 game.save();
 game.play(new Field(game));
 addEventListener('pagehide', () => game.save());
+document.addEventListener('visibilitychange', () => { if (document.hidden) game.save(); }); // phones close pages without notice

@@ -15,6 +15,7 @@ import { species, meetGuild, meetWild } from '../src/life/species.js';
 import { newGame, sleep, clock, HOTEL_PRICE } from '../src/life/game-state.js';
 import { page, observe, propose, review, missing } from '../src/life/notebook.js';
 import { settle, growFarms, tenant, keepable, HARVEST_EVERY } from '../src/life/farming.js';
+import { CHAPTERS, IDEAS, newStory, chapter, isReady, isOver, hasChapter, turnPage, goalPlace } from '../src/life/story.js';
 import { SKILLS, LEVELS, show, level } from '../src/life/skills.js';
 
 const SRC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
@@ -37,7 +38,7 @@ const ENGLISH = /\b(the|you|your|and|with|of|is|are|it|its|this|that|what|which|
 group('no English inside Spanish or Chinese', () => {
   for (const [key, [en, es, zh]] of Object.entries(WORDS)) {
     ok(!ENGLISH.test(es.replace(SLOTS, '')), `${key} (es): ${es}`);
-    ok(!/[a-z]{3,}/i.test(zh.replace(SLOTS, '').replace(/ENTER|SHIFT|INFINITY DARWIN/g, '')), `${key} (zh): ${zh}`);
+    ok(!/[a-z]{3,}/i.test(zh.replace(SLOTS, '').replace(/ENTER|SHIFT|INFINITY DARWIN|Nila|Ivo/g, '')), `${key} (zh): ${zh}`);
     if (en === es && /[a-z]{4,}/i.test(en.replace(SLOTS, ''))) ok(['title.game', 'place.hotel', 'climate.tropical'].includes(key), `${key}: Spanish equals English`);
   }
 });
@@ -89,7 +90,7 @@ group('keys built from ids have words', () => {
     ...['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'].map((w) => `way.${w}`), ...['mild', 'cold', 'tropical', 'dry', 'rainy', 'frozen'].map((c) => `climate.${c}`), ...['station', 'library', 'market', 'hotel', 'clinic', 'house'].map((p) => `place.${p}`),
     ...['never', 'studio', 'unknown', 'already', 'full', 'money', 'noRoom'].map((r) => `refused.${r}`), ...['farm', 'reserve', 'studio', 'never'].map((k) => `keep.${k}`), ...['harvest', 'sick', 'fellSick'].map((e) => `farm.${e}`), ...['pen', 'garden', 'reserve'].map((p) => `sign.empty.${p}`),
     ...['confirmations', 'risk', 'individuals'].map((x) => `missing.${x}`), ...['refuted', 'safe', 'survived', 'alone', 'ready'].map((v) => `verdict.${v}`), ...['open', 'ready', 'published'].map((x) => `status.${x}`), ...[0, 1, 2, 3, 4, 5].map((i) => `folk.${i}`), ...[0, 1, 2, 3].map((i) => `home.${i}`),
-    ...['plant', 'table', 'goods', 'bench', 'counter'].map((x) => `room.${x}`), ...['journal', 'map', 'farms', 'skills', 'language', 'save', 'close'].map((x) => `menu.${x}`), 'site.farm', 'site.park'];
+    ...['plant', 'table', 'goods', 'bench', 'counter'].map((x) => `room.${x}`), ...['story', 'journal', 'map', 'farms', 'skills', 'language', 'screen', 'save', 'close'].map((x) => `menu.${x}`), 'site.farm', 'site.park', ...['atlas.keys', 'intro.controls'].flatMap((k) => [k, `${k}.touch`]), ...['auto', 'phone', 'laptop'].map((m) => `screen.${m}`), ...['early', 'ideas', 'lamps', 'after'].map((k) => `ivo.${k}`), ...['open', 'out', 'holds'].map((k) => `idea.${k}`), 'recap.start', ...['half', 'all', 'ask', 'all.why', 'ask.why'].map((k) => `design.${k}`)];
   for (const k of want) ok(WORDS[k], k);
 });
 group('a guild species has its guild\'s subject and nothing else', () => {
@@ -156,6 +157,28 @@ group('from a first meeting to a farm', () => {
     const farm = state.farms[0]; state.steps = farm.since + HARVEST_EVERY;
     ok(growFarms(state, () => 1).some((n) => n.event === 'harvest') && state.produce[farm.species] > 0, 'a harvest');
     ok(growFarms(state, () => 0).some((n) => n.event === 'fellSick') || farm.purpose === 'reserve', 'illness');
+  }
+});
+group('the story can be followed from beginning to end', () => {
+  for (const c of CHAPTERS) { ok(WORDS[`goal.${c.id}`] && WORDS[`recap.${c.id}`], c.id); }
+  for (const i of IDEAS) ok(WORDS[`suspect.${i.id}`], i.id);
+  const lines = fs.readFileSync(path.join(SRC, 'services/story.js'), 'utf8').match(/LINES = \{(.*?)\}/)[1];
+  for (const [, id, voices] of lines.matchAll(/(\w+): '([^']+)'/g)) { const n = [...voices].filter((v) => v !== '?').length; for (let i = 1; i <= n; i++) ok(WORDS[`story.${id}.${i}`], `story.${id}.${i}`); ok(!WORDS[`story.${id}.${n + 1}`], `${id}: a line nobody says`); }
+  for (let seed = 1; seed <= 60; seed++) {
+    const w = new World(seed), s = newGame(seed, {}), order = [];
+    s.story = newStory(s);
+    const names = ['1,0', '-1,0', '0,1'].map((k) => w.siteByKey(k).people[0]?.name);
+    ok(new Set([...names, 'Nila', 'Ivo']).size === 5 && names.every(Boolean), `${seed}: ${names}`);
+    for (let guard = 0; !isOver(s) && guard < 20; guard++) {
+      const c = chapter(s);
+      if (c.needs === 'notes') s.journal.x = { studies: { a: { notes: [1, 2, 3], status: 'ready' } } };
+      if (c.needs === 'paper') { ok(!isReady(s), 'a paper is needed'); ok(goalPlace(s, w), 'the way to the station'); s.journal.x.studies.a.status = 'published'; }
+      if (c.needs === 'night') { ok(!isReady(s), 'a night is needed'); ok(goalPlace(s, w), 'the way to the hotel'); sleep(s); }
+      const site = w.siteByKey(c.site), who = site.people.find((p) => p.role === c.who), place = goalPlace(s, w);
+      ok(who && hasChapter(s, site, who) && place?.x === who.x, `${seed} ${c.id}: nobody to talk to`);
+      order.push(c.id); turnPage(s);
+    }
+    ok(order.length === CHAPTERS.length && goalPlace(s, w) === null, `${seed}: ${order}`);
   }
 });
 group('a night at the hotel ends at dawn', () => {

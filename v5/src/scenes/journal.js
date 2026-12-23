@@ -15,6 +15,15 @@ class Page {
     if (input.pressed('left') || input.pressed('up')) this.at = (this.at + n - 1) % n;
     if (input.pressed('a') || input.pressed('b')) this.leave();
   }
+  // The same page, for reading below the screen.
+  sheet() {
+    const { sp } = this, ph = phenomenon(sp.phenomena[this.at]), study = this.game.state.journal[sp.id].studies[ph.id];
+    return {
+      title: msg('journal.study', { study: titleOf(ph), i: this.at + 1, n: sp.phenomena.length }),
+      body: [study?.idea ? lawText(ph, study.idea) : msg('journal.noIdea'), study?.status === 'published' ? msg(`ph.${ph.id}.why`) : msg(`status.${study?.status ?? 'open'}`), ...(study?.notes ?? []).map((n) => noteText(ph, n))],
+      actions: [...(sp.phenomena.length > 1 ? [{ label: msg('journal.next'), press: 'right' }] : []), { label: msg('ui.back'), press: 'b' }],
+    };
+  }
   draw(brush) {
     const { sp } = this, ph = phenomenon(sp.phenomena[this.at]), study = this.game.state.journal[sp.id].studies[ph.id];
     brush.box(0, 0, WIDTH, HEIGHT);
@@ -23,6 +32,7 @@ class Page {
     brush.text(name(sp.name), 48, 8, { size: 10 });
     brush.rect(48, 21, 90, 9, SUBJECT_COLOURS[sp.subject]); brush.text(msg(`subject.${sp.subject}`), 93, 22, { size: 6.5, align: 'center', colour: '#ffffff', fit: 86 });
     brush.text(msg('journal.lives', { where: msg(`habitat.${sp.habitat}`) }), 48, 33, { size: 6.5, colour: MUTED, fit: 184 });
+    if (brush.panel) return;
     brush.text(msg('journal.study', { study: titleOf(ph), i: this.at + 1, n: sp.phenomena.length }), 8, 45, { size: 8 });
     let y = brush.paragraph(study?.idea ? lawText(ph, study.idea) : msg('journal.noIdea'), 8, 57, 224, { size: 7, colour: study?.status === 'published' ? GOOD : undefined });
     y = brush.paragraph(study?.status === 'published' ? msg(`ph.${ph.id}.why`) : msg(`status.${study?.status ?? 'open'}`), 8, y + 2, 224, { size: 6.5, colour: MUTED });

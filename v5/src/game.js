@@ -5,6 +5,7 @@ import { saveGame, saveSettings } from './kernel/store.js';
 import { msg } from './text/message.js';
 import { World } from './world/world.js';
 import { Dice } from './kernel/random.js';
+import { newStory } from './life/story.js';
 
 export class Game {
   constructor(stage, brush, settings) {
@@ -12,7 +13,7 @@ export class Game {
     this.dice = new Dice(Date.now() & 0xffffffff, 1);
     this.banner = null;
   }
-  begin(state) { this.state = state; this.world = new World(state.seed); this.banner = null; this.#arrive(); }
+  begin(state) { this.state = state; state.story ??= newStory(state); this.world = new World(state.seed); this.banner = null; this.#arrive(); }
   // A new game starts in the plaza of the first town.
   #arrive() { const { state } = this, town = this.world.site(0, 0); if (!state.arrived) Object.assign(state, { arrived: true, x: town.x, y: town.y }); }
   save() { if (this.state) saveGame(this.state); }
@@ -22,6 +23,8 @@ export class Game {
   async say(messages, speaker = null) { for (const m of [messages].flat()) await this.play(new Say(m, speaker)); }
   choose(options, how) { return this.play(new Choose(options, how)); }
   async agree(question) { return (await this.choose([{ value: true, label: msg('ui.yes') }, { value: false, label: msg('ui.no') }], { title: question })) === true; }
+  // What to press depends on what is in your hands.
+  hint(key) { return msg(this.brush.touch ? `${key}.touch` : key); }
   // News at the top of the map; several things are listed downwards.
-  announce(title, items = []) { this.banner = { title, items, left: 2.6 + items.length * 0.8 }; }
+  announce(title, items = []) { this.banner = { title, items, left: 4.5 + items.length * 1.2 }; }
 }

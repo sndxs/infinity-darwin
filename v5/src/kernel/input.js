@@ -26,6 +26,9 @@ export class Input {
     target.addEventListener('blur', () => this.held.clear());
   }
   press(button) { if (this.queue.length < 4) this.queue.push(button); }
+  // For controls on the screen: a finger goes down, a finger goes up.
+  hold(id, button) { this.held.delete(id); this.held.set(id, button); this.press(button); }
+  release(id) { this.held.delete(id); }
   beginFrame() {
     const pads = globalThis.navigator?.getGamepads?.() ?? [];
     const down = new Set();

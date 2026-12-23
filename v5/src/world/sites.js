@@ -16,11 +16,16 @@ const look = (dice) => ({ hair: dice.pick(HAIR), skin: dice.pick(SKIN), shirt: d
 // Around the first town every kind of place is close at hand.
 const START = { '0,0': 'town', '1,0': 'farm', '0,1': 'farm', '-1,0': 'park', '0,-1': 'town', '1,1': 'town' };
 
+// The people of the story never move and never change.
+const NILA = { hair: '#d0d0d0', skin: '#a86a48', shirt: '#2fa08a' }, IVO = { hair: '#b04030', skin: '#f8d0a8', shirt: '#e0a030' };
+// The first farmers and the first ranger have names that cannot be confused.
+const NEIGHBOURS = { '1,0': 0, '0,1': 7, '-1,0': 13 };
+
 export function planSite(geography, rx, ry) {
   const dice = new Dice(geography.seed, rx, ry, 313);
   const x = rx * REGION + 28 + dice.int(-8, 8), y = ry * REGION + 28 + dice.int(-8, 8);
   const { continent, shore } = geography.locate(x, y);
-  const site = { key: `${rx},${ry}`, rx, ry, x, y, continent, kind: 'wild', people: [], buildings: [], plots: [] };
+  const site = { key: `${rx},${ry}`, rx, ry, x, y, continent, kind: 'wild', people: [], buildings: [], plots: [], lamps: [] };
   if (shore < 18) return site;
   const roll = dice.next();
   site.kind = START[site.key] ?? (roll < 0.42 ? 'town' : roll < 0.74 ? 'farm' : roll < 0.9 ? 'park' : 'crossroads');
@@ -28,6 +33,7 @@ export function planSite(geography, rx, ry) {
   if (site.kind === 'town') planTown(site, dice, spot, geography.seed);
   if (site.kind === 'farm') planFarm(site, dice, spot);
   if (site.kind === 'park') planPark(site, dice, spot);
+  if (site.key in NEIGHBOURS) site.name = site.people[0].name = PEOPLE[(hash(geography.seed, 5) + NEIGHBOURS[site.key]) % PEOPLE.length];
   return site;
 }
 
@@ -45,6 +51,8 @@ function planTown(site, dice, spot, seed) {
   });
   spot('townsperson', -4, 0, { line: dice.int(0, 5) });
   spot('townsperson', 5, 0, { line: dice.int(0, 5) });
+  site.lamps = [[-7, 1], [6, 1]].map(([dx, dy]) => ({ x: x + dx, y: y + dy }));
+  if (site.key === '0,0') site.people.push({ role: 'nila', name: 'Nila', look: NILA, x: x - 2, y: y - 1 }, { role: 'ivo', name: 'Ivo', look: IVO, x: x + 2, y });
 }
 
 // A house, a fenced PEN for animals and a GARDEN for plants. An empty plot is
@@ -61,6 +69,7 @@ function planFarm(site, dice, spot) {
   ];
   spot('farmer', -3, -1);
   site.name = site.people[0].name;
+  if (site.key === '0,1') site.lamps = [{ x: x + 1, y: y + 1 }];
 }
 
 // Open land nobody may build on. The ranger's cabin stands by the road.

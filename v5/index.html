@@ -2,17 +2,20 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10140f">
   <title>Infinity Darwin 5</title>
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
-  <style>
-    html, body { margin: 0; height: 100%; background: #10140f; overflow: hidden; }
-    body { display: grid; place-items: center; }
-    canvas { image-rendering: pixelated; display: block; }
-  </style>
+  <link rel="stylesheet" href="screen.css">
 </head>
 <body>
-  <canvas id="screen" role="img" aria-label="Infinity Darwin"></canvas>
+  <main id="console">
+    <canvas id="screen" role="img" aria-label="Infinity Darwin"></canvas>
+    <p id="goal" hidden></p>
+    <section id="panel" aria-live="polite" hidden></section>
+    <div id="cross" hidden><i></i><i></i><i></i><i></i></div>
+    <div id="buttons" hidden></div>
+  </main>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

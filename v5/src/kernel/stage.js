@@ -38,6 +38,7 @@ export class Stage {
     const from = Math.max(0, this.scenes.findLastIndex((s) => s.opaque));
     this.brush.begin();
     for (const scene of this.scenes.slice(from)) scene.draw(this.brush);
+    this.afterFrame?.();
   }
   run() {
     const loop = (t) => {

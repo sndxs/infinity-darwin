@@ -1,8 +1,6 @@
 export default {
   'intro.1': ['Every creature out there follows laws that nobody has written down yet.', 'Cada ser vivo de allá afuera sigue leyes que nadie ha escrito todavía.', '外面的每个生物都遵循着还没有人写下的规律。'],
   'intro.2': ['Your work is to find them. Watch, imagine an explanation, and then try hard to prove yourself wrong.', 'Tu trabajo es encontrarlas. Observa, imagina una explicación y luego esfuérzate por demostrar que te equivocas.', '你的工作就是找到它们。观察,设想一种解释,然后努力证明自己错了。'],
-  'intro.3': ['Walk through TALL GRASS to meet someone. Bring what you learn to the FIELD STATION of any town.', 'Camina entre el PASTO ALTO para encontrarte con alguien. Lleva lo que aprendas a la ESTACIÓN DE CAMPO de cualquier pueblo.', '走进高草丛去遇见它们。把你学到的带到任何城镇的野外站。'],
-  'intro.4': ['Arrows: walk. Z or SPACE: talk and accept. X: go back. ENTER: menu. M: map. SHIFT: run.', 'Flechas: caminar. Z o ESPACIO: hablar y aceptar. X: volver. ENTER: menú. M: mapa. SHIFT: correr.', '方向键:走路。Z或空格:交谈和确认。X:返回。ENTER:菜单。M:地图。SHIFT:跑。'],
   'hotel.welcome': ['Welcome to the hotel of {town}.', 'Te damos la bienvenida al hotel de {town}.', '欢迎来到{town}的旅馆。'],
   'hotel.offer': ['A bed until dawn costs {price} cr. You have {money}. Stay?', 'Una cama hasta el amanecer cuesta {price} cr. Tienes {money}. ¿Te quedas?', '住到天亮要{price} cr。你有{money}。要住下吗?'],
   'hotel.short': ['A bed costs {price} cr, and you have {money}.', 'Una cama cuesta {price} cr, y tienes {money}.', '一张床要{price} cr,而你只有{money}。'],

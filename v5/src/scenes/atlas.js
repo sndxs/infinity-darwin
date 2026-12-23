@@ -4,6 +4,7 @@
 import { WIDTH, HEIGHT, PAPER, INK } from '../view/brush.js';
 import { TILES } from '../world/tiles.js';
 import { bearing, SPAN } from '../world/geography.js';
+import { goalPlace } from '../life/story.js';
 import { REGION } from '../world/sites.js';
 import { msg, name } from '../text/message.js';
 
@@ -30,6 +31,7 @@ class Atlas {
     this.x = clamp(this.x, this.centre.x); this.y = clamp(this.y, this.centre.y);
     this.atEdge = (this.x === x && this.y === y) ? false : Math.abs(this.x - this.centre.x) >= this.reach || Math.abs(this.y - this.centre.y) >= this.reach;
   }
+  drag(dx, dy) { this.x -= dx * this.step; this.y -= dy * this.step; }
   colour(x, y) {
     if (this.step >= 2) return LAND[this.game.world.geography.biome(x, y)];
     return this.game.world.tile(x, y).colour ?? TILES[0].colour;
@@ -57,6 +59,8 @@ class Atlas {
     if (step <= 4) this.#sites(brush, at, inside);
     if (step >= 4) this.#continents(brush, at, inside);
     for (const f of state.farms) { const p = at(world.siteByKey(f.site)); if (inside(p)) { brush.rect(p.x - 3, p.y - 3, 7, 7, PAPER); brush.rect(p.x - 2, p.y - 2, 5, 5, '#c8408a'); } }
+    const goal = goalPlace(state, world), there = goal && at(goal);
+    if (goal && inside(there)) { const big = 3 + (Math.floor(this.t * 2) % 2); brush.rect(there.x - big, there.y - big, 2 * big + 1, 2 * big + 1, INK); brush.rect(there.x - big + 1, there.y - big + 1, 2 * big - 1, 2 * big - 1, '#ffe040'); }
     const me = at(state);
     if (inside(me) && Math.floor(this.t * 3) % 2 === 0) { brush.rect(me.x - 3, me.y - 3, 7, 7, INK); brush.rect(me.x - 2, me.y - 2, 5, 5, '#ffffff'); }
     this.#frame(brush);
@@ -87,7 +91,7 @@ class Atlas {
     brush.rect(WIDTH / 2 - 4, HEIGHT / 2, 9, 1, '#ffffff'); brush.rect(WIDTH / 2, HEIGHT / 2 - 4, 1, 9, '#ffffff');
     brush.rect(0, HEIGHT - 19, WIDTH, 19, 'rgba(29,43,38,0.88)');
     brush.text(this.atEdge ? msg('atlas.edge') : way.steps < 4 ? msg('atlas.here') : msg('atlas.way', { steps: way.steps, way: msg(`way.${way.way}`) }), 4, HEIGHT - 17, { size: 6.5, colour: '#e8d080', fit: 232 });
-    brush.text(msg('atlas.keys'), 4, HEIGHT - 8, { size: 6, colour: PAPER, fit: 232 });
+    brush.text(this.game.hint('atlas.keys'), 4, HEIGHT - 8, { size: 6, colour: PAPER, fit: 232 });
   }
 }
 export const LIBRARY_REACH = 1600; // about two continents in every direction

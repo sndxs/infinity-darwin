@@ -40,7 +40,7 @@ export async function title(game) {
       if (choice === 'new' && (!saved || await game.agree(msg('title.replace')))) {
         const look = await game.play(new Wardrobe());
         const state = newGame((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0, look);
-        await game.say([msg('intro.1'), msg('intro.2'), msg('intro.3'), msg('intro.4')]);
+        await game.say([msg('intro.1'), msg('intro.2'), game.hint('intro.controls')]);
         return state;
       }
     }
@@ -58,6 +58,7 @@ class Wardrobe {
     if (input.pressed('right')) this.at = (this.at + 1) % LOOKS.length;
     if (input.pressed('a')) this.leave(LOOKS[this.at]);
   }
+  tap(x) { const i = Math.floor((x - 44) / 40); if (i === this.at) this.leave(LOOKS[i]); else if (LOOKS[i]) this.at = i; }
   draw(brush) {
     brush.box(30, 86, 180, 66);
     brush.text(msg('title.look'), WIDTH / 2, 93, { align: 'center', fit: 168 });

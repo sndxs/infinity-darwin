@@ -19,14 +19,17 @@ class Meeting {
   }
   study(id) { this.ph = phenomenon(id); this.page = page(this.game.state, this.sp, this.ph); this.lastGiven = null; }
   update() {}
+  // What is known so far, for reading below the screen.
+  notes() { const { ph, page: p } = this; return [msg('meet.notes', { study: titleOf(ph), n: p.notes.length }), ...(p.idea ? [lawText(ph, p.idea)] : []), ...p.notes.slice(-4).reverse().map((n) => noteText(ph, n))]; }
   draw(brush) {
     this.t += 0.016;
-    const { sp, ph, page: p } = this, sky = SKY[sp.habitat] ?? '#eef3dc';
+    const { sp, ph, page: p } = this, sky = SKY[sp.habitat] ?? '#eef3dc', shift = brush.panel ? 74 : 0;
     brush.rect(0, 0, WIDTH, HEIGHT, sky); brush.rect(0, 76, WIDTH, 84, 'rgba(60,90,60,0.22)');
-    brush.picture((g) => { g.fillStyle = 'rgba(30,50,40,0.25)'; g.beginPath(); g.ellipse(194, 82, 26, 5, 0, 0, 7); g.fill(); g.drawImage(creature(sp), 160, 16 + Math.round(Math.abs(Math.sin(this.t * 2)) * -2), 68, 68); });
-    brush.text(name(sp.name), 194, 3, { size: 7, align: 'center', fit: 88 });
-    brush.rect(152, 88, 84, 8, SUBJECT_COLOURS[sp.subject]); brush.text(msg(`subject.${sp.subject}`), 194, 89, { size: 6, align: 'center', colour: '#ffffff', fit: 80 });
-    brush.bar(4, 91, 60, this.left / this.full, '#e0a030'); brush.text(msg('meet.patience'), 68, 89, { size: 6, fit: 80 });
+    brush.picture((g) => { g.fillStyle = 'rgba(30,50,40,0.25)'; g.beginPath(); g.ellipse(194 - shift, 82, 26, 5, 0, 0, 7); g.fill(); g.drawImage(creature(sp), 160 - shift, 16 + Math.round(Math.abs(Math.sin(this.t * 2)) * -2), 68, 68); });
+    brush.text(name(sp.name), 194 - shift, 3, { size: shift ? 9 : 7, align: 'center', fit: 88 });
+    brush.rect(152 - shift, 88, 84, 8, SUBJECT_COLOURS[sp.subject]); brush.text(msg(`subject.${sp.subject}`), 194 - shift, 89, { size: 6, align: 'center', colour: '#ffffff', fit: 80 });
+    brush.bar(4, shift ? 110 : 91, 60, this.left / this.full, '#e0a030'); brush.text(msg('meet.patience'), 68, shift ? 108 : 89, { size: shift ? 8 : 6, fit: 120 });
+    if (shift) return; // the notes are in the panel
     brush.box(2, 2, 148, 85);
     brush.text(msg('meet.notes', { study: titleOf(ph), n: p.notes.length }), 8, 7, { size: 7, fit: 136 });
     let y = 17;
@@ -50,11 +53,11 @@ export async function encounter(game, sp) {
   while (m.left > 0) {
     const options = [
       { value: 'observe', label: msg('meet.observe') }, { value: 'experiment', label: msg('meet.experiment') }, { value: 'idea', label: msg('meet.idea') },
-      ...(sp.phenomena.length > 1 ? [{ value: 'switch', label: msg('meet.switch', { study: titleOf(m.ph) }) }] : []), { value: 'leave', label: msg('meet.leave') },
+      ...(sp.phenomena.length > 1 ? [{ value: 'switch', label: msg('meet.switch', { study: titleOf(m.ph) }) }] : []), { value: null, label: msg('meet.leave') },
     ];
-    const act = await game.choose(options, { y: 98, height: 62, start: at, size: 7.5 });
+    const act = await game.choose(options, { y: 98, height: 62, start: at, size: 7.5, aside: m.notes() });
     at = Math.max(0, options.findIndex((o) => o.value === act));
-    if (act === 'leave' || act === null) break;
+    if (act === null) break;
     if (act === 'observe') await lookAt(game, m, game.dice.pick(unseen(m)), true);
     if (act === 'experiment') { const given = await game.play(new Bench(m)); if (given) await lookAt(game, m, given, false); }
     if (act === 'idea') await think(game, m);
@@ -108,25 +111,36 @@ async function think(game, m) {
 // The experiment bench: set each knob, then run it.
 class Bench {
   constructor(m) { this.m = m; this.knobs = Object.entries(m.ph.knobs); this.given = { ...(m.lastGiven ?? m.ph.cases[0]) }; this.at = 0; }
+  turn(i, d) { const [knob, values] = this.knobs[i], n = values.length; this.given[knob] = values[(values.indexOf(this.given[knob]) + d + n) % n]; }
   update(_, input) {
-    const [knob, values] = this.knobs[this.at], n = values.length, turn = (d) => { this.given[knob] = values[(values.indexOf(this.given[knob]) + d + n) % n]; };
     if (input.pressed('up')) this.at = (this.at + this.knobs.length - 1) % this.knobs.length;
     if (input.pressed('down')) this.at = (this.at + 1) % this.knobs.length;
-    if (input.pressed('left')) turn(-1);
-    if (input.pressed('right')) turn(1);
+    if (input.pressed('left')) this.turn(this.at, -1);
+    if (input.pressed('right')) this.turn(this.at, 1);
     if (input.pressed('a')) this.leave({ ...this.given });
     if (input.pressed('b')) this.leave(null);
   }
+  // What the notes, or the idea, say about the case being set.
+  get hint() {
+    const { ph, page: p } = this.m, known = p.notes.find((n) => Object.keys(n.given).every((k) => n.given[k] === this.given[k]));
+    return { known, words: known ? msg('bench.known', { seen: outcomeText(ph, known.seen) }) : p.idea ? msg('bench.predict', { seen: outcomeText(ph, ph.predict(p.idea, this.given)) }) : msg('bench.new') };
+  }
+  sheet() {
+    return {
+      title: titleOf(this.m.ph), knobs: this.knobs.map(([knob], i) => ({ label: knobText(this.m.ph, knob), value: valueText2(this.given[knob]), turn: (d) => this.turn(i, d) })),
+      body: [this.hint.words, ...this.m.notes().slice(1)], actions: [{ label: msg('bench.try'), press: 'a', main: true }, { label: msg('ui.back'), press: 'b' }],
+    };
+  }
   draw(brush) {
-    const { ph, page: p } = this.m;
+    if (brush.panel) return;
+    const { ph } = this.m, { known, words } = this.hint;
     brush.box(0, 98, WIDTH, 62);
     this.knobs.forEach(([knob], i) => {
       const y = 104 + i * 12;
       if (i === this.at) { brush.cursor(7, y); brush.text(name('◀'), 122, y + 1, { size: 6 }); brush.text(name('▶'), 224, y + 1, { size: 6 }); }
       brush.text(knobText(ph, knob), 14, y, { fit: 104 }); brush.text(valueText2(this.given[knob]), 176, y, { align: 'center', fit: 84 });
     });
-    const known = p.notes.find((n) => Object.keys(n.given).every((k) => n.given[k] === this.given[k]));
-    brush.text(known ? msg('bench.known', { seen: outcomeText(ph, known.seen) }) : p.idea ? msg('bench.predict', { seen: outcomeText(ph, ph.predict(p.idea, this.given)) }) : msg('bench.new'), 8, 141, { size: 6.5, colour: known ? BAD : GOOD, fit: 224 });
+    brush.text(words, 8, 141, { size: 6.5, colour: known ? BAD : GOOD, fit: 224 });
     brush.text(msg('bench.keys'), 8, 150, { size: 6, colour: MUTED, fit: 224 });
   }
 }

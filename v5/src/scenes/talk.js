@@ -6,15 +6,21 @@ const LINE = 11, ROWS = 3;
 export class Say {
   constructor(message, speaker = null) { Object.assign(this, { message, speaker, page: 0, shown: 0, lines: null }); }
   update(dt, input) {
+    if (this.whole) { if (input.pressed('a') || input.pressed('b')) this.leave(); return; }
     if (!this.lines) return;
-    this.shown += dt * 70;
-    if (!input.pressed('a') && !input.pressed('b')) return;
+    this.shown += dt * 45;
+    if (input.pressed('a') || input.pressed('b')) this.tap();
+  }
+  tap() {
+    if (!this.lines) return;
     if (this.shown < this.length) this.shown = Infinity;
     else if ((this.page + 1) * ROWS < this.lines.length) { this.page++; this.shown = 0; } else this.leave();
   }
   get visible() { return this.lines.slice(this.page * ROWS, (this.page + 1) * ROWS); }
   get length() { return this.visible.reduce((n, l) => n + l.string.length, 0); }
   draw(brush) {
+    this.whole = brush.panel;
+    if (this.whole) return;
     if (this.language !== brush.language) { this.language = brush.language; this.lines = brush.lines(this.message, WIDTH - 22); this.page = 0; }
     const y = HEIGHT - 46;
     brush.box(0, y, WIDTH, 46);
@@ -27,8 +33,8 @@ export class Say {
 
 // A list to choose from. Long options take several lines, and long lists scroll.
 export class Choose {
-  constructor(options, { title = null, body = [], x = 0, y = null, width = WIDTH, height = null, size = 8, start = 0, cancel = true } = {}) {
-    Object.assign(this, { options, title, body, x, y, width, height, size, at: start, cancel, scroll: 0 });
+  constructor(options, { title = null, body = [], aside = [], x = 0, y = null, width = WIDTH, height = null, size = 8, start = 0, cancel = true } = {}) {
+    Object.assign(this, { options, title, body, aside, x, y, width, height, size, at: start, cancel, scroll: 0, rows: [] });
   }
   update(_, input) {
     const n = this.options.length;
@@ -37,6 +43,7 @@ export class Choose {
     if (input.pressed('a')) this.leave(this.options[this.at].value);
     if (input.pressed('b') && this.cancel) this.leave(null);
   }
+  tap(x, y) { const row = this.rows.find((r) => y >= r.y && y < r.y + r.h); if (row) this.leave(this.options[row.i].value); }
   layout(brush, size) {
     const inner = this.width - 24;
     const head = [this.title && brush.lines(this.title, inner + 8, size), ...this.body.map((m) => brush.lines(m, inner + 8, size))].filter(Boolean);
@@ -45,6 +52,7 @@ export class Choose {
     return { head, items, step, size, headHeight: rows ? rows * step + 4 : 0, total: items.reduce((h, l) => h + l.length * step + 1, 0) };
   }
   draw(brush) {
+    if (brush.panel) return;
     let L = this.layout(brush, this.size);
     while (L.headHeight + L.total + 12 > (this.height ?? HEIGHT) && L.size > 6) L = this.layout(brush, L.size - 0.5);
     const height = this.height ?? Math.min(HEIGHT, L.headHeight + L.total + 12), y = this.y ?? HEIGHT - height;
@@ -55,9 +63,11 @@ export class Choose {
     const tops = L.items.reduce((t, l) => [...t, t[t.length - 1] + l.length * L.step + 1], [0]), room = y + height - 5 - at;
     if (tops[this.at + 1] - this.scroll > room) this.scroll = tops[this.at + 1] - room;
     if (tops[this.at] < this.scroll) this.scroll = tops[this.at];
+    this.rows = [];
     L.items.forEach((lines, i) => {
       const top = at + tops[i] - this.scroll;
       if (top < at - 1 || top + lines.length * L.step > y + height) return;
+      this.rows.push({ i, y: top, h: lines.length * L.step + 1 });
       if (i === this.at) brush.cursor(this.x + 7, top);
       lines.forEach((l, k) => brush.line(l, this.x + 14, top + k * L.step, { colour: this.options[i].faded ? MUTED : INK, mark: false }));
     });
