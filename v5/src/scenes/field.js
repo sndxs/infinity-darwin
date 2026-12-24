@@ -21,9 +21,15 @@ import { menu } from './menu.js';
 import { mapScreen } from './atlas.js';
 import { speakTo, readSign } from '../services/people.js';
 import { goalLine } from '../services/story.js';
+import { friendOf, FINDS_EVERY } from '../life/friend.js';
+import { owns } from '../life/workshop.js';
+import { tuneOf } from '../life/culture.js';
+import { greet } from '../services/friend.js';
+import { wagon } from '../view/vehicles.js';
+import { dive } from './dive.js';
 import { hasChapter, fireflies, isOver, goalPlace } from '../life/story.js';
 
-const T = 16, WALK = 0.2, RUN = 0.11, SWIM = 0.32, MEET = 0.09;
+const T = 16, WALK = 0.2, RUN = 0.11, SWIM = 0.32, FINS = 0.18, MEET = 0.09;
 const SUN = ['...y...', '.y.y.y.', '..yyy..', 'yyYYYyy', '..yyy..', '.y.y.y.', '...y...'], MOON = ['..www..', '.ww....', 'ww.....', 'ww.....', 'ww.....', '.ww..w.', '..www..'], HEART = ['.r.r.', 'rRrrr', 'rrrrr', '.rrr.', '..r..'];
 const TINTS = { y: '#ffc040', Y: '#fff0a0', w: '#e0e8ff', r: '#f05a64', R: '#ffc0c4' };
 
@@ -33,7 +39,7 @@ export class Field {
   get state() { return this.game.state; }
 
   update(dt, input) {
-    this.t += dt;
+    this.t += dt; this.music();
     const { game } = this, b = game.banner;
     if (b && (b.left -= dt) <= 0) game.banner = null;
     if (this.busy) return;
@@ -47,6 +53,14 @@ export class Field {
     const way = input.heading();
     if (way) this.step(way, input.down('run') || input.down('b'));
   }
+  // Where the companion waits, unless you have been carried far away.
+  get behind() { const { state: s, trail: t } = this; return t && Math.abs(t.x - s.x) + Math.abs(t.y - s.y) < 2 ? t : null; }
+  // Each town hums the tune its people teach their children.
+  music() {
+    if (this.busy) return;
+    const { state: s, game } = this, site = game.world.siteAt(s.x, s.y), { night } = clock(s);
+    game.sound.music(night ? 'night' : 'field', site?.kind === 'town' ? tuneOf(s.seed, site).map((n) => n + 4) : null);
+  }
   // Everything that opens over the map: nothing moves until it is over.
   async during(act) { this.busy = true; try { await act(); } finally { this.busy = false; } }
 
@@ -55,7 +69,9 @@ export class Field {
     const s = this.state, [dx, dy] = DIRECTIONS[way], x = s.x + dx, y = s.y + dy, tile = this.game.world.tile(x, y);
     s.facing = way;
     if (tile.solid || this.personAt(x, y)) return;
-    this.moving = { fromX: s.x, fromY: s.y, t: 0, time: tile.wet ? SWIM : running ? RUN : WALK };
+    const last = this.behind ?? s; // a companion steps where you have just been
+    this.trail = { fromX: last.x, fromY: last.y, x: s.x, y: s.y };
+    this.moving = { fromX: s.x, fromY: s.y, t: 0, time: tile.wet ? (owns(s, 'fins') ? FINS : SWIM) : running ? RUN : WALK };
     s.x = x; s.y = y; this.stride++;
   }
 
@@ -65,16 +81,18 @@ export class Field {
     if (s.steps % 6 === 0) s.rest = Math.max(0, s.rest - 1);
     if (s.steps % 40 === 0) game.save();
     this.farmNews(growFarms(s));
+    const friend = friendOf(s);
+    if (friend && s.steps % FINDS_EVERY === 0) { const item = game.dice.chance(0.6) ? 'bait' : 'swab'; gain(s, item); game.sound.play('found'); game.announce(msg('friend.found', { sp: name(friend.name), item: msg(`item.${item}`) })); }
     const site = world.siteAt(s.x, s.y);
     if (site?.key !== this.where) { this.where = site?.key; if (site && site.kind !== 'crossroads') game.announce(siteName(site)); }
     const tile = world.tile(s.x, s.y), box = world.crateAt(s.x, s.y);
     if (box && !s.found.includes(box.key)) {
       const item = box.roll < 0.5 ? 'swab' : box.roll < 0.88 ? 'bait' : 'lens';
-      s.found.push(box.key); gain(s, item); game.announce(msg('bag.found', { item: msg(`item.${item}`) }));
+      s.found.push(box.key); gain(s, item); game.sound.play('found'); game.announce(msg('bag.found', { item: msg(`item.${item}`) }));
     }
     if (tile.id === 'door') {
       const house = site.buildings.find((h) => h.door?.x === s.x && h.door?.y === s.y);
-      return this.during(async () => { await enter(game, site, house); s.y++; s.facing = 'down'; game.save(); });
+      return this.during(async () => { this.trail = null; game.sound.play('open'); await enter(game, site, house); s.y++; s.facing = 'down'; game.save(); });
     }
     this.sinceMeeting++;
     if (tile.habitat && this.sinceMeeting > 5 && game.dice.chance(MEET)) {
@@ -93,6 +111,11 @@ export class Field {
     if (who) { who.facing = { up: 'down', down: 'up', left: 'right', right: 'left' }[s.facing]; return this.during(() => speakTo(game, site, who)); }
     if (game.world.tile(x, y).id === 'sign') return this.during(() => readSign(game, site, x, y));
     if (site && ['pasture', 'soil', 'fence'].includes(game.world.tile(x, y).id)) return this.during(() => readSign(game, site, x, y));
+    if (friendOf(s) && this.behind?.x === x && this.behind.y === y) return this.during(() => greet(game, friendOf(s)));
+    if (game.world.tile(s.x, s.y).wet && owns(s, 'suit')) return this.during(async () => {
+      if (game.world.geography.locate(s.x, s.y).shore >= 0) return game.say(msg('dive.lake'));
+      return (await game.agree(msg('dive.ask'))) ? dive(game) : undefined;
+    });
     return undefined;
   }
 
@@ -135,6 +158,7 @@ export class Field {
         g.drawImage(buildingImage(h.kind, h.tone, h.w), x - out, y - up);
         if (['house', 'hotel', 'farmhouse', 'cabin'].includes(h.kind)) for (let i = 0; i < 4; i++) { const f = (t * 0.35 + i / 4) % 1, r = 1 + f * 3; g.fillStyle = `rgba(244,240,248,${0.55 * (1 - f)})`; g.beginPath(); g.arc(Math.round(x + 52 + Math.sin(f * 5 + i) * 2 + f * 6), Math.round(y - 18 - f * 20), r, 0, 7); g.fill(); }
       });
+      if (site.stop) stand(site.stop.y, (g) => { const x = site.stop.x * T - left - 2, y = site.stop.y * T - top - 18; g.fillStyle = '#5a4a54'; g.fillRect(x - 6, y + 34, 80, 2); for (let i = 0; i < 9; i++) g.fillRect(x - 4 + i * 9, y + 36, 5, 2); g.drawImage(wagon(true), x, y); });
       for (const l of site.lamps) stand(l.y, (g) => { shadow(g, l.x * T - left + 8, l.y * T - top + 14, 5, 2); g.drawImage(lamp(this.#shaded(site)), l.x * T - left + 1, l.y * T - top - 14); });
       for (const p of site.people) stand(p.y, figure(p.look, p.facing ?? 'down', 0, p.x * T, p.y * T));
       for (const plot of site.plots) {
@@ -151,6 +175,11 @@ export class Field {
     for (let b = Math.floor((top - 32) / T / CHUNK); b <= Math.floor((top + HEIGHT + 32) / T / CHUNK); b++) for (let a = Math.floor(left / T / CHUNK); a <= Math.floor((left + WIDTH) / T / CHUNK); a++) {
       const c = game.world.crateIn(a, b);
       if (c && !s.found.includes(c.key)) stand(c.y, (g) => { shadow(g, c.x * T - left + 8, c.y * T - top + 14, 7, 2.2); g.drawImage(crate(), c.x * T - left + 1, c.y * T - top + 1); });
+    }
+    const friend = friendOf(s), tr = this.behind;
+    if (friend && tr) {
+      const k = this.moving ? Math.min(1, this.moving.t) : 1, x = (tr.fromX + (tr.x - tr.fromX) * k) * T, y = (tr.fromY + (tr.y - tr.fromY) * k) * T, hop = this.moving ? Math.abs(Math.round(Math.sin(k * Math.PI) * 3)) : 0;
+      if (!game.world.tile(tr.x, tr.y).wet) stand(Math.round(y / T), (g) => { const img = creatureTiny(friend); shadow(g, Math.round(x) - left + 8, Math.round(y) - top + 14, 7, 2.2); g.drawImage(img, Math.round(x) - left + 8 - (img.width >> 1), Math.round(y) - top + 15 - img.height - hop); });
     }
     const wet = game.world.tile(s.x, s.y).wet, look = { ...s.look, wears: 'bag' };
     stand(Math.round(me.py / T), !wet ? figure(look, s.facing, me.step, me.px, me.py) : (g) => {

@@ -7,6 +7,9 @@ import interfaceWords from './interface.js';
 import questions from './questions.js';
 import story from './story.js';
 import evolution from './evolution.js';
+import learning from './learning.js';
+import duel from './duel.js';
+import places from './places.js';
 
-export const PARTS = { inquiry, laws, people, world, interface: interfaceWords, questions, story, evolution };
+export const PARTS = { inquiry, laws, people, world, interface: interfaceWords, questions, story, evolution, learning, duel, places };
 export const WORDS = Object.assign({}, ...Object.values(PARTS));

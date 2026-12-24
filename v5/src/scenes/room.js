@@ -13,14 +13,17 @@ import { hotel } from '../services/hotel.js';
 import { clinic } from '../services/clinic.js';
 import { guildHall } from '../services/guild.js';
 import { sequencer } from '../services/genetics.js';
+import { workshop } from '../services/workshop.js';
+import { curator, look, collection } from '../services/museum.js';
+import { creatureTiny } from '../view/creature.js';
 import { treeMenu } from './tree.js';
 import { profile } from './profile.js';
 import { PLANS, KIND } from './plans.js';
 import { neighbour } from '../services/people.js';
 
 const T = 16;
-const STAFF = { station, library: librarian, market, hotel, clinic, guild: guildHall, house: neighbour };
-const THINGS = { shelf, mapComputer, testComputer, skillComputer: profile, treeWall: treeMenu, sequencer };
+const STAFF = { station, library: librarian, market, hotel, clinic, guild: guildHall, museum: curator, house: neighbour };
+const THINGS = { shelf, mapComputer, testComputer, skillComputer: profile, treeWall: treeMenu, sequencer, workshop };
 const someone = (dice) => ({ hair: dice.pick(['#3a2a1a', '#d0d0d0', '#b04030', '#d8b048']), skin: dice.pick(['#f8d0a8', '#a86a48', '#7a4a30']), shirt: dice.pick(['#2a4a8a', '#8a5cc8', '#2fa08a', '#d08030']) });
 
 class Room {
@@ -53,11 +56,14 @@ class Room {
     this.busy = true;
     try {
       if (this.at(x, y) === 'r') { this.guest.facing = { up: 'down', down: 'up', left: 'right', right: 'left' }[this.facing]; await this.game.say(msg(`guest.${this.house.kind}.${this.game.dice.int(0, 1)}`)); return; }
+      if (this.at(x, y) === 'E') { await look(this.game, this.shown(x, y)); return; }
       if (act) await act(this.game, this.site, this.house);
       else if (KIND[this.at(x, y)] === 'bed') await this.game.say(msg(this.house.kind === 'hotel' ? 'room.hotelBed' : 'room.bed'));
       else if (!'.^W'.includes(this.at(x, y))) await this.game.say(msg(`room.${KIND[this.at(x, y)]}`));
     } finally { this.busy = false; }
   }
+  // What hangs in a frame: the newest species first.
+  shown(x, y) { const frames = this.plan.flatMap((row, b) => [...row].flatMap((ch, a) => (ch === 'E' ? [`${a},${b}`] : []))); return collection(this.game.state).reverse()[frames.indexOf(`${x},${y}`)] ?? null; }
   draw(brush) {
     const m = this.moving, k = m ? m.t : 1;
     const px = m ? m.fromX + (this.x - m.fromX) * k : this.x, py = m ? m.fromY + (this.y - m.fromY) * k : this.y, same = (x, y, ch) => this.at(x, y) === ch;
@@ -71,6 +77,8 @@ class Room {
         for (let x = 0; x < this.w; x++) {
           const ch = this.at(x, y), id = KIND[ch];
           if (id && id !== 'wall') g.drawImage(furniture(id, x + y, (same(x - 1, y, ch) ? 'l' : '') + (same(x + 1, y, ch) ? 'r' : '')), left + x * T, top + y * T - 16);
+          const sp = ch === 'E' ? this.shown(x, y) : null;
+          if (sp) { const img = creatureTiny(sp); g.drawImage(img, 0, 0, img.width, img.height, left + x * T + 2, top + y * T - 12, 12, Math.round((12 * img.height) / img.width)); }
         }
         for (const p of this.people) if (p.y === y) walk(p.look, p.facing, 0, p.x, y);
         if (Math.round(py) === y) walk({ ...this.game.state.look, wears: 'bag' }, this.facing, m ? [0, 1, 0, 3][Math.floor(k * 2) + (this.stride % 2) * 2] : 0, px, py);

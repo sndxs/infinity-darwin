@@ -31,7 +31,7 @@ export class Stage {
   clear() { this.scenes.length = 0; }
 
   frame(now) {
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000));
     this.last = now;
     this.input.beginFrame();
     this.top?.update?.(dt, this.input);

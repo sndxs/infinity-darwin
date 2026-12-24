@@ -9,8 +9,8 @@ import { HALLS, HALL_PANES, HALL_SIGN } from './halls.js';
 
 const HOUSE = { width: 72, height: 70, left: 4, up: 22 }, HALL = { width: 120, height: 84, left: 4, up: 36 }; // `left` and `up`: how far it reaches beyond its tiles
 export const sizeOf = (w = 4) => (w > 4 ? HALL : HOUSE);
-export const SERVICE_COLOURS = { station: '#3f7fd0', library: '#8458c0', market: '#e07838', hotel: '#c44a88', clinic: '#2f9f88', guild: '#46466a', house: '#c4503f', farmhouse: '#b04a3a', cabin: '#6a7a44' };
-const WALLS = { house: ['#f0e0c0', '#e8cfa8', '#ecd8d0', '#d4e0d8'], cabin: ['#a87850'], farmhouse: ['#c8584a'], library: ['#e8e0d4'], clinic: ['#f4f4ee'], station: ['#dce4ea'], guild: ['#b8b0bc'], hotel: ['#f4dcc8'], market: ['#f0dcb4'] };
+export const SERVICE_COLOURS = { station: '#3f7fd0', library: '#8458c0', market: '#e07838', hotel: '#c44a88', clinic: '#2f9f88', guild: '#46466a', museum: '#a83c4c', house: '#c4503f', farmhouse: '#b04a3a', cabin: '#6a7a44' };
+const WALLS = { house: ['#f0e0c0', '#e8cfa8', '#ecd8d0', '#d4e0d8'], cabin: ['#a87850'], farmhouse: ['#c8584a'], library: ['#e8e0d4'], clinic: ['#f4f4ee'], station: ['#dce4ea'], guild: ['#b8b0bc'], hotel: ['#f4dcc8'], museum: ['#dcdcc8'], market: ['#f0dcb4'] };
 const ROOFS = { house: ['#c4503f', '#4f7fa8', '#b8783c', '#5f8f58'] };
 const EMBLEM = {
   station: ['00111100', '00011000', '00011000', '00100100', '01111110', '11111111'],
@@ -18,6 +18,7 @@ const EMBLEM = {
   market: ['00111100', '01000010', '11111111', '10101011', '01010110', '00111100'],
   hotel: ['10000000', '10000000', '11100000', '11111111', '11111111', '10000001'],
   clinic: ['00011000', '00011000', '01111110', '01111110', '00011000', '00011000'],
+  museum: ['00111000', '01101100', '01100110', '00110011', '10011001', '11111111'],
   guild: ['00011000', '11111111', '01111110', '00111100', '01111110', '01100110'],
 };
 const TRIM = ['#4a3440', '#7c5848', '#ac8058', '#d8b080'], GLASS = ['#3a6a94', '#6aa8cc', '#a4d8ec', '#e0f8ff'];
@@ -25,7 +26,7 @@ const TRIM = ['#4a3440', '#7c5848', '#ac8058', '#d8b080'], GLASS = ['#3a6a94', '
 // Where the windows are: they shine at night.
 const PANES = {
   station: [[43, 51], [55, 51]], library: [[43, 51], [57, 51]], market: [[48, 50]], hotel: [[8, 51], [43, 51], [55, 51], [20, 27], [34, 27], [48, 27]], clinic: [[8, 51], [43, 51], [55, 51]],
-  guild: [[8, 51], [43, 51], [55, 51]], house: [[8, 51], [44, 51], [56, 51]], farmhouse: [[8, 51], [48, 51]], cabin: [[8, 51], [48, 51]],
+  guild: [[8, 51], [43, 51], [55, 51]], museum: [[43, 51], [57, 51]], house: [[8, 51], [44, 51], [56, 51]], farmhouse: [[8, 51], [48, 51]], cabin: [[8, 51], [48, 51]],
 };
 const drawn = new Map();
 export function buildingImage(kind, tone, w = 4) { const key = `${kind}${tone}:${w}`; if (!drawn.has(key)) drawn.set(key, w > 4 ? hall(kind) : paint(kind, tone)); return drawn.get(key); }
@@ -47,7 +48,7 @@ function paint(kind, tone) {
   p.fill(`M6 ${foot - 5}H66V${foot}H6Z`, ['#4c4658', '#6e6674', '#948a90'], (x, y) => (Math.floor(x / 6) % 2 ? 0.8 : 0.45) - (y === foot - 1 ? 0.4 : 0));
   // corner posts
   if (['house', 'hotel', 'cabin'].includes(kind)) for (const x of [6, 63]) p.dot(x, 42, TRIM[1], 3, foot - 42).dot(x, 42, TRIM[2], 1, foot - 42);
-  ({ station: dome, library: temple, market: stall }[kind] ?? gable)(p, kind, roof);
+  ({ station: dome, library: temple, museum: temple, market: stall }[kind] ?? gable)(p, kind, roof);
   for (const [x, y] of PANES[kind]) window(p, x, y, kind);
   door(p, 21, kind);
   if (EMBLEM[kind]) plaque(p, kind);
@@ -106,13 +107,13 @@ function window(p, x, y, kind) {
   if (['house', 'farmhouse', 'cabin'].includes(kind)) { p.dot(x - 1, y + 9, '#7c5040', 9, 2); for (let i = 0; i < 4; i++) p.dot(x - 1 + i * 2 + (i % 2), y + 7, ['#ff7a90', '#ffd860', '#ffffff', '#ff9a60'][i], 2, 2); }
 }
 function door(p, x, kind, foot = 69) {
-  const tones = tonesOf({ clinic: '#3f9f94', station: '#4a6fa8', guild: '#5a3a6a', library: '#7a4a5a' }[kind] ?? '#94603c', 5, 18);
+  const tones = tonesOf({ clinic: '#3f9f94', station: '#4a6fa8', guild: '#5a3a6a', library: '#7a4a5a', museum: '#6a5a3a' }[kind] ?? '#94603c', 5, 18);
   p.fill(`M${x - 2} ${foot}V${foot - 18}Q${x + 6} ${foot - 24} ${x + 14} ${foot - 18}V${foot}Z`, ['#5a4a54', '#8a7a78', '#c8b8a4'], (a) => 0.9 - (a - x) / 18);
   p.fill(`M${x} ${foot}V${foot - 16}Q${x + 6} ${foot - 21} ${x + 12} ${foot - 16}V${foot}Z`, tones, (a) => 0.75 - (a - x) / 22 - ((a - x) % 4 === 0 ? 0.3 : 0));
   p.dot(x + 9, foot - 9, '#ffd870', 2, 2).dot(x - 1, foot - 1, '#c8b8a4', 14, 1);
 }
 function plaque(p, kind, at) {
-  const [cx, cy] = at ?? { station: [57, 34], library: [36, 23], market: [36, 23], hotel: [36, 9], clinic: [36, 27], guild: [36, 26] }[kind];
+  const [cx, cy] = at ?? { station: [57, 34], library: [36, 23], museum: [36, 23], market: [36, 23], hotel: [36, 9], clinic: [36, 27], guild: [36, 26] }[kind];
   p.fill(`M${cx - 11} ${cy - 8}H${cx + 11}V${cy + 8}H${cx - 11}Z`, tonesOf(SERVICE_COLOURS[kind], 5, 20), (x, y) => (x < cx - 10 || y < cy - 7 ? 1 : x > cx + 9 || y > cy + 6 ? 0 : 0.25));
   return emblem(p, kind, cx - 8, cy - 6);
 }

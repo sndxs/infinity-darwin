@@ -28,6 +28,7 @@ const handheld = game.handheld = new Handheld(game, input);
 stage.afterFrame = () => handheld.update();
 globalThis.game = game; // for tests and the console
 stage.run();
+game.sound.music('title');
 
 game.begin(await title(game));
 game.save();

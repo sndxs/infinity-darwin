@@ -6,7 +6,7 @@ import { unit } from '../kernel/random.js';
 
 const STYLE = {
   station: { wall: '#b8ccd8', floor: '#8c9cac', rug: '#3f7fd0', tiled: true }, library: { wall: '#7c5a84', floor: '#a87850', rug: '#8458c0' }, market: { wall: '#e8c890', floor: '#c49860', rug: '#e07838' },
-  hotel: { wall: '#d49aa8', floor: '#a86c50', rug: '#c44a88' }, clinic: { wall: '#d4ece4', floor: '#c4d8d4', rug: '#2f9f88', tiled: true }, guild: { wall: '#5c5880', floor: '#7c6470', rug: '#c89838' }, house: { wall: '#e4cc9c', floor: '#b88454', rug: '#c4503f' },
+  hotel: { wall: '#d49aa8', floor: '#a86c50', rug: '#c44a88' }, clinic: { wall: '#d4ece4', floor: '#c4d8d4', rug: '#2f9f88', tiled: true }, guild: { wall: '#5c5880', floor: '#7c6470', rug: '#c89838' }, museum: { wall: '#8c9c84', floor: '#b0a090', rug: '#a83c4c' }, house: { wall: '#e4cc9c', floor: '#b88454', rug: '#c4503f' },
 };
 const WOOD = ['#4c3034', '#744c3c', '#a06c48', '#c4905c', '#e4b880'], METAL = ['#3c4460', '#647090', '#94a4bc', '#d0dce8'];
 const drawn = new Map();
@@ -62,6 +62,8 @@ Object.assign(PIECES, {
     const y = (x, b, k, h = 1, c = '#3c6a48') => p.dot(x, b, c, k, h);
     if (joins.includes('l')) { y(0, 13, 1, 8); y(0, 9, 5, 1); y(4, 6, 1, 7); y(4, 6, 4); y(4, 12, 4); y(0, 20, 8); for (const [b, c] of [[5, '#e85a48'], [11, '#5070d0'], [19, '#e0a030']]) p.dot(8, b, c, 4, 3); } else { y(4, 14, 12, 1); y(4, 14, 1, 6); y(3, 14, 2, 2); y(4, 19, 5); p.dot(9, 18, '#58a860', 4, 3); y(15, 9, 1, 12); }
   },
+  workshop(p, n, joins) { PIECES.table(p, 1, joins); if (joins.includes('l')) p.dot(3, 9, METAL[0], 8, 7).dot(4, 10, METAL[2], 6, 5).dot(4, 10, METAL[3], 6, 1).dot(6, 5, METAL[1], 2, 5); else p.dot(4, 11, '#c84a48', 7, 5).dot(4, 11, '#f08878', 7, 1).dot(6, 9, METAL[0], 3, 2); p.dot(0, 2, NIGHT, 16, 5).dot(0, 3, WOOD[2], 16, 3).dot(3, 4, METAL[3], 1, 4).dot(7, 4, METAL[2], 2, 3).dot(12, 4, METAL[3], 1, 5); },
+  exhibit(p) { p.dot(0, 0, NIGHT, 16, 31).dot(1, 1, '#c89838', 14, 19).dot(1, 1, '#fce49c', 14, 1).dot(2, 2, '#f4ecd8', 12, 17).dot(1, 20, WOOD[2], 14, 10).dot(1, 20, WOOD[4], 14, 1).dot(4, 23, '#f8f0e0', 8, 4).dot(5, 24, '#8c7c94', 6, 1); },
   sequencer(p, n, joins) { const { a, w } = top(p, 8, 23, joins); p.dot(a, 8, METAL[2], w, 23).dot(a, 8, METAL[3], w, 2).dot(a, 29, METAL[0], w, 2); p.dot(a + 1, 12, '#101c30', w - 3, 9); for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) p.dot(a + 2 + i * 2, 13 + k * 4, ['#ff6a5a', '#5cd078', '#5aa0ff', '#ffd050'][(i * 3 + k + n) % 4], 1, 3); p.dot(a + 2, 24, '#7cf0b0', 2, 2).dot(a + 6, 24, METAL[1], w - 9, 3); },
   hearth(p, n, joins) {
     const { a, w } = top(p, 1, 30, joins), brick = ['#6c3c3c', '#94544c', '#bc7860']; p.dot(a, 1, brick[1], w, 30);

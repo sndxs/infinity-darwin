@@ -7,8 +7,8 @@ import { drawEvening, drawFireflies } from '../view/evening.js';
 import { portrait } from '../view/portraits.js';
 import { species } from '../life/species.js';
 import { msg, name, LANGUAGES } from '../text/message.js';
-import { loadGame } from '../kernel/store.js';
-import { newGame } from '../life/game-state.js';
+import { loadGame, loadOld } from '../kernel/store.js';
+import { newGame, inherit } from '../life/game-state.js';
 
 const LOOKS = [
   { hair: '#3a2a1a', skin: '#e0a878', shirt: '#d05050' }, { hair: '#d8b048', skin: '#f8d0a8', shirt: '#5070d0' },
@@ -27,7 +27,7 @@ class Backdrop {
       this.cast.forEach((sp, i) => g.drawImage(creature(sp), 4 + i * 31, [79, 75, 80][i] + (Math.sin(this.t * 2.2 + i * 2) > 0.5 ? -1 : 0)));
       drawFireflies(g, this.t);
       drawDarwin(g, 124, 13, this.t);
-      drawLogo(g, 2, 3, this.t);
+      drawLogo(g, 2, 3, this.t, brush.language);
     });
     const words = msg('title.subtitle'), wide = Math.min(138, brush.width(words, 6.5) + 8);
     brush.rect(5, 57, wide, 10, 'rgba(26,28,56,0.85)'); brush.text(words, 9, 58.5, { size: 6.5, colour: '#ffe9a8', fit: 130 });
@@ -50,6 +50,8 @@ export async function title(game) {
       if (choice === 'new' && (!saved || await game.agree(msg('title.replace')))) {
         const look = await game.play(new Wardrobe());
         const state = newGame((Date.now() ^ (Math.random() * 2 ** 31)) >>> 0, look);
+        const old = loadOld();
+        if (old?.ecd && await game.agree(msg('old.ask'))) { inherit(state, old); await game.say(msg('old.done')); }
         await game.say([msg('intro.1'), msg('intro.2')], name('Darwin'));
         await game.say(game.hint('intro.controls'));
         return state;

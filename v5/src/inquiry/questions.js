@@ -81,12 +81,14 @@ export const FROM_PHENOMENA = {
   },
 };
 
-export const concept = (dice, subject) => question(dice, 'evidence', msg(`concept.${subject}`), msg(`concept.${subject}.right`), [1, 2, 3].map((i) => msg(`concept.${subject}.w${i}`)), msg(`concept.${subject}.why`));
+// A question remembers its subject: a guild's skill learns from it.
+const about = (subject, q) => q && { ...q, subject };
+export const concept = (dice, subject) => about(subject, question(dice, 'evidence', msg(`concept.${subject}`), msg(`concept.${subject}.right`), [1, 2, 3].map((i) => msg(`concept.${subject}.w${i}`)), msg(`concept.${subject}.why`)));
 
 export const reasoningQuestion = (dice) => REASONING[dice.pick(Object.keys(REASONING))](dice);
 export function subjectQuestion(dice, subject = dice.pick(SUBJECTS)) {
   if (dice.chance(0.25)) return concept(dice, subject);
   const kinds = dice.shuffle(Object.values(FROM_PHENOMENA));
-  return kinds[0](dice, dice.pick(phenomenaOf(subject))) ?? kinds[1](dice, dice.pick(phenomenaOf(subject))) ?? concept(dice, subject);
+  return about(subject, kinds[0](dice, dice.pick(phenomenaOf(subject))) ?? kinds[1](dice, dice.pick(phenomenaOf(subject)))) ?? concept(dice, subject);
 }
 export const everyPhenomenon = PHENOMENA;

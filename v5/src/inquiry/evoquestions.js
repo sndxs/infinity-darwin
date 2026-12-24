@@ -3,6 +3,7 @@
 import { msg, name } from '../text/message.js';
 import { question } from './questions.js';
 import { copy, fresh } from './evolution.js';
+import { LIFE } from './lifequestions.js';
 
 const write = (code) => name(code.map((c) => 'ACGT'[c]).join(''));
 const tagged = (strand, q) => ({ ...q, strand });
@@ -21,5 +22,8 @@ export const EVOLUTION = {
     return tagged('selection', question(dice, 'evolution', msg('q.breed', { r }), msg('q.breed.right'), [msg('q.breed.w1', { r }), msg('q.breed.w2'), msg('q.breed.w3')], msg('q.breed.why')));
   },
   need: fixed('need', 'selection'), ladder: fixed('ladder', 'ancestry'), culture: fixed('culture', 'culture'),
+  ...LIFE,
 };
-export const evolutionQuestion = (dice) => EVOLUTION[dice.pick(Object.keys(EVOLUTION))](dice);
+// Ideas about how evolution works, and now and then the real tree of life.
+const IDEAS = Object.keys(EVOLUTION).filter((k) => !LIFE[k]);
+export const evolutionQuestion = (dice) => EVOLUTION[dice.pick(dice.chance(0.3) ? Object.keys(LIFE) : IDEAS)](dice);

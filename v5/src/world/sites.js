@@ -15,7 +15,7 @@ const PEOPLE = ['Ama', 'Bodhi', 'Celia', 'Dov', 'Esi', 'Farid', 'Greta', 'Hemi',
 const HAIR = ['#3a2a1a', '#8a5a2a', '#d8b048', '#b04030', '#303038', '#d0d0d0'], SKIN = ['#f8d0a8', '#e0a878', '#a86a48', '#7a4a30'], SHIRT = ['#d05050', '#5070d0', '#50a050', '#e0a030', '#9050b0', '#40a0a0'];
 const look = (dice) => ({ hair: dice.pick(HAIR), skin: dice.pick(SKIN), shirt: dice.pick(SHIRT) });
 
-const WEARS = { farmer: 'straw', ranger: 'ranger' };
+const WEARS = { farmer: 'straw', ranger: 'ranger', driver: 'cap' };
 
 // Around the first town every kind of place is close at hand.
 const START = { '0,0': 'town', '1,0': 'farm', '0,1': 'farm', '-1,0': 'park', '0,-1': 'town', '1,1': 'town' };
@@ -48,12 +48,15 @@ function planTown(site, dice, spot, seed) {
   site.bounds = { x0: x - 14, y0: y - 6, x1: x + 14, y1: y + 8 };
   site.guild = site.key === '0,0' ? 'computing' : hash(seed, site.rx, site.ry, 41) % 10 < 7 ? GUILD_IDS[hash(seed, site.rx, site.ry, 42) % GUILD_IDS.length] : null;
   // the large ones at the ends of the street, the small ones in the middle
-  const large = dice.shuffle([...LARGE, site.guild ? 'guild' : 'market']), small = dice.shuffle(['hotel', 'house', 'house', site.guild ? 'market' : 'house']);
+  const large = dice.shuffle([...LARGE, site.guild ? 'guild' : 'market']), small = dice.shuffle(['hotel', 'house', 'museum', site.guild ? 'market' : 'house']);
   const build = (kinds, columns, w, door) => [-4, 3].flatMap((dy) => columns.map((dx) => [dx, dy])).map(([dx, dy], i) => ({ kind: kinds[i], x: x + dx, y: y + dy, w, h: 3, door: { x: x + dx + door, y: y + dy + 2 }, tone: dice.int(0, 3) }));
   site.buildings = [...build(large, [-13, 7], 7, 3), ...build(small, [-5, 2], 4, 1)];
   spot('townsperson', -4, 0, { line: dice.int(0, 5) });
   spot('townsperson', 5, 0, { line: dice.int(0, 5) });
   site.lamps = [[-6, 1], [6, 1]].map(([dx, dy]) => ({ x: x + dx, y: y + dy }));
+  // the stop of the train and the ferry, by the south road
+  site.stop = { x: x + 2, y: y + 8, w: 4 };
+  spot('driver', 1, 7);
   if (site.key === '0,0') site.people.push({ role: 'nila', name: 'Nila', look: NILA, x: x - 2, y: y - 1 }, { role: 'ivo', name: 'Ivo', look: IVO, x: x + 2, y });
 }
 
@@ -97,6 +100,7 @@ export function* layTiles(site) {
   } else {
     for (let ty = b.y0; ty <= b.y1; ty++) for (let tx = b.x0; tx <= b.x1; tx++) yield [tx, ty, tx === x || ty === y ? 'road' : 'grass'];
   }
+  if (site.stop) for (let i = 0; i < site.stop.w; i++) yield [site.stop.x + i, site.stop.y, 'building'];
   for (const p of site.plots) {
     for (let ty = p.y; ty < p.y + p.h; ty++) for (let tx = p.x; tx < p.x + p.w; tx++) {
       const edge = ty === p.y || ty === p.y + p.h - 1 || tx === p.x || tx === p.x + p.w - 1;

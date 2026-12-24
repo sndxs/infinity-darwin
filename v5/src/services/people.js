@@ -4,12 +4,14 @@ import { species } from '../life/species.js';
 import { directions, hostOf } from './farms.js';
 import { hearTune } from './genetics.js';
 import { storyTalk } from './story.js';
+import { stop } from './travel.js';
 import { msg, name } from '../text/message.js';
 
 export async function speakTo(game, site, who) {
   if (await storyTalk(game, site, who)) return undefined;
   const speaker = name(who.name);
   if (who.role === 'townsperson') { await game.say(msg(`folk.${who.line}`), speaker); return hearTune(game, site, speaker); }
+  if (who.role === 'driver') return stop(game, site, speaker);
   return who.role === 'farmer' ? farmer(game, site, speaker) : ranger(game, site, speaker);
 }
 export const neighbour = (game) => game.say(msg(`home.${game.dice.int(0, 3)}`));

@@ -5,13 +5,14 @@ import { keepable } from '../life/farming.js';
 import { showStudy } from '../life/skills.js';
 import { lawText, noteText, whyOf, titleOf } from '../inquiry/say.js';
 import { sequence } from './genetics.js';
+import { grants } from './grants.js';
 import { msg, name } from '../text/message.js';
 
 export async function station(game) {
   const read = await sequence(game);
   const { state } = game, claims = readyClaims(state, (id) => species(state.seed, id));
   if (!claims.length && read) return undefined;
-  if (!claims.length) return game.say([msg('station.welcome'), msg('station.how'), msg('dna.idle')]);
+  if (!claims.length) { await game.say([msg('station.welcome'), msg('station.how'), msg('dna.idle')]); return grants(game); }
   await game.say(msg('station.claims', { n: claims.length }));
   for (const { sp, ph, study } of claims) {
     const law = lawText(ph, study.idea);

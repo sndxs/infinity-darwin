@@ -9,7 +9,7 @@ export const FARM_PRICE = 40, HARVEST_EVERY = 90, VET_PRICE = 15, SICK_ODDS = 0.
 // Who has young is up to you. Choosing the most productive ones works because
 // their young take after them; but it uses up the variety that protects a herd.
 export const VARIETY = 10, BREEDS = ['all', 'best'];
-export const sickOdds = (farm) => SICK_ODDS + (VARIETY - (farm.variety ?? VARIETY)) * 0.02;
+export const sickOdds = (farm, clean = false) => (SICK_ODDS + (VARIETY - (farm.variety ?? VARIETY)) * 0.02) * (clean ? 0.5 : 1);
 export const yieldOf = (farm) => (farm.purpose === 'farm' ? 2 + Math.floor((farm.gain ?? 0) / 2) : 1);
 function breed(farm) {
   const variety = farm.variety ?? VARIETY;
@@ -63,7 +63,7 @@ export function growFarms(state, chance = Math.random) {
     if (age <= 0 || age % HARVEST_EVERY) return [];
     if (farm.sick && farm.resting) { farm.sick = farm.resting = false; return [{ farm, event: 'rested' }]; }
     if (farm.sick) return [{ farm, event: 'sick' }];
-    if (farm.purpose === 'farm' && chance() < sickOdds(farm)) { farm.sick = true; return [{ farm, event: 'fellSick' }]; }
+    if (farm.purpose === 'farm' && chance() < sickOdds(farm, state.gadgets?.includes('feeder'))) { farm.sick = true; return [{ farm, event: 'fellSick' }]; }
     state.produce[farm.species] = (state.produce[farm.species] ?? 0) + yieldOf(farm);
     if (farm.purpose === 'farm') breed(farm);
     return [{ farm, event: 'harvest' }];

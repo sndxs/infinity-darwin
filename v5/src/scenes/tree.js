@@ -9,7 +9,9 @@ import { itemsOf, candidates, isRight, measure } from '../life/kinship.js';
 import { tuneItems, isClosestTune } from '../life/culture.js';
 import { species } from '../life/species.js';
 import { show } from '../life/skills.js';
-import { exchange } from './exchange.js';
+import { exchange, TREE_KEYS } from './exchange.js';
+import { pack, unpack } from '../life/exchange.js';
+import { duelMenu } from './duel.js';
 import { msg, name } from '../text/message.js';
 
 const LETTER = ['#d8584c', '#3f9f5a', '#4c80d0', '#e0a830'], NOTE = ['#5a4a9c', '#3f80c8', '#3fa08a', '#e0a030', '#e06a4a'];
@@ -176,7 +178,7 @@ async function compare(game) {
   const { state } = game;
   if (!state.tree.length) return game.say(msg('tree.empty'));
   await game.say(msg('versus.intro'));
-  const other = await exchange(game, state);
+  const other = await exchange(game, { mine: pack(state), read: unpack, keys: TREE_KEYS });
   if (!other) return undefined;
   const common = other.seed === state.seed >>> 0 ? other.tree.filter((t) => state.tree.some((m) => m.id === t.id)).length : null;
   return game.play(new Versus(sideOf(state.seed, state.tree, state.tunes), sideOf(other.seed, other.tree, other.tunes), common));
@@ -184,12 +186,13 @@ async function compare(game) {
 
 export async function treeMenu(game) {
   for (let at = 0; ;) {
-    const items = ['look', 'tunes', 'compare', 'how'], act = await game.choose([...items.map((value) => ({ value, label: msg(`tree.${value}`) })), { value: null, label: msg('ui.back') }], { title: msg('tree.menu'), start: at });
+    const items = ['look', 'tunes', 'compare', 'duel', 'how'], act = await game.choose([...items.map((value) => ({ value, label: msg(value === 'duel' ? 'duel.title' : `tree.${value}`) })), { value: null, label: msg('ui.back') }], { title: msg('tree.menu'), start: at });
     if (!act) return undefined;
     at = items.indexOf(act);
     if (act === 'look') await lookAtTree(game, 'life');
     if (act === 'tunes') await lookAtTree(game, 'tunes');
     if (act === 'compare') await compare(game);
+    if (act === 'duel') await duelMenu(game);
     if (act === 'how') await game.say([1, 2, 3].map((i) => msg(`tree.how.${i}`)));
   }
 }

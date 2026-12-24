@@ -58,6 +58,7 @@ function dress(p, look, facing, y, hair) {
     p.dot(3, y, NIGHT, 10, 5).dot(4, y + 1, b, 8, 4).dot(4, y + 1, c, 4, 2).dot(4, y + 4, look.wears === 'straw' ? '#c84a48' : '#3f6a44', 8, 1);
     p.dot(0, y + 5, NIGHT, 16, 3).dot(1, y + 5, b, 14, 1).dot(2, y + 5, c, 7, 1).dot(1, y + 6, a, 14, 1);
   }
+  if (look.wears === 'cap') { p.dot(3, y, NIGHT, 10, 5).dot(4, y + 1, '#34508c', 8, 3).dot(4, y + 1, '#6c8cd0', 5, 1).dot(4, y + 4, '#f4c450', 8, 1); if (facing !== 'up') p.dot(facing === 'left' ? 1 : 3, y + 5, NIGHT, facing === 'left' ? 9 : 10, 2); }
   if (look.wears === 'bag') { // a field bag
     if (facing === 'up') p.dot(4, y + 13, NIGHT, 8, 6).dot(5, y + 13, '#b0784a', 6, 5).dot(5, y + 13, '#dca468', 6, 1).dot(7, y + 15, '#6a4030', 2, 2);
     else if (facing === 'left') p.dot(9, y + 13, NIGHT, 5, 6).dot(10, y + 14, '#b0784a', 3, 4).dot(10, y + 14, '#dca468', 3, 1);

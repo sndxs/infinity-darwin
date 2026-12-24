@@ -16,6 +16,9 @@ import { differences } from '../inquiry/evolution.js';
 import { meetWild } from '../life/species.js';
 import { has, use, BAIT_GIVES } from '../life/bag.js';
 import { bagRows } from '../services/bag.js';
+import { sequence } from '../services/genetics.js';
+import { isKin, KIN_TRUST } from '../life/friend.js';
+import { owns } from '../life/workshop.js';
 import { SUBJECT_COLOURS } from '../inquiry/subjects.js';
 import { msg, name } from '../text/message.js';
 
@@ -61,10 +64,12 @@ class Meeting {
 export async function encounter(game, sp) {
   const { state } = game, entry = (game.state.journal[sp.id] ??= { met: 0, studies: {} });
   const m = new Meeting(game, sp), first = entry.met++ === 0;
-  game.brush.veil = 1;
+  game.brush.veil = 1; game.sound.music('meeting'); game.sound.play('meet');
   const over = game.play(m);
   await game.say(msg(first ? 'meet.first' : 'meet.again', { sp: name(sp.name) }));
   if (first) await game.say(msg('meet.subject', { subject: msg(`subject.${sp.subject}`) }));
+  if (isKin(state, sp)) { m.left += KIN_TRUST; m.full += KIN_TRUST; await game.say(msg('friend.kin')); }
+  if (owns(state, 'camera') && m.page.status !== 'published') await lookAt(game, m, game.dice.pick(unseen(m)), true, true);
   await company(game, m);
   let at = 0;
   while (m.left > 0) {
@@ -85,6 +90,7 @@ export async function encounter(game, sp) {
   if (m.page.idea && m.page.status === 'open') await game.say(msg(`missing.${missing(m.page)[0]}`));
   game.brush.veil = 0.7;
   m.leave(); await over;
+  if (owns(state, 'reader') && state.tubes.length) await sequence(game);
   game.save();
 }
 
@@ -151,9 +157,10 @@ async function openBag(game, m) {
   const item = await game.choose([...bagRows(state, ['bait', 'lens']), { value: null, label: msg('ui.back') }], { title: msg('bag.title', { money: state.money }), body: [msg('item.bait.what'), msg('item.lens.what')], y: 82, height: 78, size: 7.5 });
   if (!item) return undefined;
   if (!has(state, item)) return game.say(msg('bag.empty'));
-  if (item === 'bait') { use(state, 'bait'); m.left = Math.min(m.full + BAIT_GIVES, m.left + BAIT_GIVES); m.hop = 1; return game.say(msg('bag.bait')); }
+  if (item === 'bait') { show(state, 'toolUse', m.left <= m.full - BAIT_GIVES); use(state, 'bait'); m.left = Math.min(m.full + BAIT_GIVES, m.left + BAIT_GIVES); m.hop = 1; return game.say(msg('bag.bait')); }
   // the lens finds a case that some idea still standing gets wrong
   const standing = p.idea ? p.rivals : ph.rivals(sp.laws[ph.id], p.notes, game.dice), telling = ph.deciding(standing);
+  show(state, 'toolUse', telling.length > 0);
   if (!telling.length) return game.say(msg('bag.lensIdle'));
   use(state, 'lens');
   await game.say(msg('bag.lens'));

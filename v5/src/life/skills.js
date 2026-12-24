@@ -2,8 +2,13 @@
 // evidence about a skill, and a small Bayesian model turns them into a level.
 // Titles come from here and nowhere else: not from points, not from visits.
 import { clock } from './game-state.js';
+import { GUILD_IDS, guildOfSubject } from '../inquiry/subjects.js';
 
-export const SKILLS = ['hypotheses', 'experiments', 'evidence', 'sampling', 'revision', 'quantities', 'evolution'];
+// The skills of every scientist, and one for each guild: its way of knowing.
+// The title follows the first seven, those the wild itself teaches.
+const REASONING = ['hypotheses', 'experiments', 'evidence', 'sampling', 'revision', 'quantities', 'evolution'];
+export const SKILLS = [...REASONING, 'statistics', 'ethics', 'games'];
+export const CRAFTS = GUILD_IDS;
 export const LEVELS = ['novice', 'developing', 'proficient', 'expert', 'researcher'];
 const LOG = 60; // how much of the evidence is kept to be read
 const ABILITY = [-1.5, -0.5, 0.5, 1.5, 2.5], PRIOR = [0.4, 0.3, 0.17, 0.09, 0.04];
@@ -25,6 +30,10 @@ export const EVIDENCE = {
   young: { skill: 'evolution', hard: 0.2, strand: 'separation' },   // foresaw what two relatives would do
   germs: { skill: 'evolution', hard: 0.2, strand: 'selection' },    // avoided a medicine the germs resist
   tuneKin: { skill: 'evolution', hard: 0.2, strand: 'culture' },    // placed a tune by its notes
+  craft: { skill: null, hard: 0.2 },                  // the same work, in the field of a guild
+  toolUse: { skill: 'games', hard: 0 },               // spent a tool when it could help
+  grantQuestion: { skill: 'hypotheses', hard: 0.2 }, grantControl: { skill: 'experiments', hard: 0.2 }, // the parts of a proposal
+  grantSample: { skill: 'statistics', hard: 0.3 }, grantCare: { skill: 'ethics', hard: 0.2 },
   answer: { skill: null, hard: 0.2 },                 // a practice question; its skill comes with it
 };
 
@@ -40,6 +49,8 @@ export function show(state, kind, good, { skill = EVIDENCE[kind].skill, strand =
 // The same, for work on a phenomenon: some also say something about evolution.
 export function showStudy(state, kind, good, ph) {
   show(state, kind, good);
+  const guild = guildOfSubject(ph.subject);
+  if (guild) show(state, 'craft', good, { skill: guild });
   if (ph.strand && kind === 'ideaFits') show(state, 'evoIdea', good, { strand: ph.strand });
   if (ph.strand && kind === 'ideaTrue') show(state, 'evoTrue', good, { strand: ph.strand });
 }
@@ -58,7 +69,7 @@ export function level(state, skill) {
 }
 // A title needs every skill: it follows the median, held back by the weakest.
 export function title(state) {
-  const all = SKILLS.map((s) => level(state, s)).sort((a, b) => a - b);
+  const all = REASONING.map((s) => level(state, s)).sort((a, b) => a - b);
   return Math.min(all[Math.floor(all.length / 2)], all[0] + 1);
 }
 // How sure the model is that you are at least at this level.
@@ -66,3 +77,17 @@ export const sureOf = (state, skill, at) => belief(state, skill).slice(at).reduc
 // What to work on next: the skill with the least evidence, then the lowest level.
 export const nextSkill = (state) => [...SKILLS].sort((a, b) => level(state, a) - level(state, b) || (state.skills[a]?.n ?? 0) - (state.skills[b]?.n ?? 0))[0];
 export const bestSkill = (state) => { const seen = SKILLS.filter((s) => state.skills[s]?.n >= 3); return seen.sort((a, b) => level(state, b) - level(state, a) || sureOf(state, b, level(state, b)) - sureOf(state, a, level(state, a)))[0] ?? null; };
+// What the game looks at to judge a skill.
+export const seenBy = (skill) => (CRAFTS.includes(skill) ? ['craft', 'answer'] : [...Object.keys(EVIDENCE).filter((k) => EVIDENCE[k].skill === skill), 'answer']);
+
+// A saved game of the previous edition measured the same skills with the same
+// steps, and higher ones besides. Its beliefs can be carried over.
+const BEFORE = { HYP: 'hypotheses', EXP: 'experiments', EVI: 'evidence', SAMP: 'sampling', REV: 'revision', STAT: 'statistics', EVO: 'evolution', ETH: 'ethics', GAME: 'games' };
+export function skillsFrom(old) {
+  const out = {};
+  for (const [id, skill] of Object.entries(BEFORE)) {
+    const log = old?.ecd?.ll?.[id]?.slice(0, ABILITY.length), n = old?.ecd?.n?.[id];
+    if (n > 0 && log?.length === ABILITY.length && log.every(Number.isFinite)) out[skill] = { log, n };
+  }
+  return out;
+}
