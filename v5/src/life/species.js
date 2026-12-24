@@ -3,11 +3,11 @@
 // subject. A guild's species take the guild's own.
 import { Dice, hash, hashText } from '../kernel/random.js';
 import { SCHOOLS, SUBJECTS, GUILDS, guildOfSubject } from '../inquiry/subjects.js';
-import { phenomenaOf } from '../inquiry/phenomena.js';
+import { phenomenaOf, firstPhenomenaOf, laterPhenomenaOf } from '../inquiry/phenomena.js';
 import { HABITATS } from '../world/tiles.js';
 
-const FAMILIES = 7;              // per school and continent: one for each habitat
-const PLANTS = 3;                // of those numbers, plants use a range of their own
+export const FAMILIES = 7;              // per school and continent: one for each habitat
+export const PLANTS = 3;                // of those numbers, plants use a range of their own
 const GENERATION = 240;          // steps from the first town for each new generation
 const A = ['ka', 'lo', 'mi', 'ze', 'ru', 'ta', 'vo', 'shi', 'pa', 'no', 'gri', 'fla', 'bru', 'sel', 'dra', 'mor', 'tin', 'wa', 'yu', 'be', 'cha', 'fen', 'ho', 'ju', 'ori', 'ula'];
 const B = ['ra', 'li', 'mo', 'ne', 'ka', 'zu', 'ri', 'po', 'la', 've', 'to', 'sa', 'bi', 'du'];
@@ -36,7 +36,10 @@ function make(seed, id) {
   const roots = new Dice(seed, s, family, 7), dice = new Dice(seed, s, family, generation, 8);
   const person = look === 'person';
   const root = roots.pick(A) + roots.pick(B), ends = ENDS[look] ?? ENDS.animal;
-  const phenomena = person ? ['milk'] : roots.sample(phenomenaOf(subject), Math.min(2 + Math.min(1, generation), phenomenaOf(subject).length)).map((p) => p.id);
+  const first = firstPhenomenaOf(subject), later = laterPhenomenaOf(subject), turn = hash(seed, s, family, 55);
+  const phenomena = person ? ['milk', 'tune'] : roots.sample(first, Math.min(2 + Math.min(1, generation), first.length)).map((p) => p.id);
+  // questions about evolution: every species of a guild that has one, and half of the wild ones
+  if (!person && later.length && (guild || turn % 2)) phenomena.push(later[(turn >>> 1) % later.length].id);
   return {
     id, seed, subject, family, generation, guild, plant, look, person,
     habitat: spec?.habitat ?? HABITATS[(family % 1000) % HABITATS.length],

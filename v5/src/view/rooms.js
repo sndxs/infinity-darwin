@@ -25,10 +25,10 @@ export const shell = (kind, w, h) => keep(`${kind}${w}x${h}`, () => {
   }, { blend: 0.15 });
   // windows, with the light they let in
   const half = Math.floor(w / 2);
-  for (const tx of [1, w - 2]) { const x = 6 + tx * 16; p.dot(x + 1, 7, WOOD[1], 14, 14).dot(x + 2, 8, '#8cccec', 12, 11).dot(x + 2, 8, '#d8f4ff', 5, 5).dot(x + 7, 8, WOOD[3], 2, 11).dot(x, 20, WOOD[4], 16, 1); }
+  for (const tx of w > 11 ? [1, 4, w - 5, w - 2] : [1, w - 2]) { const x = 6 + tx * 16; p.dot(x + 1, 7, WOOD[1], 14, 14).dot(x + 2, 8, '#8cccec', 12, 11).dot(x + 2, 8, '#d8f4ff', 5, 5).dot(x + 7, 8, WOOD[3], 2, 11).dot(x, 20, WOOD[4], 16, 1); }
   if (kind !== 'library') { const x = 6 + half * 16; p.dot(x, 7, WOOD[1], 16, 11).dot(x + 1, 8, '#f4e4c0', 14, 9); p.fill(ellipse(x + 8, 13, 4, 3), tonesOf(s.rug, 4, 18), round(x + 7, 12, 5, 4)); }
   // a rug in the middle
-  const rug = tonesOf(s.rug, 5, 18), rw = Math.min(w - 4, 5) * 16, rx = Math.round((W - rw) / 2), ry = foot + (h - 4) * 16 + 2;
+  const rug = tonesOf(s.rug, 5, 18), rw = Math.min(w - 4, w > 11 ? 6 : 5) * 16, rx = Math.round((W - rw) / 2), ry = foot + (h - 4) * 16 + 2;
   p.fill(`M${rx} ${ry}H${rx + rw}V${ry + 26}H${rx}Z`, rug, (x, y) => { const e = Math.min(x - rx, rx + rw - 1 - x, y - ry, ry + 25 - y); return e < 1 ? 0.1 : e < 3 ? 0.95 : e === 4 ? 0.2 : (Math.abs(((x - rx) % 12) - 6) + Math.abs(((y - ry) % 12) - 6) < 3 ? 0.8 : 0.45); }, { blend: 0 });
   return p.canvas;
 });
@@ -53,4 +53,24 @@ const PIECES = {
   goods(p, n) { p.dot(0, 13, NIGHT, 16, 18).dot(1, 16, WOOD[2], 14, 14).dot(1, 16, WOOD[4], 14, 1).dot(1, 22, WOOD[0], 14, 1).dot(1, 23, WOOD[3], 14, 1); const [a, b] = [['#e85a48', '#ffa890'], ['#f0b040', '#ffe49c'], ['#6cb050', '#b4e080'], ['#b070d0', '#e0b0f4']][n]; for (let i = 0; i < 5; i++) p.dot(1 + i * 3 - (i > 3 ? 1 : 0), 12 + (i % 2), a, 3, 4).dot(1 + i * 3 - (i > 3 ? 1 : 0), 12 + (i % 2), b, 1, 1); },
   bench(p, n, joins) { const { a, w } = top(p, 16, 15, joins); p.dot(a, 16, METAL[3], w, 5).dot(a, 21, METAL[1], w, 1).dot(a, 22, METAL[2], w, 9).dot(a + 2, 24, METAL[1], w - 4, 1); if (n % 2) p.dot(4, 6, METAL[0], 3, 11).dot(5, 5, METAL[1], 6, 3).dot(9, 7, METAL[0], 2, 5).dot(3, 16, METAL[0], 8, 2).dot(5, 6, METAL[3], 1, 4); else p.dot(3, 11, '#d0f0f0', 1, 3).dot(2, 14, '#68d0a8', 4, 4).dot(8, 9, '#d0f0f0', 2, 8).dot(8, 13, '#f088a8', 2, 4).dot(12, 12, '#d0f0f0', 2, 5).dot(12, 14, '#f0c850', 2, 3); },
 };
+Object.assign(PIECES, {
+  skillComputer(p, n, joins) { screen(p, joins, '#4a2c70'); for (const [i, h] of [3, 6, 4, 8].entries()) p.dot(3 + i * 3, 14 - h, '#e0a8ff', 2, h); },
+  // a framed tree on the wall, across two tiles
+  treeWall(p, n, joins) {
+    const { a, w } = top(p, 1, 27, joins); p.dot(a, 1, '#e8b850', w, 27).dot(a, 1, '#fce49c', w, 1);
+    const l = joins.includes('l') ? 0 : a + 2, r = joins.includes('r') ? 16 : a + w - 2; p.dot(l, 3, '#f8f0dc', r - l, 23);
+    const y = (x, b, k, h = 1, c = '#3c6a48') => p.dot(x, b, c, k, h);
+    if (joins.includes('l')) { y(0, 13, 1, 8); y(0, 9, 5, 1); y(4, 6, 1, 7); y(4, 6, 4); y(4, 12, 4); y(0, 20, 8); for (const [b, c] of [[5, '#e85a48'], [11, '#5070d0'], [19, '#e0a030']]) p.dot(8, b, c, 4, 3); } else { y(4, 14, 12, 1); y(4, 14, 1, 6); y(3, 14, 2, 2); y(4, 19, 5); p.dot(9, 18, '#58a860', 4, 3); y(15, 9, 1, 12); }
+  },
+  sequencer(p, n, joins) { const { a, w } = top(p, 8, 23, joins); p.dot(a, 8, METAL[2], w, 23).dot(a, 8, METAL[3], w, 2).dot(a, 29, METAL[0], w, 2); p.dot(a + 1, 12, '#101c30', w - 3, 9); for (let i = 0; i < 6; i++) for (let k = 0; k < 2; k++) p.dot(a + 2 + i * 2, 13 + k * 4, ['#ff6a5a', '#5cd078', '#5aa0ff', '#ffd050'][(i * 3 + k + n) % 4], 1, 3); p.dot(a + 2, 24, '#7cf0b0', 2, 2).dot(a + 6, 24, METAL[1], w - 9, 3); },
+  hearth(p, n, joins) {
+    const { a, w } = top(p, 1, 30, joins), brick = ['#6c3c3c', '#94544c', '#bc7860']; p.dot(a, 1, brick[1], w, 30);
+    for (let y = 3; y < 30; y += 4) for (let x = (y % 8 === 3 ? 0 : 4); x < 16; x += 8) p.dot(Math.max(a, x), y, brick[2], Math.min(6, a + w - x), 2);
+    p.dot(a, 9, WOOD[4], w, 1).dot(a, 10, WOOD[2], w, 3);
+    const l = joins.includes('l') ? 0 : a + 4, r = joins.includes('r') ? 16 : a + w - 4; p.dot(l, 15, '#241420', r - l, 16);
+    const x = joins.includes('l') ? 0 : 9; p.dot(x, 27, WOOD[1], 7, 3).dot(x, 22, '#f07030', 6, 6).dot(x + 1, 20, '#ffb040', 4, 7).dot(x + 2, 23, '#fff0a0', 2, 4);
+  },
+  chair(p) { p.dot(1, 10, NIGHT, 14, 21).dot(2, 11, '#8c3c58', 12, 12).dot(2, 11, '#d0708c', 12, 2).dot(1, 18, NIGHT, 14, 1).dot(2, 19, '#b85474', 3, 10).dot(11, 19, '#b85474', 3, 10).dot(5, 20, '#e08ca4', 6, 5).dot(5, 25, '#a04864', 6, 4).dot(2, 29, WOOD[0], 3, 1).dot(11, 29, WOOD[0], 3, 1); },
+  basket(p, n) { p.dot(0, 16, NIGHT, 16, 15).dot(1, 19, '#a87848', 14, 11).dot(1, 19, '#d8a868', 14, 2); for (let x = 2; x < 14; x += 3) p.dot(x, 23, '#805438', 1, 6); p.dot(2, 17, '#e8f4f4', 12, 5).dot(2, 17, '#ffffff', 12, 2); if (n % 2) p.dot(4, 13, NIGHT, 8, 7).dot(5, 14, '#c89460', 6, 5).dot(5, 14, '#e8bc88', 5, 2).dot(4, 12, '#c89460', 2, 3).dot(10, 12, '#c89460', 2, 3).dot(6, 16, NIGHT, 1, 1).dot(9, 16, NIGHT, 1, 1); },
+});
 function screen(p, joins, colour) { p.dot(0, 3, NIGHT, 16, 14).dot(1, 4, METAL[2], 14, 12).dot(1, 4, METAL[3], 14, 1).dot(2, 5, colour, 12, 10).dot(2, 5, 'rgba(255,255,255,0.25)', 5, 2); p.dot(6, 17, METAL[0], 4, 2); const { a, w } = top(p, 19, 12, joins); p.dot(a, 19, WOOD[3], w, 5).dot(a, 24, WOOD[1], w, 1).dot(a, 25, WOOD[2], w, 6).dot(3, 20, METAL[3], 10, 2).dot(3, 22, METAL[1], 10, 1); }

@@ -1,6 +1,6 @@
 // AN ENCOUNTER: a few minutes with one individual, and one question.
 import { WIDTH, HEIGHT, MUTED, GOOD, BAD, GOLD, PAPER, INK } from '../view/brush.js';
-import { creatureLarge } from '../view/creature.js';
+import { creatureLarge, creature } from '../view/creature.js';
 import { drawBackdrop } from '../view/backdrop.js';
 import { shadow } from '../view/props.js';
 import { phenomenon } from '../inquiry/phenomena.js';
@@ -8,13 +8,20 @@ import { changedKnobs } from '../inquiry/law.js';
 import { titleOf, sceneOf, lawText, outcomeText, noteText, knobText, valueText } from '../inquiry/say.js';
 import { page, observe, propose, missing } from '../life/notebook.js';
 import { patience, clock } from '../life/game-state.js';
-import { show } from '../life/skills.js';
+import { show, showStudy } from '../life/skills.js';
+import { Commands } from './commands.js';
+import { Exam } from './exam.js';
+import { hasCoats, paleShare, noDna, dnaOf, isKnown, meeting, pairKey, relativeOf, DNA } from '../life/kinship.js';
+import { differences } from '../inquiry/evolution.js';
+import { meetWild } from '../life/species.js';
+import { has, use, BAIT_GIVES } from '../life/bag.js';
+import { bagRows } from '../services/bag.js';
 import { SUBJECT_COLOURS } from '../inquiry/subjects.js';
 import { msg, name } from '../text/message.js';
 
 class Meeting {
   constructor(game, sp) {
-    Object.assign(this, { game, sp, opaque: true, t: 0, left: patience(game.state), full: patience(game.state), individual: game.dice.int(1, 1e9), lastGiven: null, hop: 0, night: clock(game.state).night });
+    Object.assign(this, { game, sp, opaque: true, t: 0, left: patience(game.state), full: patience(game.state), individual: game.dice.int(1, 1e9), lastGiven: null, hop: 0, night: clock(game.state).night, pale: hasCoats(sp) ? game.dice.chance(paleShare(sp)) : null, guest: null, examined: false, swabbed: false });
     this.study(sp.phenomena.find((id) => game.state.journal[sp.id]?.studies[id]?.status !== 'published') ?? sp.phenomena[0]);
   }
   study(id) { this.ph = phenomenon(id); this.page = page(this.game.state, this.sp, this.ph); this.lastGiven = null; }
@@ -27,16 +34,17 @@ class Meeting {
     this.hop = Math.max(0, this.hop - 0.045);
     brush.picture((g) => {
       drawBackdrop(g, sp.habitat, this.night, this.t, shift);
-      const jump = Math.round(Math.sin(this.hop * Math.PI) * 9), breath = !brush.calm && Math.sin(this.t * 2.4) > 0 ? 1 : 0, body = creatureLarge(sp, blink), y = 22 - jump;
+      const jump = Math.round(Math.sin(this.hop * Math.PI) * 9), breath = !brush.calm && Math.sin(this.t * 2.4) > 0 ? 1 : 0, body = creatureLarge(sp, blink, this.pale), y = 22 - jump;
       shadow(g, x + 34, 86, 25 - jump, 5);
       // it breathes: the upper half rises by one pixel
       g.drawImage(body, 0, 34, 68, 34, x, y + 34, 68, 34); g.drawImage(body, 0, 0, 68, 34 + breath, x, y - breath, 68, 34 + breath);
+      if (this.guest) { const gx = Math.round((shift ? 12 : 78) + Math.sin(this.t * 1.5) * 3); shadow(g, gx + 17, 86, 13, 3.5); g.save(); g.translate(gx + 34, 53); g.scale(-1, 1); g.drawImage(creature(this.guest), 0, 0); g.restore(); }
     });
     const title = name(sp.name), size = shift ? 9 : 7, w = Math.min(90, brush.width(title, size) + 10);
     brush.plate(x + 34 - w / 2, 2, w, size + 5); brush.text(title, x + 34, 4, { size, align: 'center', fit: 86, colour: GOLD });
     brush.rect(x - 9, 87, 86, 10, INK); brush.rect(x - 8, 88, 84, 8, SUBJECT_COLOURS[sp.subject]); brush.text(msg(`subject.${sp.subject}`), x + 34, 89, { size: 6, align: 'center', colour: '#ffffff', fit: 80 });
     const by = shift ? 108 : 88; brush.plate(2, by - 1, shift ? 190 : 146, shift ? 12 : 10); brush.bar(5, by + 2, 60, this.left / this.full, '#f0a838'); brush.text(msg('meet.patience'), 69, by + (shift ? 1 : 1), { size: shift ? 8 : 6, fit: shift ? 118 : 76, colour: PAPER });
-    if (shift) return; // the notes are in the panel
+    if (shift || this.guest) return; // the notes are in the panel
     brush.box(2, 2, 148, 84);
     brush.text(msg('meet.notes', { study: titleOf(ph), n: p.notes.length }), 8, 7, { size: 7, fit: 136 });
     let y = 17;
@@ -51,24 +59,26 @@ class Meeting {
 }
 
 export async function encounter(game, sp) {
-  const entry = (game.state.journal[sp.id] ??= { met: 0, studies: {} });
+  const { state } = game, entry = (game.state.journal[sp.id] ??= { met: 0, studies: {} });
   const m = new Meeting(game, sp), first = entry.met++ === 0;
   game.brush.veil = 1;
   const over = game.play(m);
   await game.say(msg(first ? 'meet.first' : 'meet.again', { sp: name(sp.name) }));
   if (first) await game.say(msg('meet.subject', { subject: msg(`subject.${sp.subject}`) }));
+  await company(game, m);
   let at = 0;
   while (m.left > 0) {
-    const options = [
-      { value: 'observe', label: msg('meet.observe') }, { value: 'experiment', label: msg('meet.experiment') }, { value: 'idea', label: msg('meet.idea') },
-      ...(sp.phenomena.length > 1 ? [{ value: 'switch', label: msg('meet.switch', { study: titleOf(m.ph) }) }] : []), { value: null, label: msg('meet.leave') },
-    ];
-    const act = await game.choose(options, { y: 98, height: 62, start: at, size: 7.5, aside: m.notes() });
+    const can = ['observe', 'examine', 'experiment', 'swab', 'idea', ...(sp.phenomena.length > 1 ? ['switch'] : []), 'bag', 'leave'];
+    const words = { n: state.bag.swab ?? 0, study: titleOf(m.ph) }, options = can.map((id) => ({ value: id === 'leave' ? null : id, label: msg(`do.${id}`, words), help: msg(`do.${id}.help`, words), faded: (id === 'swab' && (m.swabbed || !has(state, 'swab') || noDna(sp))) || (id === 'examine' && m.examined) }));
+    const act = await game.play(new Commands(options, { start: at, aside: m.notes() }));
     at = Math.max(0, options.findIndex((o) => o.value === act));
     if (act === null) break;
     if (act === 'observe') await lookAt(game, m, game.dice.pick(unseen(m)), true);
     if (act === 'experiment') { const given = await game.play(new Bench(m)); if (given) await lookAt(game, m, given, false); }
     if (act === 'idea') await think(game, m);
+    if (act === 'examine') await examine(game, m);
+    if (act === 'swab') await swab(game, m);
+    if (act === 'bag') await openBag(game, m);
     if (act === 'switch') { const id = await game.choose(sp.phenomena.map((p) => ({ value: p, label: msg('meet.study', { study: titleOf(phenomenon(p)), status: msg(`status.${entry.studies[p]?.status ?? 'open'}`) }) })), { y: 98, height: 62 }); if (id) m.study(id); }
   }
   if (m.left <= 0) await game.say(msg('meet.gone', { sp: name(sp.name) }));
@@ -80,9 +90,10 @@ export async function encounter(game, sp) {
 
 const unseen = ({ ph, page: p }) => { const fresh = ph.cases.filter((c) => !p.notes.some((n) => Object.keys(c).every((k) => n.given[k] === c[k]))); return fresh.length ? fresh : ph.cases; };
 
-async function lookAt(game, m, given, byChance) {
+async function lookAt(game, m, given, byChance, free = false) {
   const { sp, ph, page: p } = m, { state } = game;
-  m.left--; m.hop = 1;
+  if (!free) m.left--;
+  m.hop = 1;
   const standing = p.idea ? p.rivals : p.notes.length ? ph.rivals(sp.laws[ph.id], p.notes, game.dice) : null;
   if (!byChance) {
     if (m.lastGiven && Object.keys(given).length > 1) show(state, 'oneKnob', changedKnobs(m.lastGiven, given).length === 1);
@@ -108,13 +119,65 @@ async function think(game, m) {
   const i = await game.choose(offer.map((r, k) => ({ value: k, label: lawText(ph, r) })), { title: msg('idea.which'), body: p.notes.slice(-5).map((n) => noteText(ph, n)), y: 0, height: HEIGHT, size: 7.5 });
   if (i === null) return undefined;
   const idea = offer[i], against = p.notes.find((n) => ph.predict(idea, n.given) !== n.seen);
-  show(game.state, 'ideaFits', !against);
+  showStudy(game.state, 'ideaFits', !against, ph);
   if (against) return game.say([msg('idea.against', { note: noteText(ph, against) }), msg('idea.againstWhy', { seen: outcomeText(ph, ph.predict(idea, against.given)) })]);
   if (p.idea && ph.agree(p.idea, idea)) return undefined;
   show(game.state, 'ideaTimed', p.notes.length >= 3);
   if (m.refuted) { show(game.state, 'revised', true); m.refuted = false; }
   propose(p, idea, rivals);
   return game.say(msg(rivals.length > 1 ? 'idea.taken' : 'idea.alone'));
+}
+
+// A look at its body. You ask people instead.
+async function examine(game, m) {
+  const { sp } = m, { state } = game;
+  if (sp.person) return game.say(msg('exam.person'));
+  if (m.examined) return game.say(msg('exam.again'));
+  m.examined = true; m.left--;
+  if (m.pale !== null) { const c = (state.coats[sp.id] ??= { pale: 0, dark: 0 }); c[m.pale ? 'pale' : 'dark']++; }
+  return game.play(new Exam(game, sp, m.pale));
+}
+async function swab(game, m) {
+  const { sp } = m, { state } = game, why = noDna(sp);
+  if (why) return game.say(msg(`swab.${why}`));
+  if (m.swabbed) return game.say(msg('swab.again'));
+  if (!use(state, 'swab')) return game.say(msg('swab.none'));
+  m.swabbed = true; m.left--; m.hop = 0.6;
+  state.tubes.push(sp.id);
+  return game.say(msg(sp.plant ? 'swab.leaf' : 'swab.taken'));
+}
+async function openBag(game, m) {
+  const { sp, ph, page: p } = m, { state } = game;
+  const item = await game.choose([...bagRows(state, ['bait', 'lens']), { value: null, label: msg('ui.back') }], { title: msg('bag.title', { money: state.money }), body: [msg('item.bait.what'), msg('item.lens.what')], y: 82, height: 78, size: 7.5 });
+  if (!item) return undefined;
+  if (!has(state, item)) return game.say(msg('bag.empty'));
+  if (item === 'bait') { use(state, 'bait'); m.left = Math.min(m.full + BAIT_GIVES, m.left + BAIT_GIVES); m.hop = 1; return game.say(msg('bag.bait')); }
+  // the lens finds a case that some idea still standing gets wrong
+  const standing = p.idea ? p.rivals : ph.rivals(sp.laws[ph.id], p.notes, game.dice), telling = ph.deciding(standing);
+  if (!telling.length) return game.say(msg('bag.lensIdle'));
+  use(state, 'lens');
+  await game.say(msg('bag.lens'));
+  return lookAt(game, m, game.dice.pick(telling), true, true);
+}
+// Now and then another species comes near: a relative from afar, or a neighbour.
+const COMPANY = 0.28;
+async function company(game, m) {
+  const { sp } = m, { state, dice } = game;
+  if (sp.guild || !dice.chance(COMPANY)) return;
+  const guest = dice.chance(0.5) ? relativeOf(sp, dice) : meetWild(state.seed, game.world.geography, state.x, state.y, sp.habitat, dice);
+  if (guest.id === sp.id) return;
+  const kin = guest.family === sp.family && guest.subject === sp.subject, how = meeting(sp, guest), words = { a: name(sp.name), b: name(guest.name) };
+  m.guest = guest; m.hop = 1;
+  await game.say(msg(guest.plant ? (kin ? 'pair.kinGrows' : 'pair.grows') : kin ? 'pair.kin' : 'pair.comes', { sp: name(guest.name) }));
+  // Whoever has read both genomes has what it takes to foresee it.
+  if (kin && isKnown(state, sp.id) && isKnown(state, guest.id) && !state.pairs[pairKey(sp, guest)]) {
+    const guess = await game.choose(['mix', 'apart'].map((value) => ({ value, label: msg(`pair.ask.${value}`) })), { title: msg('pair.ask'), body: [msg('pair.letters', { n: differences(dnaOf(sp), dnaOf(guest)), all: DNA })], cancel: false });
+    show(state, 'young', guess === how);
+    await game.say(msg(guess === how ? 'pair.right' : 'pair.wrong'));
+  }
+  await game.say(msg(`pair.${how}`, words));
+  state.pairs[pairKey(sp, guest)] = how === 'hunted' ? 'hunts' : how;
+  m.guest = null;
 }
 
 // The experiment bench: set each knob, then run it.

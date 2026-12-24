@@ -6,6 +6,17 @@ import { species, residents, plantsOf } from './species.js';
 import { isComplete } from './notebook.js';
 
 export const FARM_PRICE = 40, HARVEST_EVERY = 90, VET_PRICE = 15, SICK_ODDS = 0.06;
+// Who has young is up to you. Choosing the most productive ones works because
+// their young take after them; but it uses up the variety that protects a herd.
+export const VARIETY = 10, BREEDS = ['all', 'best'];
+export const sickOdds = (farm) => SICK_ODDS + (VARIETY - (farm.variety ?? VARIETY)) * 0.02;
+export const yieldOf = (farm) => (farm.purpose === 'farm' ? 2 + Math.floor((farm.gain ?? 0) / 2) : 1);
+function breed(farm) {
+  const variety = farm.variety ?? VARIETY;
+  if (farm.breed !== 'best') { farm.variety = Math.min(VARIETY, variety + 1); return; }
+  if (variety > 2) farm.gain = Math.min(6, (farm.gain ?? 0) + 1); // nothing left to choose from, nothing gained
+  farm.variety = Math.max(1, variety - 1);
+}
 export const LIMIT = { farm: 4, reserve: 3 };
 
 export function keepable(sp) {
@@ -40,7 +51,7 @@ export function settle(state, world, sp) {
   const home = findHome(state, world, sp);
   if (!home) return { refused: 'noRoom' };
   if (purpose === 'farm') state.money -= FARM_PRICE;
-  state.farms.push({ species: sp.id, purpose, site: home.site.key, plot: home.plot.id, since: state.steps, sick: false });
+  state.farms.push({ species: sp.id, purpose, breed: 'all', gain: 0, variety: VARIETY, site: home.site.key, plot: home.plot.id, since: state.steps, sick: false });
   return { ...home, purpose };
 }
 export const release = (state, farm) => { state.farms = state.farms.filter((f) => f !== farm); };
@@ -50,9 +61,11 @@ export function growFarms(state, chance = Math.random) {
   return state.farms.flatMap((farm) => {
     const age = state.steps - farm.since;
     if (age <= 0 || age % HARVEST_EVERY) return [];
+    if (farm.sick && farm.resting) { farm.sick = farm.resting = false; return [{ farm, event: 'rested' }]; }
     if (farm.sick) return [{ farm, event: 'sick' }];
-    if (farm.purpose === 'farm' && chance() < SICK_ODDS) { farm.sick = true; return [{ farm, event: 'fellSick' }]; }
-    state.produce[farm.species] = (state.produce[farm.species] ?? 0) + (farm.purpose === 'farm' ? 2 : 1);
+    if (farm.purpose === 'farm' && chance() < sickOdds(farm)) { farm.sick = true; return [{ farm, event: 'fellSick' }]; }
+    state.produce[farm.species] = (state.produce[farm.species] ?? 0) + yieldOf(farm);
+    if (farm.purpose === 'farm') breed(farm);
     return [{ farm, event: 'harvest' }];
   });
 }

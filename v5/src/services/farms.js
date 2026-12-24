@@ -1,7 +1,7 @@
 // Starting, visiting and ending farms and reserves, and telling where they are.
 import { species } from '../life/species.js';
 import { isComplete } from '../life/notebook.js';
-import { settle, release, FARM_PRICE, LIMIT } from '../life/farming.js';
+import { settle, release, FARM_PRICE, LIMIT, VARIETY, yieldOf } from '../life/farming.js';
 import { bearing } from '../world/geography.js';
 import { msg, name } from '../text/message.js';
 
@@ -27,8 +27,19 @@ export async function farmsMenu(game) {
       const site = world.siteByKey(act.farm.site);
       await game.say(msg(act.farm.purpose === 'farm' ? 'farms.where' : 'farms.whereRanger', { who: hostOf(site), way: directions(game, site) }));
       if (act.farm.sick) await game.say(msg('farms.sickHelp'));
-      if (await game.agree(msg('farms.release', { sp: name(species(state.seed, act.farm.species).name) }))) release(state, act.farm);
+      await manage(game, act.farm);
     }
+  }
+}
+// Who has young, or whether it all ends.
+async function manage(game, farm) {
+  const { state } = game;
+  for (;;) {
+    const other = farm.breed === 'best' ? 'all' : 'best', isFarm = farm.purpose === 'farm';
+    const act = await game.choose([...(isFarm ? [{ value: 'breed', label: msg(`breed.${farm.breed ?? 'all'}`) }] : []), { value: 'end', label: msg('breed.end') }, { value: null, label: msg('ui.back') }], { title: name(species(state.seed, farm.species).name), body: isFarm ? [msg('breed.state', { n: yieldOf(farm), v: farm.variety ?? VARIETY })] : [] });
+    if (!act) return;
+    if (act === 'breed') { farm.breed = other; await game.say(msg(other === 'best' ? 'breed.toBest' : 'breed.toAll')); continue; }
+    if (await game.agree(msg('farms.release', { sp: name(species(state.seed, farm.species).name) }))) { release(state, farm); return; }
   }
 }
 async function start(game, sp) {

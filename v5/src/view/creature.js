@@ -11,15 +11,16 @@ const drawn = new Map();
 const keep = (key, make) => { if (!drawn.has(key)) drawn.set(key, make()); return drawn.get(key); };
 export const creature = (sp) => keep(`${sp.seed}:${sp.id}`, () => paint(sp, 0.5));
 export const creatureTiny = (sp) => keep(`${sp.seed}:${sp.id}:tiny`, () => paint(sp, 0.36));
-export const creatureLarge = (sp, blink = false) => keep(`${sp.seed}:${sp.id}:${blink}`, () => paint(sp, 1, blink));
+// `pale` says which coat this one was born with; null where there is only one.
+export const creatureLarge = (sp, blink = false, pale = null) => keep(`${sp.seed}:${sp.id}:${blink}:${pale}`, () => paint(sp, 1, blink, pale));
 
 const LOOK = { hair: '#4a3020', skin: '#c08458', shirt: '#c8784a' };
 
-function paint(sp, k, blink = false) {
+function paint(sp, k, blink = false, coat = null) {
   const p = new Pixels(Math.round(68 * k), Math.round(68 * k)), g = sp.genome, b = brushFor(p, k);
   if (sp.person) { if (k === 1) p.c.drawImage(portrait(LOOK), 10, 14); else p.c.drawImage(person(LOOK), (p.width - 16) >> 1, p.height - 24); return p.canvas; }
   const pale = sp.look === 'fossil', night = sp.look === 'deep';
-  const skin = pale ? ramp(38, 34, 70, 6, 24) : ramp(g.hue, night ? 46 : 58, night ? 40 : 56, 6, 30), accent = ramp(g.accent, 66, 60, 5, 26), belly = pale ? skin : ramp((g.hue + 20) % 360, 46, 78, 5, 18);
+  const skin = pale ? ramp(38, 34, 70, 6, 24) : ramp(g.hue, night || coat === true ? 46 : 58, night ? 40 : coat === null ? 56 : coat ? 70 : 42, 6, coat === true ? 24 : 30), accent = ramp(g.accent, 66, 60, 5, 26), belly = pale ? skin : ramp((g.hue + 20) % 360, 46, 78, 5, 18);
   const draw = { automaton, plant, flower: plant, germ, microbe, worm, deep, insect }[sp.look] ?? animal;
   draw({ p, b, g, k, sp, skin, accent, belly, blink });
   return p.outline(NIGHT).canvas;

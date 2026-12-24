@@ -58,7 +58,7 @@ export class Handheld {
     if (top instanceof Choose) return { title: top.title, body: [...top.body, ...top.aside], choices: top.options.map((o) => ({ label: o.label, act: () => top.leave(o.value) })), actions: top.cancel && !top.options.some((o) => o.value === null) ? [{ label: msg('ui.back'), act: () => top.leave(null) }] : [] };
     return top.sheet?.() ?? null;
   }
-  #key(sheet) { const { brush } = this.game, w = (m) => (m ? brush.words(m) : ''); return [w(sheet.title), w(sheet.text), ...(sheet.body ?? []).map(w), ...(sheet.choices ?? []).map((c) => w(c.label)), ...(sheet.knobs ?? []).map((k) => w(k.value))].join('\n'); }
+  #key(sheet) { const { brush } = this.game, w = (m) => (m ? brush.words(m) : ''); return [w(sheet.title), w(sheet.text), ...(sheet.body ?? []).map(w), ...(sheet.choices ?? sheet.grid ?? []).map((c) => w(c.label)), ...(sheet.knobs ?? []).map((k) => w(k.value))].join('\n'); }
 
   #words(message) { return this.game.brush.words(message).split(KEYWORD).map((part, i) => (i % 2 ? make('b', { textContent: part }) : part)); }
   #button({ label, act, press, main }, kind = '') {
@@ -67,7 +67,7 @@ export class Handheld {
     b.addEventListener('click', () => { if (performance.now() - this.since > 250) act ? act() : this.input.press(press); });
     return b;
   }
-  #write({ title, speaker, text, body = [], knobs = [], choices = [], actions = [] }) {
+  #write({ title, speaker, text, body = [], knobs = [], choices = [], grid = [], actions = [] }) {
     const end = make('div', { className: 'end' });
     end.style.cssText = 'display:grid;gap:10px';
     end.append(...actions.map((a) => this.#button(a, 'quiet')));
@@ -75,6 +75,7 @@ export class Handheld {
       ...(title ?? speaker ? [make('h2', {}, ...this.#words(title ?? speaker))] : []),
       ...(text ? [make('p', {}, ...this.#words(text))] : []),
       ...knobs.map((k) => make('div', { className: 'knob' }, make('p', {}, ...this.#words(k.label)), this.#button({ label: name('◀'), act: () => k.turn(-1) }), make('span', {}, ...this.#words(k.value)), this.#button({ label: name('▶'), act: () => k.turn(1) }))),
+      ...(grid.length ? [make('div', { className: 'grid' }, ...grid.map((c) => this.#button(c, c.faded ? 'faded' : '')))] : []),
       ...body.map((m) => make('p', { className: 'quiet' }, ...this.#words(m))),
       ...choices.map((c) => this.#button(c)), end,
     );

@@ -1,8 +1,8 @@
 // THE FIELD: walking the world.
 import { WIDTH, HEIGHT, PAPER, GOLD, INK } from '../view/brush.js';
 import { groundPiece, glint, PIECE } from '../view/terrain.js';
-import { buildingImage, litWindows, HOUSE } from '../view/buildings.js';
-import { prop, brushy, fence, lamp, shadow, hides, STANDS, BRUSHY } from '../view/props.js';
+import { buildingImage, litWindows, sizeOf } from '../view/buildings.js';
+import { prop, brushy, fence, lamp, crate, shadow, hides, STANDS, BRUSHY } from '../view/props.js';
 import { lightOf, isDim, shine, weatherOf, drawWeather, drawCloudShadows, drawButterflies } from '../view/air.js';
 import { person } from '../view/people.js';
 import { creatureTiny } from '../view/creature.js';
@@ -12,6 +12,8 @@ import { meetWild } from '../life/species.js';
 import { growFarms, tenant } from '../life/farming.js';
 import { species } from '../life/species.js';
 import { clock, minutes, hourOf } from '../life/game-state.js';
+import { gain } from '../life/bag.js';
+import { CHUNK } from '../world/world.js';
 import { msg, name } from '../text/message.js';
 import { encounter } from './encounter.js';
 import { enter } from './room.js';
@@ -65,7 +67,11 @@ export class Field {
     this.farmNews(growFarms(s));
     const site = world.siteAt(s.x, s.y);
     if (site?.key !== this.where) { this.where = site?.key; if (site && site.kind !== 'crossroads') game.announce(siteName(site)); }
-    const tile = world.tile(s.x, s.y);
+    const tile = world.tile(s.x, s.y), box = world.crateAt(s.x, s.y);
+    if (box && !s.found.includes(box.key)) {
+      const item = box.roll < 0.5 ? 'swab' : box.roll < 0.88 ? 'bait' : 'lens';
+      s.found.push(box.key); gain(s, item); game.announce(msg('bag.found', { item: msg(`item.${item}`) }));
+    }
     if (tile.id === 'door') {
       const house = site.buildings.find((h) => h.door?.x === s.x && h.door?.y === s.y);
       return this.during(async () => { await enter(game, site, house); s.y++; s.facing = 'down'; game.save(); });
@@ -124,9 +130,9 @@ export class Field {
     const figure = (look, facing, step, x, y) => (g) => { shadow(g, Math.round(x) - left + 8, Math.round(y) - top + 14, 6, 2.4); g.drawImage(person(look, facing, step), Math.round(x) - left, Math.round(y) - top - 9); };
     for (const site of near) {
       for (const h of site.buildings) stand(h.y + h.h - 1, (g) => {
-        const x = h.x * T - left, y = h.y * T - top;
-        g.fillStyle = 'rgba(20,26,58,0.24)'; g.beginPath(); g.moveTo(x + 64, y + 14); g.lineTo(x + 74, y + 26); g.lineTo(x + 74, y + 50); g.lineTo(x + 4, y + 50); g.lineTo(x + 4, y + 44); g.lineTo(x + 64, y + 44); g.fill();
-        g.drawImage(buildingImage(h.kind, h.tone), x - HOUSE.left, y - HOUSE.up);
+        const x = h.x * T - left, y = h.y * T - top, W = h.w * T, { left: out, up } = sizeOf(h.w);
+        g.fillStyle = 'rgba(20,26,58,0.24)'; g.beginPath(); g.moveTo(x + W, y + 14); g.lineTo(x + W + 10, y + 26); g.lineTo(x + W + 10, y + 50); g.lineTo(x + 4, y + 50); g.lineTo(x + 4, y + 44); g.lineTo(x + W, y + 44); g.fill();
+        g.drawImage(buildingImage(h.kind, h.tone, h.w), x - out, y - up);
         if (['house', 'hotel', 'farmhouse', 'cabin'].includes(h.kind)) for (let i = 0; i < 4; i++) { const f = (t * 0.35 + i / 4) % 1, r = 1 + f * 3; g.fillStyle = `rgba(244,240,248,${0.55 * (1 - f)})`; g.beginPath(); g.arc(Math.round(x + 52 + Math.sin(f * 5 + i) * 2 + f * 6), Math.round(y - 18 - f * 20), r, 0, 7); g.fill(); }
       });
       for (const l of site.lamps) stand(l.y, (g) => { shadow(g, l.x * T - left + 8, l.y * T - top + 14, 5, 2); g.drawImage(lamp(this.#shaded(site)), l.x * T - left + 1, l.y * T - top - 14); });
@@ -141,6 +147,10 @@ export class Field {
           }
         });
       }
+    }
+    for (let b = Math.floor((top - 32) / T / CHUNK); b <= Math.floor((top + HEIGHT + 32) / T / CHUNK); b++) for (let a = Math.floor(left / T / CHUNK); a <= Math.floor((left + WIDTH) / T / CHUNK); a++) {
+      const c = game.world.crateIn(a, b);
+      if (c && !s.found.includes(c.key)) stand(c.y, (g) => { shadow(g, c.x * T - left + 8, c.y * T - top + 14, 7, 2.2); g.drawImage(crate(), c.x * T - left + 1, c.y * T - top + 1); });
     }
     const wet = game.world.tile(s.x, s.y).wet, look = { ...s.look, wears: 'bag' };
     stand(Math.round(me.py / T), !wet ? figure(look, s.facing, me.step, me.px, me.py) : (g) => {
@@ -185,13 +195,13 @@ export class Field {
     for (const site of near) {
       const shaded = this.#shaded(site);
       for (const l of site.lamps) out.push(shaded ? { x: l.x * T - left + 8, y: l.y * T - top + 12, r: 18, flat: 0.5 } : { x: l.x * T - left + 8, y: l.y * T - top + 2, r: 58 });
-      for (const h of site.buildings) out.push({ x: h.x * T - left + 32, y: h.y * T - top + 40, r: 26, flat: 0.55, colour: [190, 130, 70] });
+      for (const h of site.buildings) for (const at of h.w > 4 ? [24, 88] : [32]) out.push({ x: h.x * T - left + at, y: h.y * T - top + 40, r: 26, flat: 0.55, colour: [190, 130, 70] });
     }
     return out;
   }
   // What shines by itself: windows, and the fireflies that stay away from lamps.
   #night(g, site, { left, top }) {
-    for (const h of site.buildings) g.drawImage(litWindows(h.kind), h.x * T - left - HOUSE.left, h.y * T - top - HOUSE.up);
+    for (const h of site.buildings) { const { left: out, up } = sizeOf(h.w); g.drawImage(litWindows(h.kind, h.w), h.x * T - left - out, h.y * T - top - up); }
     if (!this.#shaded(site)) for (const l of site.lamps) { g.fillStyle = '#fff4c0'; g.fillRect(l.x * T - left + 6, l.y * T - top - 10, 5, 4); }
     if (!site.bounds || !clock(this.state).night) return;
     const { x0, y0, x1, y1 } = site.bounds, dots = fireflies(this.state, site);

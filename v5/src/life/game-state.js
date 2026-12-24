@@ -1,11 +1,16 @@
 // A game in progress: plain data, saved as it is.
+import { START } from './bag.js';
+
 export const DAY = 600; // steps
 export const HOTEL_PRICE = 12;
 
 export const newGame = (seed, look) => ({
   version: 5, arrived: false, seed, look, x: 28, y: 28, facing: 'down', steps: 120, rest: 100, money: 60,
-  journal: {}, skills: {}, produce: {}, farms: [], guilds: [],
+  journal: {}, skills: {}, produce: {}, farms: [], guilds: [], ...additions(),
 });
+// What later editions of the game added; an older saved game receives it too.
+export const additions = () => ({ bag: { ...START }, found: [], tubes: [], samples: {}, tree: [], tunes: [], pairs: {}, coats: {}, germs: {}, strands: {}, log: [] });
+export const upgrade = (state) => { for (const [key, value] of Object.entries(additions())) state[key] ??= value; return state; };
 
 export const clock = (state) => { const t = (state.steps % DAY) / DAY; return { day: 1 + Math.floor(state.steps / DAY), hour: Math.floor(6 + t * 24) % 24, night: t > 0.62 && t < 0.98 }; };
 // The hour with its fraction, for the light.

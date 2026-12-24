@@ -12,15 +12,23 @@ import { Dice } from '../src/kernel/random.js';
 import { World } from '../src/world/world.js';
 import { HABITATS } from '../src/world/tiles.js';
 import { species, meetGuild, meetWild } from '../src/life/species.js';
-import { newGame, sleep, clock, HOTEL_PRICE } from '../src/life/game-state.js';
+import { newGame, upgrade, sleep, clock, HOTEL_PRICE } from '../src/life/game-state.js';
 import { page, observe, propose, review, missing } from '../src/life/notebook.js';
-import { settle, growFarms, tenant, keepable, HARVEST_EVERY } from '../src/life/farming.js';
+import { settle, growFarms, tenant, keepable, yieldOf, sickOdds, HARVEST_EVERY } from '../src/life/farming.js';
 import { CHAPTERS, IDEAS, newStory, chapter, isReady, isOver, hasChapter, turnPage, goalPlace } from '../src/life/story.js';
 import { GROUND } from '../src/view/palette.js';
 import { STANDS, BRUSHY } from '../src/view/props.js';
 import { UNDER } from '../src/view/terrain.js';
 import { TILES } from '../src/world/tiles.js';
-import { SKILLS, LEVELS, show, level } from '../src/life/skills.js';
+import { SKILLS, LEVELS, EVIDENCE, show, level } from '../src/life/skills.js';
+import { STRANDS, grow, tips, differences } from '../src/inquiry/evolution.js';
+import { EVOLUTION } from '../src/inquiry/evoquestions.js';
+import { DNA, noDna, dnaOf, itemsOf, candidates, isRight, measure, meeting, relativeOf, partsOf } from '../src/life/kinship.js';
+import { tuneItems } from '../src/life/culture.js';
+import { treat, rest, strain } from '../src/life/germs.js';
+import { ITEMS, PRICES } from '../src/life/bag.js';
+import { pack, unpack } from '../src/life/exchange.js';
+import { PLANS, KIND } from '../src/scenes/plans.js';
 
 const SRC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
 let failures = 0, checks = 0, start = 0;
@@ -42,8 +50,8 @@ const ENGLISH = /\b(the|you|your|and|with|of|is|are|it|its|this|that|what|which|
 group('no English inside Spanish or Chinese', () => {
   for (const [key, [en, es, zh]] of Object.entries(WORDS)) {
     ok(!ENGLISH.test(es.replace(SLOTS, '')), `${key} (es): ${es}`);
-    ok(!/[a-z]{3,}/i.test(zh.replace(SLOTS, '').replace(/ENTER|SHIFT|INFINITY DARWIN|Nila|Ivo/g, '')), `${key} (zh): ${zh}`);
-    if (en === es && /[a-z]{4,}/i.test(en.replace(SLOTS, ''))) ok(['title.game', 'place.hotel', 'climate.tropical'].includes(key), `${key}: Spanish equals English`);
+    ok(!/[a-z]{3,}/i.test(zh.replace(SLOTS, '').replace(/ENTER|SHIFT|INFINITY DARWIN|DNA|Nila|Ivo/g, '')), `${key} (zh): ${zh}`);
+    if (en === es && /[a-z]{4,}/i.test(en.replace(SLOTS, ''))) ok(['title.game', 'place.hotel', 'climate.tropical', 'do.idea'].includes(key), `${key}: Spanish equals English`);
   }
 });
 group('Spanish is gender-neutral about the player and people', () => {
@@ -211,6 +219,70 @@ group('the screen refuses plain text', () => {
   try { write(msg('hotel.offer', {}), 'es'); } catch { refused++; }
   try { write(msg('no.such.key'), 'es'); } catch { refused++; }
   ok(refused === 5, refused);
+});
+group('evolution: codes, trees and who is closest', () => {
+  const seed = 31, w = new World(seed), d = new Dice(4), ids = new Set();
+  for (let i = 0; i < 900 && ids.size < 60; i++) { const sp = meetWild(seed, w.geography, i * 41, i * 23, d.pick(HABITATS), d); if (!noDna(sp)) ids.add(sp.id); }
+  const tree = [], sister = [], far = [];
+  for (const id of ids) {
+    const sp = species(seed, id), code = dnaOf(sp), before = itemsOf(seed, tree);
+    ok(code.length === DNA && code.every((v) => v >= 0 && v < 4), `${id}: a code`);
+    let kin = -1;
+    if (before.length) { const offer = candidates(code, before, d), good = offer.filter((k) => isRight([...before, { code }], before.length, k)); ok(good.length >= 1 && new Set(offer).size === offer.length, `${id}: nobody right`); kin = good[0]; }
+    tree.push({ id, kin });
+    const rel = relativeOf(sp, d), gap = Math.abs(rel.generation - sp.generation);
+    ok(rel.family === sp.family && rel.id !== sp.id && meeting(sp, rel) === (gap <= 1 ? 'mix' : 'apart'), `${id}: relative`);
+    sister.push(differences(code, dnaOf(rel)));
+    const other = species(seed, d.pick([...ids])); if (other.family !== sp.family) far.push(differences(code, dnaOf(other)));
+  }
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  ok(mean(sister) + 5 < mean(far), `relatives are closer: ${mean(sister)} ${mean(far)}`);
+  const items = itemsOf(seed, tree), root = grow(items), leaves = tips(root), up = (n) => (n.kids ? n.kids.every((k) => k.height <= n.height && k.up === n && up(k)) : true);
+  ok(leaves.length === items.length && new Set(leaves.map((l) => l.item.id)).size === items.length && up(root), 'every species is one tip, and time runs one way');
+  const m = measure(items); ok(m.species === items.length && m.right === m.judged && m.judged === items.length - 2, JSON.stringify(m));
+  const towns = w.sitesNear(28, 28, 5).filter((s) => s.kind === 'town').slice(0, 12), tunes = towns.map((t, i) => ({ id: t.key, kin: i - 1 }));
+  ok(tuneItems(w, tunes).every((t) => t.code.length === 16) && new Set(tuneItems(w, tunes).map((t) => t.code.join(''))).size > 6, 'towns have tunes of their own');
+  const text = pack({ seed, tree, tunes }), back = unpack(`take this: ${text.slice(0, 30)}\n${text.slice(30)}`);
+  ok(JSON.stringify(back) === JSON.stringify({ seed, tree, tunes }), 'a code can be read back');
+  for (const bad of ['', 'hello', 'DARWIN-', text.slice(0, -1), text.slice(0, 20) + (text[20] === 'B' ? 'C' : 'B') + text.slice(21)]) ok(unpack(bad) === null, `not a code: ${bad.slice(0, 24)}`);
+  for (let i = 0; i < 400; i++) { let junk = 'DARWIN-'; for (let k = 0; k < 40; k++) junk += 'ABCDEFGHabcdefgh0123-_'[d.int(0, 21)]; try { ok(unpack(junk) === null, junk); } catch (e) { ok(false, `${junk}: ${e.message}`); } }
+});
+group('evolution: medicines select, breeding costs variety', () => {
+  const s = newGame(5, {}); let cures = 0;
+  while (treat(s, 'germ', 'amber') && cures < 50) cures++;
+  ok(cures >= 1 && cures < 8, `amber cured ${cures} times`); ok(treat(s, 'germ', 'blue'), 'the other one still works');
+  const before = strain(s, 'germ').amber; rest(s, 'germ'); ok(strain(s, 'germ').amber < before, 'rest brings back a little');
+  const w = new World(3), farm = { purpose: 'farm', species: 'x', since: 0, breed: 'best' }; s.farms = [farm];
+  for (let i = 1; i < 8; i++) { s.steps = i * HARVEST_EVERY; growFarms(s, () => 1); }
+  ok(yieldOf(farm) > 2 && sickOdds(farm) > sickOdds({}), `${yieldOf(farm)} ${sickOdds(farm)}`);
+  let crates = 0; for (let i = -20; i < 20; i++) for (let k = -20; k < 20; k++) { const c = w.crateIn(i, k); if (c) { crates++; ok(!w.tile(c.x, c.y).solid && w.crateAt(c.x, c.y)?.key === c.key, `crate ${c.key}`); } }
+  ok(crates > 60, `${crates} crates`);
+});
+group('evolution: every outcome has words, and an old saved game gets the new parts', () => {
+  for (const k of ['person', 'automaton', 'fossil', 'virus']) ok(WORDS[`swab.${k}`], k);
+  for (const k of ['mix', 'apart', 'shade', 'pollen', 'graze', 'hunts', 'hunted', 'compete']) ok(WORDS[`pair.${k}`] && (k === 'hunted' || WORDS[`link.${k}`]), k);
+  for (const k of STRANDS) ok(WORDS[`strand.${k}`] && WORDS[`strand.${k}.how`], k);
+  for (const k of SKILLS) ok(WORDS[`tip.${k}`], k);
+  for (const k of Object.keys(EVIDENCE)) ok(WORDS[`log.${k}`], k);
+  for (const k of ITEMS) ok(WORDS[`item.${k}`] && WORDS[`item.${k}.what`] && PRICES[k] > 0, k);
+  for (const k of [...partsOf({ plant: true }), ...partsOf({})]) ok(WORDS[`part.${k}`], k);
+  for (const k of ['observe', 'examine', 'experiment', 'swab', 'idea', 'switch', 'bag', 'leave']) ok(WORDS[`do.${k}`] && WORDS[`do.${k}.help`], k);
+  for (const k of ['automaton', 'fossil', 'germ', 'microbe', 'worm', 'deep']) ok(WORDS[`exam.${k}`], k);
+  for (const k of ['skills', 'evolution', 'coach', 'log']) ok(WORDS[`stats.${k}`], k);
+  for (const k of ['species', 'families', 'lands', 'right', 'tunes', 'wider.you', 'wider.they', 'wider.even', 'truer.you', 'truer.they', 'truer.even', 'truer.few']) ok(WORDS[`versus.${k}`], k);
+  for (const k of ['tree', 'bag']) ok(WORDS[`menu.${k}`], k); for (const k of ['look', 'tunes', 'compare', 'how']) ok(WORDS[`tree.${k}`], k); for (const k of ['amber', 'blue', 'rest']) ok(WORDS[`germs.${k}`], k);
+  for (const k of ['all', 'best']) ok(WORDS[`breed.${k}`], k); ok(WORDS['farm.rested'], 'rested');
+  const old = { seed: 1, steps: 5 }; upgrade(old); ok(old.bag.swab === 5 && Array.isArray(old.tree) && Array.isArray(old.log), 'upgrade');
+  const d = new Dice(8); for (let i = 0; i < 80; i++) for (const make of Object.values(EVOLUTION)) { const q = make(d); [q.prompt, q.why, ...q.data, ...q.options].forEach(say); ok(STRANDS.includes(q.strand) && q.skill === 'evolution', q.prompt.key); for (const l of LANGUAGES) ok(new Set(q.options.map((o) => write(o, l))).size === q.options.length, `${q.prompt.key} repeats`); }
+});
+group('rooms: everything in them can be reached', () => {
+  for (const [kind, plan] of Object.entries(PLANS)) {
+    const w = plan[0].length, at = (x, y) => plan[y]?.[x] ?? 'W', y0 = plan.length - 1, x0 = plan[y0].indexOf('^'), seen = new Set([`${x0},${y0}`]), queue = [[x0, y0]], used = new Set();
+    ok(plan.every((r) => r.length === w) && plan.join('').split('@').length === 2 && plan.join('').split('^').length === 2, `${kind}: plan`);
+    while (queue.length) { const [x, y] = queue.shift(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = y + dy, k = `${a},${b}`; if ('.^'.includes(at(a, b))) { if (!seen.has(k)) { seen.add(k); queue.push([a, b]); } } else { used.add(at(a, b)); if ('=T'.includes(at(a, b))) used.add(at(a + dx, b + dy)); } } }
+    for (const ch of new Set(plan.join(''))) if (!'.^'.includes(ch)) { ok(used.has(ch), `${kind}: ${ch} cannot be reached`); if (!'@rWSMQKYDB'.includes(ch)) ok(WORDS[`room.${KIND[ch]}`], `room.${KIND[ch]}`); }
+    if (plan.join('').includes('r')) ok(WORDS[`guest.${kind}.0`] && WORDS[`guest.${kind}.1`], `guest.${kind}`);
+  }
 });
 console.log(`${checks} checks, ${failures} failures, ${Object.keys(WORDS).length} lines × 3 languages`);
 process.exit(failures ? 1 : 0);

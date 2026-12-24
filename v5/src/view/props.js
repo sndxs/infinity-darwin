@@ -127,4 +127,11 @@ export const lamp = (shaded) => keep(`lamp${shaded}`, () => {
   if (shaded) p.fill('M1 9L3 1H11L13 9Z', iron, (x) => 0.9 - (x - 1) / 14);
   return p.outline(NIGHT).canvas;
 });
+// A supply crate somebody left by the way.
+export const crate = () => keep('crate', () => {
+  const p = new Pixels(14, 14), wood = ['#5c3c30', '#94643c', '#c89454', '#f0c888'];
+  p.fill('M1 2H13V13H1Z', wood, (x, y) => (y < 4 ? 1 : 0.62 - (x - 1) / 40)); p.dot(1, 4, wood[0], 12, 1).dot(1, 8, wood[1], 12, 1).dot(1, 2, wood[1], 2, 11).dot(11, 2, wood[1], 2, 11);
+  p.dot(6, 5, '#e85a48', 2, 6).dot(4, 7, '#e85a48', 6, 2);
+  return p.outline(NIGHT).canvas;
+});
 export const shadow = (g, x, y, rx, ry = rx * 0.4) => { g.fillStyle = 'rgba(20,26,58,0.26)'; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };

@@ -1,11 +1,14 @@
 // BUILDINGS. Each service has a shape of its own, so a town can be read at a
 // glance: the station has a dome, the library columns, the market an awning.
-// The picture is wider and taller than the 4 x 3 tiles it stands on.
+// The picture is wider and taller than the tiles it stands on. Most stand on
+// 4 x 3 tiles; those with most to do inside, on 7 x 3 (see halls.js).
 import { Pixels, round } from './pixels.js';
 import { NIGHT, tonesOf } from './palette.js';
 import { unit } from '../kernel/random.js';
+import { HALLS, HALL_PANES, HALL_SIGN } from './halls.js';
 
-export const HOUSE = { width: 72, height: 70, left: 4, up: 22 }; // how far it reaches beyond its tiles
+const HOUSE = { width: 72, height: 70, left: 4, up: 22 }, HALL = { width: 120, height: 84, left: 4, up: 36 }; // `left` and `up`: how far it reaches beyond its tiles
+export const sizeOf = (w = 4) => (w > 4 ? HALL : HOUSE);
 export const SERVICE_COLOURS = { station: '#3f7fd0', library: '#8458c0', market: '#e07838', hotel: '#c44a88', clinic: '#2f9f88', guild: '#46466a', house: '#c4503f', farmhouse: '#b04a3a', cabin: '#6a7a44' };
 const WALLS = { house: ['#f0e0c0', '#e8cfa8', '#ecd8d0', '#d4e0d8'], cabin: ['#a87850'], farmhouse: ['#c8584a'], library: ['#e8e0d4'], clinic: ['#f4f4ee'], station: ['#dce4ea'], guild: ['#b8b0bc'], hotel: ['#f4dcc8'], market: ['#f0dcb4'] };
 const ROOFS = { house: ['#c4503f', '#4f7fa8', '#b8783c', '#5f8f58'] };
@@ -25,11 +28,11 @@ const PANES = {
   guild: [[8, 51], [43, 51], [55, 51]], house: [[8, 51], [44, 51], [56, 51]], farmhouse: [[8, 51], [48, 51]], cabin: [[8, 51], [48, 51]],
 };
 const drawn = new Map();
-export function buildingImage(kind, tone) { const key = `${kind}${tone}`; if (!drawn.has(key)) drawn.set(key, paint(kind, tone)); return drawn.get(key); }
+export function buildingImage(kind, tone, w = 4) { const key = `${kind}${tone}:${w}`; if (!drawn.has(key)) drawn.set(key, w > 4 ? hall(kind) : paint(kind, tone)); return drawn.get(key); }
 // Only what shines after dark.
-export function litWindows(kind) {
-  const key = `lit${kind}`;
-  if (!drawn.has(key)) { const p = new Pixels(HOUSE.width, HOUSE.height); for (const [x, y] of PANES[kind]) { p.dot(x, y, '#ffcf70', 7, 7).dot(x + 1, y + 1, '#fff0b0', 4, 4).dot(x + 3, y, '#a8703c', 1, 7).dot(x, y + 3, '#a8703c', 7, 1); } drawn.set(key, p.canvas); }
+export function litWindows(kind, w = 4) {
+  const key = `lit${kind}${w}`;
+  if (!drawn.has(key)) { const p = new Pixels(sizeOf(w).width, sizeOf(w).height); for (const [x, y, a = 7, b = 7] of (w > 4 ? HALL_PANES : PANES)[kind]) { p.dot(x, y, '#ffcf70', a, b).dot(x + 1, y + 1, '#fff0b0', a - 3, b - 3).dot(x + (a >> 1), y, '#a8703c', 1, b).dot(x, y + (b >> 1), '#a8703c', a, 1); } drawn.set(key, p.canvas); }
   return drawn.get(key);
 }
 
@@ -50,6 +53,16 @@ function paint(kind, tone) {
   if (EMBLEM[kind]) plaque(p, kind);
   p.outline(NIGHT);
   return p.canvas;
+}
+function hall(kind) {
+  const p = new Pixels(HALL.width, HALL.height);
+  HALLS[kind](p, tonesOf(WALLS[kind][0], 5, 16), tonesOf(SERVICE_COLOURS[kind], 5, 20));
+  for (const [x, y, w, h] of HALL_PANES[kind]) {
+    p.dot(x - 1, y - 1, TRIM[0], w + 2, h + 2).dot(x - 1, y + h + 1, TRIM[3], w + 2, 1);
+    p.fill(`M${x} ${y}H${x + w}V${y + h}H${x}Z`, GLASS, (a, b) => 0.35 + ((a - x) - (b - y) + h) / (w + h + 6)); p.dot(x + (w >> 1), y, TRIM[2], 1, h).dot(x, y + (h >> 1), TRIM[2], w, 1);
+  }
+  door(p, 53, kind, HALL.height - 1); plaque(p, kind, HALL_SIGN[kind]);
+  return p.outline(NIGHT).canvas;
 }
 function shingles(p, path, tones, y0, y1) {
   p.fill(path, tones, (x, y) => { const row = Math.floor((y - y0) / 5), f = (y - y0) - row * 5, u = x + (row % 2) * 4, tile = Math.floor(u / 8); return 0.78 - (y - y0) / (y1 - y0) * 0.34 - (x / 72) * 0.12 + (unit(tile, row, 3) - 0.5) * 0.22 - (f === 4 ? 0.42 : 0) - (u % 8 === 0 && f > 1 ? 0.25 : 0) + (f === 0 ? 0.12 : 0); }, { blend: 0.2 });
@@ -92,14 +105,14 @@ function window(p, x, y, kind) {
   p.dot(x + 3, y, TRIM[2], 1, 7).dot(x, y + 3, TRIM[2], 7, 1);
   if (['house', 'farmhouse', 'cabin'].includes(kind)) { p.dot(x - 1, y + 9, '#7c5040', 9, 2); for (let i = 0; i < 4; i++) p.dot(x - 1 + i * 2 + (i % 2), y + 7, ['#ff7a90', '#ffd860', '#ffffff', '#ff9a60'][i], 2, 2); }
 }
-function door(p, x, kind) {
+function door(p, x, kind, foot = 69) {
   const tones = tonesOf({ clinic: '#3f9f94', station: '#4a6fa8', guild: '#5a3a6a', library: '#7a4a5a' }[kind] ?? '#94603c', 5, 18);
-  p.fill(`M${x - 2} 69V51Q${x + 6} 45 ${x + 14} 51V69Z`, ['#5a4a54', '#8a7a78', '#c8b8a4'], (a) => 0.9 - (a - x) / 18);
-  p.fill(`M${x} 69V53Q${x + 6} 48 ${x + 12} 53V69Z`, tones, (a) => 0.75 - (a - x) / 22 - ((a - x) % 4 === 0 ? 0.3 : 0));
-  p.dot(x + 9, 60, '#ffd870', 2, 2).dot(x - 1, 68, '#c8b8a4', 14, 1);
+  p.fill(`M${x - 2} ${foot}V${foot - 18}Q${x + 6} ${foot - 24} ${x + 14} ${foot - 18}V${foot}Z`, ['#5a4a54', '#8a7a78', '#c8b8a4'], (a) => 0.9 - (a - x) / 18);
+  p.fill(`M${x} ${foot}V${foot - 16}Q${x + 6} ${foot - 21} ${x + 12} ${foot - 16}V${foot}Z`, tones, (a) => 0.75 - (a - x) / 22 - ((a - x) % 4 === 0 ? 0.3 : 0));
+  p.dot(x + 9, foot - 9, '#ffd870', 2, 2).dot(x - 1, foot - 1, '#c8b8a4', 14, 1);
 }
-function plaque(p, kind) {
-  const [cx, cy] = { station: [57, 34], library: [36, 23], market: [36, 23], hotel: [36, 9], clinic: [36, 27], guild: [36, 26] }[kind];
+function plaque(p, kind, at) {
+  const [cx, cy] = at ?? { station: [57, 34], library: [36, 23], market: [36, 23], hotel: [36, 9], clinic: [36, 27], guild: [36, 26] }[kind];
   p.fill(`M${cx - 11} ${cy - 8}H${cx + 11}V${cy + 8}H${cx - 11}Z`, tonesOf(SERVICE_COLOURS[kind], 5, 20), (x, y) => (x < cx - 10 || y < cy - 7 ? 1 : x > cx + 9 || y > cy + 6 ? 0 : 0.25));
   return emblem(p, kind, cx - 8, cy - 6);
 }

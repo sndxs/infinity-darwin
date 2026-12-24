@@ -16,6 +16,7 @@ export default {
   'way.near': ['{steps} steps {way}, near {town}', 'a {steps} pasos {way}, cerca de {town}', '{way}{steps}步,靠近{town}'], 'way.plain': ['{steps} steps {way}', 'a {steps} pasos {way}', '{way}{steps}步'],
 
   'farm.news': ['Post from your farms', 'Noticias de tus granjas', '农场来信'],
+  'farm.rested': ['· {sp}: rested and well again', '· {sp}: descansó y ya tiene salud', '· {sp}:休息后恢复健康'],
   'farm.harvest': ['· {sp}: a harvest arrived', '· {sp}: llegó una cosecha', '· {sp}:收获到了'], 'farm.sick': ['· {sp}: ill, no harvest', '· {sp}: con enfermedad, sin cosecha', '· {sp}:生病,没有收获'], 'farm.fellSick': ['· {sp}: fell ill! Visit a clinic', '· {sp}: ¡se enfermó! Ve a una clínica', '· {sp}:生病了!去诊所吧'],
   'farms.title': ['YOUR FARMS AND RESERVES', 'TUS GRANJAS Y RESERVAS', '你的农场和保护区'],
   'farms.none': ['When you publish everything about a species, you can keep it here.', 'Cuando publiques todo sobre una especie, podrás cuidarla aquí.', '当你发表了某个物种的全部研究,就可以在这里照料它。'],

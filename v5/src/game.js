@@ -5,6 +5,7 @@ import { saveGame, saveSettings } from './kernel/store.js';
 import { msg } from './text/message.js';
 import { World } from './world/world.js';
 import { Dice } from './kernel/random.js';
+import { upgrade } from './life/game-state.js';
 import { newStory } from './life/story.js';
 
 export class Game {
@@ -13,9 +14,15 @@ export class Game {
     this.dice = new Dice(Date.now() & 0xffffffff, 1);
     this.banner = null;
   }
-  begin(state) { this.state = state; state.story ??= newStory(state); this.world = new World(state.seed); this.banner = null; this.#arrive(); }
+  begin(state) { this.state = upgrade(state); state.story ??= newStory(state); this.world = new World(state.seed); this.banner = null; this.#arrive(); }
   // A new game starts in the plaza of the first town.
-  #arrive() { const { state } = this, town = this.world.site(0, 0); if (!state.arrived) Object.assign(state, { arrived: true, x: town.x, y: town.y }); }
+  #arrive() {
+    const { state } = this, town = this.world.site(0, 0);
+    if (!state.arrived) Object.assign(state, { arrived: true, x: town.x, y: town.y });
+    // towns have grown since some games were saved: nobody wakes up inside a wall
+    const shut = (x, y) => { const t = this.world.tile(x, y); return t.solid || t.id === 'door'; };
+    if (shut(state.x, state.y)) { const here = this.world.siteAt(state.x, state.y) ?? town; Object.assign(state, { x: here.x, y: here.y }); }
+  }
   save() { if (this.state) saveGame(this.state); }
   setLanguage(code) { this.brush.language = this.settings.language = code; document.documentElement.lang = code; saveSettings(this.settings); }
 

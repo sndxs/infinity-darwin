@@ -14,12 +14,9 @@ export default {
   'meet.first': ['A creature new to science! You name it {sp}.', '¡Un ser vivo nuevo para la ciencia! Lo nombras {sp}.', '科学上的新发现!你把它命名为{sp}。'],
   'meet.again': ['Another individual of {sp}. Will it do the same?', 'Otro ejemplar de {sp}. ¿Hará lo mismo?', '又一只{sp}。它会一样吗?'],
   'meet.subject': ['It is a case for this field: {subject}.', 'Es un caso para esta área: {subject}.', '它属于这个领域:{subject}。'],
-  'meet.observe': ['OBSERVE what happens by itself', 'OBSERVAR lo que ocurre por sí solo', '观察自然发生的事'],
-  'meet.experiment': ['EXPERIMENT: you set the case', 'EXPERIMENTAR: tú eliges el caso', '实验:由你设定条件'],
-  'meet.idea': ['IDEA: what law explains this?', 'IDEA: ¿qué ley lo explica?', '想法:什么规律能解释?'],
-  'meet.switch': ['STUDY something else (now: {study})', 'ESTUDIAR otra cosa (ahora: {study})', '研究别的(现在:{study})'],
+
   'meet.study': ['{study} ({status})', '{study} ({status})', '{study}({status})'],
-  'meet.leave': ['LEAVE it in peace', 'DEJARLO en paz', '让它安静离开'],
+
   'meet.seen': ['{given}.', '{given}.', '{given}。'],
   'meet.gone': ['{sp} has had enough of you, and walks away.', '{sp} ya tuvo suficiente de ti y se aleja.', '{sp}受够了你,走开了。'],
   'status.open': ['still open', 'en estudio', '研究中'], 'status.ready': ['ready for peer review at a FIELD STATION', 'lista para la revisión de pares en una ESTACIÓN DE CAMPO', '可以去野外站接受同行评审'], 'status.published': ['published', 'publicada', '已发表'],

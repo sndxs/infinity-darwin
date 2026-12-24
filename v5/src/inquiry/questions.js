@@ -10,7 +10,7 @@ import { PHENOMENA, phenomenaOf } from './phenomena.js';
 import { SUBJECTS } from './subjects.js';
 import { lawText, caseText, noteText, titleOf } from './say.js';
 
-const question = (dice, skill, prompt, right, wrong, why, data = []) => {
+export const question = (dice, skill, prompt, right, wrong, why, data = []) => {
   const options = dice.shuffle([right, ...wrong]);
   return { skill, prompt, data, options, answer: options.indexOf(right), why };
 };

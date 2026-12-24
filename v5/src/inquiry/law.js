@@ -13,8 +13,8 @@ const product = (axes) => axes.reduce((rows, [key, values]) => rows.flatMap((row
 export const range = (a, b, step = 1) => Array.from({ length: Math.floor((b - a) / step) + 1 }, (_, i) => a + i * step);
 
 export class Phenomenon {
-  constructor({ id, subject, knobs, laws, outcome = 'choice' }) {
-    Object.assign(this, { id, subject, knobs, laws, outcome });
+  constructor({ id, subject, knobs, laws, outcome = 'choice', strand = null, later = false }) {
+    Object.assign(this, { id, subject, knobs, laws, outcome, strand, later }); // strand: what it shows about evolution
     this.cases = product(Object.entries(knobs));
     this.ideas = Object.entries(laws).flatMap(([law, { params = {} }]) => product(Object.entries(params)).map((p) => ({ law, params: p })))
       .filter(({ law, params }) => laws[law].when?.(params) ?? true)

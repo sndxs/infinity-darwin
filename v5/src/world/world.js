@@ -1,9 +1,12 @@
 // The endless map: chunks made on demand from geography, roads and sites.
 import { Geography } from './geography.js';
 import { TILE, TILES } from './tiles.js';
+import { hash, unit } from '../kernel/random.js';
 import { planSite, layTiles, REGION } from './sites.js';
 
-const CHUNK = 16, KEEP = 700;
+const LAND = new Set(['grass', 'sand', 'dirt', 'flower', 'snow']);
+export const CHUNK = 16;
+const KEEP = 700;
 const floorDiv = (a, b) => Math.floor(a / b);
 
 export class World {
@@ -31,6 +34,17 @@ export class World {
     const far = (s) => Math.abs(s.x - x) + Math.abs(s.y - y);
     return out.sort((a, b) => far(a) - far(b));
   }
+
+  // Supply crates left along the way: at most one in each piece of land.
+  crateIn(cx, cy) {
+    if (unit(this.seed, cx, cy, 99) > 0.34) return null;
+    for (let i = 0; i < 12; i++) {
+      const x = cx * CHUNK + (hash(this.seed, cx, cy, i, 97) % CHUNK), y = cy * CHUNK + (hash(this.seed, cx, cy, i, 98) % CHUNK);
+      if (LAND.has(this.tile(x, y).id) && !this.siteAt(x, y)) return { key: `${cx},${cy}`, x, y, roll: unit(this.seed, cx, cy, 96) };
+    }
+    return null;
+  }
+  crateAt(x, y) { const c = this.crateIn(floorDiv(x, CHUNK), floorDiv(y, CHUNK)); return c && c.x === x && c.y === y ? c : null; }
 
   tile(x, y) {
     const cx = floorDiv(x, CHUNK), cy = floorDiv(y, CHUNK), key = `${cx},${cy}`;

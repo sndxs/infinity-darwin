@@ -7,6 +7,8 @@ import { GUILD_IDS } from '../inquiry/subjects.js';
 export const REGION = 56;
 export const TOWN_SERVICES = ['station', 'library', 'market', 'hotel', 'clinic'];
 
+// Those with most to do inside are the largest.
+export const LARGE = ['library', 'station', 'clinic'];
 const TOWN_A = ['Amber', 'Birch', 'Cinder', 'Dew', 'Elm', 'Fern', 'Glen', 'Hazel', 'Iris', 'Juniper', 'Kestrel', 'Larch', 'Moss', 'North', 'Oak', 'Pine', 'Quill', 'River', 'Stone', 'Thistle', 'Umber', 'Willow'];
 const TOWN_B = ['ford', 'field', 'haven', 'ridge', 'mere', 'wick', 'brook', 'gate', 'moor', 'dale', 'bay', 'hollow'];
 const PEOPLE = ['Ama', 'Bodhi', 'Celia', 'Dov', 'Esi', 'Farid', 'Greta', 'Hemi', 'Ilse', 'Jonas', 'Kiri', 'Luca', 'Mele', 'Noor', 'Oren', 'Paz', 'Rui', 'Suri', 'Tala', 'Yuki'];
@@ -43,17 +45,15 @@ export function planSite(geography, rx, ry) {
 function planTown(site, dice, spot, seed) {
   const { x, y } = site;
   site.name = dice.pick(TOWN_A) + dice.pick(TOWN_B);
-  site.bounds = { x0: x - 11, y0: y - 6, x1: x + 11, y1: y + 7 };
+  site.bounds = { x0: x - 14, y0: y - 6, x1: x + 14, y1: y + 8 };
   site.guild = site.key === '0,0' ? 'computing' : hash(seed, site.rx, site.ry, 41) % 10 < 7 ? GUILD_IDS[hash(seed, site.rx, site.ry, 42) % GUILD_IDS.length] : null;
-  const kinds = dice.shuffle([...TOWN_SERVICES, site.guild ? 'guild' : 'house', 'house', 'house']);
-  const slots = [-4, 2].flatMap((dy) => [-10, -5, 2, 7].map((dx) => [dx, dy]));
-  site.buildings = kinds.map((kind, i) => {
-    const [dx, dy] = slots[i];
-    return { kind, x: x + dx, y: y + dy, w: 4, h: 3, door: { x: x + dx + 1, y: y + dy + 2 }, tone: dice.int(0, 3) };
-  });
+  // the large ones at the ends of the street, the small ones in the middle
+  const large = dice.shuffle([...LARGE, site.guild ? 'guild' : 'market']), small = dice.shuffle(['hotel', 'house', 'house', site.guild ? 'market' : 'house']);
+  const build = (kinds, columns, w, door) => [-4, 3].flatMap((dy) => columns.map((dx) => [dx, dy])).map(([dx, dy], i) => ({ kind: kinds[i], x: x + dx, y: y + dy, w, h: 3, door: { x: x + dx + door, y: y + dy + 2 }, tone: dice.int(0, 3) }));
+  site.buildings = [...build(large, [-13, 7], 7, 3), ...build(small, [-5, 2], 4, 1)];
   spot('townsperson', -4, 0, { line: dice.int(0, 5) });
   spot('townsperson', 5, 0, { line: dice.int(0, 5) });
-  site.lamps = [[-7, 1], [6, 1]].map(([dx, dy]) => ({ x: x + dx, y: y + dy }));
+  site.lamps = [[-6, 1], [6, 1]].map(([dx, dy]) => ({ x: x + dx, y: y + dy }));
   if (site.key === '0,0') site.people.push({ role: 'nila', name: 'Nila', look: NILA, x: x - 2, y: y - 1 }, { role: 'ivo', name: 'Ivo', look: IVO, x: x + 2, y });
 }
 
@@ -90,10 +90,10 @@ export function* layTiles(site) {
   const { x, y, bounds: b } = site;
   if (site.kind === 'town') {
     for (let ty = b.y0; ty <= b.y1; ty++) for (let tx = b.x0; tx <= b.x1; tx++) {
-      const street = ty === y || ty === y - 1 || ty === y + 5 || ty === y + 6 || tx === x || tx === x - 1;
+      const street = ty === y || ty === y - 1 || ty === y + 6 || ty === y + 7 || tx === x || tx === x - 1;
       yield [tx, ty, street ? 'plaza' : 'grass'];
     }
-    for (const [dx, dy] of [[-6, -5], [6, -5], [-6, 3], [6, 3]]) yield [x + dx, y + dy, 'flower'];
+    for (const [dx, dy] of [[-6, -4], [6, -4], [-6, 4], [6, 4], [-14, 2], [14, 2]]) yield [x + dx, y + dy, 'flower'];
   } else {
     for (let ty = b.y0; ty <= b.y1; ty++) for (let tx = b.x0; tx <= b.x1; tx++) yield [tx, ty, tx === x || ty === y ? 'road' : 'grass'];
   }

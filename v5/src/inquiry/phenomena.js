@@ -12,6 +12,7 @@ const DENSITY = { oil: 0.8, fresh: 1, sea: 1.1, syrup: 1.3 };
 const GRAIN = ['lump', 'grains', 'dust'], BATH = ['cold', 'warm', 'hot'];
 
 // ------------------------------------------------------------------ biology
+const KIN = ['sister', 'cousin', 'stranger'];
 const PLANT_FOOD = ['berry', 'seed', 'leaf'];
 const biology = define('biology', {
   diet: {
@@ -34,6 +35,7 @@ const biology = define('biology', {
     },
   },
   crest: {
+    strand: 'inheritance',
     outcome: 'number', // crested young out of four, on average
     knobs: { mother: ['AA', 'Aa', 'aa'], father: ['AA', 'Aa', 'aa'] },
     laws: {
@@ -43,7 +45,28 @@ const biology = define('biology', {
       blend: { myth: true, predict: (c) => copies(c.mother) + copies(c.father) },
     },
   },
+  // Can two groups that lived apart still have healthy young together?
+  split: {
+    strand: 'separation', later: true,
+    knobs: { apart: [0, 100, 1000, 10000], bodies: ['alike', 'unlike'] },
+    laws: {
+      timeApart: { params: { k: [100, 1000, 10000] }, predict: (c, p) => yes(c.apart < p.k) },
+      looks: { myth: true, predict: (c) => yes(c.bodies === 'alike') },
+    },
+  },
+  // Relatives need the same things, so they are also the closest rivals.
+  rivals: {
+    strand: 'interaction', later: true,
+    knobs: { kin: KIN, supply: ['scarce', 'plenty'] },
+    laws: {
+      sisters: { predict: (c) => yes(c.supply === 'scarce' && c.kin === 'sister') },
+      relatives: { predict: (c) => yes(c.supply === 'scarce' && c.kin !== 'stranger') },
+      anyone: { level: 1, predict: (c) => yes(c.supply === 'scarce') },
+      kinHelp: { myth: true, predict: (c) => yes(c.kin === 'stranger') },
+    },
+  },
   camouflage: {
+    strand: 'selection',
     knobs: { ground: ['dark', 'pale'], coat: ['dark', 'pale'], hunters: ['none', 'birds'] },
     laws: {
       hidden: { predict: (c) => (c.hunters === 'none' ? 'same' : c.ground === c.coat ? 'more' : 'fewer') },
@@ -243,6 +266,15 @@ const guilds = [
         anyImmune: { myth: true, predict: (c) => yes(c.immune === 0) },
       },
     },
+    vaccine: {
+      strand: 'selection', later: true,
+      knobs: { changes: range(0, 4), antibodies: ['old', 'new'] },
+      laws: {
+        match: { params: { k: [0, 1, 2] }, predict: (c, p) => yes(c.antibodies === 'new' || c.changes <= p.k) },
+        ageOnly: { myth: true, predict: (c) => yes(c.antibodies === 'new') },
+        lasting: { myth: true, params: { k: [3] }, predict: (c, p) => yes(c.changes <= p.k) },
+      },
+    },
   }),
   ...define('microbiology', {
     colony: {
@@ -251,6 +283,14 @@ const guilds = [
       laws: {
         doubling: { params: { every: [1, 2] }, predict: (c, p) => c.start * 2 ** (c.hours / p.every) },
         steady: { myth: true, params: { k: [1, 2, 3] }, predict: (c, p) => c.start + p.k * c.hours },
+      },
+    },
+    resistance: {
+      strand: 'selection', later: true,
+      knobs: { resistant: [0, 1, 10], doses: range(0, 4) },
+      laws: {
+        selection: { params: { k: [1, 2, 3] }, predict: (c, p) => yes(c.resistant > 0 && c.doses >= p.k) },
+        learning: { myth: true, params: { k: [1, 2, 3] }, predict: (c, p) => yes(c.doses >= p.k) },
       },
     },
   }),
@@ -263,13 +303,31 @@ const guilds = [
         daylightOnly: { myth: true, params: { k: [10, 12, 14] }, predict: (c, p) => yes(c.daylight <= p.k) },
       },
     },
+    fit: {
+      strand: 'interaction', later: true,
+      knobs: { tube: range(1, 4), tongue: range(1, 4) },
+      laws: {
+        match: { params: { k: [0, 1] }, predict: (c, p) => yes(Math.abs(c.tube - c.tongue) <= p.k) },
+        reaches: { level: 1, predict: (c) => yes(c.tongue >= c.tube) },
+        longer: { myth: true, params: { k: [2, 3] }, predict: (c, p) => yes(c.tongue >= p.k) },
+      },
+    },
   }),
   ...define('anthropology', {
     milk: {
+      strand: 'culture',
       knobs: { age: ['child', 'adult'], herding: [0, 2, 5, 8], habit: ['yes', 'no'] },
       laws: {
         ancestry: { params: { k: [2, 5, 8] }, predict: (c, p) => yes(c.age === 'child' || c.herding >= p.k) },
         practice: { myth: true, predict: (c) => yes(c.age === 'child' || c.habit === 'yes') },
+      },
+    },
+    tune: {
+      strand: 'culture', later: true,
+      knobs: { visits: range(0, 4), origin: ['shared', 'other'] },
+      laws: {
+        contact: { params: { k: [1, 2, 3] }, predict: (c, p) => yes(c.visits >= p.k) },
+        blood: { myth: true, predict: (c) => yes(c.origin === 'shared') },
       },
     },
   }),
@@ -278,3 +336,6 @@ const guilds = [
 export const PHENOMENA = [...biology, ...physics, ...chemistry, ...mathematics, ...guilds];
 export const phenomenon = (id) => PHENOMENA.find((p) => p.id === id);
 export const phenomenaOf = (subject) => PHENOMENA.filter((p) => p.subject === subject);
+// The first ones decide who a species is; later ones are added without changing it.
+export const firstPhenomenaOf = (subject) => phenomenaOf(subject).filter((p) => !p.later);
+export const laterPhenomenaOf = (subject) => phenomenaOf(subject).filter((p) => p.later);
